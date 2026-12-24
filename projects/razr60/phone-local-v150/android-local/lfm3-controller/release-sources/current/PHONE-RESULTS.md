@@ -1,5 +1,10 @@
 # 手机验收与当前状态
 
+当前安装为 586。控制器及普通 UI 已完成实际发布；当前版本的模型比较、业务和清理分别记账，见 [STATUS.json](STATUS.json)、[INSTALLATION586-FACTS.json](INSTALLATION586-FACTS.json) 和 [HOST-CONTROLLER586.json](HOST-CONTROLLER586.json)。53 个业务 App 与 8 个辅助包是范围，不是通过数。下文完整保留旧版本的事实及失败，不转记为 586 成绩。
+
+## 585 阶段原记录
+
+
 日期：2026-12-22（America/New_York）。585 已完成完整构建、标准签名及从实际 584 的正常升级，原模型与运行时保全。585 的业务结果按本版原件另行验收；下述 582 的 **4 个完整 PASS / 2 个 App** 保留原执行版本，不迁移为 585 成绩。 安装摘要见 [PHONE-INSTALLATION585.json](PHONE-INSTALLATION585.json)。只公开脱敏结论与散列。
 
 ## 585 当前安装与待验范围

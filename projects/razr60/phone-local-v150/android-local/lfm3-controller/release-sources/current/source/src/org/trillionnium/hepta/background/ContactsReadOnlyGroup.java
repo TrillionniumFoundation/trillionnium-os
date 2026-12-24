@@ -626,13 +626,18 @@ final class ContactsReadOnlyGroup {
         final long started,deadline;
         final Map<Integer,Member> members=new LinkedHashMap<Integer,Member>();
         final Map<String,Object> oldCleanup;
+        final String oldCleanupJson;
+        final boolean absenceOnly;
+        int absenceSamples;
+        long firstAbsenceSample=-1,lastAbsenceSample=-1;
         final boolean oldRootEffect,oldDisplayEffect;
         boolean firstClaim=true,handoff,rootRemoveAttempted,rootRemoved;
         long sampleStarted=-1,rootEntered=-1,rootReturned=-1,displayEntered=-1,displayReturned=-1;
         PublicProfileRecentHistory.ContactsCleanupHistory history;
-        Retirement(ContactsReadOnlyGroup owner,BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay display){
+        Retirement(ContactsReadOnlyGroup owner,BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay display,boolean absenceOnly){
             this.request=request;this.display=display;started=request.started;deadline=request.deadline;
-            oldCleanup=owner.cleanupEvidence();oldRootEffect=owner.rootRemoveAttempted;oldDisplayEffect=owner.displayEntered>=0;
+            oldCleanup=owner.cleanupEvidence();oldCleanupJson=new org.json.JSONObject(oldCleanup).toString();
+            this.absenceOnly=absenceOnly;oldRootEffect=owner.rootRemoveAttempted;oldDisplayEffect=owner.displayEntered>=0;
             rootRemoved=owner.rootRemoved;handoff=owner.cookieHandoffCommitted;
             for(Map.Entry<Integer,Member> entry:owner.retained.entrySet())members.put(entry.getKey(),new Member(entry.getValue()));
         }
@@ -646,10 +651,29 @@ final class ContactsReadOnlyGroup {
             this.owner=owner;this.interval=interval;this.completed=completed;
             need(interval.thread==Thread.currentThread()&&owner.inRetirement()&&owner.retirement==interval
                     &&completed>=interval.started&&completed<interval.deadline&&interval.history!=null
-                    &&interval.rootRemoved&&interval.displayReturned>=interval.displayEntered&&interval.displayEntered>=0
-                    &&interval.oldCleanup.equals(owner.cleanupEvidence()),"CONTACTS_RETAINED_PROOF_INCOMPLETE");
+                    &&interval.rootRemoved&&(!interval.absenceOnly
+                        ?!interval.oldDisplayEffect&&interval.displayReturned>=interval.displayEntered&&interval.displayEntered>=interval.started
+                        :interval.oldDisplayEffect&&interval.absenceSamples==2&&interval.firstAbsenceSample>=interval.started
+                            &&interval.lastAbsenceSample>=interval.firstAbsenceSample&&interval.lastAbsenceSample<=completed
+                            &&interval.rootEntered==-1&&interval.rootReturned==-1
+                            &&interval.displayEntered==-1&&interval.displayReturned==-1)
+                    &&interval.oldCleanup.equals(owner.cleanupEvidence())
+                    &&interval.oldCleanupJson.equals(new org.json.JSONObject(owner.cleanupEvidence()).toString()),
+                    "CONTACTS_RETAINED_PROOF_INCOMPLETE");
+            if(interval.absenceOnly)for(Member member:interval.members.values())
+                need(!member.removeAttempted&&!member.removed&&member.entered==-1&&member.returned==-1,
+                        "CONTACTS_RETAINED_ABSENCE_EFFECT_FORBIDDEN");
             Map<String,Object> value=new LinkedHashMap<String,Object>();
-            value.put("schema","hepta.contacts-retained-cleanup-interval.v1");
+            value.put("schema",interval.absenceOnly?"hepta.contacts-retained-released-absence.v1":
+                    "hepta.contacts-retained-cleanup-interval.v1");
+            if(interval.absenceOnly){
+                value.put("absence_only",true);value.put("complete_absence_samples",interval.absenceSamples);
+                value.put("first_absence_sample_elapsed_ms",interval.firstAbsenceSample);
+                value.put("last_absence_sample_elapsed_ms",interval.lastAbsenceSample);
+                value.put("original_display_effect_entered_elapsed_ms",owner.displayEntered);
+                value.put("original_display_effect_returned_elapsed_ms",owner.displayReturned);
+                value.put("retained_effects_attempted",false);
+            }
             value.put("request",interval.request.evidence());value.put("plan_sha256",owner.plan.sha256);
             value.put("readonly_launch_plan",owner.plan.evidence());value.put("generation",owner.generation);
             value.put("display_id",owner.display);value.put("anchor_root_task_id",owner.root.id);
@@ -687,7 +711,14 @@ final class ContactsReadOnlyGroup {
         return proof!=null&&proof==retainedCleanupProof&&proof.owner==this&&retainedCleanupAttempted
                 &&proof.interval.request.generation.equals(generation)&&proof.interval.request.scopeSha256.equals(scopeSha256);
     }
-    synchronized RetainedCleanupProof cleanupRetained(BrokerProtocol.Config config,
+    /** Admission for the original released-handle branch only. This does not
+     * authenticate a request or grant a second task/display effect. */
+    synchronized boolean releasedRetainedReady(){
+        return unknown&&accepted&&prepared&&dispatched&&registrationReturned&&root!=null
+                &&scopeSha256!=null&&displayEntered>=0&&!retainedCleanupAttempted
+                &&retirement==null&&activeRead==null;
+    }
+    private void requireRetainedOwner(BrokerProtocol.Config config,
             BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay displayHandle)throws Exception{
         need(config!=null&&request!=null&&displayHandle!=null&&!retainedCleanupAttempted&&retirement==null&&activeRead==null
                 &&unknown&&accepted&&prepared&&dispatched&&registrationReturned&&root!=null
@@ -697,8 +728,44 @@ final class ContactsReadOnlyGroup {
                 &&!config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION,
                 "CONTACTS_RETAINED_ORIGINAL_OWNER_REQUIRED");
         request.authenticate(config,config.ownerUid,platform.now());
+    }
+    /** The original release may have completed before its final proof failed.
+     * Prove current absence twice; never call a task/display effect or restore
+     * the expired business interval. The old cleanup/history remain immutable. */
+    synchronized RetainedCleanupProof confirmRetainedReleased(BrokerProtocol.Config config,
+            BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay displayHandle)throws Exception{
+        requireRetainedOwner(config,request,displayHandle);
+        need(releasedRetainedReady(),"CONTACTS_RETAINED_RELEASE_ENTRY_REQUIRED");
+        retainedCleanupAttempted=true;retirement=new Retirement(this,request,displayHandle,true);
+        final Retirement interval=retirement;interval.firstClaim=false;
+        try{
+            for(int wave=0;wave<2;wave++){
+                if(wave!=0)platform.pause();
+                try(Read read=read(false)){
+                    displayHandle.requireState(false);read.fresh();
+                    need(read.currentRoot==null&&read.members.isEmpty()&&read.tokens.isEmpty()
+                            &&interval.history!=null&&(wave==0||interval.history.absent(read)),
+                            "CONTACTS_RETAINED_RELEASED_NOT_ABSENT");
+                    for(ProfileTaskPolicy.Root task:read.global.roots)
+                        need(task.display!=display,"CONTACTS_RETAINED_RELEASED_DISPLAY_TASK_PRESENT");
+                    for(ProfileTaskPolicy.Leaf task:read.global.leaves.values())
+                        need(task.display!=display,"CONTACTS_RETAINED_RELEASED_DISPLAY_TASK_PRESENT");
+                    interval.absenceSamples++;
+                    if(wave==0)interval.firstAbsenceSample=read.began;
+                    interval.lastAbsenceSample=read.began;
+                }
+            }
+            need(interval.oldCleanup.equals(cleanupEvidence())
+                    &&interval.oldCleanupJson.equals(new org.json.JSONObject(cleanupEvidence()).toString()),
+                    "CONTACTS_RETAINED_OLD_FAILURE_CHANGED");
+            retainedCleanupProof=new RetainedCleanupProof(this,interval,platform.now());return retainedCleanupProof;
+        }finally{if(activeRead!=null)activeRead.close();retirement=null;}
+    }
+    synchronized RetainedCleanupProof cleanupRetained(BrokerProtocol.Config config,
+            BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay displayHandle)throws Exception{
+        requireRetainedOwner(config,request,displayHandle);
         need(displayEntered<0,"CONTACTS_RETAINED_DISPLAY_ALREADY_ATTEMPTED");
-        retainedCleanupAttempted=true;retirement=new Retirement(this,request,displayHandle);final Retirement interval=retirement;
+        retainedCleanupAttempted=true;retirement=new Retirement(this,request,displayHandle,false);final Retirement interval=retirement;
         try{
             try(Read first=read(true)){need(interval.history!=null,"CONTACTS_RETAINED_HISTORY_MISSING");}
             for(Member member:new ArrayList<Member>(interval.members.values())){

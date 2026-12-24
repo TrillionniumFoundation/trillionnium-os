@@ -2045,7 +2045,8 @@ final class BackgroundSession {
         // The unlaunched producer retains the original scope label while emitting
         // v2 history. This compatibility is reachable only after its entire
         // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
-        String expectedScope="hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
+        String expectedScope=("hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))
+                ||"hepta.contacts-readonly-cleanup.v2".equals(proof.getString("schema")))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
                 :unassigned?"owned_target_only_with_preserved_selected_unassigned_history"
                 :releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
                 :preserved?"owned_target_only_with_preserved_target_dormant_history"

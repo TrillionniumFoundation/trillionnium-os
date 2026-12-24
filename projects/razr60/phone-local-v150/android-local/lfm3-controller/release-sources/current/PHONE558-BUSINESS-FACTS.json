@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.public558.saved-business-facts.v1",
+  "version_code": 558,
+  "signed_apk_sha256": "185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5",
+  "documentation_base_commit": "f425a10e85214e1e5b725af7c88000af58e3becf",
+  "documentation_base_tree": "e47abb8e126a4ecec508f128ec60f39c380946ec",
+  "scope": "Four separately saved actual 558 task outcomes; no new model, Phone, business-consumer, signing or Git execution. These fixed original captures do not describe later tasks.",
+  "core_business_acceptance": "partial",
+  "all_core_business_success_claimed": false,
+  "all_app_business_success_claimed": false,
+  "success_rate_claimed": false,
+  "outcomes": {
+    "note": {
+      "accepted_tool_children": 5,
+      "actual_edit_virtual_key_events_accepted": 4,
+      "broker_exit_code": 0,
+      "business_goal_verified": true,
+      "database_byte_equality_claimed": false,
+      "external_model_used": false,
+      "independent_original_consumer_verified": true,
+      "model_cleanup_known": true,
+      "model_exit_code": 0,
+      "model_reported_complete": false,
+      "other_tasks_modified": false,
+      "owned_outer_release_verified": true,
+      "physical_input_count": 0,
+      "release_observation_scope": "cleanup-only; its unevaluated goal/runtime/tool fields do not revoke the saved business capture",
+      "resource_cleanup_known": true,
+      "routing_model_requests": 0,
+      "runtime_verified": true,
+      "save_leave_unique_reopen_exact_ax_verified": true,
+      "target_verified": true,
+      "tool_action_sequence": [
+        "click",
+        "type",
+        "type",
+        "back",
+        "click"
+      ],
+      "tool_workflow_complete": true,
+      "typed_model_decisions": 1,
+      "business_model_rounds": 1,
+      "fact_file": "NOTE558-QWEN-FACTS.json",
+      "fact_pin": {
+        "bytes": 7975,
+        "sha256": "fbb378353bf8566ae2f46ffaa37e9574f2115fee8b361612af0d2bc767365c48"
+      },
+      "timing": {
+        "app_model_request_elapsed_ms": 17412,
+        "business_endpoint_scope": "original Resource startup_trace.created_elapsed_ms to independent terminal final observation.finished_elapsed_ms; excludes outer UI configuration, later HOST capture and outer release",
+        "business_resource_creation_to_independent_final_ax_ms": 27946,
+        "callsite_request_to_callback_ms": 17416,
+        "callsite_request_to_validation_ms": 17431,
+        "controlled_cold_cache_measured": false,
+        "decode_tokens_per_second": 16.406759584949,
+        "generated_tokens": 41,
+        "independent_final_ax_read_ms": 330,
+        "native_decode_time_us": 2498970,
+        "native_generation_ttft_ms": 576.948,
+        "native_generation_ttft_us": 576948,
+        "native_phase_clock": "CLOCK_MONOTONIC",
+        "native_phase_elapsed_ms": {
+          "create": 7431.258,
+          "deinit": null,
+          "destroy": null,
+          "generate": 2989.074,
+          "hash": 3261.003,
+          "template_tokenize": 15.661,
+          "vocab": 555.335
+        },
+        "native_prompt_time_us": 489767,
+        "native_request_elapsed_ms": 14262.343,
+        "prefill_tokens_per_second": 436.9424644780069,
+        "prompt_tokens": 214,
+        "samples": 1,
+        "ttft_excludes_worker_creation_hash_and_model_create": true,
+        "warm_followup_measured": false,
+        "workflow_began_to_independent_final_ax_ms": 8188,
+        "workflow_began_to_workflow_final_ax_ms": 7813,
+        "workflow_final_ax_read_ms": 1074
+      },
+      "memory_scope": "two original system MemAvailable snapshots; not attributable process RSS/PSS or peak and not a model-only allocation measurement",
+      "native_result_file_independently_read": false,
+      "hardware_execution_independently_verified": false
+    },
+    "calculator": {
+      "model_profile": "qwen3.5-4b-q4_0",
+      "business_goal_verified": true,
+      "tool_workflow_complete": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "model_reported_complete": false,
+      "business_model_rounds": 1,
+      "routing_model_requests": 1,
+      "action_attempts": 8,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "error": null,
+      "original_sources": {
+        "app": {
+          "bytes": 70101,
+          "sha256": "898e61dc880171459909e86f44c04db0263d84b681b49aec184b1fadf8fbcf89"
+        },
+        "capture_state": {
+          "bytes": 37066,
+          "sha256": "f7b2b3e21b2412823a5e1aeb85f1f652c3428dcd2f40cf6ee71b79125299fa7d"
+        },
+        "release": {
+          "bytes": 5267,
+          "sha256": "0be656764f57170591f0cd96b941a86fa6b3e941e037eb8cfb84318b281b87e2"
+        }
+      },
+      "requested_expression": "731*29",
+      "raw_result": "21,199",
+      "result_from_current_ax": true,
+      "result_directly_typed": false,
+      "exact_numeric_match": true,
+      "accepted_tool_children": 8,
+      "independent_original_controller_verified": true,
+      "model_answer_used_as_proof": false,
+      "hardware_execution_independently_verified": false,
+      "scope": "Full requested arithmetic workflow, distinct from historical 557 Calculator SingleAX."
+    },
+    "product": {
+      "model_profile": "qwen3.5-4b-q4_0",
+      "business_goal_verified": false,
+      "tool_workflow_complete": false,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "model_reported_complete": false,
+      "business_model_rounds": 1,
+      "routing_model_requests": 0,
+      "action_attempts": 3,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "error": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_FRESH_CAPTURE_LIMIT",
+      "original_sources": {
+        "app": {
+          "bytes": 157912,
+          "sha256": "6e521ac4d7810041a93529f6f6a49e9f31d50a402701f6135d4a755ff2916ef7"
+        },
+        "capture_state": {
+          "bytes": 21175,
+          "sha256": "9207031a00462db217b1cb51b7b21e0eae6b5bb87b3fa396e206ec70183c584f"
+        },
+        "release": {
+          "bytes": 5268,
+          "sha256": "e7d49d02540cc7726da8ca980bab3f947d92f3d81e899a7f66a1d9745cb179d7"
+        }
+      },
+      "accepted_typed_children": 3,
+      "accepted_input_roles": [
+        "open_search",
+        "query_field",
+        "normal_search"
+      ],
+      "final_read_start_to_accepted_receipt_finished_ms": [
+        1193,
+        45,
+        57
+      ],
+      "freshness_limit_ms": 2500,
+      "all_three_inputs_within_original_freshness": true,
+      "fresh_observations_total": 12,
+      "fresh_capture_limit": 12,
+      "workflow_failure_code": "PRODUCT_SEARCH_WORKFLOW_FRESH_CAPTURE_LIMIT",
+      "query_completion_verified": false,
+      "product_detail_verified": false,
+      "search_card_name_price_verified": false,
+      "scope": "The original input freshness gate passed for this sample. Three typed children were accepted, then the workflow stopped at its total 12 fresh-capture limit; no completed shopping/detail business is claimed.",
+      "order_or_payment_success_claimed": false
+    },
+    "flight": {
+      "model_profile": "qwen3.5-4b-q4_0",
+      "business_goal_verified": false,
+      "tool_workflow_complete": false,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "model_reported_complete": false,
+      "business_model_rounds": 2,
+      "routing_model_requests": 0,
+      "action_attempts": 2,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "error": "GENERAL_CALENDAR_TOOL_ONE_DATE_REOBSERVATION_WITHIN_ORIGINAL_OVERALL",
+      "original_sources": {
+        "app": {
+          "bytes": 43404,
+          "sha256": "4bc1bd113eccd2d13581f575d27e4ab6bedb7893526fe1802d09e056c01f593d"
+        },
+        "capture_state": {
+          "bytes": 21290,
+          "sha256": "8318475c062411f6084d92c57d6fbbee2e21c2a15c1512179995f3708dc02039"
+        },
+        "release": {
+          "bytes": 5351,
+          "sha256": "0ef83e8af05e14a9055ff575fe1cfdf4feb651f7f6a79737f02a0d5f4cb02d7a"
+        }
+      },
+      "actual_query_accepted": false,
+      "flight_result_verified": false,
+      "stopped_at": "calendar_date_reobservation",
+      "original_error": "GENERAL_CALENDAR_TOOL_ONE_DATE_REOBSERVATION_WITHIN_ORIGINAL_OVERALL",
+      "authentication_stop_in_this_sample": false,
+      "scope": "This actual 558 sample stopped on calendar reobservation before query submission. The separate historical 557 authentication stop is not its failure reason.",
+      "order_or_payment_success_claimed": false
+    }
+  },
+  "cross_case_limits": [
+    "Original release success proves owned cleanup/release, not business success.",
+    "HOST business_app_inputs=0 does not erase App-accepted child actions.",
+    "The arithmetic task includes one routing-model request in addition to one business model round; Note has zero routing-model requests.",
+    "The Product 12 captures are the workflow total, not 12 additional post-submit captures.",
+    "All four task records report zero physical input and no external model use; no foreground FPS, unplugged operation, natural phone-only initiation or per-operator hardware validation is inferred.",
+    "Note timings belong only to this actual 558 sample; historical 557/556 data remain unchanged.",
+    "No all-app/catalogue success percentage is derived from this mixed-task set.",
+    "Qwen is the recommended primary profile; the actual saved configuration must be checked before later tasks."
+  ],
+  "extraction": {
+    "host_only": true,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "new_tests": 0,
+    "original_business_consumers_reexecuted": false,
+    "git_mutations": 0,
+    "production_source_modified": false,
+    "frozen_note_facts_modified": false
+  }
+}

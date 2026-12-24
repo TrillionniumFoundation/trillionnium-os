@@ -1,83 +1,35 @@
 {
-  "all_production_java_bytes_match_actual585": true,
-  "all_production_java_included": true,
-  "complete_private_manifest": {
-    "bytes": 351030,
-    "sha256": "bec55b368caee8a150c3fc3fb62b5821cfc6496545ddd51bd8b83e9e63afe4d3"
-  },
-  "complete_source_count": 1892,
-  "current_native_delta": {
-    "added": 0,
-    "removed": 0,
-    "replaced": 0,
-    "retained": 73
-  },
-  "expected_full_application_jar": {
-    "bytes": 7325436,
-    "sha256": "60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08"
-  },
-  "full_application_class_count": 2472,
-  "historical_native_packaging_counts": {
-    "added": 11,
-    "passive": 2,
-    "replaced": 2,
-    "retained": 58
-  },
-  "model_executions": 0,
-  "model_weights_distributed": false,
-  "native_all_bytes_equal584": true,
-  "native_maintenance_execution_admitted": false,
+  "schema": "hepta.public586.source-boundary.v1",
+  "version_code": 586,
+  "complete_owner_source_inputs": 1892,
+  "public_source_files": 752,
+  "production_java_files": 550,
+  "application_classes": 2471,
+  "all_production_java_byte_equal_owner": true,
   "native_members": 73,
-  "phone_operations": 0,
-  "private_excluded_member_count": 1141,
-  "private_excluded_members_unchanged_from584": true,
+  "shared_runtime_members": 94,
+  "public_source_tree_git_sha": "ad79ac19fc88445a8010b126be65af3496c78258",
+  "source_provenance": "SOURCE-PROVENANCE.json",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "member_comparison": "PUBLIC-BUILD-COMPARISON.json",
+  "public_projection_changes": [
+    "reviewed path-parameterized optional native producer",
+    "authorized synthetic benchmark corpus"
+  ],
+  "public_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "public_complete_jar": {
+    "bytes": 7328757,
+    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+  },
+  "public_signed_or_installed": false,
+  "private_owner_installed": true,
+  "whole_private_apk_reproduced": false,
+  "private_corpus_distributed": false,
   "private_gold_distributed": false,
-  "private_phone_captures_distributed": false,
-  "private_qualification_assets_distributed": false,
-  "production_java_rewritten": false,
-  "public_git_base_commit": "577ce0dc5fa02963836abe71dc48cccc8ac1aee5",
-  "public_git_base_tree": "fe36dec349f5001bc1f7d4142aa1ae85688b5b74",
-  "public_java_source_count": 550,
-  "public_rebuild_scope": {
-    "application_dex": "exact classes.dex bytes",
-    "application_jar": "exact full JAR SHA256 and all2472 class map",
-    "compiled_manifest_resources": "exact resource bytes",
-    "phone_acceptance": "separate original same-version receipts required",
-    "public_corpus": "synthetic1060B replaces private6894B; not a quality-equivalent benchmark dataset",
-    "runtime_and_native": "externally provided pinned94 including all73 native members",
-    "signing": "not performed by public builder",
-    "unsigned_apk": "public diagnostic identity and synthetic corpus; private qualification assets omitted",
-    "whole_private_apk_reproduction_claimed": false
-  },
-  "public_source_count": 751,
-  "public_synthetic_assets": 1,
-  "recorded_installed_predecessor_version": 584,
-  "revision": 1,
-  "root_fresh_cas_required": true,
-  "runtime_members": 94,
-  "runtime_payloads_distributed": false,
-  "schema": "hepta.public585.source-boundary.v1",
-  "signing_credentials_distributed": false,
-  "source_delta_from_published584": {
-    "added": 0,
-    "changed": 5,
-    "removed": 0,
-    "unchanged": 746
-  },
-  "source_parent_version_code": 584,
-  "source_parent_was_installed_at_build": true,
-  "source_projection_exceptions": {
-    "assets/local-tool-benchmark/corpus.json": {
-      "private_archived": {
-        "bytes": 6894,
-        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
-      },
-      "private_bytes_distributed": false,
-      "public_synthetic": {
-        "bytes": 1060,
-        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
-      }
-    }
-  },
-  "version_code": 585
+  "raw_phone_evidence_distributed": false,
+  "models_or_runtime_binaries_distributed": false,
+  "previous_boundary_commit": "577ce0dc5fa02963836abe71dc48cccc8ac1aee5"
 }

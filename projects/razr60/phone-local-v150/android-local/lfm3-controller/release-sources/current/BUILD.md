@@ -1,45 +1,38 @@
-# 独立重建 585
+# 独立构建 Hepta 586 公开源码
 
-公开投影包含 751 份源文件和全部 550 份生产 Java；完整生产源 1,892 份，生成 2,472 类。直接源码父与实际安装前驱都是已安装的 584。相对 Git 577ce0dc5fa02963836abe71dc48cccc8ac1aee5，只改 Manifest 和 4 份 Java，其他 746 份公开源码相同。
-
-584 的 benchmark 和私有资源在正式 APK 中完整保留；公开投影沿既有边界把 corpus 替换为固定的 1,060 字节合成样例。全部 Java 与正式 585 字节相同，私有 corpus 和评分答案不进入 Git。
+本配方读取当前 752 件公开源码、显式配置和 runtime-root，编译全部 550 件生产 Java，并检查完整 2,471 类清单、JAR、应用 DEX、资源和 runtime 载荷。原八步构建器及源码验证器与已公开 581 版本逐字相同；本次必须产生独立 586 结果，不能继承 581 的构建 PASS。
 
 ## 输入与命令
 
-按 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 提供 5 个工具、8 个编译依赖和 94 个运行时成员。参照 [CONFIG.example.json](CONFIG.example.json) 填写真实绝对路径；长度、SHA-256 与相对成员名必须完全一致，构建器不下载或替换输入。
+先取得合法且与 EXTERNAL-INPUTS.json 完整匹配的离线输入：完整 JDK 17.0.21+9、R8/D8、aapt2、zipalign、八个有序编译库、HOST zipalign 所需 libc++，以及 94 个既有 runtime 文件。73 个 native 成员不变。第 95 个 runtime 成员是本仓已授权的 synthetic 文本语料，由 source/assets/local-tool-benchmark/corpus.json 提供；将其按相同 APK 相对路径放入 runtime-root。它不是新增的二进制或外部下载。
 
-```sh
-python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/retained-runtime --out /absolute/new-output
-```
+将 CONFIG.example.json 复制到源码树外，填写每项绝对路径。输出目录必须不存在，且不能在源码目录内。
 
-输出目录必须不存在，完整 JDK 及其运行库必须保留。构建只读取公开源码、明确工具/编译依赖和独立 runtime，不读取旧 carrier APK、旧源树或裸 classes/dex。73 个 native 成员直接按固定字节打包。
+    python3 -I -B build/verify_public_source.py
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public586-build
 
-## 实际公开构建
+原八步为 javac、D8、aapt compile、aapt link、zipalign、alignment check、badging 和 permissions。构建器在前后核对全部源码与输入哈希，不下载、不签名、不安装、不访问手机，也不执行 APK 内的被动维护库。8 个编译库的顺序及其 SHA 固定；相同工具主版本不能替代匹配的完整输入。
 
-8 个构建步骤全部成功；完整 JAR、2,472 类、对应 DEX/资源/运行时/73 native 逐字相同，完整公开 APK 明确不同。 原始诊断的字节数按 [PUBLIC-BUILD-RESULT585.json](PUBLIC-BUILD-RESULT585.json) 保留，不把 javac 告警写成全层零 stderr。
+## 公开与私有产物的边界
 
-| 项目 | 实际结果 |
-| --- | --- |
-| 完整 JAR | 7,325,436 B |
-| JAR SHA-256 | 60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08 |
-| 公开未签 APK | 80,117,617 B |
-| 公开 APK SHA-256 | 9fab7e02fc1c01b975d2459135ea4c368f07871350ffcc93b59a87b1f430394a |
-| 全 2,472 类 / 主及依赖 DEX / 对应资源 / 73 native | 与正式 585 对应成员逐字相同 |
-| 本次公开重建的模型 / Phone / 签名 / 安装 | 0 / 0 / 0 / 0 |
+生产 Java 编译内容完全相同；预期类清单、应用 DEX 和资源来自本次完整 586 owner 构建。公共 runtime 的 94 个既有成员与 owner 相同，第 95 个 benchmark asset 使用独立公开内容。以下差异必须逐项存在：
 
-实际 584→585 native 是 **73 保留、0 新增、0 替换、0 删除**。旧构建器的 58/2/11 和后续两助手属于历史来源分类；它们不是本轮新增。两份 Mini47 助手被动打包不授予手机删除资格。
+- 私有 benchmark corpus 替换为 1,060 字节的授权 synthetic corpus，SHA256 为 d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8。
+- 三件历史私有 LiteRT qualification assets 不进入公开包。
+- build identity 对应本公开源码投影，包含公共 producer 和 synthetic corpus 的实际哈希。
 
-公开 APK 的独立 build identity、合成 corpus 及私有资产排除与正式 APK 不同，因此 owner_apk_reproduced=false；完整 JAR 相同不表示 APK 整体 SHA 相同。模型权重、运行时二进制、签名凭据和手机原件不分发。
+因此公开 APK 的整包哈希不等于私有 unsigned APK 或签名 APK。PUBLIC-BUILD-COMPARISON.json 记录逐成员差异及所有共用载荷；PUBLIC-BUILD-RESULT.json 保留小型构建事实，原始大日志留在 HOST。
 
-## 签名、安装与业务分域
+public source 中的 native producer 是已审的配置参数化版本，十个原函数和编译命令不变。App 配方只打包外部锁定的 native 字节；没有声称从 NDK 重建全部 native SDK。[可选 native producer](build/MINI47-PRODUCER.md)
 
-正式 585 唯一签名原件 4,905 B / 2a38afc655e15e45393a3be73fea49603c2a09b7fd6007320551938eddb42ff1；签包 80,359,588 B / 8d093c322a248c41fcb40dac196b1c4c1a1bd5d7c3422437d2ff28059907bd64。原证书和 payload 保留。
+## HOST 测试与真机
 
-正式正常安装已完成，原件 45,255,057 B / 0a1e6c80bb44f99bfc503ac9725e5adda53533b332ef35216408dce1f51e8eca；模型就绪与运行时保全通过。公开构建自身仍 signed=false、installed=false；正式安装摘要在 [PHONE-INSTALLATION585.json](PHONE-INSTALLATION585.json)，业务在 [PHONE-RESULTS.md](PHONE-RESULTS.md) 分版本记录。
+tests/ 提供本轮相关的原有 HOST 测试源码和调用说明。可公开的 authored 平台对象与私有现场 fixture 分开；现场活动 dump、设备身份、截图、AX 和 gold 不发布。测试类独立编译，生产类必须来自完整 586 JAR；本轮公开构建不重跑已完成的业务 HOST 测试。
 
-## 资格、历史与保留依赖
+构建成功不等于签名、安装、业务、清理或并发体验通过。当前状态与历史记录分别见 STATUS.json 和 VALIDATION.md。
 
-[HOST-QUALIFICATION585.json](HOST-QUALIFICATION585.json) 区分最终 JAR 实际执行组与按完整类族字节继承的组；未把继承测试当新执行，也没有覆盖原失败。新首页重采的 HOST 构造载体不等同原手机失败帧或实际收敛。商品诊断的显示改善不等同详情业务通过或网络根因定位。
+## 本次实际构建出口
 
-既有 PUBLIC-BUILD-RESULT、HOST-QUALIFICATION 与安装历史保留。独立公开构建所需输入与 HOST C/U 运行时读集不同；清理仍须保留最终 JAR/APK、源码、模板、verifier、SDK/helper 和完整 JDK。当前 585 清理只在准备精确候选，没有由公开构建执行删除。
+本版原八步已实际独立运行一次且全部 exit 0。完整 JAR 为 7,328,757 字节，SHA256 5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0，与 owner 整文件相同。2,471 类、应用 DEX、三项资源与 94 项共用 runtime 全部逐字相等。public unsigned 为 80,119,710 字节，SHA256 5d77e3bb36cfc05cb980c350cba3655c42a9e89086cca579a3be0529fc171bb5。
+
+私有包 103 项、公开包 100 项；98 项共用成员相等，三件私有 qualification asset 被排除，两个变化成员恰为 build identity 与授权 synthetic corpus。javac 保留 349 字节的原 deprecated/unchecked 提示，全部命令退出码为 0。没有重跑业务 HOST 测试或调用 Phone；此结果不是安装或 32 请求基准成功。

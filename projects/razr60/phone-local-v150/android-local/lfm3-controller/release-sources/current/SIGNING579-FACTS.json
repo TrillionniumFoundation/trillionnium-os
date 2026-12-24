@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.public579.original-signing-facts.v1",
+  "version_code": 579,
+  "version_name": "0.579.0-local-bg-litert",
+  "passed": true,
+  "signed": true,
+  "signer_invocations": 1,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "actual_signed_apk": {
+    "bytes": 80261024,
+    "sha256": "6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128"
+  },
+  "unsigned_apk": {
+    "bytes": 80245354,
+    "sha256": "64fe0585873aca00a69d4c9f21e993d5512e04acc1f08ad90ab2426c04cc388b"
+  },
+  "original_receipt": {
+    "bytes": 4938,
+    "sha256": "635aea4ea9ee6f984dc32c9272ce05261f2c358eab1c4bd7b98e830559a4afc3"
+  },
+  "full_jar_qualification": {
+    "bytes": 153242,
+    "sha256": "37dece12c1f7c7243714ad04bfe024d5792ad3e6d0721eaf714d3fd49b763b18"
+  },
+  "commands": [
+    {
+      "label": "unsigned-alignment",
+      "exit_code": 0
+    },
+    {
+      "label": "unsigned-badging",
+      "exit_code": 0
+    },
+    {
+      "label": "unsigned-permissions",
+      "exit_code": 0
+    },
+    {
+      "label": "key-certificate",
+      "exit_code": 0
+    },
+    {
+      "label": "sign-once",
+      "exit_code": 0
+    },
+    {
+      "label": "signed-certificate",
+      "exit_code": 0
+    },
+    {
+      "label": "signed-alignment",
+      "exit_code": 0
+    }
+  ],
+  "no_internet_permission": true,
+  "original_product_payload_unchanged": true,
+  "phone_operations": 0,
+  "installation_claimed": false,
+  "phone_business_success_claimed": false,
+  "credential_values_included": false
+}

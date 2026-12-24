@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.public586.continuation-host-cleanup.v1",
+  "scope": "This continuation's verified HOST cleanup only; not phone-model cleanup or other actors' overlapping results.",
+  "verified_unlinked_allocated_bytes": 10272636928,
+  "verified_removed_directories": 604,
+  "overlapping_peer_cleanup_added": false,
+  "filesystem_free_space_delta_equal_to_unlinked_bytes_claimed": false,
+  "physical_extent_exclusivity_measured": false,
+  "latest_group": {
+    "original_result": {
+      "bytes": 3377,
+      "sha256": "2e996fc2e737819ab5eee6f14e9c8acba1704fc63cc1974bbe652159bfa79e8b"
+    },
+    "groups": 9,
+    "files": 7316,
+    "directories": 39,
+    "unlinked_allocated_bytes": 330686464,
+    "filesystem_available_delta_bytes": 329809920,
+    "protected_current_pins": 2389,
+    "retained_original_files": 12,
+    "retained_originals_and_current_pins_unchanged": true
+  },
+  "phone_operations": 0,
+  "phone_model_deletions": 0,
+  "production_source_deletions": 0,
+  "current_source_and_required_dependencies_retained": true,
+  "fixed43_phone_retirement_completed": false,
+  "mini5_unique_phone_weights_retained": true,
+  "prior_latest_batch_summary": "HOST-CLEANUP584.json",
+  "verified_unlinked_entries": 110679
+}

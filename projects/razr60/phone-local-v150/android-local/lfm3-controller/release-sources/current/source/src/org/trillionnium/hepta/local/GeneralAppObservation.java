@@ -2066,7 +2066,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 ?(GeneralAppProductSearchTool.Child)action.toolChildOrigin:null;
         final long carrierDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
                 run.workDeadline(),run.resource.expires);
-        final long originalDeadline=productBack==null?carrierDeadline:productBack.initialBackDeadline(carrierDeadline);
+        final long originalDeadline=productBack==null?carrierDeadline:productBack.initialBackDeadline(Math.min(carrierDeadline,started+26000));
         try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline,"GENERAL_APP_BACK")){
             freshNeed(fresh.systemBack&&graph.sha256.equals(fresh.graph.sha256)&&graph.window.same(fresh.graph.window)
                     &&after.taskTokenId.equals(fresh.after.taskTokenId),"GENERAL_APP_FRAME_CHANGED_BEFORE_BACK");
@@ -2084,7 +2084,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     .put("window_ownership",new JSONObject(fresh.after.evidence())).put("dispatch_attempted",false).put("accepted",JSONObject.NULL)
                     .put("physical_input",false).put("action_sha256",GeneralAppConfirmation.actionHash(action)).put("requires_human_confirmation",false)
                     .put("confirmation_nonce",JSONObject.NULL).put("text_utf8_bytes",0).put("text_sha256",JSONObject.NULL);
-            if(productBack!=null)receipt.put("product_initial_scoped_back",productBackEvidence);
+            if(productBack!=null)receipt.put("product_initial_scoped_back",productBackEvidence).put("replay_allowed",false);
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
             GeneralAppSession.DispatchClaim claim=null;Exception failure=null;

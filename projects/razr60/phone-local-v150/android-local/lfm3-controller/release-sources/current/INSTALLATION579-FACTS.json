@@ -1,0 +1,68 @@
+{
+  "actual_install_marker_count_per_user": 8,
+  "all_app_success_claimed": false,
+  "apk": {
+    "bytes": 80261024,
+    "sha256": "6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128"
+  },
+  "archive_directories": 3839,
+  "archive_files": 31877,
+  "contacts_complete_service_census_collected": false,
+  "explicit_agent_marker_collected": false,
+  "from_version_code": 570,
+  "future_fresh_admission_required": true,
+  "installation_checks_are_event_bounded": true,
+  "installed": true,
+  "original_execution": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stderr_bytes": 0,
+    "stderr_synced": true,
+    "stdout_synced": true
+  },
+  "original_installer": {
+    "bytes": 24645,
+    "sha256": "11d3c24cca9a599711b405f72f2e901dd5ed33cd31fa3547e9dbd46e6533a5a4"
+  },
+  "original_result": {
+    "bytes": 43622856,
+    "sha256": "acc7acee3ef736d25d64c57a89005ec9cf4814068b7ef2b1b16bde275273cbb4"
+  },
+  "passed": true,
+  "phone_business_tests": 0,
+  "phone_model_executions": 0,
+  "physical_cover_inputs": 0,
+  "physical_main_inputs": 0,
+  "preserved": {
+    "accessibility_raw": true,
+    "complete_archives": true,
+    "consumed_claims": true,
+    "original_records": true,
+    "preferences": true,
+    "runtime_raw": true,
+    "selected_model_complete_hash_and_stat": true
+  },
+  "private_device_identifiers_or_task_contents_included": false,
+  "runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "schema": "hepta.public579.actual-normal-installation-facts.v1",
+  "selected_models": [
+    {
+      "bytes": 2583221408,
+      "file": "Qwen3.5-4B-Q4_0.gguf",
+      "sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb"
+    }
+  ],
+  "signed_result": {
+    "bytes": 4938,
+    "sha256": "635aea4ea9ee6f984dc32c9272ce05261f2c358eab1c4bd7b98e830559a4afc3"
+  },
+  "version_code": 579,
+  "version_name": "0.579.0-local-bg-litert"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.actual579.cleanup-progress-facts.v1",
+  "scope": "Two completed HOST batches: generated-build scratch and one unselected Gemma weight; separate Phone model inventory remains pending deletion",
+  "host_batch": {
+    "completed": true,
+    "passed": true,
+    "files_removed": 14498,
+    "logical_bytes_removed": 622111440,
+    "allocated_bytes_at_precheck": 657661952,
+    "phone_operations": 0,
+    "foreign_files_modified": 0,
+    "old_guards_or_once_records_modified": 0,
+    "actual_filesystem_free_space_gain_claimed": false,
+    "result": {
+      "bytes": 3336,
+      "sha256": "f72c13c6d83191c5e3c273f5f3d570939dec36f74a5a052269c2263f744b72c8"
+    }
+  },
+  "phone_model_inventory": {
+    "verified_model_files": 75,
+    "all_recorded_sha256_match": true,
+    "logical_bytes": 30709694737,
+    "keep_qwen_files": 1,
+    "keep_qwen_bytes": 2583221408,
+    "candidate_files": 74,
+    "candidate_logical_bytes": 28126473329,
+    "deletion_executed": false,
+    "inventory": {
+      "bytes": 104448,
+      "sha256": "8f966aac3a57bbbd9c634aead7049bf66b1dd8aa87b8dad4a49a9f5bc6964e25"
+    },
+    "occupancy_complete": false,
+    "occupancy_observation": "One process had a partial FD stat read; a complete fresh occupancy proof is still required",
+    "occupancy": {
+      "bytes": 65698,
+      "sha256": "ffb1489e0c463153343e62651e7926210aedd24eaf2607ee12c2b600ec63dddb"
+    }
+  },
+  "final_model_cleanup_completed": false,
+  "final_host_cleanup_completed": false,
+  "host_unselected_gemma_weight": {
+    "completed": true,
+    "passed": true,
+    "files_removed": 1,
+    "logical_bytes_removed": 2481831936,
+    "allocated_bytes_at_precheck": 2481885184,
+    "selected_qwen_preserved": true,
+    "phone_operations": 0,
+    "process_matches": 0,
+    "process_unknown_count": 0,
+    "current_controller_and_581_build_dependency_hits": 0,
+    "old_guards_or_once_records_modified": 0,
+    "unrelated_foreign_files_modified": 0,
+    "actual_filesystem_free_space_gain_claimed": false,
+    "result": {
+      "bytes": 3214,
+      "sha256": "15d23932b8f1d3a063d84a038596287b9e548e5f1cf212f5a0e67aa7dfe88517"
+    }
+  },
+  "completed_host_batches_total": {
+    "batches": 2,
+    "files_removed": 14499,
+    "logical_bytes_removed": 3103943376,
+    "actual_filesystem_free_space_gain_claimed": false,
+    "scope": "Only the two batches explicitly recorded in this file; no earlier or already-absent files counted"
+  }
+}

@@ -208,6 +208,8 @@ final class GeneralAppStartPresentation {
             return "目标日期旁的票价未能可靠识别，本次机票查询未得到已核验结果。请查看原始详情，或在携程手动核对；确认退出完成后，再决定是否重新查询。";
         if("GENERAL_APP_FOCUSED_WINDOW_AMBIGUOUS".equals(reason))
             return "无法唯一确认目标应用的当前窗口，任务已停止。请查看原始详情和应用状态；确认退出完成后再决定是否重新开始。";
+        if("PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR".equals(reason))
+            return "应用报告数据错误，并提示检查网络。本次商品查询已停止，最终商品结果尚未确认。建议检查网络及应用状态；确认退出完成后再决定是否重新查询，系统不会自动重试。";
         if("PRODUCT_SEARCH_WORKFLOW_STOPPED_StaleFrame".equals(reason))
             return "商品页面在核验期间发生变化，查询流程已停止，最终商品结果尚未确认。请先核对已有操作和原始详情；确认退出完成后再决定是否重新查询。";
         if("PRODUCT_SEARCH_WORKFLOW_STOPPED_IllegalStateException".equals(reason))

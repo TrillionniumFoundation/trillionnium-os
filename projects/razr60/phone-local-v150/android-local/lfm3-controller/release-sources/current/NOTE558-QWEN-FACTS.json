@@ -1,0 +1,192 @@
+{
+  "complete_captured_original_json_files_hash_verified": 29,
+  "extraction": {
+    "business_consumer_reexecuted": false,
+    "git_mutations": 0,
+    "host_only": true,
+    "model_executions": 0,
+    "new_tests": 0,
+    "phone_operations": 0,
+    "production_files_modified": 0
+  },
+  "limits": [
+    "One actual558 Note task, not a controlled benchmark or all-business/all-app acceptance.",
+    "HOST initiated the task and later collected evidence; unplugged or natural MainActivity-only initiation was not tested.",
+    "App planning and five typed tool children are evidenced; HOST business_app_inputs=0 is not an App zero-action claim.",
+    "Native phase/profile metrics come from the embedded original receipt; separate five fixed native files and worker stderr were not collected for this sample.",
+    "No independent PMU, per-operator hardware proof, CPU utilisation, foreground FPS, warm follow-up, controlled cold cache, USB unplugging or reboot-continuation measurement.",
+    "System available-memory change is not process RSS/PSS or a peak measurement.",
+    "Actual557 and556 historical outcomes and values remain unchanged; this sample cannot be relabelled as those versions.",
+    "Other actual558 tasks may already have run; this fixed Note-only extraction does not evaluate their outcomes. Their separate original captures may be added as a later evidence layer."
+  ],
+  "memory": {
+    "activity_manager_available_after_bytes": 5680496640,
+    "activity_manager_available_before_bytes": 9385807872,
+    "low_memory_after": false,
+    "low_memory_before": false,
+    "measurement_after_valid": true,
+    "measurement_before_valid": true,
+    "peak_memory_bytes": null,
+    "process_memory_measured": false,
+    "process_pss_bytes": null,
+    "process_rss_bytes": null,
+    "scope": "two original system MemAvailable snapshots; not attributable process RSS/PSS or peak and not a model-only allocation measurement",
+    "source_after": "kernel_memavailable",
+    "source_before": "kernel_memavailable",
+    "system_available_after_bytes": 5680496640,
+    "system_available_before_bytes": 9385807872,
+    "system_available_change_after_minus_before_bytes": -3705311232,
+    "system_total_bytes": 15913943040
+  },
+  "native_evidence": {
+    "automatic_cpu_fallback": false,
+    "cpu_work_evidence": "original model verification reports armv8-sha2 CPU hashing; no CPU utilisation or per-operator percentage measured",
+    "hardware_execution_independently_verified": false,
+    "htp0_reported_by_receipt": true,
+    "memory_admission_scope": "new_model_instance",
+    "model_bytes_hashed": 2583221408,
+    "model_create_count": 1,
+    "model_hash_backend": "armv8-sha2",
+    "model_hash_count": 1,
+    "model_memory_already_reserved": false,
+    "native_five_fixed_files_independently_read": false,
+    "native_receipt_embedded_in_original_app_receipt": true,
+    "native_result_file_independently_read": false,
+    "original_app_receipt_independently_read": true,
+    "provider_name_is_not_warm_measurement": true,
+    "request_sequence": 1,
+    "sdk_init_count": 1,
+    "source": "original App receipt with embedded native receipt",
+    "worker_started_this_request": true,
+    "worker_stderr_independently_read": false,
+    "zero_cpu_execution_claimed": false
+  },
+  "original_capture_and_release_authoritative_exit0_complete_durable": true,
+  "original_source_receipts": {
+    "app_model_receipt": {
+      "bytes": 14201,
+      "sha256": "5875b67588009c35a6ae17e51ccc8cb3164a8b48b73af412f64803a79bcfa556"
+    },
+    "app_terminal": {
+      "bytes": 217266,
+      "sha256": "e5dd23bd622b59d639f3ab29066197296e664382bdded364b7a30555a7fcbb01"
+    },
+    "capture_result": {
+      "bytes": 1940326,
+      "sha256": "71d775d8d7e240ca04d582bbbec04eb279550deae2ea206482444cd211d4392c"
+    },
+    "capture_state": {
+      "bytes": 27281,
+      "sha256": "5e429e0138e3e94adea11035d9a123f7466f73b865e125a86a8350dd2e2eb7ff"
+    },
+    "independent_final_ax": {
+      "bytes": 17312,
+      "sha256": "1f5c6a5c7d8f871464708f9da85afe4d9df6dc0c6d29a33aaf3961f36034d0db"
+    },
+    "model_record": {
+      "bytes": 2445,
+      "sha256": "21e6fd43d34a99ef82f5ac890b665f0d2f5ba8222c64628cef542f169ee7b9be"
+    },
+    "release_result": {
+      "bytes": 5287,
+      "sha256": "558184b8421326624ff9e9a7b9c36d772a445d1c00bbc63b11574b0bfd7b2bfb"
+    },
+    "release_state": {
+      "bytes": 21435,
+      "sha256": "8ae2431712b6054319952449789e5607a53487ceba0a635d9fe288705aee128e"
+    },
+    "resource_terminal": {
+      "bytes": 5403,
+      "sha256": "414cdded52d78cff68e2a09ddc3b745dfb1574815a6b86afd2636a1acf6fc107"
+    },
+    "typed_plan": {
+      "bytes": 3655,
+      "sha256": "c5116739af6f325b5f1fa993273d70745eda597e4a78709ee07295c63e07994c"
+    },
+    "typed_workflow": {
+      "bytes": 87232,
+      "sha256": "6fcc8461735e82eb53c7b5fc98f37f3f3f4df4bf07d52213e9db68f64b78084b"
+    },
+    "workflow_final_ax": {
+      "bytes": 17312,
+      "sha256": "1365dfe201448cb629958811856e08889b37f808aedbe6551c215ff89067111f"
+    }
+  },
+  "outcome": {
+    "accepted_tool_children": 5,
+    "actual_edit_virtual_key_events_accepted": 4,
+    "broker_exit_code": 0,
+    "business_goal_verified": true,
+    "database_byte_equality_claimed": false,
+    "external_model_used": false,
+    "independent_original_consumer_verified": true,
+    "model_cleanup_known": true,
+    "model_exit_code": 0,
+    "model_reported_complete": false,
+    "other_tasks_modified": false,
+    "owned_outer_release_verified": true,
+    "physical_input_count": 0,
+    "release_observation_scope": "cleanup-only; its unevaluated goal/runtime/tool fields do not revoke the saved business capture",
+    "resource_cleanup_known": true,
+    "routing_model_requests": 0,
+    "runtime_verified": true,
+    "save_leave_unique_reopen_exact_ax_verified": true,
+    "target_verified": true,
+    "tool_action_sequence": [
+      "click",
+      "type",
+      "type",
+      "back",
+      "click"
+    ],
+    "tool_workflow_complete": true,
+    "typed_model_decisions": 1
+  },
+  "profile": {
+    "compute_requested": "npu",
+    "context_tokens": 8192,
+    "device_reported": "HTP0",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "threads": 4
+  },
+  "sample_count": 1,
+  "schema": "hepta.public558.actual-qwen-note-facts.v1",
+  "signed_apk_sha256": "185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5",
+  "source_scope": "actual558 original completed Note capture and its owned outer release; no new Phone/model/test execution",
+  "timing": {
+    "app_model_request_elapsed_ms": 17412,
+    "business_endpoint_scope": "original Resource startup_trace.created_elapsed_ms to independent terminal final observation.finished_elapsed_ms; excludes outer UI configuration, later HOST capture and outer release",
+    "business_resource_creation_to_independent_final_ax_ms": 27946,
+    "callsite_request_to_callback_ms": 17416,
+    "callsite_request_to_validation_ms": 17431,
+    "controlled_cold_cache_measured": false,
+    "decode_tokens_per_second": 16.406759584949,
+    "generated_tokens": 41,
+    "independent_final_ax_read_ms": 330,
+    "native_decode_time_us": 2498970,
+    "native_generation_ttft_ms": 576.948,
+    "native_generation_ttft_us": 576948,
+    "native_phase_clock": "CLOCK_MONOTONIC",
+    "native_phase_elapsed_ms": {
+      "create": 7431.258,
+      "deinit": null,
+      "destroy": null,
+      "generate": 2989.074,
+      "hash": 3261.003,
+      "template_tokenize": 15.661,
+      "vocab": 555.335
+    },
+    "native_prompt_time_us": 489767,
+    "native_request_elapsed_ms": 14262.343,
+    "prefill_tokens_per_second": 436.9424644780069,
+    "prompt_tokens": 214,
+    "samples": 1,
+    "ttft_excludes_worker_creation_hash_and_model_create": true,
+    "warm_followup_measured": false,
+    "workflow_began_to_independent_final_ax_ms": 8188,
+    "workflow_began_to_workflow_final_ax_ms": 7813,
+    "workflow_final_ax_read_ms": 1074
+  },
+  "version_code": 558,
+  "version_name": "0.558.0-local-bg-litert"
+}

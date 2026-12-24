@@ -1,0 +1,49 @@
+{
+  "actual_affected_groups": {
+    "contacts_current_java_cases": 66,
+    "contacts_current_java_checks": 913,
+    "contacts_current_python_cases": 18,
+    "contacts_current_python_checks": 36,
+    "history_current_combined_cases": 30,
+    "history_current_combined_checks": 271,
+    "history_current_peer_checks": 96,
+    "history_current_root_cases": 16,
+    "history_current_root_checks": 184,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed_cases": 35,
+    "original_budget36_passed": false,
+    "original_registration_cases_inherited": 29,
+    "original_registration_checks_inherited": 221,
+    "unchanged_groups_inherited": 6
+  },
+  "actual_final_jar": {
+    "bytes": 7219388,
+    "sha256": "c5177947c56fb7f7d003e90a5941de64113b106fedc7c60380eec565a4cac593"
+  },
+  "all_historical_assertions_passed": false,
+  "business_success_claimed": false,
+  "global_deduplication_claimed": false,
+  "historical_results_not_reexecuted_here": true,
+  "independent_public_build_invocations": 1,
+  "new_OEM_Contacts_launch_proven": false,
+  "old_scope_recovery_proven_by_HOST_qualification": false,
+  "owner_qualification": {
+    "bytes": 110306,
+    "sha256": "e452aeaa450d3a0e8590b6f62dfd3102b7a4c691b4bda85bbd7690f604da42b5"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "public_build_passed": true,
+  "public_build_pending": false,
+  "public_build_result": {
+    "bytes": 4029,
+    "sha256": "aa0bb937166d2e2a46f95ec91fc00d11e33011fe334c64da32fccf2901d7154b"
+  },
+  "public_complete_jar": {
+    "bytes": 7219388,
+    "sha256": "c5177947c56fb7f7d003e90a5941de64113b106fedc7c60380eec565a4cac593"
+  },
+  "revision": 3,
+  "schema": "hepta.public581.host-validation.v1",
+  "version_code": 581
+}

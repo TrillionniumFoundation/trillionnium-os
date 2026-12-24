@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.public-business-evidence-update.v1",
+  "version_code": 557,
+  "source_documentation_commit": "b4252a5ddad761f45da2934ae824d6fd98e29411",
+  "scope": "Existing phone records only. This document does not rerun a model, action or test and does not modify released qualification.",
+  "note": {
+    "fact_file": "NOTE557-QWEN-FACTS.json",
+    "goal_verified": true,
+    "owned_outer_release_verified": true
+  },
+  "flight": {
+    "goal_verified": false,
+    "status": "STOPPED_WORK_PROFILE_LOGIN_REQUIRED",
+    "error": "携程后台工作资料需要登录：请先在该工作资料内完成登录，再重新发起查询。当前任务已停止，尚未读回航班和票价。",
+    "model_rounds": 4,
+    "action_attempts": 4,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "cleanup_known": true,
+    "owned_outer_release_verified": true,
+    "flight_cards_or_fares_verified": false,
+    "credentials_entered_by_this_stop": false,
+    "physical_screen_task_conflict_claimed": false,
+    "original_receipts": {
+      "terminal": {
+        "bytes": 97032,
+        "sha256": "d32146ccede534173760d5b8ee15df2442a1e199ece0eff2319c0ba422b67743"
+      },
+      "state": {
+        "bytes": 21577,
+        "sha256": "3870d5bb758530c1a754105c0f3275c604d7fcaf101758c672c3076310419eb7"
+      },
+      "release": {
+        "bytes": 5466,
+        "sha256": "95cfca061c35e007ac53719cf1f62d21e4ab2274b23aa9651b6855276b121225"
+      }
+    }
+  },
+  "product": {
+    "goal_verified": false,
+    "status": "INPUT_REFUSED_VALIDATION_EXPIRED",
+    "input_dispatched": false,
+    "accepted_inputs_for_this_attempt": 0,
+    "final_complete_AX_ms": 1478,
+    "subsequent_context_ms": 958,
+    "final_read_start_to_refusal_ms": 2626,
+    "freshness_limit_ms": 2500,
+    "freshness_limit_extended": false,
+    "optimization_candidate_deployed_claimed": false,
+    "original_receipts": {
+      "forensic": {
+        "bytes": 10896,
+        "sha256": "dff46722c4b041b3b460782d7c62fc35f938e252dfce5bf441374e4f212b0ff3"
+      },
+      "attempt": {
+        "bytes": 54018,
+        "sha256": "4932777a5cc5fceea4d9b3b3e10b2d86b2f4d385198de35abe034195831d681d"
+      },
+      "terminal": {
+        "bytes": 50030,
+        "sha256": "72fe8bc958fa464d6e74b7614c5ce8274a96452998a2ae41b0a5e5f987fcaade"
+      }
+    }
+  },
+  "readonly_samples": {
+    "scope": "Three fixed completed single-field AX samples listed here; not an exhaustive live catalogue or full53 acceptance. Later samples retain their separately saved matrix.",
+    "calculator": {
+      "single_ax_read_goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "input_count": 0,
+      "whole_page_verified": false,
+      "business_goal_verified": false,
+      "tool_workflow_complete": false,
+      "arithmetic_workflow_verified": false,
+      "source": {
+        "bytes": 55235,
+        "sha256": "2f197bfff65a2f1ff2b7c7680ffd75730e8f7789f3ee9c6343034f06a98291a1"
+      },
+      "release": {
+        "bytes": 5348,
+        "sha256": "dbaddf96b694940b8722ecf3d88cec79e9dc9ec0076d5ca00cc2a15323a429ff"
+      }
+    },
+    "calendar": {
+      "single_ax_read_goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "input_count": 0,
+      "whole_page_verified": false,
+      "business_goal_verified": false,
+      "tool_workflow_complete": false,
+      "event_creation_or_editing_verified": false,
+      "source": {
+        "bytes": 17397,
+        "sha256": "bbfb950da7275080e91f645c3b04cd3a710e8373688ed3ba89731e0c32592d3c"
+      },
+      "release": {
+        "bytes": 5281,
+        "sha256": "81da980d238de51a036310bd6cbe2e1152f30c0d87788babf9f5740868d80a7b"
+      }
+    },
+    "clock": {
+      "single_ax_read_goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "input_count": 0,
+      "whole_page_verified": false,
+      "business_goal_verified": false,
+      "tool_workflow_complete": false,
+      "alarm_creation_or_editing_verified": false,
+      "timing": {
+        "scope": "Original single-field read request; excludes any earlier model preparation and later outer release.",
+        "app_request_elapsed_ms": 17415,
+        "native_generate_elapsed_ms": 17338.549,
+        "profile": {
+          "decode_time_us": 8885201,
+          "decode_tokens_per_second": 15.531443801890356,
+          "draft_n_accepted": 0,
+          "draft_n_total": 0,
+          "generated_tokens": 138,
+          "media_time_us": 0,
+          "prefill_tokens_per_second": 473.8971328394972,
+          "prompt_time_us": 8449091,
+          "prompt_tokens": 4004,
+          "total_prompt_tokens": 4004,
+          "ttft_us": 8450668
+        }
+      },
+      "memory": {
+        "source": "Original system available-memory snapshots",
+        "before_bytes": 5520531456,
+        "after_bytes": 5362241536,
+        "is_model_RSS_or_PSS": false,
+        "peak_measured": false
+      },
+      "source": {
+        "bytes": 22090,
+        "sha256": "0e78f34c0c6e4f9412dcf851030fa880918cd6c9e24f94dfe03b34cb965e92a8"
+      },
+      "release_state": {
+        "bytes": 21253,
+        "sha256": "85037cff391ffc2b5b26ca56976a68f578ff5b7bcd7d6c1db453dbcc7d265e41"
+      }
+    }
+  },
+  "all_apps_passed": false,
+  "all_core_businesses_passed": false,
+  "model_AB_complete": false,
+  "phone_operations_by_this_summary": 0,
+  "new_model_executions_by_this_summary": 0,
+  "host_compiler_scratch_retirement": {
+    "executed_by_release_owner": true,
+    "completed": true,
+    "removed_files": 14306,
+    "removed_logical_bytes": 458918430,
+    "allocated_bytes_at_precheck": 493883392,
+    "actual_statvfs_net_gain_measured": false,
+    "phone_operations": 0,
+    "foreign_files_modified": 0,
+    "model_weights_removed": 0,
+    "source": {
+      "bytes": 3141,
+      "sha256": "e5a2b47d7af7a2ba732ea506b3acc92cd8c6aaa49f1658d406009a0e4e5497bc"
+    }
+  },
+  "readonly_sample_count_documented": 3,
+  "all53_single_ax_passed": false,
+  "cutoff": "Recorded 557 outcomes through the completed Clock owned release; no 558 installation or business result is claimed here."
+}

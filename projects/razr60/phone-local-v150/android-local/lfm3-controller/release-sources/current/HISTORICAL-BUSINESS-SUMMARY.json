@@ -1,0 +1,60 @@
+{
+  "current_target_phone_acceptance": "pending",
+  "current_target_version": 586,
+  "foreign_virtual_scope_refusal_is_not_main_screen_same_package_refusal": true,
+  "main_screen_jank_or_unplugged_acceptance_inferred": false,
+  "raw_phone_evidence_published": false,
+  "records": [
+    {
+      "domain": "notally",
+      "fact_file": "NOTE579-QWEN-FACTS.json",
+      "model": "Qwen local NPU",
+      "new586_result": false,
+      "result": "saved and reopened content verified",
+      "version": 579
+    },
+    {
+      "domain": "calculator",
+      "fact_file": "CALCULATOR579-QWEN-FACTS.json",
+      "model": "Qwen local NPU",
+      "new586_result": false,
+      "result": "expression and result verified",
+      "version": 579
+    },
+    {
+      "authority": "release coordinator historical summary; exact model-specific receipts remain private",
+      "current_acceptance_inferred": false,
+      "domain": "notes",
+      "models": [
+        "Qwen",
+        "Mini"
+      ],
+      "new586_result": false,
+      "result": "recorded historical model workflows passed",
+      "version": 582
+    },
+    {
+      "business_success": false,
+      "domain": "product",
+      "new586_result": false,
+      "result": "application loaded and returned data error",
+      "version": 582
+    },
+    {
+      "business_success": false,
+      "current_login_recognition_is_source_change_only": true,
+      "domain": "flight",
+      "new586_result": false,
+      "result": "authentication page observed; old task exhausted budget",
+      "version": 579
+    },
+    {
+      "business_success": false,
+      "domain": "deviceshield",
+      "new586_result": false,
+      "result": "window-change observation refused; inner cleanup independently completed",
+      "version": 582
+    }
+  ],
+  "schema": "hepta.public586.historical-business-summary.v1"
+}

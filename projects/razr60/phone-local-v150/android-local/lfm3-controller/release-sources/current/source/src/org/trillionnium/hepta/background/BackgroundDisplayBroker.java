@@ -3023,12 +3023,27 @@ public final class BackgroundDisplayBroker {
                 publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity(),
                 generalProfileLaunchAttempted,contactsReadOnlyGroup!=null);
     }
+    /** Only the exact retired Contacts owner may confirm a previously
+     * entered display release. It grants no replay and no business admission. */
+    private boolean contactsReleasedRetainedReady(){
+        final ContactsReadOnlyGroup original=contactsReadOnlyGroup;
+        return !config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                &&config.retainedCleanupTokenSha256!=null&&config.publicOwnGroupScope!=null&&config.profileTarget!=null
+                &&contactsReadOnlyPlan!=null&&profileOwnedTask==null&&original!=null&&original.display==displayId
+                &&original.plan.sha256.equals(contactsReadOnlyPlan.sha256)&&original.plan.selected.same(config.profileTarget)
+                &&original.releasedRetainedReady()&&profileDisplayReleaseAttempted
+                &&publicAdmissionRetired.get()&&closing.get()&&!serve&&!createInFlight&&!effectInFlight
+                &&cleanupDone.getCount()==0&&retainedWatchdogHoldPublished
+                &&publicSurfaceRetirement.originalDetachCompleted()&&profileCustody.unknownRetained()
+                &&virtual!=null&&virtual==publicCreateReturnedHandle
+                &&publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity();
+    }
     /** A distinct retired-state endpoint. It never sets serve, clears closing,
      * reopens the business socket, resets expiry, or prints another old terminal. */
     private void startRetainedCleanupServer(){
-        // The original postlaunch gate is unchanged. Only the separate General
-        // no-effect branch may observe an already absent or never-returned VD.
-        if(!generalUnlaunchedRetainedReady()&&!generalRetiredOwnerReady()){
+        // The original postlaunch gate is unchanged. Separate cleanup-only
+        // owners may confirm absence without repeating an earlier VD release.
+        if(!generalUnlaunchedRetainedReady()&&!generalRetiredOwnerReady()&&!contactsReleasedRetainedReady()){
         if(config.retainedCleanupTokenSha256==null||config.publicOwnGroupScope==null||config.profileTarget==null
                 ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
                 ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||(profileDisplayReleaseAttempted&&!config.generalAppLease)
@@ -3579,11 +3594,14 @@ public final class BackgroundDisplayBroker {
                         ||original==null||!original.plan.sha256.equals(contactsReadOnlyPlan.sha256)
                         ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
                         ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||!profileCustody.unknownRetained()
-                        ||!publicSurfaceRetirement.originalDetachCompleted()||profileDisplayReleaseAttempted
+                        ||!publicSurfaceRetirement.originalDetachCompleted()
+                        ||profileDisplayReleaseAttempted&&!contactsReleasedRetainedReady()
                         ||exact==null||exact!=publicCreateReturnedHandle||publicOwnGroupFramework==null
                         ||!publicOwnGroupFramework.hasFrozenIdentity()||SystemClock.elapsedRealtime()>=deadline)
                     throw new IOException("CONTACTS_RETAINED_ORIGINAL_CUSTODY_UNAVAILABLE");
-                return original.cleanupRetained(config,request,retainedContactsDisplayHandle(original,exact,deadline));
+                ContactsReadOnlyGroup.RetiredDisplay handle=retainedContactsDisplayHandle(original,exact,deadline);
+                return profileDisplayReleaseAttempted?original.confirmRetainedReleased(config,request,handle):
+                        original.cleanupRetained(config,request,handle);
             }
         }finally{retainedReadDeadline.remove();}
     }
