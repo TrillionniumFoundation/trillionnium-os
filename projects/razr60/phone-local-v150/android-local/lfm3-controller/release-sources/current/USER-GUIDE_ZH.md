@@ -2,6 +2,12 @@
 
 本说明对应 586 源码与原证书签名的手机版本。完整 HOST 资格、签名和从实际 585 的保留数据升级均已通过；本版真机业务验收正在进行。安装后的完整包身份、模型与配置及用户数据保留已由[实际安装原件](INSTALLATION586-FACTS.json)核实。历史的 579 Calculator、Notally 和 582 Notes 结果保留各自版本，不冒充 586 通过。
 
+## 本版当前实测边界
+
+当前已收录 **586 携程 1 例业务失败、0 个完整业务 PASS**：两轮 Qwen 后实际点击航班入口一次，结构化查询字段正确；日历前的最终读取因 `GENERAL_APP_CHILD_UNAVAILABLE` 停止，日期点击未派发、查询未提交，内部清理与自身外层释放已完成。早一轮 Notes 创建在外部 HOST 锁前拒绝，Phone 创建 0、Start 0；后续独立 Notes 的原业务终态已确认：1 次 Qwen 请求、5 个接受的工具输入，完成创建、标题与正文填写、返回列表和唯一条目重开后的精确读回。内部 App 资源已释放，但只读诊断时原模型 worker 仍存活，模型槽与外层释放未闭合；NPU warm worker 退出链正在诊断和准备修复，完整 PASS 仍为 0。其他业务、首页收敛和 32 请求匹配比较仍分别待验；582 的四个完整案例仍为 **3 项笔记 + 1 项计算器、2 个 App**，不迁移版本。
+
+日历最终读取拒绝时，原流程没有补点、重发日期或提交查询。后续同版 HOST metadata 修订不改变手机 APK；任务停止与资源清理结果按原回执分别查看，见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。
+
 ## 打开正确的 App
 
 使用包名 org.trillionnium.hepta.local 对应的 Hepta 原生 launcher，进入 MainActivity。旧实验包不是当前入口。手机用户可以正常从原生页面操作；自动验收使用独立 BackgroundControlActivity 控制页，所有目标 App 输入都应留在其拥有的后台显示和工作资料实例中。

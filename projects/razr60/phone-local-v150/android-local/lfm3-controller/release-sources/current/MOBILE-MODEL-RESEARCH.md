@@ -1,5 +1,7 @@
 # razr 手机端模型与后台执行：技术选择
 
+当前实际安装为 **586**；已记录一例携程端到端失败，结构化字段正确，但日历前最终读取拒绝，不能直接归因为模型或 NPU 失败。后续同版 Notes 的原业务终态已核实 1 次 Qwen 请求、5 个接受的工具输入，以及保存、列表、唯一重开后的标题与正文精确读回；业务目标与工具工作流均为 true。内部资源已释放，但限定只读诊断时原模型 worker 仍存活，整体仍为 CLEANUP_UNKNOWN，完整 PASS 为 0。native 已写 CLOSE 与 SDK 收尾返回 0 的原回执，不能替代进程退出证明或据此定位底层根因；NPU warm worker 退出链正在诊断和准备修复，不作模型质量或性能结论。当前没有新的匹配性能比较结论。582 的成绩为四个完整案例、两个 App；原 Qwen 三请求与 Mini5 笔记测量保留各自输入和计时边界。以下开篇 584 摘要及第 14 节 585 状态均为历史记录，未改写其原件。
+
 研究日期：2026-12-22（America/New_York）。584 已正常安装，后台控制器已绑定实际安装身份并发布。Qwen3.5-4B Q4_0 / NPU / 8192 / 4 的配置与完整权重，以及偏好、无障碍、历史和归档保全通过；安装时主屏、外屏及业务输入均为 0。**本次归档尚未收录 584 完整业务或匹配比较成绩；582 的 3 个完整业务案例继续保留原执行版本。** 既有582的三请求测量见第12节，历史不同输入的TPS不合并排名。
 
 正常安装与实际控制器发布已完成，摘要见 [PHONE-INSTALLATION584.json](PHONE-INSTALLATION584.json)。本次归档尚未收录匹配比较成绩；四类输入共32请求的合同见 [BENCHMARK584.md](BENCHMARK584.md)。
@@ -357,3 +359,11 @@ MiniCPM5 的固定 worker 基于 MobiInfer-Android v0.5.11 的 host/DSP 对；�
 ## 14. 585 发布范围
 
 585 已完成正常安装，模型与 native73 沿实际 584 保留；本轮没有更换后端、下载模型或新增模型 benchmark 成绩。首页有限重采、商品错误说明和 HOST consumer 接线都不能记作新的模型推理质量成绩。584 的 32 请求匹配比较合同和私有 corpus 保留，公开包继续只带合成样例。新 585 业务以本版原件另列，不继承 582 的四个 PASS。
+
+## 15. 586 携程失败的模型证据边界与维护
+
+本次任务记录两轮 Qwen 和一次实际航班入口点击；日期点击未派发、查询未提交，`GENERAL_APP_CHILD_UNAVAILABLE` 出现在日历最终读取。原任务/资源收尾报告模型退出码 0、broker 退出码 0，内部与自身外层清理完成。当前 capture 只有第一轮完整 App/native 回执，没有第二轮与整段 worker 退出的完整 native 原件，因此不把“两轮”写成两份独立性能测量，也不新增跨模型速度结论。详情见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。
+
+本方独立的 585 构建杂物清理已完成：3 个旧未对齐 APK 与两棵 loose classes 内的 4,921 个类文件，共 **4,924 个普通文件**删除，0 保留、0 再出现，当前依赖末检通过。目录、源码、正式 JAR/aligned APK、模型、当前运行库与工具链保留。逻辑大小 273,576,925 B、原分配量 285,614,080 B；同期文件系统可用量净增 163,418,112 B，受并行写入影响，不等同删除量。此批单列，不加入 [HOST-CLEANUP586.json](HOST-CLEANUP586.json) 的另一接续累计口径，Phone 操作为 0。执行原件 1,380 B / 60422e98e4caa8acfbd9f051bd27882f52d4b9cde58642f8c69c47c898a5e3a6；ledger 1,947,312 B / 823913e5c0a61882dd56f028e8f11dba0f1bcac24c15d486c99fe373dea273dc。手机 43 叶模型退役不在此批。
+
+Qualcomm 2026-09-10 的[下一代 Hexagon NPU 架构说明](https://www.qualcomm.com/news/onq/2026/09/hexagon-npu-agentic-ai-architecture)讨论 Element Accelerator、更大的共享内存、INT2/FP8 与从 flash 读取大 MoE 权重的路线；这些下一代能力不能写成本机 SM8750 已有能力。[GenieX v0.14.0 发布记录](https://github.com/qualcomm/GenieX/releases/tag/v0.14.0)与当前实际使用的 0.13 分开；发布说明中的 SA8797P 四 NSP 目标也不等同 SM8750。本轮没有据这些资料更换后端。

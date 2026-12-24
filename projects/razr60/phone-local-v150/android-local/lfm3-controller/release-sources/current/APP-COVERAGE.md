@@ -2,6 +2,12 @@
 
 当前安装为 586。控制器及普通 UI 已完成实际发布；当前版本的模型比较、业务和清理分别记账，见 [STATUS.json](STATUS.json)、[INSTALLATION586-FACTS.json](INSTALLATION586-FACTS.json) 和 [HOST-CONTROLLER586.json](HOST-CONTROLLER586.json)。53 个业务 App 与 8 个辅助包是范围，不是通过数。下文完整保留旧版本的事实及失败，不转记为 586 成绩。
 
+## 586 已收录业务
+
+当前已收录 **586 携程 1 例业务失败、0 个完整业务 PASS**：两轮 Qwen 后实际点击航班入口一次，结构化查询字段正确；日历前的最终读取因 `GENERAL_APP_CHILD_UNAVAILABLE` 停止，日期点击未派发、查询未提交，内部清理与自身外层释放已完成。早一轮 Notes 创建在外部 HOST 锁前拒绝，Phone 创建 0、Start 0；后续独立 Notes 的原业务终态已确认：1 次 Qwen 请求、5 个接受的工具输入，完成创建、标题与正文填写、返回列表和唯一条目重开后的精确读回。内部 App 资源已释放，但只读诊断时原模型 worker 仍存活，模型槽与外层释放未闭合；NPU warm worker 退出链正在诊断和准备修复，完整 PASS 仍为 0。其他业务、首页收敛和 32 请求匹配比较仍分别待验；582 的四个完整案例仍为 **3 项笔记 + 1 项计算器、2 个 App**，不迁移版本。
+
+这一次携程失败及其清理不增加通过 App 数，也不等同所有 App 失败。后继同版 HOST 控制器发布保持 APK 字节不变，详见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。
+
 ## 585 阶段原记录
 
 

@@ -2,6 +2,30 @@
 
 当前安装为 586。控制器及普通 UI 已完成实际发布；当前版本的模型比较、业务和清理分别记账，见 [STATUS.json](STATUS.json)、[INSTALLATION586-FACTS.json](INSTALLATION586-FACTS.json) 和 [HOST-CONTROLLER586.json](HOST-CONTROLLER586.json)。53 个业务 App 与 8 个辅助包是范围，不是通过数。下文完整保留旧版本的事实及失败，不转记为 586 成绩。
 
+## 586 实际携程失败、Notes 业务核验与退出状态
+
+此前锁前拒绝的创建记录保持。后继任务通过创建并由普通 UI 一次 Start 进入本机执行，两轮 Qwen 后实际点击航班入口一次。结构化查询为北京→上海、2027-01-20、1 位成人、单程经济舱，字段与原任务一致。打开日历时，`final_input_read` 返回 `GENERAL_APP_CHILD_UNAVAILABLE`；该次最终读取约 400 ms；原 proof/local deadline 尚余约 8,072 ms，但从原 began 起计算的 2,500 ms freshness 窗口仅余约 2,100 ms。两种期限分别记录：前者不是可用于重新读取的有效预算，不能据此延长原新鲜度窗口或推断重读已获准入。日期点击 `dispatch_attempted=false`、日历 `input_attempts=0`，查询未提交，业务目标未完成。主屏与外屏输入均为 0。
+
+原任务及资源终态报告模型清理已知、退出码 0、broker 退出码 0，并核定内部 live task 与 recents 已不存在；自身外层的独立 release 成功，`other_tasks_modified=false`。这些清理结果不把失败业务改记 PASS，也不据此归因底层 AX 失败。当前 capture 只保存了第一轮完整 App/native 回执；第二轮与整段 worker 退出的完整 native 回执没有进入这份采集索引，退出事实在此引用原任务/资源的清理报告，不宣称已逐轮独立重读全部 native 原件。
+
+脱敏原件引用：任务终态 38,888 B / f83b0547ab1c42444506c29b78f1b50dca93f19d8d791bc8eadbf8abb2d3bc4b；资源终态 5,916 B / 606d8229186c289d96c5d0cacb5f5f9414aa2f119e69871abaff27a6d98cfc67；日历终态 2,989 B / 46e8be43fcbe579c1cfb10c3d67c078d246c20a22ffcce695d732929d6a078b5；最终输入读取 24,434 B / dfbfac6129cf0e81139f094b32a947a790652a5b4c60d4e6c6f181c49eb09be9；自身外层释放 5,318 B / 0d566e76cfe698d8c93b151749194cee7a2b44d002e7eb8ef1aa9ed6b1f7e0db。公开材料不含原始 AX、任务标识或设备身份。
+
+之后早一轮 Notes 创建在另一任务占用的 HOST 锁前被拒绝，Phone 创建 0、Start 0，未产生业务结果；该准备拒绝保留为独立历史。
+
+再后的一轮 Notes 使用已发布的同版 Mini73 HOST 修订，实际创建外层并由普通 UI 执行一次 Start。后续只读补取的原 General 终态及资源记录均确认业务目标已完成：`goal_verified=true`、`tool_workflow_complete=true`，1 次 Qwen 请求、5 个接受的工具输入，创建、填写标题、填写正文、离开到列表、按唯一标题重开全部成立；fresh AX 对标题和正文的逐字读回也成立。内部 display/profile 已释放，broker 退出码 0、EOF 已见且没有输出溢出。业务流程已核实，不能再用早期 active-only 投影的 goal=false 将它记作业务失败。
+
+整体退出仍未闭合，**本例不计完整 PASS**。两次有限 Stop 后活动日志仍为同一份原字节；之后的限定只读诊断确认原模型 worker 仍存活，4 个线程、状态 S，观察到 futex 等待。native 原收尾回执记录 1 个请求完成、CLOSE 已处理、SDK destroy/deinit 返回 0；这些字段不等于操作系统进程已退出，也不足以解释具体阻塞根因。原 10 分钟任务期限及 900 秒外层期限均已届满，未达到空闲门，外层尚未正式 release。NPU warm worker 的退出链正在 HOST 诊断和准备修复，尚未作为新生产修复安装或验收。
+
+早期 capture 明确延后读取完整任务详情，后来已通过独立只读诊断取得原件。原活动日志 13,477 B / f9ae95e8aac69bb60cbdb0a26cff2fbbb222000d102161af3a40b2f2bd69352c 只描述清理未确认；不能把 deferred 采集写成原回执缺失。原 General 业务终态为 216,623 B / fb7d01cd44a8b981b5dbd61a989e1177a1f74a85977d6c23e83d7b5ec099f872，资源终态为 5,410 B / 4ae4dac2f9e2c303fd6cc44b941ea8256aece454332bdf152441c69a3670df92。native 收尾回执为 854 B / 92aa2da3beec1290a6e51ed169e666ab631024e70028001141a06ec5a085a1fa，App session 回执为 2,776 B / 91a4c413402cf2a81ac01dad8f1f4fe23c91620ccfadda582d9aceae7021e294；后者保留真实 Process 退出未确认。最后一轮有限 Stop 的完整 stdout 为 117,707 B / a4261eafb9218374b033f257fba17b3fb976d7648689c63b19fe7e82cfb2ac2b，随后 capture 为 117,510 B / fdd7bb0a6602c1665b147e393890b5d9d3a3215ec843064fdcde2dd9c7893e64；命令退出码 0 不等于模型进程退出或完整验收通过。
+
+另一个同版 C586 的 Mini 当前 73 成员 metadata 与精确读取容量修订已实际发布，APK 未变；它与已收录的原控制器发布并列保留。该新修订没有执行下述携程任务，也不增加业务 PASS。其发布回执为 1,545 B / ed4fc79776d1358c852c890d4f47da082fed60ac0e828e60168d6d4e01716062，BINDING 为 879,201 B / 88b65ff9601b98dba3966a5f5b1e21a9b920f2fdf7daaeafd5f5b29021a73831。
+
+585 revision 2 的控制器曾真实发布，原回执为 1,546 B / 1cb2e41c2e82f45b4915afe3d62698ca2d4737f515caa70eb4b51a9eb3e3f3b7；其新创建随后在外部正常升级 586 持有的 HOST 锁前拒绝，Phone 创建 0、Start 0。该结果与下文 revision 1 的容量拒绝分别保留，不因后继升级改写为 585 业务通过。
+
+## 独立 585 构建杂物清理
+
+本方独立的 585 构建杂物清理已完成：3 个旧未对齐 APK 与两棵 loose classes 内的 4,921 个类文件，共 **4,924 个普通文件**删除，0 保留、0 再出现，当前依赖末检通过。目录、源码、正式 JAR/aligned APK、模型、当前运行库与工具链保留。逻辑大小 273,576,925 B、原分配量 285,614,080 B；同期文件系统可用量净增 163,418,112 B，受并行写入影响，不等同删除量。此批单列，不加入 [HOST-CLEANUP586.json](HOST-CLEANUP586.json) 的另一接续累计口径，Phone 操作为 0。执行原件 1,380 B / 60422e98e4caa8acfbd9f051bd27882f52d4b9cde58642f8c69c47c898a5e3a6；ledger 1,947,312 B / 823913e5c0a61882dd56f028e8f11dba0f1bcac24c15d486c99fe373dea273dc。手机 43 叶模型退役不在此批。
+
 ## 585 阶段原记录
 
 

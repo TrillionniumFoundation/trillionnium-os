@@ -14,9 +14,13 @@
 | 历史手机业务 | 579 Note / Calculator 及后续 582 Notes Qwen / Mini 分版本保留；Product 数据错误、Ctrip 认证停止及 DeviceShield 观测拒绝保持失败 |
 | 586 实际安装 | 原证书签名包从实际 585 升级通过；安装后完整 APK 身份、模型/配置与用户数据保留均核实 |
 | 本版 Phone 业务 / 32 请求基准 | 正在验收，未把安装或 HOST 资格计为业务通过 |
+| 586 携程已收录业务 | 1 例失败、0 个完整 PASS；两轮模型、一次航班入口点击，日历最终读取拒绝；日期输入 0、查询未提交，内部与自身外层清理完成 |
+| 586 Notes 原业务与退出 | 1 次 Qwen 请求、5 个接受的工具输入，保存/列表/唯一重开精确读回和业务目标已核实；内部 App 资源已释放，原模型 worker 在只读诊断时仍活，整体退出未闭合，不计完整 PASS |
 | 主屏体验与独立运行 | 没有本版 jank、热、主屏人工并行操作或拔 USB 现场结论；零物理输入不等于零资源影响 |
 
 详细小件见 HOST-VALIDATION.json、SIGNING586-FACTS.json、HISTORICAL-BUSINESS-SUMMARY.json 和 tests/README.md。公开 tests 只含既有测试源；私有 raw fixture、账号/AX/截图、benchmark corpus 和 gold 不分发。本轮没有再次执行业务 HOST 测试，也没有把失败旧记录改写成成功。
+
+该携程结果使用原已发布 C586；后来新增的 Mini73 HOST metadata/容量修订另有发布原件，APK 未变。早一轮 Notes 创建被外部 HOST 锁拒绝，未进入 Phone；随后独立 Notes 已实际 Start 一次；后续补取的原 General/资源终态确认 1 次模型请求、5 个工具输入及完整保存、列表重开精确读回，goal/tool 均为 true。原 active-only 投影不覆盖该业务事实。内部资源已释放，但两次有限 Stop 后仍为 CLEANUP_UNKNOWN，限定只读诊断确认原模型 worker 仍存活，外层尚未正式释放。原 App/native 回执已取得，NPU warm worker 退出链正在诊断和准备修复，当前不计完整 PASS。完整失败阶段、清理边界与引用见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。本方 4,924 叶 HOST 清理在 [STATUS.json](STATUS.json) 单列，不加入另一接续的累计清理数。
 
 ## 保留的原发布记录（历史版本，不代表 586）
 
