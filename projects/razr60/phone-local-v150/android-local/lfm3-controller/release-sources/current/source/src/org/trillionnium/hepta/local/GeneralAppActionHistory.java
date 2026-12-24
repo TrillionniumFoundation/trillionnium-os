@@ -127,13 +127,9 @@ final class GeneralAppActionHistory {
     /** Bind returned history to both the model's original view and the fresh
      * dispatch view. This consumes evidence only; it cannot authorize input. */
     private static boolean requireInputObservationBinding(JSONObject source,ActionDecision action,JSONObject returned)throws Exception{
-        boolean typedHome=GeneralAppProductHomeContinuity.MODE.equals(returned.optString("target_continuity"));
-        if(typedHome){
-            need(action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child&&"click".equals(action.action));
-            GeneralAppProductHomeContinuity.requireReturned(source,returned);
-        }
-        String continuity=typedHome?GeneralAppProductHomeContinuity.MODE:"same_live_ax_identity_and_subtree";
-        boolean dynamic=typedHome||"same_live_ax_identity_and_subtree".equals(returned.optString("target_continuity"));
+        boolean productHome=ProductHomeControlContinuity.CONTINUITY.equals(returned.optString("target_continuity"));
+        if(productHome)ProductHomeControlContinuity.requireReturned(source,action,returned);
+        boolean dynamic=productHome||"same_live_ax_identity_and_subtree".equals(returned.optString("target_continuity"));
         if(!dynamic){
             need(source.getString("graph_sha256").equals(returned.getString("graph_sha256")));return false;
         }
@@ -152,7 +148,8 @@ final class GeneralAppActionHistory {
         need("hepta.general-app-final-input-read.v1".equals(finalRead.getString("schema"))
                 &&Boolean.TRUE.equals(finalRead.get("complete"))
                 &&Boolean.FALSE.equals(finalRead.get("complete_graph_equality_required"))
-                &&continuity.equals(finalRead.getString("target_continuity"))
+                &&(productHome?ProductHomeControlContinuity.CONTINUITY:"same_live_ax_identity_and_subtree")
+                        .equals(finalRead.getString("target_continuity"))
                 &&returned.getString("graph_sha256").equals(finalRead.getString("expected_graph_sha256"))
                 &&source.getString("window_set_sha256").equals(finalRead.getString("expected_window_set_sha256"))
                 &&source.getString("window_set_sha256").equals(finalRead.getString("window_set_sha256"))

@@ -1,0 +1,39 @@
+{
+  "admission_reference": {
+    "bytes": 3374,
+    "sha256": "1f73c23e20abbda50de770790bd2252df3669a5643cb4e2860eb2a8f3d150694"
+  },
+  "baseline_upstream_commit": "b43cab0818e76515766c2df6ecce8fad8624301a",
+  "builder": {
+    "bytes": 19176,
+    "relative": "producer/REBUILD_ARM_R3.py",
+    "sha256": "29bd58198ef929b5701f9170062f49c2726be0eb564e39e3ebe1c571375c9a61"
+  },
+  "complete_consumed_inputs_reference": {
+    "bytes": 348632,
+    "sha256": "d554e0e777278479dd45898136cbb947ce2cfb47102eb6db7f7d82774fbaee1b"
+  },
+  "device_execution_performed": false,
+  "generated_header": {
+    "bytes": 1166,
+    "relative": "generated/runtime-pins.h",
+    "sha256": "4ac697d0317ef90d84d77caba28a2bd2d7ac3d6dd29135a2689dcdb69270171a"
+  },
+  "model_weights_included": false,
+  "original_arm_report_failure_preserved": true,
+  "schema": "hepta.mobi0510.failclosed-source-capsule.v1",
+  "scope": "Exact source and generated header for the already qualified two-member Mini4.7 native replacement; no build or inference executed by this capsule.",
+  "separate_postcheck_reference": {
+    "bytes": 3177,
+    "sha256": "138d6897175beb82f89808c27763ab34fa372ac3eceed49283b5ceb27f078904"
+  },
+  "source_after": {
+    "bytes": 51186,
+    "sha256": "efc8acab118b0474111019604420f18f2f220e621dec35d8cc9f3ae18d91f44c"
+  },
+  "source_before": {
+    "bytes": 50757,
+    "sha256": "e5f6d40a49a755adc993b6262d2f186fad45d80496913c9c2358bd517f7a82c5"
+  },
+  "source_file": "common/sampling.cpp"
+}

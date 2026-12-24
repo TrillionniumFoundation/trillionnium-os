@@ -279,6 +279,36 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         return new MobiNoteModelBinding(value,task);
     }
 
+    /** Exact prepared delegate identity, never recreated from a serialized receipt. */
+    final class Mini5NoteModelBinding {
+        private final Binding original;
+        private final CurrentTask originalTask;
+        private Mini5NoteModelBinding(Binding original,CurrentTask task){this.original=original;originalTask=task;}
+        Mini5MoeInferenceAdapter requireCurrent(CurrentTask task,LocalRuntimeConfig config)throws Exception{
+            synchronized(RuntimeInferenceAdapter.this){
+                Binding value=current();
+                if(value!=original||task!=originalTask||!value.taskId.equals(task.taskId)
+                        ||value.runtime.configuration()!=config||!GeneralAppMini5NoteProposal.configured(config)
+                        ||!(value.delegate instanceof Mini5MoeInferenceAdapter))
+                    throw new IllegalStateException("Mini note runtime binding changed");
+                Mini5MoeInferenceAdapter delegate=(Mini5MoeInferenceAdapter)value.delegate;
+                delegate.requireNoteTask(task);return delegate;
+            }
+        }
+        Handle generate(CurrentTask task,LocalRuntimeConfig config,String prompt,String system,CurrentObservation observation,
+                DecisionGrammar grammar,int maximum,long timeout,Mini5MoeInferenceAdapter.NoteCallback callback)throws Exception{
+            return requireCurrent(task,config).generateNoteBound(task,prompt,system,observation,grammar,maximum,timeout,callback);
+        }
+    }
+    synchronized Mini5NoteModelBinding bindMini5NoteModel(CurrentTask task,LocalRuntimeConfig config)throws Exception{
+        Binding value=current();
+        if(task==null||!value.taskId.equals(task.taskId)||value.runtime.configuration()!=config
+                ||!GeneralAppMini5NoteProposal.configured(config)||!(value.delegate instanceof Mini5MoeInferenceAdapter))
+            throw new IllegalStateException("original prepared Mini note task required");
+        ((Mini5MoeInferenceAdapter)value.delegate).requireNoteTask(task);
+        return new Mini5NoteModelBinding(value,task);
+    }
+
     @Override public Handle prepareTask(CurrentTask task,long deadline,PreparationCallback callback){
         Binding value=current();
         if(task==null||!value.taskId.equals(task.taskId)||!(value.runtime.configuration().profile.mobi047()||value.runtime.configuration().profile.mini5Moe()||value.runtime.configuration().profile.qwen4CompactV2()||value.runtime.configuration().profile.litert021())

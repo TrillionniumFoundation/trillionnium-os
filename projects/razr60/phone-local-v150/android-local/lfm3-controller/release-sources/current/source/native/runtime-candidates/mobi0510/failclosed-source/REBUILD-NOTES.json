@@ -1,0 +1,30 @@
+{
+  "external_inputs_required": "The complete original consumed-input and derived-link-input manifests are identified by SOURCE.json and the private release evidence. Compiler, upstream/vendor source cohorts and unchanged dependencies must match their pins; this directory alone is not a self-contained compiler or SDK.",
+  "generated_header": "The retained runtime-pins.h was generated for the precise native dependency closure of the qualified build; it is not replaced with a guessed header.",
+  "modification": "For a nonempty grammar, failure to construct its sampler frees the untransferred chain and throws before sampling. The intentional empty-grammar API is unchanged.",
+  "original_execution": {
+    "compile_link_commands_succeeded": 72,
+    "device_runtime_verified": false,
+    "new_compilation_in_this_capsule": false,
+    "original_post_link_summary_passed": false,
+    "separate_postcheck_passed": true
+  },
+  "output_members": {
+    "lib/arm64-v8a/libhepta_mobi0510_runner.so": {
+      "bytes": 1520472,
+      "sha256": "7748369fa2879d6e8f7caa5ed531ca23ae686794584a0f1b548e788102d161a1"
+    },
+    "lib/arm64-v8a/libm510a-common.so": {
+      "bytes": 3910224,
+      "sha256": "50bd60b649b2ed03c5539460b54870657604904f96a4580c082f08381b503145"
+    }
+  },
+  "schema": "hepta.mobi0510.failclosed-rebuild-notes.v1",
+  "scope": "Retained original rebuild recipe and exact modified source. The recipe names historical HOST locations; it is evidence of the qualified build and must be explicitly relocated with exact pinned external inputs before reuse.",
+  "upstream": {
+    "changed_path": "common/sampling.cpp",
+    "commit": "b43cab0818e76515766c2df6ecce8fad8624301a",
+    "license": "Retain the upstream license and original third-party notices. No model weights or additional commercial license grant is supplied.",
+    "repository": "https://github.com/ggml-org/llama.cpp"
+  }
+}

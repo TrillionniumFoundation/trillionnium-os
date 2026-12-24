@@ -86,7 +86,7 @@ final class ProductSearchWorkflow {
 
 
     enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
-    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY}
     static final class Choice {
         final Role role;final String node,label;
         Choice(Role role,String node,String label){
@@ -159,7 +159,7 @@ final class ProductSearchWorkflow {
         void requireCurrent()throws Exception{workflow.requireStep(this);}
         synchronized void requireEntered()throws Exception{requireCurrent();need(entered&&!returned,"CHILD_NOT_IN_FLIGHT");}
         long homePreparationDeadline(long proposed)throws Exception{
-            requireEntered();need("open_search".equals(role)&&"click".equals(action)&&source.phase==Phase.HOME,
+            requireEntered();need("open_search".equals(role)&&"click".equals(action)&&(source.phase==Phase.HOME||source.phase==Phase.RESULTS_ENTRY),
                     "HOME_PREPARATION_ROLE");
             long limit=Math.min(proposed,workflow.deadline);
             if(workflow.homeChange!=null)limit=Math.min(limit,workflow.homeChange.preparationDeadline);
@@ -336,11 +336,11 @@ final class ProductSearchWorkflow {
                     dispatch(initial,"back",back,null,"initial_scoped_back");
                     initial.close();initial=null;
                     // Only one accepted Back. The next complete capture must
-                    // independently offer HOME or EDITOR; no further navigation.
+                    // independently offer HOME, the exact existing-results search header, or EDITOR; no further Back.
                     initial=capture();
-                    need(initial.phase==Phase.HOME||initial.phase==Phase.EDITOR,"AFTER_INITIAL_BACK_HOME_OR_EDITOR_REQUIRED");
+                    need(initial.phase==Phase.HOME||initial.phase==Phase.EDITOR||initial.phase==Phase.RESULTS_ENTRY,"AFTER_INITIAL_BACK_HOME_OR_EDITOR_REQUIRED");
                 }
-                enteredHome=initial.phase==Phase.HOME;
+                enteredHome=initial.phase==Phase.HOME||initial.phase==Phase.RESULTS_ENTRY;
                 need(enteredHome||initial.phase==Phase.EDITOR,"INITIAL_HOME_OR_EDITOR_REQUIRED");
                 if(enteredHome){
                     try{dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");}
@@ -581,14 +581,11 @@ final class ProductSearchWorkflow {
                     &&value.has("product_initial_scoped_back")&&value.has("product_initial_scoped_back_final"),
                     "INITIAL_BACK_RETURN_SOURCE");
         }else{
-            boolean typedHome=GeneralAppProductHomeContinuity.MODE.equals(value.optString("target_continuity"));
-            if(typedHome){
-                need("open_search".equals(step.role)&&step.source.phase==Phase.HOME,"TYPED_HOME_RETURN_ROLE");
-                GeneralAppProductHomeContinuity.requireKind(value);
-                need(GeneralAppProductHomeContinuity.SCHEMA.equals(
-                        value.getJSONObject("product_home_entry_context").getString("schema")),"TYPED_HOME_RETURN_SCHEMA");
-            }
-            boolean dynamic=typedHome||"same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
+            boolean productHome=ProductHomeControlContinuity.CONTINUITY.equals(value.optString("target_continuity"));
+            if(productHome)need("open_search".equals(step.role)&&"click".equals(step.action)
+                    &&step.source.phase==Phase.HOME&&ProductHomeControlContinuity.CONTEXT.equals(
+                        value.getJSONObject("product_home_entry_context").getString("schema")),"HOME_CONTROL_RETURN_DOMAIN");
+            boolean dynamic=productHome||"same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
             need(step.source.graphSha.equals(value.getString(dynamic?"source_graph_sha256":"graph_sha256"))
                     &&step.node.equals(value.getString(dynamic?"proposed_node_id":"node_id")),"CHILD_RETURN_SOURCE");
         }

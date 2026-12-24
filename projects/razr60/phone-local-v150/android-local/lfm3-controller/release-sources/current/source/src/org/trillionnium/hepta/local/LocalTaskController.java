@@ -1707,9 +1707,11 @@ public final class LocalTaskController implements AutoCloseable {
                         ||current.windowId!=initial.windowId||current.rotation!=initial.rotation||!seen.add(current.id))throw new IllegalStateException("Notes editor readiness received a foreign, replaced-window or repeated frame");
                 NotesCreateWorkflow.Observation read=workflowObservation(current);reads.add(read);
                 completion.observed(read.frame);TaskCompletionGate.NotesPhase facts=completion.notesPhase(read.frame);
-                boolean domainValid=reopened?reopenGrant.domain(read):facts.domainValid&&facts.launchProved;
+                boolean identityDomainValid=reopened?reopenGrant.domain(read):facts.domainValid;
+                boolean domainValid=reopened?identityDomainValid:identityDomainValid&&facts.launchProved;
                 boolean currentBody=reopened?reopenGrant.body(read):facts.currentBody;
-                sample.put("validation_accepted",domainValid).put("current_body_matched",currentBody).put("domain_valid",domainValid);
+                sample.put("validation_accepted",domainValid).put("current_body_matched",currentBody).put("domain_valid",domainValid)
+                        .put("identity_domain_valid",identityDomainValid).put("launch_proved",facts.launchProved);
                 if(!domainValid)throw new IllegalStateException("Notes create or installed observation identity is unproved");
                 if(currentBody){bodyReady=true;break;}
                 allOpaque&=completion.notesOpaqueEditor(read.frame);

@@ -1,4 +1,55 @@
-# Hepta 557 build and acceptance boundary
+# Hepta 558 build and acceptance boundary
+
+## Current release: installed 558; business acceptance pending
+
+The complete 558 build used **1,865 owner source inputs, 532 production Java files and 2,402 application classes**, with no production class overlay. Its complete JAR is 7,074,857 bytes / `98ead42c7ebadd0d37c26e9e8d959ff3c956fd391f4ca4197d7b13a3a12d97a4`. The signed APK is 80,191,392 bytes / `185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5`.
+
+Source parent **555** and installed predecessor **557** are separate facts. The source parent was not installed on this device. Against the actual installed 557 source, 20 existing paths change, two Java files are added and two are removed. Against the 555 source parent, 12 files change with no additions or removals. The public projection contains 725 source/audit texts and all 532 Java files; six additional noncompiled public support texts explain why its public-text additions exceed the two new application Java files.
+
+The issued 558 HOST qualification passed and binds 12 saved result groups to the final JAR or explicit byte inheritance. Its receipt is 35,158 bytes / `37b870d13190041c2737310a596db51bf4f19d6038b3ea270dfa5e938a8ac5ef`. It does not claim to rerun the historical 37-group matrix or execute a phone business task. [Exact qualification projection](HOST-VALIDATION.json)
+
+| Current 558 evidence | Recorded result | Boundary |
+| --- | --- | --- |
+| Product v2 producer | 78 Java cases / 105 checks | Authored HOST fixture |
+| Product v2 paired reader | 45 cases / 46 checks | Original completed rows; earlier failures retained |
+| Product native pairing | 36 cases / 43 checks | Combined saved native rows, not new phone inference |
+| Original Product Java regressions | 103 / 123 home; 103 / 1,070 after-Back; 106 / 534 unclaimed; 54 / 99 carousel | Original behavior assertions |
+| Original Product readers | 38 / 41 and 83 / 81 | Separate layers, not added to unique business scenarios |
+| Flight, Calculator, Note/history and shared consumers | Exact saved references in HOST-VALIDATION.json | Current execution and inherited class domains remain distinct |
+| Moto bridge | Historical 33 / 1,103, 13 families / 112 identical classes | Not rerun as new 558 cases |
+| Contacts pre-lease check | 8 cases / 136 assertions; 91 production CodeSource classes; 7 compiled control-flow checks | Separate HOST review on the exact 558 JAR; no phone cleanup claim |
+
+The 558 Product v2 path avoids repeating already validated private A/C comparisons after the final read. It preserves the original live identity, once rules, 2.5-second freshness and 16-second workflow budget. This addresses the computation pattern observed in the failed 557 attempt; only a new 558 phone task can establish whether that business now completes. The 558 Contacts guard rejects the unsupported General lease domain before resource creation and points to the existing dedicated read-only path. It does not authorize account access or remove the broker's domain protection.
+
+## Independent public build reused without another compilation
+
+An existing independent 558 public build completed all eight original steps successfully: javac, D8, resource compile/link, zipalign, alignment, badging and permission inspection. Its 725 source texts produced all 2,402 classes and a complete JAR byte-identical to the owner JAR. Application/dependency DEX, resources and 92 runtime inputs, including 71 native members, are bound by the current locks.
+
+This projection reuses that real build and its original unchanged [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json), 4,125 bytes / `fd7fe2d30c32969ce16a0924f91317625e84fb62180bcaaf9c92a9af65036380`. The version-neutral build and source-verification scripts in this branch remain byte-identical to the previous public recipe. They were not run through a second compilation for this projection. [PUBLIC-REBUILD-REUSE.json](PUBLIC-REBUILD-REUSE.json) records the source, input, class, DEX, resource, identity and ZIP comparisons that support reuse.
+
+The public unsigned APK has 97 payload members; the canonical unsigned APK has 100. The three omitted members are private historical qualification JSON assets. All 96 common non-identity payloads match, while `assets/hepta-build-identity.json` intentionally describes the public source scope. The public APK is unsigned and is not the signed owner APK. The retained native counts of 58 / 2 replaced / 11 added in the original build receipt describe its older native lineage; the current 557-to-558 comparison retains all 71 native members without addition, removal or replacement.
+
+## Actual 557-to-558 normal installation
+
+The release owner independently verified the original normal-install job as exit 0, complete and durable. The original installation result is 42,466,726 bytes / `d940d1c1b093d8cefe73a0d07ccf028f974cf33feb75249299ee946ce40a31eb`. It records the actual signed 558 APK, preserved Qwen3.5-4B Q4_0 NPU / 8192 context / 4 threads, model files and user history/preferences/archives, and zero physical-display input.
+
+This is installation evidence. **No 558 Note, Flight or Product success is claimed at this cutoff.** The actual 558 controller and supervisor were subsequently published and validated on HOST; the 1,517-byte publication receipt is `57bb47c3d2dc2100758cf52d3c83fc2bef5dcb49eda32213eb15ae570dd0767f` and reports zero phone operations. Future phone acceptance is a separate event. Prior 557 and 556 timings, accepted actions and outcomes remain labeled with their own versions below.
+
+## Remaining user-facing checks
+
+Ordinary Hepta UI can start local planning and an on-device root broker; the HOST scripts used in acceptance do not supply each child action. Actual phone-start-without-HOST, unplugged-USB survival, reboot continuation, main-screen FPS and per-operator PMU measurements remain unverified.
+
+The saved 557 Flight page has no explicit guest/skip label. It contains an unlabelled toolbar button and scoped system Back capability, but no screenshot is bound to that last login observation. Its authentication stop is a failure to read flights, not proof that an account is unavoidable. A proposed single scoped Back and fresh query recheck is not part of the installed 558 source at this cutoff.
+
+The three recorded 557 Calculator, Calendar and Clock samples verify one field each; they do not establish full calculator/calendar/alarm workflows or coverage of all 53 catalogue entries. Qwen remains the primary profile on the strength of recorded tool coverage and versioned Note successes, not a controlled fastest-model result.
+
+---
+
+## Historical 557 and earlier records, preserved at the published cutoff
+
+The remainder retains the previously published evidence for 557 and earlier versions. References and timings in this section are historical; none is reassigned to version 558.
+
+### Hepta 557 build and acceptance boundary
 
 ## Actual complete 557 source build
 
@@ -40,7 +91,7 @@ The supplement result is 32,777 bytes / `431532101b1a6e329847254180116023df851b7
 
 ## Public rebuild
 
-The independent public 557 rebuild passed all eight original steps. All 2,388 application classes and the complete JAR, application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity matched. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) preserves the unchanged actual receipt. This is independent compilation, not aggregate release qualification, signing, installation or phone business acceptance.
+The independent public 557 rebuild passed all eight original steps. All 2,388 application classes and the complete JAR, application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity matched. [Historical public 557 build receipt](history/PUBLIC-BUILD-RESULT557.json) preserves the unchanged actual receipt. This is independent compilation, not aggregate release qualification, signing, installation or phone business acceptance.
 
 The unchanged public recipe must compare all application classes, application and dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity. Its output is unsigned and uses the original diagnostic build flags. Three historical private qualification JSON assets are deliberately excluded, and the public build identity describes the public input set. Whole-APK byte identity is not promised.
 

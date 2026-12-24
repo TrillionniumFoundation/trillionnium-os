@@ -51,8 +51,19 @@ final class GeneralAppVerifiedNote {
         need(generation.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"),"GENERATION");
         eq(ownerSha,owner,"owner_sha256");eq(ownerSha,terminal,"owner_sha256");eq(generation,terminal,"generation");
         eq(digest(owner,"intent_sha256"),terminal,"intent_sha256");
-        if(GeneralAppMini15NoteHistory.applies(owner))
-            return GeneralAppMini15NoteHistory.read(task,ownerUid,source,ownerBytes,terminalBytes);
+        if(GeneralAppMini15NoteHistory.applies(owner)){
+            // Choose an immutable proof domain; flags alone never prove a note or grant input.
+            Object typed=terminal.get("tool_workflow_complete");
+            for(String key:new String[]{"calculator_tool_workflow","product_search_tool_workflow","calendar_date_tool"})
+                nil(terminal,key);
+            if(Boolean.FALSE.equals(typed)){
+                nil(terminal,"notally_tool_workflow");
+                return GeneralAppMini15NoteHistory.read(task,ownerUid,source,ownerBytes,terminalBytes);
+            }
+            need(Boolean.TRUE.equals(typed)&&terminal.get("notally_tool_workflow") instanceof JSONObject,
+                    "MINI5_TYPED_OR_ORDINARY_PROOF_DOMAIN");
+            // Continue through every original typed-plan, five-child and independent-readback check.
+        }
         for(String key:new String[]{"goal_verified","tool_workflow_complete","cleanup_known","cancellation_worker_drained","visual_capture_drained"})yes(terminal,key);
         for(String key:new String[]{"model_reported_complete","external_model_used","cancellation_worker_failed"})no(terminal,key);
         nil(terminal,"error");number(terminal,"physical_input_count",0);number(terminal,"model_rounds",1);number(terminal,"action_attempts",5);

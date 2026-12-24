@@ -1,0 +1,104 @@
+{
+  "actual_installed_predecessor_version": 557,
+  "application_classes_exact_owner_match": true,
+  "application_dex": {
+    "bytes": 7606744,
+    "sha256": "2295acc6d722f04bbca1016c1213aa198a2a3f706a4b8bd79f0a5581b71f22bc"
+  },
+  "application_dex_equal": true,
+  "business_success_claimed": false,
+  "compiled_app_exact_owner_match": true,
+  "current557_to558_native_changes": {
+    "added": 0,
+    "removed": 0,
+    "replaced": 0,
+    "retained": 71
+  },
+  "dependency_dex_equal": true,
+  "expected_application_classes": {
+    "bytes": 429633,
+    "sha256": "8b3d59ad18d83185481e4d2bc5d61c195ce6d9a4a5efe2489fa25285711dfa56"
+  },
+  "expected_public_identity": {
+    "bytes": 110048,
+    "sha256": "c96a61dc195630c97edf2e70c496a4f12d7a2b58b3cca10bfd17a1d2a6997176"
+  },
+  "git_mutations": 0,
+  "input_closure": {
+    "binary_inputs_copied_by_projection": 0,
+    "compiler_libraries": 8,
+    "host_zipalign_libraries": {
+      "lib64/libc++.so": {
+        "bytes": 1058992,
+        "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
+      }
+    },
+    "runtime_members": 92,
+    "same_single_offline_bundle": true,
+    "tools": 5
+  },
+  "java_classes": 2402,
+  "java_sources": 532,
+  "model_executions": 0,
+  "native_member_count": 71,
+  "original_build_receipt_native_counts_scope": "Original older native lineage; unchanged 58/2/11 fields are not current 557-to-558 changes.",
+  "original_independent_public_build": {
+    "all_eight_steps_exit_zero": true,
+    "complete_jar": {
+      "bytes": 7074857,
+      "sha256": "98ead42c7ebadd0d37c26e9e8d959ff3c956fd391f4ca4197d7b13a3a12d97a4"
+    },
+    "original_job_complete_and_durable_confirmed": true,
+    "public_unsigned_apk": {
+      "bytes": 79955731,
+      "sha256": "274396e0fb9c42874c976cfefdc61a4dddb7531ae5dc2bdfd9e23f9cf43111a0"
+    },
+    "result": {
+      "bytes": 4125,
+      "sha256": "fd7fe2d30c32969ce16a0924f91317625e84fb62180bcaaf9c92a9af65036380"
+    }
+  },
+  "owner_source_parent_version": 555,
+  "owner_source_parent_was_installed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "public_recipe": {
+    "recompiled_by_this_projection": false,
+    "reuse_basis": "Existing complete public558 output equals canonical complete JAR; source, compiler inputs, DEX, resources, runtime and identity checked.",
+    "scripts": {
+      "build/build_public.py": {
+        "bytes": 13506,
+        "sha256": "6b13838eb0ac317ce051d5b88b5534d3a319190a43e19ed2e554c1f2e6362fd5"
+      },
+      "build/verify_public_source.py": {
+        "bytes": 4398,
+        "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
+      }
+    },
+    "unchanged_from_published_branch": true
+  },
+  "public_source_manifest": {
+    "bytes": 133054,
+    "sha256": "d40646662fbdc597db455b8a01077561db0c481423bae447b4bcb769c053605a"
+  },
+  "resources_equal": true,
+  "runtime_member_count": 92,
+  "schema": "hepta.public-build-reuse.v1",
+  "signer_invocations": 0,
+  "source_count": 725,
+  "version_code": 558,
+  "zip_comparison": {
+    "changed": [
+      "assets/hepta-build-identity.json"
+    ],
+    "common_equal_nonidentity_members": 96,
+    "excluded": [
+      "assets/litert021-qualification/case-01-initial.json",
+      "assets/litert021-qualification/case-02-after-clear.json",
+      "assets/litert021-qualification/case-03-rejected-completion.json"
+    ],
+    "owner_member_count": 100,
+    "public_member_count": 97,
+    "whole_apk_equal": false
+  }
+}

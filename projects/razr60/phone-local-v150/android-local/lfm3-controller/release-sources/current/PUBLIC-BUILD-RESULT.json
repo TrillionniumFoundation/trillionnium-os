@@ -1,8 +1,9 @@
 {
+  "added_native_member_count": 11,
   "application_dex_equal": true,
   "compiled_app": {
-    "bytes": 7035085,
-    "sha256": "0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57"
+    "bytes": 7074857,
+    "sha256": "98ead42c7ebadd0d37c26e9e8d959ff3c956fd391f4ca4197d7b13a3a12d97a4"
   },
   "dependency_dex_equal": true,
   "installed": false,
@@ -15,8 +16,10 @@
   "phone_operations": 0,
   "private_qualification_assets_included": false,
   "production_classes_equal": true,
-  "public_identity_sha256": "0c588db4b6a4aa5b60ad1524898cfabaf130bfdbf3a43b49b9fd2585276a7070",
-  "schema": "hepta.public-explicit-input.build.v1",
+  "public_identity_sha256": "c96a61dc195630c97edf2e70c496a4f12d7a2b58b3cca10bfd17a1d2a6997176",
+  "replaced_native_member_count": 2,
+  "retained_native_member_count": 58,
+  "schema": "hepta.public558.build.v1",
   "signed": false,
   "source_scope": {
     "apk_built": false,
@@ -26,18 +29,18 @@
     "phone_operations": 0,
     "schema": "hepta.public-source-verification.v1",
     "signed": false,
-    "source_count": 719,
+    "source_count": 725,
     "source_verified": true,
-    "version_code": 557
+    "version_code": 558
   },
   "steps": [
     {
       "exit_code": 0,
       "name": "javac",
-      "seconds": 12.544685032218695,
+      "seconds": 8.323807012289762,
       "stderr": {
-        "bytes": 359,
-        "sha256": "65c370833e6e7eb56ce4356dcdb3d22683b124ca173fc19bb526560e2e236efe"
+        "bytes": 328,
+        "sha256": "55e78594b9e16ef40a5097f2515d9d7a4624295d83749517cd2d44edd3170eb7"
       },
       "stdout": {
         "bytes": 0,
@@ -47,7 +50,7 @@
     {
       "exit_code": 0,
       "name": "d8",
-      "seconds": 14.748876958154142,
+      "seconds": 14.881482630036771,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -60,7 +63,7 @@
     {
       "exit_code": 0,
       "name": "aapt-compile",
-      "seconds": 0.02889301162213087,
+      "seconds": 0.01724454201757908,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -73,7 +76,7 @@
     {
       "exit_code": 0,
       "name": "aapt-link",
-      "seconds": 0.19324655178934336,
+      "seconds": 0.12815657816827297,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -86,7 +89,7 @@
     {
       "exit_code": 0,
       "name": "zipalign",
-      "seconds": 0.049364324659109116,
+      "seconds": 0.045015422627329826,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -99,7 +102,7 @@
     {
       "exit_code": 0,
       "name": "alignment",
-      "seconds": 0.00278572179377079,
+      "seconds": 0.003420429304242134,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -112,20 +115,20 @@
     {
       "exit_code": 0,
       "name": "badging",
-      "seconds": 0.004208886995911598,
+      "seconds": 0.006561038084328175,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 1673,
-        "sha256": "18b4b92d12375964d7aa850b5e9b3e7e17a32775401d0c6ed85034d276eb141c"
+        "sha256": "852ff6925e74bf006f588cd6f9d650d44edce5b098a9bc053dba07b8a1a33da2"
       }
     },
     {
       "exit_code": 0,
       "name": "permissions",
-      "seconds": 0.0031503308564424515,
+      "seconds": 0.0029619159176945686,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -137,7 +140,7 @@
     }
   ],
   "unsigned_apk": {
-    "bytes": 79939374,
-    "sha256": "f417e3febcc431767ddfda59c9b3eafc988af3ec91e91ad824489e99e160599a"
+    "bytes": 79955731,
+    "sha256": "274396e0fb9c42874c976cfefdc61a4dddb7531ae5dc2bdfd9e23f9cf43111a0"
   }
 }

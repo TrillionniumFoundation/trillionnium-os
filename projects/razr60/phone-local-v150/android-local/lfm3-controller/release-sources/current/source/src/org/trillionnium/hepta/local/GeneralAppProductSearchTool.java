@@ -151,8 +151,9 @@ final class GeneralAppProductSearchTool {
         }
         void requireDetailCompletion(GeneralAppProductDetail.Progress original,JSONObject terminal)throws Exception{
             requireCurrent();
-            need(entered&&original==run.productDetail&&original.matched()&&terminal==detailCompletion
-                    &&terminal!=null&&Boolean.TRUE.equals(terminal.opt("goal_verified"))
+            need(entered&&original==run.productDetail&&original.required()
+                    &&terminal==detailCompletion&&terminal!=null
+                    &&Boolean.TRUE.equals(terminal.opt("goal_verified"))
                     &&workflow.id.equals(terminal.optString("workflow_id")),"ORIGINAL_RETURNED_DETAIL_SEARCH_REQUIRED");
         }
         /** Only the entered original workflow may own a complete pending home read.
@@ -208,9 +209,8 @@ final class GeneralAppProductSearchTool {
                         .put("native_search_proposal",proposal.nativeProposal.evidence());
                 MobiMindPrivateFiles.writeNew(planFile,proof.toString().getBytes(StandardCharsets.UTF_8));
                 JSONObject result=workflow.execute(new RuntimeIO(this));
-                if(run.productDetail.matched()){
-                    detailCompletion=result;
-                    run.productDetail.searchReturned(this,result,SystemClock.elapsedRealtime());
+                if(run.productDetail.required()){
+                    detailCompletion=result;run.productDetail.searchReturned(this,result,SystemClock.elapsedRealtime());
                 }
                 return result;
             }finally{retired=true;}
@@ -285,9 +285,17 @@ final class GeneralAppProductSearchTool {
     private static final class RuntimeFrame extends ProductSearchWorkflow.Frame {
         final Grant grant;final GeneralAppObservation view;final JSONObject initialBackWindow;private boolean closed;
         RuntimeFrame(Grant grant,GeneralAppObservation view)throws Exception {
-            this(grant,view,ProductSearchFields.inspect(view.evidence.getJSONArray("nodes"),view.graph.window.id,
+            this(grant,view,runtimeFields(grant,view));
+        }
+        private static ProductSearchFields runtimeFields(Grant grant,GeneralAppObservation view)throws Exception{
+            ProductSearchFields fields=ProductSearchFields.inspect(view.evidence.getJSONArray("nodes"),view.graph.window.id,
                     Boolean.TRUE.equals(view.productResult.get("displayed_price_fact_verified"))
-                            ||Boolean.TRUE.equals(view.productResult.get("search_result_fact_verified"))));
+                            ||Boolean.TRUE.equals(view.productResult.get("search_result_fact_verified")));
+            if(grant.run.productDetail.required()&&!Boolean.TRUE.equals(view.productResult.get("this_task_submitted_query_verified"))){
+                ProductSearchFields prior=ProductSearchFields.existingResultsEntry(view.evidence.getJSONArray("nodes"),view.graph.window.id);
+                if(prior!=null)return prior;
+            }
+            return fields;
         }
         private RuntimeFrame(Grant grant,GeneralAppObservation view,ProductSearchFields fields)throws Exception {
             this(grant,view,fields,fields.phase==ProductSearchWorkflow.Phase.UNAVAILABLE
@@ -301,7 +309,8 @@ final class GeneralAppProductSearchTool {
         private RuntimeFrame(Grant grant,GeneralAppObservation view,ProductSearchFields fields,JSONObject initialBackWindow)throws Exception {
             super(grant.binding,view.id,view.graph.sha256,view.graph.window.set.sha256,view.graph.window.id,view.graph.window.task,
                     view.started,view.completed,fields.phase,fields.query,
-                    Boolean.TRUE.equals(view.productResult.get("verified"))&&(view.goalVerified||grant.run.productDetail.matched()),
+                    Boolean.TRUE.equals(view.productResult.get("verified"))&&view.goalVerified
+                            ||view.run.productDetail.required()&&Boolean.TRUE.equals(view.productResult.get("search_component_verified")),
                     Boolean.TRUE.equals(view.productResult.get("this_task_submitted_query_verified")),choices(grant,view,fields,initialBackWindow));
             this.grant=grant;this.view=view;this.initialBackWindow=initialBackWindow;
             need(view.run==grant.run&&view.graph.window.display==grant.binding.displayId,"FRAME_NOT_ORIGINAL_PRODUCT");
@@ -341,15 +350,37 @@ final class GeneralAppProductSearchTool {
         android.util.DisplayMetrics metrics=new android.util.DisplayMetrics();actual.getRealMetrics(metrics);
         JSONObject value=ProductSearchFields.initialBackWindow(graph.json(),graph.window.set.rows,graph.window.display,
                 graph.window.id,graph.window.task,metrics.widthPixels,metrics.heightPixels,actual.getRotation());
+        if(value==null&&grant.run.productDetail.required())
+            value=GeneralAppProductDetail.initialDetailBackWindow(graph.json(),graph.window.set.rows,graph.window.display,
+                    graph.window.id,graph.window.task,metrics.widthPixels,metrics.heightPixels,actual.getRotation());
         grant.requireCurrent();return value;
     }
     private static boolean sameBackWindow(JSONObject a,JSONObject b)throws Exception{
-        if(a==null||b==null)return false;
+        if(a==null||b==null||!a.getString("schema").equals(b.getString("schema")))return false;
+        if("hepta.product-initial-detail-back-window.v1".equals(a.getString("schema"))
+                &&!a.getJSONObject("detail_facts").toString().equals(b.getJSONObject("detail_facts").toString()))return false;
         for(String k:new String[]{"display_id","width","height","rotation","window_id","task_id_android"})
             if(a.getInt(k)!=b.getInt(k))return false;
         return a.getJSONArray("bounds").toString().equals(b.getJSONArray("bounds").toString());
     }
 
+    private static boolean initialBackDomain(String owner,JSONObject window){
+        if("hepta.product-initial-back-window.v1".equals(window.optString("schema")))
+            return Boolean.TRUE.equals(window.opt("complete_unlabelled_inset_window"));
+        ProductRequest request=ProductRequest.parse(owner,ProductSearchWorkflow.PACKAGE);
+        return request!=null&&request.detailRequired
+                &&"hepta.product-initial-detail-back-window.v1".equals(window.optString("schema"))
+                &&Boolean.TRUE.equals(window.opt("complete_native_detail_window"))
+                &&Boolean.FALSE.equals(window.opt("requested_product_match_claimed"))
+                &&window.opt("detail_facts") instanceof JSONObject;
+    }
+    static boolean initialDetailBackGraph(GeneralAppSession.Run run,JSONArray rows,int window)throws Exception{
+        if(run==null||run.productSearchGrant==null||!run.productDetail.required()||run.productDetail.active())return false;
+        Grant grant=run.productSearchGrant;
+        if(!grant.entered||grant.retired||run.actions!=0||!run.consumedAttempts.isEmpty())return false;
+        grant.requireCurrent();
+        return GeneralAppProductDetail.initialDetail(rows,window)!=null;
+    }
     /** Bounded diagnostic bytes only; cannot create a Grant, Child or input permit. */
     static JSONObject initialBackNodesEvidence(JSONArray nodes)throws Exception{
         need(nodes!=null,"INITIAL_BACK_FINAL_GRAPH_REQUIRED");
@@ -368,10 +399,9 @@ final class GeneralAppProductSearchTool {
         need(step.initialBack()&&step.ordinal==1&&priorClaims==0&&consumedAttempts==0
                 &&step.binding().maximumInputs>=ProductSearchWorkflow.MAX_INPUTS_WITH_INITIAL_BACK
                 &&step.source.graphSha.equals(preparedGraph)&&step.source.windowSetSha.equals(windowSet)
-                &&window!=null&&"hepta.product-initial-back-window.v1".equals(window.getString("schema"))
+                &&window!=null&&initialBackDomain(step.binding().owner,window)
                 &&window.getInt("display_id")==step.binding().displayId&&window.getInt("window_id")==step.source.windowId
                 &&window.getInt("task_id_android")==step.source.androidTaskId
-                &&Boolean.TRUE.equals(window.get("complete_unlabelled_inset_window"))
                 &&originalActionDeadline>step.source.completed
                 &&originalActionDeadline<=subject.getLong("original_workflow_deadline")
                 &&originalActionDeadline<=step.binding().workDeadline,"INITIAL_BACK_RECORD_BINDING_OR_BUDGET");
@@ -397,6 +427,9 @@ final class GeneralAppProductSearchTool {
         need(preparedGraph.equals(finalGraph),"INITIAL_BACK_RECORD_FINAL_GRAPH");
         JSONObject checked=ProductSearchFields.initialBackWindow(nodes,windows,window.getInt("display_id"),window.getInt("window_id"),
                 window.getInt("task_id_android"),window.getInt("width"),window.getInt("height"),window.getInt("rotation"));
+        if("hepta.product-initial-detail-back-window.v1".equals(window.getString("schema")))
+            checked=GeneralAppProductDetail.initialDetailBackWindow(nodes,windows,window.getInt("display_id"),window.getInt("window_id"),
+                    window.getInt("task_id_android"),window.getInt("width"),window.getInt("height"),window.getInt("rotation"));
         need(sameBackWindow(window,checked),"INITIAL_BACK_RECORD_FINAL_NODES");
         JSONObject data=initialBackNodesEvidence(nodes);
         return new JSONObject().put("schema","hepta.product-initial-scoped-back-final.v1")
@@ -514,13 +547,17 @@ final class GeneralAppProductSearchTool {
         if(!grant.entered||grant.retired)return null;
         grant.requireCurrent();
         ProductSearchFields fields=ProductSearchFields.inspect(rows,window,false);
-        return fields.phase==ProductSearchWorkflow.Phase.HOME?fields:null;
+        if(fields.phase==ProductSearchWorkflow.Phase.HOME)return fields;
+        return run.productDetail.required()?ProductSearchFields.existingResultsEntry(rows,window):null;
     }
     static void requireHomeChild(GeneralAppObservation source,ActionDecision action,String modelRun){
         need(action.toolChildOrigin instanceof Child,"HOME_ORIGINAL_CHILD_REQUIRED");
         Child child=(Child)action.toolChildOrigin;child.requireObservation(source,action,modelRun);
         need("open_search".equals(child.step.role)&&"click".equals(action.action)
-                &&child.frame.phase==ProductSearchWorkflow.Phase.HOME,"HOME_OPEN_CHILD_ONLY");
+                &&(child.frame.phase==ProductSearchWorkflow.Phase.HOME
+                    ||child.frame.phase==ProductSearchWorkflow.Phase.RESULTS_ENTRY&&source.run.productDetail.required()
+                        &&source.evidence.optJSONObject("product_home_entry")!=null
+                        &&"hepta.product-existing-results-entry.v1".equals(source.evidence.optJSONObject("product_home_entry").optString("schema"))),"HOME_OPEN_CHILD_ONLY");
     }
     static long homePreparationDeadline(GeneralAppObservation source,ActionDecision action,String modelRun,long proposed)throws Exception{
         requireHomeChild(source,action,modelRun);
@@ -587,7 +624,6 @@ final class GeneralAppProductSearchTool {
                 "FINAL_UNCLAIMED_EXACT_REFUSAL");
         JSONObject claim=new JSONObject(new String(claimBytes,StandardCharsets.UTF_8));
         JSONObject result=new JSONObject(new String(resultBytes,StandardCharsets.UTF_8));
-        final String continuity=GeneralAppProductHomeContinuity.continuityForIntent(claim,source,prepared);
         for(Iterator<String> keys=claim.keys();keys.hasNext();){String key=keys.next();
             need(result.has(key)&&sameUnclaimedJson(claim.get(key),result.get(key)),"FINAL_UNCLAIMED_RESULT_CHANGED_INTENT");}
         for(JSONObject row:new JSONObject[]{claim,result}){
@@ -608,7 +644,7 @@ final class GeneralAppProductSearchTool {
                     &&source.getString("graph_sha256").equals(row.getString("source_graph_sha256"))
                     &&prepared.getString("graph_sha256").equals(row.getString("graph_sha256"))
                     &&source.getString("window_set_sha256").equals(row.getString("source_window_set_sha256"))
-                    &&continuity.equals(row.getString("target_continuity")),"FINAL_UNCLAIMED_SOURCE_PREPARATION");
+                    &&"same_live_ax_identity_and_subtree".equals(row.getString("target_continuity")),"FINAL_UNCLAIMED_SOURCE_PREPARATION");
             for(String key:new String[]{"display_id","window_id","task_id_android"})
                 need(unclaimedLong(source,key)==unclaimedLong(prepared,key)
                         &&unclaimedLong(prepared,key)==unclaimedLong(row,key),"FINAL_UNCLAIMED_OWNED_WINDOW");
@@ -620,7 +656,7 @@ final class GeneralAppProductSearchTool {
                 &&Boolean.FALSE.equals(last.get("complete"))&&Boolean.FALSE.equals(last.get("proof_renewed"))
                 &&Boolean.FALSE.equals(last.get("input_or_model_replayed"))
                 &&Boolean.FALSE.equals(last.get("complete_graph_equality_required"))
-                &&continuity.equals(last.getString("target_continuity"))
+                &&"same_live_ax_identity_and_subtree".equals(last.getString("target_continuity"))
                 &&prepared.getString("graph_sha256").equals(last.getString("expected_graph_sha256"))
                 &&prepared.getString("window_set_sha256").equals(last.getString("expected_window_set_sha256"))
                 &&claim.getString("node_id").equals(last.getString("prepared_node_id")),"FINAL_UNCLAIMED_ORIGINAL_FINAL_READ");

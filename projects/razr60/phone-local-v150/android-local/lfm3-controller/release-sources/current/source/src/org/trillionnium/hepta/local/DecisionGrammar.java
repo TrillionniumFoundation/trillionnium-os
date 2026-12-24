@@ -229,6 +229,35 @@ public final class DecisionGrammar {
         request.bindGrammar(result);return result;
     }
 
+    /** A fixed planning-only Mini5 note request has no ordinary AX or done domain. */
+    private DecisionGrammar(GeneralAppMini5NoteProposal.Request request,TaskAuthorization.Frame frame){
+        lfm3Tools=null;visualImageSha256=null;visualWidth=0;visualHeight=0;
+        schema=GeneralAppMini5NoteProposal.SCHEMA;authorization=frame;appLabels=null;
+        observationId=request.observationId;currentPackage=request.originalTask.packageName;
+        targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,
+                Collections.<String,String>emptyMap());
+        actions=Collections.singletonList("write_note");scrollDirections=Collections.emptyMap();
+        submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();
+        doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();successAllowed=false;
+        StringBuilder rules=new StringBuilder();
+        // Both legacy and span-backed owners already carry the same validated exact fields.
+        // A bounded JSON-string repetition is not an owner contract and can exceed native limits.
+        rule(rules,"title-string",jsonValue(request.expectedTitle));
+        rule(rules,"content-string",jsonValue(request.expectedContent));
+        rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" ([\"\\\\/bfnrt] | "+literal("u")+" [0-9a-fA-F]{4})\n");
+        rule(rules,"ws","[ \\t\\n\\r]{0,8}");
+        text="# "+schema+"\nroot ::= ws "+literal("{")+" ws "+field("tool",jsonValue("write_note"))
+                +comma()+field("title","title-string")+comma()+field("content","content-string")
+                +" ws "+literal("}")+" ws\n"+rules;
+        sha256=MobiMindContract.sha(text.getBytes(StandardCharsets.UTF_8));
+    }
+    static DecisionGrammar createMini5NoteProposal(GeneralAppMini5NoteProposal.Request request,TaskAuthorization.Frame frame)throws Exception{
+        if(request==null||frame==null)throw new IllegalArgumentException("original Mini5 note request and gate required");
+        request.claimGrammar(frame);
+        DecisionGrammar result=new DecisionGrammar(request,frame);
+        request.bindGrammar(result);return result;
+    }
+
     /** Planning only; the actual native callback and receipt create the proposal. */
     private DecisionGrammar(GeneralAppNativeSearchProposal.Request request,TaskAuthorization.Frame frame){
         lfm3Tools=null;visualImageSha256=null;visualWidth=0;visualHeight=0;

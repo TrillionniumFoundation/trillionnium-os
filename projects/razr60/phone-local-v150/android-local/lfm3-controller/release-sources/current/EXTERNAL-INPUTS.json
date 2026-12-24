@@ -45,17 +45,17 @@
   ],
   "complete_owner_build_bound": true,
   "expected_application_dex": {
-    "bytes": 7567976,
-    "sha256": "115011e076e21cfee750385c3d208fdc74048fbc82e9c6992aba517b10eadb84"
+    "bytes": 7606744,
+    "sha256": "2295acc6d722f04bbca1016c1213aa198a2a3f706a4b8bd79f0a5581b71f22bc"
   },
   "expected_public_identity": {
-    "bytes": 109153,
-    "sha256": "0c588db4b6a4aa5b60ad1524898cfabaf130bfdbf3a43b49b9fd2585276a7070"
+    "bytes": 110048,
+    "sha256": "c96a61dc195630c97edf2e70c496a4f12d7a2b58b3cca10bfd17a1d2a6997176"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 8896,
-      "sha256": "3c36d21ce661c4cc2af6883308a8bafb06b19d062401ef395852171268c56ef2"
+      "sha256": "ffe6bbd8f864b2c76735f2b866aa195b502ac580fe623ce6a4b135a3ec751e59"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -437,7 +437,7 @@
     }
   },
   "schema": "hepta.public-successor.external-inputs.v1",
-  "source_parent_version": 556,
+  "source_parent_version": 555,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -466,6 +466,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 557,
-  "version_name": "0.557.0-local-bg-litert"
+  "version_code": 558,
+  "version_name": "0.558.0-local-bg-litert"
 }

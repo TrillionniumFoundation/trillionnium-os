@@ -1,4 +1,4 @@
-# Build Hepta 557 from explicit inputs
+# Build Hepta 558 from explicit inputs
 
 This entry compiles all **532 production Java files** in this directory. It has no device, ADB, signing, model-download, or network command. It does not read an earlier source tree, donor APK/JAR, or private qualification record.
 
@@ -26,15 +26,15 @@ python3 -I -B build/build_public.py \
 
 Output must be absent and outside the source directory. The builder rejects source/hash changes, altered external inputs, unexpected classes, DEX/resource mismatches, and an INTERNET permission, and checks inputs again before success.
 
-Both public scripts retain the exact implementation independently exercised for 548 and 552. Version 557 comes from current source and external-input manifests, not a changed build algorithm.
+Both public scripts retain the exact implementation independently exercised for 548 and 552. Version 558 comes from current source and external-input manifests, not a changed build algorithm.
 
 ## Exact comparison scope
 
-The lock is bound to the complete 557 owner build and its 2,388 class entries. Application DEX and resources are current; all 92 runtime inputs remain unchanged.
+The lock is bound to the complete 558 owner build and its 2,402 class entries. Application DEX and resources are current; all 92 runtime inputs remain unchanged.
 
-The independent public 557 rebuild passed all eight original steps. All 2,388 application classes and the complete JAR, application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity matched. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) preserves the unchanged actual receipt. This is independent compilation, not aggregate release qualification, signing, installation or phone business acceptance.
+An existing independent public 558 build passed all eight original steps using its fixed public source and declared inputs. All 2,402 application classes and the complete JAR match the actual owner build; application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity are also checked. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) preserves that unchanged original receipt. This projection reuses those outputs without a second compilation and retains the branch's original version-neutral scripts. [PUBLIC-REBUILD-REUSE.json](PUBLIC-REBUILD-REUSE.json) records exact input/output equivalence; it does not claim a fresh execution of these unchanged scripts.
 
-The canonical complete-source build, affected HOST qualification, original-certificate signing and normal installation have passed. Phone acceptance for 557 is partial: the separately recorded Qwen Note completed; other business outcomes and limits are in VALIDATION.md. The independent public build remains a separate unsigned artifact; it does not inherit a phone result. Versioned receipts and the separate HOST collector supplement are in [VALIDATION.md](VALIDATION.md). The published 554 independent-build receipt remains unchanged in [history/PUBLIC-BUILD-RESULT554.json](history/PUBLIC-BUILD-RESULT554.json).
+The canonical 558 complete-source build, recorded HOST qualification, original-certificate signing and normal installation have passed. Phone business acceptance for 558 remains pending. The independent public build remains a separate unsigned artifact and inherits no phone result. Historical 557 Note/field-read outcomes and failed Flight/Product attempts retain their versions in [VALIDATION.md](VALIDATION.md). Original public receipts remain in [history/PUBLIC-BUILD-RESULT557.json](history/PUBLIC-BUILD-RESULT557.json) and [history/PUBLIC-BUILD-RESULT554.json](history/PUBLIC-BUILD-RESULT554.json).
 
 The output is an **unsigned diagnostic APK**. The original aapt2 command uses `--debug-mode`. Its identity describes public source and declared assets and excludes private qualification assets. Equal classes, DEX, resources, and runtime do not imply equality with the complete signed owner APK. Signing/installation require their own certificate and current device checks.
 
