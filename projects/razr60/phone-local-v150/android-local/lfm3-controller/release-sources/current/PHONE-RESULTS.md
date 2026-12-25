@@ -1,5 +1,19 @@
 # Phone results by actual installed version
 
+## 611 installation and current acceptance window
+
+The signed611 package completed a normal upgrade from actual 609. Installation, model readiness and runtime/data preservation passed;74 native members were retained, and no physical-screen input was issued by the installation flow. The controller, UI binding and separate Web entry were then published against that actual installation. [Sanitized installation facts](INSTALLATION611-FACTS.json)
+
+The installation preserved LFM3 1.7B / NPU /8192 /4 threads. It does not prove that later settings remain unchanged. FinalQwen restoration and saved-setting readback are pending in this checkpoint.
+
+Ordinary Main business acceptance is still in progress. The initial611 Product admissions were refused before helper/Start because the operation lock or another Hepta background settings session was active. These zero-business admission attempts do not show that personal foreground apps prevent background execution, and do not count as completed Product trials. No611 task success is inferred from HOST qualification or previous-version outcomes.
+
+The complete public611 source build passed independently. Its public unsigned APK was not signed or installed. Installation facts here refer only to the separately signed611 production package.
+
+## Historical results retained below
+
+The following609,605,600 and older records keep their original version, inputs and evidence scope. They are not611 regressions or new measurements.
+
 ## 609 installation and first complete business case
 
 The signed 609 package completed a normal upgrade from actual 606. The original installation result passed preservation checks, and C/U609 plus the independent Web entry were published against that real installation. The installation retained Qwen3.5 4B / NPU /8192 context /4 threads. This records an installation event, not a continuously current model setting or an idle-device proof.

@@ -1,4 +1,14 @@
-# 应用覆盖：609安装与各版本实测
+# Application coverage:611 checkpoint
+
+Release 611 is installed and its ordinary controller/UI are published. Main business acceptance is pending. A61-package inventory, a47-item plan, opening an app, and reading one displayed field are distinct from completing an arbitrary business task. No existing inventory row is promoted to a611 pass.
+
+The actual code contains a multi-round local-model GUI loop with click/type/scroll/back/wait/done. Explicit or supported automatic app selection must bind the target. Visual configurations require a unique explicit or manually selected app. Generic done terminates normally and can display a concrete model summary after cleanup; without a dedicated result contract, independent business verification remainsfalse. Notes, calculator, flight, product, specified read tasks and shopping contracts add their own result requirements.
+
+611 keeps the prior app and account boundaries. Login, privacy consent, permission grants and consequential actions require their actual prerequisites or explicit confirmation. The old read-onlyHOME entry is disabled for configurations that never satisfied its Start predicate; dedicatedContacts andGeneral remain separate.
+
+The detailed table below is the retained609 historical checkpoint. It is useful for scope and prior evidence, not a current611 device matrix. Current results are recorded separately in [PHONE-RESULTS.md](PHONE-RESULTS.md).
+
+## Historical609 checkpoint
 
 609已完成真实普通安装和C/U发布；本版已有Qwen自动路由笔记1个完整案例、1个应用通过。605的3个完整案例、2个应用，以及两项只读初页观察保留原版本。通用本机模型动作循环存在，不代表所有App已验收。[手机结果](PHONE-RESULTS.md)
 

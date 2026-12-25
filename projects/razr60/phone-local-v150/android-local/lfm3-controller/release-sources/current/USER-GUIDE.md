@@ -1,6 +1,6 @@
-# Hepta 609 user guide
+# Hepta 611 user guide
 
-Release 609 completed a normal upgrade from actual release 606, and its controller and Web metadata were bound to that installation. This guide describes the 609 UI and supported source contracts. One complete 609 case has passed: Qwen selected NotallyX from an instruction without an app name, then saved, left the editor, reopened the unique note and verified its exact content; inner and outer cleanup completed. The three completed 605 cases in two apps, and the 600 cancellation/restart observations, keep their original version labels. [Device results](PHONE-RESULTS.md)
+Release 611 completed a normal, data-preserving upgrade from actual 609. Its controller, UI binding and independent Web entry are bound to that real installation. The complete public rebuild matches the qualified production JAR byte for byte. Ordinary Main business acceptance on611 is still in progress; installation, HOST checks and UI preparation do not establish business success. Earlier609,605 and600 observations retain their original version labels. [Device results](PHONE-RESULTS.md)
 
 ## Start an ordinary application task
 
@@ -15,7 +15,7 @@ The inference engine, tool loop and privileged background broker run on the phon
 
 For a note, provide quoted title/body fields and a complete instruction to save, leave the editor, reopen the item from the list and verify the exact content. Use a new, unique title. Release 609 adds the reviewed equivalent complete suffix while retaining the original field contents and the 94 UTF-16-code-unit limit per field. This is a supported grammar, not acceptance of arbitrary phrasing.
 
-Quoted LF bodies are supported in the reviewed grammar. The Notes parser can also accept CRLF, but the earlier GeneralAppTaskIntent gate still rejects CR. Parser acceptance is therefore not a claim that a complete CRLF instruction can enter the ordinary General route.
+Release 611 accepts LF, CRLF and standalone CR inside a complete quoted note body through the actual General entry, preserving the exact field contents. Title rules, complete head/tail consumption and the94 UTF-16-code-unit limit remain. The complete 611 JAR passed93 parser cases,71 real-entry cases and35 unchanged609 suffix cases. Actual multiline save/reopen behavior still requires its separate device result.
 
 ## Select a local model
 
@@ -23,7 +23,7 @@ Tap **“选择本地模型”**. The current configuration appears first, follo
 
 For the previously measured Qwen route, select **“Qwen3.5 4B · Hexagon NPU（实验）”**, confirm that its files are complete, then tap **“保存”**. Wait for verification and read the main card again. The 8192 context and four-thread values are fixed configuration properties, not extra fields to enter. Selection and Save both recheck availability; Save performs the existing full verification.
 
-The 609 installation preserved **Qwen3.5 4B / NPU /8192/4**. Check the current main card before use; this installation receipt is not continuous monitoring of later settings. There is no need to reselect the same configuration merely because an upgrade completed. Historically, 605 preserved LFM3, completed an explicit-app Notes case, then switched and saved Qwen through the ordinary UI before its automatic-routing Notes case. Those are 605 results. Historical MiniCPM5 success does not mean its retired29-file package is currently present. MiniCPM5 and MiniCPM-V4.7 are different models.
+The611 installation preserved **LFM3 1.7B / NPU /8192/4**. Final restoration to Qwen remains subject to the later saved-setting readback. Check the current main card before use; this installation receipt is not continuous monitoring of later settings. There is no need to reselect the same configuration merely because an upgrade completed. Historically, 605 preserved LFM3, completed an explicit-app Notes case, then switched and saved Qwen through the ordinary UI before its automatic-routing Notes case. Those are 605 results. Historical MiniCPM5 success does not mean its retired29-file package is currently present. MiniCPM5 and MiniCPM-V4.7 are different models.
 
 [Model menu](source/src/org/trillionnium/hepta/local/LocalModelMenuProjection.java) · [File checks](source/src/org/trillionnium/hepta/local/LocalModelMenuAvailability.java)
 
@@ -32,7 +32,7 @@ The 609 installation preserved **Qwen3.5 4B / NPU /8192/4**. Check the current m
 | Entry | What it can establish |
 | --- | --- |
 | General task | A local-model action loop in one selected application; typed workflows can add independent business-result verification. |
-| “选择其他工作资料应用” → “查看所选应用后台首页” | A separate read-only HOME route. It uses another selector and does not run the model. |
+| “选择其他工作资料应用” → “查看所选应用后台首页” | A separate read-only HOME route without model execution.611 disables this legacy entry for unsupported configurations and directs users to General; the dedicated Contacts route is unaffected. |
 | Dedicated Contacts read | Required by the existing General consumer's Contacts implementation restriction; target profile and user still need verification. |
 | Single-field page read | One exact visible text/description field, checked through fresh graphs with zero app input; not whole-page or whole-business completion. |
 | Web helper | A separately configured helper route with its own ownership and cleanup proof. The inherited HOST contract is retained in 609; live website acceptance remains pending. |
@@ -53,4 +53,4 @@ Work-profile app data and accounts are separate from personal-profile data. A pe
 
 Background guards verify the target user, installation, display, task, window and node before input. There is no requirement to freeze every main-screen pixel. Human app switching can nevertheless make a non-atomic observation temporarily inconsistent and refuse an action. Zero recorded physical-screen input is not a measurement of unrestricted human parallel use.
 
-Generic model **done** is not independent proof of an arbitrary business goal. Real purchases, messages, bookings and other consequential operations need their existing authorization and result boundaries. See [coverage](APP-COVERAGE.md) and [validation](VALIDATION.md) for what remains unmeasured.
+Generic model **done** is not independent proof of an arbitrary business goal. A generic task without a specialized goal contract can still terminate normally, verify cleanup and display its concrete model summary. Its goal_verified field remains false; that field alone does not force the task to run until timeout. Real purchases, messages, bookings and other consequential operations need their existing authorization and result boundaries. See [coverage](APP-COVERAGE.md) and [validation](VALIDATION.md) for what remains unmeasured.

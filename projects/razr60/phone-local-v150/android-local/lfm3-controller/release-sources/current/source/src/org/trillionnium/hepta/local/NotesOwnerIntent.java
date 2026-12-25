@@ -533,7 +533,7 @@ public final class NotesOwnerIntent {
         return null;
     }
 
-    /** General tasks accept LF or CRLF only inside an explicitly quoted body.
+    /** General tasks accept LF, CRLF or CR only inside an explicitly quoted body.
      * The complete grammar still consumes the original owner. Title and syntax
      * remain single-line, and literal body bytes and UTF-16 spans are preserved.
      * Other note parsers retain their original quotedSpan contract. */
@@ -547,7 +547,7 @@ public final class NotesOwnerIntent {
 
     private static String quotedGeneralBodySpan(char[] quote) {
         return Pattern.quote(String.valueOf(quote[0])) + "((?:[^"
-                + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]|\\r?\\n)+)"
+                + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]|\\r?\\n|\\r)+)"
                 + Pattern.quote(String.valueOf(quote[1]));
     }
 

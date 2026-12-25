@@ -913,19 +913,23 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         final LocalModelMenuProjection menu=LocalModelMenuProjection.create(filesPresent,current,advanced);
         final String[] visibleLabels=new String[menu.size()];
         for(int row=0;row<visibleLabels.length;row++)visibleLabels[row]=labels[menu.sourceIndex(row)];
-        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(advanced?"选择本地模型 · 高级":"选择本地模型");
+        final String menuTitle=advanced?"选择本地模型 · 高级":"选择本地模型";
+        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(menuTitle);
         if(menu.size()==0)builder.setMessage("尚无完整导入的模型。可在高级选项中查看候选，并返回主页面导入完整文件。");
         else builder.setSingleChoiceItems(visibleLabels,menu.visibleIndex(selected[0]),(dialog,which)->{
             if(!controlUiCurrent())return;
             try{
                 int choice=menu.sourceIndex(which);
                 requireLocalModelFilesPresent(profiles[choice]);selected[0]=choice;
+                ((AlertDialog)dialog).setTitle(menuTitle);
                 ((AlertDialog)dialog).getButton(android.content.DialogInterface.BUTTON_POSITIVE).setEnabled(true);
             }catch(Exception unavailable){
                 android.widget.ListView choices=((AlertDialog)dialog).getListView();
                 choices.clearChoices();int previous=menu.visibleIndex(selected[0]);
                 if(previous>=0)choices.setItemChecked(previous,true);
-                localModelSettingsState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));
+                String feedback="未更改选择："+HeptaAccessibilityService.message(unavailable);
+                ((AlertDialog)dialog).setTitle(feedback);
+                localModelSettingsState.setText(feedback);
             }
         });
         if(menu.hiddenCount()>0)builder.setNeutralButton(advanced?"仅显示本机模型":"高级：未导入模型（"+menu.hiddenCount()+"）",(dialog,which)->{
@@ -2268,9 +2272,18 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型");
         LocalProbeApplication modelApp=(LocalProbeApplication)getApplication();
         if(explicitAgent!=null){
-            runExplicitAgent.setEnabled(explicitAgentUiIdle(false,false)&&explicitSelection!=null);
+            boolean explicitModelSupported=readinessConfiguration!=null&&ExplicitAgentSession.supportsConfiguration(readinessConfiguration);
+            runExplicitAgent.setEnabled(explicitAgentUiIdle(false,false)&&explicitSelection!=null&&explicitModelSupported);
             boolean pending=ExplicitAgentSession.hasPending(this);recoverExplicitAgent.setVisibility(pending?View.VISIBLE:View.GONE);
-            recoverExplicitAgent.setEnabled(explicitAgentUiIdle(true,false));explicitAgentState.setText(explicitAgent.message());
+            recoverExplicitAgent.setEnabled(explicitAgentUiIdle(true,false));
+            String explicitState=explicitAgent.message();
+            if(!explicitModelSupported){
+                if(readinessConfiguration==null)explicitState+="\n当前本地模型配置不可用，请先查看上方模型状态。";
+                else if(GeneralAppSession.generalToolsConfiguration(readinessConfiguration))
+                    explicitState+="\n当前模型与此只读入口不兼容。请启用上方“通用任务”，选择应用、输入任务，再点击“开始”；无需切换当前模型。";
+                else explicitState+="\n此只读入口仅支持 Qwen3.5-4B 文本模型。请查看上方模型状态与“通用任务”配置说明。";
+            }
+            explicitAgentState.setText(explicitState);
         }
         if(explicitReadOnly!=null){
             boolean selectedIdle=!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canUseExplicitReadOnly(false);

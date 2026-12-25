@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.public611.sanitized-installation-facts.v1",
+  "version_code": 611,
+  "version_name": "0.611.0",
+  "predecessor_version_code": 609,
+  "passed": true,
+  "installed": true,
+  "model_ready": true,
+  "runtime_preserved": true,
+  "signed_apk": {
+    "bytes": 80482551,
+    "sha256": "b7c08901bfe027af489363b498b8503c8ac991c550cc0df3ac1f11ced3df86fa"
+  },
+  "original_installation_result": {
+    "bytes": 50732545,
+    "sha256": "7b1c205613643e518df5263d9bdd5293e11dea867c1c8d78c3682455b1457e0b"
+  },
+  "normal_install_commands": 3258,
+  "physical_screen_inputs": 0,
+  "native_members_retained": 74,
+  "runtime_at_install": {
+    "profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context": 8192,
+    "threads": 4
+  },
+  "controller_source_members": 29,
+  "controller_runtime_dependencies": 23,
+  "controller_published": true,
+  "ui_bound": true,
+  "main_business_acceptance": "PENDING",
+  "final_qwen_restore": "PENDING",
+  "current_idle_inferred": false,
+  "private_device_identifiers_published": false
+}

@@ -1,65 +1,28 @@
 {
-  "schema": "hepta.public596.source-provenance.v1",
-  "version_code": 596,
-  "owner_source_parent_version": 595,
-  "owner_source_count": 1938,
-  "public_source_count": 800,
-  "java_source_count": 554,
-  "all_production_java_equal": true,
-  "production_class_count": 2489,
-  "owner_source_manifest": {
-    "bytes": 358837,
-    "sha256": "dc3f31f351bf8afcf1e5c44f7fd2bbe055a96050bec200c3ac72e7e7cdf7b438"
+  "schema": "hepta.public611.source-provenance.v1",
+  "version_code": 611,
+  "source_parent_version": 609,
+  "public_projection_parent_version": 609,
+  "public_source_files": 804,
+  "production_java_files": 558,
+  "complete_production_source_files": 1942,
+  "complete_production_classes": 2501,
+  "source_changes": 7,
+  "source_additions": 0,
+  "source_removals": 0,
+  "class_modified": 19,
+  "class_unchanged": 2482,
+  "native_members_retained": 74,
+  "complete_jar": {
+    "bytes": 7438416,
+    "sha256": "54a9f5b80c8f0a9c4749831056d664268fc73a91944fc051b229cdcd26fc809d"
   },
   "public_source_manifest": {
-    "bytes": 146088,
-    "sha256": "f2c1e6b73d21c52a013af4d79dce705e25f72d4ff9a0ee590474e23c470b6f35"
+    "bytes": 146811,
+    "sha256": "a1a472d3cc6a508dd9ef075f83ed83037b13bcb6a312ee15efc42b33fd2bb485"
   },
-  "owner_compiled_jar": {
-    "bytes": 7392030,
-    "sha256": "6ebeabdc035b4709206ff7ebbc05c2a02b2ccf7099a24f98b27be17edaa35ba5"
-  },
-  "owner_unsigned_apk": {
-    "bytes": 80436096,
-    "sha256": "420b55495058e6443364d1b9bf30e145d4d1c3a1738bd28b7c784e33259b9b7c"
-  },
-  "git_base_commit": "cd6e69d7219c11d231389d5b2d2dc55615c56f04",
-  "existing_public_blobs_source": "e2b245a1b7cca0428f6e73d861b699eab3240053",
-  "source_projection": "SOURCE-PROJECTION596.json",
-  "peer_candidate_version_adopted": false,
-  "public_build_result": {
-    "path": "PUBLIC-BUILD-RESULT596.json",
-    "bytes": 4027,
-    "sha256": "34b25a0d7851e0749e9d96641681309f38e8bf1ad142f440c4f4a371fa56c4a3"
-  },
-  "public_build_comparison": {
-    "path": "PUBLIC-BUILD-COMPARISON596.json",
-    "bytes": 3270,
-    "sha256": "15c308827aceffb0eea37285087e29e44d4ec1e18ea3154f2e4964d7de0a6bc2"
-  },
-  "public_builder": {
-    "bytes": 14109,
-    "sha256": "bf11c879ee9e647d34de844e8f1c725886eea9fafc883d31b408f0098bbf2c95"
-  },
-  "public_verifier": {
-    "bytes": 4398,
-    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
-  },
-  "new_complete_public_builds": 1,
-  "new_native_compilations": 0,
-  "new_qualification_matrix_runs": 0,
-  "phone_operations": 0,
-  "public_signature_applied": false,
-  "private_phone_material_published": false,
-  "private_benchmark_published": false,
-  "signing_material_published": false,
-  "retained_material": [
-    "prior source snapshot",
-    "all prior tests",
-    "external-sources",
-    "runtime-ocr",
-    "prior versioned reports",
-    "native source recipes"
-  ],
-  "prior_current_snapshot": "history/public596-prior-current"
+  "source_projection": "SOURCE-PROJECTION611.json",
+  "complete_build_comparison": "PUBLIC-BUILD-COMPARISON611.json",
+  "compiled_production_byte_equal": true,
+  "private_source_paths_distributed": false
 }

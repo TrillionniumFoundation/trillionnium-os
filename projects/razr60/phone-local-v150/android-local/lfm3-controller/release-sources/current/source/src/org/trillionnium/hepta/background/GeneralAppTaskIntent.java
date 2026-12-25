@@ -26,7 +26,7 @@ public final class GeneralAppTaskIntent {
             throw new IllegalArgumentException("请填写本次所选应用要完成的任务（最多 4096 UTF-8 字节）。");
         for(int n=0;n<owner.length();n++){
             char c=owner.charAt(n);
-            if(Character.isISOControl(c)&&c!='\n'&&c!='\t'||Character.isSurrogate(c)&&
+            if(Character.isISOControl(c)&&c!='\n'&&c!='\r'&&c!='\t'||Character.isSurrogate(c)&&
                     (!Character.isHighSurrogate(c)||n+1>=owner.length()||!Character.isLowSurrogate(owner.charAt(++n))))
                 throw new IllegalArgumentException("任务包含不完整或不支持的字符。");
         }

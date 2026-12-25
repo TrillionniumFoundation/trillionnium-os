@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.public611.source-provenance.v1",
+  "version_code": 611,
+  "source_parent_version": 609,
+  "public_projection_parent_version": 609,
+  "public_source_files": 804,
+  "production_java_files": 558,
+  "complete_production_source_files": 1942,
+  "complete_production_classes": 2501,
+  "source_changes": 7,
+  "source_additions": 0,
+  "source_removals": 0,
+  "class_modified": 19,
+  "class_unchanged": 2482,
+  "native_members_retained": 74,
+  "complete_jar": {
+    "bytes": 7438416,
+    "sha256": "54a9f5b80c8f0a9c4749831056d664268fc73a91944fc051b229cdcd26fc809d"
+  },
+  "public_source_manifest": {
+    "bytes": 146811,
+    "sha256": "a1a472d3cc6a508dd9ef075f83ed83037b13bcb6a312ee15efc42b33fd2bb485"
+  },
+  "source_projection": "SOURCE-PROJECTION611.json",
+  "complete_build_comparison": "PUBLIC-BUILD-COMPARISON611.json",
+  "compiled_production_byte_equal": true,
+  "private_source_paths_distributed": false
+}

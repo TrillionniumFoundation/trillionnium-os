@@ -1,47 +1,42 @@
-# Validation of release 609
+# Release 611 validation and evidence scope
 
-## Source, build, installation and publication
+Release 611 is an actual installed package. Its public source has independently rebuilt to the exact production JAR. Current Main business acceptance remains in progress; no older version's business pass is relabelled611.
 
-609 uses the complete qualified 608 source and adds the reviewed complete Notes save/leave/reopen suffix. The source has 1,942 files, 558 Java files and 2,501 production classes. Relative to 608, only the version manifest and NotesOwnerIntent source change; two production classes differ and the other 2,499 are byte-identical. All 74 native payload members are unchanged.
+## Complete production build
 
-The source lineage and the installed predecessor are distinct. The build recorded 605 as the then-installed checkpoint and 608 as a qualified source parent. The later normal installation actually upgraded 606 to609. Relative to actual606, four source leaves differ: Manifest, GeneralAppObservation, GeneralAppSession and NotesOwnerIntent. Original build history was not relabelled after the installation.
+The full private source set is1,942 files /558 Java files. The public projection contains804 text inputs and all 558 application Java files. Both complete builds produce2,501 classes and the same7,438,416-byte JAR. Relative to609, six complete Java families account for19 changed class members;2,482 members are identical, with no additions or removals. All 74 native payload members are retained. [Build comparison](PUBLIC-BUILD-COMPARISON611.json)
 
-The complete build, seven same-certificate signing steps and normal installation completed. C/U609 publishes29 functional sources and23 dependencies:22 ordinary dependencies plus a separate static Web descriptor. Eighteen ordinary loaders, the Mini installed-identity check and the additional Web loader passed their actual bound checks. The two Web entry helpers remain separate fixed files. Publication and HOST configuration are not Phone business acceptance.
+## Executed against the actual 611 JAR
 
-## Directly affected complete-JAR qualification
-
-| Group | Actual609 full-JAR result | Scope |
+| Group | Cases / checks | Meaning |
 | --- | --- | --- |
-| Complete equivalent Notes owner suffix |35 cases /118 checks| Complete save, leave editor, list reopen and exact verification wording |
-| Quoted Notes body and admission boundary |24 cases /138 checks| LF field preservation, parser/authorization limits and explicit CRLF versus General-entry distinction |
-| Total |59 cases /256 checks| Five production CodeSources per group resolve to the actual complete609 JAR; no production overlay |
+| Terminal read bounds | 31 cases | Real oversized terminal evidence,2MiB boundary and rejection cases; permission/journal/origin bounds remain. |
+| Exact multiline Notes parser | 93 /826 | Exact LF/CRLF/CR bodies, complete syntax and authority boundaries. |
+| Actual General entry | 71 /124 | The complete task-entry chain accepts the supported quoted line endings without changing field contents. |
+|609 complete note suffix | 35 /118 | The original save/leave/list-reopen/exact-check outcomes and tools remain equal. |
 
-Only harnesses and their test ports were compiled for these checks. The original field length, owner authorization and tool boundaries remain in force. Notes parsing can accept CRLF while GeneralAppTaskIntent still rejects CR; a parser positive is not reported as an ordinary General admission positive.
+These use the complete production JAR, without production-class overlays, baseline reexecution or harness recompilation. HOST fixture execution is not Android/Binder/input or business acceptance. Original result digests are preserved in [PUBLIC-QUALIFICATION611.json](PUBLIC-QUALIFICATION611.json).
 
-The paired file-management reader consumes the inherited complete-query empty-result contract. Missing AX, a blank page or absent controls cannot stand in for a verified empty result. Qualified608's 116/249 producer and100/216 HOST parity evidence are inherited, not freshly rerun609 groups.
+## Inherited groups
 
-## Public reproducibility
+The two UI families match all26 members of the original qualified610 JAR. Its10 configuration cases /31 checks were inherited, not rerun. Other groups are inherited only across their complete unchanged producer families: the609 narrow history-LF contract, model menu, action policy, budget audit and current controller runtime domains keep their original versions and scope.
 
-The independent public build completed all8 commands with804 source files,558 Java files and2,501 classes. Its7,438,024-byte complete JAR has the exact qualified609 hash; both DEX files, resources and all74 native members match. Of101 common APK payloads,99 match byte for byte; public identity and the1,060-byte synthetic corpus differ, and3 private qualification assets are excluded. The public unsigned APK is80,204,764 bytes, SHA256 `8e73a10f9b2bc10db43b5392290cc4911f73bb7ec39b72d04498667bfbd1c871`. It was not signed or installed.
+The old35/36 budget failure and later41/6,121 corrected-contract result remain distinct. No source-review or class bridge changes an old failure into a new execution. The existing609 portable Notes tests remain historical because their CR-refusal contract differs from611.
 
-The published harnesses replayed35/118 and24/138 using authored public inputs on that exact JAR, with5 production CodeSources per group and no production overlay. These structural replays do not add Phone cases or duplicate the original qualification counts. See [BUILD.md](BUILD.md), [comparison](PUBLIC-BUILD-COMPARISON609.json), [portable result](tests/notes-owner/RESULT.json) and [STATUS.json](STATUS.json).
+## HOST controller and reader layer
 
-Public tests must use clearly authored synthetic inputs. Private owner instructions, note contents, raw Phone logs, screenshots, AX, device/session identities and HOST paths are not public test fixtures. Replaying the same case matrix on the public build is reproducibility evidence, not additional Phone cases.
+The published611 controller contains29 source members and23 runtime dependencies. Its Main-on-owned-display mode preserves the original phone observation's validated=false/error values and uses separate fresh task/user/display checks. The original57 Main boundary cases are inherited by exact affected-function equality; no physical Main is bypassed.
 
-## Unchanged domains and preserved failures
+The paired multiline Notes consumer was integrated after signing. Its complete parent and candidate match the already tested93-fixture /922-check reader, including609's suffix. This is a HOST result-reader change, not another phone capability or another Java qualification. The Web reader has a single611 bare-version clause,16 version-boundary checks and a real final bound-loader/ready evaluation. Other version rules and the old failed publication receipt remain intact.
 
-Web ownership35/118, custody26/115, Selection10/11, consumer47 and the narrower600 history-r8 19/66 rules are retained through exact family/payload comparisons and their original qualification.609 does not repeat those unchanged suites. Product, manual Ctrip, menu, policy, toolbar, read-only root handling and bounded note-history checks retain their prior evidence; none is relabelled as new609 execution.
+## Ordinary model loop and result semantics
 
-The old history wrapper exit1 remains recorded: the Java19/66 run succeeded, but a wrapper compared equivalent file URI spellings literally. A read-only adjudication checked decoded paths and the original class-load log without rerunning Java. The broader599 `three_terminal_lf_accepted` expectation is not inherited.
+[GeneralAppSession](source/src/org/trillionnium/hepta/local/GeneralAppSession.java) captures the selected application, calls the local model, dispatches a bounded offered action and observes again. Generic done can terminate the task normally, verify cleanup and return the model summary. [GeneralAppObservation](source/src/org/trillionnium/hepta/local/GeneralAppObservation.java) keeps goal_verified=false when no independent business contract establishes the result. This does not force the generic task to wait for a timeout.
 
-The older36-assertion Product budget fixture remains **35 passing /1 failing**. Its `original_work_deadline_clips_read` case expected `WORKFLOW_DEADLINE` after a further read. The production pre-read guard required more than1,000ms of transition time and the fixture had149ms, so it refused earlier with `PRODUCT_SEARCH_WORKFLOW_TRANSITION_DEADLINE`. The read and input were not dispatched, and neither deadline nor input budget was extended. Other preserved parent-fixture failures remain in their original qualification; this release does not claim that all historical tests passed.
+Typed note, calculator, product, flight, read and shopping contracts can require additional independent evidence before accepting claimed completion. Privacy, permission and consequential actions retain their explicit confirmation requirements.
 
-Web failure checks establish reviewed HOST behavior and strict cleanup-unknown rejection. They do not measure physical display migration on Android or establish live website success. Retained tokens permit the same owned scope's cleanup-only path; resources are not called closed until fresh identity/absence evidence proves it.
+## Device status and limits
 
-## Device acceptance stays version-specific
+Installation and preservation passed. Ordinary Main business cases, final savedQwen configuration and the remaining app matrix require their own actual receipts. Current admission refusals caused by another Hepta background session do not prove business failure, and are not evidence that an unrelated personal foreground app is blocking the task.
 
-This checkpoint has installation/publication evidence for609 and **one accepted complete609 business case in one app**: a real Qwen automatic selection followed by the complete Notes save/leave/list-reopen/exact-verification workflow and inner/outer cleanup.605 has three complete cases in two apps, plus two separate initial-page observations.600 has the running cancellation and fresh successful request afterward.609 Product also returned an App-reported data error and then completed cleanup. Its bounded active-task network sample found no Android policy block but did not prove endpoint/HTTP health or root cause.605 Product keeps its original failure;596 Product remained failed after later resource recovery.
-
-Unchanged native and cancellation classes explain retained implementation, not a newly required replay gate and not an upgrade of old results. HOST fixtures do not establish private note contents, account readiness, real orders, all-app operation, physical USB disconnection, lock-screen/reboot continuation, human main-screen parallel use, sustained thermals or independent NPU PMU utilization. Model output, accepted actions, goal proof, worker exit and owned-resource cleanup remain separate evidence layers.
-
-[Phone results](PHONE-RESULTS.md) · [Coverage](APP-COVERAGE.md) · [605 validation snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/blob/450df1f08ea4408716b4da7cb878b1eee081c8b0/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/VALIDATION.md)
+Zero recorded physical-screen input is narrower than unrestricted human concurrency. USB disconnection, lock-screen/reboot continuation, sustained power/temperature, matched GPU comparison, arbitraryApp business coverage and real orders are not declared passed here. [Versioned device results](PHONE-RESULTS.md)
