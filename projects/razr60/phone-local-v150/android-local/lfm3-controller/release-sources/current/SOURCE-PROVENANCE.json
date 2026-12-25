@@ -1,422 +1,65 @@
 {
-  "actual_preinstall_version_at_preparation": 589,
-  "all551_java_sources_equal_complete_owner": true,
-  "classes": 2474,
-  "complete_owner_source_inputs": 1935,
-  "credentials_distributed": false,
-  "direct_owner_source_parent_version": 589,
-  "git_base_commit": "b23a584da20c7b920765f4ca5919ec273c12d37e",
-  "java_sources": 551,
-  "new_full_java_dex_builds": 1,
-  "new_test_matrix_executions": 0,
-  "owner_class_delta_from589": {
-    "added": 1,
-    "modified": 50,
-    "removed": 0,
-    "unchanged": 2423
+  "schema": "hepta.public596.source-provenance.v1",
+  "version_code": 596,
+  "owner_source_parent_version": 595,
+  "owner_source_count": 1938,
+  "public_source_count": 800,
+  "java_source_count": 554,
+  "all_production_java_equal": true,
+  "production_class_count": 2489,
+  "owner_source_manifest": {
+    "bytes": 358837,
+    "sha256": "dc3f31f351bf8afcf1e5c44f7fd2bbe055a96050bec200c3ac72e7e7cdf7b438"
   },
-  "owner_originals": {
-    "class_delta": {
-      "bytes": 18862,
-      "sha256": "9f7117d160a4f49e09ff88d9c6780f9c24778608de6f42bb32d9fa76ebf203dc"
-    },
-    "compiled_app": {
-      "bytes": 7345799,
-      "sha256": "a89d654f572ff914ebb8363605b0345041723cbe615175824e9e8d4f2e508cd1"
-    },
-    "native_runtime_closure": {
-      "bytes": 31619,
-      "sha256": "29265779527b8517132e51676bbe8a8cb4e53c993be9aa5d3463855b94130864"
-    },
-    "source_delta": {
-      "bytes": 9825,
-      "sha256": "7b747cb9586e8c177b7ce66fa111da2385cafc9e2be1d170ae1d3da239abdb51"
-    },
-    "source_manifest": {
-      "bytes": 358324,
-      "sha256": "88cbc5556a0e4c9816f497f26b7072c90f6d6e616b144cd27cb244b4657ae06e"
-    },
-    "unsigned_apk": {
-      "bytes": 80415616,
-      "sha256": "4bff0407e650506d6e9e292d6158f3f3d9e2357696a640ac767a820d6c359714"
-    }
+  "public_source_manifest": {
+    "bytes": 146088,
+    "sha256": "f2c1e6b73d21c52a013af4d79dce705e25f72d4ff9a0ee590474e23c470b6f35"
   },
-  "owner_source_delta_from589": {
-    "added": 24,
-    "modified": 15,
-    "removed": 0
+  "owner_compiled_jar": {
+    "bytes": 7392030,
+    "sha256": "6ebeabdc035b4709206ff7ebbc05c2a02b2ccf7099a24f98b27be17edaa35ba5"
   },
-  "phone_operations": 0,
-  "private_corpus_published": false,
-  "private_gold_published": false,
-  "private_phone_logs_published": false,
-  "projection_summary": {
-    "bytes": 5966,
-    "sha256": "40f0c18795581c10b8c37eae117c014ae47b93327ca8e6494794d340321ac33c"
+  "owner_unsigned_apk": {
+    "bytes": 80436096,
+    "sha256": "420b55495058e6443364d1b9bf30e145d4d1c3a1738bd28b7c784e33259b9b7c"
   },
-  "public_build_result": "PUBLIC-BUILD-RESULT591.json",
+  "git_base_commit": "cd6e69d7219c11d231389d5b2d2dc55615c56f04",
+  "existing_public_blobs_source": "e2b245a1b7cca0428f6e73d861b699eab3240053",
+  "source_projection": "SOURCE-PROJECTION596.json",
+  "peer_candidate_version_adopted": false,
+  "public_build_result": {
+    "path": "PUBLIC-BUILD-RESULT596.json",
+    "bytes": 4027,
+    "sha256": "34b25a0d7851e0749e9d96641681309f38e8bf1ad142f440c4f4a371fa56c4a3"
+  },
+  "public_build_comparison": {
+    "path": "PUBLIC-BUILD-COMPARISON596.json",
+    "bytes": 3270,
+    "sha256": "15c308827aceffb0eea37285087e29e44d4ec1e18ea3154f2e4964d7de0a6bc2"
+  },
   "public_builder": {
     "bytes": 14109,
     "sha256": "bf11c879ee9e647d34de844e8f1c725886eea9fafc883d31b408f0098bbf2c95"
   },
-  "public_builder_change": "One exact post-classmap full-JAR bytes/SHA assertion; original compile/member/permission gates retained.",
-  "public_metadata_correction": "Prior public589 EXTERNAL-INPUTS descriptive owner_complete_jar and owner_unsigned_apk were historical588 pins. Its original589 JAR/DEX assertions and PASS report remain unchanged. Current591 owner metadata and full JAR are explicitly bound.",
-  "public_source_count": 780,
-  "public_source_delta": [
-    {
-      "after": {
-        "bytes": 4884,
-        "sha256": "a50cf9c4e2c78cab597fd10951dc1b896dbd351af2832774380c2f07a21cf817"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "AndroidManifest.xml",
-        "sha": "abdacfeb2aec8fe6e0ec17deb2df5d4572c9cda5",
-        "size": 4884,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/abdacfeb2aec8fe6e0ec17deb2df5d4572c9cda5"
-      },
-      "git_sha": "d3753e6f29a1960bbb35c3650de97aa985906163",
-      "relative": "source/AndroidManifest.xml"
-    },
-    {
-      "after": {
-        "bytes": 10179,
-        "sha256": "9fc5db915421ed4a6bbfa03d2ea48496bda93b5d62147b34b7add63b6e691250"
-      },
-      "before": null,
-      "git_sha": "cfb28097d370d8c0f1e156d0b722edad93f0540c",
-      "relative": "source/docs/MOBILE-MODEL-AND-DISPLAY-DECISIONS.zh.md"
-    },
-    {
-      "after": {
-        "bytes": 8655,
-        "sha256": "232c60b6e2cd2967cd7c78181f73c7e59054fcabda30602d2a318ede2225cab7"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "native/local-text-runtime-pins.json",
-        "sha": "ce0f834ff1ce63066af3d8a1efb2f9ba1c1601f2",
-        "size": 8262,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/ce0f834ff1ce63066af3d8a1efb2f9ba1c1601f2"
-      },
-      "git_sha": "bfa295aede227eb472b94041fc8fd3a80f9c53b6",
-      "relative": "source/native/local-text-runtime-pins.json"
-    },
-    {
-      "after": {
-        "bytes": 19451,
-        "sha256": "7a817339614cec9934f4fb867326a163c7bededd90c46290350ee8bb74a1cb7a"
-      },
-      "before": null,
-      "git_sha": "b333ee26d0534e9ab92691876eda381ffddaff50",
-      "relative": "source/native/local-vlm-runtime-pins.json"
-    },
-    {
-      "after": {
-        "bytes": 5302,
-        "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
-      },
-      "before": null,
-      "git_sha": "cd65e96ec323f60924c2373c607223412d84607c",
-      "relative": "source/native/owned-once-arguments.inc"
-    },
-    {
-      "after": {
-        "bytes": 4891,
-        "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "native/probe-worker.c",
-        "sha": "95d2b980c071d4a88ce002771c81f0b50614c43c",
-        "size": 4656,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/95d2b980c071d4a88ce002771c81f0b50614c43c"
-      },
-      "git_sha": "d97d07d438f6199d4a9a2844520329284968514a",
-      "relative": "source/native/probe-worker.c"
-    },
-    {
-      "after": {
-        "bytes": 8248,
-        "sha256": "e86f561297d81be6ca5f0b01efbcccc23c3cc09f6ca8743c05cfdcfeb51475c1"
-      },
-      "before": null,
-      "git_sha": "9f056d6c17793b081b41370ab999f18b46c91c70",
-      "relative": "source/native/runtime-candidates/nonwarm-owned-cancel/BUILD_ANDROID.py"
-    },
-    {
-      "after": {
-        "bytes": 13125,
-        "sha256": "a7893ecbb8130d53e03d73b148cc933b60b43a1156b450c77fc5445ecbdcbb66"
-      },
-      "before": null,
-      "git_sha": "89051f6e8fff92b818c356c1db792a31498f4648",
-      "relative": "source/native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json"
-    },
-    {
-      "after": {
-        "bytes": 10930,
-        "sha256": "a107f0897e0f38517f4cf29bb7cfafd0413dbe4bd81ce05f4d51fea93645263e"
-      },
-      "before": null,
-      "git_sha": "9674d5e1c7cac2b25860154a60401a1e2ceb1c39",
-      "relative": "source/native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py"
-    },
-    {
-      "after": {
-        "bytes": 15245,
-        "sha256": "8b1618e76ea085ae5de4ef0a369b94676c64ced7e185d256ff6fef30131d67d4"
-      },
-      "before": null,
-      "git_sha": "5bbf740f8a4f7f586cd7766656a1240b7f365b33",
-      "relative": "source/native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json"
-    },
-    {
-      "after": {
-        "bytes": 9583,
-        "sha256": "9a9027c6dfe84eba04147ed899694a09e34144ecf0a3f76967b08f15baae8c41"
-      },
-      "before": null,
-      "git_sha": "27f46254e3254f0f4d4c1a910749e56f93671201",
-      "relative": "source/native/vlm-worker/SOURCE.json"
-    },
-    {
-      "after": {
-        "bytes": 36777,
-        "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
-      },
-      "before": null,
-      "git_sha": "2461bcb740d1123bc371a8fedbc0931bb9244c8d",
-      "relative": "source/native/vlm-worker/native/owned-generation.inc"
-    },
-    {
-      "after": {
-        "bytes": 8085,
-        "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
-      },
-      "before": null,
-      "git_sha": "851519ede1883c429c2934239e13f2c5bcf35199",
-      "relative": "source/native/vlm-worker/native/private-io.inc"
-    },
-    {
-      "after": {
-        "bytes": 101411,
-        "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "native/vlm-worker/native/vlm-worker.cpp",
-        "sha": "383da4a97419c714c13fa7b5ada192eb241f213d",
-        "size": 101053,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/383da4a97419c714c13fa7b5ada192eb241f213d"
-      },
-      "git_sha": "9ef4374d2ea6d974362e70ff3810d270d91fe40f",
-      "relative": "source/native/vlm-worker/native/vlm-worker.cpp"
-    },
-    {
-      "after": {
-        "bytes": 10446,
-        "sha256": "074774e2f7034b38a2ea20d09d1b928db838275a378eb4683a2c6d8622752be2"
-      },
-      "before": null,
-      "git_sha": "4599d7aa9e5ec8b1a7f62dea6b193c864ac92d97",
-      "relative": "source/native/vlm-worker/vendor/llama/PIN.json"
-    },
-    {
-      "after": {
-        "bytes": 94950,
-        "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/DecisionGrammar.java",
-        "sha": "c0d7a1509498d7ffc788a485a69b52eaf088b80e",
-        "size": 93468,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/c0d7a1509498d7ffc788a485a69b52eaf088b80e"
-      },
-      "git_sha": "425f09446cf76a04699024f1381564a15c3775c1",
-      "relative": "source/src/org/trillionnium/hepta/local/DecisionGrammar.java"
-    },
-    {
-      "after": {
-        "bytes": 68065,
-        "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
-        "sha": "b70c006a25cf167e30ecc0270ca80378324e8eef",
-        "size": 56784,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/b70c006a25cf167e30ecc0270ca80378324e8eef"
-      },
-      "git_sha": "44de473aa6d8ca8e0c1e75bc7c9403a7a8ac38ab",
-      "relative": "source/src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
-    },
-    {
-      "after": {
-        "bytes": 234907,
-        "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-        "sha": "a509c5923c7387a62bb8859681553fba5c2af997",
-        "size": 233030,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/a509c5923c7387a62bb8859681553fba5c2af997"
-      },
-      "git_sha": "cb3710760930ccb1a4af0b04dcd5c13fee35acad",
-      "relative": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
-    },
-    {
-      "after": {
-        "bytes": 192547,
-        "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-        "sha": "05dd2bccae67cfb2512b6acef070fdc1e6f88da0",
-        "size": 192538,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/05dd2bccae67cfb2512b6acef070fdc1e6f88da0"
-      },
-      "git_sha": "35b7bc295d905c9216914b263798bf595229e948",
-      "relative": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java"
-    },
-    {
-      "after": {
-        "bytes": 136656,
-        "sha256": "a54078216641d965342882b33bf6256367a8e9e8743fe8d9f7ab21b1c822c7ee"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/LocalModelEngine.java",
-        "sha": "129ae106ffb5c10e293bdb4371cb2c1db634a71c",
-        "size": 134087,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/129ae106ffb5c10e293bdb4371cb2c1db634a71c"
-      },
-      "git_sha": "aa82fb27e56b6b395c25ac380763245ef0086953",
-      "relative": "source/src/org/trillionnium/hepta/local/LocalModelEngine.java"
-    },
-    {
-      "after": {
-        "bytes": 14555,
-        "sha256": "2410042f0a33ec3e869bc65fb533f549d006745fdd8bc0c0388dec50601b421d"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/OwnedGenerationScope.java",
-        "sha": "00f2ee994375ae741548c20f7b2a73be069b6c17",
-        "size": 13229,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/00f2ee994375ae741548c20f7b2a73be069b6c17"
-      },
-      "git_sha": "91455d3e3e3d26ff2b097be8566318d939897b77",
-      "relative": "source/src/org/trillionnium/hepta/local/OwnedGenerationScope.java"
-    },
-    {
-      "after": {
-        "bytes": 14444,
-        "sha256": "47eb8a8d7c521c42fcd9ba54a06710806ebaeb374a18de3461adabf573d89663"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/OwnedNativeForce.java",
-        "sha": "6f8e241f60772bdd228904b634d4181fba97c454",
-        "size": 13899,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/6f8e241f60772bdd228904b634d4181fba97c454"
-      },
-      "git_sha": "3723a145074fa5e4e967b14d95f65e47f16ca924",
-      "relative": "source/src/org/trillionnium/hepta/local/OwnedNativeForce.java"
-    },
-    {
-      "after": {
-        "bytes": 12159,
-        "sha256": "ce42eb62444871b2b6a653e8013757e19dffbdf932dba89e9e1485b8cd943c9f"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java",
-        "sha": "5ccad1274af2facaeff3167045fe89884f5f4bd8",
-        "size": 10942,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/5ccad1274af2facaeff3167045fe89884f5f4bd8"
-      },
-      "git_sha": "8353457acd1aea3ced58a9f9282499520edd4b45",
-      "relative": "source/src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java"
-    },
-    {
-      "after": {
-        "bytes": 1243,
-        "sha256": "5f32d52b7218765f84aed0c11b170cd0f8b5dd28aac84fe015d0ca88e385397b"
-      },
-      "before": {
-        "mode": "100644",
-        "path": "src/org/trillionnium/hepta/local/VlmPins.java",
-        "sha": "22ebc3fdaa4da9b701ddfc7e3a0a7850cfa9a1cd",
-        "size": 1243,
-        "type": "blob",
-        "url": "https://api.github.com/repos/TrillionniumFoundation/trillionnium-os/git/blobs/22ebc3fdaa4da9b701ddfc7e3a0a7850cfa9a1cd"
-      },
-      "git_sha": "9031c0bcbd09302b969143856e6053227b46bbcd",
-      "relative": "source/src/org/trillionnium/hepta/local/VlmPins.java"
-    },
-    {
-      "after": {
-        "bytes": 4014,
-        "sha256": "25d293290e6c31fb9446e4000aecd45a09bbcc86a536aca517fc9edb65a69eda"
-      },
-      "before": null,
-      "git_sha": "13e4d215f45386153e1e29eb091698fbfe6151df",
-      "relative": "source/tests/nonwarm-owned-cancel/RUN_FULL_JAR.py"
-    },
-    {
-      "after": {
-        "bytes": 7276,
-        "sha256": "c547d42e60b4b2cf5e01c5e13a1ec5b8f0877152c073e3c7d4d9fa7f01a53548"
-      },
-      "before": null,
-      "git_sha": "e3628ae046edd41e034261da0b80da901945b045",
-      "relative": "source/tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmLateHelperHost.java"
-    },
-    {
-      "after": {
-        "bytes": 17950,
-        "sha256": "4a23ceb3f1f9fb71f9b4b312156c2baa0bfaff71a26f5bc58967ffda6e521f48"
-      },
-      "before": null,
-      "git_sha": "bb3d701c26eddb41c25d15cd8be6724939346550",
-      "relative": "source/tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmOwnedCancellationHost.java"
-    },
-    {
-      "after": {
-        "bytes": 10420,
-        "sha256": "541cd59213a7ba379c8e1d3b455d23102a18f54b92c35117fd9c18edfe7e3eca"
-      },
-      "before": null,
-      "git_sha": "c353cfce8adb1f0601b456ff144b2d7332f8b57a",
-      "relative": "source/tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/OwnedWorkerForceHost.java"
-    }
+  "public_verifier": {
+    "bytes": 4398,
+    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
+  },
+  "new_complete_public_builds": 1,
+  "new_native_compilations": 0,
+  "new_qualification_matrix_runs": 0,
+  "phone_operations": 0,
+  "public_signature_applied": false,
+  "private_phone_material_published": false,
+  "private_benchmark_published": false,
+  "signing_material_published": false,
+  "retained_material": [
+    "prior source snapshot",
+    "all prior tests",
+    "external-sources",
+    "runtime-ocr",
+    "prior versioned reports",
+    "native source recipes"
   ],
-  "public_source_manifest": {
-    "bytes": 143035,
-    "sha256": "3a8082be752241eb8041db69aae02dbc6fc6fe9053df9e9869b0c8f09cecf614"
-  },
-  "schema": "hepta.public591.source-provenance.v1",
-  "signer_invocations_by_publication": 0,
-  "source_verifier_unchanged_from589": true,
-  "synthetic_corpus": {
-    "bytes": 1060,
-    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
-  },
-  "version_code": 591
+  "prior_current_snapshot": "history/public596-prior-current"
 }

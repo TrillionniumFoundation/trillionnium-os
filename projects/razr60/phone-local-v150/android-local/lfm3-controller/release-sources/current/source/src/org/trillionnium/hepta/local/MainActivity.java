@@ -112,7 +112,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private Button runContactsModelRead,recoverContactsModelRead;
     private TextView contactsModelReadState;
     private ExplicitAgentSession explicitAgent;
+    @Override protected void onPause(){if(manualCtripLoginUi!=null)manualCtripLoginUi.foreground(false);super.onPause();}
     private GeneralAppSession generalApp;
+    private ManualCtripLoginUi manualCtripLoginUi;
     private GeneralAppNoteResultUi noteResults;
     private GeneralAppPreferences.Selection generalSelection;
     private CheckBox generalAppMode;
@@ -227,6 +229,15 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         setupCard.setPadding(dp(12),dp(8),dp(12),dp(8));
         setupCard.addView(text("后台运行准备",16));
         setupCard.addView(text("Hepta 需要本机后台权限。通用任务使用工作资料中的应用，请保持工作资料启用，并在该资料内登录需要使用的应用。开始任务时会检查当前条件。",12));
+        Button manualLogin=button("打开携程后台手动登录");setupCard.addView(manualLogin);
+        manualLogin.setOnClickListener(v->{
+            if(!controlUiCurrent()||!hasWindowFocus()||!manualLogin.isShown())return;
+            if(manualCtripLoginUi!=null&&manualCtripLoginUi.showing())return;
+            try{
+                manualCtripLoginUi=new ManualCtripLoginUi(this,generalApp,()->controlUiCurrent());
+                manualCtripLoginUi.open();
+            }catch(Exception failure){generalFeedback="后台登录未开始："+HeptaAccessibilityService.message(failure);refresh(false);}
+        });
         page.addView(setupCard);
         recoveryCard=new LinearLayout(this);recoveryCard.setOrientation(LinearLayout.VERTICAL);
         recoveryCard.setPadding(dp(12),dp(10),dp(12),dp(10));recoveryCard.setBackgroundColor(0xfffff3df);
@@ -2499,7 +2510,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(profilePermissionService!=null)profilePermissionService.permissionUi().bind(profilePermissionChanged);
         refreshProfilePermission();
     }
-    @Override protected void onResume(){super.onResume();
+    @Override protected void onResume(){super.onResume();if(manualCtripLoginUi!=null)manualCtripLoginUi.foreground(true);
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.refresh();return;}
         if(!controlUiCurrent())return;if(tasks!=null){recheckBackgroundChoice();refresh();}
         if(noteResults!=null)noteResults.resume(generalApp==null?null:generalApp.lastTaskResult());}
@@ -2514,7 +2525,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     @Override protected void onStop(){
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.stop();super.onStop();return;}
         automaticUiDetached();detachControlUi();super.onStop();}
-    @Override protected void onDestroy(){
+    @Override protected void onDestroy(){if(manualCtripLoginUi!=null)manualCtripLoginUi.dismiss();
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.destroy();super.onDestroy();return;}
         automaticUiDetached();detachControlUi();super.onDestroy();}
     private void detachControlUi(){

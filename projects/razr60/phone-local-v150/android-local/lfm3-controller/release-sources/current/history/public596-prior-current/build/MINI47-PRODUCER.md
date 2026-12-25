@@ -1,0 +1,7 @@
+# Optional native producer
+
+The main public App build takes the two passive Mini47 executables as exact, locked runtime inputs. It does not run or rebuild them. Both executables and all seven C/H source files are identified in ../NATIVE-PROVENANCE.json.
+
+The public producer removes private host paths and the original local job identifier. All original function bodies, compiler/linker arguments, source hashes, tool hashes, seven link-member hashes and ELF checks remain unchanged. Its explicit configuration supplies an output root, tool and retained-input locations, the NDK manifest location and a content-pinned link-input provenance receipt. The receipt must still satisfy the original exact schema, seven-member set, restored byte count, tool identities and zero device/compilation scope checks. A receipt bound to different local paths needs its own exact content pin and matching configured paths; the example deliberately leaves this pin unset. No substitute receipt is fabricated by this capsule.
+
+Set HEPTA_MINI47_BUILD_CONFIG to a completed absolute configuration path, then invoke the source producer with exactly --execute to request only a HOST cross-build. This optional producer was syntax-checked and its unchanged function bodies were verified in this projection, but it was not executed as part of the App rebuild. Its output does not authorize any device cleanup, model retirement, or use of an old lease. Models, device journals, credentials and original private receipts are not published.

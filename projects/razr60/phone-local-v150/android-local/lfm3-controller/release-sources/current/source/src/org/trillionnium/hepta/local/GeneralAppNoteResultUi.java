@@ -57,9 +57,9 @@ final class GeneralAppNoteResultUi {
                 boolean repeat=reloadPending;reloadPending=false;if(repeat){request();return;}
                 open.setEnabled(result!=null&&!result.entries.isEmpty());
                 if(failure!=null){preview.setText(failure);return;}
-                if(result.entries.isEmpty()){preview.setText("还没有已确认保存的历史笔记。"+(result.limited?" 本次只读取最近的任务记录。":""));return;}
+                if(result.entries.isEmpty()){preview.setText(result.limited?"本次读取范围内还没有已确认保存的历史笔记。部分记录尚未检查。":"还没有已确认保存的历史笔记。");return;}
                 GeneralAppVerifiedNote latest=result.entries.get(0).note;
-                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 Notally\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n显示最近保存的笔记。":""));
+                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 Notally\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n本次显示已核验的部分历史记录。":""));
             });
         },"hepta-note-result-reader").start();
     }

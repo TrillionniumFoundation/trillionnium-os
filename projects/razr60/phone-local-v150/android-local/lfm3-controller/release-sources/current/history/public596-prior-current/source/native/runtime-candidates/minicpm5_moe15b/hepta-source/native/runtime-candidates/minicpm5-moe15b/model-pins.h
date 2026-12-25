@@ -1,0 +1,35 @@
+#pragma once
+#include <cstdint>
+struct MobiPin { const char * name; uint64_t bytes; const char * sha256; };
+static const MobiPin mobi_model_pins[] = {
+    {"experts-htp-tiled/layer_001.bin",216268800ULL,"bfcea4c6f679397793a44520687f86ed98ac9fff3492a3f12c44785f6110381e"},
+    {"experts-htp-tiled/layer_002.bin",216268800ULL,"d44ffef8d4d10164c37388bde3ce59c61dd82cdf2f9af2ee22e1bb6bd72fab0f"},
+    {"experts-htp-tiled/layer_003.bin",216268800ULL,"ba5026f7f31e1a3a78a7d7227bc6015716bad89646893b0335f03a59dcba0429"},
+    {"experts-htp-tiled/layer_004.bin",216268800ULL,"bc73d42b74f1b98cabe9140f6af4fe3f3d5fd1a029779174d2ee41cc3953c067"},
+    {"experts-htp-tiled/layer_005.bin",216268800ULL,"d68b69c4da32293bcf9ed279329bd82bc1d2bb0f16544dd1d791e0c3ff8c05c7"},
+    {"experts-htp-tiled/layer_006.bin",216268800ULL,"2e780ea0f67f33bae50a3685945e786f54702c0b3618946675c2c0ecb8dac73a"},
+    {"experts-htp-tiled/layer_007.bin",216268800ULL,"b264b9fdcdc13527c37caaa21465cb8a6133e837272da72fb7c3fcd302c5e057"},
+    {"experts-htp-tiled/layer_008.bin",216268800ULL,"fc8e3a65f553974361dc8eebc0c451f1a27a721e4fff9a9c190f13bc531d7413"},
+    {"experts-htp-tiled/layer_009.bin",216268800ULL,"08df7cee1b007a3c08938395233382c0b366b077b084c20d44031995f74bd30b"},
+    {"experts-htp-tiled/layer_010.bin",216268800ULL,"1d48796042965e43aea315274def238971317c05a32ad8a0e6ba81aaeb6a7a0a"},
+    {"experts-htp-tiled/layer_011.bin",216268800ULL,"9ca47938c59453e8a21132cfadcedc53f585ea10fa75a74b36676ac0560a1117"},
+    {"experts-htp-tiled/layer_012.bin",216268800ULL,"6da02d2c503080b3e9598935b035606197e010f0665b859156331e0dbee87c8b"},
+    {"experts-htp-tiled/layer_013.bin",216268800ULL,"0a54ec482c0cebbe126a4d51509df7c5685698d7f5862cef5ae24b319b3ce9fa"},
+    {"experts-htp-tiled/layer_014.bin",216268800ULL,"5fa78eb69ba0c79eb03a54c6d67d3227f8240a00cf5b76e7eb7529b66deef7f0"},
+    {"experts-htp-tiled/layer_015.bin",216268800ULL,"4bd7b3ef29b7dfedba593dd2db62958b4e1f6684e9898ce83a85aa1869ed89da"},
+    {"experts-htp-tiled/layer_016.bin",216268800ULL,"afc0de5b5ae5a997aa4ec772897e8b238c8eda1dc3d3a01c893525b8fa23e002"},
+    {"experts-htp-tiled/layer_017.bin",216268800ULL,"9cc3ac7d5ada363935e6652b0f4bf1b9a5c64f59bbe9476194dea00a1f4c464e"},
+    {"experts-htp-tiled/layer_018.bin",216268800ULL,"72bdc6f64518a33e60746d238fbdebdf5b18d67705ef7c3d0dd5bac782a5254e"},
+    {"experts-htp-tiled/layer_019.bin",216268800ULL,"8761aeb33ac22ff0a25d9d910e14cb23e4ab2cbecbea6aa24b93401bdd04fb5d"},
+    {"experts-htp-tiled/layer_020.bin",216268800ULL,"895df8457d84a0b3150e59a57a739ad11b9b39205a09b1ae8e4134eedc81650d"},
+    {"experts-htp-tiled/layer_021.bin",216268800ULL,"1f44fb213a1ca437af584f14a54d73ef9f58e74c7c3f761e7dea9f446742741f"},
+    {"experts-htp-tiled/layer_022.bin",216268800ULL,"7d10e08f242898735af834f61ed1a5a98723f7638aef5ccfdd3da98cc611e326"},
+    {"experts-htp-tiled/layer_023.bin",216268800ULL,"87bfa66e5aab455bc91eb40f694ef718ea827be9907101783ecf7590017d7b63"},
+    {"experts-htp-tiled/layer_024.bin",216268800ULL,"6f747c7dd97af73da78f477ef6c10d80e14173853c14616d341a7ff6ba9cebf7"},
+    {"experts-htp-tiled/layer_025.bin",216268800ULL,"de70d14f0a8646fa21174c92811fe7e2a5e24c0a296ec6eac0c8f2b217c38b53"},
+    {"experts-htp-tiled/layer_026.bin",216268800ULL,"2deb21f8a13f1c38af4177d539ee69fc1a76c5c7905265dc98e2f8f830dbc123"},
+    {"experts-htp-tiled/layer_027.bin",216268800ULL,"6ddae13e63df982d1397875414c354c6915a1b08ade9d0c787e53e37503a1f39"},
+    {"experts-htp-tiled/manifest.json",148393ULL,"eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839"},
+    {"minicpm5-les-hexagon.gguf",986587680ULL,"e92a5cdc9b483e4e1d87225f6facbacb1c66822973acdfd1c6a966d4dd6970be"},
+};
+static_assert(sizeof(mobi_model_pins)/sizeof(mobi_model_pins[0])==29,"complete Mini5 bundle required");

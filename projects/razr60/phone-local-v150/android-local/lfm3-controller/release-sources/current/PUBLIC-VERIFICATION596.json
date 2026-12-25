@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.public596.verification-summary.v1",
+  "version_code": 596,
+  "public_rebuild": {
+    "passed": true,
+    "result": "PUBLIC-BUILD-RESULT596.json",
+    "comparison": "PUBLIC-BUILD-COMPARISON596.json",
+    "java_sources": 554,
+    "classes": 2489,
+    "steps": 8,
+    "new_build_invocations": 1
+  },
+  "original_owner_qualification": {
+    "bytes": 10186,
+    "sha256": "9b7756e7af6a924386458c4d4acb97e0f59e5f0e1eb0f875e973c77e2de991c8",
+    "new_runs_by_publication": 0,
+    "production_overlay": false
+  },
+  "selected_original_host_results": {
+    "inline_layout_cases": 54,
+    "manual_login_checks": 60,
+    "history": {
+      "cases": 12,
+      "checks": 254,
+      "scope": "Authored Android/body-refusal ports; does not prove real Note body access or current phone history success."
+    },
+    "initial_page_round_retry": [
+      {
+        "cases": 12,
+        "checks": 38
+      },
+      {
+        "cases": 14,
+        "checks": 51
+      }
+    ],
+    "qualification_review": {
+      "bytes": 33382,
+      "sha256": "db2398243049a50a0bc881198a7dd5e66a22b7cc50392b44f728ec25d184945a"
+    }
+  },
+  "behavioral_limits": [
+    "One complete initial-page retry only; a still-null root in the second round is rejected.",
+    "History metadata checks are cooperative and bounded; existing result-count and byte limits remain.",
+    "Prior35/36 budget qualification remains a historical failure; this build does not rerun or relabel it.",
+    "No Phone action, model inference or native test was performed for public reconstruction."
+  ],
+  "current_business_result": "Pending; actual596 product protected-history cleanup remains unresolved.",
+  "private_originals_distributed": false
+}

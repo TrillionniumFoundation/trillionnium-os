@@ -41,6 +41,8 @@ final class XiaomiProductSearchResults {
             if(Boolean.TRUE.equals(row.get("visible"))&&forbidden((String)row.get("text")))return null;
         }
         Map<?,?> root=raw.get("0"),scroll=raw.get("0/1"),sort=raw.get("0/2");
+        if(passive(sort,VIEW,true,false)&&eq(sort,"children",0))
+            return inlineResults(raw,root,scroll,sort,windowBounds,query);
         if(!XiaomiSearchCardFacts.sealedBox(root,windowBounds[0],windowBounds[1],windowBounds[2],windowBounds[3])
                 ||!passive(root,"android.widget.FrameLayout",false,false)||!eq(root,"children",3)
                 ||!(passive(scroll,"android.widget.ScrollView",false,false)||passive(scroll,"android.widget.ScrollView",false,true))
@@ -107,6 +109,137 @@ final class XiaomiProductSearchResults {
         value.put("title_source",fact(title));value.put("currency_source",fact(yen));value.put("amount_source",fact(price));
         return Collections.unmodifiableMap(value);
     }
+    /** The native inline-sort layout is a second closed AX family.  Every
+     * node remains in the graph; clipped children never supply a price. */
+    private static Map<String,Object> inlineResults(Map<String,Map<?,?>> raw,Map<?,?> root,Map<?,?> scroll,
+            Map<?,?> overlay,int[] wb,String query){
+        if(!XiaomiSearchCardFacts.sealedBox(root,wb[0],wb[1],wb[2],wb[3])
+                ||!passive(root,"android.widget.FrameLayout",false,false)||!eq(root,"children",3)||!empty(root)
+                ||!passive(scroll,"android.widget.ScrollView",false,true)||!inside(scroll,root)||!empty(scroll)
+                ||!passive(overlay,VIEW,true,false)||!eq(overlay,"children",0)||!inside(overlay,root)||!empty(overlay))return null;
+        for(Map<?,?> n:raw.values())if(Boolean.TRUE.equals(n.get("visible"))
+                &&((String)n.get("text")).matches("(?s).*(?:广告|加载中|正在加载|网络异常|网络错误|网络不给力|网络连接|请求失败|重新加载|点击重试|暂无网络|无网络|暂时无法|服务异常).*"))return null;
+        String[] hp={"0/0","0/0/0","0/0/0/0","0/0/0/0/0","0/0/0/0/0/0"};
+        String[] types={VIEW,VIEW,"android.widget.HorizontalScrollView",VIEW,TEXT};
+        Map<?,?> previous=root,queryRow=null;
+        for(int i=0;i<hp.length;i++){
+            Map<?,?> n=raw.get(hp[i]);boolean last=i==4;
+            if(!passive(n,types[i],i==1||i==3,false)||!eq(n,"children",last?0:1)||!inside(n,previous)
+                    ||!(last?query:"").equals(n.get("text"))||!"".equals(n.get("description"))||!"".equals(n.get("view_id")))return null;
+            String mirror="0/1/0"+hp[i].substring(3);Map<?,?> m=raw.get(mirror);
+            if(!hiddenPassive(m,types[i],i==1||i==3)||!eq(m,"children",last?0:1)
+                    ||!n.get("text").equals(m.get("text"))||!"".equals(m.get("description"))||!"".equals(m.get("view_id"))
+                    ||!n.get("bounds").equals(m.get("bounds")))return null;
+            previous=n;queryRow=n;
+        }
+        int children=((Number)scroll.get("children")).intValue();
+        if(children<8||children>19)return null;
+        String[] labels={"综合","销量","价格","新品优先","筛选"};
+        int sortBottom=-1,sortTop=-1,lastRight=Integer.MIN_VALUE;
+        for(int i=0;i<labels.length;i++){
+            String path="0/1/"+(i+1);Map<?,?> group=raw.get(path),label=raw.get(path+"/0");
+            if(!passive(group,VIEW,true,false)||!eq(group,"children",1)||!inside(group,scroll)||!empty(group)
+                    ||!text(label)||!inside(label,group)||!labels[i].equals(label.get("text"))
+                    ||edge(group,1)<=edge(queryRow,3)||edge(group,0)<lastRight)return null;
+            if(i==0){sortTop=edge(group,1);sortBottom=edge(group,3);}
+            else if(edge(group,1)!=sortTop||edge(group,3)!=sortBottom)return null;
+            lastRight=edge(group,2);
+        }
+        Map<?,?> filters=raw.get("0/1/6");
+        if(!passive(filters,"android.widget.HorizontalScrollView",false,false)||!inside(filters,scroll)||!empty(filters)
+                ||edge(filters,1)!=sortBottom||!eq(filters,"children",4))return null;
+        // Retained native filter labels identify this result-page family.
+        String[] filterLabels={"价格区间","屏幕","电池容量","蓝牙"};lastRight=Integer.MIN_VALUE;
+        for(int i=0;i<filterLabels.length;i++){
+            String p="0/1/6/"+i;Map<?,?> group=raw.get(p),label=raw.get(p+"/0");
+            if(!passive(group,VIEW,true,false)||!eq(group,"children",1)||!inside(group,filters)||!empty(group)
+                    ||!text(label)||!inside(label,group)||!filterLabels[i].equals(label.get("text"))
+                    ||edge(group,0)<lastRight)return null;
+            lastRight=edge(group,2);
+        }
+        List<Map<String,Object>> cards=new ArrayList<>();List<String> excluded=new ArrayList<>();
+        int lastBottom=edge(filters,3);
+        for(int i=7;i<children;i++){
+            String p="0/1/"+i;Map<?,?> row=raw.get(p);
+            if(!passive(row,VIEW,true,false)||!inside(row,scroll)||!empty(row)||edge(row,1)<lastBottom)return null;
+            Map<String,Object> c=quotedCard(raw,row,p,scroll);
+            if(c==null){
+                if(i!=children-1||!clippedBottomCard(raw,row,p,scroll))return null;
+                excluded.add(p);
+            }else cards.add(c);
+            lastBottom=edge(row,3);
+        }
+        if(cards.isEmpty()||cards.size()>12)return null;
+        Map<String,Object> out=new LinkedHashMap<>();
+        out.put("schema",SCHEMA);out.put("page_kind","search_cards");out.put("page_layout","inline_sort_filters.v1");
+        out.put("query_literal",query);out.put("query_sha256",ProductSearchWorkflow.hash(query));out.put("query_source",fact(queryRow));
+        out.put("results_container_path","0/1");out.put("complete_raw_nodes",raw.size());
+        out.put("displayed_result_count",cards.size());out.put("observed_card_count",children-7);
+        out.put("excluded_incomplete_card_paths",Collections.unmodifiableList(excluded));
+        out.put("cards",Collections.unmodifiableList(cards));out.put("empty_source",JSONObject.NULL);
+        out.put("query_relevance_verified",false);out.put("creates_node_reference",false);out.put("grants_action_authority",false);
+        return Collections.unmodifiableMap(out);
+    }
+    private static boolean hiddenPassive(Map<?,?> n,String type,boolean click){
+        if(n==null||!Boolean.FALSE.equals(n.get("visible")))return false;
+        Map<Object,Object> visible=new LinkedHashMap<>();visible.putAll(n);visible.put("visible",true);
+        return passive(visible,type,click,false);
+    }
+    private static boolean clippedBottomCard(Map<String,Map<?,?>> raw,Map<?,?> row,String p,Map<?,?> scroll){
+        if(edge(row,3)!=edge(scroll,3)||!XiaomiSearchCardFacts.sealedIntegerAtLeast(row,"children",3))return false;
+        int count=((Number)row.get("children")).intValue();if(count>32)return false;
+        for(int i=0;i<count;i++){
+            Map<?,?> n=raw.get(p+"/"+i);
+            if(!hiddenPassive(n,TEXT,false)||!eq(n,"children",0)||!"".equals(n.get("description"))||!"".equals(n.get("view_id"))
+                    ||edge(n,1)<edge(scroll,3)||edge(n,3)!=edge(scroll,3)||edge(n,0)<edge(row,0)
+                    ||edge(n,2)>edge(row,2)||edge(n,2)<=edge(n,0))return false;
+        }
+        int descendants=0;for(String path:raw.keySet())if(path.startsWith(p+"/"))descendants++;
+        return descendants==count;
+    }
+    private static Map<String,Object> quotedCard(Map<String,Map<?,?>> raw,Map<?,?> row,String p,Map<?,?> scroll){
+        Map<String,Object> base=card(raw,row,p,scroll);if(base==null)return null;
+        Map<?,?> source=(Map<?,?>)base.get("currency_source");int yen=index((String)source.get("path"));
+        int count=((Number)row.get("children")).intValue(),next=yen+2;
+        Map<?,?> price=raw.get(p+"/"+(yen+1)),prior=price,qualifier=null;
+        if(next<count&&"起".equals(raw.get(p+"/"+next).get("text"))){
+            qualifier=raw.get(p+"/"+next++);if(!adjacent(prior,qualifier))return null;prior=qualifier;
+        }
+        Map<String,Object> comparison=null;
+        if(next<count){
+            Map<?,?> n=raw.get(p+"/"+next);String s=(String)n.get("text");
+            String label="",role="unlabelled_comparison";
+            if(s.startsWith("原价")){label="原价";role="labelled_original";s=s.substring(2);}
+            else if(s.startsWith("参考价")){label="参考价";role="labelled_reference";s=s.substring(3);}
+            if(s.matches("[￥¥]"+MONEY)){
+                if(!adjacent(prior,n)||new BigDecimal(s.substring(1)).signum()<=0)return null;
+                comparison=new LinkedHashMap<>();comparison.put("amount",s.substring(1));comparison.put("currency","CNY");
+                comparison.put("meaning",role);comparison.put("source",fact(n));
+                comparison.put("original_price_label_verified","原价".equals(label));
+                comparison.put("historical_original_price_verified",false);prior=n;next++;
+            }
+        }
+        if(next<count){
+            Map<?,?> review=raw.get(p+"/"+next++);String s=(String)review.get("text");
+            if(!s.matches("[0-9]+(?:\\.[0-9]+)?[万亿]?\\+?条评价[ ]+[0-9]{1,3}%满意")
+                    ||edge(review,1)<=edge(price,3))return null;
+            int pct=Integer.parseInt(s.substring(s.lastIndexOf(' ')+1,s.indexOf('%')));if(pct>100)return null;
+        }
+        if(next!=count)return null;
+        // A bare amount elsewhere cannot stand in for another product's price.
+        for(int i=1;i<yen;i++){
+            String s=(String)raw.get(p+"/"+i).get("text");
+            if(s.matches("[￥¥]"+MONEY)||s.equals("起")||s.startsWith("原价")||s.startsWith("参考价"))return null;
+        }
+        Map<String,Object> quote=new LinkedHashMap<>();
+        quote.put("schema","hepta.product-displayed-quote.v1");quote.put("amount",base.get("amount"));quote.put("currency","CNY");
+        quote.put("price_kind",qualifier==null?"displayed":"starting_from");quote.put("amount_source",base.get("amount_source"));
+        quote.put("currency_source",base.get("currency_source"));quote.put("qualifier_source",qualifier==null?JSONObject.NULL:fact(qualifier));
+        quote.put("comparison_price",comparison==null?JSONObject.NULL:Collections.unmodifiableMap(comparison));
+        quote.put("checkout_price_verified",false);
+        Map<String,Object> out=new LinkedHashMap<>(base);out.put("displayed_quote",Collections.unmodifiableMap(quote));
+        return Collections.unmodifiableMap(out);
+    }
     static String summary(Map<?,?> facts){
         if(facts==null||!SCHEMA.equals(facts.get("schema"))||!(facts.get("query_literal") instanceof String))return null;
         String query=(String)facts.get("query_literal");
@@ -122,6 +255,19 @@ final class XiaomiProductSearchResults {
             if(!(c.get("product_title") instanceof String)||!(c.get("amount") instanceof String)||!"CNY".equals(c.get("currency"))
                     ||!((String)c.get("amount")).matches(MONEY))return null;
             if(i>0)out.append("；");out.append(c.get("product_title")).append("，人民币 ").append(c.get("amount")).append(" 元");
+            if(c.get("displayed_quote") instanceof Map){
+                Map<?,?> q=(Map<?,?>)c.get("displayed_quote");
+                if("starting_from".equals(q.get("price_kind")))out.append("起");
+                else if(!"displayed".equals(q.get("price_kind")))return null;
+                if(q.get("comparison_price") instanceof Map){
+                    Map<?,?> cp=(Map<?,?>)q.get("comparison_price");Object amount=cp.get("amount");
+                    if(!(amount instanceof String)||!((String)amount).matches(MONEY))return null;
+                    if("labelled_original".equals(cp.get("meaning")))out.append("（页面标示原价 ").append(amount).append(" 元，历史成交价未核验）");
+                    else if("labelled_reference".equals(cp.get("meaning")))out.append("（页面参考价 ").append(amount).append(" 元）");
+                    else if("unlabelled_comparison".equals(cp.get("meaning")))out.append("（另列对比价 ").append(amount).append(" 元，原价含义未核验）");
+                    else return null;
+                }
+            }
         }
         return out.append("。此为当前读取的页面展示价，未核验商品匹配、库存、所选规格或结算价。").toString();
     }

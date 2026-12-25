@@ -1527,7 +1527,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 calendarNode==null?run.workDeadline():calendarNode.grant.deadline,run.resource.expires);
         final long originalActionDeadline=calendarNode!=null?calendarNode.openingPreparationDeadline(ordinaryActionDeadline):
                 productHomeOpen?GeneralAppProductSearchTool.homePreparationDeadline(this,action,modelRunId,ordinaryActionDeadline):
-                ordinaryActionDeadline;
+                GeneralAppProductSearchTool.normalSearchPreparationDeadline(this,action,modelRunId,ordinaryActionDeadline);
         try(GeneralAppObservation fresh=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
             if(!graph.window.same(fresh.graph.window)||!after.taskTokenId.equals(fresh.after.taskTokenId)
                     ||after.parentTaskId!=fresh.after.parentTaskId||(!targetBound&&!graph.sha256.equals(fresh.graph.sha256))){
@@ -1592,7 +1592,12 @@ final class GeneralAppObservation implements AutoCloseable {
             final GeneralAppProductQuery.InputContext productInput;
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
-            catch(GeneralAppProductQuery.InputChanged changed){throw new StaleFrame(changed.getMessage());}
+            catch(GeneralAppProductQuery.InputChanged changed){
+                if(action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child&&changed.normalSearchTopologyChange())
+                    throw GeneralAppProductSearchTool.normalSearchChangedBeforeClaim(this,action,modelRunId,fresh,selected.id,
+                            originalActionPreparationStarted,originalActionDeadline,changed);
+                throw new StaleFrame(changed.getMessage());
+            }
             final ProductHomeFinalInput productHome=productHomeOpen&&!productHomeEntry.existingResults?new ProductHomeFinalInput(this,action,modelRunId,productControl,freshProductControl):null;
             final PreparedAxTarget preparedAx=targetBound?new PreparedAxTarget(fresh,selected,originalActionDeadline,calendarNode,productHome):null;
             need(productHome==null||preparedAx!=null,"GENERAL_PRODUCT_FINAL_HOME_AX_REQUIRED");

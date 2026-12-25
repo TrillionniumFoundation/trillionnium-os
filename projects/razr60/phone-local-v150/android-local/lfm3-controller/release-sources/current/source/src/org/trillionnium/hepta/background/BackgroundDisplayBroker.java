@@ -1720,9 +1720,10 @@ public final class BackgroundDisplayBroker {
         finally {
             if(down!=null)down.recycle();if(up!=null)up.recycle();
             if(capture!=null) {
-                proof.put("owned_window_continuity",new JSONObject(capture.generalVisualContinuityEvidence()));
                 try{capture.unregisterAndDrain(Math.min(r.deadline,expires));}
                 catch(Throwable error){proof.put("listener_close_failure",code(error));if(failure==null)failure=error;}
+                proof.put("owned_window_continuity",new JSONObject(capture.generalVisualContinuityEvidence()));
+                proof.put("continuity_evidence_after_listener_drain",capture.locallyDrained());
                 proof.put("listener_lifecycle",new JSONObject(capture.evidence()));
                 synchronized(dispatchGate){if(calendarWindowCapture==capture&&capture.locallyDrained())calendarWindowCapture=null;}
             }

@@ -1,0 +1,204 @@
+{
+  "commercial_authorization_asserted": false,
+  "files": [
+    {
+      "bytes": 13859,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/LICENSE",
+      "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8"
+    },
+    {
+      "bytes": 1445,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/cmake/license.cmake",
+      "sha256": "083515dff8a9b8696e348c7c616934e53941a7db30e1b3f092576632e9a2d1d4"
+    },
+    {
+      "bytes": 1075,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/cpp-httplib/LICENSE",
+      "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+    },
+    {
+      "bytes": 1062,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/LICENSE",
+      "sha256": "b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee"
+    },
+    {
+      "bytes": 1078,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/ggml/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 11357,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/ggml/src/ggml-cuda/sageattention/LICENSE",
+      "sha256": "178f46f58127373d449565589a32c2b5b60c082934618c17b7ce6890c61ef394"
+    },
+    {
+      "bytes": 1481,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/thirdparty/LICENSE.darts_clone.txt",
+      "sha256": "155f59997298ee336602c49f9c1110f268ac394ca2197eb02647a3555935ad52"
+    },
+    {
+      "bytes": 1366,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/thirdparty/oniguruma/COPYING",
+      "sha256": "0dff717fb611b9c9bd9776a5df9c4e029030f8dbc023b77f3678cf495495b933"
+    },
+    {
+      "bytes": 5218,
+      "origin": "verified-staged-source",
+      "relative": "licenses/upstream/vendor/sdcpp-hexagon/thirdparty/utf8proc/LICENSE.md",
+      "sha256": "767edbcafb23016d7f203aaf2cbdef5690ad58bcede52ee241427dcb816cd644"
+    },
+    {
+      "bytes": 148,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/CMakePresets.json.license",
+      "sha256": "1f2a394f776826f867184c1629b45a9251971a058bd50f9ac69ae34668c0a603"
+    },
+    {
+      "bytes": 10280,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/LICENSES/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "bytes": 1460,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/LICENSES/BSD-3-Clause.txt",
+      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+    },
+    {
+      "bytes": 143,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/docs/imatmul/imgs/lhs_igemm.png.license",
+      "sha256": "90c6e5c513e9e416d112303c83362b2643aa92ff4f141af6d33f1ec4d886718a"
+    },
+    {
+      "bytes": 143,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/docs/imgs/kai_rhs_packing_pattern_1.png.license",
+      "sha256": "48b1cb48b1e086ad13e184df769cb2cb901a88bd40c2eee6a0e2d4cc69cdf2fb"
+    },
+    {
+      "bytes": 143,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/docs/imgs/kai_rhs_packing_pattern_2.png.license",
+      "sha256": "48b1cb48b1e086ad13e184df769cb2cb901a88bd40c2eee6a0e2d4cc69cdf2fb"
+    },
+    {
+      "bytes": 144,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/docs/matmul_qsi4cx/imgs/int4_matmul_per_channel.png.license",
+      "sha256": "b41265d4c2e9ccb628d61a584fba716ff1d6d67ad82b7efa4ed8c40971e05f2f"
+    },
+    {
+      "bytes": 76,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/third_party/benchmark-v1.9.4.zip.license",
+      "sha256": "efac7aad245879379d004bfe17e45481bc49933f12035acffda7dc81f6e3f726"
+    },
+    {
+      "bytes": 78,
+      "origin": "verified-staged-source",
+      "relative": "licenses/kleidiai/kleidiai-v1.24.0/third_party/googletest-v1.17.0.zip.license",
+      "sha256": "5dc961af20400ae19cd794d53dd7bcf93c6b1819e92d02243cf96550246eb2a6"
+    },
+    {
+      "bytes": 1053,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "da9c038253092b4992247bae77088eddfc1eca53",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/licenses/LICENSE-curl",
+      "sha256": "55467d323c2e3de4eb87ab345799b25e6f0967a8cfae0b70f36c2a42c0cfc931"
+    },
+    {
+      "bytes": 1074,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "47c418e0726767c755c592cab89164219b45c43a",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/licenses/LICENSE-httplib",
+      "sha256": "f8c53951438545b8ed61176d9071bd1039e81502f9ec9590b85ccd5c71a08473"
+    },
+    {
+      "bytes": 1075,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "b5a10275c1cdff6d2d1b4d84f51922d42499dec5",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/licenses/LICENSE-jsonhpp",
+      "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+    },
+    {
+      "bytes": 1472,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "b006b3b24dcf79007f257178d29a52e5c7fe67fd",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/licenses/LICENSE-linenoise",
+      "sha256": "211358a422262efacbd4618154d97ab2e28aea15265aaebf1d58ffb3a775b1af"
+    },
+    {
+      "bytes": 1078,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "e7dca554bcb802f98408383a864404e3aa4eacca",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/licenses/LICENSE-llamacpp",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 2994,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "cdd6a6536ffa2ddf6e505e6fb8a9bc75964f29fa",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/Android-App/LICENSE",
+      "sha256": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9"
+    },
+    {
+      "bytes": 1072,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "76f67efdc6470081b512a8db5bf2b1d4962d9c3c",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/gguf-py/LICENSE",
+      "sha256": "ef78c7e6659e34c798194f0d344e807c722de70cbca1359ef54772661e11ca38"
+    },
+    {
+      "bytes": 3125,
+      "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+      "git_blob": "c1a05936a1ed7206339660a693e84dc73b7d0df7",
+      "origin": "official-same-commit-git-blob",
+      "relative": "licenses/upstream/THIRD_PARTY_NOTICES.md",
+      "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959"
+    },
+    {
+      "bytes": 516438,
+      "origin": "verified-retained-ndk-notice",
+      "relative": "licenses/ndk-r28c/NOTICE",
+      "sha256": "faf0dc52cf6ce9ab09a04b0c074a378dd2565ee1ed9bc1179d83793bcdba012e"
+    },
+    {
+      "bytes": 799639,
+      "origin": "verified-retained-ndk-notice",
+      "relative": "licenses/ndk-r28c/NOTICE.toolchain",
+      "sha256": "789714a9076571c580cf531bdcebec776a4d889c12c3c1108adafc6e4338710a"
+    },
+    {
+      "bytes": 108,
+      "origin": "verified-retained-ndk-notice",
+      "relative": "licenses/ndk-r28c/source.properties",
+      "sha256": "c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5"
+    },
+    {
+      "bytes": 130424,
+      "origin": "verified-retained-ndk-notice",
+      "relative": "licenses/ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/NOTICE",
+      "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+    }
+  ],
+  "schema": "hepta.mini5.public-license-index.v1",
+  "third_party_notices_preserved_verbatim": true,
+  "upstream_license_includes_additional_commercial_terms": true
+}

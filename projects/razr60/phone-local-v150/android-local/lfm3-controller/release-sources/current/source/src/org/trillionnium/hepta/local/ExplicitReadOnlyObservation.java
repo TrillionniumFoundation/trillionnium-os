@@ -81,13 +81,32 @@ final class ExplicitReadOnlyObservation {
             this.round=round;this.stage=stage;this.before=before;this.after=after;this.first=first;
         }
     }
+    /** Only selected() may create this diagnostic from a null framework root.
+     * It carries the actual window tuple, never ownership or action authority. */
+    private static final class RootMissing extends Exception {
+        final boolean initial;final WindowTuple observed;
+        RootMissing(boolean initial,int display,int count,WindowTuple observed){
+            super("EXPLICIT_OBSERVATION_ROOT_MISSING"+census(initial,display,count));
+            this.initial=initial;this.observed=observed;
+        }
+    }
+    private static final class BeforeCaptureRootMissing extends Exception {
+        final int round;final WindowTuple before,after;final WindowOwnership first;
+        final boolean initial;
+        BeforeCaptureRootMissing(int round,WindowTuple before,RootMissing missing,WindowOwnership first){
+            super(missing.getMessage()+" round="+round+" gate=before_capture"
+                    +" before="+before.diagnostic()+" after="+missing.observed.diagnostic());
+            this.round=round;this.before=before;this.after=missing.observed;
+            this.first=first;this.initial=missing.initial;
+        }
+    }
     /** Two complete read rounds at most. A rejected round cannot contribute
      * pixels or nodes to its successor. Only a fresh broker proof may bind the
      * successor to exactly the same retained task, target and scope. */
     static final class ReadRounds {
         final long started,deadline,initialStarted,initialDeadline;
         int round;long previous;String stage="initial_window";
-        WindowTuple before,after;WindowChanged restart;boolean pending,finished;
+        WindowTuple before,after;WindowChanged restart;BeforeCaptureRootMissing rootRestart;boolean pending,finished;
         String rejections="";
         ReadRounds(long started,long deadline,long initialStarted)throws Exception{
             need(started>=0&&started<=Long.MAX_VALUE-15000&&deadline>started
@@ -123,10 +142,14 @@ final class ExplicitReadOnlyObservation {
             before=tuple;stage="fresh_ownership";matches(proof,tuple,now);
             need(proof.observedElapsedMs>=started,"EXPLICIT_OBSERVATION_RESTART_PROOF_PREDATES_CAPTURE");
             if(round==2){
-                need(restart!=null&&tuple.same(restart.after)&&now<initialDeadline,
+                need((restart!=null)^(rootRestart!=null),"EXPLICIT_OBSERVATION_ROUND_LIMIT");
+                WindowTuple expected=restart!=null?restart.after:rootRestart.after;
+                WindowTuple retained=restart!=null?restart.before:rootRestart.before;
+                WindowOwnership original=restart!=null?restart.first:rootRestart.first;
+                need(tuple.same(expected)&&now<initialDeadline,
                         "EXPLICIT_OBSERVATION_RESTART_WINDOW_OR_DEADLINE_CHANGED");
-                matches(restart.first,restart.before,now);sameRetainedTask(restart.first,proof);
-                need(proof.observedElapsedMs>=restart.first.observedElapsedMs,
+                matches(original,retained,now);sameRetainedTask(original,proof);
+                need(proof.observedElapsedMs>=original.observedElapsedMs,
                         "EXPLICIT_OBSERVATION_RESTART_PROOF_CLOCK_CHANGED");
             }
             stage="before_capture";
@@ -135,7 +158,7 @@ final class ExplicitReadOnlyObservation {
             before=change.before;after=change.after;stage=change.stage;
             rejections+=(rejections.isEmpty()?"":";")+change.getMessage();
             current(now);
-            need(change.round==round&&round==1&&restart==null&&!pending,
+            need(change.round==round&&round==1&&restart==null&&rootRestart==null&&!pending,
                     "EXPLICIT_OBSERVATION_ROUND_LIMIT");
             need(("before_capture".equals(change.stage)||"after_ax".equals(change.stage))
                     &&change.before.display==change.after.display&&change.before.task==change.after.task
@@ -144,6 +167,18 @@ final class ExplicitReadOnlyObservation {
             need(now<initialDeadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE");
             matches(change.first,change.before,now);
             restart=change;pending=true;
+        }
+        void rejectedRoot(BeforeCaptureRootMissing change,long now)throws Exception{
+            before=change.before;after=change.after;stage="before_capture";
+            rejections+=(rejections.isEmpty()?"":";")+change.getMessage();
+            current(now);
+            need(change.round==round&&round==1&&restart==null&&rootRestart==null&&!pending,
+                    "EXPLICIT_OBSERVATION_ROUND_LIMIT");
+            need(!change.initial&&change.before.same(change.after),
+                    "EXPLICIT_OBSERVATION_ROOT_RESTART_ONLY_SAME_WINDOW");
+            need(now<initialDeadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE");
+            matches(change.first,change.before,now);
+            rootRestart=change;pending=true;
         }
         void complete(long now)throws Exception{current(now);need(round>=1&&round<=2&&!pending,"EXPLICIT_OBSERVATION_ROUND_LIMIT");finished=true;stage="publish";}
         String failure(Exception failure){
@@ -209,7 +244,9 @@ final class ExplicitReadOnlyObservation {
             AccessibilityWindowInfo w=rows.get(0);
             need(w!=null&&w.getDisplayId()==display&&w.getType()==AccessibilityWindowInfo.TYPE_APPLICATION,
                     "EXPLICIT_OBSERVATION_WINDOW_OWNER_UNKNOWN");
-            AccessibilityNodeInfo root=w.getRoot();need(root!=null,"EXPLICIT_OBSERVATION_ROOT_MISSING");
+            AccessibilityNodeInfo root=w.getRoot();
+            if(root==null)throw new RootMissing(initial,display,count,new WindowTuple(w.getDisplayId(),
+                    HeptaAccessibilityService.actualProfileAccessibilityTaskId(w),w.getId()));
             AccessibilityWindowInfo copy=null;
             try{
                 need(root.refresh()&&session.observedTarget().packageName.contentEquals(root.getPackageName()==null?"":root.getPackageName())
@@ -220,6 +257,7 @@ final class ExplicitReadOnlyObservation {
                 copy=null;root=null;need(selected.task>0,"EXPLICIT_OBSERVATION_TASK_UNKNOWN");return selected;
             }finally{if(root!=null)root.recycle();if(copy!=null)copy.recycle();}
         }catch(InitialWindowsNotReady pending){throw pending;}
+        catch(RootMissing missing){throw missing;}
         catch(Exception failure){
             if(selected!=null)selected.close();
             throw new java.io.IOException(HeptaAccessibilityService.message(failure)+census(initial,display,count),failure);
@@ -247,6 +285,9 @@ final class ExplicitReadOnlyObservation {
             }catch(WindowChanged changed){
                 try{rounds.rejected(changed,SystemClock.elapsedRealtime());}
                 catch(Exception refused){throw new java.io.IOException(rounds.failure(refused),refused);}
+            }catch(BeforeCaptureRootMissing missing){
+                try{rounds.rejectedRoot(missing,SystemClock.elapsedRealtime());}
+                catch(Exception refused){throw new java.io.IOException(rounds.failure(refused),refused);}
             }catch(Exception failure){throw new java.io.IOException(rounds.failure(failure),failure);}
         }
         throw new IllegalStateException("EXPLICIT_OBSERVATION_ROUND_LIMIT");
@@ -261,6 +302,7 @@ final class ExplicitReadOnlyObservation {
             final int round=rounds.round;
             CountDownLatch done=new CountDownLatch(1);AtomicReference<Bitmap> image=new AtomicReference<Bitmap>();AtomicReference<String> error=new AtomicReference<String>();
             AtomicReference<WindowChanged> changedWindow=new AtomicReference<WindowChanged>();
+            AtomicReference<BeforeCaptureRootMissing> missingRoot=new AtomicReference<BeforeCaptureRootMissing>();
             final Object transfer=new Object();final boolean[] accepted={false};final long[] captured={-1};
             final long screenshotDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+5000);
             AccessibilityScreenshotCapture.request(service,before.display,screenshotDeadline,
@@ -269,6 +311,8 @@ final class ExplicitReadOnlyObservation {
                         need(service.modelSettingsIdle(),"EXPLICIT_OBSERVATION_SERVICE_BUSY");
                         try(Window current=selected(service,session,false)){
                             sameWindow(round,"before_capture",before,current,first);
+                        }catch(RootMissing missing){
+                            throw new BeforeCaptureRootMissing(round,tuple(before),missing,first);
                         }
                         return true;
                     },now->{synchronized(transfer){return !accepted[0];}},new AccessibilityService.TakeScreenshotCallback(){
@@ -287,6 +331,7 @@ final class ExplicitReadOnlyObservation {
             },failure->{
                 synchronized(transfer){accepted[0]=true;Bitmap abandoned=image.getAndSet(null);if(abandoned!=null)abandoned.recycle();}
                 if(failure instanceof WindowChanged)changedWindow.set((WindowChanged)failure);
+                if(failure instanceof BeforeCaptureRootMissing)missingRoot.set((BeforeCaptureRootMissing)failure);
                 error.set(HeptaAccessibilityService.message(failure));done.countDown();
             });
             boolean returned;
@@ -300,6 +345,7 @@ final class ExplicitReadOnlyObservation {
             if(!returned||bitmap==null){
                 if(bitmap!=null)bitmap.recycle();
                 if(returned&&changedWindow.get()!=null)throw changedWindow.get();
+                if(returned&&missingRoot.get()!=null)throw missingRoot.get();
                 throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());
             }
             try{
