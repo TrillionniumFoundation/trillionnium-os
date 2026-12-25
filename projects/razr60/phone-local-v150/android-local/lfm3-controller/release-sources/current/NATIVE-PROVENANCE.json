@@ -14,15 +14,20 @@
     "replaced": 0,
     "unchanged": 74
   },
+  "actual593_to597": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
   "asset_count": 4,
   "current_all74_payload_members_equal_retained_public_runtime": true,
   "current_native_runtime_closure": {
     "bytes": 40776,
-    "sha256": "2f36e30ece21a523abf6fc7029a585fcb7d4e85c61e368ddb2227d0a2221abdd"
+    "sha256": "be53893528635afb2e47fd1a56ee79be42d226e11d0f8e3082ba94978fc0917b"
   },
   "current_owner_build": {
-    "bytes": 8640,
-    "sha256": "c14e9bfd21240d3844a43f595e80e2c1191390177b6f13eec35d5edba365bf3c"
+    "bytes": 10902,
+    "sha256": "0ff8e8e829659a41dc0dbadbe1a61aa5615cfc343bc345d3f509e3a2413c98d5"
   },
   "historical592_independent_native_compare": {
     "bytes": 5691,
@@ -680,6 +685,6 @@
     "native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json",
     "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json"
   ],
-  "schema": "hepta.public593.native-provenance.v1",
+  "schema": "hepta.public597.native-provenance.v1",
   "signal_receipt_is_not_process_exit_proof": true
 }

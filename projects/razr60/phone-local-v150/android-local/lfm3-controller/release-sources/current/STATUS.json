@@ -1,70 +1,57 @@
 {
-  "schema": "hepta.public593.evidence-checkpoint.v1",
-  "version_code": 593,
-  "source_version": 593,
+  "schema": "hepta.public597.evidence-checkpoint.v1",
+  "version_code": 597,
+  "source_version": 597,
   "revision": 1,
-  "status_kind": "Complete public source and real rebuild; separately versioned phone business, model and cleanup evidence.",
-  "prepared_against_commit": "1f21d47f97a63567702841e59fe991a78e2e8b39",
-  "source_count": 796,
-  "owner_source_count": 1935,
-  "java_sources": 551,
-  "java_classes": 2474,
+  "status_kind": "Qualified and signed597 source plus actual independent public rebuild; last confirmed phone596,597 normal update and same-version business pending.",
+  "prepared_against_commit": "1aa47914a7416ff36a25712cb9e61432b16d692f",
+  "source_count": 799,
+  "owner_source_count": 1938,
+  "java_sources": 554,
+  "java_classes": 2489,
   "native_count": 74,
-  "source_parent_version": 592,
-  "source_changes_from_complete592": 2,
-  "source_unchanged_from_complete592": 794,
+  "source_parent_version": 596,
   "owner_build_passed": true,
   "owner_build": {
-    "bytes": 8640,
-    "sha256": "c14e9bfd21240d3844a43f595e80e2c1191390177b6f13eec35d5edba365bf3c"
+    "bytes": 10902,
+    "sha256": "0ff8e8e829659a41dc0dbadbe1a61aa5615cfc343bc345d3f509e3a2413c98d5"
   },
   "owner_qualification": {
-    "bytes": 16229,
-    "sha256": "0e67eaab4cd93ddf8ce1198df49fa318b5adef8e6267b07a309b0d6e9c235dc4"
-  },
-  "current_product_host_tests": {
-    "java_cases": 42,
-    "java_checks": 127,
-    "reader_cases": 24,
-    "reader_checks": 24,
-    "phone_business_success_implied": false
+    "bytes": 891820,
+    "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
   },
   "owner_signed": true,
-  "owner_installed": true,
+  "owner_installed": false,
   "current_phone_identity": {
-    "version_code": 593,
-    "version_name": "0.593.0-local-bg-litert",
+    "version_code": 596,
+    "version_name": "0.596.0-local-bg-litert",
     "signed_apk": {
-      "bytes": 80433399,
-      "sha256": "edd5c9eea9589e4731d6b1322ab6d9d5212b4e4cd3598ed4b67844ac86b62f62"
+      "bytes": 80453879,
+      "sha256": "28209657d5e04aa22bbbf7cff8ff6bd203d46cbf32dcf2e94326ffe59a329267"
     }
   },
-  "identity_basis": "Exact signed593, actual normal installation, published controller binding and subsequent read-only APK identity before/after; no future identity or global-idle guarantee.",
+  "identity_basis": "Version596 completed normal installation and matching original signed APK; version597 sign/build are separate and do not imply installation.",
   "current_idle_inferred": false,
   "signing_original": {
-    "bytes": 4685,
-    "sha256": "7b33f1f37a337b62acfa9930232b20d4f37171a4cea32b297d368b6493a49752"
-  },
-  "installation_original": {
-    "bytes": 49291894,
-    "sha256": "6d48faa37adbd2448bda43c46bf3283cdb59359b1377c6f22ced5900546f837c"
+    "bytes": 4687,
+    "sha256": "d95e28515e8802ff6beb66b234912772eb198acc58b63dc5c4d2c5dc0e4085f8"
   },
   "configuration_preferences_history_preserved_at_install": true,
   "public_rebuild_passed": true,
   "public_build_pending": false,
   "independent_public_build_invocations": 1,
   "public_build_result": {
-    "bytes": 4028,
-    "sha256": "755de6e5a37913769c8b8ec2becae924dd32939508c04442e2a8d8a9e0ba80da",
-    "file": "PUBLIC-BUILD-RESULT593.json"
+    "bytes": 4027,
+    "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b",
+    "file": "PUBLIC-BUILD-RESULT597.json"
   },
   "compiled_app": {
-    "bytes": 7347173,
-    "sha256": "1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc"
+    "bytes": 7392050,
+    "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
   },
   "public_unsigned_apk": {
-    "bytes": 80152919,
-    "sha256": "614839f9a68ebbf716e4241674ae555d2b6b894f34ebc2c90dfeedca8e5bb6dc"
+    "bytes": 80176295,
+    "sha256": "127f7983facf006f6fe429740e91f3d83c6535e45d77db7ca58e00ff49eaffdf"
   },
   "complete_jar_equal_owner": true,
   "production_classes_equal": true,
@@ -78,111 +65,6 @@
   "phone_operations_by_documentation": 0,
   "all_app_success_claimed": false,
   "all_core_business_success_claimed": false,
-  "current593_business": {
-    "product": {
-      "goal_verified": false,
-      "model_profile": "qwen3.5-4b-q4_0",
-      "model_rounds": 1,
-      "accepted_actions": 3,
-      "query": "小米手环",
-      "normal_search_submitted": true,
-      "filled_editor_family": "filled_editor_optional_suggestions.v1",
-      "complete_final_ax_nodes": 94,
-      "actual_card_titles_and_displayed_prices_observed": true,
-      "original_result_verified": false,
-      "original_result_reason": "complete_unique_current_search_card_required",
-      "terminal_code": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_DEADLINE_CAPTURE_RESERVE",
-      "detail_entered": false,
-      "inner_outer_release_verified": true,
-      "independent_final_model_close_originals_pending": true,
-      "evidence": {
-        "bytes": 14869,
-        "sha256": "cb0d01cd65a2b4a7bd443933d5f79edcc8b1c447223ebec53f1e4a0fccb2cd74"
-      }
-    },
-    "notes_first_attempt": {
-      "start_rejected": true,
-      "reason": "business seconds differ from the App saved initial task budget",
-      "business_started": false,
-      "owned_outer_released": true,
-      "source_sha256": "2a841c9b030662159c0fd17cf7a611ce2fec5a77e5c6b9a35da4281ff84ca6bf",
-      "later_attempts_not_inferred_from_this_failure": true
-    },
-    "generic_filemanager_first_attempt": {
-      "create_rejected": true,
-      "reason": "preexisting recovery controller",
-      "owned_display_created": false,
-      "main_screen_inputs": 0,
-      "cover_screen_inputs": 0,
-      "business_app_inputs": 0,
-      "model_started": false,
-      "automatic_retry": false,
-      "later_attempts_pending": true,
-      "independent_multistep_goal_validator_available": false
-    },
-    "filemanager_r2": {
-      "status": "confirmation_expired_task_stopped",
-      "task_started": true,
-      "model_runtime_verified": true,
-      "target_verified": true,
-      "initialization_screen": "FileManager first-use privacy and full-function notice",
-      "model_proposed_action": {
-        "tool": "click",
-        "label": "同意进入完整功能"
-      },
-      "main_screen_inputs": 0,
-      "cover_screen_inputs": 0,
-      "external_model_requests": 0,
-      "watch_status": "PENDING_CONFIRMATION_ROOT_REVIEW",
-      "business_goal_verified": false,
-      "cleanup_known": true,
-      "original_watch": {
-        "bytes": 12215,
-        "sha256": "83e766722f73517937e2509cca538dfb62904f9eb37843df83961ba5b5e1dae5"
-      },
-      "outer_release_verified": true,
-      "confirmation_dispatched": false,
-      "error": "操作确认已到期，本次任务停止。",
-      "business_inputs": 0
-    },
-    "notes_r2": {
-      "goal_verified": true,
-      "model_rounds": 1,
-      "accepted_typed_actions": 5,
-      "title_body_exact_AX_readback": true,
-      "inner_cleanup_verified": true,
-      "outer_release_verified": true,
-      "app_summary_exit_code": 0,
-      "independent_three_model_close_originals_pending": true,
-      "evidence_summary": {
-        "bytes": 14338,
-        "sha256": "238c6258e5e94313babf00ad7609d2dde6cbfb922ecac068132130d7bc71a0ee"
-      },
-      "database_byte_equality_claimed": false
-    },
-    "filemanager_r3": {
-      "status": "confirmation_expired_before_dispatch",
-      "task_started": true,
-      "confirmation_input_dispatched": false,
-      "business_inputs": 0,
-      "error": "操作确认已到期，本次任务停止。",
-      "final_control_match_refusal": "tap is not inside one unique current enabled Hepta control",
-      "inner_cleanup_known": true,
-      "owned_outer_release_verified": true,
-      "main_screen_inputs": 0,
-      "cover_screen_inputs": 0,
-      "external_model_requests": 0,
-      "host_watch_output_parent_missing_before_any_Phone_command": true
-    },
-    "filemanager_r4": {
-      "status": "create_refused_preexisting_background_controller",
-      "task_started": false,
-      "display_created": false,
-      "phone_inputs": 0,
-      "model_requests": 0,
-      "owned_release_required": false
-    }
-  },
   "configured_model_at_install": {
     "profile": "qwen3.5-4b-q4_0",
     "compute": "npu",
@@ -268,7 +150,8 @@
       "sha256": "5e3347aa3ba111a47fa00befc1dfa94c5cea996a2ae864d83fe7b2182251656e"
     },
     "counted_as592_requests": false,
-    "private_corpus_or_gold_distributed": false
+    "private_corpus_or_gold_distributed": false,
+    "counted_as597_requests": false
   },
   "phone_model_cleanup_actual": {
     "files_removed": 74,
@@ -314,10 +197,24 @@
         "sha256": "d39d1ec51cba42edef8cb8cf3e5918c69f5fb4ac739b7ed50027eaea9d9007d5"
       }
     },
-    "total_files_removed": 10381,
-    "total_logical_bytes_removed": 1926909765,
+    "total_files_removed": 17804,
+    "total_logical_bytes_removed": 2144358693,
     "phone_operations": 0,
-    "net_filesystem_free_gain_claimed": false
+    "net_filesystem_free_gain_claimed": false,
+    "third_superseded_public_build_batch": {
+      "groups": 6,
+      "files_removed": 7423,
+      "logical_bytes_removed": 217448928,
+      "directories_removed": 0,
+      "retained_artifact_records": 174,
+      "retained_artifacts_verified": true,
+      "result": {
+        "bytes": 3793,
+        "sha256": "6d5c331c29f7b8a6d35ec5396421ab14c373027ca95dd34ea0bc63cf88dc4cce"
+      }
+    },
+    "total_empty_directories_removed": 52,
+    "pending_candidates_included": false
   },
   "coverage": {
     "saved_inventory_version": 589,
@@ -346,33 +243,9 @@
         "sha256": "a407a03f1ddd01ce1cd2d6641e910e76a0cd59ebb0bea1a656d4d337a5f006e2"
       }
     },
-    "not_a_fresh593_inventory": true
+    "not_a_fresh593_inventory": true,
+    "not_a_fresh597_inventory": true
   },
-  "current593_staged_assets": {
-    "read_completed": true,
-    "read_only_commands": 24,
-    "inputs": 0,
-    "deletions": 0,
-    "imports": 0,
-    "model_executions": 0,
-    "identity_before_after_equal": true,
-    "internal_missing_files": 6,
-    "Sico2_missing_files": 2,
-    "GUI_Owl2_missing_files": 2,
-    "pending_before_after_absent": true,
-    "external_staging_unknown_permission_denied": 6,
-    "all_orphan_partials_absence_claimed": false,
-    "missing_files_attributed_to_this_read": false,
-    "result": {
-      "bytes": 37165,
-      "sha256": "27ef64da591722f90f74ccf64b395932ce48f3ab50a3d98b11a126d86e019f69"
-    },
-    "deletion_actor_and_receipts_pending": true,
-    "absent_assets_deletion_attribution": "not established from located originals",
-    "absent_assets_credited_cleanup_bytes": 0,
-    "old_gui2_deletion_candidate": "HOLD: current target paths absent"
-  },
-  "current_controller_lock_mode": "original immediate LOCK_EX|LOCK_NB; prior592 five-second host supplement is not inherited",
   "historical592_checkpoint": {
     "schema": "hepta.public592.evidence-checkpoint.v1",
     "version_code": 592,
@@ -926,18 +799,308 @@
     }
   },
   "remaining_acceptance": [
-    "Product results-layout support and real detail readback",
-    "Ctrip background-instance login and actual flight results",
-    "General FileManager multi-step action and AX evidence",
+    "Version597 normal update and same-version device acceptance",
+    "FileManager597 actual read-only search and current result evidence after the label fix",
+    "Actual Product result/detail readback;595 create refusals are not business executions",
+    "Ctrip background-instance login and actual flight results;592 query/return obtained no results",
     "Remaining per-App coverage",
-    "Cancellation exact stages and SDK close bindings",
+    "Cancellation exact stages and normal SDK close bindings",
     "Human concurrent main-display use, jank, thermal, unplugged and reboot acceptance"
   ],
-  "publication_reference": "This Git commit identifies this source/doc checkpoint; phone installation and each real task retain their own version and original evidence.",
+  "publication_reference": "This Git commit identifies597 source and documentation; separately versioned phone installation and historical business evidence retain their original scope.",
   "public_build_comparison": {
-    "bytes": 2649,
-    "sha256": "d35d4a156ac05c3a5bd39f17f92ec002916020d68e3960ff1330b5d52b51301f"
+    "bytes": 2540,
+    "sha256": "09579d992e5e5b7852bc3e7e080b95ed52bf0166047cd8855031e6e3898e9121",
+    "file": "PUBLIC-BUILD-COMPARISON597.json"
   },
   "private_public_member_differences_accounted_for": true,
-  "current_phone_status": "Last independently observed exact593 at the r4 refused create; no global idle claim."
+  "current_phone_status": "Last confirmed actual596 installed;597 normal update and same-version device acceptance pending. No current global-idle guarantee.",
+  "historical593_release": {
+    "source_count": 796,
+    "owner_source_count": 1935,
+    "java_sources": 551,
+    "java_classes": 2474,
+    "source_parent_version": 592,
+    "source_changes": 2,
+    "source_unchanged": 794,
+    "owner_build": {
+      "bytes": 8640,
+      "sha256": "c14e9bfd21240d3844a43f595e80e2c1191390177b6f13eec35d5edba365bf3c"
+    },
+    "owner_qualification": {
+      "bytes": 16229,
+      "sha256": "0e67eaab4cd93ddf8ce1198df49fa318b5adef8e6267b07a309b0d6e9c235dc4"
+    },
+    "signing_original": {
+      "bytes": 4685,
+      "sha256": "7b33f1f37a337b62acfa9930232b20d4f37171a4cea32b297d368b6493a49752"
+    },
+    "installation_original": {
+      "bytes": 49291894,
+      "sha256": "6d48faa37adbd2448bda43c46bf3283cdb59359b1377c6f22ced5900546f837c"
+    },
+    "recorded_identity": {
+      "version_code": 593,
+      "version_name": "0.593.0-local-bg-litert",
+      "signed_apk": {
+        "bytes": 80433399,
+        "sha256": "edd5c9eea9589e4731d6b1322ab6d9d5212b4e4cd3598ed4b67844ac86b62f62"
+      }
+    },
+    "host_tests": {
+      "java_cases": 42,
+      "java_checks": 127,
+      "reader_cases": 24,
+      "reader_checks": 24,
+      "phone_business_success_implied": false
+    }
+  },
+  "historical593_business": {
+    "product": {
+      "goal_verified": false,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "model_rounds": 1,
+      "accepted_actions": 3,
+      "query": "小米手环",
+      "normal_search_submitted": true,
+      "filled_editor_family": "filled_editor_optional_suggestions.v1",
+      "complete_final_ax_nodes": 94,
+      "actual_card_titles_and_displayed_prices_observed": true,
+      "original_result_verified": false,
+      "original_result_reason": "complete_unique_current_search_card_required",
+      "terminal_code": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_DEADLINE_CAPTURE_RESERVE",
+      "detail_entered": false,
+      "inner_outer_release_verified": true,
+      "independent_final_model_close_originals_pending": true,
+      "evidence": {
+        "bytes": 14869,
+        "sha256": "cb0d01cd65a2b4a7bd443933d5f79edcc8b1c447223ebec53f1e4a0fccb2cd74"
+      }
+    },
+    "notes_first_attempt": {
+      "start_rejected": true,
+      "reason": "business seconds differ from the App saved initial task budget",
+      "business_started": false,
+      "owned_outer_released": true,
+      "source_sha256": "2a841c9b030662159c0fd17cf7a611ce2fec5a77e5c6b9a35da4281ff84ca6bf",
+      "later_attempts_not_inferred_from_this_failure": true
+    },
+    "generic_filemanager_first_attempt": {
+      "create_rejected": true,
+      "reason": "preexisting recovery controller",
+      "owned_display_created": false,
+      "main_screen_inputs": 0,
+      "cover_screen_inputs": 0,
+      "business_app_inputs": 0,
+      "model_started": false,
+      "automatic_retry": false,
+      "later_attempts_pending": true,
+      "independent_multistep_goal_validator_available": false
+    },
+    "filemanager_r2": {
+      "status": "confirmation_expired_task_stopped",
+      "task_started": true,
+      "model_runtime_verified": true,
+      "target_verified": true,
+      "initialization_screen": "FileManager first-use privacy and full-function notice",
+      "model_proposed_action": {
+        "tool": "click",
+        "label": "同意进入完整功能"
+      },
+      "main_screen_inputs": 0,
+      "cover_screen_inputs": 0,
+      "external_model_requests": 0,
+      "watch_status": "PENDING_CONFIRMATION_ROOT_REVIEW",
+      "business_goal_verified": false,
+      "cleanup_known": true,
+      "original_watch": {
+        "bytes": 12215,
+        "sha256": "83e766722f73517937e2509cca538dfb62904f9eb37843df83961ba5b5e1dae5"
+      },
+      "outer_release_verified": true,
+      "confirmation_dispatched": false,
+      "error": "操作确认已到期，本次任务停止。",
+      "business_inputs": 0
+    },
+    "notes_r2": {
+      "goal_verified": true,
+      "model_rounds": 1,
+      "accepted_typed_actions": 5,
+      "title_body_exact_AX_readback": true,
+      "inner_cleanup_verified": true,
+      "outer_release_verified": true,
+      "app_summary_exit_code": 0,
+      "independent_three_model_close_originals_pending": false,
+      "evidence_summary": {
+        "bytes": 14338,
+        "sha256": "238c6258e5e94313babf00ad7609d2dde6cbfb922ecac068132130d7bc71a0ee"
+      },
+      "database_byte_equality_claimed": false,
+      "independent_three_model_close_originals_verified": true,
+      "app_observed_exit_code": 0,
+      "sdk_destroy_return_code": 0,
+      "sdk_deinit_return_code": 0,
+      "generation_empty_scans": 3,
+      "remaining_generation_processes": 0,
+      "unknown_generation_processes": 0,
+      "escaped_generation_processes": 0,
+      "term_attempts": 0,
+      "kill_attempts": 0,
+      "physical_screen_inputs": 0,
+      "external_model_requests": 0,
+      "readonly_retrieval_version": 595,
+      "final_public_evidence": {
+        "file": "evidence/Notes593-verified-close.json",
+        "bytes": 2118,
+        "sha256": "c9022e1ef8e8874f8557aac5036c7ee90ce693dd9c05b581e8fe936a108f41da"
+      }
+    },
+    "filemanager_r3": {
+      "status": "confirmation_expired_before_dispatch",
+      "task_started": true,
+      "confirmation_input_dispatched": false,
+      "business_inputs": 0,
+      "error": "操作确认已到期，本次任务停止。",
+      "final_control_match_refusal": "tap is not inside one unique current enabled Hepta control",
+      "inner_cleanup_known": true,
+      "owned_outer_release_verified": true,
+      "main_screen_inputs": 0,
+      "cover_screen_inputs": 0,
+      "external_model_requests": 0,
+      "host_watch_output_parent_missing_before_any_Phone_command": true
+    },
+    "filemanager_r4": {
+      "status": "create_refused_preexisting_background_controller",
+      "task_started": false,
+      "display_created": false,
+      "phone_inputs": 0,
+      "model_requests": 0,
+      "owned_release_required": false
+    }
+  },
+  "historical593_staged_assets": {
+    "read_completed": true,
+    "read_only_commands": 24,
+    "inputs": 0,
+    "deletions": 0,
+    "imports": 0,
+    "model_executions": 0,
+    "identity_before_after_equal": true,
+    "internal_missing_files": 6,
+    "Sico2_missing_files": 2,
+    "GUI_Owl2_missing_files": 2,
+    "pending_before_after_absent": true,
+    "external_staging_unknown_permission_denied": 6,
+    "all_orphan_partials_absence_claimed": false,
+    "missing_files_attributed_to_this_read": false,
+    "result": {
+      "bytes": 37165,
+      "sha256": "27ef64da591722f90f74ccf64b395932ce48f3ab50a3d98b11a126d86e019f69"
+    },
+    "deletion_actor_and_receipts_pending": true,
+    "absent_assets_deletion_attribution": "not established from located originals",
+    "absent_assets_credited_cleanup_bytes": 0,
+    "old_gui2_deletion_candidate": "HOLD: current target paths absent"
+  },
+  "historical593_controller_lock_mode": "original immediate LOCK_EX|LOCK_NB; prior592 five-second host supplement is not inherited",
+  "source_changes_from_complete596": 2,
+  "source_unchanged_from_complete596": 797,
+  "owner_source_changes_from596": 2,
+  "owner_source_unchanged_from596": 1936,
+  "public_source_changed_from593": 15,
+  "public_source_added_from593": 3,
+  "public_source_unchanged_from593": 781,
+  "owner_aggregate_qualification_passed": true,
+  "owner_installation_pending": true,
+  "owner_signer_invocations": 1,
+  "owner_signed_apk": {
+    "bytes": 80453879,
+    "sha256": "6a48f1ced343080779dfb83997f54dbbcfe93db1b99b46ede4afc1280f2c059e"
+  },
+  "last_confirmed_installation_original": {
+    "version_code": 596,
+    "bytes": 49304543,
+    "sha256": "c52a9fae98a18008bf2feb497431b71708e217a2543044757a97f4f08840481d"
+  },
+  "current597_host_tests": {
+    "policy_cases": 9,
+    "policy_checks": 80,
+    "full_production_jar": true,
+    "production_overlay": false,
+    "historical_tests_counted_as_new": false,
+    "phone_business_success_implied": false,
+    "result": {
+      "bytes": 6967,
+      "sha256": "af8114de0c846ed952dba7758f6c1c7a45b0fd9960b28d9cd22213e0cb5e1cbf"
+    },
+    "public_test_entry": "tests/POLICY597-README.md"
+  },
+  "current597_business": {
+    "filemanager_search": "pending_same_version_device_execution",
+    "product": "pending_same_version_device_execution",
+    "all_app_success_claimed": false
+  },
+  "historical592_calculator_complete": {
+    "business_verified": true,
+    "expression": "731*29",
+    "displayed_result": "21,199",
+    "same_worker_model_requests": 2,
+    "accepted_child_inputs": 8,
+    "app_native_generation_originals_joined": true,
+    "inner_outer_release_verified": true,
+    "evidence": {
+      "file": "evidence/Calculator592-verified-close.json",
+      "bytes": 1824,
+      "sha256": "146ed3efe65c7952b5df3daf16ef2eda7ab8f6e9e55f23474b4f348ac3b46793"
+    }
+  },
+  "historical595_business": {
+    "filemanager": {
+      "ordinary_search_label": "搜索「所有设备」文件",
+      "search_label_policy_block_observed": true,
+      "fixed_in_source597": true,
+      "source597_actual_phone_search_verified": false
+    },
+    "product": {
+      "attempts": 2,
+      "both_refused_before_create": true,
+      "owned_display_created": false,
+      "start_dispatched": false,
+      "model_requests": 0,
+      "business_inputs": 0,
+      "goal_evaluated": false,
+      "refusal_reason": "Attempt 1: preexisting background controller; attempt 2: operation-lock wait expired during original596 normal installation",
+      "attempt_details": [
+        {
+          "attempt": 1,
+          "owned_scope_created": false,
+          "start_dispatched": false,
+          "reason": "preexisting background controller"
+        },
+        {
+          "attempt": 2,
+          "operation_lock_acquired": false,
+          "phone_commands": 0,
+          "owned_scope_created": false,
+          "start_dispatched": false,
+          "reason": "operation-lock wait expired during original596 installation"
+        }
+      ]
+    }
+  },
+  "documentation_operations": {
+    "phone": 0,
+    "builds": 0,
+    "tests": 0,
+    "signatures": 0,
+    "installations": 0,
+    "deletions": 0
+  },
+  "physical_screen_boundary": {
+    "agent_input_allowed": false,
+    "whole_physical_ui_frozen": false,
+    "fresh_identity_and_sequential_observation_still_required": true,
+    "human_concurrent_performance_tested": false,
+    "user_foreground_changes_allowed": true
+  }
 }

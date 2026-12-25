@@ -171,6 +171,54 @@ final class ProductSearchWorkflow {
             if(workflow.homeChange!=null)limit=Math.min(limit,workflow.homeChange.preparationDeadline);
             need(workflow.io.now()<limit,"HOME_PREPARATION_DEADLINE");return limit;
         }
+        long normalSearchPreparationDeadline(long proposed)throws Exception{
+            requireEntered();need("normal_search".equals(role)&&"click".equals(action)
+                    &&source.phase==Phase.EDITOR,"NORMAL_SEARCH_PREPARATION_ROLE");
+            long limit=Math.min(proposed,workflow.deadline);
+            if(workflow.normalSearchChange!=null)limit=Math.min(limit,workflow.normalSearchChange.preparationDeadline);
+            need(workflow.io.now()<limit,"NORMAL_SEARCH_PREPARATION_DEADLINE");return limit;
+        }
+        UnclaimedNormalSearchPreparationChanged normalSearchChangedBeforeClaim(String rejectedId,String rejectedGraph,
+                String rejectedWindowSet,long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,
+                long failedAt,int actionClaims,Set<String> consumedAttempts,JSONObject toolbarChange)throws Exception{
+            requireEntered();
+            need(workflow.normalSearchChange==null&&!discarded&&consumedAttempts!=null,
+                    "ONE_UNCLAIMED_NORMAL_SEARCH_CHANGE");
+            String prefix=workflow.acceptedNormalSearchPrefix(this);
+            Set<String> originalAttempts=new HashSet<>();
+            for(Step prior:workflow.acceptedSteps){
+                JSONObject value=workflow.children.getJSONObject(prior.ordinal-1).getJSONObject("returned_receipt");
+                need(originalAttempts.add(value.getString("attempt_id")),"NORMAL_SEARCH_PREFIX_ATTEMPT_UNIQUE");
+            }
+            need(actionClaims==workflow.accepted&&originalAttempts.equals(consumedAttempts),
+                    "NORMAL_SEARCH_NO_UNACCOUNTED_INPUT_CLAIM");
+            need(id(rejectedId)&&!source.id.equals(rejectedId)&&!binding().requestObservation.equals(rejectedId)
+                    &&digest(rejectedGraph)&&!source.graphSha.equals(rejectedGraph)
+                    &&source.windowSetSha.equals(rejectedWindowSet)
+                    &&preparationStarted>=source.completed&&readStarted>=preparationStarted
+                    &&readCompleted>=readStarted&&failedAt>=readCompleted&&failedAt<=workflow.io.now()
+                    &&failedAt<preparationDeadline&&preparationDeadline<=workflow.deadline,
+                    "NORMAL_SEARCH_EXACT_PRECLAIM_PREPARATION_READ");
+            need(toolbarChange!=null&&"hepta.product-normal-search-toolbar-change.v1".equals(toolbarChange.getString("schema"))
+                    &&source.id.equals(toolbarChange.getString("source_observation_id"))
+                    &&rejectedId.equals(toolbarChange.getString("rejected_observation_id"))
+                    &&node.equals(toolbarChange.getString("source_node_id"))
+                    &&hash(workflow.plan.query).equals(toolbarChange.getString("query_sha256"))
+                    &&Boolean.TRUE.equals(toolbarChange.get("only_root_child_count_changed"))
+                    &&Boolean.FALSE.equals(toolbarChange.get("input_context_issued"))
+                    &&Boolean.FALSE.equals(toolbarChange.get("serialized_evidence_grants_authority")),
+                    "NORMAL_SEARCH_ORIGINAL_LIVE_TOOLBAR_CHANGE");
+            Step typed=workflow.acceptedSteps.get(workflow.accepted-1);
+            JSONObject typeReceipt=workflow.children.getJSONObject(workflow.accepted-1).getJSONObject("returned_receipt");
+            need("query_field".equals(typed.role)
+                    &&typeReceipt.getString("attempt_id").equals(toolbarChange.getString("type_attempt_id"))
+                    &&hash(typeReceipt.toString()).equals(toolbarChange.getString("type_receipt_sha256")),
+                    "NORMAL_SEARCH_ORIGINAL_TYPE_RECEIPT");
+            UnclaimedNormalSearchPreparationChanged changed=new UnclaimedNormalSearchPreparationChanged(this,
+                    rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,preparationStarted,
+                    preparationDeadline,failedAt,prefix,toolbarChange.toString(),actionClaims);
+            discarded=true;workflow.normalSearchChange=changed;return changed;
+        }
         /** Read-only prefix check. The only earlier action may be this workflow's
          * already-returned initial Back; no serialized receipt creates custody. */
         String requireUnclaimedHomeInputPrefix(int actionClaims,Set<String> consumedAttempts)throws Exception{
@@ -307,6 +355,38 @@ final class ProductSearchWorkflow {
             return value;
         }
     }
+    /** Only the live entered Step can create this pre-dispatch discard. */
+    static final class UnclaimedNormalSearchPreparationChanged extends Exception {
+        final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet;
+        final long readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt;
+        private final String acceptedPrefix,toolbarChange;private final int priorClaims;private boolean consumed;
+        private UnclaimedNormalSearchPreparationChanged(Step step,String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                String acceptedPrefix,String toolbarChange,int priorClaims){
+            super("PRODUCT_SEARCH_WORKFLOW_NORMAL_SEARCH_PRECLAIM_READ_CHANGED");
+            this.step=step;this.rejectedId=rejectedId;this.rejectedGraph=rejectedGraph;this.rejectedWindowSet=rejectedWindowSet;
+            this.readStarted=readStarted;this.readCompleted=readCompleted;this.preparationStarted=preparationStarted;
+            this.preparationDeadline=preparationDeadline;this.failedAt=failedAt;this.acceptedPrefix=acceptedPrefix;
+            this.toolbarChange=toolbarChange;this.priorClaims=priorClaims;
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema","hepta.product-normal-search-preclaim-discard.v1")
+                    .put("binding",step.binding().evidence()).put("child",step.evidence()).put("source",step.source.evidence())
+                    .put("rejected_observation_id",rejectedId).put("rejected_graph_sha256",rejectedGraph)
+                    .put("window_set_sha256",rejectedWindowSet).put("rejected_started_elapsed_ms",readStarted)
+                    .put("rejected_finished_elapsed_ms",readCompleted).put("rejected_elapsed_ms",failedAt)
+                    .put("original_preparation_started_elapsed_ms",preparationStarted)
+                    .put("original_preparation_deadline_elapsed_ms",preparationDeadline)
+                    .put("reason","normal_search_suggestion_topology_added")
+                    .put("accepted_prefix",new JSONArray(acceptedPrefix)).put("toolbar_change",new JSONObject(toolbarChange))
+                    .put("action_claims",priorClaims).put("consumed_attempts",priorClaims)
+                    .put("workflow_child_intent_written",true).put("general_action_intent_written",false)
+                    .put("general_attempt_id",JSONObject.NULL).put("dispatch_claim_issued",false)
+                    .put("platform_input_attempted",false).put("old_child_retired",true)
+                    .put("input_replayed",false).put("model_redecision",false).put("maximum_fresh_reobservations",1)
+                    .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
+        }
+    }
     static final class Failure extends Exception {
         final JSONObject result;
         Failure(String code,Exception cause,JSONObject result){super(code,cause);this.result=result;}
@@ -319,6 +399,9 @@ final class ProductSearchWorkflow {
     private boolean used,retired,initialBack;private Step active;private IO io;
     private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
     private UnclaimedHomePreparationChanged homeChange;
+    private UnclaimedNormalSearchPreparationChanged normalSearchChange;
+    private int normalSearchReobservations;
+    private final List<Step> acceptedSteps=new ArrayList<>();
     private Step acceptedInitialBack;
     private String acceptedInitialBackReceipt;
     private JSONObject homeReadiness;
@@ -364,10 +447,16 @@ final class ProductSearchWorkflow {
             if(enteredHome)try(Frame editor=await(Phase.EDITOR,false)){
                 dispatch(editor,"type",editor.one(Role.QUERY_FIELD),plan.query,"query_field");
             }
-            try(Frame readback=await(Phase.EDITOR,true)){
+            Frame readback=await(Phase.EDITOR,true);
+            try{
                 need(plan.query.equals(readback.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
-                dispatch(readback,"click",readback.one(Role.NORMAL_SEARCH),null,"normal_search");
-            }
+                try{dispatch(readback,"click",readback.one(Role.NORMAL_SEARCH),null,"normal_search");}
+                catch(UnclaimedNormalSearchPreparationChanged changed){
+                    Frame prior=readback;readback=null;prior.close();
+                    readback=reobserveNormalSearch(changed);
+                    dispatch(readback,"click",readback.one(Role.NORMAL_SEARCH),null,"normal_search");
+                }
+            }finally{if(readback!=null)readback.close();}
             JSONObject result;
             try(Frame finalFrame=awaitResults()){
                 int searchInputs=accepted-(initialBack?1:0);
@@ -471,6 +560,25 @@ final class ProductSearchWorkflow {
                     &&fresh.started>=changed.failedAt&&fresh.completed<changed.preparationDeadline,
                     "FRESH_SAME_OWNED_HOME_WITHIN_ORIGINAL_PREPARATION");
             fresh.one(Role.OPEN_SEARCH);returned=true;return fresh;
+        }finally{if(!returned)fresh.close();}
+    }
+    private Frame reobserveNormalSearch(UnclaimedNormalSearchPreparationChanged changed)throws Exception{
+        requireCurrent();
+        need(changed!=null&&normalSearchChange==changed&&!changed.consumed&&active==changed.step
+                &&active.discarded&&normalSearchReobservations==0&&acceptedNormalSearch==null
+                &&io.now()>=changed.failedAt&&io.now()<changed.preparationDeadline
+                &&changed.acceptedPrefix.equals(acceptedNormalSearchPrefix(changed.step)),
+                "ONE_ORIGINAL_UNCLAIMED_NORMAL_SEARCH_REOBSERVATION");
+        changed.consumed=true;active=null;normalSearchReobservations=1;
+        lastObserved=Math.max(lastObserved,changed.failedAt);
+        Frame fresh=capture(changed.preparationDeadline);boolean returned=false;
+        try{
+            need(io.now()<changed.preparationDeadline&&fresh.phase==Phase.EDITOR&&plan.query.equals(fresh.query)
+                    &&fresh.windowId==changed.step.source.windowId&&fresh.androidTaskId==changed.step.source.androidTaskId
+                    &&fresh.windowSetSha.equals(changed.rejectedWindowSet)&&!fresh.id.equals(changed.rejectedId)
+                    &&fresh.started>=changed.failedAt&&fresh.completed<changed.preparationDeadline,
+                    "FRESH_SAME_OWNED_EDITOR_WITHIN_ORIGINAL_PREPARATION");
+            fresh.one(Role.NORMAL_SEARCH);returned=true;return fresh;
         }finally{if(!returned)fresh.close();}
     }
     private Frame capture()throws Exception{return capture(deadline);}
@@ -613,7 +721,12 @@ final class ProductSearchWorkflow {
     }
     private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
         int maximum=INPUTS+(initialBack?1:0);
-        need(accepted<maximum&&maximum<=binding.maximumInputs&&dispatched==accepted+(homeChange==null?0:1),"NO_REPLAY_OR_EXTRA_INPUT");
+        need(accepted<maximum&&maximum<=binding.maximumInputs
+                &&dispatched==accepted+(homeChange==null?0:1)+(normalSearchChange==null?0:1),"NO_REPLAY_OR_EXTRA_INPUT");
+        if(normalSearchChange!=null)need(normalSearchChange.consumed&&normalSearchReobservations==1
+                &&"normal_search".equals(role)&&"click".equals(action)&&source.phase==Phase.EDITOR
+                &&plan.query.equals(source.query)&&io.now()<normalSearchChange.preparationDeadline,
+                "NORMAL_SEARCH_REOBSERVATION_ONLY");
         if("back".equals(action))need(initialBack&&accepted==0&&dispatched==0
                 &&source.phase==Phase.UNAVAILABLE&&choice.role==Role.INITIAL_SCOPED_BACK
                 &&choice.node==null&&choice.label==null&&value==null&&"initial_scoped_back".equals(role),"INITIAL_BACK_ONLY");
@@ -634,7 +747,46 @@ final class ProductSearchWorkflow {
         lastObserved=Math.max(lastObserved,response.receipt.getLong("finished_elapsed_ms"));
         children.put(new JSONObject().put("child",step.evidence()).put("source",source.evidence())
                 .put("returned_receipt_sha256",hash(response.receipt.toString())).put("returned_receipt",response.receipt));
+        acceptedSteps.add(step);
         active=null;
+    }
+    /** Validates the original live returned prefix; serialized values grant no custody. */
+    private String acceptedNormalSearchPrefix(Step search)throws Exception{
+        int offset=initialBack?1:0,searchInputs=accepted-offset;
+        need(search==active&&search.workflow==this&&search.entered&&!search.returned
+                &&search.ordinal==accepted+1&&search.source.binding==binding
+                &&search.source.phase==Phase.EDITOR&&plan.query.equals(search.source.query)
+                &&"normal_search".equals(search.role)&&"click".equals(search.action)&&search.value==null
+                &&search.node.equals(search.source.one(Role.NORMAL_SEARCH).node)
+                &&acceptedNormalSearch==null&&acceptedNormalSearchReceipt==null
+                &&(searchInputs==1||searchInputs==2)&&children.length()==accepted&&acceptedSteps.size()==accepted
+                &&dispatched==accepted+1+(homeChange==null?0:1),"EXACT_ACCEPTED_PREFIX_BEFORE_NORMAL_SEARCH");
+        JSONArray prefix=new JSONArray();
+        for(int i=0;i<accepted;i++){
+            Step prior=acceptedSteps.get(i);JSONObject item=children.getJSONObject(i),receipt=item.getJSONObject("returned_receipt");
+            String role=i<offset?"initial_scoped_back":i==accepted-1?"query_field":"open_search";
+            need(prior.workflow==this&&prior.returned&&!prior.discarded&&prior.ordinal==i+1&&prior.source.binding==binding
+                    &&role.equals(prior.role)&&prior.id.equals(item.getJSONObject("child").getString("child_id"))
+                    &&hash(receipt.toString()).equals(item.getString("returned_receipt_sha256")),
+                    "ORIGINAL_ACCEPTED_NORMAL_SEARCH_PREFIX");
+            validateReturned(prior,receipt);
+            need(receipt.getString("attempt_id").matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+                    &&receipt.getLong("finished_elapsed_ms")<=search.source.started
+                    &&receipt.getInt("task_id_android")==search.source.androidTaskId,
+                    "NORMAL_SEARCH_PREFIX_FRESH_SAME_TASK");
+            if(i==accepted-1)need("type".equals(prior.action)&&plan.query.equals(prior.value)
+                    &&prior.source.phase==Phase.EDITOR,"NORMAL_SEARCH_ORIGINAL_TYPED_QUERY");
+            else need(i<offset?prior.initialBack():"click".equals(prior.action)
+                    &&(prior.source.phase==Phase.HOME||prior.source.phase==Phase.RESULTS_ENTRY),
+                    "NORMAL_SEARCH_ONLY_ORIGINAL_OPEN_OR_BACK");
+            prefix.put(new JSONObject().put("child_id",prior.id).put("child_index",prior.ordinal)
+                    .put("semantic_role",prior.role).put("action",prior.action)
+                    .put("attempt_id",receipt.getString("attempt_id"))
+                    .put("source_observation_id",prior.source.id).put("source_graph_sha256",prior.source.graphSha)
+                    .put("returned_receipt_sha256",item.getString("returned_receipt_sha256"))
+                    .put("finished_elapsed_ms",receipt.getLong("finished_elapsed_ms")));
+        }
+        return prefix.toString();
     }
     /** Retained live Step plus the immutable bytes returned through the original
      * RuntimeIO history validator. This summary is evidence, not input authority. */
@@ -737,6 +889,8 @@ final class ProductSearchWorkflow {
         if(resultsWait!=null)value.put("results_wait",resultsWait);
         if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
                 .put("preclaim_home_reobservations",homeReobservations);
+        if(normalSearchChange!=null)value.put("preclaim_normal_search_discard",normalSearchChange.evidence())
+                .put("preclaim_normal_search_reobservations",normalSearchReobservations);
         if(homeReadiness!=null)value.put("initial_home_readiness",homeReadiness);
         return value;
     }

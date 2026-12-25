@@ -159,6 +159,21 @@ final class GeneralAppSession {
         GeneralAppSession session=((LocalProbeApplication)app).generalAppWithoutInitialize();
         return hasPending(app)||session!=null&&(session.running()||session.cancellationPending());
     }
+
+    /** Explicit visible-owner login session. This path never starts inference. */
+    void startManualLogin(GeneralAppPreferences.Selection selected,ManualCtripLogin manual){
+        app.requireGeneralAppIdle(false);
+        if(manual==null||!manual.ui.inputVisible()||!manual.open()||selected==null||!selected.choice.known()
+                ||selected.target.profile.userId!=10||!ManualCtripLoginContract.PACKAGE.equals(selected.target.packageName))
+            throw new IllegalArgumentException("当前本人登录窗口与工作资料携程身份必需。");
+        GeneralAppTaskIntent intent=GeneralAppTaskIntent.parse(ManualCtripLoginContract.OWNER,GeneralAppBudget.EXTENDED);
+        TaskAuthorization authorization=TaskAuthorization.parseForGeneralApp(intent.owner);
+        Run run=new Run(this,selected,intent,authorization,false,null);run.manualLogin=manual;
+        begin(run);state(run,"正在为本人登录准备携程独立后台窗口；本次不运行模型。");
+        try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-manual-profile-login");}
+        catch(RuntimeException failure){run.stop();finish(run,"本人后台登录未开始："+HeptaAccessibilityService.message(failure));throw failure;}
+    }
+
     void start(GeneralAppPreferences.Selection selected,String owner){
         start(selected,owner,false);
     }
@@ -706,6 +721,7 @@ final class GeneralAppSession {
         GeneralAppSearchOrigin searchOrigin;
         final Set<String> consumedAttempts=new HashSet<>();
         volatile GeneralAppResource resource;volatile Round round;
+        volatile ManualCtripLogin manualLogin;
         private final AtomicBoolean completedHandoff=new AtomicBoolean(),retiredOwnerHandoff=new AtomicBoolean();
         private volatile boolean ownerCleanupRequested;
         private volatile boolean completedDrainReady,completionRetired;
@@ -796,7 +812,8 @@ final class GeneralAppSession {
             super.requireCurrent();
             if(service==null||service!=HeptaAccessibilityService.connected()||session.app.modelEngine().runtimeGeneration()!=runtime)
                 throw new IllegalStateException("所选应用任务的服务或模型配置已变化");
-            GeneralAppPreferences.requireMode(session.app,automatic);
+            if(manualLogin!=null&&!manualLogin.open())throw new IllegalStateException("MANUAL_LOGIN_OWNER_CLOSED");
+            if(manualLogin==null)GeneralAppPreferences.requireMode(session.app,automatic);
             if(automatic&&resource==null&&SystemClock.elapsedRealtime()>=preparationDeadline)
                 throw new IllegalStateException("本机应用选择的原准备时间已到期，任务未继续。");
             if(resource!=null&&SystemClock.elapsedRealtime()>=workDeadline())throw new IllegalStateException("所选应用任务原租约已到期");
@@ -837,6 +854,11 @@ final class GeneralAppSession {
                         throw new IllegalStateException("原任务的唯一应用选择尚未完成。");
                     automaticOffer.requireDecisionSource(automaticCandidate,routingModelEvidence!=null);
                     selected=automaticOffer.resolve(session.app,automaticCandidate);
+                }else if(manualLogin!=null){
+                    if(!selected.choice.known()||selected.target.profile.userId!=10
+                            ||!ManualCtripLoginContract.PACKAGE.equals(selected.target.packageName))
+                        throw new IllegalStateException("MANUAL_LOGIN_INSTALLATION_CHANGED");
+                    ProfileCatalogueClient.requireCurrent(session.app,(org.trillionnium.hepta.background.ProfileTarget)selected.target);
                 }else GeneralAppPreferences.requireCurrent(session.app,selected);
                 requireNamedNoteTarget(intent.owner,selected.target);
                 requireGeneralAppLaunchDomain(selected.target);
@@ -970,7 +992,8 @@ final class GeneralAppSession {
             return super.cancelWorkerDrained()&&(permission==null||permission.drained())&&visualOcr==null;}
         @Override void cancelOwned(){GeneralAppPermissionPreparation permission=permissionPreparation;if(permission!=null)permission.retire();
             NativeCalendarOcrCancellation ocr=visualOcr;if(ocr!=null)ocr.cancel();
-            GeneralAppConfirmation p=confirmation;if(p!=null)p.retire();Round r=round;if(r!=null)r.cancel();inference.cancelTask();}
+            GeneralAppConfirmation p=confirmation;if(p!=null)p.retire();Round r=round;if(r!=null)r.cancel();
+            if(manualLogin!=null)manualLogin.close();else inference.cancelTask();}
         DispatchClaim claimAction(String attempt){
             if(stopped()||consumedAttempts.contains(attempt))return null;
             DispatchClaim claim=dispatchGate.claim(attempt);
@@ -1088,7 +1111,7 @@ final class GeneralAppSession {
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
                 if(automatic)publishPreparationRequest();
-                requireCurrent();if(!automatic)GeneralAppPreferences.requireSaved(session.app,selected);
+                requireCurrent();if(!automatic&&manualLogin==null)GeneralAppPreferences.requireSaved(session.app,selected);
                 long foregroundDeadline=SystemClock.elapsedRealtime()+5000;
                 while(!GeneralAppForegroundService.readyFor(session,task)){
                     requireCurrent();if(SystemClock.elapsedRealtime()>=foregroundDeadline)throw new IllegalStateException("后台运行保持服务未就绪，任务未启动。");Thread.sleep(50);
@@ -1101,6 +1124,11 @@ final class GeneralAppSession {
                 }else recheckCatalogue();
                 requireCurrent();
                 GeneralAppContactsRouting.requireOrdinaryTarget(selected.target);
+                if(manualLogin!=null){
+                    resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);
+                    resource.start();requireCurrent();writeOwnerRecord();
+                    manualLogin.serve(this);return;
+                }
                 resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);resource.modelBeginning();
                 if(!automatic||generalExplicitVisualToolsConfiguration(runtime.configuration()))
                     modelCall(()->{modelTaskBeginIssued=true;inference.beginTask(task);return null;});
@@ -1157,16 +1185,7 @@ final class GeneralAppSession {
                 }
                 if(permissionPreparation!=null)permissionPreparation.prepare();
                 requireCurrent();
-                MobiMindPrivateFiles.writeNew(new File(resource.directory,"task-owner.json"),new JSONObject()
-                        .put("schema","hepta.general-app-task.v1").put("task_id",task).put("generation",resource.generation)
-                        .put("budget_id",intent.budget.id).put("budget_sha256",intent.budget.sha256).put("budget_selection_explicit",intent.explicitBudget)
-                        .put("max_model_rounds",intent.budget.maxRounds).put("lease_ttl_ms",intent.budget.ttlMs)
-                        .put("owner",intent.owner).put("owner_sha256",intent.ownerSha256).put("intent_sha256",intent.sha256)
-                        .put("authorization",new JSONObject(authorization.evidence())).put("target_wire",resource.target().wire())
-                        .put("runtime_generation",runtime.id).put("runtime_config_sha256",runtime.source.sha())
-                        .put("model_profile",runtime.configuration().profile.id).put("compute",runtime.configuration().compute)
-                        .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
-                        .put("external_model_allowed",false).toString().getBytes(StandardCharsets.UTF_8));
+                writeOwnerRecord();
                 if(generalBoundTextToolsConfiguration(runtime.configuration()))prepareBoundModel();
                 try{GeneralAppObservation.awaitInitialWindow(this);}
                 finally{resource.finishStartupDiagnostics(initialWindowReadiness);}
@@ -1356,7 +1375,7 @@ final class GeneralAppSession {
                 GeneralAppConfirmation pending=confirmation;if(pending!=null){pending.retire();clearConfirmation(pending);}
                 if(round!=null)round.cancel();
                 if(resource!=null)try{resource.closeDisplay(failure);}catch(Exception closeFailure){failure=HeptaAccessibilityService.message(closeFailure);}
-                try{model=LocalInference.TaskCleanup.requireTask(task,inference.endTask(task));}
+                try{model=manualLogin==null?LocalInference.TaskCleanup.requireTask(task,inference.endTask(task)):LocalInference.TaskCleanup.noWorker(task);}
                 catch(Exception unknown){failure=HeptaAccessibilityService.message(unknown);model=new LocalInference.TaskCleanup(false,true,false,null,null,task,false,null);}
                 boolean cancellationDrained=awaitCancellationDrain(SystemClock.elapsedRealtime()+5000);
                 boolean visualCaptureDrained=awaitVisualCaptureDrain(SystemClock.elapsedRealtime()+5000);
@@ -1419,6 +1438,8 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(manualLogin!=null)terminal.put("human_manual_session",true).put("model_started",false)
+                                .put("human_action_attempts",actions).put("credentials_persisted",false).put("images_persisted",false);
                         if(pageRead.requested){
                             JSONObject singleRead=pageRead.terminal(model,known,cancelled.get()||session.active!=this||cancelWorkerFailed,
                                     cancellationDrained,visualCaptureDrained,failure,actions,modelRounds);
@@ -1442,8 +1463,28 @@ final class GeneralAppSession {
                 if(modelSummary!=null)terminal+="\n模型报告："+modelSummary;
                 if(failure!=null)terminal+="\n"+failure;
                 if(productFailureDetails!=null)terminal+="\n"+productFailureDetails.optString("user_message");
+                if(manualLogin!=null){
+                    terminal=known?"本人后台窗口已关闭，原后台空间已退出。登录状态由携程保存；请重新提交查询。"
+                            :"人工窗口已停止，但后台退出尚未确认。请先完成原会话清理。";
+                    if(failure!=null)terminal+="\n"+failure;
+                    manualLogin.completed(terminal);
+                }
                 session.finish(this,terminal);
             }
+        }
+
+
+        private void writeOwnerRecord()throws Exception{
+                MobiMindPrivateFiles.writeNew(new File(resource.directory,"task-owner.json"),new JSONObject()
+                        .put("schema","hepta.general-app-task.v1").put("task_id",task).put("generation",resource.generation)
+                        .put("budget_id",intent.budget.id).put("budget_sha256",intent.budget.sha256).put("budget_selection_explicit",intent.explicitBudget)
+                        .put("max_model_rounds",intent.budget.maxRounds).put("lease_ttl_ms",intent.budget.ttlMs)
+                        .put("owner",intent.owner).put("owner_sha256",intent.ownerSha256).put("intent_sha256",intent.sha256)
+                        .put("authorization",new JSONObject(authorization.evidence())).put("target_wire",resource.target().wire())
+                        .put("runtime_generation",runtime.id).put("runtime_config_sha256",runtime.source.sha())
+                        .put("model_profile",runtime.configuration().profile.id).put("compute",runtime.configuration().compute)
+                        .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
+                        .put("external_model_allowed",false).toString().getBytes(StandardCharsets.UTF_8));
         }
 
         private boolean wantsProductSearchWorkflow(){

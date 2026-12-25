@@ -17,7 +17,8 @@ import java.util.List;
 /** Bounded reads of this Hepta user's immutable records. Never opens another App's storage. */
 final class GeneralAppNoteResultStore {
     private GeneralAppNoteResultStore(){}
-    static final int MAX_DIRECTORIES=256,MAX_TASKS=64,MAX_RESULTS=8,MAX_BYTES=16*1024*1024;
+    static final int MAX_DIRECTORIES=8192,MAX_TASKS=64,MAX_RESULTS=8,MAX_BYTES=16*1024*1024;
+    static final long MAX_SCAN_MILLIS=2000L;
     static final class Entry {
         final GeneralAppVerifiedNote note;final long recordedWallMillis;
         Entry(GeneralAppVerifiedNote note,long time){this.note=note;recordedWallMillis=time;}
@@ -38,8 +39,11 @@ final class GeneralAppNoteResultStore {
         File root=new File(files,"general-app-v1");
         if(!MobiMindPrivateFiles.exists(root)){filesIdentity.unchanged();return new Listing(Collections.<Entry>emptyList(),0,0,false);}
         Dir rootIdentity=new Dir(root,uid,true);List<Candidate> candidates=new ArrayList<Candidate>();int seen=0;
+        long scanStarted=android.os.SystemClock.elapsedRealtime();boolean limited=false;
         try(DirectoryStream<Path> paths=Files.newDirectoryStream(root.toPath())){
-            for(Path path:paths){if(++seen>MAX_DIRECTORIES)throw new IOException("任务记录超过本次读取上限，请先保留归档后再查看");
+            for(Path path:paths){
+                if(seen>=MAX_DIRECTORIES||android.os.SystemClock.elapsedRealtime()-scanStarted>=MAX_SCAN_MILLIS){limited=true;break;}
+                seen++;
                 File directory=path.toFile();if(!directory.getName().matches("[0-9a-f]{32}"))continue;
                 try{new Dir(directory,uid,true);File terminal=new File(directory,"RESULT.json");StructStat st=Os.lstat(terminal.getPath());
                     if(OsConstants.S_ISREG(st.st_mode)&&st.st_uid==uid&&st.st_nlink==1&&(st.st_mode&0777)==0600)
@@ -49,7 +53,7 @@ final class GeneralAppNoteResultStore {
         }
         rootIdentity.unchanged();filesIdentity.unchanged();
         Collections.sort(candidates,new Comparator<Candidate>(){public int compare(Candidate a,Candidate b){int time=Long.compare(b.modified,a.modified);return time!=0?time:a.directory.getName().compareTo(b.directory.getName());}});
-        List<Entry> results=new ArrayList<Entry>();int inspected=0,unavailable=0;long[] remaining={MAX_BYTES};boolean limited=false;
+        List<Entry> results=new ArrayList<Entry>();int inspected=0,unavailable=0;long[] remaining={MAX_BYTES};
         for(Candidate candidate:candidates){
             if(inspected>=MAX_TASKS||results.size()>=MAX_RESULTS||remaining[0]<=0){limited=true;break;}
             inspected++;

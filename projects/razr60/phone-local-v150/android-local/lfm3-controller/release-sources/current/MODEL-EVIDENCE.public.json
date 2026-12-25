@@ -1,28 +1,66 @@
 {
   "benchmark_32_requests": {
-    "accuracy": null,
-    "complete_results_included": false,
-    "completed_request_count": null,
-    "completed_request_count_is_unknown_here": true,
+    "accuracy": {
+      "Qwen": {
+        "correct": 12,
+        "total": 16
+      },
+      "Mini15": {
+        "correct": 14,
+        "total": 16
+      }
+    },
+    "complete_results_included": true,
+    "completed_request_count": 32,
+    "completed_request_count_is_unknown_here": false,
     "host_protocol_cases_are_not_phone_model_requests": true,
-    "latency_summary": null,
+    "latency_summary": {
+      "unit": "seconds",
+      "statistic": "median of original callback elapsed",
+      "Qwen": {
+        "first_request": 13.1025,
+        "same_worker_second_request": 2.81
+      },
+      "Mini15": {
+        "first_request": 19.4915,
+        "same_worker_second_request": 3.745
+      },
+      "first_request_is_not_proven_cold_cache_or_low_temperature": true
+    },
     "planned_requests": 32,
     "pmu_verified": false,
     "thermal_conclusion": null,
     "unplugged_usb_conclusion": null,
-    "winner": null
+    "winner": null,
+    "execution_version": 589,
+    "format_valid_requests": 32,
+    "normal_close_verified_requests": 32,
+    "all_four_outer_scopes_released": true,
+    "selected_default": "qwen3.5-4b-q4_0",
+    "universal_accuracy_or_speed_winner_claimed": false,
+    "normal_comparison": {
+      "bytes": 58459,
+      "sha256": "5e3347aa3ba111a47fa00befc1dfa94c5cea996a2ae864d83fe7b2182251656e"
+    },
+    "counted_as597_model_requests": false,
+    "raw_private_corpus_gold_or_originals_distributed": false,
+    "cancellation_included": false
   },
   "checked_client_date": "2026-12-22",
   "default_recommendation": {
     "compute": "npu",
     "context_tokens": 8192,
     "cpu_side_threads": 4,
-    "mini15": "KEEP_PENDING_COMPARISON",
-    "phone_model_retirement": "HOLD",
+    "mini15": "Historical version589 comparison complete;29 fixed assets retired in the second version592 cleanup stage",
+    "phone_model_retirement": "Completed only for the original75-path plan:74 candidates removed and Qwen retained",
     "profile": "qwen3.5-4b-q4_0",
-    "scope": "temporary integrated default supported by specific completed tasks; not a universal model ranking"
+    "scope": "Final selected default based on lower measured callback latency, smaller fixed assets and existing tool integration; Mini15 retained the higher strict gold score; not a universal ranking",
+    "frozen_acceptance": {
+      "bytes": 24865,
+      "sha256": "50b0ff31cc5e5c74484a7ea014bf3e81fe88a46a291e022ccff9e6b1e5bfd0b5"
+    }
   },
-  "document_scope": "586 documentation candidate; historical device execution stays versioned",
+  "document_scope": "597 public source checkpoint; last confirmed phone 596. Historical model and business samples retain their execution version. No new model execution in this documentation update.",
   "hardware_evidence": {
     "all_operators_on_npu_verified": false,
     "current_version_pmu_verified": false,
@@ -512,7 +550,8 @@
     "Worker PSS/RSS/VmHWM, system MemAvailable, planned buffer budget, package bytes and accelerator allocation are different quantities. None should be summed or treated as full-model peak.",
     "Backend receipt/loaded Hexagon library/offload log proves software-level routing and reported execution only. PMU, per-operator placement, all-operator NPU execution and physical-screen responsiveness are not independently established.",
     "Cleanup success, native generation success, HOST fixture PASS and source admission do not equal successful Android business completion.",
-    "This report neither changes the default nor grants cleanup authority. Fixed asset sizes are historical manifests, not a new inventory or a claim that those bytes remain present/reclaimable."
+    "This report neither changes the default nor grants cleanup authority. Fixed asset sizes are historical manifests, not a new inventory or a claim that those bytes remain present/reclaimable.",
+    "597 source is built, qualified and signed; last confirmed installation is596. Historical589 normal32, Notes593, Calculator592 and592 Stop are not597 device executions. Last593 staged-asset absence is not a new596 inventory."
   ],
   "model_assets": [
     {
@@ -852,6 +891,46 @@
       "id": "INSTALL586",
       "original_private": true,
       "published_raw": false
+    },
+    {
+      "label": "Notes593 final business and independent three-original close",
+      "file": "evidence/Notes593-verified-close.json",
+      "bytes": 2118,
+      "sha256": "c9022e1ef8e8874f8557aac5036c7ee90ce693dd9c05b581e8fe936a108f41da",
+      "business_version": 593,
+      "readonly_retrieval_version": 595
+    },
+    {
+      "label": "Calculator592 final business and independent three-original close",
+      "file": "evidence/Calculator592-verified-close.json",
+      "bytes": 1824,
+      "sha256": "146ed3efe65c7952b5df3daf16ef2eda7ab8f6e9e55f23474b4f348ac3b46793",
+      "business_version": 592
+    },
+    {
+      "label": "Historical589 original four-batch comparison",
+      "bytes": 58459,
+      "sha256": "5e3347aa3ba111a47fa00befc1dfa94c5cea996a2ae864d83fe7b2182251656e",
+      "execution_version": 589
     }
-  ]
+  ],
+  "current_documentation_checkpoint": {
+    "source_version": 597,
+    "owner_complete_build_qualified_signed": true,
+    "public_rebuild_passed": true,
+    "public_signed": false,
+    "public_installed": false,
+    "last_confirmed_phone_version": 596,
+    "source597_phone_installation_pending": true,
+    "source597_business_pending": true,
+    "notes593_three_close_originals_joined": true,
+    "calculator592_three_close_originals_joined": true,
+    "original75_phone_files_removed": 74,
+    "original75_logical_bytes_removed": 28126473329,
+    "host_files_removed": 17804,
+    "host_logical_bytes_removed": 2144358693,
+    "host_empty_directories_removed": 52,
+    "filesystem_net_free_gain_claimed": false,
+    "current_all_model_paths_inventoried": false
+  }
 }

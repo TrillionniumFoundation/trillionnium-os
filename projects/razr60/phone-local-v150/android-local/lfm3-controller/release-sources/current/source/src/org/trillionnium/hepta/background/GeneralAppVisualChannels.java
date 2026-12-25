@@ -148,6 +148,7 @@ final class GeneralAppVisualChannels {
     static final class Anchor {
         final Match original;final long deadline;
         private String refusal;private long callbacks,lastOrdinal;
+        private long refusalOrdinal=-1,refusalReceived=-1,refusalObserved=-1;
         Anchor(Match match,long deadline)throws BrokerProtocol.Refusal {
             need(match!=null&&deadline>match.checked,"GENERAL_VISUAL_ANCHOR_REQUIRED");
             original=match;this.deadline=deadline;lastOrdinal=match.census.ordinal;
@@ -156,7 +157,10 @@ final class GeneralAppVisualChannels {
             if(refusal!=null||census==null||census.ordinal<=original.census.ordinal)return;
             try {Match current=inspect(census,original.expected,now,deadline);requireSameOwned(original,current);
                 callbacks++;lastOrdinal=Math.max(lastOrdinal,census.ordinal);}
-            catch(BrokerProtocol.Refusal invalid){refusal=invalid.code;}
+            catch(BrokerProtocol.Refusal invalid){
+                refusal=invalid.code;refusalOrdinal=census.ordinal;
+                refusalReceived=census.receivedElapsedMs;refusalObserved=now;
+            }
         }
         synchronized Match require(InputChannelIsolation.Census census,long now)throws BrokerProtocol.Refusal {
             need(refusal==null,refusal==null?"GENERAL_VISUAL_ANCHOR_INVALID":refusal);
@@ -166,6 +170,11 @@ final class GeneralAppVisualChannels {
             Map<String,Object> e=new LinkedHashMap<>();e.put("schema","hepta.general-app-owned-window-continuity.v1");
             e.put("original_callback_ordinal",original.census.ordinal);e.put("last_callback_ordinal",lastOrdinal);
             e.put("subsequent_complete_callbacks_checked",callbacks);e.put("first_refusal",refusal);
+            e.put("refusal_timing_schema","hepta.general-app-window-refusal-timing.v1");
+            e.put("first_refusal_callback_ordinal",refusal==null?null:Long.valueOf(refusalOrdinal));
+            e.put("first_refusal_received_elapsed_ms",refusal==null?null:Long.valueOf(refusalReceived));
+            e.put("first_refusal_observed_elapsed_ms",refusal==null?null:Long.valueOf(refusalObserved));
+            e.put("refusal_timing_grants_dispatch",false);
             e.put("owned_projection_must_remain_exact",true);e.put("complete_global_alias_checks_retained",true);
             e.put("unrelated_physical_presentation_may_change",true);e.put("frame_age_renewed",false);
             return Collections.unmodifiableMap(e);

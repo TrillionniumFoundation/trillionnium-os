@@ -564,6 +564,41 @@ final class GeneralAppProductSearchTool {
         return ((Child)action.toolChildOrigin).step.homePreparationDeadline(proposed);
     }
 
+    static long normalSearchPreparationDeadline(GeneralAppObservation source,ActionDecision action,
+            String modelRun,long proposed)throws Exception{
+        if(!(action.toolChildOrigin instanceof Child))return proposed;
+        Child child=(Child)action.toolChildOrigin;
+        if(!"normal_search".equals(child.step.role))return proposed;
+        child.requireObservation(source,action,modelRun);
+        return child.step.normalSearchPreparationDeadline(proposed);
+    }
+    /** Reached only from the actual toolbar refusal, before any General attempt/DispatchClaim. */
+    static ProductSearchWorkflow.UnclaimedNormalSearchPreparationChanged normalSearchChangedBeforeClaim(
+            GeneralAppObservation source,ActionDecision action,String modelRun,GeneralAppObservation rejected,
+            String selected,long began,long deadline,GeneralAppProductQuery.InputChanged failure)throws Exception{
+        need(action.toolChildOrigin instanceof Child,"NORMAL_SEARCH_ORIGINAL_CHILD_REQUIRED");
+        Child child=(Child)action.toolChildOrigin;child.requireObservation(source,action,modelRun);
+        Grant grant=child.grant;
+        need("normal_search".equals(child.step.role)&&"click".equals(action.action)
+                &&child.frame.phase==ProductSearchWorkflow.Phase.EDITOR
+                &&source!=rejected&&rejected!=null&&rejected.run==grant.run&&failure.normalSearchTopologyChange(),
+                "NORMAL_SEARCH_EXACT_PRECLAIM_REJECTION");
+        grant.requireCurrent();source.requireProductSearchWorkflowSource();rejected.requireProductSearchWorkflowSource();
+        need(source.graph.window.same(rejected.graph.window)
+                &&source.graph.window.set.sha256.equals(rejected.graph.window.set.sha256)
+                &&source.after.taskTokenId.equals(rejected.after.taskTokenId)
+                &&source.after.parentTaskId==rejected.after.parentTaskId,"NORMAL_SEARCH_OWNED_WINDOW_UNCHANGED");
+        long now=SystemClock.elapsedRealtime();
+        JSONObject toolbar=failure.consumeNormalSearchChange(grant.run.product,source.evidence,rejected.evidence,
+                action.action,action.nodeId,selected,now);
+        ProductSearchWorkflow.UnclaimedNormalSearchPreparationChanged witness=child.step.normalSearchChangedBeforeClaim(
+                rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
+                rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts,toolbar);
+        MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,"product-search-child-"+child.step.id+".preclaim.json"),
+                witness.evidence().toString().getBytes(StandardCharsets.UTF_8));
+        return witness;
+    }
+
     /** Retains only the actual first Child and already-written failed intent.
      * This object is not created by model JSON, stored IDs or a successful input. */
     static final class UnclaimedFinalRead {

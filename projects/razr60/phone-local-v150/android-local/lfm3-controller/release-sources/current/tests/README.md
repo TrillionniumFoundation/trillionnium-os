@@ -1,3 +1,11 @@
+# Current 597 Policy test
+
+The unchanged VisualAxPolicyFloorHost.java and a minimal, privacy-reviewed fixture are preserved for the complete 597 JAR. See [POLICY597-README.md](POLICY597-README.md) for the original compile/run interface and [POLICY597-SOURCE-MANIFEST.json](POLICY597-SOURCE-MANIFEST.json) for exact inputs. These tests are outside the 554 production Java sources.
+
+The following text records historical 588/586 evidence and is retained as history; its counts and implementation names do not describe the 597 runtime.
+
+---
+
 # HOST test sources: 588 evidence and preserved historical cases
 
 Current 588 results are recorded in [HOST-VALIDATION.json](../HOST-VALIDATION.json). This public closeout ran the original application build once; it did not rerun business suites or invent replacements for private captures.

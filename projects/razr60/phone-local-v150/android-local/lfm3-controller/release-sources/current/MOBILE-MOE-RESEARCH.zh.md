@@ -4,7 +4,7 @@
 
 afsozer 的实现值得列为本机 SM8750/v79 的后续候选：作者明确在同芯片的 Honor Magic7 Pro 上报告过运行，公开代码也包含 Android App、JNI、Hexagon HVX 和本机工具调用接口。MrOplus 的实现展示了另一条 CPU、HVX 与 Vulkan 同时工作的路线，但公开实测设备是 8 Gen 3 和 8 Elite Gen 5。两者都不能直接替换当前 Hepta 的 Qwen3.5-4B profile；本轮没有下载权重、构建引擎、运行手机或取得本机 Qwen4 业务成功证据。[A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md) [H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
 
-本项目的默认方案为Qwen3.5-4B Q4_0、NPU / 8192 / 4。579已完整构建并通过HOST资格及独立公开重建；签名、安装与本版业务状态以[STATUS.json](STATUS.json)为准。最近独立手机身份读取为579；当前579的本地Qwen备忘录与计算器任务均已通过，详见[备忘录事实](NOTE579-QWEN-FACTS.json)与[计算器事实](CALCULATOR579-QWEN-FACTS.json)。历史558及其它版本仍保留原标签。本轮Qwen4研究没有在这台razr下载权重或执行新引擎。下文固定Git快照与当前分支说明分别引用；作者短跑速度不等于Hepta工具任务成功率。afsozer快照中某些性能/热策略会改变专家路由，须连同质量记录评估，不能只以MTP的采样性质概括整条链。
+本项目默认仍为Qwen3.5-4B Q4_0、NPU / 8192 / 4；本次公开源码597已完整构建、签名和独立重建，手机最后核实安装596，597实机验收待完成。589正常32请求的严格评分与首请求／同实例第二请求延迟见[MODELS.zh.md](MODELS.zh.md)；Notes593与Calculator592已有业务及三份关闭原件闭合。[当前状态](STATUS.json) · [Notes593](evidence/Notes593-verified-close.md) · [Calculator592](evidence/Calculator592-verified-close.md)。下文原研究、固定Git快照与历史样本不重跑、不改记版本；Qwen4仍无本机生成或业务验收。作者短跑速度不等于Hepta工具任务成功率，afsozer快照中改变专家路由的性能／热策略仍须与质量一同评估。
 
 本报告保留先前三个 Git 快照的研究，并在第6节追加本轮独立读取的三个固定源码版本；每个新增来源链接都固定到可解析的完整 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
 

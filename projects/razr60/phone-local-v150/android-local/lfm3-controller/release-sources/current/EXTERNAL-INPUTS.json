@@ -50,21 +50,21 @@
   ],
   "complete_owner_build_bound": true,
   "current_native_added": 0,
-  "current_native_parent_version": 592,
+  "current_native_parent_version": 596,
   "current_native_replaced": 0,
   "current_native_retained": 74,
   "expected_application_dex": {
-    "bytes": 7880528,
-    "sha256": "52ac0548d17f6e30a4217aaf96e1092f46c3c94252ac11b9f92b5652c419992c"
+    "bytes": 7934516,
+    "sha256": "51318a51e3ed7c5fc10083c1c0ef11e6e52e75c2524db88142707590514e58fc"
   },
   "expected_public_identity": {
-    "bytes": 120017,
-    "sha256": "467273754971c23b55c1c1ecdca90d7987f6131ddf470af4b3b0ab9a7940fb37"
+    "bytes": 120453,
+    "sha256": "1d2028e78d32ae1dc516b53355fda93a089911836e426facd174c36a6768c422"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "15ad4118e31d16db81b2b866f0656bab50037540e9fc41acf957847604cd23ad"
+      "sha256": "880496257581f8dc6a3b4413168bf6a1873e4e931990669e871fc1b5d9b3ac96"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -77,15 +77,15 @@
   },
   "native_replacement_members": [],
   "owner_complete_jar": {
-    "bytes": 7347173,
-    "sha256": "1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc"
+    "bytes": 7392050,
+    "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
   },
   "owner_complete_unsigned_apk": {
-    "bytes": 80415616,
-    "sha256": "0f365b446f147316a9a0b91c7c4f9b50124598ef484d2f024404c00ff80faf1c"
+    "bytes": 80436096,
+    "sha256": "42242b70e7c30ad43b0bc378b972ccfe436923114a306bf5ed239dffc8bd4bc1"
   },
   "private_benchmark_corpus_included": false,
-  "public_projection_parent_version": 592,
+  "public_projection_parent_version": 593,
   "public_projection_tool_source_version": 591,
   "public_runtime_member_count": 96,
   "runtime_members": {
@@ -479,7 +479,7 @@
   "source_parent_native_replaced": 0,
   "source_parent_native_retained": 74,
   "source_parent_revision": 1,
-  "source_parent_version": 592,
+  "source_parent_version": 596,
   "source_revision": 1,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
@@ -509,6 +509,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 593,
-  "version_name": "0.593.0-local-bg-litert"
+  "version_code": 597,
+  "version_name": "0.597.0-local-bg-litert"
 }

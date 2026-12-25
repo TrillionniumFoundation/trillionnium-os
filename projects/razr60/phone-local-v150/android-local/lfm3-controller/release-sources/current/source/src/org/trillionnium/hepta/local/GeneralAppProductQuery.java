@@ -43,14 +43,39 @@ final class GeneralAppProductQuery {
             need(n!=null&&p!=null&&n.path.equals(p.path),"PRODUCT_INPUT_NODE_BINDING");
             if("click".equals(action)&&n==a.normal)
                 need(literal.equals(a.field.text)&&literal.equals(b.field.text),"PRODUCT_QUERY_READBACK_DIFFERS_FROM_OWNER");
-            String semantics=a.inputSemantics(action,n);
-            if(!semantics.equals(b.inputSemantics(action,p)))throw new InputChanged("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");
+            String semantics;
+            try {
+                // Retain593's closed filled-editor family and all tail/bounds checks.
+                semantics=a.inputSemantics(action,n);
+                if(!semantics.equals(b.inputSemantics(action,p)))
+                    throw new InputChanged("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");
+            } catch(InputChanged changed) {
+                // When normalization cannot admit the fresh read,594's live token
+                // can discard an exact pre-claim5-to6 transition. It grants no input.
+                if(onlySuggestionTopologyAdded(a,b)
+                        &&unsubmittedNormalSearch(source,prepared,action,proposedId,selectedId,a,b))
+                    throw new InputChanged(this,source,prepared,action,proposedId,selectedId,a,b,now);
+                throw changed;
+            }
             need(!source.getString("observation_id").equals(prepared.getString("observation_id"))
                     &&prepared.getLong("started_elapsed_ms")>=source.getLong("finished_elapsed_ms")
                     &&source.getInt("window_id")==prepared.getInt("window_id")
                     &&source.getInt("task_id_android")==prepared.getInt("task_id_android")
                     &&source.getString("window_set_sha256").equals(prepared.getString("window_set_sha256")),"PRODUCT_INPUT_READ_CHAIN");
             pending=new InputContext(this,source,prepared,action,n,p,semantics,now);return pending;
+        }
+        private boolean unsubmittedNormalSearch(JSONObject source,JSONObject prepared,String action,
+                String proposedId,String selectedId,Toolbar a,Toolbar b)throws Exception{
+            return typed!=null&&query==null&&pending==null&&"click".equals(action)
+                    &&literal.equals(a.field.text)&&literal.equals(b.field.text)
+                    &&a.normal.id.equals(proposedId)&&b.normal.id.equals(selectedId)
+                    &&later(source,typed.observation,typed.returned)&&later(prepared,typed.observation,typed.returned)
+                    &&source!=prepared&&!source.getString("observation_id").equals(prepared.getString("observation_id"))
+                    &&!source.getString("graph_sha256").equals(prepared.getString("graph_sha256"))
+                    &&prepared.getLong("started_elapsed_ms")>=source.getLong("finished_elapsed_ms")
+                    &&source.getInt("window_id")==prepared.getInt("window_id")
+                    &&source.getInt("task_id_android")==prepared.getInt("task_id_android")
+                    &&source.getString("window_set_sha256").equals(prepared.getString("window_set_sha256"));
         }
         /** Called only by the original live Run after its actual action history. */
         void accepted(JSONObject source,JSONObject returned,String text)throws Exception{
@@ -132,7 +157,54 @@ final class GeneralAppProductQuery {
             if(androidTask>=0&&androidTask!=t)return "ANDROID_TASK";if(androidTask<0)androidTask=t;return null;
         }
     }
-    static final class InputChanged extends Exception{InputChanged(String why){super(why);}}
+    /** Pure classification for discarding a stale read, never permission to click it. */
+    static boolean onlySuggestionTopologyAdded(Toolbar a,Toolbar b)throws Exception{
+        if(a==null||b==null)return false;
+        JSONObject before=new JSONObject(a.semantics),after=new JSONObject(b.semantics);
+        if(before.length()!=6||after.length()!=6||before.getInt("root_children")!=5||after.getInt("root_children")!=6)return false;
+        for(String key:new String[]{"query_field","normal_search","normal_search_label","mode_toggle","mode_toggle_label"})
+            if(!before.getJSONObject(key).toString().equals(after.getJSONObject(key).toString()))return false;
+        return true;
+    }
+    static final class InputChanged extends Exception{
+        private final Progress progress;private final JSONObject source,prepared;
+        private final String action,proposed,selected,before,after;private final Accepted typed;
+        private final Thread thread;private final long observedAt;private boolean consumed;
+        InputChanged(String why){
+            super(why);progress=null;source=prepared=null;action=proposed=selected=before=after=null;
+            typed=null;thread=null;observedAt=-1;
+        }
+        private InputChanged(Progress progress,JSONObject source,JSONObject prepared,String action,
+                String proposed,String selected,Toolbar before,Toolbar after,long now){
+            super("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");this.progress=progress;this.source=source;this.prepared=prepared;
+            this.action=action;this.proposed=proposed;this.selected=selected;this.before=before.semantics;this.after=after.semantics;
+            typed=progress.typed;thread=Thread.currentThread();observedAt=now;
+        }
+        boolean normalSearchTopologyChange(){return progress!=null&&!consumed&&Thread.currentThread()==thread;}
+        JSONObject consumeNormalSearchChange(Progress actual,JSONObject source,JSONObject prepared,
+                String action,String proposed,String selected,long now)throws Exception{
+            need(normalSearchTopologyChange()&&actual==progress&&this.source==source&&this.prepared==prepared
+                    &&this.action.equals(action)&&this.proposed.equals(proposed)&&this.selected.equals(selected)
+                    &&actual.typed==typed&&now>=observedAt,"PRODUCT_NORMAL_SEARCH_LIVE_CHANGE_CUSTODY");
+            need(actual.currentError(source,now,false)==null&&actual.currentError(prepared,now,false)==null,
+                    "PRODUCT_NORMAL_SEARCH_REOBSERVATION_BINDING");
+            Toolbar a=toolbar(source),b=toolbar(prepared);
+            need(a!=null&&b!=null&&before.equals(a.semantics)&&after.equals(b.semantics)
+                    &&onlySuggestionTopologyAdded(a,b)
+                    &&actual.unsubmittedNormalSearch(source,prepared,action,proposed,selected,a,b),
+                    "PRODUCT_NORMAL_SEARCH_EXACT_UNSUBMITTED_TOPOLOGY");
+            consumed=true;
+            return new JSONObject().put("schema","hepta.product-normal-search-toolbar-change.v1")
+                    .put("source_observation_id",source.getString("observation_id"))
+                    .put("rejected_observation_id",prepared.getString("observation_id"))
+                    .put("query_sha256",sha(actual.literal)).put("source_node_id",proposed).put("rejected_node_id",selected)
+                    .put("type_attempt_id",typed.proof.getString("attempt_id"))
+                    .put("type_receipt_sha256",typed.proof.getString("action_receipt_sha256"))
+                    .put("toolbar_before",new JSONObject(before)).put("toolbar_after",new JSONObject(after))
+                    .put("only_root_child_count_changed",true).put("input_context_issued",false)
+                    .put("serialized_evidence_grants_authority",false);
+        }
+    }
     static final class InputContext {
         private final Progress p;private final Thread thread;
         private final String source,prepared,sourceGraph,preparedGraph,windowSet,action,sourceId,sourcePath,preparedId,preparedPath,semantics;

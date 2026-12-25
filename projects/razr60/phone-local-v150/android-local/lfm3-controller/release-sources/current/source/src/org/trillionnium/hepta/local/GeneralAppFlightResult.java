@@ -112,9 +112,28 @@ final class GeneralAppFlightResult {
         private static final Pattern TIME_REPORT_UNNAMED_ROUTE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_ROUTE
                 +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+TIME_REPORT_SHORT_SUFFIX);
 
+        // Ordinary complete queries need no memorized report/disclaimer suffix.
+        // The complete original owner is still matched without rewriting; this
+        // branch never supplies a missing absolute date, route or one-way intent.
+        private static final String PLAIN_QUERY_PREFIX=SPACE+"(?:请"+SPACE+")?(?:帮我"+SPACE+")?"
+                +"(?:(?:用|在)携程(?:旅行)?(?:APP|App|app|应用)?(?:里|中|上)?|携程(?:旅行)?(?:APP|App|app|应用)?[：:])?"
+                +SPACE+"(?:查询|查一下|查下|查查|查)"+SPACE;
+        private static final String PLAIN_QUERY_DATE="(?:(?<year>[0-9]{4})年(?<month>[0-9]{1,2})月(?<day>[0-9]{1,2})[日号]|(?<iso>[0-9]{4}-[0-9]{2}-[0-9]{2}))";
+        private static final String PLAIN_QUERY_ROUTE="(?:从"+SPACE+")?(?<from>"+COMMON_SHORT_CITY+")"
+                +SPACE+"(?:到|至|飞往)"+SPACE+"(?<to>"+COMMON_SHORT_CITY+")";
+        private static final String PLAIN_QUERY_ADULT="(?:1|一)"+SPACE+"(?:位|名)?"+SPACE+"成人";
+        private static final String PLAIN_QUERY_SUFFIX=SPACE+"(?:的|[，,])?"+SPACE+"单程"+SPACE+"(?:机票|航班)"+SPACE
+                +"(?:[，,]?"+SPACE+"(?<options>"+PLAIN_QUERY_ADULT+"(?:[，,]?"+SPACE+"经济舱)?"
+                +"|经济舱(?:[，,]?"+SPACE+PLAIN_QUERY_ADULT+")?))?[。.?？]?"+SPACE;
+        private static final Pattern PLAIN_QUERY_DATE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_DATE
+                +SPACE+"(?:的"+SPACE+")?(?:[，,]"+SPACE+")?"+PLAIN_QUERY_ROUTE+PLAIN_QUERY_SUFFIX);
+        private static final Pattern PLAIN_QUERY_ROUTE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_ROUTE
+                +SPACE+"(?:的|[，,])?"+SPACE+PLAIN_QUERY_DATE+PLAIN_QUERY_SUFFIX);
+        private static final Pattern PLAIN_QUERY_CITY_CONJUNCTION=Pattern.compile(".{2,}(?:和|与|及|并).{2,}");
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
-            Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;
+            Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false,plainQuery=false;
             if(!m.matches()){
                 m=NATURAL_OWNER.matcher(owner);natural=true;
                 if(!m.matches()){
@@ -128,6 +147,10 @@ final class GeneralAppFlightResult {
                         if(!m.matches())m=TIME_REPORT_NAMED_ROUTE_FIRST.matcher(owner);
                         if(!m.matches())m=TIME_REPORT_UNNAMED_DATE_FIRST.matcher(owner);
                         if(!m.matches())m=TIME_REPORT_UNNAMED_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches()){
+                            m=PLAIN_QUERY_DATE_FIRST.matcher(owner);plainQuery=true;
+                            if(!m.matches())m=PLAIN_QUERY_ROUTE_FIRST.matcher(owner);
+                        }
                         if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
                     }
                 }
@@ -135,7 +158,9 @@ final class GeneralAppFlightResult {
             try{
                 LocalDate date=m.group("iso")==null?LocalDate.of(Integer.parseInt(m.group("year")),Integer.parseInt(m.group("month")),Integer.parseInt(m.group("day"))):LocalDate.parse(m.group("iso"));
                 String from=m.group("from"),to=m.group("to");
-                if(from.equals(to)||containsRouteQualifier(from)||containsRouteQualifier(to)||date.getYear()<1970)return new Spec(null,null,null,0,"AMBIGUOUS_ROUTE_OR_DATE");
+                if(from.equals(to)||containsRouteQualifier(from)||containsRouteQualifier(to)||date.getYear()<1970
+                        ||(plainQuery&&(containsPlainQueryQualifier(from)||containsPlainQueryQualifier(to))))
+                    return new Spec(null,null,null,0,"AMBIGUOUS_ROUTE_OR_DATE");
                 if(shortQuery){
                     String options=m.group("options");
                     return new Spec(from,to,date,3,0,false,null,true,
@@ -149,6 +174,21 @@ final class GeneralAppFlightResult {
         private static boolean containsRouteQualifier(String city) {
             // Cities already match the original 2..12 Han-only OWNER groups.
             for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停","到","至","飞往","或"})
+                if(city.contains(token))return true;
+            return false;
+        }
+
+        private static boolean containsPlainQueryQualifier(String city){
+            // Reject omitted constraints or command text swallowed by a city
+            // span. Actual city identity still requires the unchanged picker.
+            if(city.contains("的")||PLAIN_QUERY_CITY_CONJUNCTION.matcher(city).matches())return true;
+            for(String token:new String[]{"来回","返程","去程","头等舱","机票","航班",
+                    "预订","预定","订票","订购","购买","买票","付款","支付","下单","订单",
+                    "转账","充值","登录","注册","退票","改签","取消","删除","忽略","改成","更改","修改",
+                    "查询","搜索","然后","再去","再查","先查","同时","以及","或者","还有","并且",
+                    "任意","随便","任选","附近","大概","左右","至少","最多",
+                    "今天","明天","后天","不要","不能","不许","不查","不去",
+                    "最早","最晚","最贵","低价","特价","早上","晚上","上午","下午","中午"})
                 if(city.contains(token))return true;
             return false;
         }
