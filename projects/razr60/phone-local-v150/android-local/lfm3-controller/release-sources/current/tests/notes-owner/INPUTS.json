@@ -1,0 +1,53 @@
+{
+  "expected_groups": [
+    [
+      35,
+      118
+    ],
+    [
+      24,
+      138
+    ]
+  ],
+  "fixture_scope": "authored_public_examples",
+  "fixtures": {
+    "PUBLIC-QUOTED-LF.json": {
+      "bytes": 358,
+      "sha256": "c9af65ce4e876a2addcd46b2d4f81d751c01ed549daab01da2e2698b53222f6a"
+    },
+    "PUBLIC-SUFFIX.json": {
+      "bytes": 597,
+      "sha256": "3ec0a5dacf8e2c0d5297f6f38b5b7c49e7bef6bb18778e8b2253bf43a9cc1241"
+    }
+  },
+  "harnesses": {
+    "CompleteOwnerSuffixHost.java": {
+      "bytes": 9726,
+      "sha256": "7e12547aeddb2e3e6effc3aff756976b09718a5f6ad40c05fc9c0f746cb681fe"
+    },
+    "QuotedNoteLfHost.java": {
+      "bytes": 9980,
+      "sha256": "bec91139d99643be7893f0cd6e2f033aa1ae77686ca869c2345b1bb1d1e62a58"
+    }
+  },
+  "original_harnesses": [
+    {
+      "bytes": 9689,
+      "file": "CompleteOwnerSuffixHost.java",
+      "inverse_exact": true,
+      "only_diagnostic_labels_changed": true,
+      "sha256": "70dcd71da2a7b19e71429cb31af66ffe4c54435f4e533cc2f4c3c84baf666ba2"
+    },
+    {
+      "bytes": 9996,
+      "file": "QuotedNoteLfHost.java",
+      "inverse_exact": true,
+      "only_diagnostic_labels_changed": true,
+      "sha256": "4c5025c45f52468d7ca80ebe2ce3972840426944487b2789a86a84115cb0baa9"
+    }
+  ],
+  "original_private_owners_distributed": false,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "schema": "hepta.public609.notes-portable-inputs.v1"
+}

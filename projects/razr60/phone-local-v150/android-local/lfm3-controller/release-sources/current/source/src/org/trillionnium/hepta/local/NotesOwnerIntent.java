@@ -106,10 +106,14 @@ public final class NotesOwnerIntent {
             + "(?:标题(?:为|是|[：:])|名为|题为|叫(?:作|做))");
     private static final String NAMED_HEAD = SPACE + POLITE + "(?:" + APP_QUALIFIER + ")?"
             + "(?:新建|创建)(?:并保存)?(?:一条|一个|一则)?";
-    private static final String NAMED_REOPEN = "(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)"
+    // The equivalent leave-editor/list/reopen workflow is already supported
+    // by the named General Notes grammar. It grants no target or tool authority.
+    private static final String NAMED_REOPEN = "(?:(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)"
             + "(?:返回|回到)(?:笔记|备忘录)?列表[，,]" + SPACE
             + "(?:再|然后|随后)(?:重新)?打开(?:这条(?:笔记|备忘录)|它)"
-            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)";
+            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)"
+            + "|保存后离开编辑页[，,]" + SPACE + "再从笔记列表重新打开[，,]" + SPACE
+            + "逐字核对标题和正文)";
     private static final String OTHER_NOTES_LIMIT = "(?:不要|不)(?:修改|更改)或删除(?:其他|其它|已有)(?:备忘录|笔记)";
     private static final String NAMED_TAIL = SPACE + "(?:[。.!！，,]" + SPACE + ")?"
             + "(?:" + NAMED_REOPEN + SPACE + "[。.!！]?" + SPACE + ")?"
@@ -198,7 +202,7 @@ public final class NotesOwnerIntent {
                 || !"no_complete_explicit_save_title_body_reopen_request".equals(completeSave.reason)))
             return completeSave;
         if (!requiresGeneralNotallyTarget(owner)) return parse(owner);
-        if (!validOwner(owner, false)) return refused(owner, false, "unsupported_named_notally_owner");
+        if (!validGeneralOwner(owner)) return refused(owner, false, "unsupported_named_notally_owner");
         // Try the complete verification suffix before a terminal unquoted body;
         // never consume that suffix as note data or truncate an extra action.
         for (boolean workflow : new boolean[]{true, false}) {
@@ -206,7 +210,7 @@ public final class NotesOwnerIntent {
                 for (int bi = -1; bi < QUOTES.length; bi++) {
                     String title = ti < 0 ? GENERAL_PLAIN_TITLE : quotedSpan(QUOTES[ti]);
                     String body = bi < 0 ? (workflow ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : GENERAL_PLAIN_BODY)
-                            : quotedSpan(QUOTES[bi]);
+                            : quotedGeneralBodySpan(QUOTES[bi]);
                     String suffix = workflow ? (bi < 0 ? SPACE : SPACE + "[。.!！，,]?" + SPACE)
                             + GENERAL_NOTALLY_REOPEN + GENERAL_NOTALLY_EXISTING_ONLY + END : (bi < 0 ? SPACE : END);
                     Matcher match = full(GENERAL_NOTALLY_HEAD + title + GENERAL_NOTALLY_BODY + body + suffix).matcher(owner);
@@ -260,14 +264,14 @@ public final class NotesOwnerIntent {
                 || !Pattern.compile("标题(?:(?:为|是)[：:]?|[：:])").matcher(outside).find()
                 || !Pattern.compile("(?:正文|内容)(?:(?:为|是)[：:]?|[：:])").matcher(outside).find())
             return null;
-        if (!validOwner(owner, false)) return refused(owner, false, "unsupported_explicit_save_title_body_owner");
+        if (!validGeneralOwner(owner)) return refused(owner, false, "unsupported_explicit_save_title_body_owner");
         boolean named = GENERAL_NOTALLY_PREFIX.matcher(owner).find();
         String head = SPACE + POLITE + (named ? "在" + SPACE + GENERAL_NOTALLY_NAME
                 + SPACE + "(?:里|中)?" + SPACE : "") + GENERAL_SAVE_CREATE;
         for (int ti = -1; ti < QUOTES.length; ti++) {
             for (int bi = -1; bi < QUOTES.length; bi++) {
                 String title = ti < 0 ? GENERAL_PLAIN_TITLE : quotedSpan(QUOTES[ti]);
-                String body = bi < 0 ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : quotedSpan(QUOTES[bi]);
+                String body = bi < 0 ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : quotedGeneralBodySpan(QUOTES[bi]);
                 String suffix = (bi < 0 ? SPACE : SPACE + "[。.!！，,]?" + SPACE)
                         + GENERAL_SAVE_REOPEN + GENERAL_NOTALLY_EXISTING_ONLY + END;
                 Matcher match = full(head + title + GENERAL_NOTALLY_BODY + body + suffix).matcher(owner);
@@ -527,6 +531,24 @@ public final class NotesOwnerIntent {
             }
         }
         return null;
+    }
+
+    /** General tasks accept LF or CRLF only inside an explicitly quoted body.
+     * The complete grammar still consumes the original owner. Title and syntax
+     * remain single-line, and literal body bytes and UTF-16 spans are preserved.
+     * Other note parsers retain their original quotedSpan contract. */
+    private static boolean validGeneralOwner(String owner) {
+        // Preserve the existing single-line Unicode contract. Only requests
+        // with CR/LF enter the additional quoted-multiline grammar below.
+        boolean multiline = owner != null
+                && (owner.indexOf('\r') >= 0 || owner.indexOf('\n') >= 0);
+        return validOwner(owner, multiline);
+    }
+
+    private static String quotedGeneralBodySpan(char[] quote) {
+        return Pattern.quote(String.valueOf(quote[0])) + "((?:[^"
+                + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]|\\r?\\n)+)"
+                + Pattern.quote(String.valueOf(quote[1]));
     }
 
     private static String quotedSpan(char[] quote) {

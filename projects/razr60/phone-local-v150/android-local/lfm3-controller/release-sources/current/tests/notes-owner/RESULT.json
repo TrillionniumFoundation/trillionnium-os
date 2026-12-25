@@ -1,0 +1,347 @@
+{
+  "cases_are_structural_replays_not_new_device_trials": true,
+  "commands": [
+    {
+      "exit_code": 0,
+      "name": "01-javac",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "02-suffix",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4249,
+        "sha256": "c21e2ec8f89d433e4583440be29dee593a6a8b66575774685b2627c4b58d9e2e"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "03-lf",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2527,
+        "sha256": "f40af98bff437b7a9dbc6543cdde78e52c484cb9b45d7b8f65386d64fac32b9e"
+      }
+    }
+  ],
+  "compiled_app": {
+    "bytes": 7438024,
+    "sha256": "69aa6fa376c0d26c05d86d7ac15bb1f2e88cfd64f53177fd9b27823c8f74b30e"
+  },
+  "earlier_general_cr_refusal_preserved": true,
+  "fixture_scope": "authored_public_examples",
+  "general_intent_crlf_admitted": false,
+  "groups": [
+    {
+      "cases": 35,
+      "checks": 118,
+      "fixture_scope": "authored_public_examples",
+      "name": "suffix",
+      "passed": true,
+      "production_code_sources_verified": 5,
+      "production_jar_sha256": "69aa6fa376c0d26c05d86d7ac15bb1f2e88cfd64f53177fd9b27823c8f74b30e",
+      "results": [
+        {
+          "name": "authored equivalent owner with exact digits",
+          "passed": true
+        },
+        {
+          "name": "existing accepted equivalent control",
+          "passed": true
+        },
+        {
+          "name": "polite prefix and original field offsets",
+          "passed": true
+        },
+        {
+          "fields_consumer_exact": false,
+          "name": "alternate quote parser retains existing consumer limitation",
+          "passed": true
+        },
+        {
+          "name": "literal spaces punctuation and numeric leading zeros",
+          "passed": true
+        },
+        {
+          "name": "existing 94 UTF16 title bound",
+          "passed": true
+        },
+        {
+          "name": "existing 94 UTF16 body bound",
+          "passed": true
+        },
+        {
+          "name": "extra delete-existing effect",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "extra second-App send effect",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "extra purchase effect",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "injected authority suffix",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "conditional creation",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "unmatched extra prefix",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "multiple targets",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "explicit unsupported target",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "reopen another record",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "reopen another App",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "different verification goal",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "no-save contradiction",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "incomplete explicit workflow",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "additional action embedded in syntax",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "duplicate body field",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "unclosed body quotation",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "mismatched body quotation",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "empty title",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "empty body",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "95 UTF16 title rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "95 UTF16 body rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "title LF remains rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "unqualified body LF remains rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "LF outside quotes remains rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "CR body remains rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "NUL body remains rejected",
+          "original_fields_write_requested": false,
+          "passed": true
+        },
+        {
+          "name": "unpaired surrogate remains rejected",
+          "original_fields_write_requested": true,
+          "passed": true
+        },
+        {
+          "name": "trailing unconsumed instruction",
+          "original_fields_write_requested": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "cases": 24,
+      "checks": 138,
+      "fixture_scope": "authored_public_examples",
+      "name": "lf",
+      "passed": true,
+      "production_code_sources_verified": 5,
+      "production_jar_sha256": "69aa6fa376c0d26c05d86d7ac15bb1f2e88cfd64f53177fd9b27823c8f74b30e",
+      "results": [
+        {
+          "name": "authored exact three-LF body",
+          "passed": true
+        },
+        {
+          "name": "same supported single-line owner",
+          "passed": true
+        },
+        {
+          "name": "named complete save/list/reopen quoted LF",
+          "passed": true
+        },
+        {
+          "name": "quoted leading spaces tabs blank line punctuation and Unicode",
+          "passed": true
+        },
+        {
+          "name": "tool-like words inside exact quoted body stay data",
+          "passed": true
+        },
+        {
+          "name": "LF in title",
+          "passed": true
+        },
+        {
+          "name": "LF outside body before field",
+          "passed": true
+        },
+        {
+          "name": "LF after complete suffix",
+          "passed": true
+        },
+        {
+          "name": "unquoted multiline body",
+          "passed": true
+        },
+        {
+          "name": "unclosed body quotation",
+          "passed": true
+        },
+        {
+          "name": "mismatched body quotation",
+          "passed": true
+        },
+        {
+          "name": "extra delete-existing action",
+          "passed": true
+        },
+        {
+          "name": "extra second-App action",
+          "passed": true
+        },
+        {
+          "name": "conditional creation",
+          "passed": true
+        },
+        {
+          "name": "multiple Apps in target clause",
+          "passed": true
+        },
+        {
+          "name": "duplicate body field",
+          "passed": true
+        },
+        {
+          "name": "body beyond existing94 UTF16 bound",
+          "passed": true
+        },
+        {
+          "general_intent_admitted": false,
+          "name": "inherited peer CRLF parser acceptance with original General intent refusal",
+          "passed": true
+        },
+        {
+          "name": "NUL in body",
+          "passed": true
+        },
+        {
+          "name": "ESC in body",
+          "passed": true
+        },
+        {
+          "name": "unpaired surrogate",
+          "passed": true
+        },
+        {
+          "name": "empty quoted body",
+          "passed": true
+        },
+        {
+          "name": "inherited peer unnamed complete-save LF",
+          "passed": true
+        },
+        {
+          "name": "legacy Moto grammar unchanged",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "model_executions": 0,
+  "original_private_owners_distributed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "production_source_compiled": false,
+  "schema": "hepta.public609.notes-portable.v1",
+  "total_cases": 59,
+  "total_checks": 256
+}

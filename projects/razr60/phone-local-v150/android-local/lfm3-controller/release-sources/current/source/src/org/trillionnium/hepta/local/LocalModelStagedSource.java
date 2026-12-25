@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** App-owned staging directory and six fixed read-only sources; no caller chooses a path. */
+/** App-owned staging directory and eight fixed read-only sources; no caller chooses a path. */
 final class LocalModelStagedSource {
     private static final List<LocalModelImportAsset> ASSETS=Collections.unmodifiableList(Arrays.asList(
             LocalModelImportAsset.named(ModelProfile.LFM3.id+"/model"),
@@ -25,12 +25,14 @@ final class LocalModelStagedSource {
             LocalModelImportAsset.named(ModelProfile.SICO_GUI_2B.id+"/model"),
             LocalModelImportAsset.named(ModelProfile.SICO_GUI_2B.id+"/projector"),
             LocalModelImportAsset.named(ModelProfile.GUI_OWL_2B_Q8.id+"/model"),
-            LocalModelImportAsset.named(ModelProfile.GUI_OWL_2B_Q8.id+"/projector")));
+            LocalModelImportAsset.named(ModelProfile.GUI_OWL_2B_Q8.id+"/projector"),
+            LocalModelImportAsset.named(ModelProfile.LFM3_VL_2B.id+"/model"),
+            LocalModelImportAsset.named(ModelProfile.LFM3_VL_2B.id+"/projector")));
     private LocalModelStagedSource(){}
     static List<LocalModelImportAsset> assets(){return ASSETS;}
     static LocalModelImportAsset named(String id){
         for(LocalModelImportAsset asset:ASSETS)if(asset.id.equals(id))return asset;
-        throw new IllegalArgumentException("请选择已传入的 LFM3、LFM2.5-8B-A1B、Sico-GUI 2B 或 GUI-Owl 2B Q8投影固定模型文件");
+        throw new IllegalArgumentException("请选择已传入的 LFM3、LFM2.5-8B-A1B、Sico-GUI 2B、GUI-Owl 2B Q8 或 LFM3-VL 2B 固定模型文件");
     }
     /** Normal App lifecycle/button preparation; never repairs or adopts a foreign directory. */
     static void prepare(LocalProbeApplication app)throws IOException{
