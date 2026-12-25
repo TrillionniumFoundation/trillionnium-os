@@ -197,8 +197,8 @@
         "sha256": "d39d1ec51cba42edef8cb8cf3e5918c69f5fb4ac739b7ed50027eaea9d9007d5"
       }
     },
-    "total_files_removed": 17804,
-    "total_logical_bytes_removed": 2144358693,
+    "total_files_removed": 25203,
+    "total_logical_bytes_removed": 2717909062,
     "phone_operations": 0,
     "net_filesystem_free_gain_claimed": false,
     "third_superseded_public_build_batch": {
@@ -214,7 +214,24 @@
       }
     },
     "total_empty_directories_removed": 52,
-    "pending_candidates_included": false
+    "pending_candidates_included": false,
+    "fourth_final_old_generated_batch": {
+      "groups": 11,
+      "files_removed": 7399,
+      "logical_bytes_removed": 573550369,
+      "directories_removed": 0,
+      "retained_artifact_records": 221,
+      "retained_artifacts_verified": true,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 3879,
+        "sha256": "72c8ed02d9335115b2a1a1b667e7706d5deae4077d7f6182ced59b99251dcfb6"
+      },
+      "keep_after": {
+        "bytes": 50808,
+        "sha256": "5dbbfda39556486f1912a085ca8dce2acc4a24c8ecbfe9a3a60a2bb039c93a1b"
+      }
+    }
   },
   "coverage": {
     "saved_inventory_version": 589,
@@ -799,7 +816,7 @@
     }
   },
   "remaining_acceptance": [
-    "Version597 normal update and same-version device acceptance",
+    "Original retained Xiaomi task cleanup, then normal597 update and same-version device acceptance",
     "FileManager597 actual read-only search and current result evidence after the label fix",
     "Actual Product result/detail readback;595 create refusals are not business executions",
     "Ctrip background-instance login and actual flight results;592 query/return obtained no results",
@@ -814,7 +831,7 @@
     "file": "PUBLIC-BUILD-COMPARISON597.json"
   },
   "private_public_member_differences_accounted_for": true,
-  "current_phone_status": "Last confirmed actual596 installed;597 normal update and same-version device acceptance pending. No current global-idle guarantee.",
+  "current_phone_status": "Last confirmed actual596 installed. First normal597 attempt refused before APK replacement because an existing596 General Xiaomi task retained profile custody in CLEANUP_UNKNOWN. No current global-idle guarantee.",
   "historical593_release": {
     "source_count": 796,
     "owner_source_count": 1935,
@@ -1033,7 +1050,22 @@
       "bytes": 6967,
       "sha256": "af8114de0c846ed952dba7758f6c1c7a45b0fd9960b28d9cd22213e0cb5e1cbf"
     },
-    "public_test_entry": "tests/POLICY597-README.md"
+    "public_test_entry": "tests/POLICY597-README.md",
+    "historical_budget_expectation_resolution": {
+      "actual_execution_version": 592,
+      "cases": 36,
+      "checks": 5908,
+      "passed": true,
+      "original_failed_result_preserved": true,
+      "original_35_of36_rescored": false,
+      "result": {
+        "bytes": 18407,
+        "sha256": "bef206b6d41055ca56596108c122ef2c3f5a05f53aac7a60d98ec9066c67eea4"
+      },
+      "await_capture_requireCurrent_methods_byte_equal_in597": true,
+      "new597_tests_executed": false,
+      "scope": "Corrected old error-code expectations for original limits; the149ms case rejects before an additional read or input. Does not establish current product business success."
+    }
   },
   "current597_business": {
     "filemanager_search": "pending_same_version_device_execution",
@@ -1102,5 +1134,25 @@
     "fresh_identity_and_sequential_observation_still_required": true,
     "human_concurrent_performance_tested": false,
     "user_foreground_changes_allowed": true
+  },
+  "normal597_upgrade": {
+    "host_check_passed": true,
+    "host_check_result": {
+      "bytes": 608773,
+      "sha256": "63ff499cfc7dd51bafa39c90b66e8d61317333b37ef1b671c8ea8fec4f5fbb31"
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "installed": false,
+        "passed": false,
+        "refusal": "existing general-app active marker",
+        "underlying_task_state": "CLEANUP_UNKNOWN",
+        "underlying_error": "PUBLIC_HISTORY_PROTECTED_CHANGED",
+        "model_closed_does_not_imply_profile_cleanup": true
+      }
+    ],
+    "old_task_adopted": false,
+    "old_marker_deleted": false
   }
 }

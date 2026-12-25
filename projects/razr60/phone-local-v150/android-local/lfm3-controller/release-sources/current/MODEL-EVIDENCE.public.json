@@ -927,8 +927,8 @@
     "calculator592_three_close_originals_joined": true,
     "original75_phone_files_removed": 74,
     "original75_logical_bytes_removed": 28126473329,
-    "host_files_removed": 17804,
-    "host_logical_bytes_removed": 2144358693,
+    "host_files_removed": 25203,
+    "host_logical_bytes_removed": 2717909062,
     "host_empty_directories_removed": 52,
     "filesystem_net_free_gain_claimed": false,
     "current_all_model_paths_inventoried": false
