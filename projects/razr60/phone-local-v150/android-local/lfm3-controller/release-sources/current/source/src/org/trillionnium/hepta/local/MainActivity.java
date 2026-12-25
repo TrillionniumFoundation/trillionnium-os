@@ -970,6 +970,12 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             return false;
         }
         if((GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))){refresh(false);taskState.setText("本地只读资格仍在运行或清理未确认；普通任务未开始。");return false;}
+        if(!TaskStartReadiness.backgroundExecutionAllowed(generalMode(),backgroundMode!=null&&backgroundMode.isChecked())){
+            if(startReadinessTitle!=null)startReadinessTitle.setText("请选择后台执行方式");
+            if(startReadinessMessage!=null)startReadinessMessage.setText(TaskStartReadiness.BACKGROUND_ONLY);
+            if(taskState!=null)taskState.setText(TaskStartReadiness.BACKGROUND_ONLY);
+            return false;
+        }
         if(generalMode())return beginGeneralTask(owner,source);
         try{
             if(tasks.isRunning()||tasks.isBlocked()||engine.isBusy())throw new IllegalStateException("已有本地请求正在运行或退出状态待确认");
@@ -2272,7 +2278,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 tasks.hasBackgroundLease()?"上次后台空间待清理":
                 backgroundMode.isChecked()?(independentProfileDisplay.isChecked()?"将在所选隔离资料应用的独立后台显示中操作":
                         independentPersonalDisplay.isChecked()?"将在所选个人空间应用的新建独立后台显示中操作":"将在所选起始应用的后台空间操作")
-                        :"前台模式会操作主屏幕；点击「开始任务」表示同意本次主屏操作");
+                        :TaskStartReadiness.BACKGROUND_ONLY);
         if(automaticMode()&&backgroundMode.isChecked()&&!tasks.isRunning()&&!tasks.hasBackgroundLease()&&!recovery.visible)
             backgroundSummary.setText("按本次完整任务选择已保存的应用实例和首选模型；每次只执行一个目标。");
         boolean autoControls=!busy&&!tasks.isBlocked()&&!tasks.isRecovering()&&!tasks.hasBackgroundLease()&&!backgroundPermission.blocksOtherWork()&&!modelSettings.isBusy()&&!modelImport.isBusy();

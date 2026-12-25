@@ -50,20 +50,21 @@
   ],
   "complete_owner_build_bound": true,
   "current_native_added": 0,
+  "current_native_parent_version": 589,
   "current_native_replaced": 2,
   "current_native_retained": 72,
   "expected_application_dex": {
-    "bytes": 7878068,
-    "sha256": "e840a107ebe8a0e390a9f28d00785331cff13bd54144c5ca12dd4401b43a6556"
+    "bytes": 7878380,
+    "sha256": "0605283b3af93a02f27d996ac625a404061783642fdaff84a34430797ae7a789"
   },
   "expected_public_identity": {
-    "bytes": 118181,
-    "sha256": "0dfab6c9aad6265463483d77bbd1b6720d8a7669ea92de976107d6d1cdabe87f"
+    "bytes": 120013,
+    "sha256": "a2d7e96294059bc6138cbbcf42feedbc3cf003b627d98ac770e56ed69ad80b88"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "1afc059da41d7843989910cd1aaa50f724ad312eb310edfbf732df78b0deddb8"
+      "sha256": "9d5fd51a03754d479b66397aa0cab7f857df3e9168ba2f746ef57793e549c285"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -79,14 +80,16 @@
     "lib/arm64-v8a/libhepta_local_vlm_runner.so"
   ],
   "owner_complete_jar": {
-    "bytes": 7345799,
-    "sha256": "a89d654f572ff914ebb8363605b0345041723cbe615175824e9e8d4f2e508cd1"
+    "bytes": 7345930,
+    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
   },
   "owner_complete_unsigned_apk": {
     "bytes": 80415616,
-    "sha256": "4bff0407e650506d6e9e292d6158f3f3d9e2357696a640ac767a820d6c359714"
+    "sha256": "5421fff4a5ddf339b3d55608fa623fc0cd0a0d8d043a478ed4b9c5aed39d09bc"
   },
   "private_benchmark_corpus_included": false,
+  "public_projection_parent_version": 589,
+  "public_projection_tool_source_version": 591,
   "public_runtime_member_count": 96,
   "runtime_members": {
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
@@ -475,8 +478,11 @@
     }
   },
   "schema": "hepta.public-successor.external-inputs.v1",
+  "source_parent_native_added": 0,
+  "source_parent_native_replaced": 0,
+  "source_parent_native_retained": 74,
   "source_parent_revision": 1,
-  "source_parent_version": 589,
+  "source_parent_version": 591,
   "source_revision": 1,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
@@ -506,6 +512,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 591,
-  "version_name": "0.591.0-local-bg-litert"
+  "version_code": 592,
+  "version_name": "0.592.0-local-bg-litert"
 }

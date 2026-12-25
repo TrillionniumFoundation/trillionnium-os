@@ -6237,15 +6237,15 @@
   },
   "org/trillionnium/hepta/local/MainActivity$8.class": {
     "bytes": 2934,
-    "sha256": "3f5f8dc51a7883848b4fb5440306aefd869eea65412985d9a93eb49fec9f7ac5"
+    "sha256": "c29ba42f283596b125f38b8c4249f005954d8484928d8b1a744801de87f0b9ee"
   },
   "org/trillionnium/hepta/local/MainActivity$9.class": {
     "bytes": 2413,
-    "sha256": "2f6e07eaf3f487b306735bd36e294ecba1e29e84d5c68e02b0664c30a46c267f"
+    "sha256": "9fcaa3544b46d87d9179b5c1516156bd1a0e1698c3e0c8096fc74e3655d9e426"
   },
   "org/trillionnium/hepta/local/MainActivity.class": {
-    "bytes": 173148,
-    "sha256": "4dce30bc8599d1182fd6db81b630be20d754cb1ac8e037a28f4063e5f6d41868"
+    "bytes": 173322,
+    "sha256": "f517172b2cebcea1b461416c6016ef96b58d816dd19087b2a4600a4ab2101f6f"
   },
   "org/trillionnium/hepta/local/MemoryAvailability.class": {
     "bytes": 4658,
@@ -9029,19 +9029,19 @@
   },
   "org/trillionnium/hepta/local/TaskStartReadiness$Diagnostic.class": {
     "bytes": 797,
-    "sha256": "863d0cef9f681f679ed3e1ce0f47067cf810a2e612ef005fedf02034de52509f"
+    "sha256": "050d415f6ad112edd571e8b1db1a0e5d87df37bc682ec2d49cb474a6f2ba7c7b"
   },
   "org/trillionnium/hepta/local/TaskStartReadiness$Inputs.class": {
     "bytes": 1218,
-    "sha256": "f27da8d35ad697d1810a6bd30bc9552d3c10347184f6462b01382f9d0fd8d9df"
+    "sha256": "b0465d13c0597543aefcb2781046d752424ab84a2cd84add8474194548f3b0b0"
   },
   "org/trillionnium/hepta/local/TaskStartReadiness$Target.class": {
     "bytes": 1930,
-    "sha256": "6aba90e24be00029d8bfa5d61013c1090de50653045e999ddb416e1ad8162d7d"
+    "sha256": "a2c4b38a0b9cd22320dc223b482dff8b6f023d5db1b8f96951831d45553034eb"
   },
   "org/trillionnium/hepta/local/TaskStartReadiness.class": {
-    "bytes": 8490,
-    "sha256": "e5286e80010e1036244a5cffc52df6da6956601960602e33d21113f10206ddd5"
+    "bytes": 8764,
+    "sha256": "ea69e4a5ffbb19798b0019afba77d6cd1056f46bb60ba18dfadcef7c298becb4"
   },
   "org/trillionnium/hepta/local/UiActivityObservers$Callback.class": {
     "bytes": 375,

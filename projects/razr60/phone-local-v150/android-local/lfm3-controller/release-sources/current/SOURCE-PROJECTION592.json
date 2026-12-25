@@ -1,0 +1,714 @@
+{
+  "current_installed_version_at_preparation": 589,
+  "native_compile_dependencies_added": {
+    "native/generate_adapter.py": {
+      "bytes": 16232,
+      "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864"
+    },
+    "native/geniex012_abi.py": {
+      "bytes": 1000,
+      "sha256": "e0559fac85deb6863cade35cc879a8197fd9e5d1525d53f3fce881b2b0b6a6bc"
+    },
+    "native/geniex013_abi.py": {
+      "bytes": 957,
+      "sha256": "d0ada77a1ae85b19c07836a74f5f08719a05e362271ada87525ebe0e45c7d797"
+    },
+    "native/lfm3-tools.inc": {
+      "bytes": 15029,
+      "sha256": "2679fc91740ae174dd5f57fabcbf433a8a896b009dcdb82d110a118eb9dc452f"
+    },
+    "native/lfm_tools_adapter.py": {
+      "bytes": 2653,
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42"
+    },
+    "native/model-runtime.inc": {
+      "bytes": 6354,
+      "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
+    },
+    "native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/prompt-evidence.inc": {
+      "bytes": 6092,
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd"
+    },
+    "native/prompt_evidence_adapter.py": {
+      "bytes": 1105,
+      "sha256": "deb988a8d3fd2299cb9441cbb2df7bff120d842ebc323971bf119962cf62a509"
+    },
+    "native/publish-appuid.inc": {
+      "bytes": 1147,
+      "sha256": "e6551438e8190ac56026a072bc06af7f2db4297bdcbecff1eca7e7363a322835"
+    },
+    "native/sampler-profile.inc": {
+      "bytes": 2293,
+      "sha256": "7ee715fa0e0e1cd3490b64dc521c7718a4318f85aaf492e120664327b6ae85e4"
+    },
+    "native/sdk-exception-metadata.inc": {
+      "bytes": 913,
+      "sha256": "7bb6b853f4aff7e0c5082d0f4c0e6f874d358d34a1531006dc3b220aead43db8"
+    },
+    "native/sdk_exception_adapter.py": {
+      "bytes": 1897,
+      "sha256": "7e6838b1bf0770d053bda728a576196481a6e5231ccef63fb13a0105c7889a1e"
+    },
+    "native/vendor/llama/PIN.json": {
+      "bytes": 3362,
+      "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff"
+    },
+    "native/warm-state.inc": {
+      "bytes": 1194,
+      "sha256": "dca5621913e137364d041df497683b220ddd6a36a53a8a456521be4335ce2b10"
+    },
+    "native/warm_runtime_adapter.py": {
+      "bytes": 5107,
+      "sha256": "804f891e470313e670cf0b3b45d7c340e8828ab8471de762d98c9a737ff656ad"
+    }
+  },
+  "private_corpus_distributed": false,
+  "private_originals_distributed": false,
+  "production589_to592_added": 24,
+  "production589_to592_changed": 17,
+  "production_source_parent_version": 591,
+  "public589_to592_added": 31,
+  "public589_to592_changed": 15,
+  "public_projection_parent_version": 589,
+  "schema": "hepta.public592.production-change-dispositions.v1",
+  "source_changes": {
+    "AndroidManifest.xml": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 4884,
+          "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+        },
+        "before": {
+          "bytes": 4884,
+          "sha256": "4b408f073790fcac64fafae4534f605a28cd335a60e5f9c8a6153cf324080de9"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 4884,
+        "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+      }
+    },
+    "docs/MOBILE-MODEL-AND-DISPLAY-DECISIONS.zh.md": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 10179,
+          "sha256": "9fc5db915421ed4a6bbfa03d2ea48496bda93b5d62147b34b7add63b6e691250"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 10179,
+        "sha256": "9fc5db915421ed4a6bbfa03d2ea48496bda93b5d62147b34b7add63b6e691250"
+      }
+    },
+    "native/local-text-runtime-pins.json": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 8655,
+          "sha256": "232c60b6e2cd2967cd7c78181f73c7e59054fcabda30602d2a318ede2225cab7"
+        },
+        "before": {
+          "bytes": 8262,
+          "sha256": "6857f2b683f6c0fd3be27ac637f401736384d652d6db29b35bf1bead21054912"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 8655,
+        "sha256": "232c60b6e2cd2967cd7c78181f73c7e59054fcabda30602d2a318ede2225cab7"
+      }
+    },
+    "native/local-vlm-runtime-pins.json": {
+      "disposition": "portable-public-metadata-projection",
+      "production": {
+        "after": {
+          "bytes": 19496,
+          "sha256": "c99df0b2b0d18557f1e31dac13e5309d473f7ce25b01784af2c3fc096e88d8cd"
+        },
+        "before": {
+          "bytes": 15226,
+          "sha256": "0d37c919ef1787c31e964d9621c4bbc830aeaaf2c5c0a876afd04a537b1b9e3a"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 19451,
+        "sha256": "7a817339614cec9934f4fb867326a163c7bededd90c46290350ee8bb74a1cb7a"
+      }
+    },
+    "native/owned-once-arguments.inc": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 5302,
+          "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 5302,
+        "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+      }
+    },
+    "native/probe-worker.c": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 4891,
+          "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
+        },
+        "before": {
+          "bytes": 4656,
+          "sha256": "e69ddb57e56cbff662c1781137fa1b39394e783a491a23a2b57430fdab11f780"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 4891,
+        "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
+      }
+    },
+    "native/runtime-candidates/nonwarm-owned-cancel/BUILD_ANDROID.py": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 8248,
+          "sha256": "e86f561297d81be6ca5f0b01efbcccc23c3cc09f6ca8743c05cfdcfeb51475c1"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 8248,
+        "sha256": "e86f561297d81be6ca5f0b01efbcccc23c3cc09f6ca8743c05cfdcfeb51475c1"
+      }
+    },
+    "native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json": {
+      "disposition": "portable-public-metadata-projection",
+      "production": {
+        "after": {
+          "bytes": 16650,
+          "sha256": "83dc76447264acca44ae9ce5659b860ebf39e32891d65e66e4187e9bdac235cb"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 13125,
+        "sha256": "a7893ecbb8130d53e03d73b148cc933b60b43a1156b450c77fc5445ecbdcbb66"
+      }
+    },
+    "native/runtime-candidates/nonwarm-owned-cancel/lib/arm64-v8a/libhepta_local_runner.so": {
+      "disposition": "external-pinned-ELF-with-public-rebuild-recipe",
+      "production": {
+        "after": {
+          "bytes": 127616,
+          "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null,
+      "runtime": {
+        "bytes": 127616,
+        "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe"
+      },
+      "runtime_member": "lib/arm64-v8a/libhepta_local_runner.so"
+    },
+    "native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py": {
+      "disposition": "portable-public-metadata-projection",
+      "production": {
+        "after": {
+          "bytes": 11011,
+          "sha256": "fc2a487adad333669299ff53950d24d9b8774d92dce8eb2a3cd4c47d9d7ae6fa"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 10930,
+        "sha256": "a107f0897e0f38517f4cf29bb7cfafd0413dbe4bd81ce05f4d51fea93645263e"
+      }
+    },
+    "native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json": {
+      "disposition": "portable-public-metadata-projection",
+      "production": {
+        "after": {
+          "bytes": 16513,
+          "sha256": "1931c47f5d0de433eadf0eaf90ff483bd41f0aaecf7798c24a3dca65b6d3c159"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 15245,
+        "sha256": "8b1618e76ea085ae5de4ef0a369b94676c64ced7e185d256ff6fef30131d67d4"
+      }
+    },
+    "native/runtime-candidates/vlm-terminal-exit/lib/arm64-v8a/libhepta_local_vlm_runner.so": {
+      "disposition": "external-pinned-ELF-with-public-rebuild-recipe",
+      "production": {
+        "after": {
+          "bytes": 263720,
+          "sha256": "4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null,
+      "runtime": {
+        "bytes": 263720,
+        "sha256": "4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef"
+      },
+      "runtime_member": "lib/arm64-v8a/libhepta_local_vlm_runner.so"
+    },
+    "native/vlm-worker/SOURCE.json": {
+      "disposition": "portable-public-metadata-projection",
+      "production": {
+        "after": {
+          "bytes": 13128,
+          "sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a"
+        },
+        "before": {
+          "bytes": 12077,
+          "sha256": "c76789682f1181ab8868f854e777f87cb2085047c3043ff5998db32dfe0d7faa"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 9583,
+        "sha256": "9a9027c6dfe84eba04147ed899694a09e34144ecf0a3f76967b08f15baae8c41"
+      }
+    },
+    "native/vlm-worker/native/vlm-worker.cpp": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 101411,
+          "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+        },
+        "before": {
+          "bytes": 101053,
+          "sha256": "c32fc422452f3b88700984f8b1a8c204855eb51b3c15b489cec7dfab8f1c22bc"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 101411,
+        "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+      }
+    },
+    "provenance/nonwarm591/ANDROID-BUILD-ORIGINAL.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 27189,
+          "sha256": "f3869b229d703e9457fbd1fc9ff67a9ffa7992495e21331d152260816efc748c"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/ANDROID-BUILD-VERIFICATION.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 30151,
+          "sha256": "3aeaee83a5b2fda3082071dd89687c9f77af0a47013c8ecc8915c60cfe78ef8f"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/HOST-ALIAS.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 54186,
+          "sha256": "6365b92b6a8d3e595b5c813e4d51d036c6123d57326076af55cb8d8f146e29b7"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/HOST-ORIGINAL.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 49096,
+          "sha256": "00c37a17da619d53f349da5d25e6c7dc0fe48e9e5c5997bb6eb339c39b2977b8"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/HOST-REAPER.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 10148,
+          "sha256": "3628012c7cc7690ccb8140df8b1f69d11e792f06057b94fc7bf44002a596b018"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/HOST-VLM.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 8682,
+          "sha256": "d2502438abf62067120ba689ba10dfbfa33b9923c352b1b1722477cba92cee0d"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/NATIVE-BUILD.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 1561,
+          "sha256": "5bc1908e0ee8f903800aef160117ec388d115ac4a48cd918c1d05913a1273242"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/SOURCE-OPERATIONS.original.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 20282,
+          "sha256": "058bbd8639927277b1fe4daa54c01026c674b89fed79843921e595b005d40716"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/nonwarm591/SOURCE-OPERATIONS.reaper.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 5568,
+          "sha256": "d805d0d47177f16d91b5eccc58c75fa3d4a76ee9ba84e1bb660aaee978467fd0"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/vlm-terminal-exit/ANDROID-BUILD.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 10219,
+          "sha256": "77bb161e5a79e01f2e34ee0ab8938319c97c1edaf0bd7309bfee4b467830cad9"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/vlm-terminal-exit/NATIVE-BUILD.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 2140,
+          "sha256": "ec252cf017b9108448145c2888c43497ca95b292d73b66c38be48cc547e27926"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "provenance/vlm-terminal-exit/SOURCE-OPERATIONS.json": {
+      "disposition": "HOST-only-original-provenance",
+      "production": {
+        "after": {
+          "bytes": 2966,
+          "sha256": "152c1c7120852b0c83340d1c16de066a036db05ab792ec78f2b62fcbb18ad96c"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": null
+    },
+    "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 94950,
+          "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
+        },
+        "before": {
+          "bytes": 93468,
+          "sha256": "e1918ad34fc49712488aa27027406404e4f765aa06ee766dd52d9ce91f66901d"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 94950,
+        "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 68065,
+          "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
+        },
+        "before": {
+          "bytes": 56784,
+          "sha256": "af6331bb8d8e868c62f807cd6c5dee90334132c1b63d826b0bb87706f52b80db"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 68065,
+        "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 234907,
+          "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
+        },
+        "before": {
+          "bytes": 233030,
+          "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 234907,
+        "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 192547,
+          "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
+        },
+        "before": {
+          "bytes": 192538,
+          "sha256": "f5cfc9789b7f10557ecc0c2fe17023cf54c5b45d6485f0dd282116643092d6ba"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 192547,
+        "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
+      }
+    },
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 136656,
+          "sha256": "a54078216641d965342882b33bf6256367a8e9e8743fe8d9f7ab21b1c822c7ee"
+        },
+        "before": {
+          "bytes": 134087,
+          "sha256": "856239413651ec249486c487099e4b3a605afa7f616be146d3c31a9175bd4922"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 136656,
+        "sha256": "a54078216641d965342882b33bf6256367a8e9e8743fe8d9f7ab21b1c822c7ee"
+      }
+    },
+    "src/org/trillionnium/hepta/local/MainActivity.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 205353,
+          "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+        },
+        "before": {
+          "bytes": 204951,
+          "sha256": "373cfe637c43c62c6a12adf2cfefea518cbcba815ca1862d6437dc3a7a810515"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 205353,
+        "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+      }
+    },
+    "src/org/trillionnium/hepta/local/OwnedGenerationScope.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 14555,
+          "sha256": "2410042f0a33ec3e869bc65fb533f549d006745fdd8bc0c0388dec50601b421d"
+        },
+        "before": {
+          "bytes": 13229,
+          "sha256": "1768ac7d3199b5cf29cffac1882a98e52cf4eb63d29518920c0f6726a3581b30"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 14555,
+        "sha256": "2410042f0a33ec3e869bc65fb533f549d006745fdd8bc0c0388dec50601b421d"
+      }
+    },
+    "src/org/trillionnium/hepta/local/OwnedNativeForce.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 14444,
+          "sha256": "47eb8a8d7c521c42fcd9ba54a06710806ebaeb374a18de3461adabf573d89663"
+        },
+        "before": {
+          "bytes": 13899,
+          "sha256": "61e8ba663d3e87db6478e32b83f0eefb359908e460b6df45ce4caa7e7a4830ce"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 14444,
+        "sha256": "47eb8a8d7c521c42fcd9ba54a06710806ebaeb374a18de3461adabf573d89663"
+      }
+    },
+    "src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 12159,
+          "sha256": "ce42eb62444871b2b6a653e8013757e19dffbdf932dba89e9e1485b8cd943c9f"
+        },
+        "before": {
+          "bytes": 10942,
+          "sha256": "da40d9b0e2b49f6016077849c30519328a24871ec93f07fcffe98bdd964a0ad1"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 12159,
+        "sha256": "ce42eb62444871b2b6a653e8013757e19dffbdf932dba89e9e1485b8cd943c9f"
+      }
+    },
+    "src/org/trillionnium/hepta/local/TaskStartReadiness.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 8892,
+          "sha256": "37f6750b203fc9d0eeb663585530da2b36ad9d2f05828605edeb081f4781c127"
+        },
+        "before": {
+          "bytes": 8425,
+          "sha256": "90fe9f17c19ff83a41c081ed383dd1b9d708db685c4f832996af3a22493062ba"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 8892,
+        "sha256": "37f6750b203fc9d0eeb663585530da2b36ad9d2f05828605edeb081f4781c127"
+      }
+    },
+    "src/org/trillionnium/hepta/local/VlmPins.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 1243,
+          "sha256": "5f32d52b7218765f84aed0c11b170cd0f8b5dd28aac84fe015d0ca88e385397b"
+        },
+        "before": {
+          "bytes": 1243,
+          "sha256": "79118758b38526b47d256cab2e1593f069607af630810fed96cec397cf9d34fd"
+        }
+      },
+      "production_change": "changed",
+      "public": {
+        "bytes": 1243,
+        "sha256": "5f32d52b7218765f84aed0c11b170cd0f8b5dd28aac84fe015d0ca88e385397b"
+      }
+    },
+    "tests/nonwarm-owned-cancel/RUN_FULL_JAR.py": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 4014,
+          "sha256": "25d293290e6c31fb9446e4000aecd45a09bbcc86a536aca517fc9edb65a69eda"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 4014,
+        "sha256": "25d293290e6c31fb9446e4000aecd45a09bbcc86a536aca517fc9edb65a69eda"
+      }
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmLateHelperHost.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 7276,
+          "sha256": "c547d42e60b4b2cf5e01c5e13a1ec5b8f0877152c073e3c7d4d9fa7f01a53548"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 7276,
+        "sha256": "c547d42e60b4b2cf5e01c5e13a1ec5b8f0877152c073e3c7d4d9fa7f01a53548"
+      }
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmOwnedCancellationHost.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 17950,
+          "sha256": "4a23ceb3f1f9fb71f9b4b312156c2baa0bfaff71a26f5bc58967ffda6e521f48"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 17950,
+        "sha256": "4a23ceb3f1f9fb71f9b4b312156c2baa0bfaff71a26f5bc58967ffda6e521f48"
+      }
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/OwnedWorkerForceHost.java": {
+      "disposition": "exact-production-text",
+      "production": {
+        "after": {
+          "bytes": 10420,
+          "sha256": "541cd59213a7ba379c8e1d3b455d23102a18f54b92c35117fd9c18edfe7e3eca"
+        },
+        "before": null
+      },
+      "production_change": "added",
+      "public": {
+        "bytes": 10420,
+        "sha256": "541cd59213a7ba379c8e1d3b455d23102a18f54b92c35117fd9c18edfe7e3eca"
+      }
+    }
+  }
+}
