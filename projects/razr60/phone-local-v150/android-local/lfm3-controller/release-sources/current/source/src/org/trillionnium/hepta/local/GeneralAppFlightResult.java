@@ -194,6 +194,7 @@ final class GeneralAppFlightResult {
         private Query query;private String lastReason="ACTUAL_QUERY_REQUIRED";
         private final Set<String> attempts=new HashSet<>();
         private InputContext pendingInput;
+        private LoginReturn loginReturn;
 
         Progress(String task,String owner,String ownerSha){
             need(hex(task,32)&&hex(ownerSha,64)&&owner!=null&&ownerSha.equals(sha(owner)),"FLIGHT_OWNER_BINDING");
@@ -209,6 +210,49 @@ final class GeneralAppFlightResult {
             this.pkg=pkg;this.generation=generation;this.authorization=authorization;this.target=target;this.display=display;this.deadline=deadline;phoneClock=actualClock;bound=true;
         }
         boolean supported(){return bound&&CtripFlightFields.PACKAGE.equals(pkg)&&spec.supported();}
+
+
+        /** The visible login layout is not authority. Only this live Progress'
+         * already accepted, full-date query can permit one ordinary AX return. */
+        boolean loginReturnAvailable(JSONObject current,GeneralAppCtripQueryNavigation.Match navigation,long now)throws Exception{
+            if(!supported()||loginReturn!=null||query==null||navigation==null
+                    ||!"login_detour".equals(navigation.phase)||currentError(current,now,false)!=null
+                    ||!later(current,query.observation,query.returned))return false;
+            CtripFlightFields.Page p=page(current.getJSONArray("nodes"),current.getInt("window_id"));
+            CtripFlightFields.Node back=p.tree.byId.get(navigation.nodeId);
+            return "AUTHENTICATION_REQUIRED".equals(p.reason)&&back!=null&&back.click()
+                    &&(CtripFlightFields.PACKAGE+":id/ivTitleBarLeftBtn").equals(back.resource)
+                    &&"android.widget.ImageView".equals(back.clazz)&&"返回".equals(back.description)
+                    &&back.text.isEmpty()&&query.date.equals(spec.date);
+        }
+        void requireAuthenticationTransition(JSONObject current,JSONObject result,
+                GeneralAppCtripQueryNavigation.Match navigation,long now)throws Exception{
+            if(loginReturn!=null){
+                need(loginReturn.accepted,"FLIGHT_LOGIN_RETURN_OUTCOME_UNVERIFIED");
+                requireLoginReturnReadback(current,now);return;
+            }
+            if(loginReturnAvailable(current,navigation,now))return;
+            requireNoAuthentication(result);
+        }
+        boolean loginReturnAccepted(){return loginReturn!=null&&loginReturn.accepted;}
+        LoginReturn beginLoginReturn(JSONObject current,GeneralAppCtripQueryNavigation.Match navigation,
+                String action,String nodeId,long now)throws Exception{
+            need("click".equals(action)&&loginReturnAvailable(current,navigation,now)
+                    &&navigation.nodeId.equals(nodeId),"FLIGHT_LOGIN_RETURN_ORIGINAL_QUERY_AND_AX_REQUIRED");
+            // Spend before any new read, durable intent or DispatchClaim. A
+            // stale/failed/unknown attempt never refunds this task-local slot.
+            loginReturn=new LoginReturn(this,query,current,nodeId,now);return loginReturn;
+        }
+        private void requireLoginReturnReadback(JSONObject current,long now)throws Exception{
+            need(loginReturn!=null&&loginReturn.accepted&&query==loginReturn.originalQuery
+                    &&loginReturn.querySha.equals(sha(query.proof.toString())),"FLIGHT_LOGIN_RETURN_QUERY_CUSTODY");
+            String error=currentError(current,now,false);need(error==null,"FLIGHT_LOGIN_RETURN_READBACK_"+error);
+            need(later(current,loginReturn.sourceObservation,loginReturn.returnedAt),"FLIGHT_LOGIN_RETURN_FRESH_READBACK");
+            CtripFlightFields.Page p=page(current.getJSONArray("nodes"),current.getInt("window_id"));
+            need(CtripFlightFields.RESULTS.equals(p.phase)&&spec.from.equals(p.from.text)
+                    &&spec.to.equals(p.to.text)&&p.requestedDate(query.date),
+                    "FLIGHT_LOGIN_RETURN_NO_CURRENT_GUEST_RESULTS");
+        }
 
         /** Eligibility only: the original owner, current complete form and an
          * independent full-year proof must already agree before live query
@@ -269,6 +313,7 @@ final class GeneralAppFlightResult {
             }
             pendingInput=null;
             String attempt=returned.getString("attempt_id");need(attempt.matches("[0-9a-fA-F-]{36}")&&attempts.add(attempt),"FLIGHT_REPLAYED_RETURN");
+            if(loginReturn!=null){loginReturn.accept(before,returned);lastReason="FRESH_RESULT_AFTER_LOGIN_RETURN_REQUIRED";return;}
             if(CtripFlightFields.FORM.equals(p.phase)&&"click".equals(action)&&clicked(before,returned,p.tree,p.form.query)){
                 query=null;LocalDate proven=provenDate(p.form,before);
                 if(!p.form.matches(spec.from,spec.to,spec.date)){lastReason="QUERY_FORM_PARAMETERS_DIFFER";clearCalendar();return;}
@@ -345,7 +390,8 @@ final class GeneralAppFlightResult {
         }
 
         JSONObject inspect(JSONObject current,long now,boolean cancelled)throws Exception {
-            JSONObject out=base();if(!supported())return out;String error=currentError(current,now,cancelled);if(error!=null)return out.put("reason",error);
+            JSONObject out=base();if(loginReturn!=null)out.put("query_login_return",loginReturn.evidence());
+            if(!supported())return out;String error=currentError(current,now,cancelled);if(error!=null)return out.put("reason",error);
             CtripFlightFields.Page p=CtripFlightFields.inspect(current.getJSONArray("nodes"),current.getInt("window_id"));
             out.put("page_phase",p.phase).put("layout_supported",!CtripFlightFields.UNAVAILABLE.equals(p.phase))
                     .put("observation_id",current.getString("observation_id")).put("graph_sha256",current.getString("graph_sha256"))
@@ -434,6 +480,95 @@ final class GeneralAppFlightResult {
             if(row==null||row.optInt("id",-1)!=w||row.optInt("display",-1)!=display||row.optInt("task",-1)!=t||row.optInt("type",-1)!=1
                     ||!pkg.equals(row.optString("package"))||!row.optBoolean("root_refreshed")||row.optInt("root_window",-1)!=w)return "UNOWNED_WINDOW";
             if(androidTask>=0&&androidTask!=t)return "ANDROID_TASK_CHANGED";if(androidTask<0)androidTask=t;return null;
+        }
+    }
+
+
+    /** Private same-Run/thread slot, separate from any serialized audit. The
+     * ordinary complete-graph dispatch/claim remains the sole input path. */
+    static final class LoginReturn {
+        private final Progress progress;private final Query originalQuery;private final Thread thread;
+        private final String querySha,sourceObservation,sourceGraph,windowSet,nodeId,nodePath;
+        private final int display,window,androidTask;private final long sourceStarted,sourceFinished,reservedAt;
+        private JSONObject preparation,actualReturn;private String returnedSha;private long returnedAt=-1;
+        private boolean accepted;
+        private LoginReturn(Progress progress,Query query,JSONObject source,String nodeId,long now)throws Exception{
+            this.progress=progress;originalQuery=query;thread=Thread.currentThread();querySha=sha(query.proof.toString());
+            sourceObservation=source.getString("observation_id");sourceGraph=source.getString("graph_sha256");
+            windowSet=source.getString("window_set_sha256");this.nodeId=nodeId;
+            nodePath=page(source.getJSONArray("nodes"),source.getInt("window_id")).tree.byId.get(nodeId).path;
+            display=source.getInt("display_id");window=source.getInt("window_id");androidTask=source.getInt("task_id_android");
+            sourceStarted=source.getLong("started_elapsed_ms");sourceFinished=source.getLong("finished_elapsed_ms");reservedAt=now;
+        }
+        private void current(long now){
+            need(Thread.currentThread()==thread&&progress.loginReturn==this&&!accepted
+                    &&progress.query==originalQuery&&querySha.equals(sha(originalQuery.proof.toString()))
+                    &&now>=reservedAt&&now<progress.deadline&&now-sourceStarted<90000,
+                    "FLIGHT_LOGIN_RETURN_CUSTODY_OR_DEADLINE");
+        }
+        JSONObject prepare(String attempt,String model,long now)throws Exception{
+            current(now);need(preparation==null&&attempt!=null&&attempt.matches("[0-9a-fA-F-]{36}")&&hex(model,32),
+                    "FLIGHT_LOGIN_RETURN_INTENT_ONCE");
+            preparation=new JSONObject().put("schema","hepta.general-flight-query-login-return.v1")
+                    .put("task_id",progress.task).put("owner_sha256",progress.ownerSha).put("generation",progress.generation)
+                    .put("authorization_sha256",progress.authorization).put("target_sha256",progress.target)
+                    .put("query_attempt_id",originalQuery.proof.getString("actual_query_attempt_id"))
+                    .put("query_receipt_sha256",originalQuery.proof.getString("actual_query_receipt_sha256"))
+                    .put("query_proof_sha256",querySha).put("source_observation_id",sourceObservation)
+                    .put("source_graph_sha256",sourceGraph).put("source_window_set_sha256",windowSet)
+                    .put("display_id",display).put("window_id",window).put("task_id_android",androidTask)
+                    .put("node_id",nodeId).put("node_path",nodePath).put("attempt_id",attempt).put("model_run_id",model)
+                    .put("reserved_elapsed_ms",reservedAt).put("original_work_deadline_elapsed_ms",progress.deadline)
+                    .put("maximum_return_attempts",1).put("consumed_before_preparation",true)
+                    .put("navigation_only",true).put("login_or_agreement_authorized",false)
+                    .put("query_replay_allowed",false).put("serialized_evidence_is_authority",false);
+            return preparation;
+        }
+        void returned(JSONObject receipt)throws Exception{
+            long ended=receipt.getLong("finished_elapsed_ms");current(ended);
+            need(actualReturn==null&&preparation!=null&&receipt.opt("flight_login_return")==preparation
+                    &&"hepta.general-app-action-attempt.v1".equals(receipt.optString("schema"))
+                    &&"click".equals(receipt.optString("action"))&&!receipt.has("input_route")
+                    &&"unchanged_complete_graph".equals(receipt.optString("target_continuity"))
+                    &&Boolean.TRUE.equals(receipt.opt("accepted"))&&Boolean.TRUE.equals(receipt.opt("dispatch_attempted"))
+                    &&Boolean.FALSE.equals(receipt.opt("physical_input"))&&!receipt.has("error")
+                    &&Boolean.FALSE.equals(receipt.opt("requires_human_confirmation"))
+                    &&receipt.has("confirmation_nonce")&&receipt.isNull("confirmation_nonce"),"FLIGHT_LOGIN_RETURN_ACTUAL_AX_RETURN");
+            for(String key:new String[]{"task_id","owner_sha256","generation","authorization_sha256","target_sha256","attempt_id","model_run_id"})
+                need(preparation.getString(key).equals(receipt.getString(key)),"FLIGHT_LOGIN_RETURN_"+key);
+            need(sourceObservation.equals(receipt.getString("observation_id"))
+                    &&sourceGraph.equals(receipt.getString("source_graph_sha256"))&&sourceGraph.equals(receipt.getString("graph_sha256"))
+                    &&windowSet.equals(receipt.getString("source_window_set_sha256"))
+                    &&nodeId.equals(receipt.getString("proposed_node_id"))&&nodeId.equals(receipt.getString("node_id"))
+                    &&nodePath.equals(receipt.getString("node_path"))&&ended>=sourceFinished,
+                    "FLIGHT_LOGIN_RETURN_ORIGINAL_TARGET");
+            JSONObject last=receipt.getJSONObject("final_input_read");
+            need("hepta.general-app-final-input-read.v1".equals(last.optString("schema"))
+                    &&Boolean.TRUE.equals(last.opt("complete"))&&Boolean.TRUE.equals(last.opt("complete_graph_equality_required"))
+                    &&"unchanged_complete_graph".equals(last.optString("target_continuity"))
+                    &&sourceGraph.equals(last.getString("expected_graph_sha256"))&&sourceGraph.equals(last.getString("graph_sha256"))
+                    &&windowSet.equals(last.getString("expected_window_set_sha256"))&&windowSet.equals(last.getString("window_set_sha256"))
+                    &&last.getLong("started_elapsed_ms")>=reservedAt&&last.getLong("finished_elapsed_ms")>=last.getLong("started_elapsed_ms")
+                    &&ended>=last.getLong("finished_elapsed_ms"),"FLIGHT_LOGIN_RETURN_COMPLETE_FINAL_GRAPH");
+            for(String key:new String[]{"display_id","window_id","task_id_android"})
+                need(preparation.getInt(key)==receipt.getInt(key)&&preparation.getInt(key)==last.getInt(key),"FLIGHT_LOGIN_RETURN_"+key);
+            actualReturn=receipt;returnedSha=sha(receipt.toString());returnedAt=ended;
+        }
+        private void accept(JSONObject source,JSONObject receipt)throws Exception{
+            current(receipt.getLong("finished_elapsed_ms"));
+            need(actualReturn==receipt&&returnedSha!=null&&returnedSha.equals(sha(receipt.toString()))
+                    &&sourceObservation.equals(source.getString("observation_id"))&&sourceGraph.equals(source.getString("graph_sha256"))
+                    &&sourceStarted==source.getLong("started_elapsed_ms")&&sourceFinished==source.getLong("finished_elapsed_ms"),
+                    "FLIGHT_LOGIN_RETURN_LIVE_RETURN_REQUIRED");
+            accepted=true;
+        }
+        JSONObject evidence()throws Exception{
+            JSONObject out=new JSONObject().put("schema","hepta.general-flight-query-login-return-state.v1")
+                    .put("attempt_consumed",true).put("accepted",accepted).put("query_preserved",progress.query==originalQuery)
+                    .put("preparation",preparation==null?JSONObject.NULL:new JSONObject(preparation.toString()))
+                    .put("action_receipt_sha256",returnedSha==null?JSONObject.NULL:returnedSha)
+                    .put("returned_elapsed_ms",returnedAt).put("input_replay_allowed",false);
+            return out;
         }
     }
 

@@ -133,6 +133,16 @@ final class OwnedNativeForce implements OwnedWorkerCancellation.ForceAction {
                 ||helperProcess.waitFor(0,TimeUnit.NANOSECONDS)&&!helperProcess.isAlive(),
                 "owned force helper exit remains unknown");
     }
+    /** Only the late reaper waits without a business deadline. No signal or audit rewrite. */
+    void awaitExitedForReaper()throws Exception{
+        final Process original;
+        synchronized(this){original=helperProcess;}
+        if(original!=null)original.waitFor();
+        synchronized(this){
+            WorkerGenerationProof.need(helperProcess==original,"owned force helper changed during reaper");
+            WorkerGenerationProof.need(original==null||!original.isAlive(),"owned force helper exit remains unknown");
+        }
+    }
     synchronized JSONObject evidence(){
         put(audit,"attempted",attempted);
         put(audit,"helper_currently_alive",helperProcess!=null&&helperProcess.isAlive());

@@ -1,38 +1,50 @@
-# 独立构建 Hepta 589 公开源码
+# 独立构建 Hepta 591 公开源码
 
-本目录包含 765 件公开文本源码和全部 551 件生产 Java；生产 Java 与完整 589 owner 源逐字相同。完整 JAR 的 2,473 个类通过全域字节比较。[来源](SOURCE-PROVENANCE.json)
+本目录包含 780 件公开文本源码和全部 551 件生产 Java；Java 与完整 591 owner 源逐字相同。独立重建产生完全相同的 7,345,799 B JAR 与 2,474 个类。[来源](SOURCE-PROVENANCE.json)
 
-## 固定输入与原八步
+## 固定输入与八步构建
 
-[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 绑定当前完整类清单、实际 DEX/资源、JDK 工具、八个有序编译依赖和 native 输入。复制 [CONFIG.example.json](CONFIG.example.json) 到源码树外，填入与锁定 bytes/SHA 一致的完整 JDK 17.0.21+9、R8/D8、aapt2、zipalign 及其 HOST 依赖。仅名称或版本相同不够。
+[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 固定 JDK 工具、八个有序编译依赖、完整类清单、实际 DEX/资源及 96 项 runtime 输入。复制 [CONFIG.example.json](CONFIG.example.json) 到源码树外，填写匹配 bytes/SHA 的 JDK 17.0.21+9、R8/D8、aapt2、zipalign 和编译依赖。HOST zipalign 的 libc++ 也必须符合锁定来源。
 
-runtime-root 包含 96 件输入：95 件与 owner 相同，另 1 件为本仓的 1,060 B synthetic corpus。74 个 native 成员含 70 个 lib 和 4 个资产。输出须是尚不存在、位于源码树外的绝对目录。
+runtime-root 的 96 项中，95 项沿实际 owner 原字节，1 项是本仓 1,060 B synthetic corpus。74 个 native 成员由 70 个 lib 和 4 个资产组成；没有模型权重。输出目录必须尚不存在并位于源码树外。
 
 ```sh
 python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public589-build
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public591-build
 ```
 
-原八步为 javac、D8、aapt compile、aapt link、zipalign、alignment check、badging、permissions。此次 builder 只把固定 native 数量门由 73/69 改为 74/70，源码验证器不变；其它编译、完整输入、成员和拒绝门保持。构建器不下载、不签名、不安装或运行模型。
+八步仍为 javac、D8、aapt compile、aapt link、zipalign、alignment、badging、permissions。此次 builder 在原逐类相等门后增加完整 JAR bytes/SHA 相等断言，纠正 EXTERNAL-INPUTS 旧描述性 owner 引用；不改变编译参数、成员检查或签名权限。原 589 报告保留。本构建器不下载、不签名、不安装、不调用模型。
 
-## 已经执行的独立结果
+## 实际完成的结果
 
-本次原八步唯一执行，全部退出 0。完整 JAR 为 7,337,661 B，SHA256 `033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c`，与正式 589 整文件相同。应用及依赖 DEX、Manifest/资源和所有锁定 native 成员相同。javac 的 344 B 提示保留；外层 stderr 0 不能替代各子步骤的原日志。
+八步全部退出 0。完整 JAR 为 7,345,799 B，SHA256 `a89d654f572ff914ebb8363605b0345041723cbe615175824e9e8d4f2e508cd1`，与正式 591 整文件相同；应用 DEX、依赖 DEX、Manifest、资源和全部 native 成员相同。javac 344 B 提示保留，其他七步 stderr 为空。[完整结果](PUBLIC-BUILD-RESULT591.json)
 
-公开 unsigned 为 80,139,325 B，SHA256 `84cfa3c3f1b4d5b7dc971a393b0d33bb2274bb6ffb6089cc729e5a90a9abb04b`，未签名、未安装。[原结果](PUBLIC-BUILD-RESULT589.json) · [逐成员摘要](PUBLIC-BUILD-COMPARISON589.json)
+公开 unsigned 为 80,151,183 B，SHA256 `9fb71e4ab3412a694e2f8043d015edfc533934dd1a1a601bd4ea18fa20b00473`，未签装。owner 与公开包的两个预期不同成员为 build identity 和 corpus，三个历史私有 LiteRT qualification assets 排除；精确计数见 [成员比较](PUBLIC-BUILD-COMPARISON591.json)。公开 APK 不冒充私有签名 APK。
 
-私有 owner 包有 104 项，公开包有 101 项；99 个共同成员完全相同。两项变化是 build identity 与授权 synthetic corpus，三件历史私有 LiteRT qualification assets 排除。ZIP 容器及这些明确成员差异意味着公开 APK 不是 owner APK 的整包复制。
+## Native 来源与可重复配方
 
-## Native 配方与外部材料
+App 公开构建只打包锁定二进制，没有重复运行 NDK。591 相对 589 保留 72 件 native，替换 text 与 VLM 两 worker，无新增、无 SDK/vendor 升级。独立 force helper 沿 589 原字节。
 
-本次 App 构建消费已锁定的 74 件 native 二进制，没有运行 NDK。当前 72 件保留、runner 一件替换、独立 force 一件新增；完整 pins 见 [NATIVE-PROVENANCE.json](NATIVE-PROVENANCE.json)。
+text 的实际编译入口位于 [nonwarm-owned-cancel](source/native/runtime-candidates/nonwarm-owned-cancel/BUILD_ANDROID.py)，VLM 的入口位于 [vlm-terminal-exit](source/native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py)。配套 REBUILD-RECIPE.json 保留原 argv、工具和输入 pins，并参数化 HOST 本机审计路径；不把后写的配方冒充原执行记录。VLM 公共 SOURCE.json 固定实际编译所需的 40 个 native/vendor 源文件；完整 owner 的原来源清单摘要另外保留，不将两个范围误称相同。SDK、NDK、vendor 二进制仍为显式外部材料，必须满足锁定身份。
 
-两份新 native REBUILD-RECIPE.json 是从已经完成的原编译/strip argv 与输入推导的可审阅配方。公开版本去掉本机审计路径，并用显式 RUNTIME_ROOT 参数表示三个原 vendor 库目录；不宣称后来落盘的配方脚本就是原已执行命令。SDK、NDK、vendor 二进制仍是显式外部材料，版本及字节必须匹配。历史 Mini47 可选 producer 的路径参数化及十个原函数保持，见 [原说明](build/MINI47-PRODUCER.md)；被动打包不能视为维护删除准入。
+[当前 Native 来源](NATIVE-PROVENANCE.json) 分开当前 589→591 的两次替换和旧 586/588→589 历史。历史维护源码和被动 helper 保留，不构成执行维护或删除授权。
 
-历史 `native/owned-leader-force.inc` 作为同伴 588 的公开来源保留，当前 589 的两个 native 产物不消费它。不要将它与新的 owned-force 配方混编。
+## 取消回归的公开入口
 
-## 回归和历史
+三份原 authored HOST fixture 与 [RUN_FULL_JAR.py](source/tests/nonwarm-owned-cancel/RUN_FULL_JAR.py) 已公开，未修改任何原断言。入口接 `--inputs <JSON> --inputs-sha <SHA256>`；输入 schema 为 `hepta.nonwarm591.full-jar-qualification-inputs.v1`，固定完整 JAR、完整构建结果、编译输入、源码清单和三份 harness。完整输入与输出必须分开，输出只允许三个 fixture family，不生成 production overlay。
 
-[tests/worker-shutdown](tests/worker-shutdown/README.md) 公开三份原 authored HOST fixture，可在单独测试输出中针对完整 JAR 运行；[日历入口](tests/calendar-final-child-read/README.md) 恢复与当前生产类相配的原 fixture 私有名。不要把测试 carrier 打包到 App，不使用 production overlay。
+也可针对本次已复现的完整 JAR，用同一锁定 JDK 和八个依赖直接运行三个 harness。先将 `JAR`、`DEPS`（按 EXTERNAL-INPUTS.compiler_order）、`JAVAC`、`JAVA` 与空的 `TEST_OUT` 设置为实际绝对路径：
 
-本次公开构建没有再跑这些业务测试。历史 `PUBLIC-BUILD-RESULT.json` / `PUBLIC-BUILD-COMPARISON.json` 继续对应原 586；带 588 后缀的报告也原样保留。当前结果只在带 589 后缀的文件中。手机最新观察为 588，已签名 589 的保数据升级、业务回归、warm 退出和 32 请求比较仍待执行。
+```sh
+mkdir -p "$TEST_OUT/classes" "$TEST_OUT/empty-source"
+"$JAVAC" -source 8 -target 8 -proc:none -implicit:none -sourcepath "$TEST_OUT/empty-source" -encoding UTF-8 -cp "$JAR:$DEPS" -d "$TEST_OUT/classes" source/tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/*.java
+"$JAVA" -cp "$TEST_OUT/classes:$JAR:$DEPS" org.trillionnium.hepta.local.NonwarmOwnedCancellationHost "$JAR" "$JAR" /usr/bin/python3
+"$JAVA" -cp "$TEST_OUT/classes:$JAR:$DEPS" org.trillionnium.hepta.local.OwnedWorkerForceHost
+"$JAVA" -cp "$TEST_OUT/classes:$JAR:$DEPS" org.trillionnium.hepta.local.NonwarmLateHelperHost "$JAR" /usr/bin/python3
+```
+
+正式 591 原资格中的三组分别为 21/82、9/56、1/16，共 31 cases / 154 checks。它们含受控 HOST 子进程，不调用 Android native force，不构成手机 Stop 验收。本公开重建没有再跑这些测试。
+
+## 当前安装边界
+
+591 已唯一签名，尚未完成手机安装；手机原 589 的真实业务和失败保留。32 请求比较、591 改动路径的手机回归、Sico 两资产与视觉推理、断 USB / 锁屏均不由本公开构建证明。旧无后缀、588、589 的构建报告不改写；本次结果只在 591 文件中。

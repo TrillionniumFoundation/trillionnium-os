@@ -1,0 +1,94 @@
+{
+  "actual_final_jar_nonwarm": {
+    "android_native_force_execution": false,
+    "cases": 31,
+    "checks": 154,
+    "controlled_host_children": 3,
+    "original_harnesses_preserved": true,
+    "production_overlay": false,
+    "result": {
+      "bytes": 17822,
+      "sha256": "8bb5d4e887f259e286ee2b40f59694bea73921390986db8266e4f6a06b90d473"
+    }
+  },
+  "current591_business_success_claimed": false,
+  "current_phone_installation_claimed": false,
+  "historical_budget36": {
+    "actual": "PRODUCT_SEARCH_WORKFLOW_TRANSITION_DEADLINE",
+    "expected": "WORKFLOW_DEADLINE",
+    "failing_cases": 1,
+    "passed": false,
+    "passing_cases": 35,
+    "scope": "Historical fixture has149ms remaining; the current1000ms pre-read admission gate refuses before the editor read or continued input. Original failure remains, current bounded Product qualification is separate."
+  },
+  "native_vlm_terminal_scope": {
+    "checks": 44,
+    "host_process_cases": 11,
+    "result": {
+      "bytes": 8682,
+      "sha256": "d2502438abf62067120ba689ba10dfbfa33b9923c352b1b1722477cba92cee0d"
+    },
+    "sdk_is_host_stub": true
+  },
+  "original_presign_summary": {
+    "actual591_java_cases": 31,
+    "actual591_java_checks": 154,
+    "benchmark_core_classes_equal": 22,
+    "business_success_claimed": false,
+    "changed_business_domains": 2,
+    "class_deltas": 51,
+    "class_unchanged": 2423,
+    "classes_added": 1,
+    "classes_removed": 0,
+    "controlled_HOST_children": 3,
+    "current_idle_inferred": false,
+    "global_unique_case_total_claimed": false,
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "installed": false,
+    "java_classes": 2474,
+    "java_sources": 551,
+    "model_executions": 0,
+    "native_count": 74,
+    "native_members_added": 0,
+    "native_members_replaced": 2,
+    "native_members_unchanged": 72,
+    "old_failures_preserved": true,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed": 35,
+    "original_budget36_passed": false,
+    "passed": true,
+    "peer590_consumer_cases_inherited": 16,
+    "peer590_consumer_checks_inherited": 24,
+    "peer590_java_cases_inherited": 20,
+    "peer590_java_checks_inherited": 88,
+    "phone_operations": 0,
+    "private_corpus_is_not_public_git_input": true,
+    "revision": 1,
+    "schema": "hepta.final591.qualification-summary.v1",
+    "signed": false,
+    "signer_invocations": 0,
+    "source_count": 1935,
+    "source_parent_version": 589,
+    "target_controller_publication_claimed": false,
+    "target_runtime_adapters_qualified_here": false,
+    "version_code": 591,
+    "whole_current589_domain_bridges": 9
+  },
+  "peer590": {
+    "consumer_cases_inherited": 16,
+    "consumer_checks_inherited": 24,
+    "guest_page_host_synthetic": true,
+    "java_cases_inherited": 20,
+    "java_checks_inherited": 88,
+    "new_run_claimed": false
+  },
+  "public_rebuild_does_not_repeat_tests": true,
+  "qualification": {
+    "bytes": 524664,
+    "sha256": "8ab248fd28262283e02c08186ba99de3b05dcc11511d3a185f4aa5d4e718fcdf"
+  },
+  "schema": "hepta.public591.host-qualification-summary.v1",
+  "signed_fact_file": "SIGNING591-FACTS.json",
+  "version_code": 591
+}

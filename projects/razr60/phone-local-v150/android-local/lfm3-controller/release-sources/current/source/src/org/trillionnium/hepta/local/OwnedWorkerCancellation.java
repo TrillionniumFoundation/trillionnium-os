@@ -14,6 +14,9 @@ public final class OwnedWorkerCancellation {
     // it does not promise prompt interruption or restart/extend on another Stop.
     public static final long WARM_NPU_PREFILL_GRACE_MILLIS=30000;
     public static final long FORCE_OBSERVATION_MILLIS=8000;
+    // Preserve the one-shot diagnostic's original 2s TERM + 10s exit observation.
+    public static final long SINGLE_REQUEST_GRACE_MILLIS=2000;
+    public static final long SINGLE_REQUEST_FORCE_OBSERVATION_MILLIS=10000;
     public static final long NORMAL_CLOSE_MILLIS=2000;
     public static final long FINISH_FUTURE_MILLIS=22000;
     /** The control-channel watchdog starts after the native request deadline. */
@@ -24,7 +27,7 @@ public final class OwnedWorkerCancellation {
         return FINISH_FUTURE_MILLIS+REQUEST_DEADLINE_PADDING_MILLIS
                 +(warmNpu?WARM_NPU_PREFILL_GRACE_MILLIS-COOPERATIVE_GRACE_MILLIS:0);
     }
-    private final long cooperativeGraceMillis,graceNanos,totalNanos;
+    private final long cooperativeGraceMillis,forceObservationMillis,graceNanos,totalNanos;
     private final String policy;
     private static final long CLOSE_NANOS=TimeUnit.MILLISECONDS.toNanos(NORMAL_CLOSE_MILLIS);
     interface Clock { long nanoTime(); }
@@ -50,13 +53,14 @@ public final class OwnedWorkerCancellation {
     }
     public static final class Snapshot {
         public final String generation,taskId,signalError,policy;
-        public final long cooperativeGraceMillis,finishFutureMillis;
+        public final long cooperativeGraceMillis,forceObservationMillis,finishFutureMillis;
         public final boolean requested,processBound,terminationStarted,termReturned,forceReturned,exitObserved;
         public final int termAttempts,forceAttempts;
         public final Integer exitCode;
         private Snapshot(OwnedWorkerCancellation value){
             generation=value.generation;taskId=value.taskId;signalError=value.signalError;
-            policy=value.policy;cooperativeGraceMillis=value.cooperativeGraceMillis;finishFutureMillis=value.finishFutureMillis();
+            policy=value.policy;cooperativeGraceMillis=value.cooperativeGraceMillis;
+            forceObservationMillis=value.forceObservationMillis;finishFutureMillis=value.finishFutureMillis();
             requested=value.requested.get();processBound=value.process!=null;terminationStarted=value.terminationStarted;
             termAttempts=value.termAttempted?1:0;forceAttempts=value.forceAttempted?1:0;
             termReturned=value.termReturned;forceReturned=value.forceReturned;
@@ -74,15 +78,29 @@ public final class OwnedWorkerCancellation {
     OwnedWorkerCancellation(String generation,String taskId,Clock clock){
         this(generation,taskId,clock,COOPERATIVE_GRACE_MILLIS,"default_owned_worker");
     }
+    /** The existing diagnostic run is its owner; no General task is created.
+     * The native generic task_id field carries this same request id. */
+    static OwnedWorkerCancellation forSingleRequest(String requestId){
+        return forSingleRequest(requestId,SYSTEM_CLOCK);
+    }
+    static OwnedWorkerCancellation forSingleRequest(String requestId,Clock clock){
+        return new OwnedWorkerCancellation(requestId,requestId,clock,SINGLE_REQUEST_GRACE_MILLIS,
+                SINGLE_REQUEST_FORCE_OBSERVATION_MILLIS,"single_diagnostic_request");
+    }
     private OwnedWorkerCancellation(String generation,String taskId,Clock clock,long graceMillis,String policy){
+        this(generation,taskId,clock,graceMillis,FORCE_OBSERVATION_MILLIS,policy);
+    }
+    private OwnedWorkerCancellation(String generation,String taskId,Clock clock,long graceMillis,
+            long forceMillis,String policy){
         if(!id(generation)||!id(taskId)||clock==null)throw new IllegalArgumentException("exact task, generation and monotonic clock required");
         this.generation=generation;this.taskId=taskId;this.clock=clock;
-        this.cooperativeGraceMillis=graceMillis;this.policy=policy;
+        this.cooperativeGraceMillis=graceMillis;this.forceObservationMillis=forceMillis;this.policy=policy;
         this.graceNanos=TimeUnit.MILLISECONDS.toNanos(graceMillis);
-        this.totalNanos=TimeUnit.MILLISECONDS.toNanos(graceMillis+FORCE_OBSERVATION_MILLIS);
+        this.totalNanos=TimeUnit.MILLISECONDS.toNanos(graceMillis+forceMillis);
     }
     public long finishFutureMillis(){
-        return FINISH_FUTURE_MILLIS+(cooperativeGraceMillis-COOPERATIVE_GRACE_MILLIS);
+        return FINISH_FUTURE_MILLIS+(cooperativeGraceMillis-COOPERATIVE_GRACE_MILLIS)
+                +(forceObservationMillis-FORCE_OBSERVATION_MILLIS);
     }
     private static boolean id(String value){return value!=null&&value.matches("[0-9a-f]{32}");}
     /** The same Process may be rebound only to this same immutable task/generation. */

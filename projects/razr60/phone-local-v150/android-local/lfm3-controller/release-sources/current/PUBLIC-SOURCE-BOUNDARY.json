@@ -7,7 +7,7 @@
     "assets/local-tool-benchmark/corpus.json"
   ],
   "model_weights_distributed": false,
-  "native_source_rebuild_performed": false,
+  "native_source_rebuild_performed_by_public_builder": false,
   "owner_apk_reproduced": false,
   "owner_payload_count": 104,
   "owner_private_corpus": {
@@ -36,5 +36,5 @@
     "bytes": 1060,
     "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
-  "schema": "hepta.public589.private-owner-boundary.v1"
+  "schema": "hepta.public591.private-owner-boundary.v1"
 }

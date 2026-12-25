@@ -1,0 +1,21 @@
+--- final_ax_batch_script.before.pyfrag
++++ final_ax_batch_script.after.pyfrag
+@@ -13,12 +13,14 @@
+     def capture(command):
+         return ('$( ( ' + boundary + shlex.join(command)
+                 + "; hepta_rc=$?; printf '\\000HEPTA_RC_" + nonce
+-                + "_%s\\n' \"$hepta_rc\"; ) | base64 )")
++                + "_%s\\n' \"$hepta_rc\"; ) | base64 ) || exit 99")
+     def emit(index, variable):
+         tag = 'HEPTA_BATCH_' + nonce + '_' + str(index)
+-        return ["printf '%s\\n' " + shlex.quote(tag),
+-                "printf '%s\\n' \"$" + variable + "\"",
+-                "printf '\\n%s\\n' " + shlex.quote('END_' + tag)]
++        return ["printf '%s\\n' " + shlex.quote(tag) + " || exit 99",
++                "cat <<HEPTA_AX_PAYLOAD_" + nonce + "_" + str(index) + " || exit 99",
++                "$" + variable,
++                "HEPTA_AX_PAYLOAD_" + nonce + "_" + str(index),
++                "printf '\\n%s\\n' " + shlex.quote('END_' + tag) + " || exit 99"]
+     read_command = ['head', '-c', str(maximum + 1), remote + '/observation.json']
+     lines = ['set -u', boundary,
+              'hepta_ax_old=' + capture(read_command)]

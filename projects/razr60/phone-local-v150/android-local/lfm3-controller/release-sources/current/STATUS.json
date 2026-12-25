@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.public589.release-status.v1",
-  "version_code": 589,
+  "schema": "hepta.public591.release-status.v1",
+  "version_code": 591,
   "status_checked_client_date": "2026-12-22",
   "timezone": "America/New_York",
-  "documentation_revision": 11,
-  "concurrent_base_commit": "b3b6ef850a7013c63987cf2301bc32d7fa54a672",
+  "documentation_revision": 12,
+  "concurrent_base_commit": "b23a584da20c7b920765f4ca5919ec273c12d37e",
   "current_phone_identity": {
     "apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
     "identity_scope": "Original installed589 checkpoint independently verified by Root; does not assert the state of a later task.",
@@ -19,42 +19,51 @@
     "source": "Original589 installation from actual588; model/runtime and existing configuration preserved."
   },
   "current_source_candidate": {
-    "added_classes": 2,
-    "aggregate_release_qualification": true,
-    "apk_built": true,
-    "calendar_phone_success_claimed": false,
-    "changed_class_count": 74,
-    "complete_apk_builder_bound": true,
-    "complete_jar": {
-      "bytes": 7337661,
-      "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
-    },
-    "complete_java_build_passed": true,
-    "dex_produced": true,
-    "direct_source_parent_version": 586,
-    "independent_public_apk_rebuild_executed": true,
-    "installed": true,
-    "java_classes": 2473,
+    "name": "nonwarm-guest-return-vlm-terminal-exit591",
+    "version_code": 591,
+    "source_count": 1935,
     "java_sources": 551,
-    "name": "calendar-close-force-terminal-exit589",
-    "peer588_recovery_ui_preserved": true,
-    "public_unsigned_signed_or_installed": false,
-    "qualification_file": "HOST-QUALIFICATION589.json",
-    "removed_classes": 0,
-    "signed": true,
-    "signing_fact_file": "SIGNING589-FACTS.json",
-    "source_added": 19,
-    "source_count": 1911,
-    "source_modified": 14,
-    "source_parent_is_separate_from_actual_preinstall588": true,
+    "java_classes": 2474,
+    "direct_source_parent_version": 589,
+    "source_modified": 15,
+    "source_added": 24,
     "source_removed": 0,
-    "unchanged_class_count": 2397,
-    "normal_task_model_exit_phone_observed": true,
-    "all_shutdown_branches_phone_qualified": false
+    "changed_class_count": 50,
+    "added_classes": 1,
+    "removed_classes": 0,
+    "unchanged_class_count": 2423,
+    "complete_java_build_passed": true,
+    "complete_apk_builder_bound": true,
+    "apk_built": true,
+    "dex_produced": true,
+    "signed": true,
+    "installed": false,
+    "complete_jar": {
+      "bytes": 7345799,
+      "sha256": "a89d654f572ff914ebb8363605b0345041723cbe615175824e9e8d4f2e508cd1"
+    },
+    "signed_apk": {
+      "bytes": 80433399,
+      "sha256": "6ff7a98c869eed863e07257d9e1344794df2689090e86c8a7140cafacd240a60"
+    },
+    "independent_public_apk_rebuild_executed": true,
+    "public_unsigned_signed_or_installed": false,
+    "aggregate_release_qualification": true,
+    "qualification_file": "HOST-QUALIFICATION591.json",
+    "signing_fact_file": "SIGNING591-FACTS.json",
+    "native_members": 74,
+    "native_unchanged": 72,
+    "native_replaced": 2,
+    "native_added": 0,
+    "peer590_guest_return_source_preserved": true,
+    "all_shutdown_branches_phone_qualified": false,
+    "phone_business_success_claimed": false,
+    "controller_host_preparation_passed": true,
+    "controller_actual_install_binding_and_publication_pending": true
   },
-  "source_count": 765,
+  "source_count": 780,
   "java_sources": 551,
-  "java_classes": 2473,
+  "java_classes": 2474,
   "live_marker_count": 10,
   "default_model": {
     "model_profile": "qwen3.5-4b-q4_0",
@@ -158,7 +167,8 @@
     "semantic_quality_scope": "Only the original Qwen forward8 fixed-case batch; not general quality or a model ranking.",
     "flight_failure": "Cold/warm city and date correct; trip_type and cabin use Chinese strings instead of exact contract enums.",
     "full_32_request_comparison_complete": false,
-    "original_score_sha256": "604b5d0dcab6c08ca1a9c166c6676b5f59516557ca31fc46e1fe5ce78833f107"
+    "original_score_sha256": "604b5d0dcab6c08ca1a9c166c6676b5f59516557ca31fc46e1fe5ce78833f107",
+    "publication_scope": "Retains the last published 589 checkpoint; this591 source publication adds no Phone samples or ranking."
   },
   "environment_validation": {
     "phone_native_task_execution_path_source_reviewed": true,
@@ -195,9 +205,11 @@
     "historical588_case_count": 3,
     "historical588_distinct_app_count": 2,
     "original588_publication_snapshot_unchanged": true,
-    "current_preconsolidation_commit": "b3b6ef850a7013c63987cf2301bc32d7fa54a672",
+    "current_preconsolidation_commit": "b23a584da20c7b920765f4ca5919ec273c12d37e",
     "previous_current_documents_preserved_in_git": true,
-    "current_guides_no_longer_stack_previous_version_current_states": true
+    "current_guides_no_longer_stack_previous_version_current_states": true,
+    "public589_snapshot": "history/published589-before591",
+    "original589_reports_retained": true
   },
   "maintenance": {
     "historical_host_cleanup_four_file_summary": "HOST-MODEL-RETIREMENT588-FOUR.json",
@@ -217,6 +229,7 @@
     "host_cleanup_not_phone_weight_cleanup": true
   },
   "remaining_phone_acceptance": [
+    "Install and publish actual591 only after fresh original identity and complete idle admission, then verify its changed paths on the phone.",
     "HOME initial-page visibility is separate from business acceptance; the remaining18 attempt admitted zero items.",
     "Resolve Xiaomi data error with an active-task read-only sample; post-task APP_BACKGROUND is not causal proof.",
     "Current589 complete flight results, Contacts workflow and other business requests remain unverified targets.",
@@ -226,12 +239,13 @@
   ],
   "all_app_success_claimed": false,
   "all_core_business_success_claimed": false,
-  "source_runtime_test_changes_by_this_publication": 0,
-  "new_java_builds_by_this_publication": 0,
-  "new_dex_builds_by_this_publication": 0,
+  "source_runtime_test_changes_by_this_publication": 28,
+  "new_java_builds_by_this_publication": 1,
+  "new_dex_builds_by_this_publication": 1,
   "new_tests_by_this_publication": 0,
   "model_requests_by_this_publication": 0,
   "phone_operations_by_this_publication": 0,
   "signer_invocations_by_this_publication": 0,
-  "git_writes_by_preparer": 0
+  "git_writes_by_preparer": 0,
+  "current_source_and_current_phone_differ": true
 }

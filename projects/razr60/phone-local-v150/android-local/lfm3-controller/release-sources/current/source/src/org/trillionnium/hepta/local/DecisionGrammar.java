@@ -773,6 +773,24 @@ public final class DecisionGrammar {
         return result;
     }
 
+
+    /** Only removes tools for a live flight return/readback; all original
+     * OWNER, status, label and exact observation checks remain in createInternal. */
+    static DecisionGrammar createGeneralFlightReturn(String observation,String pkg,Set<String> clicks,
+            ObservedTargetLabels labels,ObservedAppLabels apps,TaskAuthorization.Frame owner,
+            boolean readback,boolean successEligible){
+        if(!CtripFlightFields.PACKAGE.equals(pkg)||owner==null||clicks==null
+                ||(readback?!clicks.isEmpty():clicks.size()!=1))
+            throw new IllegalArgumentException("one current flight return or readback domain required");
+        Set<String> tools=new TreeSet<String>(Collections.singleton("done"));if(!readback)tools.add("click");
+        DecisionGrammar common=createInternal(observation,pkg,Collections.<String>emptySet(),clicks,
+                Collections.<String>emptySet(),Collections.<String,ObservedScrollActions>emptyMap(),
+                labels,apps,owner,true,Collections.<String>emptySet(),true,null,Collections.<String,String>emptyMap(),
+                tools,successEligible,false,new TreeSet<String>(java.util.Arrays.asList("success","partial","failure")),null,true);
+        DecisionGrammar result=new DecisionGrammar(common,common.text,ActionDecision.GENERAL_APP_ACTION_SCHEMA,common.pageFacts);
+        result.liteRtDomain=new LiteRtDecisionSchema.Domain(result,clicks,Collections.<String>emptySet());return result;
+    }
+
     /** Narrow only a current read-only single-field Offer. The strings are
      * the exact immutable Choice keys; they never authorize an input or success. */
     DecisionGrammar forSingleAxReadSummaries(List<String> canonical){

@@ -51,6 +51,7 @@ final class GeneralAppObservation implements AutoCloseable {
     final boolean goalVerified;final JSONObject goalProof,calculatorResult,flightResult,readResult,shoppingResult,shoppingPreviewResult;final Map<String,Object> productResult;
     private final GeneralAppCtripAdDismiss.Match ctripAdDismiss;
     private final GeneralAppCtripQueryNavigation.Match ctripQueryNavigation;
+    private final boolean flightLoginDetour,flightLoginReadback;
     private final ProductSearchFields productHomeEntry;
     final GeneralAppProductDetail.Offer productDetailOffer;
     private final GeneralAppShoppingTransaction.Page shoppingPage;
@@ -77,12 +78,14 @@ final class GeneralAppObservation implements AutoCloseable {
                 flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
         ctripQueryNavigation=GeneralAppCtripQueryNavigation.inspect(run.intent.owner,flightTarget.packageName,
                 flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
+        flightLoginDetour=ctripQueryNavigation!=null&&"login_detour".equals(ctripQueryNavigation.phase);
+        flightLoginReadback=run.flight.loginReturnAccepted();
         productHomeEntry=GeneralAppProductSearchTool.currentHomeFields(run,graph.json(),graph.window.id);
         shoppingPage=run.shopping.page(graph.json(),graph.window.id);
         shoppingPreviewPage=run.shoppingPreview.page(graph.json(),graph.window.id);
         productResult=readOnlyProductResult();
         productDetailOffer=run.productDetail.offer(graph.json(),graph.window.id,productResult);
-        systemBack=!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
+        systemBack=!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
         for(Node node:graph.nodes.values()){
             if(!node.visible||!node.enabled||node.password)continue;
@@ -136,8 +139,9 @@ final class GeneralAppObservation implements AutoCloseable {
             edits.clear();scrollNodes.clear();scrolls.clear();
             projected.keySet().retainAll(clicks.keySet());
         }
+        if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
-        back=!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        back=!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
         evidence=new JSONObject().put("schema","hepta.general-app-observation.v1").put("observation_id",id)
@@ -420,8 +424,14 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         return false;
     }
+    void requireFlightAuthentication()throws Exception{
+        run.requireCurrent();run.flight.requireAuthenticationTransition(evidence,flightResult,ctripQueryNavigation,SystemClock.elapsedRealtime());
+    }
     DecisionGrammar grammar(){
         if(singleReadOffer!=null)return singleReadOffer.grammar;
+        if(flightLoginDetour||flightLoginReadback)return DecisionGrammar.createGeneralFlightReturn(
+                id,run.resource.target().packageName,clicks.keySet(),labels,apps,run.gate.frame(),
+                flightLoginReadback,completionSuccessEligible(goalProof));
         DecisionGrammar ax=DecisionGrammar.createGeneralApp(id,run.resource.target().packageName,clicks.keySet(),edits.keySet(),scrolls,
                 labels,apps,run.gate.frame(),back!=null||systemBack,completionSuccessEligible(goalProof));
         // Only the Sico profile with a checked same-frame image-point adapter
@@ -1437,6 +1447,9 @@ final class GeneralAppObservation implements AutoCloseable {
         need(!productHomeReadOnlyPending,"GENERAL_PRODUCT_PENDING_FRAME_HAS_NO_INPUT_AUTHORITY");
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");
+        if(flightLoginDetour||flightLoginReadback)need(action.toolChildOrigin==null&&!action.visualPoint()
+                &&("done".equals(action.action)||flightLoginDetour&&"click".equals(action.action)),
+                "GENERAL_FLIGHT_LOGIN_RETURN_CLOSED_AX_DOMAIN");
         run.shopping.requireAction(action);
         run.shoppingPreview.requireAction(action);
         if(GeneralAppSession.generalGuiOwlAxImageToolsConfiguration(run.runtime.configuration()))requireGuiOwlAxDecision(action);
@@ -1487,6 +1500,10 @@ final class GeneralAppObservation implements AutoCloseable {
         GroundingRejection noteConflict=calendarNode==null?notallyEditHistoryRejection(
                 run.resource.target(),run.notes,notes,evidence,action,modelRunId,run.task,run.resource.generation,verdict):null;
         if(noteConflict!=null)throw noteConflict;
+        if(flightLoginDetour)need(verdict==GeneralAppActionPolicy.Verdict.ALLOW&&calendarNode==null,
+                "GENERAL_FLIGHT_LOGIN_RETURN_ORIGINAL_POLICY");
+        final GeneralAppFlightResult.LoginReturn loginReturn=flightLoginDetour?
+                run.flight.beginLoginReturn(evidence,ctripQueryNavigation,action.action,proposed.id,SystemClock.elapsedRealtime()):null;
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitConfirmation(this,action,modelRunId,proposed.semantic(graph.nodes)):null;
         // Confirmation, notes writes and the arithmetic verifier keep the
@@ -1501,9 +1518,9 @@ final class GeneralAppObservation implements AutoCloseable {
                 &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersQuery(proposed.id)
                 &&run.flight.queryPreparationReady(evidence,proposed.id,SystemClock.elapsedRealtime())
                 ?FlightFormNavigation.queryForm(graph.json(),graph.window.id,proposed.id):null;
-        final boolean targetBound=flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
+        final boolean targetBound=loginReturn==null&&(flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
                 &&!run.calculator.requiresWholeGraphInput()&&!flightFormNavigation.requiresWholeGraph(proposed.id)
-                &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW);
+                &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW));
         try{
         final long originalActionPreparationStarted=SystemClock.elapsedRealtime();
         final long ordinaryActionDeadline=actionPreparationDeadline(originalActionPreparationStarted,started,
@@ -1604,6 +1621,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     this.evidence,fresh.evidence,action,proposed.id,selected.id,modelRunId,attempt,approval,
                     SystemClock.elapsedRealtime(),originalActionDeadline);
             if(productDetailInput!=null)receipt.put("product_detail_preparation",productDetailInput.preparation());
+            if(loginReturn!=null)receipt.put("flight_login_return",loginReturn.prepare(attempt,modelRunId,SystemClock.elapsedRealtime()));
             if(adDismiss)receipt.put("ctrip_ad_dismiss",fresh.ctripAdDismiss.evidence());
             if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh,selected));
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
@@ -1708,6 +1726,7 @@ final class GeneralAppObservation implements AutoCloseable {
             run.shopping.returned(shoppingInput,receipt);
             run.shoppingPreview.returned(shoppingPreviewInput,receipt);
             run.productDetail.returned(productDetailInput,receipt);
+            if(loginReturn!=null&&!receipt.has("error")&&Boolean.TRUE.equals(receipt.opt("accepted")))loginReturn.returned(receipt);
             if(failure!=null){
                 if(productHomeOpen&&!productHomeEntry.existingResults&&productControl==null&&claim==null&&dispatchFailure instanceof StaleFrame
                         &&(targetStateChangedStale((StaleFrame)dispatchFailure)

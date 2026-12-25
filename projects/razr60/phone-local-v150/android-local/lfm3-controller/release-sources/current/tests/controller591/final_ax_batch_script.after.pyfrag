@@ -1,0 +1,38 @@
+def final_ax_batch_script(remote, serial, boot, nonce):
+    """One owned marker, complete old/new AX frames; no input command."""
+    import policy_transport as transport
+    need(isinstance(remote, str) and re.fullmatch(
+        r'/data/local/tmp/hepta-vdisplay-profile-[0-9a-f]{32}', remote),
+        'final AX directory is not the original owned helper scope')
+    need(isinstance(nonce, str) and re.fullmatch('[0-9a-f]{32}', nonce),
+        'final AX batch identity malformed')
+    boundary = transport.guard(serial, boot)
+    # This cap fits both complete AX frames inside the existing 2 MiB framed
+    # parser. A maximum+1 response is rejected, never treated as a partial graph.
+    maximum = 524288
+    def capture(command):
+        return ('$( ( ' + boundary + shlex.join(command)
+                + "; hepta_rc=$?; printf '\\000HEPTA_RC_" + nonce
+                + "_%s\\n' \"$hepta_rc\"; ) | base64 ) || exit 99")
+    def emit(index, variable):
+        tag = 'HEPTA_BATCH_' + nonce + '_' + str(index)
+        return ["printf '%s\\n' " + shlex.quote(tag) + " || exit 99",
+                "cat <<HEPTA_AX_PAYLOAD_" + nonce + "_" + str(index) + " || exit 99",
+                "$" + variable,
+                "HEPTA_AX_PAYLOAD_" + nonce + "_" + str(index),
+                "printf '\\n%s\\n' " + shlex.quote('END_' + tag) + " || exit 99"]
+    read_command = ['head', '-c', str(maximum + 1), remote + '/observation.json']
+    lines = ['set -u', boundary,
+             'hepta_ax_old=' + capture(read_command)]
+    lines += emit(0, 'hepta_ax_old')
+    lines += ['hepta_ax_marker=' + capture(['touch', remote + '/observe'])]
+    lines += emit(1, 'hepta_ax_marker')
+    lines += ['hepta_ax_reads=0', 'hepta_ax_new=',
+              'while [ "$hepta_ax_reads" -lt 60 ]; do',
+              'hepta_ax_new=' + capture(read_command),
+              '[ "$hepta_ax_new" != "$hepta_ax_old" ] && break',
+              'hepta_ax_reads=$((hepta_ax_reads + 1))',
+              'sleep 0.025', 'done', boundary]
+    lines += emit(2, 'hepta_ax_new')
+    return '\n'.join(lines)
+

@@ -57,6 +57,23 @@ final class OwnedGenerationScope {
                 Long.toString(expected.appStart),expected.boot};
         for(int i=0;i<values.length;i++)env.put(WorkerGenerationProof.ENVIRONMENT[i],values[i]);
     }
+    /** A one-shot request uses its real run id as the generic native owner id.
+     * This audit proves neither SDK cleanup nor generation absence. */
+    JSONObject singleRequestForceEvidence(String requestId){
+        if(!expected.task.equals(requestId)||!expected.generation.equals(requestId))
+            throw new IllegalArgumentException("single-request owner differs");
+        JSONObject value=new JSONObject();
+        put(value,"schema","hepta.single-request.owned-force.v1");
+        put(value,"owner_kind","diagnostic_request");put(value,"request_id",requestId);
+        put(value,"worker_generation",expected.generation);put(value,"legacy_scope_task_id",expected.task);
+        put(value,"scope_token",expected.token);put(value,"app_uid",expected.uid);put(value,"app_pid",expected.appPid);
+        put(value,"app_start_ticks",expected.appStart);put(value,"boot_id",expected.boot);
+        put(value,"identity_file",identityFile.getPath());put(value,"native_leader_force",nativeForce.evidence());
+        put(value,"general_task_created",false);put(value,"generation_absence_proven",false);
+        return value;
+    }
+    void requireSingleRequestHelperExited()throws Exception{nativeForce.requireExited();}
+    void awaitSingleRequestHelperExitedForReaper()throws Exception{nativeForce.awaitExitedForReaper();}
     /** New explicit user-recovery observation; never resets the failed finisher.
      * The copied immutable scope still requires the original live App parent,
      * early identity, exact exited Process, full census and pidfd-bound cleanup.

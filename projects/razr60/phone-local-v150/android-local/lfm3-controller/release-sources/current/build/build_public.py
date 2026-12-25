@@ -139,6 +139,7 @@ def build(args):
             for path in sorted(classes.rglob("*.class")):
                 put(z, path.relative_to(classes).as_posix(), path.read_bytes())
         need(zmap(jar) == expected_classes, "qualified owner production class members differ")
+        need(pin(jar) == lock["owner_complete_jar"], "complete qualified owner JAR bytes differ")
         dump(out / "APPLICATION-CLASSES.json", zmap(jar))
         dex = out / "dex"
         dex.mkdir()

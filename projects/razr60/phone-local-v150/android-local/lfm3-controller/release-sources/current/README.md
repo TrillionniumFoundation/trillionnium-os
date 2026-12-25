@@ -1,4 +1,4 @@
-# Hepta 589：手机本地模型与后台工具任务
+# Hepta：591 源码候选，589 手机实测
 
 当前正式安装版为 **589**。同版本已有 **3 个完整业务 PASS，覆盖 2 个 App**：Qwen Notes、Qwen Calculator、Mini5 Notes。每项均核对原业务目标、模型退出、后台目标资源清理和自身测试控制页释放。小米商城本轮在三次搜索输入后返回 App 自己的数据错误，目标未完成，内外层已释放；根因仍在只读诊断中。
 
@@ -34,22 +34,26 @@
 
 六个指定旧原型包已实际卸载，个人与工作资料均确认缺席，当前 589 及其它包、角色、输入法和无障碍设置保持。此项不等于手机模型权重已删除。独立基准的原 HOST 路径拒绝和旧记录保留；64 份固定原件补采与评分没有新推理。[范围与原件摘要](VALIDATION.md)
 
-## 源码、安装与公开构建
+## 591 源码、签名与公开构建
 
-| 项目 | 固定交付 |
+**本目录的生产源码已推进至 591；591 已完整构建并签名，手机仍按 589 的真实记录使用，591 安装和手机验收尚未完成。** 上面的 589 业务结果继续保留，不能迁移成 591 成绩。
+
+| 项目 | 591 固定交付 |
 | --- | --- |
-| 完整 owner 源 / Java / 类 | 1,911 件 / 551 件 / 2,473 类 |
-| 公开文本源码 | 765 件，551 件生产 Java 与 owner 全部相同 |
-| 完整 JAR | 7,337,661 B；`033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c` |
-| 实际签名 APK | 80,421,111 B；`52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0` |
-| 公开 unsigned APK | 80,139,325 B；`84cfa3c3f1b4d5b7dc971a393b0d33bb2274bb6ffb6089cc729e5a90a9abb04b`，未签装 |
-| Native 相对实际 588 | 74 件：72 保留、1 runner 替换、1 独立 force helper 新增 |
-| 独立公开构建 | 八步退出 0，完整 JAR、DEX、资源及锁定 native 成员已比较 |
+| 完整 owner 源 / Java / 类 | 1,935 件 / 551 件 / 2,474 类 |
+| 公开文本源码 | 780 件，551 件生产 Java 与完整 owner 源逐字相同 |
+| 完整 JAR | 7,345,799 B；`a89d654f572ff914ebb8363605b0345041723cbe615175824e9e8d4f2e508cd1` |
+| 唯一签名 APK | 80,433,399 B；`6ff7a98c869eed863e07257d9e1344794df2689090e86c8a7140cafacd240a60`；尚未安装 |
+| 公开 unsigned APK | 80,151,183 B；`9fb71e4ab3412a694e2f8043d015edfc533934dd1a1a601bd4ea18fa20b00473`；未签装 |
+| Native 相对 589 | 74 件：72 件不变，text 与 VLM 两个 worker 替换，零新增 |
+| 独立公开构建 | 原八步退出 0，完整 JAR、2,474 类、DEX、资源与全部锁定 native 成员相同 |
 
-直接源码父为 586，保留同伴 588 恢复 UI；实际安装前驱为 588，这两种关系分列。公开构建使用 1,060 B synthetic corpus，owner 使用私有 6,894 B corpus；私有资格资产和签名材料不进入公开树。公开 unsigned 不能称为实际私有签名 APK 的整包复现。
+直接源码父为实际 589。591 合入单次文本任务的真 run/generation 取消绑定、真实 worker/helper 退出后的槽释放、输出路径真实同实体规范化，以及 VLM 局部 RAII 完成后明确的 native 进程终结点。warm 协议和原权限门保留。另保留同伴 590 的航班查询后一次普通返回客态结果路径：只在原查询已接受且最终新鲜结果卡片、路线和完整日期均通过时验收；登录、表单或 loading 不会直接变成成功。
 
-589 包含有界日历完整图重读、首次 close 提交时钟、原 generation 绑定 force helper、检查 SDK 收尾和文件关闭后退出的 native 终态路径，以及恢复 UI 锁顺序改进。普通成功任务的退出证据不等于所有强制退出分支已在手机验证。源码、原 HOST 资格和故障保留范围见 [VALIDATION.md](VALIDATION.md)。
+原完整 591 JAR 的相关 HOST 资格为 31 cases / 154 checks；旧全域字节继承与同伴 590 的原资格分列，未冒称重新执行。上述修改尚无 591 手机退出、客态航班或视觉实测。[资格与边界](HOST-QUALIFICATION591.json)
 
-[构建配方](BUILD.md) · [公开构建结果](PUBLIC-BUILD-RESULT589.json) · [成员比较](PUBLIC-BUILD-COMPARISON589.json) · [安装事实](INSTALLATION589-FACTS.json) · [HOST 资格](HOST-QUALIFICATION589.json) · [Native 来源](NATIVE-PROVENANCE.json)
+公开构建继续用 1,060 B synthetic corpus；6,894 B 私有 corpus、私有 GOLD、Phone 日志、模型权重和签名材料均不发布。公开 unsigned 不是私有签名 APK 的整包复现。原 589 及更早报告保留，旧失败不被新版 HOST 构建覆盖。
 
-记录日期：2026-12-22（America/New_York）。每次新任务仍须按当时实际身份、完整空闲和原任务边界准入；本文不提供未来空闲证明。
+[构建配方](BUILD.md) · [公开构建结果](PUBLIC-BUILD-RESULT591.json) · [成员比较](PUBLIC-BUILD-COMPARISON591.json) · [签名事实](SIGNING591-FACTS.json) · [源码来源](SOURCE-PROVENANCE.json) · [Native 来源](NATIVE-PROVENANCE.json) · [移动端模型与显示决策](source/docs/MOBILE-MODEL-AND-DISPLAY-DECISIONS.zh.md)
+
+记录日期：2026-12-22（America/New_York）。此提交包含源码与已完成 HOST 验证；591 的实际安装、控制器发布、32 请求比较和后续普通业务结果将沿实际原件另记。

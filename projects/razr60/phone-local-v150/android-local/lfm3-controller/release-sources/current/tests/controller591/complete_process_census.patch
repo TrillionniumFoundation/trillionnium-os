@@ -1,0 +1,40 @@
+--- complete_process_census.before.pyfrag
++++ complete_process_census.after.pyfrag
+@@ -151,12 +151,20 @@
+              and not cmdline.endswith(b'\x00\x00'), 'complete stable NUL argv required')
+         args = [part.decode('utf-8', 'strict') for part in cmdline[:-1].split(b'\x00')]
+         need(len(args) == 32 and all(args), 'complete typed notification argument count')
+-        need(re.fullmatch(r'app_process(?:32|64)?', args[0])
++        canonical_argv0 = {
++            'app_process': 'app_process', 'app_process32': 'app_process32',
++            'app_process64': 'app_process64',
++            '/system/bin/app_process': 'app_process',
++            '/system/bin/app_process32': 'app_process32',
++            '/system/bin/app_process64': 'app_process64',
++        }.get(args[0])
++        need(canonical_argv0 is not None
+              and args[1:10] == ['/system/bin', 'com.android.commands.content.Content',
+                  'call', '--uri', 'content://com.topjohnwu.magisk.provider',
+                  '--user', '0', '--method', 'notify'],
+              'actual notification executable and Java main class')
+-        need(args[0:3] == row['argv'].split()[:3], 'ps/proc main class differs')
++        need([canonical_argv0] + args[1:3] == row['argv'].split()[:3],
++             'ps/proc main class differs')
+         need(args[10::2] == ['--extra'] * 11, 'actual typed notification option positions')
+         values = args[11::2]
+         need(re.fullmatch(r'from\.uid:i:[1-9][0-9]*', values[0])
+@@ -168,10 +176,13 @@
+              and values[8:] == ['legacy_cmd:b:false', 'notify:b:false', 'log:b:true'],
+              'actual complete typed notification fields and tail')
+         text = ' '.join(''.join('?' if ord(ch) < 32 or ord(ch) == 127 else ch
+-                               for ch in value) for value in args)
++                               for ch in value) for value in ([canonical_argv0] + args[1:]))
+         replacements[pid] = '%d %d %d %s' % (row['uid'], pid, row['ppid'], text)
+         checked.append(dict(identity=before, original_ps_argv_sha256=sha(row['argv'].encode()),
+                             complete_cmdline_sha256=sha(cmdline),
++                            original_argv0=args[0], canonical_argv0=canonical_argv0,
++                            argv0_normalized=args[0] != canonical_argv0,
++                            kernel_executable_identity_claimed=False,
+                             command_data_used_for_execution=False,
+                             typed_tail_observed_in_original_NUL_argv=True))
+     if exited:

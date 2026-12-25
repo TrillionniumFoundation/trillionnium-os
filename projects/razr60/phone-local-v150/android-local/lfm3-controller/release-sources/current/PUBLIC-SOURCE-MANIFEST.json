@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4884,
-      "sha256": "4b408f073790fcac64fafae4534f605a28cd335a60e5f9c8a6153cf324080de9"
+      "sha256": "a50cf9c4e2c78cab597fd10951dc1b896dbd351af2832774380c2f07a21cf817"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -44,6 +44,10 @@
       "bytes": 1002,
       "sha256": "07f1584a5c91f24ec1be0e62d1d74b506fdb198e47baa2d9e37e90969667be85"
     },
+    "docs/MOBILE-MODEL-AND-DISPLAY-DECISIONS.zh.md": {
+      "bytes": 10179,
+      "sha256": "9fc5db915421ed4a6bbfa03d2ea48496bda93b5d62147b34b7add63b6e691250"
+    },
     "native/first-token-checkpoint.h": {
       "bytes": 2019,
       "sha256": "89922ad7ee4a4a38605133e2c65cd7565963403cd2081a129fa002a951f66e1f"
@@ -57,8 +61,12 @@
       "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
     },
     "native/local-text-runtime-pins.json": {
-      "bytes": 8262,
-      "sha256": "6857f2b683f6c0fd3be27ac637f401736384d652d6db29b35bf1bead21054912"
+      "bytes": 8655,
+      "sha256": "232c60b6e2cd2967cd7c78181f73c7e59054fcabda30602d2a318ede2225cab7"
+    },
+    "native/local-vlm-runtime-pins.json": {
+      "bytes": 19451,
+      "sha256": "7a817339614cec9934f4fb867326a163c7bededd90c46290350ee8bb74a1cb7a"
     },
     "native/model-import-publication.c": {
       "bytes": 3883,
@@ -76,6 +84,10 @@
       "bytes": 10463,
       "sha256": "6d820e228e0e496420ea77a931f501b30e8e5f2d0068cbca97ae2806588a11fa"
     },
+    "native/owned-once-arguments.inc": {
+      "bytes": 5302,
+      "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+    },
     "native/parent-death-guard.h": {
       "bytes": 2096,
       "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
@@ -85,8 +97,8 @@
       "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
     },
     "native/probe-worker.c": {
-      "bytes": 4656,
-      "sha256": "e69ddb57e56cbff662c1781137fa1b39394e783a491a23a2b57430fdab11f780"
+      "bytes": 4891,
+      "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
     },
     "native/prompt-budget.h": {
       "bytes": 4700,
@@ -492,6 +504,14 @@
       "bytes": 5317,
       "sha256": "40a1a280c9e085823e6361ed26d4867326b639316d72b5cadad5b351c8be97d3"
     },
+    "native/runtime-candidates/nonwarm-owned-cancel/BUILD_ANDROID.py": {
+      "bytes": 8248,
+      "sha256": "e86f561297d81be6ca5f0b01efbcccc23c3cc09f6ca8743c05cfdcfeb51475c1"
+    },
+    "native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json": {
+      "bytes": 13125,
+      "sha256": "a7893ecbb8130d53e03d73b148cc933b60b43a1156b450c77fc5445ecbdcbb66"
+    },
     "native/runtime-candidates/owned-force/REBUILD-RECIPE.json": {
       "bytes": 2057,
       "sha256": "7b42515c2ec02f9ed87eb54eaf34d67e13405ee48588d6303d7b4f7d2a199cd6"
@@ -563,6 +583,14 @@
     "native/runtime-candidates/qwen4-mobi054/producer/native/worker-protocol.h": {
       "bytes": 5521,
       "sha256": "73c1ba163581fdeae305bf2cdc7f9df3d93f5446b5817a9b094d0dde56b5aa37"
+    },
+    "native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py": {
+      "bytes": 10930,
+      "sha256": "a107f0897e0f38517f4cf29bb7cfafd0413dbe4bd81ce05f4d51fea93645263e"
+    },
+    "native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json": {
+      "bytes": 15245,
+      "sha256": "8b1618e76ea085ae5de4ef0a369b94676c64ced7e185d256ff6fef30131d67d4"
     },
     "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json": {
       "bytes": 10090,
@@ -688,6 +716,10 @@
       "bytes": 91980,
       "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
     },
+    "native/vlm-worker/SOURCE.json": {
+      "bytes": 9583,
+      "sha256": "9a9027c6dfe84eba04147ed899694a09e34144ecf0a3f76967b08f15baae8c41"
+    },
     "native/vlm-worker/native/admission.h": {
       "bytes": 669,
       "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
@@ -716,9 +748,17 @@
       "bytes": 1826,
       "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
     },
+    "native/vlm-worker/native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
     "native/vlm-worker/native/parent-death-guard.h": {
       "bytes": 2096,
       "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/vlm-worker/native/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
     },
     "native/vlm-worker/native/sha256-dispatch.h": {
       "bytes": 7208,
@@ -729,12 +769,16 @@
       "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
     },
     "native/vlm-worker/native/vlm-worker.cpp": {
-      "bytes": 101053,
-      "sha256": "c32fc422452f3b88700984f8b1a8c204855eb51b3c15b489cec7dfab8f1c22bc"
+      "bytes": 101411,
+      "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
     },
     "native/vlm-worker/vendor/llama/LICENSE": {
       "bytes": 1078,
       "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "native/vlm-worker/vendor/llama/PIN.json": {
+      "bytes": 10446,
+      "sha256": "074774e2f7034b38a2ea20d09d1b928db838275a378eb4683a2c6d8622752be2"
     },
     "native/vlm-worker/vendor/llama/common/chat.h": {
       "bytes": 23635,
@@ -1541,8 +1585,8 @@
       "sha256": "353808320cc96f7340bf18097c05f4d84e15639b1b3451575c14a41ffd193576"
     },
     "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
-      "bytes": 93468,
-      "sha256": "e1918ad34fc49712488aa27027406404e4f765aa06ee766dd52d9ce91f66901d"
+      "bytes": 94950,
+      "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
     },
     "src/org/trillionnium/hepta/local/DiagnosticStartupGate.java": {
       "bytes": 904,
@@ -1673,8 +1717,8 @@
       "sha256": "ee69e3b255c94b5227c871ce8931c588705cc5cb0aca930529f8297f3e9424d9"
     },
     "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
-      "bytes": 56784,
-      "sha256": "af6331bb8d8e868c62f807cd6c5dee90334132c1b63d826b0bb87706f52b80db"
+      "bytes": 68065,
+      "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
     },
     "src/org/trillionnium/hepta/local/GeneralAppForegroundService.java": {
       "bytes": 6184,
@@ -1737,8 +1781,8 @@
       "sha256": "6eda559732a194ad48d7f999dc5e6640fbfbb4f2757c80f3c8bd9907df8c5bb6"
     },
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
-      "bytes": 233030,
-      "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+      "bytes": 234907,
+      "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPageReadResult.java": {
       "bytes": 33863,
@@ -1801,8 +1845,8 @@
       "sha256": "8d4357d12af3b3e7afa884984140ff5405bbaffb6c25809dcc949efb2eb41922"
     },
     "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
-      "bytes": 192538,
-      "sha256": "f5cfc9789b7f10557ecc0c2fe17023cf54c5b45d6485f0dd282116643092d6ba"
+      "bytes": 192547,
+      "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
     },
     "src/org/trillionnium/hepta/local/GeneralAppShoppingConfirmationPreview.java": {
       "bytes": 11135,
@@ -1969,8 +2013,8 @@
       "sha256": "bd10e176e848cb74096eb9f64167e3bfff584f6d2720f6b65252e9f2c532010a"
     },
     "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
-      "bytes": 134087,
-      "sha256": "856239413651ec249486c487099e4b3a605afa7f616be146d3c31a9175bd4922"
+      "bytes": 136656,
+      "sha256": "a54078216641d965342882b33bf6256367a8e9e8743fe8d9f7ab21b1c822c7ee"
     },
     "src/org/trillionnium/hepta/local/LocalModelImport.java": {
       "bytes": 11418,
@@ -2529,16 +2573,16 @@
       "sha256": "73948e97e6a164ef27753ba0536d0cfadac2ee670179aa2e5b4bb2af0e9e66c5"
     },
     "src/org/trillionnium/hepta/local/OwnedGenerationScope.java": {
-      "bytes": 13229,
-      "sha256": "1768ac7d3199b5cf29cffac1882a98e52cf4eb63d29518920c0f6726a3581b30"
+      "bytes": 14555,
+      "sha256": "2410042f0a33ec3e869bc65fb533f549d006745fdd8bc0c0388dec50601b421d"
     },
     "src/org/trillionnium/hepta/local/OwnedNativeForce.java": {
-      "bytes": 13899,
-      "sha256": "61e8ba663d3e87db6478e32b83f0eefb359908e460b6df45ce4caa7e7a4830ce"
+      "bytes": 14444,
+      "sha256": "47eb8a8d7c521c42fcd9ba54a06710806ebaeb374a18de3461adabf573d89663"
     },
     "src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java": {
-      "bytes": 10942,
-      "sha256": "da40d9b0e2b49f6016077849c30519328a24871ec93f07fcffe98bdd964a0ad1"
+      "bytes": 12159,
+      "sha256": "ce42eb62444871b2b6a653e8013757e19dffbdf932dba89e9e1485b8cd943c9f"
     },
     "src/org/trillionnium/hepta/local/PersistentActionPolicy.java": {
       "bytes": 5670,
@@ -2814,7 +2858,7 @@
     },
     "src/org/trillionnium/hepta/local/VlmPins.java": {
       "bytes": 1243,
-      "sha256": "79118758b38526b47d256cab2e1593f069607af630810fed96cec397cf9d34fd"
+      "sha256": "5f32d52b7218765f84aed0c11b170cd0f8b5dd28aac84fe015d0ca88e385397b"
     },
     "src/org/trillionnium/hepta/local/VlmResidentProcessSession.java": {
       "bytes": 21903,
@@ -3056,6 +3100,22 @@
       "bytes": 6731,
       "sha256": "92303867e09343ebcbb3620b9a5850bce683c1d94988d1e534dd272dcaea8647"
     },
+    "tests/nonwarm-owned-cancel/RUN_FULL_JAR.py": {
+      "bytes": 4014,
+      "sha256": "25d293290e6c31fb9446e4000aecd45a09bbcc86a536aca517fc9edb65a69eda"
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmLateHelperHost.java": {
+      "bytes": 7276,
+      "sha256": "c547d42e60b4b2cf5e01c5e13a1ec5b8f0877152c073e3c7d4d9fa7f01a53548"
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmOwnedCancellationHost.java": {
+      "bytes": 17950,
+      "sha256": "4a23ceb3f1f9fb71f9b4b312156c2baa0bfaff71a26f5bc58967ffda6e521f48"
+    },
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/OwnedWorkerForceHost.java": {
+      "bytes": 10420,
+      "sha256": "541cd59213a7ba379c8e1d3b455d23102a18f54b92c35117fd9c18edfe7e3eca"
+    },
     "tools/build_identity.py": {
       "bytes": 9844,
       "sha256": "0fac3135d639b17e340a5b068810c8ab52460dc05926f78db292e85d9d06aa12"
@@ -3065,7 +3125,7 @@
   "package": "org.trillionnium.hepta.local",
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
-  "source_count": 765,
-  "version_code": 589,
-  "version_name": "0.589.0-local-bg-litert"
+  "source_count": 780,
+  "version_code": 591,
+  "version_name": "0.591.0-local-bg-litert"
 }
