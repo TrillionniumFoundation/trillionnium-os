@@ -30,6 +30,6 @@ The public unsigned APK differs from the signed owner APK because it contains a 
 
 ## Production signature and device state
 
-The completed production signature is recorded in [SIGNING626-FACTS.json](SIGNING626-FACTS.json). It does not prove installation. The last verified phone is 624; the first two 626 normal-upgrade attempts were refused by the unchanged foreign-display guard before arming or writing. The build-time record of 623 and the later actual 624 predecessor remain separate historical facts. [Installation checkpoint](INSTALLATION626-FACTS.json)
+The completed production signature is recorded in [SIGNING626-FACTS.json](SIGNING626-FACTS.json). A separate original installation result now verifies the normal 624→626 upgrade and the installed signed APK. The first two attempts remain preinstallation refusals; the third succeeded through the unchanged identity, idle and preservation gates. The build-time record of 623, complete source parent 624 and actual installation predecessor 624 remain separate facts. The public unsigned APK was not used for that upgrade. [Installation facts](INSTALLATION626-FACTS.json) · [Controller publication](CONTROLLER626-FACTS.json)
 
 Full-JAR fixtures, public rebuild, signing, installation and phone business results are distinct gates. See [VALIDATION.md](VALIDATION.md) and [PHONE-RESULTS.md](PHONE-RESULTS.md). The preceding build instructions remain verbatim in [BUILD624.md](BUILD624.md).

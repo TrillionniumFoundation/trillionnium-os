@@ -1,8 +1,8 @@
-# Hepta user guide — 626 source checkpoint
+# Hepta user guide — 626
 
 Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-The last verified phone is 624. Version 626 is built, qualified and signed, but its first two normal-installation attempts were refused by the existing foreign-display guard before installation. The controls below retain the verified 624 interface; the new 626 role and grammar are identified explicitly. A prepared queue, readable page, HOST test or saved model is not a business pass.
+The last verified phone is 626. The third normal upgrade from 624 succeeded and preserved Qwen3.5 4B / NPU / 8192 / 4; the first two preinstallation refusals remain in the record. Its controller and supervisor are bound to that actual installation. The controls below retain the verified 624 interface and identify the new 626 role and grammar; complete new workflow results remain pending in this checkpoint. A prepared queue, readable page, HOST test or saved model is not a business pass. [Installation facts](INSTALLATION626-FACTS.json)
 
 ## Prepare and choose Qwen NPU
 
@@ -56,7 +56,7 @@ Use **“任务与清理记录（展开）”** and **“查看原始任务详�
 
 Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their unchanged 623→624 entry implementation and the real623 Main-VD Calculator result remain historical facts. Version 626 adds a separate owned virtual-display Main role to the ordinary permission handoff; it does not replace Main with BackgroundControl or relax task/token/display checks. [626 role facts](MAIN-ENTRY626-FACTS.json) · [624 entry facts](MAIN-ENTRY624-FACTS.json)
 
-For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. At this uninstalled 626 checkpoint, ordinary Main-VD Ctrip phone acceptance is still pending. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
+For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. With 626 installed and its controller published, ordinary Main-VD Ctrip phone acceptance still awaits a complete new task result. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
 
 ## On-phone execution and outstanding acceptance
 

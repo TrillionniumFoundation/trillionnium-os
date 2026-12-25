@@ -1,10 +1,12 @@
 # Phone results by actual installed version
 
-## 626 source checkpoint; phone remains624
+## 626 normal installation and controller publication
 
-626 has a completed production build, affected-domain full-JAR qualification and signature. Its first two normal624→626 installation attempts were refused at the original nonphysical-display check, before arming installation or writing private data. There is no installed626 identity, bound626 publication or626 phone business result at this checkpoint. [626 installation facts](INSTALLATION626-FACTS.json)
+The original third normal 624→626 installation completed successfully. Its complete 53,694,022-byte result was independently read and SHA-256 verified before the actual installation join and C626/U626 were published. The installed signed APK has SHA-256 `5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6` and version name `0.626.0-local-bg-litert`. The first two attempts remain preinstallation refusals at the original foreign-display gate; their results were not rewritten. [626 installation facts](INSTALLATION626-FACTS.json) · [Controller publication](CONTROLLER626-FACTS.json)
 
-The actual624 preservation installation and its published controller remain separate completed events. All74 native members in626 equal624; this byte comparison is not an upgrade or business trial. The new MainVD role, complete flight wording, boot reader, Moto dispatch and accessibility input path remain phone-pending. No older failure is relabelled by HOST qualification.
+The successful original upgrade preserved the complete archives, history, preferences, accessibility setting, active model and both optional Sico files. The Qwen3.5 4B / NPU / 8192 / 4 configuration was exactly the same 140 bytes before and after, with SHA-256 `bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7`. All 74 native members were retained from actual 624. The published controller has 31 sources and 23 direct dependencies; its factory performed no Phone actions.
+
+No completed 626 business result is included here yet. The new Main-VD role, complete flight wording, boot reader, Moto dispatch and accessibility input path still need their own task evidence. Installation, configuration preservation, controller publication and resource cleanup are separate from business completion. Older successes and failures below keep their original versions.
 
 ## 623 normal installation and publication
 

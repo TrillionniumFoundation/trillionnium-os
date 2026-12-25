@@ -29,15 +29,15 @@ The complete 624 parent's 964 cases / 2970 counted assertions remain historical.
 
 The merge retains 624 Moto request/receipt/workflow and history40 changes. The overlapping 624 Moto and 625 accessibility edits were disjoint and produced the same bytes in either merge order. The Qwen-only typed route does not reject LFM or Sico from their original General loop. Independent business completion and model action permissions were not changed.
 
-## Controller preparation
+## Controller preparation and actual publication
 
-The prepared controller has **31 source files and 23 dependencies**, with 20 ordinary loaders and separate Mini/Web handling. Main role and flight consumers are paired to the new producer contracts; Moto is an additional source, not a replacement for one of the previous 30. The three complete producer families retain 21 Math, 51 Mini and 27 Xiaomi members from qualified 624.
+The published controller has **31 source files and 23 dependencies**, with 20 ordinary loaders and separate Mini/Web handling. Main role and flight consumers are paired to the new producer contracts; Moto is an additional source, not a replacement for one of the previous 30. The three complete producer families retain 21 Math, 51 Mini and 27 Xiaomi members from qualified 624.
 
 Web's 68 members are identical to 624. The preselection domain has 76 identical and 46 changed members, with the affected changes tied to the actual 626 qualifications above. A supplemental metadata receipt corrects the copied unchanged-member lists; original files and earlier failures remain. It does not alter production source or add test executions.
 
-Mini preserves the historical fixed-artifact comparison from 623 to 626 (73 native members retained, one text runner replaced). The separate normal-upgrade comparison verifies actual 624 to 626 (all 74 retained). Mini does not itself interpret the latter operational-predecessor labels; the normal comparison and eventual factory binding must verify them independently.
+Mini preserves the historical fixed-artifact comparison from 623 to 626 (73 native members retained, one text runner replaced). The separate normal-upgrade comparison verifies actual 624 to 626 (all 74 retained). Mini does not itself interpret the latter operational-predecessor labels; the successful normal comparison and actual factory binding verify them independently.
 
-The HOST preparation succeeded while actual 626 identity, installation join and publication remained unbound. Preparation is not evidence of an installed controller. [Preparation facts](CONTROLLER626-PREPARATION-FACTS.json)
+The original HOST preparation is retained as an unbound historical checkpoint. After the successful original installation, the factory bound the actual identity and installation join, checked the final loaders and published C626/U626 once. All 34 frozen entries and 23 direct dependencies were read back. The final compact Mini descriptor is 170,036 bytes, and both driver limits bind that exact size. The factory and its readback made no Phone calls or new business executions. [Original preparation](CONTROLLER626-PREPARATION-FACTS.json) · [Actual publication](CONTROLLER626-FACTS.json)
 
 ## Public rebuild and portable fixtures
 
@@ -45,6 +45,6 @@ The independent public eight-step build verifies the entire production JAR, DEX,
 
 ## Actual phone boundary
 
-The last verified installation is 624. The first two normal 626 attempts were refused during read-only admission checks because another nonphysical display existed. Neither attempt armed installation, issued an install command, cleared data or wrote private files. All fresh identity, idle, once, archive and seven-runtime checks remain in the normal installer. A later successful original installation event is required before binding and publishing C626/U626. [Installation facts](INSTALLATION626-FACTS.json)
+The last verified installation is 626. The first two normal attempts were refused during read-only admission checks because another nonphysical display existed; neither armed installation or issued an install command. The third attempt used a bounded read-only candidate wait and handed the same process and lock descriptor to the original normal installer once. It passed the fresh identity, idle, once, archive and seven-runtime checks, preserved all 74 native members from actual 624, and installed the signed 626 APK. The 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration was identical before and after; both optional Sico files were present and preserved. These are facts from that event, not a claim that the device remains globally idle or its settings cannot later change. [Installation facts](INSTALLATION626-FACTS.json)
 
-**626 phone business cases and passes are both zero at this checkpoint.** The new Main role, natural flight query, boot reader, accessibility path and Moto dispatch require actual phone evidence. Prior 623 Calculator success and Sico/Ctrip failures are retained in [PHONE-RESULTS.md](PHONE-RESULTS.md); cleanup, model text and HOST fixtures do not change those outcomes. The previous full validation document is [VALIDATION624.md](VALIDATION624.md).
+**No completed 626 phone business case or pass is included in this checkpoint.** The new Main role, natural flight query, boot reader, accessibility path and Moto dispatch require actual phone evidence. Prior 623 Calculator success and Sico/Ctrip failures are retained in [PHONE-RESULTS.md](PHONE-RESULTS.md); cleanup, model text and HOST fixtures do not change those outcomes. The previous full validation document is [VALIDATION624.md](VALIDATION624.md).

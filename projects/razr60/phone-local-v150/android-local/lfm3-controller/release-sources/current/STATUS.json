@@ -7,26 +7,36 @@
   "source_parent_version": 624,
   "recorded_build_time_installed_predecessor_version": 623,
   "source_parent_installation_at_build": "NOT_ESTABLISHED_BY_THE_BUILD_RECEIPT",
-  "last_verified_phone_version": 624,
-  "last_verified_phone_version_name": "0.624.0",
+  "last_verified_phone_version": 626,
+  "last_verified_phone_version_name": "0.626.0-local-bg-litert",
   "planned_normal_upgrade_predecessor_version": 624,
   "source_public_rebuild": "PASSED",
   "owner_apk_signing": "PASSED",
   "signing_facts": "SIGNING626-FACTS.json",
-  "installation": "TWO_PREINSTALL_REFUSALS_NOT_INSTALLED",
+  "installation": "PASSED_NORMAL624_TO626_R3",
   "installation_facts": "INSTALLATION626-FACTS.json",
-  "controller_and_supervisor": "HOST_PREPARED_ACTUAL_INSTALLATION_BINDING_PENDING",
-  "controller_facts": "CONTROLLER626-PREPARATION-FACTS.json",
-  "actual626_identity": null,
-  "actual626_installation_join": null,
-  "actual626_publication": null,
+  "controller_and_supervisor": "PUBLISHED_BOUND_TO_ACTUAL626_INSTALLATION",
+  "controller_facts": "CONTROLLER626-FACTS.json",
+  "actual626_identity": {
+    "version_code": 626,
+    "version_name": "0.626.0-local-bg-litert",
+    "apk_sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "actual626_installation_join": {
+    "bytes": 145862,
+    "sha256": "ce32c6feb986c28c383e719b172c38a2bac1da7ba1c5dcbc76f58915b39e3256"
+  },
+  "actual626_publication": {
+    "bytes": 2971,
+    "sha256": "cb01cfad2ee93ffa3f42fb0425dd30105815e62cf02def1044ba5bac4ecdf844"
+  },
   "current_version_business_cases_in_this_publication": 0,
   "current_version_business_passes_in_this_publication": 0,
   "phone_business_acceptance": "PENDING",
   "historical_failures_relabelled": false,
-  "final_saved_model_configuration": "NOT_ASSERTED_AS_CONTINUOUSLY_CURRENT",
+  "final_saved_model_configuration": "QWEN_NPU_8192_4_PRESERVED_AT_INSTALL_EVENT; NOT_ASSERTED_CONTINUOUSLY_CURRENT",
   "runtime_preservation_alternatives": 7,
-  "optional_sico_pair_preservation_policy": "PRESERVE_ACTUAL_PRESENCE_AND_BYTES; NOT_A626_INSTALLATION_RESULT",
+  "optional_sico_pair_preservation_policy": "BOTH_FILES_PRESENT_AND_PRESERVED_IN_ORIGINAL626_INSTALLATION; NO_BUSINESS_PASS_INFERRED",
   "evidence_scope": {
     "actual_complete_jar_cases": 616,
     "actual_counted_assertions": 1627,
@@ -70,7 +80,6 @@
     "PHONE-CALCULATOR623-SICO-FACTS.json"
   ],
   "missing_acceptance": [
-    "successful626 normal installation and actual C/U publication",
     "ordinary Main virtual-display Ctrip with complete natural owner and actual flight results",
     "626 Moto and Notally exact save/list/reopen",
     "626 local-model Calculator, Sico visual business and other App workflows",
@@ -89,5 +98,26 @@
   "source_publication_base_commit": "8fcc970f28f7e5b49c4a635e928cad025dd62f5d",
   "prior623_source_checkpoint_preserved": true,
   "prior624_guides_and_inventory_preserved": true,
-  "public_qualification": "PUBLIC-QUALIFICATION626.json"
+  "public_qualification": "PUBLIC-QUALIFICATION626.json",
+  "actual626_runtime_preservation": {
+    "event": "normal624_to626_install_r3",
+    "before": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "after": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "value": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "bytes_identical": true,
+    "continuous_current_state_claimed": false
+  },
+  "facts_update_parent_commit": "131fb7c0ec1d82529f27338eec5479ccf2f62210"
 }

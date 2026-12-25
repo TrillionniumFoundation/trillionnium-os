@@ -1,6 +1,6 @@
 # Hepta local Android source — 626
 
-**626 is built, qualified and signed. The last verified phone installation is 624.** The first two normal 624→626 installation attempts stopped at the existing nonphysical-display check before arming installation or writing private data. No 626 phone business result or actual-installation-bound controller publication is claimed at this checkpoint. [Current state](STATUS.json) · [Installation facts](INSTALLATION626-FACTS.json)
+**626 is installed, and its controller and supervisor are published against the actual installation.** The third normal 624→626 attempt succeeded after the first two attempts were refused by the existing nonphysical-display check. The original Qwen3.5 4B / NPU / 8192 / 4 configuration, model files, task archives and preferences were preserved. Those installation and publication results do not establish business completion; new 626 workflow results remain pending in this checkpoint. [Current state](STATUS.json) · [Installation facts](INSTALLATION626-FACTS.json) · [Controller publication](CONTROLLER626-FACTS.json)
 
 The public projection contains **856 text sources**, including every production Java file. The complete 626 production JAR contains **2,537 classes from 567 Java sources**. Six affected-domain HOST groups used that complete JAR without production-class overlays: **616 cases and 1,627 counted assertions**. Those counts include paired HOST readers; the eight protocol cases have no invented assertion count. Existing 624 results remain historical. [Validation](VALIDATION.md)
 
@@ -20,12 +20,12 @@ Open **“Hepta 本地助手”** for ordinary phone use. The [Chinese guide](US
 
 For the 626 acceptance workflows, use **Qwen3.5 4B / NPU / 8192 / 4** for the typed flight search, typed product search and typed Moto Notes route. These specialized tools are not offered to LFM3 or Sico merely because those profiles appear in the model menu. LFM3's earlier Calculator and Notally speed/result samples remain useful separate evidence; they do not establish the best default model for every App.
 
-The original 623 LFM3 Main Calculator passed with one model proposal, ten actual keys and independently observed result 437. The 623 flight and Sico cases retain their failures or preselection refusal; cleanup did not convert them into business passes. Neither those results nor the successful 624 installation establish 626 business completion. [Versioned phone results](PHONE-RESULTS.md)
+The original 623 LFM3 Main Calculator passed with one model proposal, ten actual keys and independently observed result 437. The 623 flight and Sico cases retain their failures or preselection refusal; cleanup did not convert them into business passes. Neither those historical results nor the successful 626 installation establish 626 business completion. [Versioned phone results](PHONE-RESULTS.md)
 
 ## Build and publication boundary
 
 The independent public build reproduces the complete production JAR, DEX, manifest, resources and fixed native inputs. The public unsigned APK deliberately contains a synthetic benchmark corpus and public identity, excluding three private qualification assets. It is not the signed owner APK and was not installed. [Build instructions](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON626.json)
 
-This repository supplies source, fixed-input manifests and portable HOST fixtures. It does not distribute model weights, APKs, signing material, private task text, raw phone evidence or local device identities. Actual 626 installation, ordinary Main Ctrip, Notes, Sico business, HOME and broader App acceptance remain pending.
+This repository supplies source, fixed-input manifests and portable HOST fixtures. It does not distribute model weights, APKs, signing material, private task text, raw phone evidence or local device identities. The actual 626 installation and its 31-source / 23-dependency controller publication are verified. Ordinary Main Ctrip, Notes, Sico business, HOME and broader App acceptance still require their own new results.
 
 The previous public head's 624 manuals and coverage/account guidance are preserved in [README624.md](README624.md), [USER-GUIDE624_ZH.md](USER-GUIDE624_ZH.md), [APP-COVERAGE624.md](APP-COVERAGE624.md) and [STATUS624-BASE.json](STATUS624-BASE.json).

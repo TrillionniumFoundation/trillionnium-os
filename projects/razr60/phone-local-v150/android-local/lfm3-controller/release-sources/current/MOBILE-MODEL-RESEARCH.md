@@ -1,6 +1,6 @@
 # 手机本地模型、后台执行与测量边界
 
-本页对应626源码检查点：完整生产构建、616个受影响HOST用例和签名已完成，最后核实的手机安装仍为624。前两次626正常升级均在外部虚拟显示的原预检门被拒绝，尚未安装，不能声称本次修复已改善真机业务。完整624基础、625的Moto节点输入和626新增MainVD角色、Flight句法、boot读取、Qwen限定分流均已合并。623 Main LFM3 Calculator成功、同版携程/Sico失败以及更早620/618记录分别保留。[当前状态](STATUS.json) · [详细模型表](MODELS.zh.md)
+本页对应626安装检查点：完整生产构建、616个受影响HOST用例和签名已完成，第三次从624正常升级及实际控制器发布也已通过。安装前后均为原140字节 Qwen3.5 4B / NPU / 8192 / 4 配置；前两次外部虚拟显示预检拒绝保持原记录。本检查点尚未纳入626新业务的完整结果，不能只因安装便声称修复已改善业务。完整624基础、625的Moto节点输入和626新增MainVD角色、Flight句法、boot读取、Qwen限定分流均已合并。623 Main LFM3 Calculator成功、同版携程/Sico失败以及更早620/618记录分别保留。[当前状态](STATUS.json) · [安装事实](INSTALLATION626-FACTS.json) · [详细模型表](MODELS.zh.md)
 
 ## 本机运行与外部验收的边界
 
@@ -63,7 +63,7 @@ Sico四字段投影保留原allowed_done_statuses、done_semantics、completion_
 
 新的MainVD角色保留实际owner/token/task/display，Flight两个App解析器与HOST reader同步接受完整查询句。preselection只接已有受限boot读取合同，旧105B错误未记录精确throw点这一限制不变。Moto只让eligible Qwen进入typed公共分享流程，其他profile继续原General循环；625继承的节点点位也必须经过完整AX、fresh pixels与原action claim，不凭序列化坐标取得输入权限。
 
-source624是完整代码父；构建时记录的623与后来真实安装的624是不同事实。固定artifact从623到626为73native同、text1变；当前正常升级624到626为74全同。这两个域由各自原件绑定，不以其中一个替代另一个。31源/23依赖的控制器仍待实际626安装事件发布，不从HOST准备推定当前已安装。
+source624是完整代码父；构建时记录的623与后来真实安装的624是不同事实。固定artifact从623到626为73native同、text1变；当前正常升级624到626为74全同。这两个域由各自原件绑定，不以其中一个替代另一个。31源/23依赖的控制器已消费原626成功安装事件，完成实际身份绑定和发布；这份事件证据不等于新业务通过。
 
 以下623数据保留原版本范围。
 
@@ -75,13 +75,39 @@ source624是完整代码父；构建时记录的623与后来真实安装的624�
 
 616的331例1,587项资格由精确class桥继承，不写成618新增执行；显式prefill诊断的原23例82项仅证明HOST请求合同，不证明CPU/HTP数值等价或五组实际样本已经完成。普通GUI请求prefillCase为空，没有加入每轮CPU参考或自动fallback。
 
-公开构建使用固定的74个native成员；它证明APK装配与正式来源一致，不冒称通过旧text recipe重新生成了616当前text二进制。VLM新ELF另有本次真实Android编译与SDK闭包原件。公开排除模型权重、私有资格资产、owner原文、设备身份、签名凭据和HOST绝对路径。[构建说明](BUILD.md) · [公开边界](PUBLIC-SOURCE-BOUNDARY.json)
+公开构建使用固定的74个native成员；它证明APK装配与正式来源一致，不冒称通过旧text recipe重新生成从624继承的当前text二进制。VLM的目录身份修复另有618时的真实Android编译与SDK闭包原件。公开排除模型权重、私有资格资产、owner原文、设备身份、签名凭据和HOST绝对路径。[构建说明](BUILD.md) · [公开边界](PUBLIC-SOURCE-BOUNDARY.json)
 
 ## 更大模型与实际可用性
 
 Mini5的历史完整Notes和Mini4.7的原生生成必须保留，但旧Mini5 29文件包已经退役，不再称当前可切换。文件大于RAM仍可能通过映射、专家流式和缓存运行；激活参数不代表下载量、常驻内存或完整任务速度。
 
-Qwen4等作者项目的不同设备、后端、草稿与专家路由条件保留在[MoE研究](MOBILE-MOE-RESEARCH.zh.md)。新的GUI模型卡、HOST完整下载和菜单候选不自动证明本机NPU工具合同、工作资料隔离或业务成功。历史Sico双文件已有普通导入与安装保留证据，618两轮连续调用也已记录；这些不证明626安装或Sico完整业务成功，后者仍需新的实际工具和目标证据。
+Qwen4等作者项目的不同设备、后端、草稿与专家路由条件保留在[MoE研究](MOBILE-MOE-RESEARCH.zh.md)。新的GUI模型卡、HOST完整下载和菜单候选不自动证明本机NPU工具合同、工作资料隔离或业务成功。历史Sico双文件已有普通导入证据，626原升级又独立证明两叶均存在且得到保留；618两轮连续调用也已记录。这些记录均不证明626的Sico完整业务成功，仍需新的实际工具和目标证据。
+
+## Liquid 新研究与本机候选边界（2026-12-22 核对）
+
+### DFlash2 的手机速度有明确硬件与运行时条件
+
+Liquid AI 在 [2026-12-21 官方文章](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)中同时介绍 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2。两者各是 **338.8M 参数的额外 drafter**，每次提出15个 draft tokens，须与对应目标模型一起运行，不是替代原模型的小权重。文章的手机结果使用 Galaxy S26 Ultra、Snapdragon 8 Elite Gen 5（SM8850）及 Liquid 自己的 NPU 运行时；手机测量使用34节点验证树。文字约178 tokens/s、视觉约195 tokens/s是该条件下的暖机 decode 指标，模型卡明确排除 prefill，不是本任务 SM8750 的速度或完整 App 操作耗时。
+
+[文字 drafter 模型卡](https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2)与[视觉 drafter 模型卡](https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2)均仍注明公共推理引擎支持尚未提供。官方另给出 Apple Metal 参考运行时，不能将它当作本机 Android 后端。现有 GGUF、GenieX 或泛称 DFlash-family 的支持，也不能单独证明这两个 DFlash2 checkpoint 已适配本任务的 SM8750/HTP 路线。本任务尚无该 drafter 的本机运行或业务证据，不据外机数字更换默认模型。
+
+### LFM2.5 MoE：文件体积、激活参数和驻留内存分别判断
+
+以下是官方仓库文件页面显示的下载体积，单位为页面标示的十进制 GB 近似值；本次只核公开元数据，未下载这些权重。
+
+| 官方模型文件 | 页面体积 |
+| --- | ---: |
+| [LFM2.5-8B-A1B-Q4_0.gguf](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/blob/main/LFM2.5-8B-A1B-Q4_0.gguf) | 4.84 GB |
+| [LFM2.5-24B-A2B-QAD-Q4_0.gguf](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF/blob/main/LFM2.5-24B-A2B-QAD-Q4_0.gguf) | 13.6 GB |
+| [LFM2.5-24B-A2B-QAD-Q2_K_L.gguf](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF/blob/main/LFM2.5-24B-A2B-QAD-Q2_K_L.gguf) | 9.54 GB |
+
+A1B/A2B 的激活参数量不能替代全部权重存储量，也不能直接给出常驻内存、KV/工作缓存、后端分配或完整任务速度。映射、专家缓存与流式加载可能改变工作集，不能只凭全权重大小断定必须全部常驻或一定无法运行。同样，Q2 文件更小并不证明其量化张量、算子与当前 HTP worker 已兼容；需要具体引擎、量化格式和真实后端证据，不能把可能的 CPU 执行算成 NPU 已支持。
+
+### 已有 LFM3-VL 2B 资产可作无需新增下载的比较候选
+
+本任务普通设置已有 LFM3-VL 2B 语言文件和 F16 投影“已就绪”的观察。固定合同分别为 **1,049,615,648 B** 与 **378,996,032 B**，合计 **1,428,611,680 B**；这不包含额外 DFlash2 drafter。[固定模型](source/src/org/trillionnium/hepta/local/ModelProfile.java) · [双文件合同](source/src/org/trillionnium/hepta/local/VlmResultContract.java)
+
+现成工具配置是 `lfm3-vl-2b-qad-q4_0 / npu / 8192 / 4 / visual_mode=tools`，与“仅观察”选项分开；已有实现配置为语言 NPU、图像 GPU。4 GiB 准入门是工程余量，不是实测峰值。文件就绪、菜单可选和源码适配均不等于完整视觉业务通过；截至本节核对，仍无本任务该模型完整业务 PASS。下一次对比可复用现有两叶，通过普通设置和原 General 边界执行，不以外机 DFlash2 成绩预判本机表现。[运行配置](source/src/org/trillionnium/hepta/local/LocalRuntimeConfig.java)
 
 ## 清理与历史事实
 
