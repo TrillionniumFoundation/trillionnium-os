@@ -1,0 +1,479 @@
+{
+  "comparison_limits": {
+    "complete_business_end_to_end_timing_available": false,
+    "independent_titles": true,
+    "matched_gpu_comparison": false,
+    "memory_snapshots_are_model_or_dsp_peak": false,
+    "notes_owner_instructions_byte_identical": false,
+    "original_timings_not_merged_into_a_common_clock": true,
+    "os_page_cache_cleared": false,
+    "pmu_power_fps_measurement": false,
+    "same_tokenizer": false,
+    "statistical_model_ranking": false,
+    "thermal_controlled": false
+  },
+  "default_selection": {
+    "decision": "Retain Qwen as the final default. Mini5's completed Notes case is retained as evidence; its 29 experimental files were subsequently retired.",
+    "default_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "mini5_experimental_weights_present": false,
+    "performance_ranking_claimed": false
+  },
+  "evidence_extraction": {
+    "host_only": true,
+    "new_inference_requests": 0,
+    "new_phone_operations": 0,
+    "original_app_or_guard_code_changed": false
+  },
+  "historical589_benchmark": {
+    "cold_warm_requests_per_case": 2,
+    "fixed_cases": 4,
+    "mini5_original_gold_literal_matches": {
+      "count": 14,
+      "denominator": 16
+    },
+    "models": 2,
+    "qwen_original_gold_literal_matches": {
+      "count": 12,
+      "denominator": 16
+    },
+    "repetitions": 2,
+    "requests": 32,
+    "requests_added_from_current592": 0,
+    "score_interpretation": "Original GOLD all-field literal agreement only. The original SYSTEM/grammar did not declare canonical one_way/economy enums. The difference does not establish semantic understanding or production-business superiority.",
+    "scorer_gold_outputs_unchanged": true,
+    "version_code": 589
+  },
+  "mini5": {
+    "backend": {
+      "all_operations_on_npu_proven": false,
+      "complete_dsp_allocation_measured": false,
+      "htp_sessions": 2,
+      "model_manifest_sha256": "eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839",
+      "requested": "npu",
+      "runtime_manifest_sha256": "780c6ee847caaed0981488aab9bbaa90c5d4012c98917f941b35cb3782d91c9b",
+      "target_arch": 79,
+      "worker_and_vendor_rpc_mappings_observed": true
+    },
+    "business_and_cleanup": {
+      "control_reader_drained": true,
+      "direct_process_exit_code": 0,
+      "direct_process_exit_observed": true,
+      "escaped_sessions_proven_absent": false,
+      "external_model_used": false,
+      "generation_absence_scope": "pinned_sdk_inheriting_process_group_and_generation_markers",
+      "generation_empty_readbacks": 3,
+      "generation_helper_exit_code": 0,
+      "generation_remaining": 0,
+      "generation_scans": 3,
+      "generation_unknown": 0,
+      "goal_verified": true,
+      "kill_attempts": 0,
+      "model_cleanup_known": true,
+      "native_requests_completed": 1,
+      "native_terminal_status": "closed",
+      "other_tasks_modified": false,
+      "outer_release_verified": true,
+      "owned_live_and_recents_absent": true,
+      "physical_inputs": 0,
+      "term_attempts": 0,
+      "tool_workflow_complete": true
+    },
+    "generated_tokens": 29,
+    "memory": {
+      "application_memory_samples": [
+        {
+          "elapsed_ms": 268639876,
+          "kernel_available_bytes": 8481505280,
+          "phase": "before_launch"
+        },
+        {
+          "elapsed_ms": 268652541,
+          "kernel_available_bytes": 3120640000,
+          "phase": "ready"
+        },
+        {
+          "elapsed_ms": 268653059,
+          "kernel_available_bytes": 3078459392,
+          "phase": "before_run"
+        },
+        {
+          "elapsed_ms": 268658313,
+          "kernel_available_bytes": 3058720768,
+          "phase": "after_run"
+        }
+      ],
+      "complete_ram_peak_measured": false,
+      "dsp_attributed_bytes_measured": false,
+      "first_monotonic_ns": 268639919701218,
+      "last_monotonic_ns": 268668923531988,
+      "maximum_sampled_child_pss_bytes": 90206208,
+      "minimum_system_available_GB": 2.836791296,
+      "minimum_system_available_GiB": 2.6419677734375,
+      "minimum_system_available_bytes": 2836791296,
+      "native_samples": 57,
+      "sampled_interval_seconds": 29.00383077,
+      "system_available_is_not_model_allocation": true
+    },
+    "model_rounds": 1,
+    "original_capture_index_members": 57,
+    "prompt_tokens": 209,
+    "request_count": 1,
+    "runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "source_digests": {
+      "app_delivery": {
+        "bytes": 922,
+        "sha256": "24fee81ef3deb3e194bd423238828d3c99c5e2aeee13185708edbc7cd9849e38"
+      },
+      "app_launch": {
+        "bytes": 1293,
+        "sha256": "a7c4e63413ebbfe31d98cc36a4f71c935c6397050385098bf3fbe04f4e7b8186"
+      },
+      "app_request": {
+        "bytes": 4115,
+        "sha256": "c5e7a7fd51201fd82572b4ae727815fb27670d9e8fd9e4d8b3b03b2528985045"
+      },
+      "app_task_terminal": {
+        "bytes": 6144,
+        "sha256": "468234f84a5d440406f4356ccb21adc5478437e98f5b36ce4a1d63adc24e35df"
+      },
+      "app_worker_terminal": {
+        "bytes": 4837,
+        "sha256": "17831cb5335af8822bf683856ee6a757c1c795068eb6cb00c66e7fdb1e349c78"
+      },
+      "capture": {
+        "bytes": 2229805,
+        "sha256": "215094b48c2a1a1d4aa31ab0af7edff1d8e47f4e1cb777d6ad368ae02b8dbdb6"
+      },
+      "control": {
+        "bytes": 3248,
+        "sha256": "6c7b4e301fa02eb518845f156b6d06eb354e937dbcb8f5e6d36d4573960464a9"
+      },
+      "generation_cleanup": {
+        "bytes": 1396,
+        "sha256": "5401f0295babf1e18342b483ddbb079e6b1f09387bde72d78373c803f5ec2b4e"
+      },
+      "maps": {
+        "bytes": 64973,
+        "sha256": "c9608825ed89733f8dbaa477fdf2c7897f5a3e0616cade548aeb54c81d701c00"
+      },
+      "memory": {
+        "bytes": 11684,
+        "sha256": "5353452efde9c446c890ee30553c22c465d7c034d366a3a8f509b235ce18b455"
+      },
+      "native_ready": {
+        "bytes": 2518,
+        "sha256": "0733290b198e6a82007e30a9a85f9ae9c76367295be20c11ef01dadcb2703d9a"
+      },
+      "native_request": {
+        "bytes": 1790,
+        "sha256": "3dfc3a0dd201e8d60aa94d5ef7ed47d18c76aa32dcac218f677291e211cdbe5b"
+      },
+      "native_run": {
+        "bytes": 706,
+        "sha256": "f0b9d45c07aa34ac0492ce5065443ef7391d9a3777deae5d46deb2d02b1fd82f"
+      },
+      "native_terminal": {
+        "bytes": 1199,
+        "sha256": "adb5ab7feb161854f943f49a4c22b84b22b0c7c88ae93fb7379c515002677eb3"
+      },
+      "outer_release": {
+        "bytes": 6464,
+        "sha256": "81fc40f1480cab15b2f045b7efeeaae07e8307ace8be2ccd5bc9e6f0a750a8ce"
+      },
+      "preparation_pending": {
+        "bytes": 1452,
+        "sha256": "1db02d970ebae88ac37adee3547e174c7a814cbd6e5ee4504239b190acbc316f"
+      },
+      "prepared": {
+        "bytes": 1798,
+        "sha256": "651cbf5a051f0cb50d3c02b76d0a51c2977601cd0c85f795f1de3b33a4a8f90f"
+      },
+      "request_pending": {
+        "bytes": 776,
+        "sha256": "8da65e961b561e437256b877c571cd61035eb5226200bebd9bc6a9968ada84d3"
+      },
+      "resource": {
+        "bytes": 6923,
+        "sha256": "144cd37930537ec4721c1d95f017adb874d3c9e353f4bc4b0da2a62fa448817b"
+      },
+      "summary": {
+        "bytes": 50531,
+        "sha256": "67878d24a714a2a2eb3e6986db63e9b0b3199fdacfc53e8b04a04f6678c310ea"
+      },
+      "terminal": {
+        "bytes": 214184,
+        "sha256": "c140fb050f1cf6693b19378e61fa3cc413b15d24531732d4c77477626778a4c7"
+      }
+    },
+    "timing": {
+      "app_preparation_ms": 12728.008068,
+      "app_request_submit_to_accept_ms": 5299.48979,
+      "derived_native_decode_tokens_per_second": 14.478860863139815,
+      "formula": {
+        "app_request_ms": "accepted_monotonic_ns - original_request_submitted_monotonic_ns, divided by 1e6",
+        "derived_decode_tokens_per_second": "generated_tokens / (native decode_ms / 1000)",
+        "prep_plus_request_ms": "sum of two measured intervals; excludes gap between prepared and request submission",
+        "prepare_ms": "prepared_monotonic_ns - preparation submitted_monotonic_ns, divided by 1e6",
+        "prepare_to_request_accept_ms": "accepted_monotonic_ns - preparation submitted_monotonic_ns, divided by 1e6"
+      },
+      "native_decode_ms": 2002.92,
+      "native_prompt_ms": 3159.675,
+      "native_prompt_plus_decode_ms": 5162.595,
+      "native_ttft_ms": 3166,
+      "preparation_start_to_request_accept_ms": 18489.684316,
+      "prepared_to_request_submission_gap_ms": 462.186458,
+      "prompt_cache_reused": false,
+      "scope": "TTFT excludes preparation. Neither preparation nor request interval includes the five subsequent tool actions, task cleanup, or outer UI release.",
+      "sum_preparation_and_request_ms": 18027.497858
+    }
+  },
+  "ordinary_configuration_confirmation": {
+    "business_start_dispatched": false,
+    "direct_private_configuration_write": false,
+    "does_not_claim_root_switched_from_mini5": true,
+    "future_live_admission_not_granted": true,
+    "idle_observation_verified": true,
+    "main_scrolls": 1,
+    "mode": "confirm-qwen",
+    "model_selection_tap_skipped_already_checked": true,
+    "other_tasks_modified": false,
+    "own_release_verified": true,
+    "passed": true,
+    "settings_taps": [
+      "open-model",
+      "save"
+    ],
+    "source_digests": {
+      "idle": {
+        "bytes": 116804,
+        "sha256": "0dcb1294647f3e94ac20ef8581655e75faa855d7875ad02c18788abe38a85097"
+      },
+      "release": {
+        "bytes": 1357,
+        "sha256": "01bd1b1cafe797050ab38e19b8a87f5b4e6e1fe28b050505e038ea0f551b46b0"
+      },
+      "result": {
+        "bytes": 33451,
+        "sha256": "3a5f2138d9e4d46264142fda983b4209a1a97278a688232856a83744c3170dc4"
+      }
+    },
+    "starting_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "target_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "target_runtime_verified": true
+  },
+  "qwen": {
+    "backend": {
+      "automatic_cpu_fallback": false,
+      "independent_per_operator_hardware_proof": false,
+      "requested": "npu",
+      "resolved": "HTP0",
+      "sdk_version": "0.13.0"
+    },
+    "business_and_cleanup": {
+      "broker_exit_code": 0,
+      "broker_output_eof": true,
+      "external_model_used": false,
+      "goal_verified": true,
+      "model_cleanup_known": true,
+      "model_exit_code_in_task_terminal": 0,
+      "model_process_exit_observed_in_task_terminal": true,
+      "model_receipt_valid_in_task_terminal": true,
+      "other_tasks_modified": false,
+      "outer_release_verified": true,
+      "owned_live_and_recents_absent": true,
+      "physical_inputs": 0,
+      "request_receipt_is_exit_proof": false,
+      "request_receipt_retained_worker_at_request_completion": true,
+      "separate_app_session_exit_receipt_in_this_capture": false,
+      "tool_workflow_complete": true
+    },
+    "generated_tokens": 29,
+    "memory": {
+      "complete_dsp_peak_measured": false,
+      "minimum_continuously_sampled_memavailable_bytes": null,
+      "system_available_is_model_allocation": false,
+      "system_memavailable_after_request_GB": 5.31992576,
+      "system_memavailable_after_request_GiB": 4.954566955566406,
+      "system_memavailable_after_request_bytes": 5319925760,
+      "system_memavailable_before_request_bytes": 8989741056,
+      "worker_peak_pss_bytes": null
+    },
+    "model_rounds": 1,
+    "original_capture_index_members": 29,
+    "prompt_tokens": 191,
+    "request_count": 1,
+    "runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "source_digests": {
+      "app_native_request": {
+        "bytes": 14205,
+        "sha256": "5465f657e77042a80f72845f0cd33fa567d75f530ef9685d13930db0f088c342"
+      },
+      "capture": {
+        "bytes": 1970686,
+        "sha256": "f25a1d81b3228d131d6ab54077519d7d283f1076bf94997e0eb589231dd6ffbd"
+      },
+      "outer_release": {
+        "bytes": 5283,
+        "sha256": "43f19e0b5712ae74197a32778d55d3876ad08d3990ea51a8af6bfbfe8c2c22ff"
+      },
+      "resource": {
+        "bytes": 5403,
+        "sha256": "83dc791e93e82adef527d7b8ee57fe87cc60941e0cfa0f975d6e483878bd4ba2"
+      },
+      "summary": {
+        "bytes": 43439,
+        "sha256": "6aa44f8d38b13bc42821dab3c9f28bc62286d9c561b8c71e866649033fa988e7"
+      },
+      "terminal": {
+        "bytes": 216637,
+        "sha256": "de49928c6199d2c5f623b81a6cda5fd8c97ab04ed2856ff74760ec2cc14d571e"
+      }
+    },
+    "timing": {
+      "app_request_elapsed_ms": 15774,
+      "app_separate_preparation_ms": null,
+      "native_decode_tokens_per_second": 16.12866447428062,
+      "native_decode_us": 1798041,
+      "native_hash_vocab_create_stage_sum_ms": 10555.9,
+      "native_phase_timing": {
+        "clock": "CLOCK_MONOTONIC",
+        "schema": "hepta.native-phase-timing.v1",
+        "stages": {
+          "create": {
+            "clock_valid": true,
+            "elapsed_ms": 6745.467,
+            "ended": true,
+            "started": true
+          },
+          "deinit": {
+            "clock_valid": false,
+            "elapsed_ms": null,
+            "ended": false,
+            "started": false
+          },
+          "destroy": {
+            "clock_valid": false,
+            "elapsed_ms": null,
+            "ended": false,
+            "started": false
+          },
+          "generate": {
+            "clock_valid": true,
+            "elapsed_ms": 2047.684,
+            "ended": true,
+            "started": true
+          },
+          "hash": {
+            "clock_valid": true,
+            "elapsed_ms": 3251.197,
+            "ended": true,
+            "started": true
+          },
+          "template_tokenize": {
+            "clock_valid": true,
+            "elapsed_ms": 25.77,
+            "ended": true,
+            "started": true
+          },
+          "vocab": {
+            "clock_valid": true,
+            "elapsed_ms": 559.236,
+            "ended": true,
+            "started": true
+          }
+        },
+        "unit": "ms"
+      },
+      "native_prompt_us": 249382,
+      "native_request_elapsed_ms": 12637.285,
+      "native_ttft_us": 336047,
+      "scope": "First request with a newly started worker. App elapsed includes its startup path. Native phase timers are separate. This is not the full Notes workflow or cleanup duration."
+    }
+  },
+  "schema": "hepta.public.current592.notes-model-comparison.v1",
+  "scope": {
+    "accepted_tool_children_per_case": 5,
+    "app": "NotallyX in the selected work profile",
+    "business_cases": 2,
+    "complete_multi_app_coverage_claimed": false,
+    "distinct_apps": 1,
+    "historical589_benchmark_requests_excluded": 32,
+    "historical589_business_cases_excluded": 3,
+    "model_requests": 2,
+    "models": 2,
+    "outer_releases_verified": 2,
+    "whole_task_cleanup_verified": 2,
+    "current_model_availability_is_separate_from_original_notes_tasks": true
+  },
+  "task_contract": "Create a named note, save, leave the editor, reopen the unique exact title, and independently verify title and body in a fresh owned AX observation.",
+  "version_code": 592,
+  "historical_old10_checkpoint_at_notes_comparison": {
+    "confirmed_deleted_count": 0,
+    "final_retirement_not_admitted_by_this_document": true,
+    "latest_current592_reference_attempt_passed": false,
+    "leaf_outcomes": 0,
+    "new_current_reference_qualification_pending": true,
+    "once_claims": 0,
+    "original_attempt_preserved": true,
+    "phone_deletions": 0,
+    "reason": "An active or unresolved General App marker was present.",
+    "source_digest": {
+      "bytes": 16419,
+      "sha256": "529bb739c9d3cd9ef1e5263a787129098dfab96f65f59ef3d64839d3a4ae38d9"
+    }
+  },
+  "historical_default_selection_at_notes_comparison": {
+    "basis": [
+      "Current592 Notes goal, cleanup and own-release proofs for both models.",
+      "Historical589 Qwen Notes and Calculator coverage, kept separate by version.",
+      "Historical589 matched ABBA App waiting-time and system-available-memory observations, with their stated limitations."
+    ],
+    "decision": "Retain Qwen as default and Mini5 as the tested MoE option; this is a deployment choice, not a universal model ranking.",
+    "default_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "not_based_on": "The 12/16 versus 14/16 historical GOLD literal-match difference.",
+    "retained_optional_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    }
+  },
+  "current_cleanup_summary_file": "CLEANUP592-SUMMARY.json"
+}

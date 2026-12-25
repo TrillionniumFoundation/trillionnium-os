@@ -1,67 +1,43 @@
-# 589 验证范围与计数
+# 592 验证记录
 
-当前安装身份为589。源码/构建、HOST合同、实际业务目标、模型退出、目标资源清理和自身控制页释放分别验收，不能互相替代。
+## 构建与安装
+
+实际592完整来源包含1935文件、551生产Java，构建得到2474类。完整JAR为7,345,930字节，SHA-256为 `2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d`。74个native成员与完整591来源相同。
+
+签名APK为80,433,399字节，SHA-256为 `d51e3bc9bbef08479a5b6cc7da2838f97f73dee21593123fb4537e96821a2b3f`。普通升级与原应用数据保留已经核对，当前手机业务另按其实际任务验收。
+
+[公开592构建](PUBLIC-BUILD-RESULT592.json) · [公开成员比较](PUBLIC-BUILD-COMPARISON592.json) · [构建配方](BUILD.md)
 
 ## 手机业务
 
-当前 **3 个完整PASS / 2 个App**：Qwen Notes保存后列表重开精确读回、Qwen Calculator实际按键得到 `731*29 = 21,199`、Mini5 Notes独立完成保存/列表/重开。
+592共4个完整成功案例、2个应用：Qwen笔记、Mini5笔记、Qwen计算器、自动选择目标的Qwen笔记。它们均有真实工具动作和独立结果核对，随后完成模型退出、目标空间清理及测试控制窗口释放。两种模型和重复笔记案例不增加应用数量。[原件摘要](PHONE-BUSINESS592-SUMMARY.json)
 
-三例均核对原模型退出和有效回执、broker退出和EOF、自有live/recents缺席及自身外层释放，物理输入与外部模型请求为零。两项Notes只算一个App。普通正常退出不作为所有force或恢复路径的手机资格。
+携程与小米商城的当前业务均未完成目标，但资源清理完成。携程没有游客航班结果；商城第三个输入前被工具栏变化判断停止。这些原失败保留。
 
-小米商城独立589任务在三次搜索输入后返回App数据错误：业务false、清理true，完整商品结果/详情仍未通过。588航班日期和查询提交后止于认证只属历史，不计589成功。[当前原件摘要](PHONE-RESULTS.md)
+592的两个后台选项同时关闭时，源码在就绪判断与实际调度前均拒绝启动。相应实际双开关交互及冷启动取消仍需专门结果，不能由普通成功退出替代。
 
-## 完整构建与公开投影
+## 商品修复的主机验证
 
-| 项目 | 真实范围 |
-| --- | --- |
-| owner源码 | 1,911件；551生产Java；2,473类 |
-| 完整JAR | 7,337,661 B；SHA `033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c` |
-| 公开投影 | 765文本件；生产Java逐字同owner；独立八条构建命令退出0 |
-| 原安装 | 原证书签名589，从实际588保数据安装，完整原身份/保留流核对 |
-| 当前native差分 | 588的73件到589的74件：72相同、1runner替换、1forcehelper新增 |
-| 公开APK限制 | synthetic corpus及私有资格资产处理造成与owner整包差异；公开unsigned未签装 |
+针对实际592搜索前后AX，旧完整JAR能重现工具栏变化错误。候选限定在已有普通搜索按钮、同一原查询及工具栏五个控件均一致的情况下，容纳位于控件下方的搜索建议区域。
 
-直接源码父586、保留的588恢复UI、实际安装前驱588分域记录。SDK、vendor native库、模型和GenieX没有借此升级。[HOST资格](HOST-QUALIFICATION589.json) · [公开成员比较](PUBLIC-BUILD-COMPARISON589.json) · [安装事实](INSTALLATION589-FACTS.json)
+候选Java42案例、127检查与配对Python24案例通过。测试覆盖原22→23观察转换，以及控件、查询、窗口、任务、额外编辑器、覆盖区域、时限和重复最终输入的拒绝。候选测试没有执行手机查询；下一版完整JAR和实际安装分别记录，不回写592业务结果。
 
-## HOST资格与字节继承
+## 历史32请求比较
 
-| 组 | 原记录 | 本轮意义 |
-| --- | --- | --- |
-| 恢复UI | 7案例 /13检查 | 实际完整589 JAR，harness-only |
-| Benchmark槽 | 24/57 | 实际完整589 JAR；本组无模型请求 |
-| 日历 | 22/239 | 原完整类域逐字继承，不改原JAR标签 |
-| close提交时钟 | 11/181 | 原限定资格继承 |
-| force Java | 40/45 | 原限定资格继承 |
-| cancellation | 9/56 | 原限定资格继承 |
-| native终态退出 | 12项 | HOST资格，不是Phone调用/信号证明 |
-| 独立force helper | 27项 | HOST资格，不由普通任务PASS替代Phone分支验收 |
-| Mini74消费者 | 20项，3接受/17拒绝 | 实际native map及旧域分别检查，无模型推理 |
-| Producer类域 | Math21全同；Xiaomi26全同；Mini50全同+1变化 | Mini变化为environment/cancellation接线，不能写51全同 |
+589的ABBA顺序为Qwen正序、Mini5正序、Mini5反序、Qwen反序，每批8请求，共32请求、16个原worker。每个worker的冷暖两请求共享一次退出。
 
-新完整589 JAR两组共31案例/70检查。旧八完整组和三个拆分类域保留各自原执行与继承关系，重叠断言不能累计为独立样本。本次文档整理没有重新运行这些资格、构建或业务。
+两模型的格式均16/16合格，原GOLD字面匹配为12/16与14/16。共享输入没有完整声明航班枚举，故这两个数字不能作为语义理解或生产业务成功率的排名。[原统计](BENCHMARK589-PAIRED32-SUMMARY.json) · [合同解释](BENCHMARK589-CONTRACT-INTERPRETATION.json)
 
-## 原失败与未知不抹掉
+## 维护与数据状态
 
-原Product预算组36项中35通过、1失败仍保留：预期 `WORKFLOW_DEADLINE` 与实际 `TRANSITION_DEADLINE` 不同。原时钟1201 ms、剩余149 ms，相对1000 ms读取门提前拒绝；没有继续editor读取或输入。后续Product71、pacing16、reader配对164通过，不把旧36项改成全通过。
+两批手机清理的45＋29份精确文件已核原effect与缺席记录；该集合中的Qwen保留文件哈希一致。Mini5业务成功发生在其试验权重退役之前，后续测试使用保留的Qwen配置。本方旧10清单剩余8份在其原操作记录下处理，原失败和一次性记录不改写。
 
-旧namespace、签名前置、aggregate、action38、消费者路径拒绝、主任务退出未知以及准备/连接失败均保留原件。恢复、后继实现和新任务成功不回写旧失败。锁拒绝或租期不足且0Start/0输入的记录也不算业务执行失败。
+主机旧产物删除与手机权重删除分别计数，逻辑字节与实测净空间分别报告。[维护摘要](CLEANUP592-SUMMARY.json)
 
-## 基准与性能
+## 测量范围
 
-一批589 Qwen forward的8条原native请求、4次正常关闭与64份固定原件已闭合。原consumer/scorer未修改：格式8/8、精确参数6/8；航班冷/热两次城市和日期正确，但trip_type/cabin中文值不等于合同枚举。原路径准入拒绝和历史STATE保留，补采按实际文件别名/held-FD核对，没有新推理或业务动作。四类输入的局部成绩不等于完整32请求ABBA、跨模型排名或业务PASS。
+原NPU配置、HTP回执与库映射提供实际后端软件证据。尚没有独立GPU/NPU硬件计数器、匹配GPU对照、持续功耗/温度或主屏人工并行帧率测量。
 
-Qwen与Mini5 Notes是不同文本的短样本。TTFT、decode、App准备、请求接受和完整工具业务时长互不等价。系统MemAvailable/采样workerPSS不是完整DSP或整机峰值；NPU选择/ready/runtime证明不代替独立PMU利用率测量。
+准备队列中的锁拒绝、未创建窗口及0次原入口调用不计业务失败或通过。历史结果保留原版本；新部署后用自己的实际请求、页面结果和清理记录验收。
 
-## 已执行维护与准备拒绝
-
-六旧原型包卸载6/6，两资料缺席；其它包、角色、IME、无障碍与当前589身份保持，界面输入/模型调用0。原RESULT为120279 B，SHA-256 `37aae606cb5318c2051bdff42dfb48296124f52f24d75c83fc81b63dd3968dbb`。此项不包括模型权重退役。
-
-基准原评分RESULT为31644 B，SHA-256 `9a53ef4659a643349604385bcdef446b3cdfaab78080e11b34bdfc8784b422cb`；原SCORED-BATCH为13684 B，SHA-256 `604b5d0dcab6c08ca1a9c166c6676b5f59516557ca31fc46e1fe5ce78833f107`。
-
-两项HOME欢迎/隐私初页与typed业务分列；剩余18项首次批次创建前拒绝，完成0项且无目标App启动，不能把wrapper的CommandUnknown概括当作App失败。
-
-## 未测环境与历史
-
-人工主屏并行、USB/HOST断开、锁屏、重启续跑、GPU/PMU、功耗、温度和帧率没有本版完整实测。物理归属门不要求主屏画面静止，但源码判断不能替代并行体验测试。
-
-[588检查点](HISTORICAL588-PHONE-CHECKPOINT.md) · [先前完整验证记录](https://github.com/TrillionniumFoundation/trillionnium-os/blob/b3b6ef850a7013c63987cf2301bc32d7fa54a672/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/VALIDATION.md) · [历史业务汇总](HISTORICAL-BUSINESS-SUMMARY.json)。原history目录与Git历史保留；当前只从真实589任务计数，未推定全App成功。
+[应用覆盖](APP-COVERAGE.md) · [当前状态](STATUS.json) · [模型研究](MOBILE-MODEL-RESEARCH.md)

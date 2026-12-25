@@ -1,79 +1,60 @@
-# Hepta 589 user guide
+# Hepta 592 user guide
 
-The installed release is **589**. Three complete cases have been verified across two apps: Qwen Notes, Qwen Calculator and Mini5 Notes. The Xiaomi shopping case stopped on the app's own data-error page and completed cleanup. Opening an app or reading its first screen does not establish that all of its features work.
+The installed release is **0.592.0-local-bg-litert**. Four complete cases have been reviewed across two apps: Qwen Notes, Mini5 Notes, Qwen Calculator, and Qwen Notes with automatic app selection. See [phone results](PHONE-RESULTS.md) for shopping, flights and the remaining coverage.
 
-[中文说明](USER-GUIDE_ZH.md) · [Current phone results](PHONE-RESULTS.md) · [App coverage](APP-COVERAGE.md)
+## Start a task
 
-## Prepare the phone
+1. Open **Hepta 本地助手** and check “后台运行准备”. Follow “查看下一步” to prepare background execution permission and accessibility. Keep the work profile enabled.
+2. Press “选择本地模型”, select **“Qwen3.5 4B · Hexagon NPU（实验）”**, verify its files, and press “保存”. This configuration uses an 8192-token context and four threads.
+3. Enable **“通用任务 · 本机模型操作所选工作资料应用”**.
+4. Use “选择本次通用任务应用” / “本次应用…（更改）” to select a work-profile app. “按指令选择” lets the local model choose from the available app catalogue.
+5. Enter one concrete goal, check the task limit, and press **“开始任务”** once.
+6. Review the task card and wait for cleanup before starting another task. “查看原始任务详情” provides the recorded result.
 
-Open the native **Hepta 本地助手** launcher for `org.trillionnium.hepta.local`. Old prototype apps are not this entry point. Follow the current “后台运行准备” / “查看下一步” controls to verify background execution permission and enable accessibility.
+Inference and the tool loop run on the phone. The development host supplies installation, controlled testing and evidence export.
 
-The target app must be available in the unlocked work profile. Its account and data are separate from the personal-profile copy. The app picker does not copy accounts, create arbitrary profiles or bypass first-run setup.
+## Notes and Calculator
 
-The default model is **Qwen3.5-4B Q4_0 on NPU**. Press “选择本地模型”, choose “Qwen3.5 4B · Hexagon NPU（实验）”, confirm that its files are available, and press “保存”. Check “当前模型” and the file status on the main card. The 8192-token context and four threads are fixed for this configuration; they are not two additional fields to fill in.
+For NotallyX, use a new title and give the complete body. Ask it to save, return to the list, reopen the note, and check both fields. Each field currently supports up to 94 UTF-16 code units.
 
-To use Mini5, select “MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）” through the same controls, save it and check the main card. This also uses fixed 8192 / 4 settings and is a different model from MiniCPM-V4.7. Mini5 has an independently completed Notes case on 589, which does not qualify every routing or application path. Model weights are not distributed in this repository; missing files must be supplied through the supported legitimate import path.
+Example:
 
-## Start one concrete task
+> 新建一条标题为“本周采购清单一”的笔记，正文为“牛奶和面包”。保存后返回列表，再重新打开，核对标题和正文。
 
-First check “通用任务 · 本机模型操作所选工作资料应用”. The app can restore a previously saved unchecked state, so verify the checkbox before starting. Then press “本次应用…（更改）” and use “选择本次通用任务应用” to select the work-profile app. A fixed app name means the task remains manually targeted. Qwen's directory-based app selection and Mini5's unique leading-name matching are different paths.
+For Calculator:
 
-These are ordinary controls on the phone. Users do not need HOST create, display or release commands. An unchecked general-task option selects a different existing task path; the steps here describe the checked path.
+> 先清空计算器，再计算731×29，使用手机应用完成运算并读取屏幕上的结果。
 
-Write the intended result and any limits, then press “开始任务” once. Review any requested confirmation against the current page. Wait for the task result and cleanup before starting another task. Do not replay an old input or keep pressing Start when the original task remains active or unresolved.
+The recorded 592 case cleared the calculator, entered the expression, pressed equals, and independently read **21,199**. Previously saved notes are available under “历史已保存的笔记” → “查看笔记” → “复制标题和正文”.
 
-### Notes
+## Background apps
 
-Choose Notes / NotallyX from the current directory. Use a new, unique title and the complete body, and request saving, returning to the list, reopening the note and checking both fields exactly. For example:
+The work profile has its own app data and login state. Hepta runs the target in an owned virtual display and checks the target user, UID, task, window and display before input.
 
-> 在 NotallyX 新建并保存一条备忘录，标题为“今日清单一”，正文为“牛奶和面包”。保存后返回列表，再打开该备忘录确认标题和正文。
+Android may reuse an existing task according to launch mode and task affinity; setting a launch display alone does not establish isolation. See the official [task and back-stack documentation](https://developer.android.com/guide/components/activities/tasks-and-back-stack) and [work-profile documentation](https://source.android.com/docs/devices/admin/managed-profiles).
 
-Replace the quoted content and use a title that has not already been used. Each field is limited to 94 UTF-16 code units; most Chinese characters use one, while some emoji use two. This is a source-supported example, not an additional measured case. It creates a note in the work-profile app.
+All four completed 592 cases recorded zero main-screen and cover-screen input. Concurrent manual foreground use, sustained frame pacing and power have not had a dedicated measurement.
 
-Qwen and Mini5 each completed this workflow on 589: one model decision and five tool actions, followed by independent exact-content verification. A populated editor or a model's completion statement is not proof that the note was saved and reopened. These cases used different text and are not a controlled performance ranking.
+## Models and current limits
 
-Previously saved and verified notes are available under “历史已保存的笔记” → “查看笔记” → “复制标题和正文”. They are historical results, not a fresh result for the current task. When the current task is idle, “打开工作资料中的Notally” also opens the work-profile copy for manual viewing.
+**Qwen is the final retained default model.** MiniCPM5 15B-A2.5B completed a real Notes task and demonstrated that a larger MoE can run on this phone. Its 29 experimental weight files were subsequently retired during consolidation. The model menu's optional entry does not imply those files are still installed. Detailed measurements and current upstream research are in [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md).
 
-### Calculator
+The 592 Xiaomi task stopped before search submission when the toolbar layout changed. A targeted repair has passed host tests and awaits successor phone verification. The 592 Ctrip task selected the date and submitted the query, but returning from the login page showed the query form rather than flight results. Account preparation must be completed in the work-profile copy when required.
 
-The verified Qwen instruction requested `731×29` using the phone application. The actual workflow cleared the calculator, entered six keys, pressed equals and read `21,199` from fresh accessibility data. The model did not type its own calculated answer. Other expressions and Mini5 Calculator remain separate acceptance targets.
+This test run did not submit an order or payment. A purchase task needs concrete item, quantity, amount and confirmation details.
 
-### Shopping and flights
+## Read-only views and stopping
 
-For shopping, specify the query and whether product details are required. Search cards and a detail page need separate evidence. A displayed price does not establish the lowest price, stock, purchase suitability or a final checkout price. The current Xiaomi case stopped after three search inputs with `APP_REPORTED_DATA_ERROR`. Cleanup succeeded; the underlying cause remains under read-only diagnosis.
+“选择其他工作资料应用” selects the separate initial-page or Contacts target. “查看所选应用后台首页” observes the first visible screen without model inference or target-page input. That screen may be a welcome, privacy, permission or login page. Contacts has a separate “用本机模型只读通讯录” entry.
 
-For flights, specify route, full date, passengers, cabin and trip type. Selecting a date or submitting the query is an intermediate step. Completion requires actual visible flight cards, times and fares; calendar helper prices are not flight fares.
+Use the current task's Stop control. If cleanup remains unresolved, use the matching recovery control:
 
-Login, verification codes, agreements and registration are user account decisions. A personal-profile login does not log in the work-profile copy. When the recognised authentication page appears, the task stops with that reason; it does not accept agreements or register automatically. A historical588 date-and-query success followed by authentication does not count as a589 flight pass.
-
-Neither workflow grants permission to add to a cart, submit an order, pay, send a message or register an account.
-
-## Read-only home and Contacts
-
-First select the HOME or Contacts target with the separate “选择其他工作资料应用” selector. Check this selection independently of the general-task “本次应用” selector.
-
-“查看所选应用后台首页” captures an owned initial screen and accessibility information **without model inference or page input**. A welcome, privacy or login page can be an accurately captured initial view. Capture success is not semantic HOME verification or full application coverage.
-
-Contacts has a separate “用本机模型只读通讯录” entry. Use the selected app's current name and authorised visible content. General Start, Dialer launch and an older model-free capture are not substitutes for this workflow.
-
-Do not blindly launch media, camera, microphone or measurement apps. A safe static entry must be identified before a read-only check.
-
-## Stop and resolve an unfinished task
-
-Use the current task's Stop control. If it retains an unknown cleanup state or model slot, use the existing finite recovery control for that domain and wait for its result:
-
-| Domain | Existing control |
+| Task | Control |
 | --- | --- |
 | General task | 清理上一次通用任务 |
-| Model-free background home | 清理所选应用后台空间 |
-| Contacts model task | 清理通讯录模型任务 |
+| Initial-page observation | 清理所选应用后台空间 |
+| Contacts | 清理通讯录模型任务 |
 
-The business goal, original model exit, inner app resource cleanup and test-control outer release are separate facts. Recovery does not rewrite an earlier business failure. Do not delete a journal or claim, extend a lease, kill an old numeric PID, replay an old action or take over another session.
+If Start is unavailable, check “查看下一步”. Release 592 requires either the general-task path or a selected background space and app.
 
-## Independence and physical-screen limits
-
-The APK, local model and broker execute on the phone. HOST software supplies deployment, controlled test orchestration and evidence export; it does not choose each model/tool step. This source-level separation is **not an unplugged-execution test**.
-
-The physical display guard checks identity and ownership rather than freezing the foreground app or scrolling pixels. An incoherent observation can refuse the current action. Concurrent human use, USB disconnection, HOST exit, lock-screen operation, reboot continuation, frame pacing, thermal behaviour and independent GPU/NPU PMU measurements remain unverified. Zero injected physical-screen input does not mean zero resource contention.
-
-Current app requirements and results are in [APP-COVERAGE.md](APP-COVERAGE.md), [VALIDATION.md](VALIDATION.md) and [STATUS.json](STATUS.json). Previous release results are retained through [the588 checkpoint](HISTORICAL588-PHONE-CHECKPOINT.md), existing historical files and Git history; they are not current589 passes.
+Target apps may still need internet access even though Hepta's model is local. Physical USB disconnection, lock-screen operation and reboot continuation remain untested in this release. [Coverage](APP-COVERAGE.md) · [Validation](VALIDATION.md) · [中文指南](USER-GUIDE_ZH.md)
