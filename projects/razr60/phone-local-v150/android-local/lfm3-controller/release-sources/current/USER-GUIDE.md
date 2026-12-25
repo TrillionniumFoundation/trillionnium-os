@@ -1,58 +1,47 @@
-# Hepta 623 user guide
+# Hepta 624 user guide
 
-Release 623 completed a normal, data-preserving upgrade from actual 621 and has a published controller, supervisor and separate Web entry. Installation retained Qwen3.5 4B / NPU / 8192 context / four threads and both Sico files. A subsequent ordinary UI save selected LFM3 / NPU / 8192 / four threads. That configuration completed the first verified 623 Calculator task through ordinary Main on an owned virtual display. Later tasks use the configuration actually saved in the UI. [Versioned phone results](PHONE-RESULTS.md)
+Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-## Start an application task
+624 has completed a preservation installation and controller publication. Individual 624 phone business workflows remain separately accepted. A prepared queue, a readable page or a HOST test is not a business pass.
 
-1. Open Hepta, enable its accessibility service, complete the existing local root-permission preparation, and enable/unlock the work profile.
-2. Read the current model, backend and file status on the main card. Wait for any current task, background space or model-setting operation to finish.
-3. Enable **“通用任务 · 本机模型操作所选工作资料应用”**. This option restores its earlier saved state, so check it.
-4. Use **“选择本次通用任务应用”** or **“本次应用…（更改）”** to select the target, or choose a supported instruction-based selection mode.
-5. Enter one concrete goal, choose an offered time limit and tap **“开始任务”** once.
-6. Read the business result and cleanup status separately. Resolve the actual permission, account or data prompt; use the displayed recovery path if owned resources remain.
+## Prepare and choose Qwen NPU
 
-A Qwen text-tool task without an app name completed a real model-routing Notes case on 609. Visual tasks require a manually selected app or an explicit app name at the start of the instruction. Deterministic matching of that name is not model-routing inference. The earlier automatic-selection correction and Start handoff records are retained together with release 621 early owner binding.
+If Start is disabled, tap **“查看下一步”** and follow the current reason. Requirements include a connected accessibility service, permitted local root access, complete model files, available memory, an enabled and unlocked work profile, and no unresolved original task or cleanup. The UI provides **“启用无障碍”**, **“打开 Magisk 管理器”**, **“核验后台执行权限”** and, when appropriate, **“清理上一次通用任务”**.
 
-Inference, the action loop and the privileged broker run on the phone. Ordinary use does not require the HOST create/review/release commands used for acceptance. Physical USB disconnection, lock-screen continuation and reboot continuation remain separate device checks.
+Open **“选择本地模型”**, choose the entry beginning **“Qwen3.5 4B · Hexagon NPU（实验）”**, then tap **“保存”**. Read the actual **“当前配置”** after the transaction: Qwen, NPU, 8192 context and four threads. This is the recommended configuration, not a claim that a past setting remains current. Installation preserved the setting at installation time; later UI saves can change it. Missing files must be imported through the normal workflow. Sico model/projector files and the different Mini profiles are not interchangeable.
 
-## Model selection and import
+## Start a concrete task
 
-Tap **“选择本地模型”**. The menu shows the current configuration and models with available files; **“高级：未导入模型…”** explains other candidates and missing files. Selection and Save recheck availability, and Save performs the original full verification. Read the main card after saving.
+1. Enable **“通用任务 · 本机模型操作所选工作资料应用”**; it restores a saved preference.
+2. Open the current app row, such as **“本次应用：按指令选择（更改）”**, to reach **“选择工作资料应用的方式”**.
+3. A manual row identifies the app, work profile10 and package. Qwen text tools also offer **“由本机模型根据指令自动选择”**. The separate exact-name option **“按指令开头的应用名称选择（需唯一匹配）”** is deterministic matching, not model-routing inference.
+4. Enter one goal under **“指令输入（点击开始后执行）”**. The offered limits are five minutes/20 rounds or ten minutes/40 rounds.
+5. Tap **“开始任务”** once. Keep the controller visible when the UI requests it for identity or permission handoff. After admission, the phone runs the observation/model/action loop.
 
-Qwen and LFM3 text profiles have their fixed 8192-context/four-thread configuration. Sico-GUI 4B needs both its model and projector. The fixed receive route exposes them separately in **“导入已传入模型”**; import both through the ordinary dialog, then choose and save the model. Both ordinary imports were completed on 612; the actual 623 upgrade independently verified preservation of both files. Those facts do not establish a new Sico business pass.
+For a first Notes task, manually choose NotallyX and use a new unique quoted title and body. Request save, leave the editor, reopen from the list by title, and exact readback. Quoted body line breaks are preserved; each field remains limited to94 UTF-16 code units. Calculator completion needs real keys and a newly observed result, not the model's answer.
 
-Historically, release 618 used a later ordinary UI save of Sico-GUI 4B / NPU / tools / 8192 / four threads for a two-round Calculator task. It cleared the app and returned text without entering the expression, so that business failed. Release 623 preserves four original completion/rejection fields in the Sico prompt; this HOST-verified correction is not a new Sico phone pass. Read the saved configuration for each new task. Historical MiniCPM5 success does not prove that its retired 29-file package is currently present. MiniCPM5 and MiniCPM-V4.7 are distinct models. [Model evidence](MODELS.zh.md)
+624 adds a public text-share route for Moto Notes because the target app itself prevents its title widget from editing outside the main display. Saving, leaving, listing and exact reopening still require real phone evidence. Product and flight queries need real result cards; search is not checkout or payment.
 
-## Concrete goals and different entry points
+## Accounts and the visible Ctrip login window
 
-For Notes, provide quoted title/body values and a complete instruction to save, leave the editor, reopen the uniquely titled item from the list and verify the exact contents. Use a new title.
+The current business targets belong to work profile **user10**. Hepta's controller/model live in the personal profile. A login in the user0 copy of an app does not establish a login in the user10 copy. No private login database was copied, and no cross-profile account-sharing mechanism is claimed.
 
-The inherited 611 grammar accepts LF, CRLF and standalone CR inside a complete quoted body while preserving the original values. Title rules, complete head/tail syntax and the limit of 94 UTF-16 code units per field remain. Parsing alone does not prove that a target app stored every character; actual reopening and readback are still required.
+The ordinary UI has a Ctrip-specific **“打开携程后台手动登录”** button. It opens **“携程后台工作资料 · 本人登录”**, resolves the actual user10 Ctrip instance and does not fall back to the personal copy. The window displays its real background screen and current controls, with **“刷新后台画面”**, **“点按此控件”**, **“输入到后台”**, scrolling and **“关闭后台窗口”**. The user completes the real app's login/verification personally, closes the window and waits for cleanup before starting a query. Source availability does not establish that login was executed or succeeded.
 
-A normal Sico visual task works through successive observations and constrained actions. It does not promise one typed proposal followed by five fixed tools. Independent success comes from the actual application state, not the model's completion claim.
+For other apps, target selection and restricted viewing are established; a general visible login navigator is not. If an account is required, it must be available in the target profile's app through that app's normal flow. The absence of a verified way to reach that login UI remains a usability condition, not something solved by the personal-profile login.
 
-| Entry | Evidence scope |
-| --- | --- |
-| General task | One selected app and a local-model action loop; specialized goal contracts add independent business verification. |
-| “选择其他工作资料应用” → “查看所选应用后台首页” | Initial read-only page without model execution. Unsupported configurations disable the legacy entry with an explanation. |
-| Dedicated Contacts read | The existing Contacts-specific route, bound to the actual target user and app. |
-| Single-field page read | One visible field verified through fresh observations with zero target input; not an entire business task. |
-| Web helper | A separate selection, ownership and cleanup route. It does not silently replace a native app. |
+## Results, Stop and entry boundaries
 
-The native Ctrip permission flow still requires the dedicated BackgroundControl entry on an owned virtual display. The ordinary Main virtual-display role is not yet supported for that path; its successful Calculator case does not establish Ctrip support. The 623 permission-read correction applies later in the supported preparation path.
+Use **“任务与清理记录（展开）”** and **“查看原始任务详情”** to distinguish the model report, independently verified app result, and resource cleanup. A generic task may end normally with a model summary while independent goal verification remains false. Login/welcome fields and clean release are narrower results than business completion.
 
-Welcome/privacy/login pages, blank pages and calendar price hints are not complete business results. Work-profile accounts are separate from personal-profile accounts. Target apps may still need network access.
+**“停止”** requests cancellation of the current task. Wait for its actual terminal state or recovery instructions before starting another. Recovery does not relabel a failed business as a success, and historical saved-note cards do not establish a save by the current task.
 
-## Results, Stop and history
+Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their 23 entry-class members are byte-identical between actual 623 and 624; no HOST test extras are needed for ordinary buttons. Shared business code changed and is separately qualified. The real 623 Main-VD Calculator result 437 remains a 623 result. [Entry source facts](MAIN-ENTRY624-FACTS.json)
 
-A result can contain a model report, an independent goal result and cleanup evidence. The current task card may emphasize that the background space and model have exited; open its details to check whether the business actually completed. Normal cleanup did not make the 618 Sico Calculator case successful. A generic task can terminate normally and display its model summary while goal_verified remains false because no dedicated independent goal contract exists.
+Native Ctrip permission ownership accepts a real focused ordinary Main on physical display0/1, or a separately identified BackgroundControl on an owned virtual display. Ordinary Main placed on a virtual display does not yet support that Ctrip role. A BackgroundControl test cannot be relabelled as complete ordinary-Main phone acceptance.
 
-Stop requests cancellation of this task. Do not repeatedly press Start or Stop. Successful recovery closes the relevant owned resources; it does not turn a failed business into a pass. The running nonwarm cancellation and independent restart verified on 600 keep their original version label.
+## On-phone execution and outstanding acceptance
 
-Verified historical notes are available through **“历史已保存的笔记” → “查看笔记” → “复制标题和正文”**. History scanning is bounded and can show a partial reading range. A history card does not prove that the current task saved a note.
+The app itself starts the local privileged broker and native model process. Leaving the UI detaches listeners rather than directly stopping the General task, subject to the visible startup handoff requirements. This source path is not proof of successful new tasks after USB disconnection, Wi-Fi debugging shutdown or reboot; lock-screen continuation, sustained power/temperature and unrestricted human main-screen concurrency also remain separately tested conditions.
 
-## Background execution limits
-
-Before input, guards bind the user, installed app, display, task, window and node. They do not require every main-screen pixel to remain unchanged. Inconsistent observations or another Hepta background session can still refuse admission or an action. Zero physical-screen input is narrower than unrestricted human parallel-use acceptance.
-
-The 618 directory fix retains file, permission, identity and original live-worker ownership checks. The old 615 Sico failure remains a failure. Complete app coverage, physical disconnection, continued execution while locked, sustained power and real orders require their own results. [Coverage](APP-COVERAGE.md) · [Validation](VALIDATION.md)
+The current 47-app plan, 53 business-app inventory, 8 auxiliary packages and 18 prepared targets are explicitly separated in [APP-COVERAGE.md](APP-COVERAGE.md). None is an all-app pass count. [The preceding 623 guide](USER-GUIDE623.md) is retained verbatim.

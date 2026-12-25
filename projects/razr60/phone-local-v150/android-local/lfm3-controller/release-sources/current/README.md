@@ -4,6 +4,10 @@ Version **0.624.0** has a completed production build, full-JAR qualification, on
 
 The public projection contains **854 text files**, including all **565 production Java files** byte-for-byte. Its independent eight-step build reproduced the complete **2534-class production JAR**, application DEX, manifest and resources. The public unsigned APK uses a synthetic benchmark corpus and public build identity, so it deliberately differs from the private signed APK.
 
+## Use the phone app
+
+Open the ordinary **Hepta 本地助手** launcher. The [Chinese user guide](USER-GUIDE_ZH.md) and [English user guide](USER-GUIDE.md) describe the actual 624 controls, recommended Qwen NPU setup, work-profile accounts and the Ctrip-specific manual login window. [APP-COVERAGE.md](APP-COVERAGE.md) lists all 47 planned App entries, the separate 53+8 inventory, and why prepared or read-only cases are not business passes.
+
 ## Changes in 624
 
 - **Moto Notes:** a typed notes-create route uses the App's public, exported text-share Activity with `text/plain`, title and text extras. The owned target, original task authorization, APK identity and returned receipt remain bound. Saving, leaving the editor, returning to the list and reopening must still provide exact title/body evidence. Intent-populated values are recorded with `titleTyped=false` and `bodyTyped=false`. This avoids repeatedly clicking a title widget that the installed Moto App itself disables outside its main display; it does not modify that App or spoof a display.

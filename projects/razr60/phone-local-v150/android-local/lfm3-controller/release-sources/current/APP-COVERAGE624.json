@@ -1,0 +1,717 @@
+{
+  "schema": "hepta.public624.app-coverage-scope.v1",
+  "version_code": 624,
+  "source_commit": "2c389538fc79b6d82b463e276c9d1cbf1e5b410f",
+  "scope_only": true,
+  "phone_operations": 0,
+  "phone_results_included": false,
+  "original47_count": 47,
+  "partition": {
+    "separate_core3": 3,
+    "readonly_prior4": 4,
+    "conditional15": 15,
+    "readonly_safe8": 8,
+    "held17": 17
+  },
+  "business_inventory_count": 53,
+  "auxiliary_count": 8,
+  "inventory_total": 61,
+  "prepared_unique_package_count": 18,
+  "prepared_is_not_executed": true,
+  "conditional15_argv_issued": false,
+  "conditional_promotions": 0,
+  "hard_excluded16_count": 16,
+  "gallery_separately_held": true,
+  "legacy_reviewed15_means": "core3_plus_safe8_plus_prior4_not_conditional15",
+  "target_account_scope": {
+    "all_current_queue_targets_user10": true,
+    "user0_login_state_reused": false,
+    "login_status_from_inventory_known": false,
+    "account_data_copied": false,
+    "account_sharing_mechanism_verified": false
+  },
+  "cases": [
+    {
+      "order": 1,
+      "label": "计算器",
+      "package": "com.motorola.cn.calculator",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "separate_core3",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "CORE_BUSINESS_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 2,
+      "label": "NotallyX",
+      "package": "com.philkes.notallyx",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "separate_core3",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "CORE_BUSINESS_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 3,
+      "label": "通讯录",
+      "package": "com.android.contacts",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "separate_core3",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "DEDICATED_CONTACTS_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 4,
+      "label": "电话",
+      "package": "com.android.dialer",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_prior4",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 5,
+      "label": "信息",
+      "package": "com.android.messaging",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_prior4",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 6,
+      "label": "百度地图",
+      "package": "com.baidu.BaiduMap",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 7,
+      "label": "百度",
+      "package": "com.baidu.searchbox",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 8,
+      "label": "番茄免费小说",
+      "package": "com.dragon.read",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 9,
+      "label": "最美天气",
+      "package": "com.icoolme.android.weather",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 10,
+      "label": "京东",
+      "package": "com.jingdong.app.mall",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 11,
+      "label": "联想",
+      "package": "com.lenovo.club.app",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 12,
+      "label": "应用商店",
+      "package": "com.lenovo.leos.appstore",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 13,
+      "label": "联想扫描王",
+      "package": "com.lenovo.lfh.smartscanner",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 14,
+      "label": "智享家",
+      "package": "com.lenovo.octopus",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 15,
+      "label": "想帮帮",
+      "package": "com.lenovo.xbb",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 16,
+      "label": "Moto 打印",
+      "package": "com.lenovoimage.MotoZXPrint",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 17,
+      "label": "摩天漫游",
+      "package": "com.moto.redteamobile.roaming",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 18,
+      "label": "AI 翻译",
+      "package": "com.motorola.aitranslation",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 19,
+      "label": "录音机",
+      "package": "com.motorola.audiorecorder",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 20,
+      "label": "AI 通话",
+      "package": "com.motorola.callassistantui",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 21,
+      "label": "日历",
+      "package": "com.motorola.cn.calendar",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_prior4",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 22,
+      "label": "指南针",
+      "package": "com.motorola.cn.compass",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 23,
+      "label": "时钟",
+      "package": "com.motorola.cn.deskclock",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_prior4",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 24,
+      "label": "摇摇乐",
+      "package": "com.motorola.cn.dicegame",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "GAME_OR_AUDIO_DEMO_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 25,
+      "label": "相册",
+      "package": "com.motorola.cn.gallery",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_RESUME_STATE_NOT_VERIFIED_BEFORE_LAUNCH",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 26,
+      "label": "健康检测",
+      "package": "com.motorola.cn.lrhealth",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 27,
+      "label": "AI 画师",
+      "package": "com.motorola.createwithai",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 28,
+      "label": "手机管家",
+      "package": "com.motorola.deviceshield",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 29,
+      "label": "杜比全景声",
+      "package": "com.motorola.dolby.dolbyui",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "GAME_OR_AUDIO_DEMO_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 30,
+      "label": "抓摩豆",
+      "package": "com.motorola.gamehub",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "GAME_OR_AUDIO_DEMO_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 31,
+      "label": "超级互联",
+      "package": "com.motorola.mobiledesktop",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 32,
+      "label": "八音盒",
+      "package": "com.motorola.musicbox",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 33,
+      "label": "AI 收藏",
+      "package": "com.motorola.myfavorite",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 34,
+      "label": "滚珠迷宫",
+      "package": "com.motorola.play",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "GAME_OR_AUDIO_DEMO_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 35,
+      "label": "美图秀秀",
+      "package": "com.mt.mtxx.mtxx",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_EVIDENCE_REQUIRED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 36,
+      "label": "网易云音乐",
+      "package": "com.netease.cloudmusic",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 37,
+      "label": "爱奇艺",
+      "package": "com.qiyi.video",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 38,
+      "label": "微博",
+      "package": "com.sina.weibo",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 39,
+      "label": "快手",
+      "package": "com.smile.gifmaker",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 40,
+      "label": "今日头条",
+      "package": "com.ss.android.article.news",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 41,
+      "label": "抖音",
+      "package": "com.ss.android.ugc.aweme",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 42,
+      "label": "QQ音乐",
+      "package": "com.tencent.qqmusic",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 43,
+      "label": "小红书",
+      "package": "com.xingin.xhs",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 44,
+      "label": "优酷视频",
+      "package": "com.youku.phone",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 45,
+      "label": "浏览器",
+      "package": "com.zui.browser",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "conditional15",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "STATIC_ENTRY_AUTOPLAY_OR_RESUME_UNVERIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 46,
+      "label": "超级文件",
+      "package": "com.zui.filemanager",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "readonly_safe8",
+      "current624_readonly_argv_issued": true,
+      "business_pass_inferred": false,
+      "source_reason": "EXISTING_SAFE8_PRIOR4_QUEUE_SEPARATE",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    },
+    {
+      "order": 47,
+      "label": "哔哩哔哩",
+      "package": "tv.danmaku.bili",
+      "target_profile": "work_profile",
+      "target_user": 10,
+      "queue_category": "held17",
+      "current624_readonly_argv_issued": false,
+      "business_pass_inferred": false,
+      "source_reason": "MEDIA_OR_AUDIO_CAPTURE_ENTRY_NOT_QUALIFIED",
+      "current_installation_or_account_state_inferred_from_historical_inventory": false
+    }
+  ],
+  "business_outside47": [
+    {
+      "label": "Moto笔记",
+      "package": "com.motorola.stylus",
+      "target_user": 10,
+      "current_queue": "separate_business_preparation",
+      "business_pass_inferred": false
+    },
+    {
+      "label": "小米商城",
+      "package": "com.xiaomi.shop",
+      "target_user": 10,
+      "current_queue": "separate_business_preparation",
+      "business_pass_inferred": false
+    },
+    {
+      "label": "微信",
+      "package": "com.tencent.mm",
+      "target_user": 10,
+      "current_queue": "historical_hold_not_readmitted",
+      "business_pass_inferred": false
+    },
+    {
+      "label": "携程",
+      "package": "ctrip.android.view",
+      "target_user": 10,
+      "current_queue": "separate_business_preparation",
+      "business_pass_inferred": false
+    },
+    {
+      "label": "相机",
+      "package": "com.motorola.camera5",
+      "target_user": 10,
+      "current_queue": "historical_hold_not_readmitted",
+      "business_pass_inferred": false
+    },
+    {
+      "label": "飞书",
+      "package": "com.ss.android.lark",
+      "target_user": 10,
+      "current_queue": "historical_hold_not_readmitted",
+      "business_pass_inferred": false
+    }
+  ],
+  "auxiliary_packages": [
+    "org.hepta.directarm64",
+    "org.hepta.directarm64.current",
+    "org.hepta.directarm64.currentvisible",
+    "org.hepta.directarm64.lan",
+    "org.hepta.directarm64.nativeworkspace",
+    "org.hepta.directarm64.v9",
+    "org.trillionnium.hepta.local",
+    "org.trillionnium.owneropen"
+  ],
+  "source_records": [
+    {
+      "name": "original47_plan",
+      "bytes": 61679,
+      "sha256": "2caa6c06819f465bdf5aa5afd433578a96e45b25255eb767afb752d2810f1817"
+    },
+    {
+      "name": "historical53_plus8_inventory",
+      "bytes": 29481,
+      "sha256": "9f7b948abb4b218fba42e028c2d45e79d87088adc3031342e9ce3cd1d5f17f90"
+    },
+    {
+      "name": "entry_review611",
+      "bytes": 17657,
+      "sha256": "c5296ba166c248f350507902ff34a01a9730195f9b85aff5835504590ca5ed12"
+    },
+    {
+      "name": "readonly624_argv",
+      "bytes": 5076,
+      "sha256": "92881bbf0026203ccd5940e045120cef1552781856e7f85a99bbb11b3eba63f6"
+    },
+    {
+      "name": "readonly_safe8_selection",
+      "bytes": 7220,
+      "sha256": "d5e44149a5a1899571505a51b5b9591afccc555055e89212117fcbcfa373ae37"
+    },
+    {
+      "name": "readonly_prior4_selection",
+      "bytes": 7196,
+      "sha256": "5380a7d265290a26b9dd9c3329c4e27956a7795d2c63eda810880568a1c38af0"
+    },
+    {
+      "name": "readonly_background_runner",
+      "bytes": 28034,
+      "sha256": "c96c8e7ceaa49887e60208aaec347c95bd89490790fc753f833dc9b7b602182b"
+    },
+    {
+      "name": "business624_argv",
+      "bytes": 16621,
+      "sha256": "67cc182ce7842ea60e54e85e16615d281b37e02fbdff965356e8954862668d90"
+    },
+    {
+      "name": "extra_business624_argv",
+      "bytes": 13359,
+      "sha256": "a20b1fe26e7207f8264f2f6ed07f26f828acd46a53262e29daaf49f992e5f90a"
+    },
+    {
+      "name": "contacts624_argv",
+      "bytes": 9476,
+      "sha256": "b6aef85726e72158e4512662428278196d9b1951f814ef6f578f2507e7c1919c"
+    }
+  ],
+  "acceptance": {
+    "readonly": "one exact visible field, genuine local-model decision, three fresh observations, zero target input, same-task clean terminal, separate own release",
+    "business": "separate application-specific result and cleanup evidence",
+    "no_global_all_apps_pass_claim": true
+  },
+  "conditional_entry_requirements": [
+    "same-version static entry evidence excluding capture, playback and unrequested connection",
+    "fresh legitimate user10 catalogue and exact app identity",
+    "unchanged original SingleAX owner/selection/runtime/task/input/deadline/release guards",
+    "welcome, terms, permission or login barriers reported without accepting or authenticating",
+    "no order, payment, install, download, recording or media action authorized by this read-only queue"
+  ]
+}
