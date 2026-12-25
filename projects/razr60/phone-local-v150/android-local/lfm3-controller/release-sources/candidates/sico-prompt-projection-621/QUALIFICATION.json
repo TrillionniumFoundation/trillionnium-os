@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.sico-prompt-projection.candidate621-qualification.v1",
+  "passed": true,
+  "source_parent_version": 621,
+  "manifest_retained_for_compile_basis_only": 621,
+  "new_release_version": null,
+  "full_source_build": {
+    "source_files": 1945,
+    "java_sources": 561,
+    "classes": 2517,
+    "classes_identical_to_parent": 2515,
+    "modified_classes": 2,
+    "added_classes": 0,
+    "removed_classes": 0,
+    "complete_jar": {
+      "bytes": 7505033,
+      "sha256": "6c9115823cf14b8e86505800afa545908695a9ea09533718ffaf185f8bbc8bf9"
+    },
+    "production_overlay": false
+  },
+  "actual_fulljar": {
+    "runs": 1,
+    "cases": 16,
+    "checks": 177,
+    "harness_only": true,
+    "production_code_sources": 8,
+    "result": {
+      "relative_path": "tests/RESULT.json",
+      "bytes": 4665,
+      "sha256": "96f63bb7ecfcfb10db1e8069c06b7ae411adfdfeae64105334d1f11f105ef79c"
+    },
+    "synthetic_fixtures": true,
+    "original_raw_output_replayed": false
+  },
+  "retained_parent_qualifications": {
+    "parent_original_result": {
+      "bytes": 9701,
+      "sha256": "7461c58544d8331aca8f3b699581b83c93f69e19f9889029fac0633a098d51d2"
+    },
+    "parent_new_cases": 60,
+    "parent_new_checks": 193,
+    "rerun_here": false,
+    "counted_as_candidate_new_execution": false
+  },
+  "retained_native_members": 74,
+  "native_recompiled": 0,
+  "answer_termination_changed": false,
+  "independent_business_verifier_changed": false,
+  "apk_built": false,
+  "signed": false,
+  "installed": false,
+  "controller_published": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "business_failures_reclassified": false
+}

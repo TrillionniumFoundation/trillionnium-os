@@ -1,0 +1,132 @@
+{
+  "actual_failed_task_replayed": false,
+  "answer_termination_changed": false,
+  "apk_built_by_this_runner": false,
+  "case_names": [
+    "four_field_original_loss_or_exact_candidate_projection",
+    "absent_fields_are_not_synthesized",
+    "each_original_field_is_independently_optional",
+    "null_empty_false_nested_values_preserved",
+    "existing_notes_product_calculator_flight_fields_retained",
+    "finite_actions_grammar_and_authority_unchanged",
+    "copied_values_cannot_add_actions_or_success_authority",
+    "authored_greater_than_answer_remains_terminal_partial",
+    "permitted_completion_still_only_model_report",
+    "click_and_wait_mapping_unchanged",
+    "truncated_or_extra_raw_output_still_refused",
+    "field_markup_is_data_and_private_unlisted_fields_excluded",
+    "owner_and_observation_gates_retained",
+    "prompt_bound_preserves_fields_and_newest_history",
+    "bounded_AX_value_retained_when_irreducible_prompt_fits",
+    "oversized_required_feedback_refused_not_truncated"
+  ],
+  "cases": 16,
+  "checks": 177,
+  "compiler_dependencies": {
+    "android.jar": {
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    "annotations-23.0.0.jar": {
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    "compile-only-window-infos.jar": {
+      "bytes": 1477,
+      "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
+    },
+    "json-20240303.jar": {
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    "kotlin-stdlib-2.1.0.jar": {
+      "bytes": 1690048,
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+    },
+    "ocr-dex-derived-host-only.jar": {
+      "bytes": 9651,
+      "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
+    },
+    "onnxruntime-android-1.21.1.jar": {
+      "bytes": 110888,
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+    },
+    "opencv-dex-derived-host-only.jar": {
+      "bytes": 102121,
+      "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
+    }
+  },
+  "complete_jar": {
+    "bytes": 7505033,
+    "sha256": "6c9115823cf14b8e86505800afa545908695a9ea09533718ffaf185f8bbc8bf9"
+  },
+  "fixture_origin": "synthetic HOST fixture; no original device request or raw model output",
+  "harness_only": true,
+  "independent_goal_verifier_changed": false,
+  "installed": false,
+  "mode": "full-jar",
+  "model_executions": 0,
+  "new_business_pass_claimed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "production_class_count": 2517,
+  "production_code_sources_match_complete_jar": {
+    "org.trillionnium.hepta.local.ActionDecision": true,
+    "org.trillionnium.hepta.local.DecisionGrammar": true,
+    "org.trillionnium.hepta.local.GeneralSicoToolProtocol": true,
+    "org.trillionnium.hepta.local.GeneralSicoToolProtocol$Decoded": true,
+    "org.trillionnium.hepta.local.GeneralSicoToolProtocol$Exchange": true,
+    "org.trillionnium.hepta.local.SicoGuiProtocol": true,
+    "org.trillionnium.hepta.local.TaskAuthorization": true,
+    "org.trillionnium.hepta.mobi048.StrictJson": true
+  },
+  "production_overlay": false,
+  "schema": "hepta.sico-prompt-projection.portable-fulljar.v1",
+  "signed": false,
+  "source_helpers": {
+    "ProjectionFixture.java": {
+      "bytes": 3825,
+      "sha256": "0fdaa59154a06c7cde520c11bc221bef8b56d08f07d9619dffe0926fa56c6b0f"
+    },
+    "SicoPromptProjectionHost.java": {
+      "bytes": 13814,
+      "sha256": "fa2709f0cf6e4efb9a47e7076fcb4da23922b1c055bc2e63b41d21c4df9c47cd"
+    }
+  },
+  "steps": [
+    {
+      "name": "compile-harness",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "full-jar",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2664,
+        "sha256": "18150846b062dc8ee65fd483747d943094e5bf4a114e81e51faada938def843b"
+      }
+    }
+  ],
+  "tools": {
+    "java": {
+      "bytes": 16320,
+      "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
+    },
+    "javac": {
+      "bytes": 16368,
+      "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
+    }
+  }
+}

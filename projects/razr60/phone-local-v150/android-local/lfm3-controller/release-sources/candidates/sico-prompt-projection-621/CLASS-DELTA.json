@@ -1,0 +1,28 @@
+{
+  "added": [],
+  "modified": {
+    "org/trillionnium/hepta/local/GeneralSicoToolProtocol$Exchange.class": {
+      "after": {
+        "bytes": 19737,
+        "sha256": "2de4e04dd01e2ea86c348a74c6dc0f70ee6bd89cbbadc48d2c8364f2f8c39619"
+      },
+      "before": {
+        "bytes": 19621,
+        "sha256": "4fe480a0c20eefbd5b26ec48e3a465a0c88b89fc04996df94b20ddd245784e3b"
+      }
+    },
+    "org/trillionnium/hepta/local/GeneralSicoToolProtocol.class": {
+      "after": {
+        "bytes": 13120,
+        "sha256": "6f19d5db2449d200f6272df97067684ce72214843856a09c2fcdf377e73058ca"
+      },
+      "before": {
+        "bytes": 13120,
+        "sha256": "0b6af61f7671299b3c9c9bb74aab2a2911867b167b396d86448c9045ed29b28e"
+      }
+    }
+  },
+  "removed": [],
+  "total": 2517,
+  "unchanged": 2515
+}

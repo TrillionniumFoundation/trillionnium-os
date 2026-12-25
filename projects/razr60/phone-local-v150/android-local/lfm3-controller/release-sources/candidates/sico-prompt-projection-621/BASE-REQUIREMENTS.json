@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.sico-prompt-projection.public-base-requirements.v1",
+  "required_complete_parent_version": 621,
+  "parent_leaf": {
+    "relative_path": "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java",
+    "bytes": 27437,
+    "sha256": "fd65337e72682eef2ea969c935bf77d3f293d36eb99ec436e5db46991c4b6fc5"
+  },
+  "candidate_leaf": {
+    "relative_path": "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java",
+    "bytes": 27535,
+    "sha256": "3f332998de02c8ab83ea73a8ea35b9a2b16577e1075738230410f7ea5e11216f"
+  },
+  "parent_main": {
+    "relative_path": "src/org/trillionnium/hepta/local/MainActivity.java",
+    "bytes": 216621,
+    "sha256": "9c43e7a4558800f7a3550a3d3643f3bab30281ebbd0567a202e33d595bd054ad",
+    "retained_exactly": true
+  },
+  "parent_complete_jar": {
+    "bytes": 7491440,
+    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
+  },
+  "candidate_complete_jar": {
+    "bytes": 7505033,
+    "sha256": "6c9115823cf14b8e86505800afa545908695a9ea09533718ffaf185f8bbc8bf9"
+  },
+  "directory_identity_fix_retained": {
+    "native_member": "lib/arm64-v8a/libhepta_local_vlm_runner.so",
+    "bytes": 263656,
+    "sha256": "da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a"
+  },
+  "full_tree_contains_private_assets_not_published_here": true,
+  "complete_public_release_capsule": false,
+  "version_code_in_candidate_manifest": 621,
+  "manifest_version_assigned_for_new_release": false,
+  "base_commit": "cd0df077d94c47a255b1cb391e419f14aed3002b",
+  "public_base_source_prefix": "projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/source",
+  "public_base_java_sources": 561,
+  "public_base_jar_reproduced_exactly": true
+}
