@@ -1,30 +1,36 @@
-# Hepta 588 验收状态
+# Hepta 588 历史验收状态
 
-588 完整 owner 构建、限定 HOST 资格、原证书签名、保留数据升级与一次独立公开重建均有真实原件。本版 Notes 保存、离开、重开及精确读回已通过；模型完整 session-close 原件独立核验、其他业务、独立取消及32请求基准仍单列。以下组按原作用域记账，不相加为去重总数；公开收尾没有重跑业务组。
+本节固定公开源码 588 及已实际发生的同版结果，不宣称设备当前仍为 588。完整 owner 构建、限定 HOST 资格、原证书签名、保留数据升级与一次独立公开重建都有原件；本次只补已有手机记录的文档，不重新构建、签名或运行测试。后续安装及业务应另按真实版本记录。
 
 | 范围 | 实际证据与边界 |
 | --- | --- |
 | 完整生产构建 | 1,895 输入 / 550 Java / 2,472 类；完整 JAR 7,334,771 B |
-| Native | 73 件：72 件保留，文本 worker 重编为 1d70128e…；原源码锁40输入全公开 |
-| 原完整 JAR force / UI | 14案37检查 / 7案13检查；HOST证据，不冒手机 force |
-| Calendar | 原22案197检查、新fresh-read30案370检查、reader39案75检查 |
-| 非动作拒绝 | 1案7检查；原动作权限未由错误状态扩展 |
-| Native原资格 | 原12案114检查按准确来源继承；本588公开准备未重跑 |
-| 资格历史失败 | 原calendar首容器失败保留；其中原22案完成，不把整个失败容器写成PASS |
-| 完整class继承 | 2,397件同字节、74修改、1新增；仅同字节部分保留原资格 |
-| 公开重建 | 原八步全部exit0；完整JAR/类/DEX/资源、94共用runtime与owner相同 |
-| 原证书签名 | 七标准命令成功、一次签名；公开unsigned未签未装 |
-| 实际安装 | 从真实586保留数据升级588；原配置/模型/历史/三阶段完整归档保持 |
-| Notes业务 | 一次本地Qwen决策、五个typed子动作、保存离开重开精确核验；主/外屏输入0 |
-| Notes模型收尾 | App摘要exit0/cleanup有效；完整session-close及generation原件独立核验尚pending |
-| Notes资源 | 内层live/recents缺席、broker退出与外层两次连续缺席/释放分别有原件 |
-| 其它验收 | 未宣称全部App、32请求ABBA、独立取消、热/jank/拔USB或主屏人工并发通过 |
+| Native | 73 件：72 件保留，文本 worker 重编为 1d70128e…；原源码锁 40 输入全公开 |
+| 原完整 JAR force / UI | 14 案 37 检查 / 7 案 13 检查；HOST 证据，不冒手机 force |
+| Calendar | 原 22 案 197 检查、新 fresh-read 30 案 370 检查、reader 39 案 75 检查 |
+| 非动作拒绝 | 1 案 7 检查；原动作权限未由错误状态扩展 |
+| Native 原资格 | 原 12 案 114 检查按准确来源继承；本次没有重跑 |
+| 资格历史失败 | 原 calendar 首容器失败保留；其中原 22 案完成，不把整个失败容器写成 PASS |
+| 完整 class 继承 | 2,397 件同字节、74 修改、1 新增；仅同字节部分保留原资格 |
+| 公开重建 | 原八步全部 exit 0；完整 JAR/类/DEX/资源、94 共用 runtime 与 owner 相同 |
+| 原证书签名 | 七标准命令成功、一次签名；公开 unsigned 未签未装 |
+| 实际 588 安装 | 从真实 586 保留数据升级 588；原配置/模型/历史/三阶段完整归档保持 |
+| Qwen Notes | 一次模型决策、五个 typed 子动作；保存、列表重开与精确读回，物理输入 0 |
+| Qwen 模型正常退出 | 后补的 App/native/generation 三原件已完整联结；App Process exit 0、SDK destroy/deinit 0、三次完整空读，TERM/KILL 均 0 |
+| Mini15 Notes | 一次模型决策、五个 typed 子动作；保存与重开读回、Process exit 0、三次 generation 空读及内外层退出通过 |
+| 计算器 | 两次同 worker 模型请求、八个按键动作、588 原任务的可见结果 21,199；业务通过，App 清理摘要有效；原外层 release 与连续两次显示、任务和 helper 缺席已独立核验；完整模型 close/generation 仍单列待补 |
+| 携程 | 表单及 2027-01-20 日期读回、查询接受后遇 AUTH；没有航班票价成功，最终“返回”未尝试；内外层退出有原件 |
+| 32 请求 ABBA | 尚未启动模型请求；HOST 绑定及 Start 前拒绝不计得分，没有赢家 |
+| 独立取消与主屏性能 | 未宣称初始化/生成中取消、热/jank、拔 USB 或主屏人工并发通过 |
+| HOST 清理 | 旧 public587 五组实际删除 2,572 件、293,657,291 逻辑字节；同期可用空间减少 211,468,288 字节，不声称净腾出空间；手机模型未删 |
 
-[HOST原资格](HOST-VALIDATION.json) · [签名](SIGNING588-FACTS.json) · [安装](INSTALLATION588-FACTS.json) · [588 Notes](PHONE588-NOTES-FACTS.json) · [公开重建](PUBLIC-BUILD-COMPARISON.json)
+[HOST 原资格](HOST-VALIDATION.json) · [签名](SIGNING588-FACTS.json) · [安装](INSTALLATION588-FACTS.json) · [Qwen 独立原件](PHONE588-NOTES-FACTS.json) · [同版手机汇总](PHONE588-ACCEPTANCE-FACTS.json) · [清理](HOST-GENERATED-CLEANUP-FACTS.json) · [公开重建](PUBLIC-BUILD-COMPARISON.json)
 
-原安装中的135条返回40是原optional-private缺席合同，stdout/stderr均空；不能说所有Phone命令都exit0。九条关键身份/安装命令成功与完整安装通过单独成立。
+Qwen 的 native session terminal 写在进程退出之前，其自身未观察到退出的字段没有被改写；App 的原 held Process 随后提供独立 exit 0。generation 的空读证明限于已绑定的 SDK generation，不扩大为所有逃逸 session 或当前整机空闲。正常退出样本不证明 force/取消已经执行。
 
-以下旧版本原发布文字完整保留，其中“当前/本版”只指相应历史版本。587实际未安装，不能把588的安装或业务移给587；586 Notes正常退出失败与恢复成功的原事实文件逐字保留。
+原安装中的 135 条返回 40 是原 optional-private 缺席合同，stdout/stderr 均空；不能说所有 Phone 命令都 exit 0。九条关键身份/安装命令成功与完整安装通过单独成立。各 HOST 组沿原作用域记账，不相加为去重总数。
+
+以下旧版本原发布文字完整保留，其中“当前/本版”只指相应历史版本。587 实际未安装，不能把 588 的安装或业务移给 587；586 Notes 正常退出失败与恢复成功的原事实文件逐字保留。
 
 ---
 

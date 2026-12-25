@@ -12,7 +12,7 @@
     "save_leave_reopen_exact_title_body_verified": true,
     "tool_workflow_complete": true
   },
-  "evidence_kind": "One original owner task; original capture and completed release reviewed on HOST.",
+  "evidence_kind": "One historical actual588 owner task; original business/release records and a later fixed independent close export are joined without rerunning the task.",
   "evidence_review": {
     "bytes": 22821,
     "sha256": "c37ed1e3f5e69a8b8b5530dea04a0181a004c0c653e47dd64b0c2e810cf7fb81"
@@ -54,18 +54,55 @@
     "single_sample_not_controlled_benchmark": true
   },
   "model_cleanup": {
-    "SDK_destroy_deinit_independently_verified": false,
+    "SDK_destroy_deinit_independently_verified": true,
     "app_summary_cleanup_known": true,
     "app_summary_equal_task_resource_journal": true,
     "app_summary_exit_code": 0,
     "app_summary_receipt_valid": true,
     "app_summary_same_Process_exit_observed": true,
-    "force_invoked": null,
     "full_session_close_original_in_saved_export": false,
-    "generation_cleanup_original_independently_read": false,
-    "native_session_close_independently_read": false,
+    "full_session_close_original_available_in_later_fixed_export": true,
+    "native_session_close_independently_read": true,
+    "generation_cleanup_original_independently_read": true,
     "referenced_session_close_sha256": "85ee303b066b7b41347135e0a27b4bb1f6420bf1c2d2f9d6fd15a2d9efe0c2b5",
-    "scope": "The actual App reports successful model close; independent full close/generation proof remains pending."
+    "independent_originals": {
+      "app_session": {
+        "bytes": 6423,
+        "sha256": "85ee303b066b7b41347135e0a27b4bb1f6420bf1c2d2f9d6fd15a2d9efe0c2b5"
+      },
+      "native_session": {
+        "bytes": 853,
+        "sha256": "94fae62aac3a2c6bfe51878d00faca50c2599c66d6814999da3ac2933a524209"
+      },
+      "generation_cleanup": {
+        "bytes": 1388,
+        "sha256": "4951fa2799ad804420da934c928c6b6fdc1af6b0bc8f7a1a568c37c56142278d"
+      }
+    },
+    "app_process_exit_observed": true,
+    "app_process_exit_code": 0,
+    "native_self_exit_observed": false,
+    "native_self_exit_field_explanation": "The native terminal receipt is written before process exit; exit0 is separately observed through the retained App Process.",
+    "sdk_destroy_rc": 0,
+    "sdk_deinit_rc": 0,
+    "requests_received": 1,
+    "requests_completed": 1,
+    "cleanup_classification": "normal_close_with_observed_sdk_cleanup",
+    "term_attempts": 0,
+    "force_attempts": 0,
+    "force_invoked": false,
+    "leader_force_present": false,
+    "generation_scan_complete": true,
+    "generation_scans": 3,
+    "generation_empty_readbacks": 3,
+    "generation_remaining_owned_count": 0,
+    "generation_unknown_count": 0,
+    "generation_term_attempts": 0,
+    "generation_kill_attempts": 0,
+    "generation_cleanup_known": true,
+    "group_presence_probe_signal": 0,
+    "escaped_sessions_proven_absent": false,
+    "scope": "Independent originals prove normal cleanup of the pinned original SDK generation. They do not prove all escaped sessions absent, force execution, cancellation, or current device idle."
   },
   "new_model_requests_by_public_preparation": 0,
   "new_phone_operations_by_public_preparation": 0,
@@ -113,7 +150,13 @@
     "request_repeated": false
   },
   "private_note_text_AX_screenshots_account_device_identifiers_published": false,
-  "schema": "hepta.public588.notes-business-facts.v1",
+  "schema": "hepta.public588.notes-business-facts.v2",
   "target_package": "com.philkes.notallyx",
-  "version_code": 588
+  "version_code": 588,
+  "evidence_review_close_followup": {
+    "bytes": 6987,
+    "sha256": "72c1ee5fc9ea88f83fd1959f55f7fa19175f700290c912fefef71d1ec9fa71b0"
+  },
+  "historical_source_version": 588,
+  "current_phone_identity_claimed": false
 }

@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.public588.historical-phone-acceptance-facts.v1",
+  "source_version": 588,
+  "evidence_version": 588,
+  "evidence_is_historical_not_a_current_identity_permit": true,
+  "recorded_apk": {
+    "bytes": 80392356,
+    "sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305"
+  },
+  "qwen_notes": {
+    "fact_file": "PHONE588-NOTES-FACTS.json",
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "normal_close_independently_verified": true,
+    "inner_and_outer_release_verified": true
+  },
+  "mini15_notes": {
+    "profile": "minicpm5-moe15b-q3k-compact-r1",
+    "compute_requested": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_decisions": 1,
+    "accepted_tool_children": 5,
+    "logical_edit_commits": 2,
+    "accepted_virtual_key_events": 4,
+    "physical_input_count": 0,
+    "save_leave_list_reopen_exact_title_body_verified": true,
+    "model_reported_complete": false,
+    "process_exit_observed": true,
+    "process_exit_code": 0,
+    "native_status": "closed",
+    "request_count": 1,
+    "accepted_requests": 1,
+    "generation_three_complete_empty_readbacks_verified": true,
+    "generation_cleanup_independently_verified": true,
+    "term_attempts": 0,
+    "kill_attempts": 0,
+    "inner_resource_absence_verified": true,
+    "outer_release_verified": true,
+    "outer_consecutive_absence_samples": 2,
+    "single_request_timing": {
+      "ttft_ms": 3111,
+      "prompt_ms": 3104.914,
+      "decode_ms": 1854.654,
+      "generated_tokens": 27,
+      "prompt_tokens": 205,
+      "prompt_cache_reused": false
+    },
+    "timing_is_not_a_controlled_ABBA_result": true,
+    "complete_ram_peak_measured": false,
+    "dsp_allocation_measured": false,
+    "hardware_execution_independently_verified": false,
+    "evidence_review": {
+      "bytes": 17793,
+      "sha256": "ff7b05e2ea9f09b8c5a130add32f34543ceb1651d6dfcf9bddfc32133e020f69"
+    },
+    "original_index": {
+      "bytes": 41025,
+      "sha256": "4afcf6ff58eec42e288e4a70cf027577b1fa0bbede332aa974b62fd79145f64d"
+    },
+    "originals": {
+      "aggregate": {
+        "bytes": 6140,
+        "sha256": "891499dba43b4ff6dbf584d89c2a42673f8b9415c35a702b55afdfc93f6a40eb"
+      },
+      "worker_terminal": {
+        "bytes": 4761,
+        "sha256": "a471a487f96e2082a155ef38df1330bbc622448411c5a2e4d9a0a9ebd97b6b19"
+      },
+      "native_terminal": {
+        "bytes": 1199,
+        "sha256": "511da38d68ada9a9b655b3e512f86bca42a39a50c3315feb0b57f111d3e17155"
+      },
+      "generation_cleanup": {
+        "bytes": 1394,
+        "sha256": "13dc0cc063222527ad5fb3b030bbbf21accbe5572aff9c579be8b1dbcb5ac36b"
+      },
+      "app_request": {
+        "bytes": 4115,
+        "sha256": "8f71f08d75682a223bde734ad06c212f19e4b442eb58f071dcfc6aac00158814"
+      },
+      "native_request": {
+        "bytes": 1791,
+        "sha256": "54cd501f73a0107adcf09ad791bb35059662b03d56b7d4b385e92c2adbdf2436"
+      },
+      "outer_release": {
+        "bytes": 6463,
+        "sha256": "28fc099cd8f85d443deb8e31667ecc92b1962a4ac5b05c0071b5991f86462b8d"
+      }
+    }
+  },
+  "calculator": {
+    "model": "Qwen3.5-4B Q4_0",
+    "goal_verified": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "tool_workflow_complete": true,
+    "model_requests_same_worker": 2,
+    "accepted_virtual_key_actions": 8,
+    "visible_verified_result": "21,199",
+    "physical_input_count": 0,
+    "app_summary_model_cleanup_known": true,
+    "app_summary_process_exit_observed": true,
+    "app_summary_process_exit_code": 0,
+    "app_summary_receipt_valid": true,
+    "full_close_original_independently_read": false,
+    "generation_cleanup_original_independently_read": false,
+    "referenced_model_close_sha256": "6568ddf2212159e26ca6dd73029a4d4dbde543cb3b5a3423abe6a112c1560a74",
+    "capture_original": {
+      "bytes": 2911754,
+      "sha256": "7354877b23d160d388697aebf99786d757d75173938c120c07c09cff1eecb5c8"
+    },
+    "outer_release_original_independently_verified": true,
+    "outer_release_scope": "The dedicated original release and quiescence receipts verify two consecutive absences of the owned outer display, task/recents and helper process. This historical588 release is separate from the original business proof and does not independently verify the full model-close/generation originals.",
+    "original_small_review_pin_pending": false,
+    "outer_release_consecutive_absence_samples": 2,
+    "outer_display_task_helper_absence_verified": true,
+    "outer_release_observation_is_cleanup_only": true,
+    "cleanup_only_false_goal_does_not_erase_original_business_pass": true,
+    "evidence_review": {
+      "bytes": 11049,
+      "sha256": "dad70b9e4ef4af059bef189b921d7f3abad0d906762395e25fdad9cf22f4299f"
+    },
+    "outer_release_original": {
+      "bytes": 5255,
+      "sha256": "787635e6c1d218db9251f97035b3859765601e5da8566d38cf362aa15b1b8850"
+    },
+    "outer_quiescence_original": {
+      "bytes": 738,
+      "sha256": "2a3e928c1f920e29a40341bb530eb98ba2abecff4906f64caa92df4098f0ece7"
+    }
+  },
+  "ctrip": {
+    "date": "2027-01-20",
+    "route": {
+      "from": "北京",
+      "to": "上海"
+    },
+    "trip": "单程",
+    "adults": 1,
+    "children": 0,
+    "infants": 0,
+    "cabin": "经济舱",
+    "calendar_year_and_date_read_back": true,
+    "actual_query_accepted": true,
+    "model_rounds": 4,
+    "input_attempts": 4,
+    "terminal_reason": "AUTHENTICATION_REQUIRED",
+    "complete_auth_page_observed": true,
+    "goal_verified": false,
+    "tool_workflow_complete": false,
+    "flight_cards_and_prices_verified": false,
+    "auth_page_return_control_present": true,
+    "return_control_tested_after_query": false,
+    "guest_or_back_input_after_query_recorded": false,
+    "all_possible_guest_paths_exhausted": false,
+    "login_unavoidability_globally_proved": false,
+    "login_or_account_input_attempted": false,
+    "app_summary_model_exit_observed": true,
+    "app_summary_model_exit_code": 0,
+    "full_model_close_originals_independently_read_in_this_review": false,
+    "inner_resource_cleanup_known": true,
+    "outer_release_verified": true,
+    "outer_consecutive_absence_samples": 2,
+    "evidence_review": {
+      "bytes": 11749,
+      "sha256": "69680c1be9368435ae46ed0f4232d967f334ca5941932cb620e2e46006e692f5"
+    },
+    "originals": {
+      "terminal": {
+        "bytes": 94244,
+        "sha256": "5abad451ae9d786b42d848948df6401be7247c9392cc6d0f37b1224ab817ac9b"
+      },
+      "journal": {
+        "bytes": 12887,
+        "sha256": "376ae0130600d94169102589142eb04ef9d313ad3e1d7b74b2af48866b9f76e4"
+      },
+      "resource": {
+        "bytes": 6181,
+        "sha256": "61e598b2cfbe9ca77672aa236a9559691e5d8bb87c860de981e3d79c8a702994"
+      },
+      "outer_release": {
+        "bytes": 5440,
+        "sha256": "adf538ab08a00789fd67996e9d7af3296b9de15a3ccef8bc19edbdecec666608"
+      },
+      "outer_quiescence": {
+        "bytes": 738,
+        "sha256": "67e6818aae89f76ce9342f681f462951768d824852edb8169ab13160b1420a11"
+      }
+    },
+    "interpretation": "This actual query was accepted and then stopped at an authentication page. No flight-result success or universal guest-route failure is claimed."
+  },
+  "benchmark": {
+    "planned_requests": 32,
+    "planned_batches": 4,
+    "order": "ABBA",
+    "model_request_execution_started": false,
+    "completed_requests": 0,
+    "score": null,
+    "winner": null,
+    "host_input_binding_is_not_a_model_request": true,
+    "pre_start_refusals_preserved": true
+  },
+  "limitations": {
+    "all_apps_passed": false,
+    "all_core_business_passed": false,
+    "current_device_idle_proven": false,
+    "current_phone_identity_claimed": false,
+    "independent_cancel_acceptance": false,
+    "normal_exit_proves_force": false,
+    "thermal_tested": false,
+    "unplugged_tested": false,
+    "main_screen_jank_tested": false,
+    "main_screen_manual_concurrency_tested": false,
+    "hardware_execution_independently_attributed": false
+  },
+  "public_projection": {
+    "new_phone_operations": 0,
+    "new_model_requests": 0,
+    "tests_rerun": 0,
+    "private_note_text_AX_screenshots_account_device_identifiers_published": false
+  }
+}
