@@ -1,6 +1,6 @@
-# Hepta 618 user guide
+# Hepta 623 user guide
 
-Release 618 completed a normal, data-preserving upgrade and has a published controller, supervisor and separate Web entry. Installation retained Qwen3.5 4B / NPU / 8192 context / four threads, plus both previously imported Sico files. Later tasks must use the configuration actually saved in the ordinary UI. [Versioned phone results](PHONE-RESULTS.md)
+Release 623 completed a normal, data-preserving upgrade from actual 621 and has a published controller, supervisor and separate Web entry. Installation retained Qwen3.5 4B / NPU / 8192 context / four threads and both Sico files. A subsequent ordinary UI save selected LFM3 / NPU / 8192 / four threads. That configuration completed the first verified 623 Calculator task through ordinary Main on an owned virtual display. Later tasks use the configuration actually saved in the UI. [Versioned phone results](PHONE-RESULTS.md)
 
 ## Start an application task
 
@@ -11,7 +11,7 @@ Release 618 completed a normal, data-preserving upgrade and has a published cont
 5. Enter one concrete goal, choose an offered time limit and tap **“开始任务”** once.
 6. Read the business result and cleanup status separately. Resolve the actual permission, account or data prompt; use the displayed recovery path if owned resources remain.
 
-A Qwen text-tool task without an app name completed a real model-routing Notes case on 609. Visual tasks require a manually selected app or an explicit app name at the start of the instruction. Deterministic matching of that name is not model-routing inference. The automatic-selection correction from 615 and Start handoff records from 616 are retained in 618.
+A Qwen text-tool task without an app name completed a real model-routing Notes case on 609. Visual tasks require a manually selected app or an explicit app name at the start of the instruction. Deterministic matching of that name is not model-routing inference. The earlier automatic-selection correction and Start handoff records are retained together with release 621 early owner binding.
 
 Inference, the action loop and the privileged broker run on the phone. Ordinary use does not require the HOST create/review/release commands used for acceptance. Physical USB disconnection, lock-screen continuation and reboot continuation remain separate device checks.
 
@@ -19,9 +19,9 @@ Inference, the action loop and the privileged broker run on the phone. Ordinary 
 
 Tap **“选择本地模型”**. The menu shows the current configuration and models with available files; **“高级：未导入模型…”** explains other candidates and missing files. Selection and Save recheck availability, and Save performs the original full verification. Read the main card after saving.
 
-Qwen and LFM3 text profiles have their fixed 8192-context/four-thread configuration. Sico-GUI 4B needs both its model and projector. The fixed receive route exposes them separately in **“导入已传入模型”**; import both through the ordinary dialog, then choose and save the model. Both ordinary imports were completed on 612, and the 618 installation verified preservation of both files. Those facts do not establish a new Sico business pass.
+Qwen and LFM3 text profiles have their fixed 8192-context/four-thread configuration. Sico-GUI 4B needs both its model and projector. The fixed receive route exposes them separately in **“导入已传入模型”**; import both through the ordinary dialog, then choose and save the model. Both ordinary imports were completed on 612; the actual 623 upgrade independently verified preservation of both files. Those facts do not establish a new Sico business pass.
 
-Installation retained Qwen. A later ordinary UI save selected Sico-GUI 4B / NPU / tools / 8192 / four threads for an actual two-round Calculator task. It cleared the app and then returned text without entering the expression, so the business failed. Later configuration must still be read from its actual saved state. Historical MiniCPM5 success does not prove that its retired 29-file package is currently present. MiniCPM5 and MiniCPM-V4.7 are distinct models. [Model evidence](MODELS.zh.md)
+Historically, release 618 used a later ordinary UI save of Sico-GUI 4B / NPU / tools / 8192 / four threads for a two-round Calculator task. It cleared the app and returned text without entering the expression, so that business failed. Release 623 preserves four original completion/rejection fields in the Sico prompt; this HOST-verified correction is not a new Sico phone pass. Read the saved configuration for each new task. Historical MiniCPM5 success does not prove that its retired 29-file package is currently present. MiniCPM5 and MiniCPM-V4.7 are distinct models. [Model evidence](MODELS.zh.md)
 
 ## Concrete goals and different entry points
 
@@ -38,6 +38,8 @@ A normal Sico visual task works through successive observations and constrained 
 | Dedicated Contacts read | The existing Contacts-specific route, bound to the actual target user and app. |
 | Single-field page read | One visible field verified through fresh observations with zero target input; not an entire business task. |
 | Web helper | A separate selection, ownership and cleanup route. It does not silently replace a native app. |
+
+The native Ctrip permission flow still requires the dedicated BackgroundControl entry on an owned virtual display. The ordinary Main virtual-display role is not yet supported for that path; its successful Calculator case does not establish Ctrip support. The 623 permission-read correction applies later in the supported preparation path.
 
 Welcome/privacy/login pages, blank pages and calendar price hints are not complete business results. Work-profile accounts are separate from personal-profile accounts. Target apps may still need network access.
 

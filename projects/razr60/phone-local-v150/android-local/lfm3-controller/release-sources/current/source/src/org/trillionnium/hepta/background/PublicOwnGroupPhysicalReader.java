@@ -70,22 +70,29 @@ final class PublicOwnGroupPhysicalReader {
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
+        return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
+                controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,false,activity,deadline);
+    }
+    static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            boolean taskInfoRetryAllowed,boolean permissionPairReadRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         final long originalDeadline=deadline.getAsLong();
         final LongSupplier bounded=()->Math.min(originalDeadline,deadline.getAsLong());
         if(owned==null){
-            if(permissionExitRetryAllowed||taskInfoRetryAllowed)throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
+            if(permissionExitRetryAllowed||taskInfoRetryAllowed||permissionPairReadRetryAllowed)throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
             return readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                    ownedDisplay,ownedName,controller,null,false,false,activity,bounded);
+                    ownedDisplay,ownedName,controller,null,false,false,false,activity,bounded);
         }
         return owned.readPublicInitializationWithChainRetry(target,ownedDisplay,
                 ()->readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                        ownedDisplay,ownedName,controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,activity,bounded),originalDeadline,
-                permissionExitRetryAllowed,taskInfoRetryAllowed);
+                        ownedDisplay,ownedName,controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,permissionPairReadRetryAllowed,
+                        activity,bounded),originalDeadline,permissionExitRetryAllowed,taskInfoRetryAllowed,permissionPairReadRetryAllowed);
     }
     private static InitializationRead readInitializationOnce(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
-            boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
+            boolean taskInfoRetryAllowed,boolean permissionPairReadRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||framework==null||scope==null||target==null
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)||ownedDisplay<=1)
             throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
@@ -138,7 +145,7 @@ final class PublicOwnGroupPhysicalReader {
         }catch(PublicOwnGroupPhysicalFence.PhysicalFocusReadChanged changed){focusDeferred=changed;}
         catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){deferred=changed;}
         catch(ProfilePermissionTransient.ReadChanged changed){
-            if(!permissionExitRetryAllowed)throw changed;
+            if(!permissionExitRetryAllowed&&!permissionPairReadRetryAllowed)throw changed;
             permissionDeferred=changed;
         }catch(ProfilePermissionTransient.RetainedLeafCookieReadChanged changed){
             if(!permissionExitRetryAllowed)throw changed;

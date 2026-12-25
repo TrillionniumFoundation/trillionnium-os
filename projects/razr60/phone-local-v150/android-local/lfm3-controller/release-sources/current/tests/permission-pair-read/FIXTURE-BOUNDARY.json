@@ -1,0 +1,9 @@
+{
+  "android_ports_are_authored": true,
+  "original_phone_pair_included": false,
+  "original_phone_request_owner_logs_included": false,
+  "production_overlay": false,
+  "remaining_26_cases": "same code as qualified full-JAR harness",
+  "scalar_pair_case": "authored permission transition using retained Rig objects and synthetic task IDs 200/300/display7",
+  "schema": "hepta.permission-pair.portable-fixture-boundary.v1"
+}

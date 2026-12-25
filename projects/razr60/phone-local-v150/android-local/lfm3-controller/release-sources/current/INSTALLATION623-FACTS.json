@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.public623.actual-installation-facts.v1",
+  "version_code": 623,
+  "version_name": "0.623.0-local-bg-litert",
+  "actual_predecessor_version": 621,
+  "source_parent_version": 621,
+  "recorded_build_time_installed_predecessor_version": 621,
+  "source_parent_was_installed_at_build": true,
+  "signed_apk": {
+    "bytes": 80511223,
+    "sha256": "3c87a830a4879a154db5fc524b5020a083de8694b74cd08954ebfbdaefd4de81"
+  },
+  "original_installation_result": {
+    "bytes": 52632525,
+    "sha256": "d659e18dbe3b2950d911dafbb368f72b9012c13f725196a3e8f5ce7923e066ea"
+  },
+  "passed": true,
+  "installed": true,
+  "model_ready": true,
+  "runtime_preserved": true,
+  "first_attempt": {
+    "installed": false,
+    "reason": "nonphysical display exists",
+    "install_command_issued": false,
+    "private_writes": 0,
+    "original_result": {
+      "bytes": 299266,
+      "sha256": "6d19292e2664a25345dff52a3803b63e57020e0e1394a9ec6d8daccba40a6d9f"
+    },
+    "original_unchanged": true
+  },
+  "runtime_at_installation": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "original_bytes": 140,
+    "original_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+  },
+  "subsequent_ordinary_ui_configuration": {
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "normal_owned_release_verified": true,
+    "not_an_installation_time_value": true,
+    "not_a_continuously_current_claim": true
+  },
+  "archive": {
+    "roots": 7,
+    "files": 39026,
+    "directories": 4469,
+    "before_preinstall_after_equal": true,
+    "original_predecessor_files": 38949,
+    "original_predecessor_directories": 4464
+  },
+  "native": {
+    "members": 74,
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "supported_runtime_contracts": 7,
+  "optional_sico_pair_present_and_preserved": true,
+  "installation_business_inputs": 0,
+  "installation_physical_screen_inputs": 0,
+  "no_global_idle_reservation_claimed": true,
+  "public_unsigned_apk_installed": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

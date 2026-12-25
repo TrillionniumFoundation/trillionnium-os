@@ -639,7 +639,8 @@ public final class BackgroundDisplayBroker {
                 if(config.publicOwnGroupScope!=null)
                     acceptPermissionPreparationRead(publicPermissionPhysicalFence(r,initializationPhysicalRetryAllowed,
                             initializationReadRetryAllowed&&"APP_READY".equals(profilePreparationState)
-                            &&config.profileTarget instanceof ProfileTarget&&"ctrip.android.view".equals(config.profileTarget.packageName)));
+                            &&config.profileTarget instanceof ProfileTarget&&"ctrip.android.view".equals(config.profileTarget.packageName),
+                            generalPermissionPairResampleAllowed(r,dispatched)));
                 else requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,initializationReadRetryAllowed));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_REFRESH);
                 refreshProfileTaskEvidence();
@@ -1049,6 +1050,12 @@ public final class BackgroundDisplayBroker {
     }
     private PublicOwnGroupPhysicalReader.InitializationRead publicPermissionPhysicalFence(BrokerProtocol.Request r,
             boolean permissionExitRetryAllowed,boolean taskInfoRetryAllowed)throws Exception{
+        return publicPermissionPhysicalFence(r,permissionExitRetryAllowed,taskInfoRetryAllowed,false);
+    }
+    private PublicOwnGroupPhysicalReader.InitializationRead publicPermissionPhysicalFence(BrokerProtocol.Request r,
+            boolean permissionExitRetryAllowed,boolean taskInfoRetryAllowed,boolean permissionPairReadRetryAllowed)throws Exception{
+        if(permissionPairReadRetryAllowed&&!generalPermissionPairResampleAllowed(r,false))
+            throw new IOException("GENERAL_PERMISSION_PAIR_READ_SCOPE_INVALID");
         if(taskInfoRetryAllowed&&!(permissionExitRetryAllowed&&r!=null&&"prepare_state".equals(r.operation)
                 &&config.profileTarget instanceof ProfileTarget&&"ctrip.android.view".equals(config.profileTarget.packageName)
                 &&profilePreparing&&"APP_READY".equals(profilePreparationState)&&!profilePermissionWindowRequested
@@ -1057,8 +1064,28 @@ public final class BackgroundDisplayBroker {
         guard(r,true);if(permissionControllerUi!=null)permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
         PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
                 publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
-                permissionExitRetryAllowed,taskInfoRetryAllowed,profileReadback.activity,()->Math.min(r.deadline,expires));
+                permissionExitRetryAllowed,taskInfoRetryAllowed,permissionPairReadRetryAllowed,
+                profileReadback.activity,()->Math.min(r.deadline,expires));
         guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value;
+    }
+    /** This call is after the original General Sequence authentication in perform.
+     * A historical permission_window request is a read, not input authority.
+     * Only this no-effect prepare_state may opt into the typed pair replacement;
+     * the older history/cookie/task-info gates retain their own booleans. */
+    private boolean generalPermissionPairResampleAllowed(BrokerProtocol.Request r,boolean dispatched){
+        boolean runtimeHandoff=r!=null&&r==activeProfileRequest&&config.generalAppLease
+                &&generalPermissionSequence!=null&&r.generalPermission!=null&&r.generalPermission.runtimeHandoff;
+        boolean ctrip=config.profileTarget instanceof ProfileTarget&&config.profileTarget.profile.userId==10
+                &&"ctrip.android.view".equals(config.profileTarget.packageName);
+        return initializationGeneralPermissionPairResampleAllowed(r==null?null:r.operation,
+                config.publicOwnGroupScope!=null,runtimeHandoff,ctrip,profilePreparationState,profilePreparing,
+                dispatched,profileRequestDispatched,effectInFlight);
+    }
+    static boolean initializationGeneralPermissionPairResampleAllowed(String operation,boolean publicScope,
+            boolean authenticatedRuntimeHandoff,boolean ctripTarget,String sampledState,boolean preparing,
+            boolean dispatched,boolean requestDispatched,boolean effectInFlight){
+        return publicScope&&authenticatedRuntimeHandoff&&ctripTarget&&"prepare_state".equals(operation)
+                &&"APP_READY".equals(sampledState)&&preparing&&!dispatched&&!requestDispatched&&!effectInFlight;
     }
     private void acceptPermissionPreparationRead(PublicOwnGroupPhysicalReader.InitializationRead value)throws Exception{
         requirePermissionPhysicalUnchanged(value.physicalAudit);

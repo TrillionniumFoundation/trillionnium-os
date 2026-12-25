@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.public623.actual-controller-publication-facts.v1",
+  "version_code": 623,
+  "actual_installation_bound": true,
+  "published": true,
+  "sources": 30,
+  "runtime_dependencies": 23,
+  "ordinary_loaders": 19,
+  "bound_mini_validated": true,
+  "additional_web_loader_validated": true,
+  "supervisor_validation_passed": true,
+  "phone_operations_during_publication": 0,
+  "phone_business_passes_inferred": 0,
+  "mini_operational_predecessor_version": 621,
+  "mini_historical_fixed_artifact_domain_version": 618,
+  "original_publish_result": {
+    "bytes": 2971,
+    "sha256": "0783deaebcce394eb5037462421d5c96992e44e8770358926d1d9a2932ae9e15"
+  },
+  "original_factory_result": {
+    "bytes": 1578,
+    "sha256": "89b7860418e44d0bb550805478ff856e52f783e806cdeb58180790d32b1a2c53"
+  },
+  "original_install_join": {
+    "bytes": 145731,
+    "sha256": "46c1c9f74fad6e72b785228828bef589a116d9c1366dafdbadb6602f998b2ada"
+  },
+  "original_binding": {
+    "bytes": 205750,
+    "sha256": "f5101aef1a757ce81be6f0ee9b2faa8e558ef57b26bf17fadea9feb91945fa99"
+  },
+  "original_freeze": {
+    "bytes": 8782,
+    "sha256": "b23869a60e2db556d45a73b41bfb39d8a9d6be4216b41b9a1f63e0c53c1bd72a"
+  },
+  "original_driver": {
+    "bytes": 336611,
+    "sha256": "30eab7c487555175c8fb5ff05e8529fa5e103868675e34e685ba5a7c89554b94"
+  },
+  "original_loader_result": {
+    "bytes": 10270,
+    "sha256": "8d2d7d45d0b78aef8355da77b18d79bfa41d1219c1e828a3ca4085c8e3202867"
+  },
+  "current_foreign_scope_absence_inferred": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

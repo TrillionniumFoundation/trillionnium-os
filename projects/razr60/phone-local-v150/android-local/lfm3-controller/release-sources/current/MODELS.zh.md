@@ -1,23 +1,38 @@
-# 本地模型：618配置、实际结果与比较口径
+# 本地模型：623配置、实际结果与比较口径
 
 ## 当前可确认的状态
 
-618 已完成正常升级，安装时保留 **Qwen3.5 4B Q4_0 / NPU /8192上下文 /4线程**，两个Sico固定文件也通过完整SHA、大小和stat保留检查。之后实际用哪个模型，应查看普通界面保存后的配置，不能从安装截图推定永远不变。[安装事实](INSTALLATION618-FACTS.json)
+623已从实际621完成正常升级，安装时保留Qwen3.5 4B Q4_0 / NPU /8192 /4和两个完整Sico文件。随后普通界面保存LFM3 / NPU /8192 /4，并完成一项普通Main虚拟屏Calculator业务。配置随普通界面保存而变化，不把安装时模型写成永久当前模型。[安装事实](INSTALLATION623-FACTS.json) · [623案例](PHONE-CALCULATOR623-LFM3-FACTS.json)
 
-本检查点已有一次618 Sico计算器业务执行：两轮连续调用，实际仅清除，随后返回算术文本，业务FAIL；模型和内外资源正常退出。尚无本版业务通过。Qwen、LFM3、Gemma和MiniCPM的历史成功保留原版本；615的Sico Calculator失败也保留。618修复驻留VLM目录身份比较，HOST回归与正常安装不能替代连续手机任务。[手机结果](PHONE-RESULTS.md) · [本版资格](VALIDATION.md)
+一项计算器通过不等于所有模型或应用已通过。同版LFM3携程因未批准的本地确认超时而未完成；620 LFM3的Calculator/Notally保留620标签，615、618的Sico失败不改判。623保留目录修复，并补齐Sico提示的四个原完成/拒绝字段；HOST完整JAR检查不能证明新视觉业务已经改善。[手机结果](PHONE-RESULTS.md) · [本版资格](VALIDATION.md)
 
 | 模型/路线 | 已有实际证据 | 当前解读 |
 | --- | --- | --- |
-| Qwen3.5 4B Q4_0，NPU/HTP0 | 605自动路由Notes、明确App Calculator；609无App名自动路由Notes；600取消和独立新请求 | 618安装时保留；后来本次Sico业务使用普通界面新配置，历史业务不是618新通过 |
-| LFM3-1.7B QAD Q4_0，NPU/HTP0 | 547、605明确App的完整Notes等原案例 | 短提案有真实较快样本；不推出所有任务胜率或新版本全覆盖 |
-| Sico-GUI 4B，配置NPU/tools | 612普通双文件导入；615首轮native已证语言HTP0＋视觉GPUOpenCL，次请求前失败；618两轮连续调用 | 618普通UI保存后实际运行，仅清除→文本结束，业务FAIL但模型退出0/清理正常；本版独立native性能待补采 |
-| LFM3-VL tools | 普通界面配置和原文件/运行合同 | 已保存设置不等于完成视觉App业务；不借用文本LFM3的成功 |
-| Gemma4 E2B IT / LiteRT GPU | 521、523、547笔记业务原件 | 固定旧版本GPU样本；不宣称当前文件就绪或全GPU硬件计数 |
-| MiniCPM5 15B-A2.5B | 558、582完整Notes；589固定请求比较 | 旧29文件包已退役，不能再写“当前保留可切换” |
-| MiniCPM-V4.7 35B-A3B | 515原生生成和正常worker退出，部分Android业务另失败 | Mini4.7不是Mini5；原生通过不等于完整App业务 |
-| 更大的Qwen4/MoE研究包 | 历史HOST资产、作者部署研究 | 没有由这些材料新增本机推理或业务通过 |
+| Qwen3.5 4B Q4_0，NPU/HTP0 | 605自动路由Notes、明确App Calculator；609无App名自动路由Notes；600取消/新请求 | 623安装时保留，随后普通UI保存LFM3；历史Qwen案例不计本版新通过 |
+| LFM3-1.7B QAD Q4_0，NPU/HTP0 | 605明确App Notes；620 Calculator/Notally；623普通Main Calculator | 623一项完整计算器通过；另一次携程未完成，不外推全部App或Main携程 |
+| Sico-GUI 4B，配置NPU/tools | 612普通双文件导入；615首轮成功后worker失败；618连续两轮正常close但业务失败 | 623保留双文件，提示字段修复不改权限或PASS标准；新623视觉业务尚待独立原件 |
+| LFM3-VL tools | 普通UI配置、原文件及运行合同 | 不借用文本LFM3成功，设置完成不等于视觉App业务通过 |
+| Gemma4 E2B IT / LiteRT GPU | 521、523、547笔记业务 | 固定旧版本样本，不宣称当前文件齐备或独立GPU硬件计数 |
+| MiniCPM5 15B-A2.5B | 558、582完整Notes；589固定请求比较 | 旧29文件包已退役，不称当前保留可切换 |
+| MiniCPM-V4.7 35B-A3B | 515原生生成和正常worker退出，部分Android业务另失败 | 与Mini5区分；原生通过不等于完整App业务 |
+| 更大Qwen4/MoE研究包 | 历史HOST资产与作者部署研究 | 没有由这些材料新增本机推理或业务通过 |
 
 菜单只列经过本机可用性检查的选项，高级候选与缺失原因另列；点选和保存会重新校验文件。Sico模型与projector两项均须就绪。历史固定资产大小见[旧版证据清单](MODEL-EVIDENCE.public.json)，它不是当前存量、RAM峰值或已回收空间。
+
+## 620两项LFM3完整业务与623独立案例
+
+620 Calculator和Notally均有独立业务、工具和清理证明。原请求指标如下；两种不同短提案各一个cold样本，不是跨模型排名。
+
+| 实际620请求 | prompt / generated | SDK TTFT | decode | App / native请求 |
+| --- | --- | --- | --- | --- |
+| Calculator |835 /96|754.270ms|37.0385 tokens/s|7.419s /7.386790s |
+| Notally |215 /49|198.828ms|42.2020 tokens/s|5.414s /5.392914s |
+
+两次首次worker的hash/create准备包含在App/native区间。SDK TTFT只描述引擎生成段，不是点击开始后的端到端首响应。HTP0、无自动CPU fallback是软件记录，没有独立逐算子硬件trace；原native通过App receipt嵌入读取，不冒称另外采了末次worker退出文件。[620脱敏指标](PHONE-MODEL620-LFM3-FACTS.json)
+
+623普通Main Calculator另有一项业务通过：1提案、10真实按键，独立proof统计8个表达式键，clear/equals分别证明，当前结果437且未直接输入结果。本页不填尚未完整读回的623请求性能数字。同版LFM3原生携程未完成；本地确认未批准后超时，goal仍false，内外清理正常。Main携程角色限制另行保留。[623业务事实](PHONE-CALCULATOR623-LFM3-FACTS.json) · [携程结果](PHONE-FLIGHT623-LFM3-FACTS.json)
+
+推理层的production_agent_ready、phone_actions_supported_by_engine和native_action_authorized为false，描述该层不直接授予手机工具权限。完整业务由General层独立绑定owner、模型收据、工具、目标读回与清理；既不修改这些false，也不拿它们代替业务授权或验收。
 
 ## 已完成的605、609请求样本
 
@@ -36,7 +51,7 @@
 
 原指标：[605 LFM3](PHONE-MODEL-NOTES605-LFM3.json) · [605 Qwen Notes](PHONE-MODEL-NOTES605-QWEN-AUTO.json) · [605 Qwen Calculator](PHONE-MODEL-CALCULATOR605-QWEN.json) · [609 Qwen Notes](PHONE-MODEL-NOTES609-QWEN-AUTO.json)。
 
-## 618 Sico本次连续调用的边界
+## 618 Sico历史连续调用的边界
 
 本次有两轮实际模型回复，但第一轮只清除，第二轮便返回文本结束，独立核验仍显示按键数0、完整算式未观察到、等号未接受。原任务与资源报告模型退出0、有效退出回执，目标和外层均正常清理；这与615旧worker退出78是不同结果。暂不填入未采集的618 TTFT、token/s、内存或独立native timing。[618案例事实](PHONE-CALCULATOR618-SICO-FACTS.json)
 

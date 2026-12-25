@@ -1,6 +1,6 @@
 # 手机内执行链与能力边界
 
-本说明对应已完整构建、通过 HOST 资格并签名的 584 源码。584 直接保留实际 582 的 17 份业务增强及全部 73 个原生成员；本材料最新已核手机记录仍为 582，584 安装和业务待原件。源码存在、HOST 合同成立、安装和手机业务通过分别记录。
+本说明对应623完整源码与实际发布。623继承完整621、74个native成员和此前VLM目录身份修复，增加Sico提示四字段投影与携程准备阶段的窄范围权限双读处理。构建、HOST资格、正常安装和手机业务分别记录；已核普通Main虚拟屏LFM3计算器通过，另一次BackgroundControl携程未完成。[版本结果](PHONE-RESULTS.md)
 
 ## 正常手机任务如何完成
 
@@ -26,7 +26,11 @@ App owner/agent 层另行绑定原指令、当前目标、模型收据、子动�
 
 GeneralAppSession、GeneralAppTarget、GeneralAppNoteFields、ProductSearchWorkflow、CtripFlightFields、GeneralAppPageReadResult、ContactsModelReadSession 等源文件分别实现这些门。登录页、欢迎页、Canvas、密码节点、安全窗口、缺失 AX、首次设置或无法确定窗口归属，可能阻挡具体路径；一次未测或一次页面阻挡不等于该 App 永久不支持。
 
-53 个业务包加 8 个辅助包只是现有目录与范围。目录候选≠现场可启动≠模型只读通过≠业务通过。详细逐包证据见 APP-COVERAGE，避免枚举数量替代验收数量。
+业务包和辅助包目录只是候选范围。目录候选、现场可启动、模型只读通过与完整业务通过是不同结论。详细逐包证据见 APP-COVERAGE，避免枚举数量替代验收数量。
+
+## 普通Main与携程权限角色
+
+623普通Main虚拟屏计算器已通过，但原生携程识别出的航班目标先进入权限owner locator。这个虚拟屏分支仍要求BackgroundControlActivity；后续ReadChanged修复不扩展MainActivity角色。物理Main分支不能代替自有Main虚拟屏支持的证明。当前原生携程验收使用正式BackgroundControl入口。
 
 ## 用户主屏与后台归属
 
@@ -36,7 +40,7 @@ GeneralAppSession、GeneralAppTarget、GeneralAppNoteFields、ProductSearchWorkf
 
 ## 数据与维护
 
-当前 Qwen 用文本与 AX，未准入视觉 projector；Sico-GUI、GUI-Owl 等 profile 已有代码和协议，不等于它们已通过手机业务。两份新增原生维护助手仅被动打包，不自动授予退休、删除或清理 authority。
+文本Qwen与LFM3任务使用文本/AX合同，Sico与LFM3-VL使用各自视觉配置和双文件门。菜单、文件、设置和原生生成成立不等于某模型的完整手机业务通过。原生维护助手被动打包，不自动授予退休、删除或清理authority。
 
 业务成功、正常停止、当前资源 absence、失败后恢复和管理员维护是不同结果。不能删 marker、新造 noWorker、重用已过期 grant 或修改旧终态来制造成功。公开仓库不含 Phone 私有原文、凭据或模型权重。
 

@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.public.host-retirement-19groups.v1",
+  "completed": true,
+  "phone_operations": 0,
+  "exact_groups": 19,
+  "removed_files": 17519,
+  "conflicts": 0,
+  "logical_bytes": 646448948,
+  "observed_df_net_free_increase_bytes": 211955712,
+  "df_delta_is_not_exclusive_file_attribution": true,
+  "scope": "old owned 609/612/614 generated classes, DEX and unaligned APK intermediates only",
+  "retained": {
+    "complete_jar_apk_count": 13,
+    "additional_unsigned_apk_count": 3,
+    "all_source": true,
+    "all_native": true,
+    "toolchains": true,
+    "qualification_originals": true,
+    "adverse_results": true
+  },
+  "historical69_9_6_groups_recounted": false,
+  "original_result": {
+    "bytes": 1420,
+    "sha256": "b77b80daaa989360377b880b2e79dfbee3a91f7e2806df417e5e2516c01a40ce"
+  },
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

@@ -1,57 +1,62 @@
-# Release 621 validation and evidence scope
+# Release 623 validation and evidence scope
 
-621 is a complete production build based on actual release 618. It retains the VLM directory fix and both native worker artifacts, adds the qualified early owner-binding flow, and carries the full release 620 diagnostic presentation. The formal build, qualification and signature have passed. This publication has not yet received a release 621 installation or phone-business receipt. [Current checkpoint](STATUS.json)
+623 was built from complete qualified 621, signed with the existing certificate, normally installed over the actual 621 package and published with its controller and supervisor. The first completed 623 business case is an LFM3 Calculator task through ordinary Main on an owned virtual display. Other applications require their own results. [Status](STATUS.json) · [Phone results](PHONE-RESULTS.md)
 
-## Complete source and payload comparison
+## Complete source and artifact comparison
 
-The private production source contains 1,945 files and 561 Java sources. The public projection contains 807 text files and all 561 production Java sources. Relative to 618, eight Java files change, three Java files are added, and the Manifest version changes. There are no source removals. The complete application JAR contains 2,517 classes: 82 modified, 15 added and 2,420 unchanged against 618, with no removals.
+The production source contains 1,945 files and 561 Java files. The public projection contains 807 text files and every production Java file. The only changes from complete 621 are Manifest, GeneralSicoToolProtocol, BackgroundDisplayBroker, ProfileOwnedTask and PublicOwnGroupPhysicalReader. No production file is added or removed.
 
-Independent public and production builds produce the identical 7,491,440-byte application JAR. Application and dependency DEX, Manifest, resources and all 74 native members match. Public identity and a synthetic corpus intentionally differ; three private qualification assets are excluded. The public APK has no INTERNET permission and remains unsigned and uninstalled. [Exact public comparison](PUBLIC-BUILD-COMPARISON621.json)
+The complete JAR contains 2,517 classes: 2,490 unchanged and 27 changed, with no additions or removals. The changed families contain 23 Broker classes, one ProfileOwnedTask class, one physical-reader class and two Sico classes. All 74 native members remain byte-identical to 621.
 
-## Tests actually executed on the complete 621 JAR
+The independent public build reproduces the complete production JAR, both DEX payloads, Manifest, resources and native members. Public identity and synthetic corpus intentionally differ; three private qualification assets are excluded. [Source projection](SOURCE-PROJECTION623.json) · [Exact payload comparison](PUBLIC-BUILD-COMPARISON623.json)
 
-| Suite | Cases / checks | Evidence boundary |
+## New execution on the complete production 623 JAR
+
+| Suite | Cases / checks | Scope |
 | --- | --- | --- |
-| Automatic Main selection and binding | 35 / 97 | Original compiled harness, complete 621 production JAR, asserted production CodeSource. |
-| Prefill diagnostic presentation | 25 / 96 | Original compiled release 620 harness, complete 621 JAR, four production CodeSources. Presentation only. |
-| Total new execution | 60 / 193 | No baseline rerun, harness recompile, production overlay, Phone operation or model execution. |
+| Sico prompt projection | 16 / 177 | Four original fields survive with their structures and values; prior Calculator, Notes and Flight fields remain; actions, answer termination and independent completion rules stay unchanged. |
+| Permission-pair preparation | 27 / 73 | The bound preparation branch and its original deadline/identity/one-resample limits, including meaningful rejection cases. |
+| Original legacy permission harness | 7 / 13 | Original compiled harness rerun against complete 623. |
+| Original owner-preselection core | 102 / 311 | Original compiled harness rerun against complete 623. |
+| Original preselection transport | 254 / 419 | Original compiled harness rerun against complete 623. |
+| Total | **406 / 993** | Actual complete-JAR execution; no production overlay or Phone operation. |
 
-## Explicitly inherited original qualifications
+The three preselection groups were necessary because the shared Broker family changed. Their original source/class inputs were retained, rather than substituting a production overlay. One legacy harness retains its historical label; the wrapper records the real full-JAR classpath and CodeSources without rewriting that original label. [Sanitized formal qualification](FULL-JAR-QUALIFICATION623.json)
 
-| Original domain | Cases / checks | Inheritance condition |
-| --- | --- | --- |
-| Early binding core | 102 / 311 | Complete tested release 619 production families are byte-identical. |
-| Legacy permission contract | 7 / 13 | Complete tested release 619 families are byte-identical; old reader remains separate. |
-| Preselection transport and cancellation | 254 / 419 | Complete tested release 619 families are byte-identical. |
-| Web producer | 71 / 244 | Complete nine-family bridge to release 619; original results retained. |
-| Web consumer | 47 checks | Original release 619 consumer and complete production family bridge. |
-| Notes parser / entry / suffix | 93 / 826; 71 / 124; 35 / 118 | Complete tested release 616 families are byte-identical. |
-| Terminal ownership bounds | 31 cases | Complete tested release 616 families are byte-identical. |
-| Configuration predicate | 10 / 31 | Complete tested release 616 families are byte-identical. |
-| Native directory identity | 24 / 66 | Production authoring sources, native inputs and two bound Java families match release 618. |
+## Public portable execution is separate
 
-Inherited counts are not added to new executions. The old release 616 start-handoff and diagnostic-request suite families changed and are retained as historical records only; their results are not blanket-inherited. The original Web consumer field `complete_web_successor_jar_tested=false` remains part of its original result. No original result is rewritten to name 621. [Qualification summary](PUBLIC-QUALIFICATION621.json)
+The public build was followed by Sico 16/177 and permission-pair 27/73, totaling **43 cases / 250 checks**. Fixtures are explicitly synthetic. The first permission-pair case uses authored task/display identities in place of the private original pair; the remaining 26 cases retain their original code. Seven permission-pair production CodeSources resolve to the complete public JAR.
 
-## Early-binding contract
+The public fixtures are not new Android observations and do not prove that the old Ctrip task succeeded. Original private failure records remain private and unchanged. [Portable results](PUBLIC-QUALIFICATION623.json) · [Fixture boundary](tests/permission-pair-read/FIXTURE-BOUNDARY.json)
 
-Before application catalogue work and model selection, the producer authenticates the real owner button and the same Run. Its target-unbound stage creates no business display, launches no target application and sends no business input. A target can be committed only once to the same authenticated stage.
+## Exact scope of the permission fix
 
-The original preparation deadline remains an absolute upper bound through target commitment and RuntimeIdentity. Neither the original 15-second locator time nor the existing preparation budget is refreshed. The final target follows the original Config, permission, full owner identity, peer, Task and display checks. Stop, cancellation, EOF, expiration and abnormal termination invalidate the stage and prevent later target commitment.
+Only the authenticated runtime-handoff prepare_state / APP_READY branch, before business effects, admits the typed permission-pair ReadChanged convergence. It uses the existing original deadline and one complete-pair resample budget. Full user/UID, Binder identity, cookie, parent/child task identity, display, final framework/topology and physical checks remain.
 
-The release 619 transport harness exercises actual production methods and declared HOST ports. It does not supply a live Android Binder/socket exchange, whole-session Android Start or phone cleanup receipt. The new HOST reader verifies its own strict new schema; original schema acceptance is not widened. A recorded JSON file supplies evidence, not authority.
+Changed owner or task identity, unknown top UID, deadline expiry, cancellation, exhausted budget, a second churn, finishing and other permission recent-chain failures remain rejected. Existing history, cookie and TaskInfo exceptions are not widened. Start is not replayed and no additional business input is authorized.
 
-## Native and diagnostic limits
+The original 620 record establishes a transient permission-page-to-app-page change but did not record the sticky flag; that missing historical field remains unknown. The new HOST result does not fill it in. Android end-to-end acceptance is a separate task.
 
-All 74 packaged native members match actual 618, including the VLM directory comparator repair and the existing text runner with fixed-input prefill modes. No native inference was executed by the build or these new HOST tests. The five displayed modes are CPU and HTP ubatch 16, 31, 32 and default. A working result card does not establish numerical equivalence, vendor runtime correctness, accelerator utilization or successful business execution.
+## Shared Web paths and unchanged domains
 
-The retained directory regression uses real filesystem interleavings with explicitly authored owner/stat ports. Its original baseline failures and original 615/618 Sico business failures remain unchanged. [Native input closure](NATIVE-RUNTIME621.json) · [Original portable directory regression](tests/native-directory-identity/README.md)
+The complete 68-member Web family comparison has 45 raw byte-identical members and 23 changed shared Broker members. Thirteen relevant methods have matching instructions, offsets, lengths, resolved constant-pool operands and exception tables. Twelve raw Code hashes changed with constant-pool numbering; they are explicitly not described as raw-byte-identical. Nine Web source methods are unchanged. This is a focused path comparison, not a new Web business suite.
 
-## Phone and entry boundaries
+Math 21, Mini 51 and Xiaomi 27 complete producer classes remain byte-identical. Eleven runtime source/class families and all 74 native members remain unchanged. Their original qualifications keep their actual execution versions. The previous native-directory 24/66 regression and other unchanged suites were not rerun or added to new test counts.
 
-The latest completed installation evidenced during publication preparation is 620; its controller was also published. The build parent of 621 remains 618. A separate exact source/JAR/native comparison confirms that 621 preserves the entire 620 Main family while adding the reviewed early-binding families, with all 74 native members unchanged. This does not establish a 621 installation, current idle state or business result. [Versioned installation facts](INSTALLATION620-FACTS.json)
+Sico copies the four original prompt fields; it does not add actions, reinterpret answer as success, retry failed tasks or relax business proof. The 615 and 618 Sico failures remain failures.
 
-Release 618's Sico Calculator case reached two model rounds and normal owned cleanup, but lacked actual expression entry and equals evidence; it remains a business failure. Previous successful Notes, Calculator and Stop/restart cases retain their actual release labels. Release 618 also has two verified read-only HOME initial observations and cleanup, with zero model calls or business passes. The original batch failure and later same-request FileManager capture/release remain separate; 45 candidates are unexecuted. These new concurrent facts are preserved in [the original versioned record](PHONE-HOME618-FACTS.json). [Versioned phone results](PHONE-RESULTS.md)
+## Installation and published HOST consumers
 
-Generic model done may end normally and display its report, while independent goal verification remains false when the necessary observations are absent. Initial-page reading, inference completion, installation and cleanup do not substitute for a business pass.
+The normal upgrade used the actual installed 621 identity, seven supported runtime contracts, full archive/marker/idle gates and the optional two-file Sico preservation contract. The original first attempt was refused before installation because a foreign nonphysical display existed. A new output attempt passed the original fresh guards and completed the upgrade; the refusal remains unchanged.
 
-Ordinary Main on an owned virtual display supports the reviewed General entry. Native Ctrip's permission locator still has a distinct role restriction: the current native virtual-display fixture uses BackgroundControl, and does not establish the ordinary Main virtual-display native chain. Physical USB disconnection, lock-screen/reboot recovery, unrestricted human concurrency, arbitrary-app coverage, real orders, sustained power and numerical comparisons require separate evidence.
+The original installation retained Qwen3.5 4B / NPU /8192 /4. A later ordinary UI operation saved LFM3 / NPU /8192 /4 and released its own configuration scope. Model selection and inventory are not business passes. [Installation facts](INSTALLATION623-FACTS.json)
+
+C623/U623 publication binds the actual installed identity, 30 source files and 23 runtime dependencies. Nineteen existing pure loaders, the bound Mini path, the additional Web loader and supervisor validation passed. Mini's operational predecessor is 621 while its historical artifact domain remains separate. Publication performs no Phone operation and asserts no continuously current global idle state. [Published-controller facts](CONTROLLER623-FACTS.json)
+
+## Phone and role boundaries
+
+The ordinary Main Calculator case passed its independent goal, runtime, target, tool workflow and inner cleanup; normal outer release was separately verified. One model proposal produced ten real keys and current result 437, without directly typing the result. This establishes one case in that app, not universal Main support. [Case facts](PHONE-CALCULATOR623-LFM3-FACTS.json)
+
+For native Ctrip, a recognized flight owner enters the permission locator. On a virtual display, that locator still requires BackgroundControlActivity; the current MainActivity virtual-display role is unsupported for this path. The three-file permission-read fix is downstream and does not change the role gate. A physical MainActivity branch is not evidence of owned Main virtual-display support. The actual BackgroundControl Ctrip task ended after an unapproved local confirmation expired. Goal remained false, with COMPLETE_QUERY_OWNER_NOT_RECOGNIZED in the independent flight proof; model/target and cleanup were separately recorded. This is an uncompleted business case, not a flight pass. [Ctrip facts](PHONE-FLIGHT623-LFM3-FACTS.json)
+
+Historical 620 LFM3 Calculator and Notally, 609 automatic Notes, 618 HOME observations and Sico failures keep their original versions. Generic model done, inference completion, initial-page reading and cleanup cannot substitute for business verification. Full application coverage, USB disconnection, lock-screen/reboot continuation, unrestricted human concurrency, real orders, sustained power and numerical comparisons still need their own evidence.

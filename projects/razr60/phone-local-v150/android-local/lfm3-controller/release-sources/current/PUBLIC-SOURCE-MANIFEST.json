@@ -1,8 +1,8 @@
 {
   "files": {
     "AndroidManifest.xml": {
-      "bytes": 4868,
-      "sha256": "a02ed1f4a5bc16b799753c05e0b787ae385848961913fc43c653e626036cd0ff"
+      "bytes": 4884,
+      "sha256": "5cc61d16c06aad3b4cfd9785e9ff0dbde19ecbbd1d201c5e1143b61a8a404ac3"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -973,8 +973,8 @@
       "sha256": "fd2ea89f328517b1ad13e10124272d8714e52fd76d6d278dcc8892f653e0273e"
     },
     "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": {
-      "bytes": 386261,
-      "sha256": "6d8004ca0d3ee98166e9abeb3e0bb07cc10bbb87a304c6e2ad143dad2a7b2764"
+      "bytes": 388535,
+      "sha256": "11fa9d693b051a580906d4aa5ca1821bc95d9924827cba3bb84bd27c7ee9f517"
     },
     "src/org/trillionnium/hepta/background/BackgroundOwnedSingleTask.java": {
       "bytes": 25279,
@@ -1285,8 +1285,8 @@
       "sha256": "3c56e290f268363fc88be1d62cb93d03220927b8cdd9a5121f95a52ffacd8109"
     },
     "src/org/trillionnium/hepta/background/ProfileOwnedTask.java": {
-      "bytes": 275254,
-      "sha256": "2bbc46624f84a7f8f283ca2d20d63adf7456c75300c4973d3a36a108f5fa15a5"
+      "bytes": 276009,
+      "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
     },
     "src/org/trillionnium/hepta/background/ProfilePackages.java": {
       "bytes": 36476,
@@ -1373,8 +1373,8 @@
       "sha256": "e7b9674f11fe46e4c874820000bb0fc393cb2f80601e1c3efdfabcb6cfa64080"
     },
     "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java": {
-      "bytes": 39263,
-      "sha256": "e050d58800d6ca6d75f832e81c65276e27a57e253ab143e1792a14651a4b9e94"
+      "bytes": 40210,
+      "sha256": "a50ff6588faede83f30bfa3d7271bcd189e27d5d37b1bb8d9b689e9927ea7572"
     },
     "src/org/trillionnium/hepta/background/PublicOwnGroupPolicy.java": {
       "bytes": 18999,
@@ -2017,8 +2017,8 @@
       "sha256": "d3be2698894f98b5d3ac3496cbd1550452a231b7009ecf0de5f3c70d26c8be99"
     },
     "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java": {
-      "bytes": 27437,
-      "sha256": "fd65337e72682eef2ea969c935bf77d3f293d36eb99ec436e5db46991c4b6fc5"
+      "bytes": 27535,
+      "sha256": "3f332998de02c8ab83ea73a8ea35b9a2b16577e1075738230410f7ea5e11216f"
     },
     "src/org/trillionnium/hepta/local/GuiOwlMobileCodec.java": {
       "bytes": 25715,
@@ -3234,6 +3234,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 807,
-  "version_code": 621,
-  "version_name": "0.621.0"
+  "version_code": 623,
+  "version_name": "0.623.0-local-bg-litert"
 }

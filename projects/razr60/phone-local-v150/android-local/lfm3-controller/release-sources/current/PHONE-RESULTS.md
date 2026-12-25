@@ -1,5 +1,59 @@
 # Phone results by actual installed version
 
+## 623 normal installation and publication
+
+The signed 623 package completed a normal upgrade from actual 621. The first attempt was refused before installation because a foreign nonphysical display existed; no install command or private write occurred. A separate fresh attempt passed the unchanged admission gates and completed installation. The refusal remains unchanged.
+
+Three archive snapshots matched across seven roots, 39,026 files and 4,469 directories. All 74 native members were retained. Both optional Sico files were present and preserved by full size/SHA/stat checks. Installation performed zero business or physical-screen input. [Installation facts](INSTALLATION623-FACTS.json)
+
+Installation retained Qwen3.5 4B / NPU /8192 /4. A subsequent ordinary Main settings operation saved LFM3 / NPU /8192 /4 and normally released its own scope. Settings and fresh inventory are not business passes. The actual controller and supervisor bind 30 sources and 23 dependencies. [Published-controller facts](CONTROLLER623-FACTS.json)
+
+## 623 LFM3 Calculator through ordinary Main: PASS
+
+One owned Main virtual-display Calculator task passed its independent goal, runtime, target, tool workflow and terminal inner cleanup. It used deterministic explicit-app selection, with zero model-routing requests.
+
+| Evidence | Result |
+| --- | --- |
+| Model proposals / rounds | 1 |
+| Actual accepted button children | 10 total: clear, eight expression keys and equals |
+| Independent result proof | Eight accepted expression keys; equals accepted; current result 437 |
+| Result directly typed | False |
+| Business | PASS from the actual app result and key workflow |
+| Inner resources | Terminal cleanup known |
+| Outer helper | Subsequent ordinary owned release verified; other scopes unchanged |
+| Physical main/cover input | 0 |
+
+The result was read from the original business terminal. A later cleanup-only observation intentionally does not reevaluate goal/runtime/target; its false summary fields do not overwrite the earlier proof. Request timing is not added here without the corresponding complete original receipt. [Sanitized Calculator facts](PHONE-CALCULATOR623-LFM3-FACTS.json)
+
+## 623 LFM3 native Ctrip through BackgroundControl: not completed
+
+The supported BackgroundControl entry started the local-model task. A model-proposed action required local confirmation; the displayed control label and reason did not identify a useful action. Confirmation was not approved and expired. The terminal retained verified model/runtime and target, but goal remained false; model/inner cleanup and subsequent normal outer release passed. There is no verified flight-result or fare success. [Versioned Ctrip facts](PHONE-FLIGHT623-LFM3-FACTS.json)
+
+This task also exposed an owner-wording gap in the independent flight-query contract. That original rejection is retained; a later grammar candidate cannot retroactively make this task pass. The supported original wording and future correction require their own fresh task evidence.
+
+The ordinary Main virtual-display role is separately unsupported for native Ctrip's permission locator, which still requires BackgroundControlActivity. Successful Main Calculator execution does not establish Main Ctrip support. The 623 permission-read fix is downstream and does not change that role gate.
+
+This checkpoint therefore has two 623 business cases: one Calculator pass and one uncompleted Ctrip case. Notes, Sico visual business, Web and HOME results remain pending. Settings, inventory, HOST qualification and resource cleanup do not add business passes.
+
+## 620 LFM3 historical Calculator and Notally passes
+
+Two complete cases on actual 620 independently passed: Calculator used one typed proposal and ten real keys with result 437; Notally saved, left the editor, reopened the uniquely titled note and verified its exact contents. Both used local LFM3 / NPU /8192 /4 and completed owned cleanup. They remain 620 cases, not 623 retests.
+
+| Original request | Prompt / generated | SDK TTFT | Decode | App / native interval |
+| --- | --- | --- | --- | --- |
+| 620 LFM3 Calculator | 835 /96 | 754.270 ms | 37.0385 tokens/s | 7.419 s /7.386790 s |
+| 620 LFM3 Notally | 215 /49 | 198.828 ms | 42.2020 tokens/s | 5.414 s /5.392914 s |
+
+Both were first requests in new workers. File hashing and model creation are included in the App/native intervals; SDK TTFT measures the engine generation profile, not the user's Start-to-first-response interval. HTP0 and no automatic CPU fallback are software receipt facts, not independent per-operator hardware tracing. These are different one-case workloads, not a throughput ranking. Native data were read as embedded original App receipts, not separate final worker-exit files. [Sanitized 620 metrics](PHONE-MODEL620-LFM3-FACTS.json)
+
+The separate 620 Ctrip attempt failed during permission preparation when the permission page disappeared into the app page. Its sticky flag was not recorded and remains unknown. Normal cleanup did not change that failure. Release 623 adds a narrow preparation fix and full-JAR regression; a new Android task is separate evidence.
+
+## Additional 618 follow-up retained as failure
+
+A later 618 Calculator task used a more explicit button instruction. It ended after one model round with zero actions, no clear, and no independent expression proof. Business remained FAIL with CLEAR_AND_READBACK_REQUIRED; normal model close exited zero. Raw-output/template cause was not established from that terminal alone. This separate follow-up does not rewrite the first two-round failure or its earlier checkpoint counts. [Sanitized follow-up facts](PHONE-CALCULATOR618-SICO-EXPLICIT-FACTS.json)
+
+The sections below retain their original versioned evidence and checkpoint scope.
+
 ## 618 installation and publication
 
 The signed 618 package completed a normal upgrade from actual 616. The original installation passed all 15 recorded preservation conditions. All three archive snapshots matched across seven roots, 38,075 files and 4,399 directories. It retained 73 native members and replaced only the pinned VLM runner; the text-worker changes from 616 remain. Both previously imported Sico files were present and preserved by size, complete SHA and stat checks. Installation issued zero business or physical-screen inputs. [Sanitized installation facts](INSTALLATION618-FACTS.json)

@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.public623.signing-facts.v1",
+  "version_code": 623,
+  "passed": true,
+  "original_commands": 7,
+  "commands_passed": 7,
+  "existing_signing_identity_preserved": true,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "signed_apk": {
+    "bytes": 80511223,
+    "sha256": "3c87a830a4879a154db5fc524b5020a083de8694b74cd08954ebfbdaefd4de81"
+  },
+  "original_result": {
+    "bytes": 4723,
+    "sha256": "8ea4497df74574e95d1dc89eb0689f7c8ae222df4b46a311bad1c7cb8bef29f9"
+  },
+  "public_unsigned_apk_signed": false,
+  "credentials_distributed": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

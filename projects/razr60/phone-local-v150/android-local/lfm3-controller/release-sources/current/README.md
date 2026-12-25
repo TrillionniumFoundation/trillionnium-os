@@ -1,33 +1,35 @@
-# Hepta 621：手机本地模型与后台应用执行
+# Hepta 623：手机本地模型与后台应用执行
 
-621 以已经安装的 618 完整源码为父本，保留其 VLM 驻留目录修复，合入自动路由前的真实按钮／Run 认证，以及完整 prefill 诊断结果展示。正式 APK 已完成全量构建、资格验证和一次签名；本次源码发布尚未收录 621 安装和手机业务验收回执。发布准备期间已核实另一任务完成的 620 安装与控制器发布，621 完整保留其 Main 诊断界面。621 仍以 618 为构建父本，正常升级会按真实部署前代 620 单独校验。历史安装和业务案例继续保留原版本标签。[当前状态](STATUS.json) · [版本化手机结果](PHONE-RESULTS.md)
+623 已从实际安装的 621 完成正常保留数据升级，普通控制器、监督入口与独立 Web 入口均已绑定这次安装。公开源码完整继承 621 的提前授权与 620 的诊断界面，新增 Sico 提示字段保留和原生携程准备阶段的窄范围权限双读修复。正式签包、公开重建、HOST 资格和手机业务分别记账。[当前状态](STATUS.json) · [安装事实](INSTALLATION623-FACTS.json)
 
-公开投影包含 807 个文本源文件和全部 561 个生产 Java 文件。独立公开构建重现 2,517 个类、完整应用 JAR、应用及依赖 DEX、资源和全部 74 个 native 成员。公开 APK 使用合成语料与公开构建身份，排除三份私有资格资产，未签名或安装。[构建方法](BUILD.md) · [精确比较](PUBLIC-BUILD-COMPARISON621.json)
+本次已核一项 **623 普通 Main 虚拟屏 LFM3 计算器业务通过**：一个模型提案、十次真实按键、实际显示 437、独立目标与工具核验、内层清理和正常外层释放。安装先保留 Qwen3.5 4B / NPU /8192 /4；后来通过普通界面保存 LFM3 / NPU /8192 /4，再运行该任务。设置成功和库存读取不计业务案例。[版本化手机结果](PHONE-RESULTS.md) · [该案例事实](PHONE-CALCULATOR623-LFM3-FACTS.json)
 
-## 自动选择应用时先固定真实授权
+## 本版改变了什么
 
-无应用名的请求需要先读取应用目录并调用本机模型选择目标。原路径把这段准备工作放在按钮来源核验之前，冷启动可能耗尽原 15 秒 locator 有效期。621 在目录和模型路由前验证真实按钮、调用方、所属 Task、窗口及同一个 Run，进入明确的“目标尚未绑定”阶段；该阶段不创建业务虚拟屏、不启动目标 App、不发出业务输入。
+### 保留 Sico 已有的任务完成约束
 
-目标确定后，只允许该 Run 承接一次最终目标，并继续执行原 Config、权限、peer、Task、display、owner 及 RuntimeIdentity 检查。原准备预算的绝对截止时间贯穿路由与交接，没有刷新按钮时间、延长 TTL 或重开一段准备预算。Stop、EOF、取消、异常与过期都会关闭该阶段，取消后不能再提交目标。[App 侧绑定](source/src/org/trillionnium/hepta/local/GeneralAppOwnerPreselection.java) · [后台交换协议](source/src/org/trillionnium/hepta/background/GeneralAppOwnerPreselectionProtocol.java)
+GeneralSicoToolProtocol 将原提示中的 allowed_done_statuses、done_semantics、completion_rule 和 tool_rejection 按原结构、原值交给 Sico；原字段不存在时仍保持原约定。计算器、笔记、航班等既有进度字段保留。
 
-旧的权限 reader 和新的提前绑定 reader 分别按各自完整合同读取。HOST 新 reader 用于验证和收集原件，不能凭 JSON 文件授予 Binder 权限或把缺失原件补成成功。[资格范围](VALIDATION.md)
+这项修复没有新增动作、改写模型输出、自动补做工具，或把 answer 改成成功。answer 的终止语义与独立业务 PASS 条件保持。618 的 Sico 计算器失败仍是原版本失败，HOST 投影资格不能证明新手机任务已经改善。[源码](source/src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java) · [公开可移植回放](tests/sico-prompt-projection/README.md)
 
-## 保留已有功能并呈现诊断结果
+### 在原期限内处理携程权限页消退时的双读变化
 
-618 的 VLM 私有目录身份修复、616 的文本 prefill runner、Notes 多行原值、菜单与明确的 Start 失败记录全部保留。74 个 native 成员与实际 618 完全相同，621 没有重新编译或执行 native 推理来推定数值正确性。[native 闭包](NATIVE-RUNTIME621.json)
+原生携程准备时，权限页消退回应用页可能使同一已绑定任务的两次读取不一致。623 只为已经认证的 runtime-handoff、prepare_state、APP_READY 且尚无业务效果的对应分支，接入既有的 typed ReadChanged 收敛。仍须完整重读并通过用户、UID、Binder、cookie、父子任务、display、窗口、物理状态、原绝对截止时间与一次预算检查；第二次变化和其他异常继续拒绝。
 
-621 的 Main 页面保留 620 已验证的诊断呈现：明确显示固定输入 CPU 对照及 HTP ubatch 16、31、32、default 的诊断状态和结果。展示资格不等于实际数值等价、加速器利用率或模型业务成功；普通 GUI 任务没有加入每轮 CPU 对照或自动后端回退。[Main 源码](source/src/org/trillionnium/hepta/local/MainActivity.java)
+这是准备阶段的只读处理，不是重发 Start、放宽目标归属或修改业务结果。620 原失败及未记录的 sticky 状态保留。普通 Main 虚拟屏的原生携程 role 限制仍存在；当前携程验收使用正式 BackgroundControl 入口，不能由 Main 计算器通过推出 Main 携程通过。[变更范围](SOURCE-PROJECTION623.json) · [资格边界](VALIDATION.md)
 
-## 普通手机入口与验收边界
+## 完整来源与可复现构建
 
-打开 Hepta，检查当前模型和本地文件状态，完成原有无障碍、本机 root 和工作资料准备。启用“通用任务 · 本机模型操作所选工作资料应用”，选择应用或支持的按指令选择模式，输入具体目标，点击“开始任务”一次。推理、工具循环和特权后台代理都在手机运行，普通使用不需要 HOST 验收命令。[中文指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
+公开投影包含 807 个文本源文件和全部 561 个生产 Java 文件。相对完整 621，只改变 Manifest 和四个 Java 文件，没有新增或删除生产源。完整 JAR 有 2,517 个类，其中 2,490 个与 621 逐字相同，27 个改变；全部 74 个 native 成员保持一致，包含 618 的 VLM 目录身份修复。
 
-通用任务可以正常结束并显示模型报告。没有独立业务证据时，goal_verified 仍为 false；笔记、计算器、航班、商品和指定读取仍要求各自完整结果。已知原生携程的普通 Main 虚拟屏 role 尚未支持，当前原生航班测试使用受支持的 BackgroundControl 虚拟屏入口，不能据此宣称普通 Main 虚拟屏整链通过。
+独立公开构建重现正式版完整 JAR、DEX、资源及 native 载荷。公开 APK 使用合成语料与公开身份，排除三份私有资格资产，保持未签名、未安装；它与手机上的正式签包是两个不同制品。[构建方法](BUILD.md) · [精确比较](PUBLIC-BUILD-COMPARISON623.json)
 
-本版新的 HOST 执行为自动启动 35 个用例／97 项检查和诊断展示 25 个用例／96 项检查。提前绑定、Web、Notes、恢复边界等原资格仅在完整生产类族逐字一致时继承，并保留原执行版本和失败记录。[完整资格摘要](PUBLIC-QUALIFICATION621.json)
+正式完整 JAR 新执行 Sico 16/177、权限双读 27/73、原提前授权三组 363/743，共 **406 个用例、993 项检查**。公开可移植回放为明确合成 fixture 的 43/250。共享 Broker 的 Web 路径另作严格源码及解析指令比较，没有把常量池编号变化冒称原始字节相同，也没有重跑无关业务组。[完整验证](VALIDATION.md)
 
-618 的 Sico 计算器案例完成两轮模型调用和正常清理，但只执行了清除按钮，缺少实际算式输入和等号证据，业务仍失败。另有 618 的 DeviceShield 与 FileManager 两项初始页观察及内外清理已核验，为 2/47 项只读观察、零模型业务通过；原批次中断与随后同一次请求的新观察分别保留，余 45 项未运行。[两项原版本事实](PHONE-HOME618-FACTS.json)。旧失败、应用数据错误、登录限制以及未完成的应用矩阵不会因本次构建改判。USB 断开、锁屏／重启续跑、任意人工并行、真实订单、功耗及数值对照仍需各自实测。[覆盖矩阵](APP-COVERAGE.md)
+## 普通手机入口与结果
 
-原设备身份、私人指令和笔记正文、原始日志、签名凭据、模型权重及 HOST 绝对路径均不进入公开增量。[公开边界](PUBLIC-SOURCE-BOUNDARY.json) · [固定构建输入](EXTERNAL-INPUTS.json)
+打开 Hepta，检查实际模型和本地文件，完成原有无障碍、本机 root 与工作资料准备；选择应用或支持的按指令选择模式，输入具体目标，点击“开始任务”一次。推理、工具循环和特权代理在手机运行。普通使用不需要 HOST 验收命令。[中文指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
 
-记录日期：2026-12-22（America/New_York）。
+分别阅读模型报告、独立业务结果和资源清理。模型 done、正确算术文本、欢迎页、登录页、初始页或正常退出，都不能补足缺失的业务证据。本版另一项LFM3原生携程因本地确认未批准后超时而未完成，goal仍false、内外清理正常；Notes、Sico视觉、Web与HOME矩阵须按各自新任务原件判断；历史 620 LFM3 Calculator/Notally、609 自动笔记、618 两项初始页及旧失败保持原版本标签。[覆盖范围](APP-COVERAGE.md) · [模型证据](MODELS.zh.md)
+
+任意应用全覆盖、物理断开 USB、锁屏或重启续跑、任意人工并行、真实订单、持续功耗和数值对照没有由构建或一次通过推定。原设备身份、私人指令和正文、原始日志、签名凭据、权重和 HOST 绝对路径不进入公开增量。[公开边界](PUBLIC-SOURCE-BOUNDARY.json)

@@ -3054,6 +3054,15 @@ public final class ProfileOwnedTask {
     }
     synchronized <T> T readPublicInitializationWithChainRetry(ProfileInstallation expected,int expectedDisplay,
             PublicInitializationRead<T> read,long deadline,boolean permissionExitRetryAllowed,boolean taskInfoRetryAllowed)throws Exception{
+        return readPublicInitializationWithChainRetry(expected,expectedDisplay,read,deadline,
+                permissionExitRetryAllowed,taskInfoRetryAllowed,false);
+    }
+    synchronized <T> T readPublicInitializationWithChainRetry(ProfileInstallation expected,int expectedDisplay,
+            PublicInitializationRead<T> read,long deadline,boolean permissionExitRetryAllowed,boolean taskInfoRetryAllowed,
+            boolean permissionPairReadRetryAllowed)throws Exception{
+        if(permissionPairReadRetryAllowed)
+            need(expected instanceof ProfileTarget&&expected.profile.userId==10&&"ctrip.android.view".equals(expected.packageName),
+                    "GENERAL_PERMISSION_PAIR_READ_SCOPE_INVALID");
         need(publicHistory!=null&&read!=null&&target.same(expected)&&display==expectedDisplay&&display>1
                 &&prepared&&dispatchMarked&&startAccepted&&!retiring&&!identityUnknown&&root!=null&&leaf!=null
                 &&initializationChainRetry==null&&initializationPermissionRetry==null&&initializationLeafCookieRetry==null
@@ -3171,8 +3180,8 @@ public final class ProfileOwnedTask {
                 initializationLeafCookieRetry=null;
             }
         }catch(ProfilePermissionTransient.ReadChanged changed){
-            if(!permissionExitRetryAllowed)throw changed;
-            // Only the broker's existing APP_READY prepare_state gate opts in.
+            if(!permissionExitRetryAllowed&&!permissionPairReadRetryAllowed)throw changed;
+            // Only the broker's APP_READY prepare_state gates opt into this pair.
             // The reader completed its final topology/clock guards before this
             // typed signal; none of its raw observations may be reused.
             ProfilePermissionTransient.ReadChanged pinned=changed.readyConfirmationExit(target);

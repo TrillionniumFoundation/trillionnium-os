@@ -277,10 +277,11 @@ final class GeneralSicoToolProtocol {
             Map<String,Object> current=fields("observation_id",policy.observationId,"package",policy.currentPackage,
                     "image_width",image.width,"image_height",image.height,"rotation",image.rotation,
                     "actions",menu,"current_values",new ArrayList<Object>());
-            // Keep only the original model-visible progress projections. Full
-            // verifier evidence and private expected values are never copied.
+            // Keep only the original model-visible guidance and progress.
+            // Full verifier evidence and private expected values are never copied.
             for(String key:Arrays.asList("local_note_progress","local_note_readback_verified","read_only_product_result",
-                    "calculator_progress","flight_progress"))
+                    "calculator_progress","flight_progress",
+                    "allowed_done_statuses","done_semantics","completion_rule","tool_rejection"))
                 if(data.containsKey(key))current.put(key,data.get(key));
             String projected=render(sourceOwner,history,current);
             while(bytes(projected)>GeneralAppObservation.MAX_PROMPT_UTF8&&recent.size()>1){

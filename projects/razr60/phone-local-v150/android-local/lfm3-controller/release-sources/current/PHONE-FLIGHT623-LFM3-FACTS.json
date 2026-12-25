@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.public623.native-flight-business-facts.v1",
+  "version_code": 623,
+  "target_app": "Ctrip",
+  "entry": "BackgroundControlActivity on an owned virtual display",
+  "runtime": {
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "model_rounds": 5,
+  "action_attempts": 3,
+  "goal_verified": false,
+  "independent_flight_proof_supported": false,
+  "independent_flight_proof_verified": false,
+  "independent_flight_proof_reason": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED",
+  "terminal_error": "local action confirmation expired; task stopped",
+  "confirmation_approved": false,
+  "confirmed_flight_results": false,
+  "booking_or_order_or_payment_approved": false,
+  "model_and_target_verified_in_original_observation": true,
+  "inner_cleanup_known": true,
+  "model_process_exit_observed": true,
+  "model_process_exit_code": 0,
+  "normal_outer_release_verified": true,
+  "physical_inputs": 0,
+  "external_model_used": false,
+  "original_business_terminal": {
+    "bytes": 60351,
+    "sha256": "431f8fc8b349fa9a42d9567b05ba9dbac46313fb8d0c848ba8b44f28ab17de10"
+  },
+  "original_release_state": {
+    "bytes": 22876,
+    "sha256": "032e1def4c1a6d7d693db19bb271907007e1094c7ee51c05f6d450be8a05102e"
+  },
+  "current_main_virtual_display_role_supported": false,
+  "subsequent_grammar_candidate_changes_original_result": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

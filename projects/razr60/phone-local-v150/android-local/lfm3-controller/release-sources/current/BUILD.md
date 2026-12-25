@@ -1,45 +1,47 @@
-# Build the release 621 public source
+# Build the release 623 public source
 
-This projection contains 807 text source files and all 561 production Java sources. It retains the complete release 618 source, its VLM directory repair and native inputs, then merges the qualified early owner-binding flow and the complete diagnostic presentation from release 620. The independent build reproduces every one of the 2,517 application classes and the complete production JAR byte for byte.
+The projection contains 807 text source files and all 561 production Java sources. It preserves complete release 621, including early owner binding, the release 620 diagnostic presentation and the earlier VLM directory repair. Only the Manifest and four Java files change. The independent public build reproduces all 2,517 application classes and the complete production JAR byte for byte.
 
-[Source provenance](SOURCE-PROVENANCE621.json) · [Exact source changes](SOURCE-PROJECTION621.json) · [Build comparison](PUBLIC-BUILD-COMPARISON621.json)
+[Source provenance](SOURCE-PROVENANCE623.json) · [Exact source changes](SOURCE-PROJECTION623.json) · [Build comparison](PUBLIC-BUILD-COMPARISON623.json)
 
 ## Fixed local inputs
 
-[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) pins the five compiler tools, eight ordered compiler dependencies, tool runtime library, expected classes, DEX, resources and 96 offline runtime members by size and SHA-256. Copy [build/CONFIG621.example.json](build/CONFIG621.example.json) outside the source tree and supply the corresponding local paths. The builder downloads nothing. Model weights and signing credentials are excluded.
+[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) pins the five compiler tools, eight ordered compiler dependencies, tool runtime library, expected classes, DEX, resources and 96 offline runtime members by size and SHA-256. Copy [build/CONFIG623.example.json](build/CONFIG623.example.json) outside the source tree and supply the corresponding local paths. The builder downloads nothing. Model weights and signing credentials are excluded.
 
 Use a fresh output directory outside this source tree:
 
 ```sh
 python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/new-public621-build
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/new-public623-build
 ```
 
-The public builder is byte-identical to the reviewed release 618 builder. The source verifier adds only the exact bare version name `0.621.0`, retaining the prior version rules. javac, D8, aapt compile/link, zipalign, alignment, badging and permissions are checked, followed by a complete source and external-input stability check.
+The builder and source verifier retain the reviewed public 621 implementation. The pinned source Manifest supplies 623 and its exact version name. javac, D8, aapt compile/link, zipalign, alignment, badging and permissions are checked, followed by complete source and external-input stability checks. The example config contains paths only; it does not select a Phone model or contain credentials.
 
 ## Completed independent build
 
-All eight original build commands exited zero. javac retains 344 bytes of compiler warnings; the other seven commands have empty stderr. The build supervisor completed with empty stderr. [Original public result](PUBLIC-BUILD-RESULT621.json)
+All eight original commands exited zero. javac retained 329 bytes of compiler warnings; the other seven commands had empty stderr. The outer build job completed with empty stderr. [Original public result](PUBLIC-BUILD-RESULT623.json)
 
 | Artifact or comparison | Result |
 | --- | --- |
 | Production Java sources / classes | 561 / 2,517 |
-| Complete application JAR | 7,491,440 bytes |
-| JAR SHA-256 | `32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f` |
-| Public unsigned APK | 80,233,397 bytes |
-| Public APK SHA-256 | `0b47a1430d5fb1f28c0fd1a4e34f08f34492b8ba5f2231256372de85b5de5815` |
-| All native members | 74 equal to the qualified release 621 and actual release 618 |
+| Complete application JAR | 7,492,029 bytes |
+| JAR SHA-256 | `8987a0ed1857f3dcea98fef6c09505319f19fe9dc9624fd6e782fd349e8d225d` |
+| Public unsigned APK | 80,234,074 bytes |
+| Public APK SHA-256 | `817a060ece9c93eb2bf1047fb18973049f0f1aa94de13b4594496a4f54d09853` |
+| Native members | 74 equal to complete release 621: 70 arm64 libraries and four LiteRT native assets |
 | Common payload members | 101; 99 byte-identical |
 | Source and external inputs after build | All unchanged |
 
-The two intentional payload differences are the public build identity and the 1,060-byte synthetic benchmark corpus. Three private qualification assets are omitted. The public APK is therefore a distinct unsigned artifact, not a reproduction of the owner APK. It was not signed, installed or run on a phone.
+The intentional payload differences are the public build identity and the 1,060-byte synthetic benchmark corpus. Three private qualification assets are omitted. The public unsigned APK is a distinct artifact; it was not signed, installed or run on a phone. The separately signed owner package completed the actual 621-to-623 upgrade. [Installation facts](INSTALLATION623-FACTS.json)
 
-The application builder consumes the 74 pinned native binaries. Native authoring sources and [the versioned release 618 recipe](NATIVE-REBUILD-SOURCES618.json) are retained. The public Java/DEX/APK build does not rebuild Android SDK workers or execute model inference; native identity is not a numerical result.
+The application build consumes the pinned native binaries. Native authoring sources and [the versioned release 618 recipe](NATIVE-REBUILD-SOURCES618.json) remain available. This public Java/DEX/APK build did not rebuild native workers or run inference. Native identity is not a numerical or hardware-performance result.
 
-## Qualification and history
+## Reproduce the affected public checks
 
-The formal release 621 qualification records 35 automatic-start cases / 97 checks and 25 diagnostic-presentation cases / 96 checks executed against the complete production JAR. Original production test classes and fixtures were reused. No production overlay, baseline rerun or harness recompilation was used.
+[tests/sico-prompt-projection](tests/sico-prompt-projection/README.md) runs the 16-case / 177-check projection contract against the complete public JAR. [tests/permission-pair-read](tests/permission-pair-read/README.md) runs 27 cases / 73 checks against the same complete JAR.
 
-Other suites retain their original versions only after their complete tested production class families were compared byte for byte. The retained portable directory test remains release 618 evidence and was not rerun for this publication. [Qualification boundaries](VALIDATION.md) · [Machine-readable summary](PUBLIC-QUALIFICATION621.json)
+Both use clearly authored fixtures and check production CodeSource. The permission-pair fixture replaces the private original Phone pair with authored task/display identities; it does not distribute or replay a private device record. No production overlay, Phone operation or model execution is involved. [Public qualification](PUBLIC-QUALIFICATION623.json)
 
-Old preparation records retain their pending fields. Completed build, qualification and signing receipts are separate immutable records; none of them supplies a phone installation or business pass.
+The formal owner qualification separately executed 406 cases / 993 checks, including the unchanged original preselection harness against this new JAR because the shared Broker family changed. Public 43/250 and formal 406/993 are separate executions and scopes. Unchanged suites were not rerun or counted as new tests. [Validation detail](VALIDATION.md)
+
+Preparation records retain their original pending fields. Build, signature, installation, controller publication and each Phone business case have separate immutable evidence.
