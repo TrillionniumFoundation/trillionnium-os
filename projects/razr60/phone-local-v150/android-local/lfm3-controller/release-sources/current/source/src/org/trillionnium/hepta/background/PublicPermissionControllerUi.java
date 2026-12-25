@@ -138,6 +138,222 @@ public final class PublicPermissionControllerUi {
         }
     }
 
+
+    /** Target-free copy of one already admitted App Run. The values are hints,
+     * not authority; bindBeforeTarget additionally requires a root process, the
+     * authenticated original socket peer and complete live TaskInfo.
+     *
+     * The 90 seconds are the EXISTING GeneralAppSession.Run preparation pair:
+     * preparationCreated / preparationDeadline. PreparationRecord.begin already
+     * requires deadline == created + 90000. This constructor neither samples a
+     * clock nor starts, adds to or renews that preparation window. */
+    public static final class PreselectionContext {
+        public static final long RUN_PREPARATION_MS=90000;
+        public final String taskId,generation,ownerSha256,authorizationSha256,ownerGoalSha256;
+        public final String attemptId,attemptRequestSha256;
+        public final int appUid,appPid,bootCount;
+        public final long preparationCreated,preparationDeadline;
+        public final GeneralAppBudget budget;
+        public PreselectionContext(String task,String generation,String owner,String authorization,String goal,
+                String attempt,String attemptRequest,int uid,int pid,int boot,long created,long deadline,GeneralAppBudget budget){
+            need(task!=null&&task.matches("[0-9a-f]{32}")&&ProfileIdentity.uuid(generation)
+                    &&ProfileIdentity.hash(owner)&&ProfileIdentity.hash(authorization)&&ProfileIdentity.hash(goal)
+                    &&attempt!=null&&attempt.matches("[0-9a-f]{32}")&&ProfileIdentity.hash(attemptRequest)
+                    &&uid>=10000&&uid<90000&&pid>0&&boot>=0
+                    &&created>=0&&created<=Long.MAX_VALUE-RUN_PREPARATION_MS
+                    &&deadline==created+RUN_PREPARATION_MS
+                    &&(budget==GeneralAppBudget.STANDARD||budget==GeneralAppBudget.EXTENDED),
+                    "CONTROLLER_PRESELECTION_CONTEXT_INVALID");
+            taskId=task;this.generation=generation;ownerSha256=owner;authorizationSha256=authorization;ownerGoalSha256=goal;
+            attemptId=attempt;attemptRequestSha256=attemptRequest;appUid=uid;appPid=pid;bootCount=boot;
+            preparationCreated=created;preparationDeadline=deadline;this.budget=budget;
+        }
+    }
+
+    /** Root-held state while the routing model has not chosen an installation.
+     * No wire constructor, Display, launch, input or cleanup API is available.
+     * Only the actual original Task Binder is retained. A failed/retired object
+     * never admits another target, even if later caller values become valid. */
+    public static final class TargetUnbound {
+        private final PreselectionContext context;
+        private final Locator locator;
+        private final Task original;
+        private final long visibleBoundAt;
+        private long observed,targetCommittedAt=-1;
+        private BrokerProtocol.Config targetConfig;
+        private RuntimeIdentity runtimeIdentity;
+        private boolean refused,retired,targetAttempted,handoffAttempted;
+        private String terminalReason;
+        private int finalOwnedDisplay=-1;
+        private TargetUnbound(PreselectionContext context,Locator locator,int rootUid,
+                int peerUid,int peerPid,Task actual,long now){
+            need(rootUid==0&&context!=null&&locator!=null&&context.appUid==peerUid&&context.appPid==peerPid
+                    &&locator.uid==peerUid&&locator.pid==peerPid&&context.ownerSha256.equals(locator.ownerSha256),
+                    "CONTROLLER_PRESELECTION_CALLER_BINDING");
+            need(locator.captured<=context.preparationCreated&&now>=context.preparationCreated
+                    &&now>=locator.captured&&now-locator.captured<=MAX_START_AGE_MS
+                    &&now<context.preparationDeadline,"CONTROLLER_UI_START_EXPIRED");
+            this.context=context;this.locator=locator;
+            requireActual(actual,null,true);
+            original=actual;visibleBoundAt=now;observed=now;
+        }
+        private void requireActual(Task actual,Task original,boolean requireVisible){
+            need(actual!=null&&actual.id==locator.task&&actual.display==locator.display
+                    &&actual.user==0&&actual.uid==locator.uid&&actual.topUid==locator.uid
+                    &&actual.token!=null&&actual.running&&(!requireVisible||actual.visible)&&actual.activities==1
+                    &&locator.component.equals(actual.intentComponent)&&locator.component.equals(actual.base)
+                    &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
+                    &&(actual.orig==null||locator.component.equals(actual.orig)),
+                    "CONTROLLER_UI_ACTUAL_TASK_INVALID");
+            if(locator.background){
+                need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
+                actual.backgroundState.require(locator);
+            }
+            if(original!=null)need(actual.parent==original.parent&&Objects.equals(actual.token,original.token),
+                    "CONTROLLER_UI_TOKEN_OR_PARENT_CHANGED");
+        }
+        private void current(long now){
+            need(!refused&&!retired&&now>=observed,
+                    "CONTROLLER_PRESELECTION_RETIRED_OR_CLOCK");
+            long deadline=runtimeIdentity==null?context.preparationDeadline:targetConfig.expiresElapsedMs;
+            need(now<deadline,"CONTROLLER_PRESELECTION_EXPIRED");
+        }
+        private void peer(int uid,int pid){
+            need(uid==context.appUid&&pid==context.appPid,"CONTROLLER_UI_CALLER_CHANGED");
+        }
+        private void fail(RuntimeException error){
+            refused=true;if(terminalReason==null)terminalReason=error.getMessage();
+            if(runtimeIdentity!=null)synchronized(runtimeIdentity.start){runtimeIdentity.start.refused=true;}
+        }
+        public synchronized void requirePeer(int uid,int pid){
+            try{need(!refused&&!retired,"CONTROLLER_PRESELECTION_RETIRED_OR_CLOCK");peer(uid,pid);}
+            catch(RuntimeException invalid){fail(invalid);throw invalid;}
+        }
+        public synchronized void recheckBeforeTarget(int peerUid,int peerPid,Task actual,long now){
+            try{
+                current(now);need(!targetAttempted&&targetConfig==null,"CONTROLLER_PRESELECTION_TARGET_ALREADY_ATTEMPTED");
+                peer(peerUid,peerPid);requireActual(actual,original,false);observed=now;
+            }catch(RuntimeException invalid){fail(invalid);throw invalid;}
+        }
+        /** The caller supplies the result of the UNCHANGED complete Config.parse.
+         * The original root process retains this exact Config object. There is
+         * no package-only shortcut, default target, rewritten timestamp or retry.
+         * Commit does not end or restart the original routing preparation window.
+         * Only the successful RuntimeIdentity handoff leaves that window; the
+         * original Config and permission Sequence retain their own later bounds. */
+        public synchronized BrokerProtocol.Config commitTarget(BrokerProtocol.Config selected,
+                int peerUid,int peerPid,Task actual,long now){
+            try{
+                current(now);
+                need(!targetAttempted&&targetConfig==null,"CONTROLLER_PRESELECTION_TARGET_ALREADY_ATTEMPTED");
+                targetAttempted=true;
+                peer(peerUid,peerPid);requireActual(actual,original,false);
+                need(now<context.preparationDeadline&&selected!=null&&selected.generalAppLease
+                        &&selected.profileTarget!=null&&selected.profileTarget.profile.userId==10
+                        &&selected.publicOwnGroupScope!=null&&selected.ownerUid==context.appUid
+                        &&context.generation.equals(selected.generation)
+                        &&("hepta-bg-"+context.generation).equals(selected.socketName)
+                        &&selected.packages.size()==1&&selected.packages.contains(selected.profileTarget.packageName)
+                        &&ProfileIdentity.hash(selected.retainedCleanupTokenSha256),
+                        "CONTROLLER_PRESELECTION_TARGET_CONFIG");
+                PublicOwnGroupPolicy.Scope scope=selected.publicOwnGroupScope;
+                need(context.taskId.equals(scope.taskId)&&context.ownerSha256.equals(scope.ownerSha256)
+                        &&scope.appUid==context.appUid&&context.generation.equals(scope.generation)
+                        &&scope.targetUserId==10&&selected.profileTarget.sha256.equals(scope.targetSha256)
+                        &&scope.bootCount==context.bootCount
+                        &&scope.createdElapsedMs>=visibleBoundAt&&scope.createdElapsedMs<=now
+                        &&scope.createdElapsedMs<context.preparationDeadline
+                        &&selected.ttlMs==context.budget.ttlMs
+                        &&scope.expiresElapsedMs-scope.createdElapsedMs==context.budget.ttlMs
+                        &&selected.expiresElapsedMs==scope.expiresElapsedMs,
+                        "CONTROLLER_PRESELECTION_TARGET_SCOPE");
+                targetConfig=selected;targetCommittedAt=now;observed=now;return selected;
+            }catch(RuntimeException invalid){fail(invalid);throw invalid;}
+        }
+        synchronized void requireTargetCurrent(BrokerProtocol.Config selected,int peerUid,int peerPid,Task actual,long now){
+            try{current(now);need(targetConfig!=null&&selected==targetConfig&&!handoffAttempted,
+                    "CONTROLLER_PRESELECTION_TARGET_CURRENT");peer(peerUid,peerPid);
+                requireActual(actual,original,false);observed=now;
+            }catch(RuntimeException invalid){fail(invalid);throw invalid;}
+        }
+        /** Package-private: only the broker's ORIGINAL General permission
+         * Sequence can supply RuntimeHandoff. The ordinary visible Bound path
+         * and its 15-second handoff check remain unchanged. */
+        synchronized RuntimeIdentity handoff(BrokerProtocol.Config selected,Session scope,
+                GeneralAppPermissionRequest.RuntimeHandoff grant,int peerUid,int peerPid,
+                Task actual,int ownedDisplay,long now){
+            try{
+                current(now);
+                need(targetConfig!=null&&selected==targetConfig&&!handoffAttempted&&grant!=null,
+                        "CONTROLLER_PRESELECTION_HANDOFF_OWNER");
+                handoffAttempted=true;
+                peer(peerUid,peerPid);requireActual(actual,original,false);
+                need(scope!=null&&scope.sha256.equals(selected.publicOwnGroupScope.sha256)
+                        &&scope.generation.equals(context.generation)&&scope.ownerSha256.equals(context.ownerSha256)
+                        &&scope.appUid==context.appUid&&scope.targetUserId==10
+                        &&scope.createdElapsedMs==selected.publicOwnGroupScope.createdElapsedMs
+                        &&scope.expiresElapsedMs==selected.expiresElapsedMs
+                        &&ownedDisplay>1&&ownedDisplay!=locator.display,
+                        "CONTROLLER_PRESELECTION_HANDOFF_SCOPE");
+                grant.claimPreselected(selected,scope,locator,context,now);
+                finalOwnedDisplay=ownedDisplay;observed=now;
+                Bound start=new Bound(this,scope,ownedDisplay,now);
+                runtimeIdentity=new RuntimeIdentity(start,grant,now,visibleBoundAt,evidence());
+                runtimeIdentity.visible=actual.visible;
+                return runtimeIdentity;
+            }catch(RuntimeException invalid){fail(invalid);throw invalid;}
+        }
+        /** Stop, peer EOF and an exceptional exit retire the SAME object. This
+         * cannot release a task/display, restart a Run or renew either deadline. */
+        public synchronized void retire(String reason,long now){
+            need("STOP".equals(reason)||"EOF".equals(reason)||"ERROR".equals(reason)||"DEADLINE".equals(reason),
+                    "CONTROLLER_PRESELECTION_RETIRE_REASON");
+            retired=true;
+            if(terminalReason==null)terminalReason=reason;
+            if(now<observed){refused=true;}else observed=now;
+            if(runtimeIdentity!=null)synchronized(runtimeIdentity.start){runtimeIdentity.start.refused=true;}
+        }
+        public synchronized boolean observeDeadline(long now){
+            if(retired||refused)return true;
+            if(now<observed){fail(new IllegalArgumentException("CONTROLLER_PRESELECTION_RETIRED_OR_CLOCK"));return true;}
+            long deadline=runtimeIdentity==null?context.preparationDeadline:targetConfig.expiresElapsedMs;
+            if(now>=deadline){retire("DEADLINE",now);return true;}return false;
+        }
+        public synchronized Map<String,Object> evidence(){
+            Map<String,Object> out=new LinkedHashMap<String,Object>();
+            out.put("schema","hepta.general-owner-preselection.v1");
+            out.put("phase",retired?"RETIRED":refused?"REFUSED":handoffAttempted?"RUNTIME_HANDOFF_CONSUMED":
+                    targetConfig!=null?"TARGET_COMMITTED":"TARGET_UNBOUND");
+            out.put("task_id",context.taskId);out.put("generation",context.generation);
+            out.put("owner_sha256",context.ownerSha256);out.put("authorization_sha256",context.authorizationSha256);
+            out.put("owner_goal_sha256",context.ownerGoalSha256);out.put("start_attempt_id",context.attemptId);
+            out.put("start_attempt_request_sha256",context.attemptRequestSha256);
+            out.put("owner_uid",context.appUid);out.put("owner_pid",context.appPid);out.put("boot_count",context.bootCount);
+            out.put("locator_sha256",ProfileIdentity.sha(locator.wire()));out.put("locator_captured_elapsed_ms",locator.captured);
+            out.put("preparation_created_elapsed_ms",context.preparationCreated);
+            out.put("preparation_deadline_elapsed_ms",context.preparationDeadline);
+            out.put("budget_id",context.budget.id);out.put("budget_sha256",context.budget.sha256);
+            out.put("initial_lease_ttl_ms",context.budget.ttlMs);
+            out.put("start_visible_observed_elapsed_ms",visibleBoundAt);out.put("observed_elapsed_ms",observed);
+            out.put("target_bound",targetConfig!=null);out.put("target_commit_attempted",targetAttempted);
+            out.put("target_committed_elapsed_ms",targetConfig==null?null:targetCommittedAt);
+            out.put("target_sha256",targetConfig==null?null:targetConfig.profileTarget.sha256);
+            out.put("display_scope_sha256",targetConfig==null?null:targetConfig.publicOwnGroupScope.sha256);
+            out.put("owned_display_id",finalOwnedDisplay<0?null:finalOwnedDisplay);
+            out.put("runtime_handoff_attempted",handoffAttempted);out.put("retired",retired);out.put("refused",refused);
+            out.put("terminal_reason",terminalReason);out.put("actual_task_token_retained",true);
+            out.put("preselection_created_display",false);out.put("preselection_launched_app",false);
+            out.put("permission_input_authorized",false);out.put("physical_input_authorized",false);
+            out.put("cleanup_authorized",false);out.put("serialized_evidence_is_authority",false);
+            out.put("target_commit_one_use",true);out.put("runtime_handoff_one_use",true);
+            return Collections.unmodifiableMap(out);
+        }
+    }
+    public static TargetUnbound bindBeforeTarget(PreselectionContext context,Locator locator,int rootUid,
+            int peerUid,int peerPid,Task actual,long now){
+        return new TargetUnbound(context,locator,rootUid,peerUid,peerPid,actual,now);
+    }
+
     /** Closed broker-side observation hierarchy. No wire constructor, external
      * implementation or effect method exists. The original Bound stays strict. */
     public abstract static class Observation {
@@ -174,6 +390,13 @@ public final class PublicPermissionControllerUi {
                     "CONTROLLER_UI_START_EXPIRED");
             this.locator=locator;this.scope=scope;this.ownedDisplay=ownedDisplay;
             requireActual(actual);original=actual;observed=now;
+        }
+
+        /** Only a consumed root-held target-unbound object can reach this
+         * private constructor; the ordinary Bound constructor is unchanged. */
+        private Bound(TargetUnbound early,Session scope,int ownedDisplay,long now){
+            locator=early.locator;this.scope=scope;original=early.original;this.ownedDisplay=ownedDisplay;
+            observed=now;runtimeHandedOff=true;
         }
         private void requireActual(Task actual){
             need(actual!=null&&actual.id==locator.task&&actual.display==locator.display&&actual.display!=ownedDisplay
@@ -249,10 +472,16 @@ public final class PublicPermissionControllerUi {
         private final Bound start;
         private final GeneralAppPermissionRequest.RuntimeHandoff grant;
         private final long visibleObserved,handoff;
+        private final Map<String,Object> ownerPreselection;
         private long observed;
         private boolean visible=true;
         private RuntimeIdentity(Bound start,GeneralAppPermissionRequest.RuntimeHandoff grant,long now){
-            this.start=start;this.grant=grant;visibleObserved=start.observed;handoff=now;observed=now;
+            this(start,grant,now,start.observed,null);
+        }
+        private RuntimeIdentity(Bound start,GeneralAppPermissionRequest.RuntimeHandoff grant,long now,
+                long visibleAt,Map<String,Object> preselection){
+            this.start=start;this.grant=grant;visibleObserved=visibleAt;handoff=now;observed=now;
+            ownerPreselection=preselection;
         }
         public synchronized void requirePeer(int uid,int pid){start.requirePeer(uid,pid);}
         public synchronized void recheck(Task actual,long now){
@@ -304,6 +533,10 @@ public final class PublicPermissionControllerUi {
             out.put("start_visibility_required",true);out.put("runtime_visibility_required",false);
             out.put("controller_currently_visible",visible);out.put("handoff_one_use",true);
             out.put("user_permission_choice_authorized",false);out.put("serialized_evidence_is_authority",false);
+            if(ownerPreselection!=null){
+                out.put("schema","hepta.permission-controller-runtime-preselection-observation.v1");
+                out.put("owner_preselection",ownerPreselection);
+            }
             return Collections.unmodifiableMap(out);
         }
     }

@@ -1049,6 +1049,13 @@ final class BackgroundSession {
             throw new IOException("CONTROLLER_RUNTIME_OBSERVATION_UNBOUND");
         return new JSONObject(proof.toString());
     }
+    /** Separate target-unbound runtime domain; the old 15-second reader is unchanged. */
+    static JSONObject requirePreselectedControllerRuntimeObservation(JSONObject response,
+            GeneralAppOwnerPreselection actual,GeneralAppResource resource,String preparationId,long preparationDeadline)throws Exception{
+        if(actual==null||resource==null||resource.owner!=actual.run)
+            throw new IOException("OWNER_PRESELECTION_RUNTIME_ORIGINAL_OWNER");
+        return actual.requireRuntime(response.getJSONObject("permission_controller_ui"),resource,preparationId,preparationDeadline);
+    }
     /** No model-issued action can change the immutable package/display binding. */
     JSONObject action(String operation,String pkg,HeptaAccessibilityService.Cancellation cancellation)throws Exception{
         return action(operation,pkg,cancellation,Long.MAX_VALUE);

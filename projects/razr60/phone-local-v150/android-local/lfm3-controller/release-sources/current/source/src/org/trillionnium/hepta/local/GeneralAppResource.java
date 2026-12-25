@@ -48,6 +48,7 @@ final class GeneralAppResource {
         JSONObject last;Process broker;Thread drain;
         private NormalCleanupReply normalCleanupReply;
         private GeneralAppPermissionPreparation permissionBinding;
+        private final GeneralAppOwnerPreselection ownerPreselection;
         private volatile boolean permissionPreparing;
         private final java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean> permissionProofs=
                 new java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean>();
@@ -60,14 +61,20 @@ final class GeneralAppResource {
         JSONObject firstCreateFailure;boolean firstCreateFailureSaved;String firstCreateFailureWriteFailure;
         private volatile org.trillionnium.hepta.background.GeneralAppStartupTrace startupDiagnostic;
         GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256)throws Exception{
+            this(app,selected,task,owner,intent,authorizationSha256,null);
+        }
+        GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256,GeneralAppOwnerPreselection early)throws Exception{
+            if(early!=null&&(early.run!=owner||!task.equals(early.run.task)||intent!=early.run.intent))throw new IllegalStateException("OWNER_PRESELECTION_RESOURCE_OWNER");
+            ownerPreselection=early;
             GeneralAppContactsRouting.requireOrdinaryTarget(selected==null?null:selected.target);
             this.app=app;this.selected=selected;this.task=task;this.owner=owner;this.intent=intent;this.authorizationSha256=authorizationSha256;
             files=new QualificationScopeConfig.FilesRoot(app);journal=new File(files.path,GeneralAppContract.JOURNAL);
             if(MobiMindPrivateFiles.exists(journal))throw new IllegalStateException("上次所选应用会话仍未退出");
             File parent=MobiMindPrivateFiles.directory(new File(files.path,"general-app-v1"),false);
             directory=MobiMindPrivateFiles.directory(new File(parent,task),true);
-            generation=UUID.randomUUID().toString();created=SystemClock.elapsedRealtime();expires=Math.addExact(created,intent.budget.ttlMs);
+            generation=early==null?UUID.randomUUID().toString():early.generation;created=SystemClock.elapsedRealtime();expires=Math.addExact(created,intent.budget.ttlMs);
             boot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
+            if(early!=null&&boot!=early.boot)throw new IllegalStateException("OWNER_PRESELECTION_RESOURCE_BOOT");
             scope=new PublicOwnGroupPolicy.Scope(task,intent.ownerSha256,generation,android.os.Process.myUid(),selected.target,created,expires,boot);
             live=new PublicOwnGroupPolicy.LiveLease(scopeOwner,scope);
             byte[] random=new byte[32];new SecureRandom().nextBytes(random);StringBuilder n=new StringBuilder();for(byte b:random)n.append(String.format(java.util.Locale.ROOT,"%02x",b&255));nonce=n.toString();
@@ -115,8 +122,15 @@ final class GeneralAppResource {
                     +" --ttl-ms "+intent.budget.ttlMs+" --expires-elapsed-ms "+expires;
             owner.requireCurrent();
             state="STARTING";spawned=true;save(false);owner.requireCurrent();
-            broker=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
+            broker=ownerPreselection==null?new ProcessBuilder("su","-c",command).redirectErrorStream(true).start():ownerPreselection.adopt(this);
             drain=new Thread(this::drainBrokerOutput,"hepta-general-app-broker-output");drain.setDaemon(true);drain.start();
+            if(ownerPreselection!=null)ownerPreselection.transfer(this,new String[]{
+                    "--socket","hepta-bg-"+generation,"--owner-uid",Integer.toString(android.os.Process.myUid()),
+                    "--generation",generation,"--allowed-packages",selected.target.packageName,
+                    selected.choice.known()?"--profile-target":"--explicit-profile-target-v2",selected.target.wire(),
+                    "--public-own-group-scope",scope.wire(),"--general-app-lease-v1",selected.choice.wire(),
+                    "--retained-cleanup-token-sha256",GeneralAppContract.sha(nonce.getBytes(StandardCharsets.US_ASCII)),
+                    "--ttl-ms",Long.toString(intent.budget.ttlMs),"--expires-elapsed-ms",Long.toString(expires)});
             long until=SystemClock.elapsedRealtime()+4500;
             while(true){
                 if(owner.cancelled())throw new IllegalStateException("所选应用任务已停止");
@@ -169,8 +183,9 @@ final class GeneralAppResource {
             requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
             if(cancellation.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_CANCELLED");
             if(expected.runtimeHandoffRequested()){
-                JSONObject handoff=BackgroundSession.requireControllerRuntimeObservation(response,expected.locator,generation,scope,
-                        display,created,expected.id,expected.deadline);
+                JSONObject handoff=ownerPreselection==null?BackgroundSession.requireControllerRuntimeObservation(response,expected.locator,generation,scope,
+                        display,created,expected.id,expected.deadline):
+                        BackgroundSession.requirePreselectedControllerRuntimeObservation(response,ownerPreselection,this,expected.id,expected.deadline);
                 expected.observeRuntimeHandoff(handoff,"prepare".equals(operation));
             }else BackgroundSession.requireControllerUiObservation(response,expected.locator,generation,scope,display,created);
             if(!"prepare_done".equals(operation)&&!Boolean.TRUE.equals(response.get("profile_permission_preparing")))

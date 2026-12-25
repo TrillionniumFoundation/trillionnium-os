@@ -27,7 +27,7 @@ final class GeneralAppPermissionPreparation {
         private GeneralAppSession.Run boundRun;
         private LocalModelEngine.RuntimeGeneration boundRuntime;
         private HeptaAccessibilityService boundService;
-        private boolean consumed,retired;
+        private boolean consumed,retired,preselectionClaimed;
         private Start(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator){
             this(goal,locator,null,null);
         }
@@ -76,6 +76,24 @@ final class GeneralAppPermissionPreparation {
                     &&goal.ownerSha256.equals(run.intent.ownerSha256)
                     &&SystemClock.elapsedRealtime()>=locator.captured,
                     "GENERAL_PERMISSION_START_RUN_RETIRED");
+        }
+        /** Actual captured Start/Run only; serialized receipts cannot enter this method. */
+        synchronized org.trillionnium.hepta.background.GeneralAppOwnerPreselectionProtocol.Start claimBeforeTarget(
+                GeneralAppSession.Run run,String generation,int boot){
+            requireBound(run);
+            need(runtimeHandoff&&!preselectionClaimed&&originalAttempt!=null
+                    &&originalAttempt.phase()==GeneralAppStartAttempt.Phase.ADMITTED
+                    &&run.automatic&&run.selected==null&&run.resource==null&&run.permissionPreparation==null
+                    &&run.modelRounds==0&&run.actions==0&&run.round==null&&!run.inModelCall&&!run.cancelled()
+                    &&run.gate.taskId.equals(run.task)
+                    &&SystemClock.elapsedRealtime()<run.preparationDeadline,
+                    "GENERAL_PERMISSION_PRESELECTION_ORIGINAL_RUN");
+            preselectionClaimed=true;
+            return new org.trillionnium.hepta.background.GeneralAppOwnerPreselectionProtocol.Start(
+                    new PublicPermissionControllerUi.PreselectionContext(run.task,generation,run.intent.ownerSha256,
+                            run.authorization.sha256,goal.contractSha256,originalAttempt.id,originalAttempt.requestSha256,
+                            android.os.Process.myUid(),android.os.Process.myPid(),boot,
+                            run.preparationCreated,run.preparationDeadline,run.intent.budget),locator);
         }
         synchronized void retire(GeneralAppSession.Run run){
             if(runtimeHandoff&&boundRun==run)retired=true;

@@ -1,0 +1,15 @@
+{
+  "base_public_commit": "0688106cbad6621d72b5a2bfc724ee4c89eb3f0b",
+  "native_input_manifest": "NATIVE-RUNTIME621.json",
+  "no_private_paths_or_phone_evidence_distributed": true,
+  "private_benchmark_corpus_included": false,
+  "qualified_complete_jar": {
+    "bytes": 7491440,
+    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
+  },
+  "schema": "hepta.public621.provenance.v1",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_parent_version_code": 618,
+  "source_projection": "SOURCE-PROJECTION621.json",
+  "source_version_code": 621
+}

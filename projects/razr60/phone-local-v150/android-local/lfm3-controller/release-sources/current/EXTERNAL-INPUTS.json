@@ -50,21 +50,21 @@
   ],
   "complete_owner_build_bound": true,
   "current_native_added": 0,
-  "current_native_parent_version": 615,
-  "current_native_replaced": 2,
-  "current_native_retained": 72,
+  "current_native_parent_version": 618,
+  "current_native_replaced": 0,
+  "current_native_retained": 74,
   "expected_application_dex": {
-    "bytes": 8005532,
-    "sha256": "6833d704eee468e4b82c336555b83b8dcb82d92ff41d7c1886a043478ab0766b"
+    "bytes": 8051348,
+    "sha256": "adf0f67179e9ff3e2f8229f22a4cc0a9538836f57e73779dc53093c4c0878188"
   },
   "expected_public_identity": {
-    "bytes": 121173,
-    "sha256": "ce636e540c47dadd89784a7b3821ef977907c8e81c33d1d2e1fbb935158c0df3"
+    "bytes": 121656,
+    "sha256": "d177dfdf7564db1d9545d3fe43663e414b559b061a66a41405d880dde6f84989"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
-      "bytes": 9428,
-      "sha256": "c4ca5030c60daec44af8ec85f4d139804d1a35a2479d51716834f9bd16301264"
+      "bytes": 9396,
+      "sha256": "9e5d0085afe1a8b53e45f294d7c8d87490d0b93036d105906b86e93577b5e465"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -75,38 +75,17 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "native_replacement_members": {
-    "lib/arm64-v8a/libhepta_local_runner.so": {
-      "after": {
-        "bytes": 134616,
-        "sha256": "6c8d6698a30f32e7e90301d0973be5c91c45bb75977b21db5df7835983252fa2"
-      },
-      "before": {
-        "bytes": 127616,
-        "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe"
-      }
-    },
-    "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
-      "after": {
-        "bytes": 263656,
-        "sha256": "da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a"
-      },
-      "before": {
-        "bytes": 263720,
-        "sha256": "4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef"
-      }
-    }
-  },
+  "native_replacement_members": [],
   "owner_complete_jar": {
-    "bytes": 7444885,
-    "sha256": "adb2e57cc8da4266b465b5e27cda8a6d6680afa0c840248c5b9b80b1fd5bd9d6"
+    "bytes": 7491440,
+    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
   },
   "owner_complete_unsigned_apk": {
-    "bytes": 80472960,
-    "sha256": "e8310e3cd2c90ebbe8d754c61785609d526436bacc080a10e78d11c6d48e3fd8"
+    "bytes": 80493440,
+    "sha256": "988f23fd43b7a4040aac24bb72b9a1e8ce914690854fb5bf761dfc3710b6ea59"
   },
   "private_benchmark_corpus_included": false,
-  "public_projection_parent_version": 615,
+  "public_projection_parent_version": 618,
   "public_projection_tool_source_version": 592,
   "public_runtime_member_count": 96,
   "runtime_members": {
@@ -497,10 +476,10 @@
   },
   "schema": "hepta.public-successor.external-inputs.v1",
   "source_parent_native_added": 0,
-  "source_parent_native_replaced": 1,
-  "source_parent_native_retained": 73,
+  "source_parent_native_replaced": 0,
+  "source_parent_native_retained": 74,
   "source_parent_revision": 1,
-  "source_parent_version": 616,
+  "source_parent_version": 618,
   "source_revision": 1,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
@@ -530,6 +509,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 618,
-  "version_name": "0.618.0-local-bg-litert"
+  "version_code": 621,
+  "version_name": "0.621.0"
 }

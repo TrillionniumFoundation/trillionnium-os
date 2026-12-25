@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.public620.completed-installation-facts.v1",
+  "version_code": 620,
+  "version_name": "0.620.0-local-bg-litert",
+  "passed": true,
+  "installed": true,
+  "runtime_preserved": true,
+  "installation_receipt": {
+    "bytes": 51512893,
+    "sha256": "f5700ec28f6717cec34bb52f1e4806ace68133b0f1fd6904943472a63331c185"
+  },
+  "signed_apk": {
+    "bytes": 80490743,
+    "sha256": "77764c585c65ec4ba0c6a60ea22fc89897079dcbc4c2a034e58f096d1c9974b1"
+  },
+  "signing_receipt": {
+    "bytes": 4679,
+    "sha256": "47573d15e4fe9f2b4b4c32a378cf6536085d259f9421698930eb7caf665b831a"
+  },
+  "controller_publication": {
+    "published": true,
+    "receipt": {
+      "bytes": 3021,
+      "sha256": "6380537a0021fae3910b74f4cfe20a64fb1d1cc6505b89e16cab1c6865d31e98"
+    },
+    "source_count": 29
+  },
+  "runtime_at_installation": {
+    "schema": "hepta.local-runtime.v3",
+    "model_profile": "sico-gui-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "visual_mode": "tools"
+  },
+  "final_saved_configuration_asserted": false,
+  "current_idle_asserted": false,
+  "all_future_tasks_absent_asserted": false,
+  "archives_preserved": {
+    "files": 38199,
+    "directories": 4416
+  },
+  "native_members": 74,
+  "numerical_equivalence_asserted": false,
+  "business_passes_claimed": 0,
+  "target621": {
+    "installed": false,
+    "installation_receipt_available": false,
+    "immutable_source_parent_version": 618,
+    "entire620_main_source_and_family_preserved": true,
+    "source_comparison": {
+      "modified": 8,
+      "added": 3,
+      "removed": 0,
+      "unchanged": 1934
+    },
+    "class_comparison": {
+      "modified": 73,
+      "added": 15,
+      "removed": 0,
+      "unchanged": 2429
+    },
+    "native_members_identical": 74,
+    "comparison_receipt": {
+      "bytes": 48520,
+      "sha256": "f7d146dbfd266cd5e46d5143b9dff5d5551a7fdde142daf60d0c1c955297ad4c"
+    }
+  },
+  "evidence_kind": "Original completed installation and publication, read on HOST; no new Phone operation.",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "private_identity_or_paths_distributed": false
+}

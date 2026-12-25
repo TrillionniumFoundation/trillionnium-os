@@ -121,6 +121,27 @@ public final class GeneralAppPermissionRequest {
                 throw new IllegalArgumentException("CONTROLLER_UI_HANDOFF_SEQUENCE");
             consumed=true;
         }
+
+        /** Additional exact join for the broker's retained preselection object.
+         * The original claim still checks and consumes this same Sequence grant;
+         * canonical locator equality bridges the two authenticated exchanges.
+         * No serialized preselection evidence is accepted as authority. */
+        synchronized void claimPreselected(BrokerProtocol.Config selected,PublicPermissionControllerUi.Session scope,
+                PublicPermissionControllerUi.Locator locator,PublicPermissionControllerUi.PreselectionContext context,long now){
+            GeneralAppPermissionRequest first=sequence.first;
+            if(selected==null||sequence.admittedConfig!=selected||context==null||locator==null||first.controllerUi==null
+                    ||!first.controllerUi.wire().equals(locator.wire())
+                    ||!context.taskId.equals(first.ownerTask)||!context.generation.equals(first.generation)
+                    ||!context.ownerSha256.equals(first.ownerSha256)
+                    ||!context.authorizationSha256.equals(first.authorizationSha256)
+                    ||!context.ownerGoalSha256.equals(first.ownerGoalSha256)
+                    ||context.appUid!=locator.uid||context.appPid!=locator.pid
+                    ||scope==null||scope.createdElapsedMs<context.preparationCreated
+                    ||scope.createdElapsedMs>=context.preparationDeadline
+                    ||scope.expiresElapsedMs-scope.createdElapsedMs!=context.budget.ttlMs)
+                throw new IllegalArgumentException("CONTROLLER_PRESELECTION_PERMISSION_SEQUENCE");
+            claim(scope,first.controllerUi,now);
+        }
         String preparationId(){return sequence.first.preparationId;}
         long deadline(){return sequence.first.preparationDeadline;}
     }

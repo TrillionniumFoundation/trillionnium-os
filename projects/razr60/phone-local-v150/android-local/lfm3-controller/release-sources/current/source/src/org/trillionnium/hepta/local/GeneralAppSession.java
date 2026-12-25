@@ -768,6 +768,7 @@ final class GeneralAppSession {
         }
         final GeneralAppPermissionPreparation.Start permissionStart;
         volatile GeneralAppPermissionPreparation permissionPreparation;
+        private volatile GeneralAppOwnerPreselection ownerPreselection;
         private volatile GeneralAppVisualCapture.Pending visualCapture;
         private volatile NativeCalendarOcrCancellation visualOcr;
         private final AtomicBoolean catalogueReadIssued=new AtomicBoolean();
@@ -825,6 +826,7 @@ final class GeneralAppSession {
             if(automatic&&resource==null&&SystemClock.elapsedRealtime()>=preparationDeadline)
                 throw new IllegalStateException("本机应用选择的原准备时间已到期，任务未继续。");
             if(resource!=null&&SystemClock.elapsedRealtime()>=workDeadline())throw new IllegalStateException("所选应用任务原租约已到期");
+            GeneralAppOwnerPreselection early=ownerPreselection;if(early!=null&&early.pending())early.requirePending();
         }
         synchronized void registerVisualCapture(GeneralAppVisualCapture.Pending pending){
             requireCurrent();if(pending==null||visualCapture!=null&&!visualCapture.drained())
@@ -999,8 +1001,10 @@ final class GeneralAppSession {
         long workDeadline(){return resource.expires-30000;}
         public boolean cancelled(){return stopped()||session.active!=this;}
         @Override boolean cancelWorkerDrained(){GeneralAppPermissionPreparation permission=permissionPreparation;
-            return super.cancelWorkerDrained()&&(permission==null||permission.drained())&&visualOcr==null;}
-        @Override void cancelOwned(){GeneralAppPermissionPreparation permission=permissionPreparation;if(permission!=null)permission.retire();
+            return super.cancelWorkerDrained()&&(permission==null||permission.drained())&&visualOcr==null
+                    &&(ownerPreselection==null||ownerPreselection.drained());}
+        @Override void cancelOwned(){GeneralAppOwnerPreselection early=ownerPreselection;if(early!=null)early.retire();
+            GeneralAppPermissionPreparation permission=permissionPreparation;if(permission!=null)permission.retire();
             NativeCalendarOcrCancellation ocr=visualOcr;if(ocr!=null)ocr.cancel();
             GeneralAppConfirmation p=confirmation;if(p!=null)p.retire();Round r=round;if(r!=null)r.cancel();
             if(manualLogin!=null)manualLogin.close();else inference.cancelTask();}
@@ -1127,6 +1131,10 @@ final class GeneralAppSession {
                     requireCurrent();if(SystemClock.elapsedRealtime()>=foregroundDeadline)throw new IllegalStateException("后台运行保持服务未就绪，任务未启动。");Thread.sleep(50);
                 }
                 if(automatic){
+                    if(permissionStart!=null&&permissionStart.runtimeHandoff){
+                        ownerPreselection=new GeneralAppOwnerPreselection(session.app,this,permissionStart,routingDirectory);
+                        ownerPreselection.begin();
+                    }
                     prepareAutomaticCatalogue();
                     if(!generalExplicitVisualToolsConfiguration(runtime.configuration()))
                         modelCall(()->{modelTaskBeginIssued=true;inference.beginTask(task);return null;});
@@ -1139,7 +1147,11 @@ final class GeneralAppSession {
                     resource.start();requireCurrent();writeOwnerRecord();
                     manualLogin.serve(this);return;
                 }
-                resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);resource.modelBeginning();
+                GeneralAppOwnerPreselection targetOwner=ownerPreselection;
+                if(targetOwner!=null&&!GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,selected.target)){
+                    targetOwner.abandonTarget();targetOwner=null;requireCurrent();
+                }
+                resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256,targetOwner);resource.modelBeginning();
                 if(!automatic||generalExplicitVisualToolsConfiguration(runtime.configuration()))
                     modelCall(()->{modelTaskBeginIssued=true;inference.beginTask(task);return null;});
                 requireCurrent();
@@ -1373,6 +1385,7 @@ final class GeneralAppSession {
             finally{
                 pageRead.close();
                 sealCancellation();
+                if(ownerPreselection!=null)ownerPreselection.retire();
                 if(catalogueRetirement!=null)try{
                     catalogueCleanup=saveCatalogueInitialCleanup(catalogueRetirement.settleInitial(SystemClock.elapsedRealtime()+5000));
                     writeCatalogueInitial();
@@ -1384,7 +1397,9 @@ final class GeneralAppSession {
                 if(calendarReadGrant!=null)calendarReadGrant.retire();
                 GeneralAppConfirmation pending=confirmation;if(pending!=null){pending.retire();clearConfirmation(pending);}
                 if(round!=null)round.cancel();
-                if(resource!=null)try{resource.closeDisplay(failure);}catch(Exception closeFailure){failure=HeptaAccessibilityService.message(closeFailure);}
+                try{if(resource!=null)resource.closeDisplay(failure);}
+                catch(Exception closeFailure){failure=HeptaAccessibilityService.message(closeFailure);}
+                finally{if(ownerPreselection!=null)ownerPreselection.closeAfterResource(resource);}
                 try{model=manualLogin==null?LocalInference.TaskCleanup.requireTask(task,inference.endTask(task)):LocalInference.TaskCleanup.noWorker(task);}
                 catch(Exception unknown){failure=HeptaAccessibilityService.message(unknown);model=new LocalInference.TaskCleanup(false,true,false,null,null,task,false,null);}
                 boolean cancellationDrained=awaitCancellationDrain(SystemClock.elapsedRealtime()+5000);
@@ -1398,6 +1413,7 @@ final class GeneralAppSession {
                 try{
                     if(terminalObservation!=null)observed=terminalObservation.copy();
                     if(permissionPreparation!=null)permissionPreparation.writeResult(failure);
+                    if(ownerPreselection!=null)ownerPreselection.writeResult();
                     catalogueOtherCleanupKnown=resource==null?model.cleanupKnown&&!hasPending(session.app)&&cancellationDrained&&visualCaptureDrained:
                             resource.finishCleanup(observed,failure,model,goal,actions,cancellationDrained&&visualCaptureDrained);
                     known=catalogueOtherCleanupKnown&&(catalogueRetirement==null||!catalogueRetirement.pending());

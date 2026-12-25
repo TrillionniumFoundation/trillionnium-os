@@ -192,6 +192,7 @@ public final class BackgroundDisplayBroker {
     private final java.util.Map<String,JSONObject> fixedIntentProofs=new java.util.LinkedHashMap<String,JSONObject>();
     private final java.util.Map<String,JSONObject> taskLaunchPolicies=new java.util.LinkedHashMap<String,JSONObject>();
 
+    private GeneralAppOwnerPreselectionBroker.Prepared ownerPreselection;
     private BackgroundDisplayBroker(BrokerProtocol.Config config) throws BrokerProtocol.Refusal {
         this.config = config;
         final GeneralAppBudget initialBudget=GeneralAppBudget.fromBroker(config);
@@ -216,13 +217,17 @@ public final class BackgroundDisplayBroker {
 
     public static void main(String[] args) {
         BackgroundDisplayBroker broker = null;
+        GeneralAppOwnerPreselectionBroker.Prepared early = null;
         int exit = 0;
         try {
             int uid = android.os.Process.myUid();
             if (uid != 0 && uid != 2000) throw new BrokerProtocol.Refusal("BROKER_REQUIRES_EXISTING_SHELL_OR_ROOT");
-            BrokerProtocol.Config config=BrokerProtocol.Config.parse(args);
+            if(args!=null&&args.length==2&&GeneralAppOwnerPreselectionProtocol.MODE.equals(args[0]))
+                early=GeneralAppOwnerPreselectionBroker.await(args[1]);
+            BrokerProtocol.Config config=early==null?BrokerProtocol.Config.parse(args):early.commit.config;
             if(config.publicOwnGroupScope!=null&&uid!=0)throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_ROOT_REQUIRED");
             broker = new BackgroundDisplayBroker(config);
+            broker.ownerPreselection=early;
             final BackgroundDisplayBroker owner = broker;
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 owner.beginCleanup("process_shutdown");
@@ -233,6 +238,7 @@ public final class BackgroundDisplayBroker {
             }, "HeptaBackgroundShutdown"));
             broker.startWatchdog();
             broker.initializeFramework();
+            if(early!=null)early.monitor(()->owner.shutdown("OWNER_PRESELECTION_PEER_RETIRED"));
             broker.listen();
         } catch (Throwable error) {
             exit = 70;
@@ -254,6 +260,7 @@ public final class BackgroundDisplayBroker {
                 broker.printTerminal();
                 if (!"RELEASED".equals(broker.state)) exit = 70;
             }
+            if(early!=null)early.close();
         }
         // Binder threads must not retain an orphaned shell process after the session ends.
         // A profile custodian is deliberately retained when owned-task absence is unknown.
@@ -266,8 +273,12 @@ public final class BackgroundDisplayBroker {
 
     private void initializeFramework() throws Exception {
         if (Looper.getMainLooper() == null) Looper.prepareMainLooper();
-        Object activityThread = Class.forName("android.app.ActivityThread").getMethod("systemMain").invoke(null);
-        Context system = (Context) activityThread.getClass().getMethod("getSystemContext").invoke(activityThread);
+        Context system;
+        if(ownerPreselection!=null)system=ownerPreselection.system;
+        else{
+            Object activityThread = Class.forName("android.app.ActivityThread").getMethod("systemMain").invoke(null);
+            system = (Context) activityThread.getClass().getMethod("getSystemContext").invoke(activityThread);
+        }
         shell = system.createPackageContext("com.android.shell", 0);
         displays = (DisplayManager) shell.getSystemService(Context.DISPLAY_SERVICE);
         keyguard = (KeyguardManager) shell.getSystemService(Context.KEYGUARD_SERVICE);
@@ -480,6 +491,12 @@ public final class BackgroundDisplayBroker {
                         &&SystemClock.elapsedRealtime()>=cleanupWatchdogDeadline())quarantineProfile("cleanup_deadline");
                 return response(r, "RELEASED".equals(state), "RELEASED".equals(state) ? null : "CLEANUP_NOT_CONFIRMED", false);
             }
+            if(ownerPreselection!=null&&permissionControllerUi==null){
+                PublicPermissionControllerUi.Locator captured=ownerPreselection.commit.start.locator;
+                ownerPreselection.commit.owner.requireTargetCurrent(config,config.ownerUid,activeRequestPeerPid,
+                        BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,captured.task,captured.display,
+                            ()->Math.min(r.deadline,ownerPreselection.commit.start.context.preparationDeadline)),SystemClock.elapsedRealtime());
+            }
             if(r.generalVisual!=null&&r.generalVisual.commit())requireGeneralVisualCommitEntry(r);
             else{
                 long entryGuardBegan=generalWindowRpcTiming.beginStage(GeneralAppWindowRpcTiming.ENTRY_GUARD);boolean entryGuardReturned=false;
@@ -578,15 +595,25 @@ public final class BackgroundDisplayBroker {
                     PublicOwnGroupPolicy.Scope scope=config.publicOwnGroupScope;
                     PublicPermissionControllerUi.Session originScope=new PublicPermissionControllerUi.Session(scope.sha256,scope.generation,
                             scope.ownerSha256,scope.appUid,scope.targetUserId,scope.createdElapsedMs,scope.expiresElapsedMs);
-                    PublicPermissionControllerUi.Bound visibleStart=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
-                            config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
-                            activityTasks,displays,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
-                    // Strict visible bind precedes the only private runtime
-                    // handoff; all old non-General/legacy paths retain Bound.
-                    permissionControllerUi=r.generalPermission!=null&&r.generalPermission.runtimeHandoff
-                            ?visibleStart.handoff(originScope,generalPermissionSequence.handoff(r.generalPermission,config,SystemClock.elapsedRealtime()),
-                                    config.ownerUid,activeRequestPeerPid,SystemClock.elapsedRealtime())
-                            :visibleStart;
+                    if(ownerPreselection!=null){
+                        if(r.generalPermission==null||!r.generalPermission.runtimeHandoff)
+                            throw new BrokerProtocol.Refusal("OWNER_PRESELECTION_ORIGINAL_PERMISSION_HANDOFF_REQUIRED");
+                        permissionControllerUi=ownerPreselection.commit.owner.handoff(config,originScope,
+                                generalPermissionSequence.handoff(r.generalPermission,config,SystemClock.elapsedRealtime()),
+                                config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
+                                activityTasks,displays,r.controllerUi.task,r.controllerUi.display,
+                                ()->Math.min(r.deadline,ownerPreselection.commit.start.context.preparationDeadline)),displayId,SystemClock.elapsedRealtime());
+                    }else{
+                        PublicPermissionControllerUi.Bound visibleStart=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
+                                config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
+                                activityTasks,displays,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
+                        // Strict visible bind precedes the only private runtime
+                        // handoff; all old non-General/legacy paths retain Bound.
+                        permissionControllerUi=r.generalPermission!=null&&r.generalPermission.runtimeHandoff
+                                ?visibleStart.handoff(originScope,generalPermissionSequence.handoff(r.generalPermission,config,SystemClock.elapsedRealtime()),
+                                        config.ownerUid,activeRequestPeerPid,SystemClock.elapsedRealtime())
+                                :visibleStart;
+                    }
                 }
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_PHYSICAL_BASELINE);
                 permissionPhysicalBaseline=permissionPhysicalFence(r);permissionProjectionBaseline=permissionProjectionCurrent;profilePreparing=true;
@@ -2593,7 +2620,9 @@ public final class BackgroundDisplayBroker {
                     haltAfterBootRead(known ? 0 : 70);
                 }
                 if (!closing.get()) {
-                    if (now >= expires) shutdown("SESSION_EXPIRED");
+                    if(ownerPreselection!=null&&ownerPreselection.commit.owner.observeDeadline(now))
+                        shutdown("OWNER_PRESELECTION_EXPIRED_OR_RETIRED");
+                    else if (now >= expires) shutdown("SESSION_EXPIRED");
                     else if (!frameworkReady && now - started >= STARTUP_MS) shutdown("FRAMEWORK_STARTUP_DEADLINE");
                     else if (frameworkReady && now - lastUnlockedCheck > ProfileTaskPolicy.MonitorRead.watchdogGap(
                             config.generalAppLease&&config.publicOwnGroupScope!=null&&config.profileTarget!=null))
@@ -2672,6 +2701,7 @@ public final class BackgroundDisplayBroker {
     }
 
     private void beginCleanup(String reason) {
+        if(ownerPreselection!=null)ownerPreselection.commit.owner.retire("STOP",SystemClock.elapsedRealtime());
         closing.set(true);finishGeneralStartupDiagnostics("BROKER_CLEANUP_STARTED");
         WindowInfosCapture inputCapture=calendarWindowCapture;if(inputCapture!=null)inputCapture.retire();
         retirePublicScreenLease();
@@ -4092,7 +4122,8 @@ public final class BackgroundDisplayBroker {
                 .put("personal_notes_task_info_diagnostics",new JSONObject(publicNotesReadFailures.evidence()));
         if(r!=null&&r.generalPermission!=null)
             value.put("general_app_permission_preparation",new JSONObject(r.generalPermission.evidence()));
-        if(permissionControllerUi!=null)value.put("permission_controller_ui",new JSONObject(permissionControllerUi.evidence()));
+        if(permissionControllerUi!=null)value.put("permission_controller_ui",ownerPreselection==null?
+                new JSONObject(permissionControllerUi.evidence()):GeneralAppOwnerPreselectionProtocol.jsonObject(permissionControllerUi.evidence()));
         if(config.publicOwnGroupScope!=null&&permissionProjectionBaseline!=null){
             value.put("profile_initialization_physical_audit",new JSONObject().put("schema","hepta.public-profile-initialization-physical-audit.v1")
                     .put("baseline",new JSONObject().put("0",permissionPhysicalBaseline.get(0)).put("1",permissionPhysicalBaseline.get(1)))

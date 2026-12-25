@@ -1,0 +1,471 @@
+{
+  "android_transport_executed": false,
+  "complete_production_jar": {
+    "bytes": 7491440,
+    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
+  },
+  "inheritance_is_new_execution": false,
+  "model_executions": 0,
+  "model_numerical_equivalence_verified": false,
+  "native_members_preserved": 74,
+  "native_members_rebuilt_for621": 0,
+  "new_full_jar_test_assertions": 193,
+  "new_full_jar_test_cases": 60,
+  "original_qualification": {
+    "bytes": 9701,
+    "sha256": "7461c58544d8331aca8f3b699581b83c93f69e19f9889029fac0633a098d51d2"
+  },
+  "original_results_unchanged": true,
+  "parent_jar": {
+    "bytes": 7444885,
+    "sha256": "adb2e57cc8da4266b465b5e27cda8a6d6680afa0c840248c5b9b80b1fd5bd9d6"
+  },
+  "passed": true,
+  "phone_acceptance_not_included": true,
+  "phone_operations": 0,
+  "post_sign_host_controller_supplements_separate": true,
+  "production_overlay": false,
+  "proof_digests": {
+    "apk_comparison": {
+      "bytes": 2414,
+      "sha256": "f12f3cde0f89f3e59d78e487f59c652322304b3c83da6ec3d364cc9936d2b812"
+    },
+    "automatic_main_full_jar": {
+      "bytes": 22482,
+      "sha256": "9dd4b9681f3529111e057853967da3d0bf6fa9e232529712b21495a3f2c14cf9"
+    },
+    "class_delta": {
+      "bytes": 31392,
+      "sha256": "fab846151cb66ca72e1b02e0fedde5eebe7ea0dc6e2bc44482188a7428d20a0f"
+    },
+    "native_closure": {
+      "bytes": 41245,
+      "sha256": "349ed3ab9571abfba6c72395ab3e3bc72a7d913b0923123d6ed7d48761b68339"
+    },
+    "native_directory_inheritance": {
+      "bytes": 78115,
+      "sha256": "1fa8e3e689beb2417f450ba799e322b8854cac1e9cdc83882af727ff2adf1020"
+    },
+    "prefill_ui_full_jar": {
+      "bytes": 3522,
+      "sha256": "3cb9315cdf5b9fe35c223145eeb31b9694bc606c524b95c139500abfae3d27d2"
+    },
+    "preselection_candidate_byte_bridge": {
+      "bytes": 34695,
+      "sha256": "bc1f5b65c93aa1dec597fd60792c15f94d8cc37a955bedf41c5ab8a2937ba705"
+    },
+    "preselection_original_full_jar": {
+      "bytes": 23300,
+      "sha256": "208011a7cb667414db49a1458f3da89fb9a5b2fdf50e718a817dc2be4f325ede"
+    },
+    "source_merge": {
+      "bytes": 7272,
+      "sha256": "c6328e5f3d5e8cbd332e9979a8a6734bc5e977f14c1a8bb1f892ba7d3763e15a"
+    },
+    "suite_inheritance": {
+      "bytes": 20181,
+      "sha256": "31f60b4983e0819e6e359b1c7cc5f853e3ed8b42edd5b96348d80188bee5a552"
+    },
+    "web_original_full_jar": {
+      "bytes": 4163,
+      "sha256": "16363d41a5fd31aac04739b83a2b5958feae175e4dc11c6dbb5cf5cb6dbbe651"
+    }
+  },
+  "schema": "hepta.public621.qualification-summary.v1",
+  "source_parent_manifest": {
+    "bytes": 359545,
+    "sha256": "4bdc344b5a12c2d18e4e2c91fbba7794bf494b33ba7965d9b26633d5a6c2245b"
+  },
+  "source_parent_version": 618,
+  "suites": [
+    {
+      "all_full_families_equal": true,
+      "assertions": 311,
+      "cases": 102,
+      "full_families": [
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/GeneralAppBudget",
+        "org/trillionnium/hepta/background/GeneralAppPermissionRequest",
+        "org/trillionnium/hepta/background/ProfileIdentity",
+        "org/trillionnium/hepta/background/ProfileTarget",
+        "org/trillionnium/hepta/background/PublicOwnGroupPolicy",
+        "org/trillionnium/hepta/background/PublicPermissionControllerUi"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "preselection_core",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7489647,
+        "sha256": "74de36c23039cd7469f6a1af4f0cbc0ed8ab8fefe749255ba5876dc9b78c86a8"
+      },
+      "original_qualification_version": 619,
+      "original_result": {
+        "bytes": 12314,
+        "sha256": "f093aa87a507c1616cb364310a5ef937febf68ab21007b12faf666564b09439d"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 13,
+      "cases": 7,
+      "full_families": [
+        "org/trillionnium/hepta/background/GeneralAppPermissionRequest",
+        "org/trillionnium/hepta/background/PublicPermissionControllerUi"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "preselection_legacy",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7489647,
+        "sha256": "74de36c23039cd7469f6a1af4f0cbc0ed8ab8fefe749255ba5876dc9b78c86a8"
+      },
+      "original_qualification_version": 619,
+      "original_result": {
+        "bytes": 1544,
+        "sha256": "d4ee3620eedd36489b855a1ad648b92dffcc20db966ff700bd183f813f958407"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 419,
+      "cases": 254,
+      "full_families": [
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker",
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/GeneralAppBudget",
+        "org/trillionnium/hepta/background/GeneralAppOwnerPreselectionBroker",
+        "org/trillionnium/hepta/background/GeneralAppOwnerPreselectionProtocol",
+        "org/trillionnium/hepta/background/GeneralAppPermissionRequest",
+        "org/trillionnium/hepta/background/ProfileIdentity",
+        "org/trillionnium/hepta/background/ProfileTarget",
+        "org/trillionnium/hepta/background/PublicOwnGroupPolicy",
+        "org/trillionnium/hepta/background/PublicPermissionControllerUi",
+        "org/trillionnium/hepta/local/BackgroundSession",
+        "org/trillionnium/hepta/local/GeneralAppOwnerPreselection",
+        "org/trillionnium/hepta/local/GeneralAppPermissionPreparation",
+        "org/trillionnium/hepta/local/GeneralAppResource",
+        "org/trillionnium/hepta/local/GeneralAppSession"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "preselection_transport",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7489647,
+        "sha256": "74de36c23039cd7469f6a1af4f0cbc0ed8ab8fefe749255ba5876dc9b78c86a8"
+      },
+      "original_qualification_version": 619,
+      "original_result": {
+        "bytes": 52788,
+        "sha256": "fb50116f98f0f3d979da373fccc2cc429a4d2200f2026561e86527dbf1bbcf29"
+      }
+    },
+    {
+      "all_full_families_equal": false,
+      "assertions": 309,
+      "cases": 33,
+      "full_families": [
+        "org/trillionnium/hepta/local/GeneralAppPermissionPreparation",
+        "org/trillionnium/hepta/local/GeneralAppSession",
+        "org/trillionnium/hepta/local/GeneralAppStartAttempt",
+        "org/trillionnium/hepta/local/MainActivity"
+      ],
+      "inherited": false,
+      "inherited_as_new_execution": false,
+      "name": "start_handoff",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 2744,
+        "sha256": "8bac5bca350dd59bf59bdfb6caf7ff9312266624b904bcea9b441e298b341419"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 826,
+      "cases": 93,
+      "full_families": [
+        "org/trillionnium/hepta/background/FixedIntentTools",
+        "org/trillionnium/hepta/local/GeneralAppNoteFields",
+        "org/trillionnium/hepta/local/NaturalPageReadIntent",
+        "org/trillionnium/hepta/local/NotesOwnerIntent",
+        "org/trillionnium/hepta/local/TaskAuthorization",
+        "org/trillionnium/hepta/local/web/WebFlightGoal",
+        "org/trillionnium/hepta/local/web/WebShoppingGoal"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "notes_parser",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 78290,
+        "sha256": "187100167a49d258ac40fefc4cd4fa55e82f5b3594c6217aab971437b149ec4b"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 124,
+      "cases": 71,
+      "full_families": [
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/FixedIntentTools",
+        "org/trillionnium/hepta/background/GeneralAppBudget",
+        "org/trillionnium/hepta/background/GeneralAppTaskIntent",
+        "org/trillionnium/hepta/background/ProfileIdentity",
+        "org/trillionnium/hepta/local/GeneralAppNoteFields",
+        "org/trillionnium/hepta/local/NaturalPageReadIntent",
+        "org/trillionnium/hepta/local/NotesOwnerIntent",
+        "org/trillionnium/hepta/local/TaskAuthorization",
+        "org/trillionnium/hepta/local/web/WebFlightGoal",
+        "org/trillionnium/hepta/local/web/WebShoppingGoal"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "notes_entry",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 12059,
+        "sha256": "9f9203182c9384af1f5a98d682cc9d10f82c63ca3a8a3a38ae7c460659762180"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 118,
+      "cases": 35,
+      "full_families": [
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/FixedIntentTools",
+        "org/trillionnium/hepta/background/GeneralAppBudget",
+        "org/trillionnium/hepta/background/GeneralAppTaskIntent",
+        "org/trillionnium/hepta/background/ProfileIdentity",
+        "org/trillionnium/hepta/local/GeneralAppNoteFields",
+        "org/trillionnium/hepta/local/NaturalPageReadIntent",
+        "org/trillionnium/hepta/local/NotesOwnerIntent",
+        "org/trillionnium/hepta/local/TaskAuthorization",
+        "org/trillionnium/hepta/local/web/WebFlightGoal",
+        "org/trillionnium/hepta/local/web/WebShoppingGoal"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "notes_suffix",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 5696,
+        "sha256": "2b744f02b3c1fe1a4b9522fd2c21536116a349ffe169c439ab09c623946c0cf8"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": null,
+      "cases": 31,
+      "full_families": [
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/ExplicitProfileTarget",
+        "org/trillionnium/hepta/background/GeneralAppBudget",
+        "org/trillionnium/hepta/background/GeneralAppCompletedRecovery",
+        "org/trillionnium/hepta/background/GeneralAppContract",
+        "org/trillionnium/hepta/background/GeneralAppRetiredOwnerRecovery",
+        "org/trillionnium/hepta/background/GeneralAppTarget",
+        "org/trillionnium/hepta/background/GeneralAppTaskIntent",
+        "org/trillionnium/hepta/background/ProfileIdentity",
+        "org/trillionnium/hepta/background/ProfileInstallation",
+        "org/trillionnium/hepta/background/ProfileTarget",
+        "org/trillionnium/hepta/background/PublicOwnGroupPolicy",
+        "org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "terminal_ownership_bounds",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 4173,
+        "sha256": "e657f9aa1e2a8c9a562f6b769c31c3c0416277fde72148301be7d090b12c388c"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 31,
+      "cases": 10,
+      "full_families": [
+        "org/trillionnium/hepta/local/ExplicitAgentResource",
+        "org/trillionnium/hepta/local/ExplicitAgentSession",
+        "org/trillionnium/hepta/local/LocalProbeApplication",
+        "org/trillionnium/hepta/local/LocalRuntimeConfig",
+        "org/trillionnium/hepta/local/ModelProfile"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "configuration_predicate",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 102,
+        "sha256": "3fa95520a30a08a45a9ac1f0000ea0226539647c849ea3925f90465d910622d9"
+      }
+    },
+    {
+      "all_full_families_equal": false,
+      "assertions": 82,
+      "cases": 23,
+      "full_families": [
+        "org/trillionnium/hepta/local/ActionDecision",
+        "org/trillionnium/hepta/local/ContactsModelReadSession",
+        "org/trillionnium/hepta/local/DecisionGrammar",
+        "org/trillionnium/hepta/local/ExplicitAgentSession",
+        "org/trillionnium/hepta/local/ExplicitReadOnlySession",
+        "org/trillionnium/hepta/local/GeneralAppSession",
+        "org/trillionnium/hepta/local/LocalInference",
+        "org/trillionnium/hepta/local/LocalModelEngine",
+        "org/trillionnium/hepta/local/LocalRuntimeConfig",
+        "org/trillionnium/hepta/local/LocalToolBenchmarkSession",
+        "org/trillionnium/hepta/local/MemoryAvailability",
+        "org/trillionnium/hepta/local/MobiMindPrivateFiles",
+        "org/trillionnium/hepta/local/ModelFileVerifier",
+        "org/trillionnium/hepta/local/ModelProfile",
+        "org/trillionnium/hepta/local/ModelSettingsMemoryRefusal",
+        "org/trillionnium/hepta/local/NativeContextBudgetFailure",
+        "org/trillionnium/hepta/local/OwnedGenerationScope",
+        "org/trillionnium/hepta/local/OwnedWorkerCancellation",
+        "org/trillionnium/hepta/local/RecoveryDispatch",
+        "org/trillionnium/hepta/local/RecoverySlotHandoff",
+        "org/trillionnium/hepta/local/RuntimeConfigTransaction",
+        "org/trillionnium/hepta/local/SdkExceptionFailure",
+        "org/trillionnium/hepta/local/TaskCancellationQueue",
+        "org/trillionnium/hepta/local/WarmTaskLateRecovery"
+      ],
+      "inherited": false,
+      "inherited_as_new_execution": false,
+      "name": "diagnostic_request",
+      "new_tests_executed": 0,
+      "original_jar": {
+        "bytes": 7444884,
+        "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+      },
+      "original_qualification_version": 616,
+      "original_result": {
+        "bytes": 958,
+        "sha256": "5d243a7cc3a40636468e22340fea3bef6f8a4349dc26b9ea4da4c1eff95af267"
+      }
+    },
+    {
+      "all_full_families_equal": true,
+      "assertions": 244,
+      "cases": 71,
+      "consumer_checks": 47,
+      "consumer_result": {
+        "bytes": 10651,
+        "sha256": "d39c2b0f481517405ac0e680aa2f52e125e1925aab0f7de6ab08894ed28bcb55"
+      },
+      "current_controller_ready_binding_tested": false,
+      "full_families": [
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker",
+        "org/trillionnium/hepta/background/BackgroundOwnedSingleTask",
+        "org/trillionnium/hepta/background/BackgroundOwnedTaskPolicy",
+        "org/trillionnium/hepta/background/BrokerProtocol",
+        "org/trillionnium/hepta/background/WebHelperOwnedTask",
+        "org/trillionnium/hepta/background/WebHelperWindowProof",
+        "org/trillionnium/hepta/local/BackgroundSession",
+        "org/trillionnium/hepta/local/web/WebFlightGoal",
+        "org/trillionnium/hepta/webprotocol/WebEvidenceBinding"
+      ],
+      "inherited": true,
+      "inherited_as_new_execution": false,
+      "name": "web_producer_and_consumer",
+      "new_tests_executed": 0,
+      "original_complete_web_successor_jar_tested": false,
+      "original_jar": {
+        "bytes": 7489647,
+        "sha256": "74de36c23039cd7469f6a1af4f0cbc0ed8ab8fefe749255ba5876dc9b78c86a8"
+      },
+      "original_qualification_version": 619,
+      "original_result": {
+        "bytes": 4163,
+        "sha256": "16363d41a5fd31aac04739b83a2b5958feae175e4dc11c6dbb5cf5cb6dbbe651"
+      }
+    }
+  ],
+  "summary": {
+    "actual_automatic_start_assertions": 97,
+    "actual_automatic_start_cases": 35,
+    "actual_host_assertions": 193,
+    "actual_host_cases": 60,
+    "actual_prefill_ui_assertions": 96,
+    "actual_prefill_ui_cases": 25,
+    "android_transport_executed": false,
+    "baseline_reexecuted": false,
+    "harnesses_recompiled": false,
+    "inherited_configuration_assertions": 31,
+    "inherited_configuration_cases": 10,
+    "inherited_legacy_permission_assertions": 13,
+    "inherited_legacy_permission_cases": 7,
+    "inherited_native_directory_assertions": 66,
+    "inherited_native_directory_cases": 24,
+    "inherited_note_entry_assertions": 124,
+    "inherited_note_entry_cases": 71,
+    "inherited_note_parser_assertions": 826,
+    "inherited_note_parser_cases": 93,
+    "inherited_note_suffix_assertions": 118,
+    "inherited_note_suffix_cases": 35,
+    "inherited_preselection_core_assertions": 311,
+    "inherited_preselection_core_cases": 102,
+    "inherited_preselection_transport_assertions": 419,
+    "inherited_preselection_transport_cases": 254,
+    "inherited_terminal_bound_cases": 31,
+    "inherited_tests_counted_as_new": false,
+    "inherited_web_consumer_checks": 47,
+    "inherited_web_producer_assertions": 244,
+    "inherited_web_producer_cases": 71,
+    "java_classes": 2517,
+    "java_sources": 561,
+    "model_executions": 0,
+    "native_count": 74,
+    "native_executions": 0,
+    "numerical_equivalence_verified": false,
+    "phone_operations": 0,
+    "post_sign_controller_qualification_pending": true,
+    "production_overlay": false,
+    "recorded_build_time_installed_predecessor_version": 618,
+    "source_count": 1945,
+    "source_parent_version": 618,
+    "source_parent_was_installed_at_build": true,
+    "version_code": 621,
+    "whole_class_added": 15,
+    "whole_class_modified": 82,
+    "whole_class_removed": 0,
+    "whole_class_unchanged": 2420
+  },
+  "tested_unchanged_full_families_inherited": true,
+  "version_code": 621,
+  "version_name": "0.621.0",
+  "whole_session_android_start_executed": false
+}

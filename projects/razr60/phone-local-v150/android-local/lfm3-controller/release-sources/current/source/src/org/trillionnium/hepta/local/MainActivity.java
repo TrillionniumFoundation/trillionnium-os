@@ -91,6 +91,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private TextView backgroundSummary,modelDiagnostics,taskDiagnostics;
     private EditText taskInput, probePrompt;
     private TextView modelIdentity, modelInfo, taskState, taskLog, taskResult, probeOutput;
+    private TextView prefillDiagnosticState,prefillDiagnosticEvidence;
+    private Button prefillDiagnosticDetails;
+    private final java.util.List<Button> prefillDiagnosticButtons=new java.util.ArrayList<Button>();
+    private boolean prefillDiagnosticPending;
+    private String prefillDiagnosticFeedback="预填充数值诊断尚未运行。此区状态独立于应用任务；数值一致性尚未比较。";
     private TextView taskAuthorizationInfo;
     private boolean accessibilityUiStarted;
     private boolean ownerCleanupFeedbackPending;
@@ -525,8 +530,23 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
         if(getClass()==BackgroundControlActivity.class){
             diagnostics.addView(text("隔离数值诊断：保存 Qwen/NPU 配置不变。每次仅执行一个固定输入，不操作应用；输出尚须 CPU/HTP 比较。",12));
+            prefillDiagnosticState=text(prefillDiagnosticFeedback,12);
+            prefillDiagnosticState.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            diagnostics.addView(prefillDiagnosticState);
+            prefillDiagnosticDetails=button("展开诊断证据");prefillDiagnosticDetails.setEnabled(false);
+            diagnostics.addView(prefillDiagnosticDetails);
+            prefillDiagnosticEvidence=text("",11);prefillDiagnosticEvidence.setTypeface(Typeface.MONOSPACE);
+            prefillDiagnosticEvidence.setTextIsSelectable(true);prefillDiagnosticEvidence.setVisibility(View.GONE);
+            diagnostics.addView(prefillDiagnosticEvidence);
+            prefillDiagnosticDetails.setOnClickListener(v->{
+                if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed())return;
+                boolean expand=prefillDiagnosticEvidence.getVisibility()!=View.VISIBLE;
+                prefillDiagnosticEvidence.setVisibility(expand?View.VISIBLE:View.GONE);
+                prefillDiagnosticDetails.setText(expand?"收起诊断证据":"展开诊断证据");
+            });
             for(final LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values()){
                 final Button diagnostic=button("预填充数值诊断 · "+selected.label);diagnostics.addView(diagnostic);
+                prefillDiagnosticButtons.add(diagnostic);
                 diagnostic.setOnClickListener(v->runPrefillDiagnostic(diagnostic,selected));
             }
             runLocalToolBenchmark=button("本地工具模型比较 · 正序");diagnostics.addView(runLocalToolBenchmark);
@@ -1424,20 +1444,72 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private void runPrefillDiagnostic(Button button,LocalModelEngine.PrefillCase selected){
         if(getClass()!=BackgroundControlActivity.class||!controlUiCurrent()||!hasWindowFocus()
                 ||isFinishing()||isDestroyed()||!button.isShown()||!button.isEnabled())return;
+        if(prefillDiagnosticPending)return;
         if(engine.isBusy()||tasks.isRunning()||tasks.isBlocked()){
-            probeOutput.setText("已有任务正在运行或退出待确认，请先停止并等待。");return;
+            probeOutput.setText("已有任务正在运行或退出待确认，请先停止并等待。");
+            showPrefillDiagnostic("已有任务或引擎占用，未重复提交诊断。数值一致性尚未比较。",false);
+            refresh();return;
         }
         try{
             ((BackgroundControlActivity)this).startAttemptEntry();
             probeOutput.setText("正在执行 "+selected.label+" 固定输入诊断；不会修改保存配置。");
+            prefillDiagnosticPending=true;
+            showPrefillDiagnostic(selected.label+"：正在执行固定输入诊断。数值一致性尚未比较。",true);
+            updatePrefillDiagnosticButtons(true,tasks.isBlocked());
             engine.start(LocalModelEngine.Request.prefill(selected),result->runOnUiThread(()->{
+                prefillDiagnosticPending=false;
                 renderProbe(result);
                 probeOutput.append("\n诊断采集绑定："+result.receipt.optBoolean("prefill_evidence_binding_valid",false)
                         +"；进程退出："+result.processExitObserved+"；数值一致性尚未比较。");
+                showPrefillDiagnostic(prefillDiagnosticSummary(selected,result),false);
                 refresh();
             }));
             refresh();
-        }catch(Exception refused){probeOutput.setText("诊断未启动："+refused);refresh();}
+        }catch(Exception refused){
+            prefillDiagnosticPending=false;
+            probeOutput.setText("诊断未启动："+refused);
+            showPrefillDiagnostic("诊断请求失败。启动与退出情况以展开的原始记录为准；数值一致性尚未比较。",false);
+            refresh();
+        }
+    }
+    // Presentation only: these values never grant Start, Stop, cleanup or numerical acceptance.
+    static boolean prefillDiagnosticControlsEnabled(boolean busy,boolean blocked,boolean pending){
+        return !busy&&!blocked&&!pending;
+    }
+    private void updatePrefillDiagnosticButtons(boolean busy,boolean blocked){
+        boolean enabled=prefillDiagnosticControlsEnabled(busy,blocked,prefillDiagnosticPending);
+        for(Button diagnostic:prefillDiagnosticButtons)diagnostic.setEnabled(enabled);
+        if(prefillDiagnosticState!=null)prefillDiagnosticState.setText(prefillDiagnosticFeedback
+                +(!prefillDiagnosticPending&&(busy||blocked)?"\n当前有任务、引擎占用或退出待确认；诊断按钮暂不可用。":""));
+    }
+    static LocalModelEngine.PrefillCase prefillDiagnosticCase(LocalModelEngine.Result result){
+        if(result==null||!Boolean.TRUE.equals(result.receipt.opt("prefill_diagnostic_only")))return null;
+        String id=result.receipt.optString("prefill_case","");
+        for(LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values())
+            if(selected.id.equals(id))return selected;
+        return null;
+    }
+    static String prefillDiagnosticSummary(LocalModelEngine.PrefillCase selected,LocalModelEngine.Result result){
+        String label=selected==null?"预填充诊断":selected.label;
+        String end="数值一致性尚未比较。";
+        if(result==null)return label+"：尚未取得执行结果。"+end;
+        if(!result.processExitObserved||result.exitCode==null)
+            return label+"：进程退出尚未确认，请查看原始记录。"+end;
+        if(!Integer.valueOf(0).equals(result.exitCode))
+            return label+"：执行未成功（退出码 "+result.exitCode+"）。"+end;
+        if(!"completed".equals(result.status)||!result.inferenceCompleted)
+            return label+"：进程已退出，但推理未完整完成。"+end;
+        if(selected==null||prefillDiagnosticCase(result)!=selected
+                ||!Boolean.TRUE.equals(result.receipt.opt("prefill_evidence_binding_valid")))
+            return label+"：进程已退出，但本次原始数据绑定未确认。"+end;
+        return label+"：原始数据采集完成，进程已退出（0）。"+end;
+    }
+    private void showPrefillDiagnostic(String summary,boolean collapse){
+        if(prefillDiagnosticState==null)return;
+        prefillDiagnosticFeedback=summary;prefillDiagnosticState.setText(summary);
+        prefillDiagnosticEvidence.setText(probeOutput.getText());
+        prefillDiagnosticDetails.setEnabled(probeOutput.length()>0);
+        if(collapse){prefillDiagnosticEvidence.setVisibility(View.GONE);prefillDiagnosticDetails.setText("展开诊断证据");}
     }
 
     private void runProbe(boolean image,int maxTokens){
@@ -2131,6 +2203,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         String raw=result.rawText.length()>16000?result.rawText.substring(0,16000)+"\n（此处显示前 16000 字符，完整输出保存在凭据目录）":result.rawText;
         probeOutput.setText("状态："+result.status+"\n真实进程退出："+result.processExitObserved+" / "+result.exitCode
             +"\n推理完整完成："+result.inferenceCompleted+"\n\n"+raw+"\n\n凭据："+result.runDirectory+"\n"+receipt);
+        LocalModelEngine.PrefillCase selected=prefillDiagnosticCase(result);
+        if(selected!=null&&!prefillDiagnosticPending)showPrefillDiagnostic(prefillDiagnosticSummary(selected,result),false);
     }
     private void runVisualProbe(String nonce,boolean conflict){
         if(!controlUiCurrent())return;
@@ -2384,6 +2458,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 :"后台应用范围（需重新确认）");
         stopTask.setEnabled(!(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))&&(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy())));
         runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
+        updatePrefillDiagnosticButtons(busy,tasks.isBlocked());
         runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartMobi048Diagnostic());
         acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
         acknowledgeMobi048.setEnabled(!profileCatalogueLoading&&!automaticStartPending()&&mobi048Diagnostic.canAcknowledgeInterruption());

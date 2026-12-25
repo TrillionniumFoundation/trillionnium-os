@@ -1,0 +1,28 @@
+{
+  "all_exit_codes_zero": true,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "command_count": 7,
+  "credential_values_distributed": false,
+  "installation_receipt_included": false,
+  "no_internet_permission": true,
+  "original_payload_unchanged": true,
+  "original_result": {
+    "bytes": 4673,
+    "sha256": "7355080e3f30cbfb67ad8569cf02ce4526d9bcf52f56d3ff92187fd3cfbe04b0"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.public621.signing-facts.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80511223,
+    "sha256": "8cd8207a70b3c40bd266a460fdcbcd4c3afa0b2eec07573cd71abf6b25b51883"
+  },
+  "signer_invocations": 1,
+  "unsigned_apk": {
+    "bytes": 80493440,
+    "sha256": "988f23fd43b7a4040aac24bb72b9a1e8ce914690854fb5bf761dfc3710b6ea59"
+  },
+  "version_code": 621,
+  "version_name": "0.621.0"
+}

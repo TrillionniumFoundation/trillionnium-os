@@ -1,31 +1,15 @@
 {
-  "class_modified": 9,
-  "class_unchanged": 2492,
-  "compiled_production_byte_equal": true,
-  "complete_build_comparison": "PUBLIC-BUILD-COMPARISON615.json",
-  "complete_jar": {
-    "bytes": 7438619,
-    "sha256": "0b6aa6c0772b069252302a95878edc485271a1ecb39ef6b35b47791febaa1c71"
+  "base_public_commit": "0688106cbad6621d72b5a2bfc724ee4c89eb3f0b",
+  "native_input_manifest": "NATIVE-RUNTIME621.json",
+  "no_private_paths_or_phone_evidence_distributed": true,
+  "private_benchmark_corpus_included": false,
+  "qualified_complete_jar": {
+    "bytes": 7491440,
+    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
   },
-  "complete_production_classes": 2501,
-  "complete_production_source_files": 1942,
-  "current612_class_modified": 1,
-  "current612_class_unchanged": 2500,
-  "native_members_retained": 74,
-  "private_source_paths_distributed": false,
-  "production_java_files": 558,
-  "public_projection_parent_version": 611,
-  "public_source_files": 804,
-  "public_source_manifest": {
-    "bytes": 146811,
-    "sha256": "4e9db9b36a3a1f76872bde175d6735bb1c370a1a766f9e9a6fac843941b26c15"
-  },
-  "recorded_build_time_installed_predecessor_version": 612,
-  "schema": "hepta.public615.source-provenance.v1",
-  "source_additions": 0,
-  "source_changes": 5,
-  "source_parent_version": 611,
-  "source_projection": "SOURCE-PROJECTION615.json",
-  "source_removals": 0,
-  "version_code": 615
+  "schema": "hepta.public621.provenance.v1",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_parent_version_code": 618,
+  "source_projection": "SOURCE-PROJECTION621.json",
+  "source_version_code": 621
 }
