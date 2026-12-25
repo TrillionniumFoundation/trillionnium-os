@@ -8,24 +8,23 @@
   "link_dependencies": [
     {
       "bytes": 5191872,
-      "path": "OUTPUT_ROOT/link-dependencies/libgeniex.so",
+      "path": "RUNTIME_ROOT/lib/arm64-v8a/libgeniex.so",
       "sha256": "5f0f73a3f3e48a36dd0f8e77754121dfd74d68f13a7fa82ce59b55ff78c33b8c"
     },
     {
       "bytes": 4452696,
-      "path": "OUTPUT_ROOT/link-dependencies/libllama.so",
+      "path": "RUNTIME_ROOT/lib/arm64-v8a/libllama.so",
       "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
     },
     {
       "bytes": 1064976,
-      "path": "OUTPUT_ROOT/link-dependencies/libggml-base.so",
+      "path": "RUNTIME_ROOT/lib/arm64-v8a/libggml-base.so",
       "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
     }
   ],
   "ndk_release": "r28c",
   "original_result": {
     "bytes": 30882,
-    "path": "OWNER_EVIDENCE_ROOT/warm-terminal-exit/NATIVE-BUILD.json",
     "sha256": "60b1fac8344b645eacc24a73245b7b07ce226d51ca0eee36b9153df0692b2648"
   },
   "packaging": {
@@ -35,7 +34,6 @@
     ],
     "original_result": {
       "bytes": 1516,
-      "path": "OWNER_EVIDENCE_ROOT/warm-terminal-exit/PAYLOAD.json",
       "sha256": "493cb2334b872ef10c559a30922e0c9cf6f0300c227c65543e7cf115a4dba91a"
     }
   },

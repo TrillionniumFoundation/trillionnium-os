@@ -24,7 +24,6 @@
   "ndk_release": "r28c",
   "original_result": {
     "bytes": 3092,
-    "path": "OWNER_EVIDENCE_ROOT/owned-force/NATIVE-BUILD.json",
     "sha256": "8e31b9f2af064837acc452ae41ccb96ec9900e1dc6046800ee644e53fc9ec73e"
   },
   "recipe_executed": false,

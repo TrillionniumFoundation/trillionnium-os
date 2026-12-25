@@ -1,50 +1,55 @@
-# 构建 Hepta 616 公开源码
+# 构建 Hepta 620 公开源码
 
-本目录的源码目标是 **0.616.0-local-bg-litert**。完整生产源清单为 1,942 项，公开投影为 803 个文本，其中 558 个 Java 源与完整生产源逐字相同。完整 Java 8 构建使用原 8 个固定依赖，生成 2,502 个应用类。
+源码目标为 **0.620.0-local-bg-litert**，完整源父本为 618。生产清单有 **1,942 项、558 个 Java 源**；公开投影包含 **804 个源码文本**，558 个 Java 与生产源逐字相同。Java 8 构建使用原 8 个固定依赖，生成 **2,502 个应用类**。源码、固定输入和实际构建结果分别见 [PUBLIC-SOURCE-MANIFEST.json](PUBLIC-SOURCE-MANIFEST.json)、[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 和 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。
 
-完整应用 JAR 为 7,444,884 字节，SHA-256 `f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5`。原 APK 八条打包命令已完成；未签 APK 为 80,472,960 字节，SHA-256 `98e4d403ceaaa9ef92f5e6edfbd72236c249df5ff61e0f66eff1e5c77a9fa809`。
+## 已完成的生产与公开构建
 
-616 已用原证书完成签名：签包 80,490,743 字节，SHA-256 `a9ad42f01d8a9ce938f4fb48961bdc708c523ff900d01e5b572e861d229b0a87`；签名结果 SHA-256 为 `6734eab05c41a219a3394128aeea9e418e94d0a76d3eaa99ba88df8dcc4f16d5`。包内无 INTERNET 权限。**手机已独立读回为 615（0.615.0），616 待从实际 615 正常升级；签名不等于手机业务、完整关闭或数值验证通过。**
+| 产物 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| 完整生产 / 公开相同 JAR | 7,446,677 | `3dd35ff2f95efcb58e7d4adee47fcdbb25e4b87f2175af306f98eb9e6094bb9f` |
+| 生产未签 APK | 80,472,960 | `51c898432c2ffaef3c944ad666dbc2ba2329c6a53d1d14665376321c1318b19b` |
+| 同证书签名 APK | 80,490,743 | `77764c585c65ec4ba0c6a60ea22fc89897079dcbc4c2a034e58f096d1c9974b1` |
+| 公开未签 APK | 80,214,025 | `7de3a4e02f3e8ed36cc5e5e4266b5ccf3e9402f5f3bc73b6b8ed8f240121012e` |
 
-## 固定输入与已完成的公开构建
+620 已从实际 618 完成正常安装，模型、运行配置、历史与存档的原保留核对通过，配套控制器已发布。上述公开未签 APK 没有用于签名或安装；手机上的安装包是表中的同证书生产签包。包内无 INTERNET 权限，这不替代目标购物、航班 App 自身的联网条件。[安装与业务状态](STATUS.json)
 
-按 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 准备固定工具、8 个编译依赖与完整运行库，使用 CONFIG.example.json 填写本机路径，输出置于源码树外。原公开 builder 与 verifier 未改；原八步依次为 javac、D8、aapt compile、aapt link、zipalign、alignment check、badging 和 permissions，不下载、签名、安装或访问手机。
+## 复现入口
+
+按照 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 准备固定工具、8 个编译依赖及匹配的完整运行库。以 [build/CONFIG620.example.json](build/CONFIG620.example.json) 填写本机路径，输出使用源码树外的新目录。公开包不包含模型、签名私钥或专有运行库二进制。
 
     python3 -I -B build/verify_public_source.py
-    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public616-build
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public620-build
 
-**公开 616 的独立八步重建已实际通过，八条命令均返回 0。** 803 个公开文本、558 个 Java 源生成的完整 JAR 与生产 JAR 逐字相同；2,502 个应用类、应用与依赖 DEX、Manifest 和资源以及 74 个 native 成员均与生产包匹配。原公开构建结果 SHA-256 为 `98f069fba30fb6fb49d2c0141441d12367c4844bf75587a48d12170f9009f6c7`。
+**原公开八步已实际完成且全部返回 0：** javac、D8、aapt compile、aapt link、zipalign、alignment check、badging、permissions。没有新编译框架；公开 builder 按既有固定入口运行。本轮公开重建不执行签名、安装、手机输入或模型推理。[原构建结果](PUBLIC-BUILD-RESULT620.json)
 
-公开未签 APK 为 80,212,779 字节，SHA-256 `8254a117a0279fdd6ec882e9324d53d7a5736093c7f360be40d7b8d700fde0a1`。本次公开构建没有执行签名、安装、手机输入或模型推理；616 的手机业务与五组数值验证仍待完成。
+实际产物比较确认：完整 JAR、2,502 个类、应用与依赖 DEX、Manifest、资源及 **74 个 native 成员**与 620 生产包一致。公开 APK 有 101 个成员，生产 APK 有 104 个；99 个共同成员逐字相同，两项预期差异为公开 build identity 和合成 benchmark 语料，三项私有资格资产不进入公开包。因此不宣称两份 APK 整包相同。[逐成员比较](PUBLIC-BUILD-COMPARISON620.json)
 
-74 个 native 成员中 73 个保留，一个固定诊断 runner 替换。该 runner 为 134,616 字节，SHA-256 `6c8d6698a30f32e7e90301d0973be5c91c45bb75977b21db5df7835983252fa2`；此次公开文本不携带专有二进制，匹配文件需单独提供。公开 C/Python 源不代表已重新编译所有 vendor/NDK 组件，保留的旧 native recipe 仍具有父版本范围。
+## 与 618 和公开 616 的关系
 
-对两份实际 APK 的逐成员读取比较确认：公开包含 101 个成员，生产包含 104 个成员；99 个共同成员逐字相同，两项预期差异仅为合成 benchmark 语料与公开 build identity，三项私有资格资产被排除。因此不宣称公开 APK 与私有 APK 整包相同。
+620 对完整 618 生产源只修改 **MainActivity 诊断状态界面和 Manifest 版本**。2,493 个类逐字保留，9 个 Main 类变化，无新增或删除类；所有 74 个 native 成员保留 618 原件。618 的视觉运行库私有目录修复完整保留，不回退到旧 616 的视觉 runner。
 
-## 生产差异与实际 HOST 资格
+生产 APK 相对 618 有 104 个成员，101 个相同，三项变化为 Manifest、应用 DEX 和 build identity；没有再次替换 native 成员。继承的固定文本诊断 runner 仍为 134,616 字节 / `6c8d6698a30f32e7e90301d0973be5c91c45bb75977b21db5df7835983252fa2`。native 源和具体复现边界见 [NATIVE-REBUILD-SOURCES620.json](NATIVE-REBUILD-SOURCES620.json)；公开 C/Python 源不表示此次重新编译了全部 vendor/NDK 二进制。
 
-616 以完整合格 615 源为父，保留期间的模型接收、Notes、恢复及界面改动。此次合入自动选择的统一 selection 语义、handoff 后/admission 前的真实失败终态，以及固定 prefill 诊断请求与生命周期边界。公开 609→616 共 15 件生产文本变化，另有 5 件构建元数据更新；九项既有公开适配继续保留。
+相对已发布 616，公开源码为 10 项修改、1 项新增、0 删除；包含必要的 `native/owned-leader-force.inc`。32 项发布文本还含固定输入、清单、构建结果与测试资料。五份根文档在该源码增量之外，未纳入生产源码哈希清单；文档状态更新不改变已经验证的应用 JAR。
 
-同一个完整 616 JAR 已执行下列原 HOST 套件，没有生产类覆层：
+## 资格按实际执行版本分列
 
-| 套件 | 实际案例 | 已计检查 |
-| --- | ---: | ---: |
-| Start / handoff | 33 | 309 |
-| Main 自动选择 | 35 | 97 |
-| Notes parser | 93 | 826 |
-| Notes entry | 71 | 124 |
-| Notes suffix | 35 | 118 |
-| 终态归属与边界 | 31 | 未单列 |
-| 配置 predicate | 10 | 31 |
-| 诊断 Request 边界 | 23 | 82 |
-| 合计 | 331 | 1,587 |
+| 范围 | 实际案例 | 已计检查 | 本轮处理 |
+| --- | ---: | ---: | --- |
+| 620 诊断状态 UI 逻辑，完整 JAR | 25 | 96 | 实际执行；无生产类覆层 |
+| 616 原综合 HOST 资格 | 331 | 1,587 | 保留原结果，未冒称重新执行 |
+| 618 native 目录身份定向资格 | 24 | 66 | 保留原结果，未冒称重新执行 |
 
-31 案终态套件没有单独报告 check 数，合计未补造这一计数。首轮失败保留；三处旧 automatic 预期按已审的空 selection 语义修正，manual、身份、owner、阶段和预算等拒绝断言保留。最终综合资格 SHA-256 为 `656b16b9e12adef2960b3d7309c087d6617d3314573c60daed0e1f2e48b0ba76`。
+620 的 25/96 验证完成/失败状态、展开证据和忙碌按钮等边界，不是 Android 实屏或模型测试。原 616 的 331 案包含 Start/handoff、Main 自动选择、Notes、终态、配置和诊断请求边界；其中 31 案终态套件没有单列 check 数，1,587 不补造这一计数。原首轮失败与修正依据保留。[公开资格](PUBLIC-QUALIFICATION620.json)；[620 UI 原结果](tests/prefill-diagnostic-presentation/RESULT.json)；[618 原定向资格](tests/native-directory-identity/RESULT.json)
 
-这些结果验证 HOST 代码与契约，没有执行实际模型、Phone 输入或 native 数值推理。五项 CPU/HTP 诊断实际执行仍为 0；GPU 热稳定、MoE、购物结果、携程登录后结果和长期后台表现仍按各自实测验收。
+历史 616 五次实际 prefill 已另行完成原件采集与数值比较，**不是这些 HOST 构建测试的执行内容**。数据完整，但数值等价为 false；其生产者版本为 616，原件读取版本为 616/618，不能计作 620 数值测试。620 业务、GPU 热稳定、MoE 与长期后台性能仍分别验收。[数值说明](MODELS.zh.md)
 
-## 保留的公开 609 历史
+## 保留的历史公开构建
 
-609 曾完成一次独立公开八步构建：558 个 Java 源、2,501 个应用类，完整 JAR、两份 DEX、资源与 74 个 native 成员均匹配对应生产构建；原结果 SHA-256 为 `974e82d215e25c3c7841cfaf219e24614c5ae33584144d009075f3641b120ec4`。其完整 JAR 为 7,438,024 字节 / `69aa6fa376c0d26c05d86d7ac15bb1f2e88cfd64f53177fd9b27823c8f74b30e`；已核手机 609 签包为 80,482,551 字节 / `ed5bb995005df94e21f1e206268437e5e75baddacf8bb825764adc4da0dcb797`。
+609 的原公开八步构建包含 558 个 Java、2,501 类，完整 JAR、DEX、资源和 74 个 native 成员与对应生产构建匹配；结果 SHA-256 为 `974e82d215e25c3c7841cfaf219e24614c5ae33584144d009075f3641b120ec4`。其 Notes 资格为 35/118 和 24/138，其余 2,499 类按原 608 范围继承。
 
-原 609 Notes 资格为 35 案/118 检查和 24 案/138 检查，其余 2,499 类继承对应 608 结果。这些构建、资格及业务记录继续属于原版本，不计作 616 新测试。逐项状态见 [STATUS.json](STATUS.json)，源码与构建来源见 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。
+616 也完成了公开八步重建，558 个 Java、2,502 类，结果 SHA-256 为 `98f069fba30fb6fb49d2c0141441d12367c4844bf75587a48d12170f9009f6c7`。其完整 JAR 为 7,444,884 字节 / `f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5`。原来源记录保存在 [SOURCE-PROVENANCE616.json](SOURCE-PROVENANCE616.json)，版本对应业务记录继续保留在 [STATUS.json](STATUS.json)。
+
+## 生成中间文件清理
+
+620 的正常安装和构建留存后，按完整 SHA-256 清单删除 14,541 个旧编译中间文件（184,191,532 字节）。本批 124 个保留项复核无变化，源码和当前 APK 保留。清理结果与业务测试结果分别记录于 [STATUS.json](STATUS.json)。

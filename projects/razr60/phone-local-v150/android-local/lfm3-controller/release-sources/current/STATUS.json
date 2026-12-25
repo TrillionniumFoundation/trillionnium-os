@@ -1,10 +1,7 @@
 {
-  "schema": "hepta.root.public-release-status.v3",
-  "version_code": 616,
-  "version_name": "0.616.0-local-bg-litert",
-  "status_kind": "qualified_signed616_normal_upgrade_from_observed615_pending",
-  "installed_identity_independently_verified": false,
-  "installed_apk": null,
+  "schema": "hepta.root.public-release-status.v4",
+  "version_code": 620,
+  "version_name": "0.620.0-local-bg-litert",
   "original609_qualification": {
     "notes_cases": [
       35,
@@ -56,21 +53,9 @@
     "host_logical_bytes_removed": 3533118471,
     "host_files_removed": 42698,
     "is_net_free_space_measurement": false,
-    "unknown_external_staging_items": 6
+    "unknown_external_staging_items": 6,
+    "scope": "historical cumulative total at the preceding publication; not a latest filesystem free-space measurement"
   },
-  "remaining": [
-    "616 installation and same-version Notes/Calculator/Files with independent close evidence",
-    "product App data error root cause and actual detail result",
-    "native Ctrip authenticated or guest current flight results",
-    "current-image visual inference and App task",
-    "CPU versus HTP batched-prefill numerical correctness; five real cases remain unexecuted",
-    "GPU thermal stability and sustained workload tests",
-    "MoE on-device validation",
-    "USB unplug, process loss and reboot recovery actual tests",
-    "thermal, memory pressure and main-display resource contention",
-    "remaining App-by-App business coverage"
-  ],
-  "publication_status_at_capture": "source616_and_five_documents_prepared; no_git_publication_by_this_document_step",
   "notes609_qwen": {
     "verified": true,
     "local_model": "qwen3.5-4b-q4_0",
@@ -178,7 +163,8 @@
       19.14,
       20.59
     ],
-    "upstream_reported_cases": 43
+    "upstream_reported_cases": 43,
+    "scope": "saved research metadata; not a claim of availability on the user request date or of on-device validation"
   },
   "cleanup_npu609_generated": {
     "passed": true,
@@ -234,7 +220,6 @@
       "generation": "6464b31639825e9dafd228e93e15297e4679a6e5589208b49ee598c8ff1c6fe2"
     }
   },
-  "installed": false,
   "current_phone_identity_claimed": true,
   "historical609_installation": {
     "installed_identity_independently_verified": true,
@@ -480,70 +465,645 @@
     "build_phone_operations": 0,
     "build_model_executions": 0
   },
-  "runtime_preservation616": {
-    "supported_contract_formats": 6,
-    "policy": "preserve the actual existing validated runtime configuration; do not select a new default",
-    "requested_default_model_change": false,
-    "installed_readback_pending": true,
-    "recommended_complex_tools": {
-      "profile": "qwen3.5-4b-q4_0",
-      "compute": "npu",
-      "context_tokens": 8192,
-      "threads": 4
-    },
-    "lightweight_text_backup": {
-      "profile": "lfm3-1.7b-qad-q4_0",
-      "compute": "npu",
-      "context_tokens": 8192,
-      "threads": 4
-    }
-  },
-  "current616_business": {
-    "notes": "pending_installation_and_same_version_business",
-    "calculator": "pending_installation_and_same_version_business",
-    "files": "pending_installation_and_same_version_business",
-    "product": "pending; historical609_app_data_error_remains_failure",
-    "native_flight": "pending; login_or_result_page_not_yet_verified",
-    "visual_gui": "pending_current_image_and_same_version_business"
-  },
-  "prefill616": {
-    "host_request_boundary_passed": true,
-    "cases": [
-      "cpu",
-      "htp16",
-      "htp31",
-      "htp32",
-      "htp-default"
-    ],
-    "actual_cases_completed": 0,
-    "actual_numeric_comparison": false,
-    "full_vocabulary_float32": true,
-    "actual_context_params_required": true,
-    "implicit_cpu_fallback_allowed": false,
-    "production_default_changed": false
-  },
   "historical_evidence_identifiers_omitted": [
     "product task/session identifiers",
     "calculator display identifiers"
   ],
-  "installation_succeeded_by_this_task": false,
-  "installed_identity_scope": "target616",
-  "latest_independent_phone_identity": {
-    "version_code": 615,
-    "version_name": "0.615.0",
-    "apk_sha256": "c491a6001a4c28aa5043ce9fe980ae308c97480925e61183fa9a88c0b72da57d",
-    "verified": true,
-    "readonly_commands": 7,
-    "exit_code": 0,
-    "model_or_business_execution": false
+  "status_kind": "installed620_qwen_settings_confirmed_same_version_business_pending",
+  "installed": true,
+  "installed_identity_independently_verified": true,
+  "installed_identity_scope": "actual620 normal upgrade from actual618; frozen observation, not continuous monitoring",
+  "installed_apk": {
+    "bytes": 80490743,
+    "sha256": "77764c585c65ec4ba0c6a60ea22fc89897079dcbc4c2a034e58f096d1c9974b1"
   },
-  "current_phone_identity_claim_scope": "latest independent615 readback only; target616 not installed",
-  "installation_attempt616": {
-    "passed": false,
+  "installation_succeeded_by_this_task": true,
+  "current_phone_identity_claim_scope": "actual620 installation readback; later settings state is separately recorded",
+  "latest_independent_phone_identity": {
+    "version_code": 620,
+    "version_name": "0.620.0-local-bg-litert",
+    "apk_sha256": "77764c585c65ec4ba0c6a60ea22fc89897079dcbc4c2a034e58f096d1c9974b1",
+    "verified": true,
+    "source": "actual normal-installation readback",
+    "global_idle_inferred_for_later_tasks": false
+  },
+  "publication_status_at_capture": "620 source delta and five document drafts prepared; latest verified remote remains public616 baseline415e; no Git writes by this documentation step",
+  "historical616_publication_snapshot": {
+    "status_kind": "qualified_signed616_normal_upgrade_from_observed615_pending",
+    "installed_identity_independently_verified": false,
+    "installed_apk": null,
     "installed": false,
-    "expected_predecessor_version": 612,
-    "blocked_before_arm_or_install_write": true,
-    "reason": "expected_installed_apk_path_changed",
-    "latest_readback_version": 615
+    "publication_status_at_capture": "source616_and_five_documents_prepared; no_git_publication_by_this_document_step",
+    "runtime_preservation616": {
+      "supported_contract_formats": 6,
+      "policy": "preserve the actual existing validated runtime configuration; do not select a new default",
+      "requested_default_model_change": false,
+      "installed_readback_pending": true,
+      "recommended_complex_tools": {
+        "profile": "qwen3.5-4b-q4_0",
+        "compute": "npu",
+        "context_tokens": 8192,
+        "threads": 4
+      },
+      "lightweight_text_backup": {
+        "profile": "lfm3-1.7b-qad-q4_0",
+        "compute": "npu",
+        "context_tokens": 8192,
+        "threads": 4
+      }
+    },
+    "current616_business": {
+      "notes": "pending_installation_and_same_version_business",
+      "calculator": "pending_installation_and_same_version_business",
+      "files": "pending_installation_and_same_version_business",
+      "product": "pending; historical609_app_data_error_remains_failure",
+      "native_flight": "pending; login_or_result_page_not_yet_verified",
+      "visual_gui": "pending_current_image_and_same_version_business"
+    },
+    "prefill616": {
+      "host_request_boundary_passed": true,
+      "cases": [
+        "cpu",
+        "htp16",
+        "htp31",
+        "htp32",
+        "htp-default"
+      ],
+      "actual_cases_completed": 0,
+      "actual_numeric_comparison": false,
+      "full_vocabulary_float32": true,
+      "actual_context_params_required": true,
+      "implicit_cpu_fallback_allowed": false,
+      "production_default_changed": false
+    },
+    "installation_succeeded_by_this_task": false,
+    "installed_identity_scope": "target616",
+    "latest_independent_phone_identity": {
+      "version_code": 615,
+      "version_name": "0.615.0",
+      "apk_sha256": "c491a6001a4c28aa5043ce9fe980ae308c97480925e61183fa9a88c0b72da57d",
+      "verified": true,
+      "readonly_commands": 7,
+      "exit_code": 0,
+      "model_or_business_execution": false
+    },
+    "current_phone_identity_claim_scope": "latest independent615 readback only; target616 not installed",
+    "installation_attempt616": {
+      "passed": false,
+      "installed": false,
+      "expected_predecessor_version": 612,
+      "blocked_before_arm_or_install_write": true,
+      "reason": "expected_installed_apk_path_changed",
+      "latest_readback_version": 615
+    },
+    "remaining": [
+      "616 installation and same-version Notes/Calculator/Files with independent close evidence",
+      "product App data error root cause and actual detail result",
+      "native Ctrip authenticated or guest current flight results",
+      "current-image visual inference and App task",
+      "CPU versus HTP batched-prefill numerical correctness; five real cases remain unexecuted",
+      "GPU thermal stability and sustained workload tests",
+      "MoE on-device validation",
+      "USB unplug, process loss and reboot recovery actual tests",
+      "thermal, memory pressure and main-display resource contention",
+      "remaining App-by-App business coverage"
+    ],
+    "scope": "exact prior public616 document snapshot before later installation and diagnostic collection; not current620 status"
+  },
+  "historical_results_not_counted_as620": true,
+  "historical616_actual_installation": {
+    "passed": true,
+    "installed": true,
+    "result_bytes": 51252462,
+    "result_sha256": "12360ff05a6485d761455afcd821d0faa0d30d24f7fb2a804480f4fd8b66ce0e",
+    "is_current620_installation": false
+  },
+  "signed620": {
+    "passed": true,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 80490743,
+      "sha256": "77764c585c65ec4ba0c6a60ea22fc89897079dcbc4c2a034e58f096d1c9974b1"
+    },
+    "result": {
+      "bytes": 4679,
+      "sha256": "47573d15e4fe9f2b4b4c32a378cf6536085d259f9421698930eb7caf665b831a"
+    },
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "no_internet_permission": true,
+    "signer_invocations": 1,
+    "commands_exit_zero": 7,
+    "business_or_numerical_pass_inferred": false
+  },
+  "installation620": {
+    "passed": true,
+    "installed": true,
+    "predecessor_version": 618,
+    "target_version": 620,
+    "result": {
+      "bytes": 51512893,
+      "sha256": "f5700ec28f6717cec34bb52f1e4806ace68133b0f1fd6904943472a63331c185"
+    },
+    "runtime_preserved": true,
+    "model_preservation_passed": true,
+    "history_and_archives_preserved": true,
+    "original_failed_preflight_preserved": true,
+    "original_failure_reason": "nonphysical display exists",
+    "original_failed_attempt_installed": false,
+    "global_idle_claim_after_settings_opened": false
+  },
+  "controller620": {
+    "published": true,
+    "source_count": 29,
+    "runtime_count": 23,
+    "new_business_pass_inferred": false,
+    "ordinary_main_pre_admission_compatibility": {
+      "host_cases": 9,
+      "host_checks": 35,
+      "passed": true,
+      "phone_business_test": false
+    }
+  },
+  "runtime_preservation620": {
+    "policy": "preserve actual exact supported configuration, models, history and archives; do not switch the default during installation",
+    "default_model_changed_by_installer": false,
+    "native_members_preserved_from618": 74,
+    "supported_exact_configurations": 7
+  },
+  "current620_settings": {
+    "saved_and_readback_confirmed": true,
+    "runtime_schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "runtime_bytes": 140,
+    "runtime_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "general_enabled": true,
+    "app_selection": "automatic_by_instruction",
+    "previous_sico_to_qwen_save_completed": true,
+    "start_dispatched_by_settings_scope": false,
+    "settings_scope_release": "owned_release_verified",
+    "business_or_model_inference_from_settings": false,
+    "scope": "latest saved configuration observation only",
+    "settings_scope_release_evidence": {
+      "actual_exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_synced": true,
+      "stderr_bytes": 0,
+      "owned_release_verified": true,
+      "other_tasks_modified": false,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_inputs": 0,
+      "state_after_bytes": 17138,
+      "state_after_sha256": "0b599743e74efec4c4d14feb4a0ec8f357b6d90ab3f5a3c30bc4acfb3e234f94",
+      "later_global_idle_inferred": false
+    }
+  },
+  "current620_business": {
+    "notes": "failed_current620_moto_notes_generic_no_verified_goal_worker_request70",
+    "calculator": "pending_same_version_business_and_independent_close",
+    "files": "pending_same_version_business_and_independent_close",
+    "product": "pending_same_version_business; historical609_app_data_error_retained",
+    "native_flight": "pending_same_version_guest_or_authenticated_current_results",
+    "visual_gui": "pending_current_image_and_same_version_business",
+    "historical_success_reused_as620": false,
+    "global_idle_inferred": false,
+    "notes_start_observation": {
+      "original_start_command_exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "observe_in_progress": false,
+      "business_outcome": "failed",
+      "independent_close_outcome": "pending_original_app_native_generation_readback",
+      "business_pass_inferred_from_start": false
+    },
+    "notes620_actual": {
+      "target_package": "com.motorola.stylus",
+      "workflow": "generic_notes",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4,
+      "model_rounds_observed": 22,
+      "accepted_action_count": 21,
+      "goal_verified": false,
+      "model_reported_complete": false,
+      "terminal": true,
+      "error": "cancelled: Failure: IOException: task worker request failed: 70",
+      "native70_specific_cause": "pending_original_request_fields",
+      "routing_failures_observed": 0,
+      "grounding_rejections_observed": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "physical_change_latched": false,
+      "result": {
+        "bytes": 192471,
+        "sha256": "63a1cdfdbe3aab7c342f21289ad333d641ebfb102f2d452fd02a8f228ba7315b"
+      },
+      "final_journal": {
+        "bytes": 12990,
+        "sha256": "e4c3e93cabc487091e61d1f6415fe946e8472e5e9654d56011ec32cf0fd3e5ee"
+      },
+      "resource_result": {
+        "bytes": 6138,
+        "sha256": "609a2df65b9f86f44faf293a9f38eeb779b5396b5bb9277174538642559b77aa"
+      },
+      "outer_release": {
+        "owned_release_verified": true,
+        "other_tasks_modified": false,
+        "main_inputs": 0,
+        "cover_inputs": 0,
+        "business_inputs": 0,
+        "status": "OWN_HELPER_DISPLAY_TASK_ABSENCE_VERIFIED",
+        "state_after": {
+          "bytes": 24287,
+          "sha256": "63e35f48cf150eb13dd6a15b2a3b176ec16b7d745d625b06791889c2bc525d46"
+        }
+      },
+      "independent_app_native_generation_closed": false,
+      "historical_notally_pass_reused": false,
+      "global_idle_inferred": false
+    }
+  },
+  "complete620_host_qualification": {
+    "passed": true,
+    "source_parent_version": 618,
+    "source_manifest_members": 1942,
+    "public_source_texts": 804,
+    "java_sources": 558,
+    "java_release": 8,
+    "compiler_dependencies": 8,
+    "application_classes": 2502,
+    "compiled_app": {
+      "bytes": 7446677,
+      "sha256": "3dd35ff2f95efcb58e7d4adee47fcdbb25e4b87f2175af306f98eb9e6094bb9f"
+    },
+    "qualification": {
+      "bytes": 9450,
+      "sha256": "f299e96f91412567135a991e7ea4c7f8376cce74cc4a9eefd07921e825192d47"
+    },
+    "actual_new_ui_cases": 25,
+    "actual_new_ui_checks": 96,
+    "production_overlay": false,
+    "inherited616_cases": 331,
+    "inherited616_counted_checks": 1587,
+    "inherited618_native_cases": 24,
+    "inherited618_native_checks": 66,
+    "inherited_tests_reexecuted": false,
+    "classes_equal618": 2493,
+    "changed_main_classes": 9,
+    "added_classes": 0,
+    "removed_classes": 0,
+    "production_source_changes": [
+      "MainActivity.java diagnostic presentation",
+      "AndroidManifest.xml version only"
+    ],
+    "native_members_retained_from618": 74,
+    "native_replaced_from618": 0,
+    "native_added_from618": 0,
+    "phone_operations_in_host_qualification": 0,
+    "model_executions_in_host_qualification": 0,
+    "native_executions_in_host_qualification": 0
+  },
+  "public620_build": {
+    "executed": true,
+    "passed": true,
+    "steps": 8,
+    "all_step_exit_codes_zero": true,
+    "source_count": 804,
+    "java_sources": 558,
+    "application_classes": 2502,
+    "runtime_members": 96,
+    "complete_jar_equal_owner": true,
+    "application_dex_equal": true,
+    "dependency_dex_equal": true,
+    "manifest_and_resources_equal": true,
+    "native_members_equal": 74,
+    "compiled_app": {
+      "bytes": 7446677,
+      "sha256": "3dd35ff2f95efcb58e7d4adee47fcdbb25e4b87f2175af306f98eb9e6094bb9f"
+    },
+    "owner_unsigned_apk": {
+      "bytes": 80472960,
+      "sha256": "51c898432c2ffaef3c944ad666dbc2ba2329c6a53d1d14665376321c1318b19b"
+    },
+    "unsigned_apk": {
+      "bytes": 80214025,
+      "sha256": "7de3a4e02f3e8ed36cc5e5e4266b5ccf3e9402f5f3bc73b6b8ed8f240121012e"
+    },
+    "public_payload_members": 101,
+    "owner_payload_members": 104,
+    "common_members_equal": 99,
+    "expected_different_common_members": [
+      "assets/hepta-build-identity.json",
+      "assets/local-tool-benchmark/corpus.json"
+    ],
+    "private_qualification_assets_excluded": 3,
+    "whole_owner_apk_reproduced": false,
+    "result": "PUBLIC-BUILD-RESULT620.json",
+    "result_sha256": "021f1d7d11e1a12571786cc23f2d1b09f9153b974fc2a1fce703defcfdb158b2",
+    "comparison": "PUBLIC-BUILD-COMPARISON620.json",
+    "comparison_sha256": "20a7a9a0785b07e8c37db26efc48a2c86e684513ea0cbeceb2209154d0827363",
+    "public_qualification": "PUBLIC-QUALIFICATION620.json",
+    "public_qualification_sha256": "9992017194ab13bc4aeeb51df50b54ca68c1aa749b80355dd0d6bb4e605ff1a4",
+    "public_build_signed": false,
+    "public_build_installed": false,
+    "public_build_phone_operations": 0,
+    "public_build_model_executions": 0,
+    "proprietary_binary_or_model_payloads_distributed": false
+  },
+  "public620_preparation": {
+    "source_projection_parent_version": 618,
+    "source_changes_from_public616": 10,
+    "source_additions_from_public616": 1,
+    "source_removals_from_public616": 0,
+    "publication_text_delta_count": 32,
+    "root_document_count_separate": 5,
+    "root_documents_hash_bound_by_production_source_manifest": false,
+    "baseline_commit": "415e55253ac0d8b985afa4301269fb9e5c27268f",
+    "baseline_tree": "f2919007a2e0e3438fea011c5c0bf4f141d1d25a",
+    "remote_before_checks_passed": true,
+    "existing_source_before_blobs_matched": 16,
+    "new_source_paths_absent": 16,
+    "root_docs_before_blobs_matched": 5,
+    "no_concurrent_change_observed_at_check": true,
+    "published620_commit": "pending_root_publication",
+    "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+    "source_provenance": "SOURCE-PROVENANCE.json",
+    "historical616_provenance": "SOURCE-PROVENANCE616.json"
+  },
+  "remaining": [
+    "620 Moto Notes generic repeated no-progress actions and native worker request70 root cause; same-version Calculator/Files and independent model closure",
+    "product App data error root cause and actual current detail result",
+    "native Ctrip guest or authenticated current flight results",
+    "current-image visual inference and App task",
+    "CPU/HTP numerical correctness over relevant inputs; five fixed cases compared but not numerically equivalent",
+    "GPU thermal stability and sustained workload tests",
+    "MoE on-device validation",
+    "USB unplug, process loss and reboot recovery actual tests",
+    "thermal, peak memory and main-display resource contention",
+    "remaining App-by-App business coverage"
+  ],
+  "prefill616": {
+    "scope": "historical616 producer; CPU collected under616, four HTP cases collected under618; no620 inference claimed",
+    "producer_version": 616,
+    "readback_versions": [
+      616,
+      618
+    ],
+    "cpu_readback_version": 616,
+    "htp_readback_version": 618,
+    "actual_cases_completed": 5,
+    "actual_numeric_comparison": true,
+    "data_integrity_passed": true,
+    "numerical_equivalence_verified": false,
+    "all_float32_bytes_equal_to_cpu": false,
+    "finite_float32_count": 1241600,
+    "nonfinite_count_total": 0,
+    "fixed_input_token_count": 124,
+    "formatted_input_bytes": 592,
+    "vocabulary_size": 248320,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "model_bytes": 2583221408,
+    "model_sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+    "comparison_sha256": "888faa046a465dfa183b8e5bf8631adfc6332ed882fad47bc6d4799097dc27f6",
+    "comparison_provenance_sha256": "593cb6f7c0c6a5aee552312ea69c215a5b05453b77b8cfa08e171adda9fac37f",
+    "cases": [
+      {
+        "case": "cpu",
+        "requested_n_batch": 0,
+        "requested_n_ubatch": 0,
+        "actual_n_batch": 2048,
+        "actual_n_ubatch": 1024,
+        "input_ids_count": 124,
+        "all_positions": false,
+        "forward_calls": 1,
+        "vocab_size": 248320,
+        "logits_bytes": 993280,
+        "nonfinite_count": 0,
+        "app_process_exit_observed": true,
+        "app_exit_code": 0,
+        "sdk_destroy_rc": 0,
+        "sdk_deinit_rc": 0,
+        "force_helper_exit_known": true,
+        "generation_three_empty_proof": "not_collected_by_this_once_protocol"
+      },
+      {
+        "case": "htp16",
+        "requested_n_batch": 0,
+        "requested_n_ubatch": 16,
+        "actual_n_batch": 2048,
+        "actual_n_ubatch": 16,
+        "input_ids_count": 124,
+        "all_positions": false,
+        "forward_calls": 1,
+        "vocab_size": 248320,
+        "logits_bytes": 993280,
+        "nonfinite_count": 0,
+        "app_process_exit_observed": true,
+        "app_exit_code": 0,
+        "sdk_destroy_rc": 0,
+        "sdk_deinit_rc": 0,
+        "force_helper_exit_known": true,
+        "generation_three_empty_proof": "not_collected_by_this_once_protocol"
+      },
+      {
+        "case": "htp31",
+        "requested_n_batch": 0,
+        "requested_n_ubatch": 31,
+        "actual_n_batch": 2048,
+        "actual_n_ubatch": 31,
+        "input_ids_count": 124,
+        "all_positions": false,
+        "forward_calls": 1,
+        "vocab_size": 248320,
+        "logits_bytes": 993280,
+        "nonfinite_count": 0,
+        "app_process_exit_observed": true,
+        "app_exit_code": 0,
+        "sdk_destroy_rc": 0,
+        "sdk_deinit_rc": 0,
+        "force_helper_exit_known": true,
+        "generation_three_empty_proof": "not_collected_by_this_once_protocol"
+      },
+      {
+        "case": "htp32",
+        "requested_n_batch": 0,
+        "requested_n_ubatch": 32,
+        "actual_n_batch": 2048,
+        "actual_n_ubatch": 32,
+        "input_ids_count": 124,
+        "all_positions": false,
+        "forward_calls": 1,
+        "vocab_size": 248320,
+        "logits_bytes": 993280,
+        "nonfinite_count": 0,
+        "app_process_exit_observed": true,
+        "app_exit_code": 0,
+        "sdk_destroy_rc": 0,
+        "sdk_deinit_rc": 0,
+        "force_helper_exit_known": true,
+        "generation_three_empty_proof": "not_collected_by_this_once_protocol"
+      },
+      {
+        "case": "htp-default",
+        "requested_n_batch": 0,
+        "requested_n_ubatch": 0,
+        "actual_n_batch": 2048,
+        "actual_n_ubatch": 1024,
+        "input_ids_count": 124,
+        "all_positions": false,
+        "forward_calls": 1,
+        "vocab_size": 248320,
+        "logits_bytes": 993280,
+        "nonfinite_count": 0,
+        "app_process_exit_observed": true,
+        "app_exit_code": 0,
+        "sdk_destroy_rc": 0,
+        "sdk_deinit_rc": 0,
+        "force_helper_exit_known": true,
+        "generation_three_empty_proof": "not_collected_by_this_once_protocol"
+      }
+    ],
+    "cpu_comparisons": [
+      {
+        "reference_case": "cpu",
+        "target_case": "htp16",
+        "count": 248320,
+        "rmse": 0.4076995469874202,
+        "max_abs_difference": 2.0182723999023438,
+        "cosine": 0.9793581416299654,
+        "centered_rmse": 0.35293881604610433,
+        "mean_shift": -0.20409094233140712,
+        "exact_float_values_equal": false,
+        "numerical_equivalence_verified": false,
+        "top1_equal": true,
+        "top_k": 10,
+        "top_k_overlap_count": 10,
+        "tolerance_policy": "none; report evidence, do not infer correctness from top1 or finiteness"
+      },
+      {
+        "reference_case": "cpu",
+        "target_case": "htp31",
+        "count": 248320,
+        "rmse": 0.4069725923301966,
+        "max_abs_difference": 2.138214409351349,
+        "cosine": 0.9794257337157006,
+        "centered_rmse": 0.35533674290843253,
+        "mean_shift": -0.19839982370754994,
+        "exact_float_values_equal": false,
+        "numerical_equivalence_verified": false,
+        "top1_equal": true,
+        "top_k": 10,
+        "top_k_overlap_count": 10,
+        "tolerance_policy": "none; report evidence, do not infer correctness from top1 or finiteness"
+      },
+      {
+        "reference_case": "cpu",
+        "target_case": "htp32",
+        "count": 248320,
+        "rmse": 0.4198438367995226,
+        "max_abs_difference": 1.9758739471435547,
+        "cosine": 0.9780892933777803,
+        "centered_rmse": 0.34966686454961127,
+        "mean_shift": -0.23238315587535163,
+        "exact_float_values_equal": false,
+        "numerical_equivalence_verified": false,
+        "top1_equal": true,
+        "top_k": 10,
+        "top_k_overlap_count": 10,
+        "tolerance_policy": "none; report evidence, do not infer correctness from top1 or finiteness"
+      },
+      {
+        "reference_case": "cpu",
+        "target_case": "htp-default",
+        "count": 248320,
+        "rmse": 0.4069847979300968,
+        "max_abs_difference": 1.8758840560913086,
+        "cosine": 0.9794264701014702,
+        "centered_rmse": 0.3427068539421146,
+        "mean_shift": -0.21951910624658588,
+        "exact_float_values_equal": false,
+        "numerical_equivalence_verified": false,
+        "top1_equal": true,
+        "top_k": 10,
+        "top_k_overlap_count": 10,
+        "tolerance_policy": "none; report evidence, do not infer correctness from top1 or finiteness"
+      }
+    ],
+    "htp31_to_htp32": {
+      "centered_rmse": 0.07330250163099983,
+      "cosine": 0.9991719267461121,
+      "count": 248320,
+      "exact_float_values_equal": false,
+      "max_abs_difference": 0.49378061294555664,
+      "mean_shift": -0.033983332167801694,
+      "numerical_equivalence_verified": false,
+      "reference_case": "htp31",
+      "rmse": 0.08079680445778706,
+      "target_case": "htp32",
+      "tolerance_policy": "none; report evidence, do not infer correctness from top1 or finiteness",
+      "top1_equal": true,
+      "top_k": 10,
+      "top_k_overlap_count": 10
+    },
+    "no_numerical_tolerance_invented": true,
+    "implicit_cpu_fallback_allowed": false,
+    "production_default_changed_by_diagnostic": false,
+    "comparison_exit_zero_means": "complete validated data and completed comparison, not numerical equivalence",
+    "generation_three_empty_readbacks_collected": false,
+    "original_read_failures_preserved": true,
+    "new_model_execution_during_readback_or_comparison": false,
+    "privacy": "No run IDs, private paths, prompts, raw UI, phone identifiers or full native logs in this summary",
+    "limitations": [
+      "CPU is a reference path, not a proof of ideal mathematical logits.",
+      "Different finite vectors require review; top1 agreement alone is insufficient.",
+      "Fixed 16/31/32 cases require actual DEBUG readback equality; default records its real value.",
+      "App Process exit and native SDK return codes are joined; no new generation census is implied."
+    ]
+  },
+  "cleanup_final616_nine_generated": {
+    "passed": true,
+    "files_removed": 9,
+    "logical_bytes_removed": 265052830,
+    "keep_files_rechecked": 79,
+    "keep_recheck_passed": true,
+    "result_sha256": "fc223de617f540e69c6e2fc0fea6a1c1e908dbb333a9586f7fb8c84d289d1329",
+    "separate_from_historical_cumulative_total_above": true,
+    "observed_available_bytes_delta": 260177920,
+    "whole_delta_attributed_to_cleanup": false,
+    "foreign_files_removed": 0
+  },
+  "cleanup_final620_generated": {
+    "passed": true,
+    "files_removed": 14541,
+    "logical_bytes_removed": 184191532,
+    "allocated_bytes_before_removal": 219729920,
+    "directories_removed": 0,
+    "foreign_files_removed": 0,
+    "phone_operations": 0,
+    "full_file_hash_checks": 14541,
+    "full_file_hash_failures": 0,
+    "keep_files_rechecked": 124,
+    "keep_recheck_passed": true,
+    "result": {
+      "bytes": 4216,
+      "sha256": "fc4c79464df049e069d69db2d96884cfe169c4f83b63737e6affa890a655ddb1"
+    },
+    "removed_manifest": {
+      "bytes": 5334538,
+      "sha256": "479b8ae098bbcc27f68888f79db5129ad18f0bf633fe5ba57207d0344bb06511"
+    },
+    "keep_after": {
+      "bytes": 29299,
+      "sha256": "c6d0cc81a730bdab40e8a4596f66acbd213cd902dba304b561970fd3cac83d55"
+    },
+    "available_bytes_before": 14468538368,
+    "available_bytes_after": 14673129472,
+    "observed_available_bytes_delta": 204591104,
+    "whole_delta_attributed_to_cleanup": false
   }
 }

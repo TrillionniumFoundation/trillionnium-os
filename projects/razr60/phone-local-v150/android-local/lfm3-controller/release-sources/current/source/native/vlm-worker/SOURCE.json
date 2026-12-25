@@ -47,9 +47,9 @@
       "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
     },
     {
-      "bytes": 8085,
+      "bytes": 8658,
       "path": "native/private-io.inc",
-      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+      "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
     },
     {
       "bytes": 7208,
@@ -205,6 +205,11 @@
   "geniex_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
   "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
   "phone_contacted": false,
+  "public_projection": {
+    "historical_tests_rerun": false,
+    "manifest_scope": "Complete native translation units, headers and pinned vendor headers for the production VLM builder. Historical private test fixtures are excluded; the public directory regression is separate.",
+    "qualified_owner_manifest_sha256": "b50f1c03075435411b945157602ba6380fe8b9eab43a1ec0f4102662e4e9fec1"
+  },
   "reconstruction": {
     "baseline_source_manifest_sha256": "cad6df11370e5bb497a8ed3e79a50a5993d9e8acfa290fe716ac498a9367399a",
     "diagnostics_channel": "existing_stderr",
@@ -213,6 +218,29 @@
     "production_changes": [
       "native/vlm-worker.cpp"
     ]
+  },
+  "resident_directory_identity_revision": {
+    "android_business_verified": false,
+    "file_identity_policy_unchanged": true,
+    "host_qualification": {
+      "bytes": 14343,
+      "local_audit_path_omitted": true,
+      "sha256": "1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e"
+    },
+    "production_changed_files": [
+      "native/private-io.inc"
+    ],
+    "resident_and_java_ownership_gates_unchanged": true,
+    "source_parent_manifest": {
+      "bytes": 13128,
+      "local_audit_path_omitted": true,
+      "sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a"
+    },
+    "source_patch": {
+      "bytes": 1669,
+      "local_audit_path_omitted": true,
+      "sha256": "54ff8a344d7f7a1767d25d72b3251b68d1473ec28131d90a1c01686929852b83"
+    }
   },
   "runtime": [
     {
@@ -284,10 +312,5 @@
       "local_audit_path_omitted": true,
       "sha256": "d2502438abf62067120ba689ba10dfbfa33b9923c352b1b1722477cba92cee0d"
     }
-  },
-  "public_projection": {
-    "manifest_scope": "Complete native translation units, headers and pinned vendor headers required by the terminal-exit builder. Historical tools and test fixtures are outside this public native compile manifest.",
-    "qualified_owner_manifest_sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a",
-    "historical_tests_rerun": false
   }
 }

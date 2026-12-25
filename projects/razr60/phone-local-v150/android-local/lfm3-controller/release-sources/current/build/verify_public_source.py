@@ -46,7 +46,7 @@ def verify(root):
     need(set(manifest) == {"schema", "version_code", "version_name", "package", "files", "java_source_count", "source_count", "private_inputs_distributed"}, "manifest fields")
     need(manifest["schema"] == "hepta.public-source.v1" and type(manifest["version_code"]) is int
          and manifest["version_code"] > 0
-         and manifest["version_name"] == ("0.600.0" if manifest["version_code"] == 600 else "0." + str(manifest["version_code"]) + ".0-local-bg-litert") and manifest["package"] == "org.trillionnium.hepta.local"
+         and manifest["version_name"] == ("0.615.0" if manifest["version_code"] == 615 else ("0.611.0" if manifest["version_code"] == 611 else "0." + str(manifest["version_code"]) + ".0-local-bg-litert")) and manifest["package"] == "org.trillionnium.hepta.local"
          and manifest["private_inputs_distributed"] is False, "public version/domain")
     source = root / "source"
     files = manifest["files"]

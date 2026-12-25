@@ -6,8 +6,8 @@ public final class VlmPins {
     /** Explicit candidate capability; the cold constructor remains separately testable. */
     public static final boolean RESIDENT_LIFECYCLE_V2=true;
     public static final String WORKER="libhepta_local_vlm_runner.so";
-    public static final long WORKER_BYTES=263720L;
-    public static final String WORKER_SHA="4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef";
+    public static final long WORKER_BYTES=263656L;
+    public static final String WORKER_SHA="da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a";
     public static final String PROJECTOR="GUI-Owl-1.5-4B-Instruct.mmproj-f16.gguf";
     public static final long PROJECTOR_BYTES=836180288L;
     public static final String PROJECTOR_SHA="eabdc0291d460f2e68874f51044030a7da8fe956c2a6b86abd69fd701227c105";
