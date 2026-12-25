@@ -1,8 +1,8 @@
 {
-  "schema": "hepta.root.public-release-status.v2",
+  "schema": "hepta.root.public-release-status.v3",
   "version_code": 609,
   "version_name": "0.609.0-local-bg-litert",
-  "status_kind": "in_progress_actual_installed_version",
+  "status_kind": "verified609_source_and_business_snapshot",
   "installed_identity_independently_verified": true,
   "installed_apk": {
     "bytes": 80482551,
@@ -18,20 +18,21 @@
     "current_idle_inferred": false
   },
   "last_observed_runtime": {
-    "model_profile": "qwen3.5-4b-q4_0",
+    "model_profile": "lfm3-1.7b-qad-q4_0",
     "compute": "npu",
     "context_tokens": 8192,
-    "threads": 4
+    "threads": 4,
+    "observation_scope": "released609 LFM3 task; current settings require a fresh read"
   },
-  "recommended_text_default_candidate": "lfm3-1.7b-qad-q4_0",
   "current609_business": {
-    "automatic_app_selection": "pending",
-    "calculator": "pending",
-    "notes": "pending",
-    "files": "pending",
-    "product": "observed_app_reported_data_error_pending_diagnosis",
-    "native_flight": "pending_profile_login_and_actual_results",
-    "vl": "pending_current_image_and_business"
+    "automatic_app_selection": "qwen_notes_passed_current_catalogue_local_model",
+    "calculator": "root_preflight_blocked_before_start; historical592_success_not_current609",
+    "notes": "qwen_save_leave_reopen_exact_content_and_three_independent_closes_passed",
+    "notes_lfm3_multiline": "business_passed; explicit_target_catalogue_match; independent_closes_pending",
+    "files": "pending_current609_fresh_business",
+    "product": "query_accepted_then_app_reported_data_error; network_post_terminal_diagnostics_complete; root_cause_open",
+    "native_flight": "current609_result_pending; prior592_query_login_return_without_results",
+    "vl": "source_contract_and_assets_known; current_image_and_business_pending"
   },
   "original609_qualification": {
     "notes_cases": [
@@ -81,20 +82,21 @@
   },
   "cleanup_previously_verified": {
     "phone_logical_bytes_removed": 28126473329,
-    "host_logical_bytes_removed": 2822568464,
-    "host_files_removed": 27695,
+    "host_logical_bytes_removed": 3347187603,
+    "host_files_removed": 40188,
     "is_net_free_space_measurement": false,
     "unknown_external_staging_items": 6
   },
   "remaining": [
-    "current609 ordinary UI and automatic target business",
-    "current609 model/resource close",
-    "current-image visual inference",
-    "native-flight actual results",
-    "USB independence and restart recovery",
-    "thermal and main-display resource contention",
-    "final source publication",
-    "final redundant-artifact cleanup"
+    "current609 Calculator and Files business results",
+    "LFM3 multiline independent native/app/generation close originals",
+    "product App data error root cause and actual detail result",
+    "native Ctrip authenticated or guest current flight results",
+    "current-image visual inference and App task",
+    "CPU versus HTP batched-prefill numerical correctness",
+    "USB unplug, process loss and reboot recovery actual tests",
+    "thermal, memory pressure and main-display resource contention",
+    "remaining App-by-App business coverage"
   ],
   "current609_settings_attempts": [
     {
@@ -120,7 +122,7 @@
       "reason": "preexisting_recovery_controller"
     }
   ],
-  "publication_status_at_capture": "source_prepared_and_built_not_yet_pushed",
+  "publication_status_at_capture": "public609_source_committed_and_remote_readback_verified",
   "current609_product_observation": {
     "task_id": "962829306b814bbabba0c276854d91f9",
     "session_name": "product609_network50d_r1",
@@ -128,6 +130,145 @@
     "error_code": "APP_REPORTED_DATA_ERROR",
     "owned_scope_released": true,
     "root_owned_test": false,
-    "diagnosis_complete": false
+    "diagnosis_complete": false,
+    "submit_to_error_seconds": 13.197,
+    "query_deadline_seconds": 30,
+    "accepted_tools": 3,
+    "query_replayed": false,
+    "post_terminal_network_read_commands": 29,
+    "network_write_commands": 0,
+    "internet_permission": true,
+    "access_network_state_permission": true,
+    "default_network_validated": true,
+    "background_appops": "allow",
+    "restrict_background": false,
+    "user10_package_stopped": false,
+    "query_time_network_or_auth_root_cause": "unknown",
+    "evidence_sha256": "7f8c64ce2043b9644fbff7f123096096fb451a781504af2fd6c1e8723a3dc4bf"
+  },
+  "notes609_qwen": {
+    "verified": true,
+    "local_model": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "routing": "local_model_current_catalogue",
+    "model_requests": 2,
+    "business_proposals": 1,
+    "accepted_tools": 5,
+    "saved_left_reopened": true,
+    "exact_ax_content": true,
+    "normalization": "none",
+    "app_close_independent": true,
+    "native_close_independent": true,
+    "generation_close_independent": true,
+    "process_exit_observed": true,
+    "exit_code": 0,
+    "owned_generation_remaining": 0,
+    "owned_generation_unknown": 0,
+    "term_signals": 0,
+    "kill_signals": 0,
+    "outer_release_verified": true,
+    "physical_inputs": 0,
+    "evidence_sha256": "4adcbe733d2af82469b58adade709a55bef599c19aa060e588765f0ff44b484d"
+  },
+  "notes609_lfm3_multiline": {
+    "verified_business": true,
+    "local_model": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "routing": "deterministic_explicit_target",
+    "routing_model_requests": 0,
+    "business_proposals": 1,
+    "accepted_tools": 5,
+    "saved_left_reopened": true,
+    "exact_ax_content": true,
+    "line_feeds": 3,
+    "leading_zeros_preserved": true,
+    "decimal_trailing_zero_preserved": true,
+    "normalization": "none",
+    "independent_three_close_originals": "pending",
+    "outer_release_verified": true,
+    "physical_inputs": 0,
+    "evidence_sha256": "fe6fe28c18f119390d361af6faf7949b48a1308bb5c4c731799685696744c0b9"
+  },
+  "cleanup_final609_own_generated": {
+    "passed": true,
+    "files_removed": 12493,
+    "logical_bytes_removed": 524619139,
+    "allocated_bytes_at_precheck": 555200512,
+    "whole_device_free_space_delta_claimed": false,
+    "foreign_files_removed": 0,
+    "result_sha256": "9178df2df206a9853641785038e96634433a2050817d6ccd9b282754b21f9d01"
+  },
+  "root609_preflight_summary": {
+    "attempts": 5,
+    "start_dispatched": 0,
+    "own_business_executions": 0,
+    "reason": "preexisting_recovery_controller",
+    "foreign_scope_released_by_root": false,
+    "physical_inputs": 0
+  },
+  "source_publication": {
+    "commit": "33c82f02a10073debdcbecb363b0a473ae7b3158",
+    "branch": "codex/hepta525-mobile-capsule",
+    "files": 70,
+    "remote_readback_verified": true,
+    "force": false,
+    "pr": 217,
+    "pr_state": "draft"
+  },
+  "npu_prefill_diagnostic_candidate": {
+    "host_build_passed": true,
+    "installed": false,
+    "model_executions": 0,
+    "actual_numeric_comparison": false,
+    "fixed_context": 8192,
+    "fixed_threads": 4,
+    "cases": [
+      "cpu",
+      "htp16",
+      "htp31",
+      "htp32",
+      "htp-default"
+    ],
+    "full_vocabulary_float32": true,
+    "actual_context_params_required": true,
+    "production_default_unchanged": true,
+    "build_result_sha256": "8744f25ca92fbf865c97a58dc9654ca41519ba6a26acf879687824fac7753c83",
+    "comparator_host_fixtures": {
+      "passed": 10,
+      "total": 10,
+      "fixture_vocab_size": 8,
+      "synthetic_only": true,
+      "production_cli_vocab_size": 248320,
+      "actual_model_executions": 0,
+      "result_sha256": "5ae558c8fd2393ec5495f2db9417f220fec6a1d9768d60c160b2f4a3d2b2d3f6",
+      "source_sha256": "aaba97bb87de57c41190ebbf554bfb6a996e50ea74c73667e2ed01c3a6a7af9a"
+    }
+  },
+  "installed_identity_is_historical_snapshot": true,
+  "recommended_general_baseline": "qwen3.5-4b-q4_0/npu/8192/4",
+  "lightweight_text_candidate": "lfm3-1.7b-qad-q4_0/npu/8192/4",
+  "current_device_version_not_inferred_from_snapshot": true,
+  "general_admission_source_review": {
+    "profile_user10_before_legacy_main_package_gate": true,
+    "business_queue_present": false,
+    "one_active_task": true,
+    "shared_controller_conflict_before_own_display_creation": true,
+    "no_new_permission_bypass_or_gate_removal": true,
+    "source_fact_sha256": "cb6c22561ca007381b45ef8fd716851f7db1b62cdf6e355d87e3e2aa38c64214"
+  },
+  "moe_upstream_candidate": {
+    "repository": "IPADS-SAI/Mobiinfer-Android",
+    "tag": "v0.5.12",
+    "commit": "dbe6fe2d96554e0a1761637850922ebbd143dfc1",
+    "published_at": "2026-12-24T17:29:26Z",
+    "client_date": "2026-12-22",
+    "published_after_client_date": true,
+    "installed_by_this_task": false,
+    "razr_benchmark": false,
+    "upstream_v79_decode_tokens_per_s": [
+      19.14,
+      20.59
+    ],
+    "upstream_reported_cases": 43
   }
 }

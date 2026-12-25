@@ -1,95 +1,106 @@
-# 手机模型与 Snapdragon 8 Elite 方案
+# 手机模型、Hexagon 与大 MoE 方案
 
-## 选择结论
+## 选型结论与证据范围
 
-当前推荐的文本默认候选是 **LFM3-1.7B QAD Q4_0，Hexagon NPU，8192 上下文，4 线程**；当前609最近一次身份读取仍为Qwen3.5-4B，后续普通界面配置和同版业务结果以STATUS.json为准。理由是它已在这台 razr 的 605 上完成真实备忘录业务及完整正常关闭，资产较小，且已接入 Hepta 的严格工具协议。这个结论限定于当前可用、可验证的方案，不代表所有手机任务的质量排名。
+以 **609 已完成验收的功能**选择：Qwen3.5-4B Q4_0、NPU、8192 上下文、4 线程，是当前综合工具路径的基线；它有同版自动选择应用、保存并重开备忘录、App / native / generation 三份独立关闭原件。LFM3-1.7B QAD Q4_0 是低占用、低延迟的文本任务候选，609 的多行备忘录已经通过正文与格式核验，其独立关闭原件正在补齐。商品与航班的现有类型化执行入口仍要求 Qwen，不能仅更换默认名称就宣布 LFM 覆盖了这些任务。
 
-视觉补充优先评估 **LFM3-VL-2B QAD Q4_0**。它只有约1.43 GB双资产，现有生产适配器可将图像绑定到点击工具。不过，当前已有文本模型业务不能替代 VL 图像推理的实测；输入文字、滚动和受保护窗口也仍有独立限制。
+本文件记录源码包与固定实测版本。其他控制流程安装更新版本时，手机当前配置、安装版本与任务证据必须重新联结，不能用本文件替代实时身份读取。完整状态见 [STATUS.json](STATUS.json)，普通入口见 [USER-GUIDE_ZH.md](USER-GUIDE_ZH.md)。
 
-更大 MoE 可以研究，但不作为尚未验收的默认路径。活跃参数决定单 token 运算量的一部分，总权重、量化格式、KV cache、专家缓存、UFS读取和系统内存共同决定手机是否稳定可用。
+视觉补充候选为 **LFM3-VL-2B QAD Q4_0**，双资产合计约 1.43 GB，语言走 HTP、视觉走 GPU OpenCL。真实图像推理与视觉 App 操作尚无本轮完整验收结果。更大 MoE 保留为独立试验路线；模型规模不能替代对保存、查询、任务退出和主屏隔离的验证。
 
-## 本机硬件与真实边界
+## 本机硬件与 Hexagon 的实际使用
 
-实机记录为 XT2551-3、Android 16 / API 36、SM8750、Adreno 830 和 Hexagon v79。可见物理内存15,913,943,040字节，约14.82 GiB。已观测 HTP0/cDSP 路径，33/33层卸载，6个HVX线程、1个HMX上下文和8 MB VTCM。层数卸载或后端名称不能证明每个算子都由NPU执行。
+本机取证为 XT2551-3、Android 16 / API 36、SM8750、Adreno 830、Hexagon v79。可见物理内存 15,913,943,040 字节，约 14.82 GiB。已有 HTP0 / cDSP 实际加载记录，包含 33/33 层卸载、6 个 HVX 线程、1 个 HMX 上下文、8 MB VTCM。层卸载计数不是每个算子都在 NPU 上执行的证明。
 
-VTCM是DSP局部高速存储，不是手机总RAM。当前SDK中DSP虚拟地址空间、单个映射大小和CPU/GPU共享内存也与RAM不同；约3.5 GB的相关地址空间限制不能通过“手机有16 GB RAM”消除。两个会话也不等于手机上有两个独立NPU。
+VTCM 是 DSP 局部高速存储；手机 RAM、DSP 虚拟地址空间、映射限制、GPU / CPU 共享内存分别约束运行。约 3.5 GB 的相关 DSP 地址空间边界不能由“手机有 16 GB RAM”消除。两个推理会话也不会生成两个独立 NPU。选型应记录权重、KV、计算缓存、App PSS、去重 DMA 与系统余量，避免把同一共享分配重复计入。
 
-Qualcomm公开页面给出与上代相比的AI性能和每瓦性能提升，但没有足以将这套实际推理路径归结为一个可核算绝对TOPS的公开数据。因此选型依据当前后端、实际模型、内存、延迟和业务结果，而不编造Hexagon TOPS。
+Qualcomm 的公开资料提供相对上一代的 AI 性能提升；本轮没有获得足以核算当前 SDK 路径的官方绝对 TOPS 数字。不能将不同精度、稀疏条件或系统峰值指标当作这台手机的持续推理吞吐。
 
-来源：[Snapdragon 8 Elite](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform)。
+来源：[Snapdragon 8 Elite 官方资料](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform)。本机观测以固定版本的运行原件和 STATUS 中证据为准。
 
-## 候选与资产
+## 模型与后端选择
 
-| 候选 | 固定资产规模与路径 | 当前证据及用途 |
+| 模型 | 固定资产或路线 | 本轮与历史证据 | 适用决定 |
+| --- | --- | --- | --- |
+| Qwen3.5-4B Q4_0 | 2,583,221,408 字节；HTP / NPU | 609 自动选应用并完成备忘录保存、离开、重开；三份独立关闭原件通过。商品搜索收到 App 错误，不能记成功 | 当前综合工具基线；8192 / 4 |
+| LFM3-1.7B QAD Q4_0 | 1,049,615,680 字节；HTP / NPU | 609 多行笔记一次提案、五项动作，换行、空格、39.90、0007 保留；独立最终关闭联结待齐 | 轻量文本 Notes 路径；不能替代 Qwen 专属入口 |
+| LFM3-VL-2B QAD Q4_0 | 语言 1,049,615,648 + 投影 378,996,032 = 1,428,611,680 字节 | 适配器与资产候选已核；本轮没有完整图像业务实测 | 视觉后续候选 |
+| Gemma 4 E2B GGUF 视觉 | 语言 3,349,516,256 + 投影 986,833,664 = 4,336,349,920 字节；语言 HTP、视觉 GPU | 视觉路线需要独立的模型、接口和任务验证 | 不与 LiteRT 文件混用 |
+| Gemma 4 E2B LiteRT | 已知文本候选 2,481,831,936 字节；GPU | 历史 GPU 文本 Notes 成功；当前调用接口没有图像参数 | 已有文本替代路径，不据此宣称视觉完成 |
+| Sico-GUI-2B | GUI 专用候选 | 官方 AndroidWorld 分数是上游基准，不是本机已安装应用覆盖率 | 待资产、后端与动作协议适配 |
+| MiniCPM5 15B A2.5B | 历史 29 文件约 6.826 GB | 有历史 16 请求及 Notes 结果；不是本轮 609 全应用结果 | 大模型对照，非默认 |
+| MiniCPM-V 4.7 35B A3B | 历史完整包约 17.769 GB | 本机历史两次生成，解码约 8.28 / 8.81 tokens/s；没有同范围 App 业务通过 | MoE 研究参考 |
+| Qwen4-35B-A3B | 专家流式卸载、缓存与推测解码候选 | 新上游 v79 数据见下文；本机未完成该组合 | 独立候选，不能写成本机上线配置 |
+
+LFM3-VL 语言 SHA-256 为 `621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6`，投影为 `1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e`；它不是文本 LFM3 权重的别名。GGUF 视觉与 LiteRT 是不同格式和接口。参见 [VlmInferenceAdapter](source/src/org/trillionnium/hepta/local/VlmInferenceAdapter.java)、[RuntimeInferenceAdapter](source/src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java)。
+
+外部来源：[LFM3-1.7B 模型卡](https://huggingface.co/LiquidAI/LFM3-1.7B)、[Sico-GUI-2B 模型卡](https://huggingface.co/microsoft/Sico-GUI-2B)。本机资产与业务数字来自本轮或明确标记的历史原件，不是上游排行榜。
+
+## 工具能力与完整任务指标
+
+Hepta 的文本动作协议包含任务、当前观察、owner 和 generation 的绑定以及严格动作格式。图像点击还需绑定图片哈希、原始像素与实际输入接收者。生成一个 JSON 或一个坐标，只覆盖模型输出，不能证明工具执行与目标 App 状态正确。
+
+609 Qwen Notes 的自动选择包含本机模型目录选择，随后一次业务提案和五项动作，读取保存重开后的精确标题、正文。609 LFM 多行 Notes 的自动入口对明确应用名称采用确定性解析，路由模型请求为零；不能把它写成第二次模型路由成功。这两个测试也不能代表任意应用自主探索。
+
+历史 589 的 32 请求 ABBA 比较：Qwen 严格 12/16、Mini15 严格 14/16；非航班子集各 12/12，格式与正常关闭各 16/16。它重复了四类样例，温度、cache、RAM 未充分控制，不是 32 个独立 App。历史 Notes 的 LFM3 约 42.457 tokens/s、15.803 秒业务；Qwen 约 16.171 tokens/s、22.402 秒业务；LiteRT GPU 文本 Notes 约 28.009 SDK tokens/s、25.676 秒业务。版本、样例和计时不同，不能直接组成统一性能排名。
+
+最终比较需要同版同任务的成功率、正确工具率、TTFT、完整任务时间、内存与 DMA 峰值、温升、后台持续性和正常退出。性能先满足业务正确性与主屏隔离，再评估加速收益。
+
+## Hexagon batch 数值验证
+
+生产 SDK 固定为 GenieX 提交 `4049bea75d67e4e4c5b376baba7da3c4f5990c53`，相关 llama 为 `56354d960f6da37d0de1d52f3cc5254b24298423`。未显式配置 batch 时，初始化路径存在 2048 / 1024 默认值，以及 NPU 预热回退 512 / 256 / 128。初始化成功或日志写了 NPU，并不证明每个 batch 的输出正确。
+
+本轮完成了独立诊断候选的 Android native 编译、App 构建及五组原件比较器：
+
+- 固定同一 Qwen 权重与超过 32 token 的同一输入；组别为 CPU、HTP16、HTP31、HTP32、HTP 默认值。
+- 请求值与 SDK 成功创建时实际 n_batch / n_ubatch 分开记录；31 被裁剪成 32 会被拒绝作为“31 已测试”的证据。
+- 导出完整 248,320 项 float32 词表，共 993,280 字节；检查准确长度、哈希、有限值、实际 input IDs、模板和上下文。
+- 比较原始与中心化 RMSE、最大差、均值偏移、余弦及 top-k；top1 相同不能替代完整向量比较。
+- CPU 仅是明确请求的诊断对照，不是默认配置的隐式回退。
+- 保留原 App 持有的进程启动、取消、等待、正常关闭链；比较器不启动 Phone 或模型。
+
+10 项小型 HOST 夹具已通过，覆盖截断、错模型、不同 input IDs、非有限值、退出缺失和实际参数不符。夹具使用 8 维人工数据；生产 CLI 固定完整词表。**这不是五组实际模型通过。候选尚未签名安装，实际五组结果均未取得。** 比较器也没有凭空设定数值容差或宣称普遍等价。
+
+来源：[固定 params.cpp](https://github.com/qualcomm/GenieX/blob/4049bea75d67e4e4c5b376baba7da3c4f5990c53/sdk/plugins/llama_cpp/src/params.cpp)、[llama.cpp issue 24201](https://github.com/ggml-org/llama.cpp/issues/24201)、[PR 27785](https://github.com/ggml-org/llama.cpp/pull/27785)。上游问题关闭不能单独替代本机固定构建验证。
+
+## 更大 MoE 的新证据
+
+本轮读取的 MobiInfer-Android release 为 **v0.5.12**，tag 对应提交 `dbe6fe2d96554e0a1761637850922ebbd143dfc1`。远端发布记录为 **2026-12-24 17:29:26 UTC**，晚于本会话提供的客户端日期 2026-12-22；这里按实际远端版本和时间列为观察到的候选资料，不将它反记为 12 月 22 日已经可用或已经安装。
+
+Release 正文报告了与本机同代的 SM8750 / Hexagon v79：
+
+| 上游配置 | 上游报告的结果 | 证据范围 |
 | --- | --- | --- |
-| LFM3-1.7B QAD Q4_0 | 1,049,615,680字节文本权重；HTP/NPU | 605备忘录一次模型决策、五项工具、保存重开与三份独立关闭记录通过 |
-| LFM3-VL-2B QAD Q4_0 | 语言1,049,615,648＋视觉投影378,996,032＝1,428,611,680字节 | 语言HTP0、视觉GPU OpenCL；源码接线与契约通过，真实图像推理和App任务待验收 |
-| Qwen3.5-4B Q4_0 | 已有NPU方案 | 历史计算器与备忘录完整成功；部分文件搜索和商品任务失败保留，不用旧成功替代新版本 |
-| Gemma 4 E2B GGUF视觉 | 3,349,516,256＋986,833,664＝4,336,349,920字节 | 语言HTP0＋视觉GPU；与LiteRT模型格式和接口分开 |
-| Gemma 4 E2B LiteRT | 已知候选2,481,831,936字节 | 历史GPU文本Notes成功；当前generate接口没有图像参数，不能宣称这条路径已完成多模态 |
-| Sico-GUI-2B | GUI专用候选 | 官方AndroidWorld结果是上游基准，不是本机全App结果；实际当前权重与工具接入另验 |
-| MiniCPM5 15B A2.5B | 历史29文件约6.826 GB | 历史16请求及Notes；仍需复核当前APK路径和存储收益 |
-| MiniCPM V4.7 35B A3B | 历史43文件约17.769 GB | 两次生成有结果，TTFT约51.891/39.587秒、8.280/8.811 tokens/s；未完成完整业务 |
-| Qwen4 35B A3B候选 | HOST历史43文件约27.547 GB | 没有据此宣称手机已完成生成或业务 |
+| Qwen4-35B-A3B Q3_K_COMPACT，W=64，batch / ubatch 1024 / 1024 | EN / ZH 解码均值 19.14 / 20.59 tokens/s，长输入 prefill 217.0 / 275.5 tokens/s | EN / ZH 40 题 + VLM 3 题，作者报告 43/43 与 0 SSR；不是这台 razr 的测量 |
+| 同组 VLM | 17.59 tokens/s | 作者的三项 VLM 回归 |
+| SM8850 / v81，Q2_K，W=128 | EN / ZH 解码均值 34.27 / 32.63 tokens/s | 更后代芯片；不能套用到 v79 |
 
-### 文本默认与视觉入口
+固定 README 的总包估算为 Qwen4 Q2 / Q3 Compact / Q4 约 25.0 / 28.4 / 32.8 GB，Qwen3.5 MoE 约 14.9 / 20.2 / 24.9 GB。文件存储总量与常驻内存不同，必须同时预算下载空间、专家缓存、KV、视觉编码、运行中 App 和系统余量。不能把“3B 活跃参数”当作只需要保存或加载 3B 总权重。
 
-两份VL资产已在AI MAX完整校验，手机实际导入和图像业务要独立验收。VL当前只能用于有真实当前截图的一般视觉App路径，不能直接替代所有文本任务：`VlmInferenceAdapter.generate()`不接收纯文本调用；`generateObserved()`要求当前图像；类型化Notes与Calculator绑定也不接受视觉profile。视觉模式下自动选App还要求指令唯一指明目标，或手动选定应用。
+可研究的技术包括：分层 tiled experts、有限常驻专家池、lookahead 预取、DFlash2 / DSpark 推测解码、弹性缓存和 DMA 节流。上游约 10 ms 回收 GB 级缓存的说法是其测试结果，尚不是本机 UI 不掉帧的保证。贪心 / 推测输出的一致性、专家 miss 的尾延迟和后台压力需要在同版本验证。
 
-因此继续保留文本LFM3作为日常默认；视觉模型通过明确选择进入单项视觉任务。只有模型初始化成功，不能作为将VL设为全局默认的依据。
+来源：[v0.5.12 release](https://github.com/IPADS-SAI/Mobiinfer-Android/releases/tag/v0.5.12)、[固定 README](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/dbe6fe2d96554e0a1761637850922ebbd143dfc1/README_EN.md)。
 
-源码：[VlmInferenceAdapter](source/src/org/trillionnium/hepta/local/VlmInferenceAdapter.java)、[RuntimeInferenceAdapter](source/src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java)。
+### 集成时必须采用真实执行参数
 
-LFM3-VL语言SHA256为 `621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6`，视觉投影SHA256为 `1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e`。它们与文本LFM3权重不同，不能互换。
+该版本的 [runtime contract](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/dbe6fe2d96554e0a1761637850922ebbd143dfc1/docs/mobiinfer-runtime-contract.md) 对实验 API 给出了具体语义：
 
-来源：[LFM3-1.7B模型卡](https://huggingface.co/LiquidAI/LFM3-1.7B)、[Sico-GUI-2B模型卡](https://huggingface.co/microsoft/Sico-GUI-2B)。具体本机版本、原任务和关闭结果见 [STATUS.json](STATUS.json)。
+- lookahead 深度 0 关闭，最大 16，仍受槽位约束；配置的深度不一定是实际执行深度。
+- park / prewarm 只在没有在途解码时进行；窗口宽度 0 可退回共享池。
+- resize 成功返回 0、失败返回 −1；应核失败后的可用状态。
+- pressure_step 返回正数表示释放字节、负数表示新增；0 可能是忙、未启用或参数无效，不能自动算作成功回收。
+- window、pool、mapped 与实际 resident bytes 分开记录；去重 DMA，miss 与 unique 使用同一采样区间。
+- n_expert_used 的 0 使用模型元数据，不能任意减少专家后仍宣称同模型质量。
+- 同时验证手机 JNI 的取消、正常 CLOSE、后台 IPC 与进程退出；一次聊天生成不能替代这些测试。
 
-## 为什么工具质量比单独生成速度更重要
+具体默认开关应以固定提交的 Java / JNI / native 三层实际值和 readback 为准，不能只复述 README 的最优默认描述。
 
-Hepta的LFM工具协议将当前任务、owner、观察、generation和prompt绑定到严格动作格式及封闭语法。模型的输出必须经过工具与当前窗口检查，再由后台服务执行。图像点击还要绑定图片哈希、原像素坐标和触摸接收者。不能将模型生成了JSON或看似合理的坐标视为动作正确。
+根许可证为 Apache-2.0 加额外商业条款；商业部署前需逐组件核对授权。llama.cpp 等第三方组件保留其自身许可证，不应把整个项目许可一概归为 MIT 或一概覆盖第三方代码。来源：[固定 LICENSE](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/dbe6fe2d96554e0a1761637850922ebbd143dfc1/LICENSE)、[THIRD_PARTY_NOTICES.md](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/dbe6fe2d96554e0a1761637850922ebbd143dfc1/THIRD_PARTY_NOTICES.md)。
 
-605的备忘录成功包含一次模型决策和五项类型化动作，不是五轮独立规划，也不等于任意应用探索能力。当前文本路径会拒绝缺乏grounding的空节点点击。608起修复了视觉模型误走文本节点过滤的问题，但仍保留视觉观察与输入归属检查。
+## 后台执行的独立条件
 
-工具修复还解决已完成的推理输出在解析异常后被误判为未完成并取消worker的问题。完成返回应进入正常会话收尾；动作解析失败仍是原业务失败，不能改成成功。
+当前 General 先走工作资料 user10 的目标启动路径，隔离个人资料 user0 上的同包任务。已有 user10 live task、另一控制流程、受保护窗口、工作资料未登录、观察过期与恢复未完成仍分别构成真实前提。现行执行器是单 active 任务，没有自动业务队列；不能通过删除归属检查解决并发冲突。
 
-## 已有速度与质量数据怎样解释
+模型推理可以不依赖外部模型 API，商品和航班 App 仍需它们自己的网络、登录和业务服务。无外部模型与完全离线购物不是同一项验收。USB 拔线、进程重启、手机重启和持续热稳定也需要实际测试，源代码中没有主机依赖不能代替这些测试。
 
-589版32请求ABBA比较中，Qwen严格12/16、Mini15严格14/16；非航班子集各12/12，格式及正常关闭各16/16。Qwen第一回调约13.1025秒、warm约2.810秒，Mini约19.4915秒、3.745秒。它是四类样例重复测试，温度、cache与RAM状态没有充分控制，不是32个独立App，更不是对所有应用的总体准确率。
-
-历史单项Notes：LFM3约42.457 tokens/s和15.803秒业务，Qwen约16.171 tokens/s和22.402秒；LiteRT GPU文本Notes约28.009 SDK tokens/s和25.676秒业务。不同版本、样例、计时范围和缓存状态下的数字不能直接拼成统一性能榜。
-
-最终选择应比较任务成功率、正确工具率、TTFT、完整任务时间、PSS/DMA占用、温升、后台持续性和退出可靠性。当前优先选择已有完整业务与关闭证据的轻量模型，再增加视觉覆盖。
-
-## Hexagon后端与数值正确性
-
-当前固定GenieX为v0.13.0提交 `4049bea75d67e4e4c5b376baba7da3c4f5990c53`；相关llama固定提交 `56354d960f6da37d0de1d52f3cc5254b24298423`。ABI未显式设置batch时，上游初始化路径存在2048/1024默认值及NPU预热回退512/256/128。成功初始化和回退不是数值正确性证明。
-
-上游issue24201曾报告Snapdragon 8 Elite v79、旧版本Qwen4/9B在部分batch设置下的问题。该issue关闭或相关会话发现修复合入，均不能单独证明当前所有batch数值正确。需要固定同一权重，在CPU参考与HTP上比较超过32 token的prefill、有限值、输出或logits、工具决策，以及实际采用的batch。单token的all_positions比较不足以覆盖该风险。
-
-来源：[GenieX固定params.cpp](https://github.com/qualcomm/GenieX/blob/4049bea75d67e4e4c5b376baba7da3c4f5990c53/sdk/plugins/llama_cpp/src/params.cpp)、[llama.cpp issue24201](https://github.com/ggml-org/llama.cpp/issues/24201)、[PR27785](https://github.com/ggml-org/llama.cpp/pull/27785)。
-
-## 更大MoE：可行方向与当前限制
-
-Mobiinfer-Android v0.4.9采用专家缓存、分层装载、CPU/Hexagon协作和可选推测解码等路线，值得作为独立候选评估。固定提交为 `e5ecac58707e3ba709070632a5fe7495dff0f381`。
-
-其Qwen4 Q2＋DFlash2的34.1 tokens/s数据来自 **Snapdragon 8 Elite Gen 5 v81**，不能写成这台第一代8 Elite v79的速度。作者列出的v79 Mini4.7/Qwen3VL数据也仍是上游设备测量。
-
-| 候选包 | 上游完整大小 |
-| --- | ---: |
-| Qwen4 Q2 | 24,791,840,811字节 |
-| Qwen4 Q3 Compact | 28,318,754,061字节 |
-| Mini4.7 Q2文本 | 12,085,731,803字节 |
-| Mini4.7 Q3视觉 | 19,315,173,512字节 |
-| Qwen3.5 MoE Q2 | 15,056,594,884字节 |
-
-较低bit降低存储和带宽，但也可能损害路由与工具质量。卸载专家能降低常驻内存，但miss会增加UFS读取和尾延迟，且OS、目标App、KV、图像编码及DMA内存同时占用资源。配置文件中的6.6/7.5/9.7 GiB估算不能当作本机PSS/DMA实测。
-
-当前候选还需处理native加载超时后的实际工作线程退出、与Hepta严格工具协议的兼容、正常CLOSE、崩溃恢复和后台主屏资源争用。Mobiinfer Android相关许可证要求商业使用另行书面授权；不能只看仓库某一个宽松许可文件，就将整套Android实现当作可直接商业集成。现阶段不将其未经验证地替换手机默认方案。
-
-来源：[v0.4.9](https://github.com/IPADS-SAI/Mobiinfer-Android/releases/tag/v0.4.9)、[固定README](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/README_EN.md)、[Android许可](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/Android-App/LICENSE)、[Hexagon说明](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/Android-App/HEXAGON_RUNTIME.md)。
-
-## 背景操作限制属于系统和应用问题
-
-模型变大不能解决Android任务复用、工作资料未登录、受保护窗口、动态观察过期或共享任务协调器冲突。模型推理可完全在机内，App联网和支付授权仍由应用业务决定。
-
-来源：[Android多显示Activity启动](https://source.android.com/docs/core/display/multi_display/activity-launch)、[Managed profiles](https://source.android.com/docs/devices/admin/managed-profiles)。
+来源：[Android 多显示启动](https://source.android.com/docs/core/display/multi_display/activity-launch)、[任务与返回栈](https://developer.android.com/guide/components/activities/tasks-and-back-stack)、[工作资料](https://source.android.com/docs/devices/admin/managed-profiles)。
