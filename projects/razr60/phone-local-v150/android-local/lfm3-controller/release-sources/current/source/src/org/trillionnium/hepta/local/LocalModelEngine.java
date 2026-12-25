@@ -201,22 +201,26 @@ public final class LocalModelEngine implements AutoCloseable {
         catch(RuntimeException error){task.request.compareAndSet(handle,null);throw error;}
         return handle;
     }
+    /** Both endTask and lifecycle close share this single asynchronous submission.
+     * Publish the original clock before enqueueing; a failed submission is not retried. */
+    private Future<LocalInference.TaskCleanup> submitWarmFinisher(final WarmTask task){
+        synchronized(task){
+            if(task.finisher==null){
+                if(task.finisherSubmittedNanos!=0)throw new IllegalStateException("finisher submission already attempted");
+                task.finisherSubmittedNanos=System.nanoTime();
+                task.finisherDeadlineNanos=Math.addExact(task.finisherSubmittedNanos,
+                        TimeUnit.MILLISECONDS.toNanos(task.cancellation.finishFutureMillis()));
+                task.finisher=executor.submit(()->finishWarmOwned(task));
+            }
+            return task.finisher;
+        }
+    }
     public LocalInference.TaskCleanup finishWarmTask(final WarmTask task){
         if(task.cleanup!=null)return task.cleanup;
         if(warmActive.get()!=task)throw new IllegalStateException("foreign task worker");
         task.ending.set(true);
         try{
-            Future<LocalInference.TaskCleanup> finishing;
-            synchronized(task){
-                if(task.finisher==null){
-                    if(task.finisherSubmittedNanos!=0)throw new IllegalStateException("finisher submission already attempted");
-                    task.finisherSubmittedNanos=System.nanoTime();
-                    task.finisherDeadlineNanos=Math.addExact(task.finisherSubmittedNanos,
-                            TimeUnit.MILLISECONDS.toNanos(task.cancellation.finishFutureMillis()));
-                    task.finisher=executor.submit(()->finishWarmOwned(task));
-                }
-                finishing=task.finisher;
-            }
+            Future<LocalInference.TaskCleanup> finishing=submitWarmFinisher(task);
             return finishing.get(Math.max(0,task.finisherDeadlineNanos-System.nanoTime()),TimeUnit.NANOSECONDS);
         }
         catch(Exception failure){
@@ -290,8 +294,6 @@ public final class LocalModelEngine implements AutoCloseable {
             put(receipt,"generation_cleanup_known",generationKnown);
             put(receipt,"generation_unforced",process==null||generationCleanup!=null&&generationCleanup.unforced());
             put(receipt,"worker_generation_cleanup",generationCleanup==null?JSONObject.NULL:generationCleanup.evidence);
-            JSONObject leaderForce=task.generationScope==null?null:task.generationScope.leaderForceEvidence();
-            if(leaderForce!=null)put(receipt,"leader_force",leaderForce);
             put(receipt,"native_session_receipt",nativeClose);put(receipt,"cancel_requested",task.owner.isCancellationRequested());
             put(receipt,"cancellation_sdk_cleanup_binding_valid",cancelledSdkCleanup);
             put(receipt,"cleanup_classification",process==null?"not_started":!observed?"exit_unobserved":
@@ -542,15 +544,9 @@ public final class LocalModelEngine implements AutoCloseable {
         put(evidence,"requested",s.requested);put(evidence,"process_bound",s.processBound);put(evidence,"termination_started",s.terminationStarted);
         put(evidence,"cooperative_grace_ms",s.cooperativeGraceMillis);
         put(evidence,"policy",s.policy);put(evidence,"finish_future_ms",s.finishFutureMillis);
-        put(evidence,"force_observation_ms",OwnedWorkerCancellation.FORCE_OBSERVATION_MILLIS);
+        put(evidence,"force_observation_ms",s.forceObservationMillis);
         put(evidence,"term_destroy_attempts",s.termAttempts);put(evidence,"term_destroy_returned",s.termReturned);
         put(evidence,"force_destroy_attempts",s.forceAttempts);put(evidence,"force_destroy_returned",s.forceReturned);
-        if(s.forceAttempts>0){
-            put(evidence,"force_mechanism",s.forceMechanism);
-            put(evidence,"force_signal_delivery_known",s.forceSignalKnown);
-            put(evidence,"force_signal_delivered",s.forceSignalKnown?Boolean.valueOf(s.forceSignalDelivered):JSONObject.NULL);
-            put(evidence,"java_destroy_forcibly_invoked","java_destroy_forcibly_unverified".equals(s.forceMechanism));
-        }
         put(evidence,"signal_error",s.signalError==null?JSONObject.NULL:s.signalError);
         put(evidence,"process_exit_observed",s.exitObserved);put(evidence,"exit_code",s.exitCode==null?JSONObject.NULL:s.exitCode);
         put(evidence,"sdk_cleanup_proven_by_this_object",false);put(receipt,"owned_worker_cancellation",evidence);
@@ -1118,6 +1114,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(configuration().profile.litert021())throw new IllegalStateException("LiteRT requires the real bound General-mode controller task");
         if(configuration().profile.qwen4CompactV2())throw new IllegalStateException("Qwen4 Compact v2 requires the real bound General-mode controller task");
         final RunHandle handle = new RunHandle();
+        handle.ownedCancellation=OwnedWorkerCancellation.forSingleRequest(handle.runId);
         claimProcess(handle,active);
         try {
             executor.execute(() -> execute(handle, request, listener));
@@ -1400,6 +1397,15 @@ public final class LocalModelEngine implements AutoCloseable {
 
     private void execute(RunHandle h, Request r, Listener listener) { execute(h,r,listener,null); }
 
+    private static OwnedWorkerCancellation.Exit cancelSingleRequest(RunHandle h,Process actual){
+        OwnedWorkerCancellation cancellation=h==null?null:h.ownedCancellation;
+        if(h==null||h.taskOwner!=null||actual==null||h.child.get()!=actual||cancellation==null
+                ||!h.runId.equals(cancellation.generation)||!h.runId.equals(cancellation.taskId))
+            throw new IllegalStateException("original single-request Process and run owner required");
+        cancellation.attach(actual,h.runId,h.runId);
+        return cancellation.awaitCancellation();
+    }
+
     private void execute(RunHandle h, Request r, Listener listener, WarmTask task) {
         long start = SystemClock.elapsedRealtime();
         File run = new File(new File(files, "runs"), h.runId);
@@ -1410,6 +1416,7 @@ public final class LocalModelEngine implements AutoCloseable {
         boolean observed = false, complete = false, timedOut = false, forceSent = false;
         Process process = task==null?null:task.owner.child.get();
         WarmProcessSession.Reply warmReply=null;
+        OwnedGenerationScope singleRequestScope=null;boolean singleRequestHelperExited=true;
         SdkExceptionFailure failedSdkProof=null;NativeContextBudgetFailure contextBudgetFailure=null;
         final GeneralLfmToolProtocol.Exchange toolExchange=r.controllerGrammar==null?null:r.controllerGrammar.lfm3Tools;
         try {
@@ -1531,6 +1538,7 @@ public final class LocalModelEngine implements AutoCloseable {
             if (grammar != null) { args.add("--grammar-file"); args.add(grammar.getPath()); }
             if(task!=null){args.add("--warm-generation");args.add(task.generation());args.add("--warm-task-id");args.add(task.taskId);
                 args.add("--warm-session-dir");args.add(task.directory().getPath());}
+            else args.add("--hepta-owned-once-v1");
             put(receipt, "argv", task==null||task.session==null?new JSONArray(args):JSONObject.NULL);
             put(receipt,"worker_started_this_request",task==null||task.session==null);
             put(receipt, "prompt_sha256", sha256(r.prompt.getBytes(StandardCharsets.UTF_8)));
@@ -1540,6 +1548,12 @@ public final class LocalModelEngine implements AutoCloseable {
             if(task!=null&&task.session==null){
                 if(task.generationScope!=null)throw new IOException("generation scope already prepared");
                 task.generationScope=new OwnedGenerationScope(files,runner,task.generation(),task.taskId,task.scopeToken);
+            }else if(task==null){
+                if(h.taskOwner!=null||h.ownedCancellation==null
+                        ||!h.runId.equals(h.ownedCancellation.generation)||!h.runId.equals(h.ownedCancellation.taskId))
+                    throw new IOException("single-request cancellation owner unavailable");
+                singleRequestScope=new OwnedGenerationScope(files,runner,h.runId,h.runId,
+                        UUID.randomUUID().toString().replace("-",""));
             }
             ProcessBuilder builder = new ProcessBuilder(args);
             builder.directory(run);
@@ -1548,8 +1562,8 @@ public final class LocalModelEngine implements AutoCloseable {
             Map<String, String> env = builder.environment();
             if(task!=null){
                 if(task.generationScope==null)throw new IOException("generation scope unavailable before worker start");
-                task.generationScope.initialEnvironment(env);
-            }
+                task.generationScope.initialEnvironment(env,task.cancellation);
+            }else singleRequestScope.initialEnvironment(env,h.ownedCancellation);
             env.put("LD_LIBRARY_PATH", nativeDir.getPath() + ":/vendor/lib64");
             env.put("ADSP_LIBRARY_PATH", nativeDir.getPath() + ";/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp");
             env.put("HEPTA_LOCAL_NATIVE_LIB_DIR", nativeDir.getPath());
@@ -1574,7 +1588,6 @@ public final class LocalModelEngine implements AutoCloseable {
                 if(task.session==null){
                     process=builder.start();task.owner.child.set(process);
                     task.cancellation.attach(process,task.generation(),task.taskId);
-                    task.generationScope.bindLeaderForce(process,task.cancellation);
                     task.session=new WarmProcessSession(process,task.generation(),task.taskId,task.cancellation);
                 }else process=task.owner.child.get();
                 h.child.set(process);
@@ -1585,17 +1598,19 @@ public final class LocalModelEngine implements AutoCloseable {
                 status="request_returned";
             }else{
             process = builder.start(); h.child.set(process);
+            h.ownedCancellation.attach(process,h.runId,h.runId);
             put(receipt, "process_started", true);
             status = "running";
-            long launched = SystemClock.elapsedRealtime(), terminationAt = 0;
+            long launched = SystemClock.elapsedRealtime();
             while (true) {
                 if (process.waitFor(200, TimeUnit.MILLISECONDS)) { exit = process.exitValue(); observed = true; break; }
                 long now = SystemClock.elapsedRealtime();
                 if (now - launched > r.timeoutMs + 2000) timedOut = true;
                 if (h.isCancellationRequested() || timedOut) {
-                    if (terminationAt == 0) { terminationAt = now; process.destroy(); }
-                    if (!forceSent && now - terminationAt >= 2000) { process.destroyForcibly(); forceSent = true; }
-                    if (now - terminationAt >= 12000) { status = "termination_unknown"; break; }
+                    OwnedWorkerCancellation.Exit stopped=cancelSingleRequest(h,process);
+                    observed=stopped.observed;exit=stopped.code;forceSent=stopped.forceSent;
+                    if(!observed)status="termination_unknown";
+                    break;
                 }
             }
             }
@@ -1686,12 +1701,9 @@ public final class LocalModelEngine implements AutoCloseable {
                 task.owner.cancelForFailure();
                 OwnedWorkerCancellation.Exit stopped=task.cancellation.awaitCancellation();
                 observed=stopped.observed;exit=stopped.code;forceSent|=stopped.forceSent;
-            }else if (process != null && process.isAlive()) {
-                process.destroy();
-                try {
-                    if (!process.waitFor(2000, TimeUnit.MILLISECONDS)) { process.destroyForcibly(); forceSent = true; }
-                    if (process.waitFor(10000, TimeUnit.MILLISECONDS)) { observed = true; exit = process.exitValue(); }
-                } catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+            }else if (process != null) {
+                OwnedWorkerCancellation.Exit stopped=cancelSingleRequest(h,process);
+                observed=stopped.observed;exit=stopped.code;forceSent|=stopped.forceSent;
             }
             if (process != null && !observed && !process.isAlive()) { observed = true; exit = process.exitValue(); }
             if (process != null && !observed) status = "termination_unknown";
@@ -1700,6 +1712,18 @@ public final class LocalModelEngine implements AutoCloseable {
             complete = false;
         } finally {
             if(task!=null&&(h.isCancellationRequested()||task.ending.get())){complete=false;status="cancelled";}
+            if(task==null&&h.isCancellationRequested()){
+                complete=false;status=process==null?"cancelled_before_start":observed?"cancelled":"termination_unknown";
+            }
+            if(task==null&&singleRequestScope!=null){
+                put(receipt,"single_request_force",singleRequestScope.singleRequestForceEvidence(h.runId));
+                try{singleRequestScope.requireSingleRequestHelperExited();}
+                catch(Exception unavailable){
+                    singleRequestHelperExited=false;complete=false;status="termination_unknown";
+                    put(receipt,"single_request_force_helper_error",unavailable.toString());
+                }
+                put(receipt,"single_request_force_helper_exit_known",singleRequestHelperExited);
+            }
             if(task!=null&&!complete&&task.session!=null){
                 task.owner.cancelForFailure();WarmProcessSession.Cleanup stopped=task.session.finish();
                 observed=stopped.exitObserved;exit=stopped.exitCode;forceSent|=stopped.forceSent;
@@ -1767,6 +1791,7 @@ public final class LocalModelEngine implements AutoCloseable {
             put(receipt, "timeout_observed", timedOut);
             put(receipt, "force_destroy_sent", forceSent);
             if(task!=null)recordCancellation(receipt,task.cancellation);
+            else if(h.ownedCancellation!=null)recordCancellation(receipt,h.ownedCancellation);
             put(receipt, "elapsed_ms", SystemClock.elapsedRealtime() - start);
             put(receipt, "native_receipt", nativeResult);
             put(receipt, "raw_text_file", new File(run, "raw-text.txt").getPath());
@@ -1792,7 +1817,7 @@ public final class LocalModelEngine implements AutoCloseable {
                     put(receipt,"exit_code",exit==null?JSONObject.NULL:exit);put(receipt,"force_destroy_sent",forceSent);
                 }
             }
-            final boolean release = process == null || observed;
+            final boolean release = (process == null || observed)&&singleRequestHelperExited;
             if(task!=null){
                 if(complete)task.acceptedRequests++;
                 h.child.set(null);task.request.compareAndSet(h,null);
@@ -1800,16 +1825,25 @@ public final class LocalModelEngine implements AutoCloseable {
             else if (release) { h.child.set(null); active.compareAndSet(h, null); PROCESS_ACTIVE.compareAndSet(h, null); }
             else {
                 final Process stillOwned = process;
-                Thread watcher = new Thread(() -> {
-                    try { stillOwned.waitFor(); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); return; }
-                    h.child.set(null); active.compareAndSet(h, null); PROCESS_ACTIVE.compareAndSet(h, null);
-                }, "local-model-owned-process-reaper");
+                final OwnedGenerationScope originalSingleScope=singleRequestScope;
+                Thread watcher = new Thread(() -> reapSingleRequestAfterExit(h,stillOwned,originalSingleScope),
+                        "local-model-owned-process-reaper");
                 watcher.setDaemon(true); watcher.start();
             }
             lastResult = new Result(h.runId,status,raw,exit,observed,complete,nativeResult,receipt,run);
             try { listener.onFinished(lastResult); }
             catch (Throwable ignored) { /* A client callback cannot lose native process ownership. */ }
         }
+    }
+
+    /** Late ownership release only. It neither resubmits cancellation nor changes its original receipt. */
+    private void reapSingleRequestAfterExit(RunHandle h,Process stillOwned,OwnedGenerationScope originalSingleScope) {
+        try {
+            if(stillOwned!=null)stillOwned.waitFor();
+            if(originalSingleScope!=null)originalSingleScope.awaitSingleRequestHelperExitedForReaper();
+        } catch(InterruptedException interrupted){Thread.currentThread().interrupt();return;}
+        catch(Exception unknownHelper){return;}
+        h.child.set(null);active.compareAndSet(h,null);PROCESS_ACTIVE.compareAndSet(h,null);
     }
 
     private static boolean nativeBudgetValid(JSONObject nativeResult, LocalRuntimeConfig config, int generation) {
@@ -1880,13 +1914,14 @@ public final class LocalModelEngine implements AutoCloseable {
     }
     @Override public synchronized void close() {
         if (closed.compareAndSet(false, true)) {
-            RunHandle h = active.get(); if (h != null) h.cancel();
-            WarmTask task=warmActive.get();
-            if(task!=null){
-                task.ending.set(true);
-                synchronized(task){if(task.finisher==null)task.finisher=executor.submit(()->finishWarmOwned(task));}
-            }
-            executor.shutdown();
+            try{
+                RunHandle h = active.get(); if (h != null) h.cancel();
+                WarmTask task=warmActive.get();
+                if(task!=null){
+                    task.ending.set(true);
+                    submitWarmFinisher(task);
+                }
+            }finally{executor.shutdown();}
         }
     }
 }

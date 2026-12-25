@@ -27,11 +27,8 @@ final class OwnedGenerationScope {
     }
     private final WorkerGenerationProof.Expected expected;
     private final File files,directory,runner,nativeDirectory,identityFile;
+    private final OwnedNativeForce nativeForce;
     private volatile Process cleanupProcess;
-    private Process boundLeader;
-    private volatile Process leaderForceProcess;
-    private boolean leaderForceAttempted;
-    private JSONObject leaderForceAudit;
     private Cleanup sealed;
     private boolean attempted;
     private OwnedGenerationScope retainedWarmAttempt;
@@ -52,12 +49,31 @@ final class OwnedGenerationScope {
         WorkerGenerationProof.need(boot.endsWith("\n")&&boot.length()==37,"boot identity unavailable");
         expected=new WorkerGenerationProof.Expected(task,generation,token,boot.substring(0,36),
                 android.os.Process.myUid(),pid,start);
+        nativeForce=new OwnedNativeForce(expected,this.files,directory,identityFile,nativeDirectory);
     }
-    void initialEnvironment(Map<String,String> env){
+    void initialEnvironment(Map<String,String> env,OwnedWorkerCancellation cancellation){
+        nativeForce.bindTo(cancellation);
         String[] values={"v1",expected.task,expected.generation,expected.token,
                 Long.toString(expected.appStart),expected.boot};
         for(int i=0;i<values.length;i++)env.put(WorkerGenerationProof.ENVIRONMENT[i],values[i]);
     }
+    /** A one-shot request uses its real run id as the generic native owner id.
+     * This audit proves neither SDK cleanup nor generation absence. */
+    JSONObject singleRequestForceEvidence(String requestId){
+        if(!expected.task.equals(requestId)||!expected.generation.equals(requestId))
+            throw new IllegalArgumentException("single-request owner differs");
+        JSONObject value=new JSONObject();
+        put(value,"schema","hepta.single-request.owned-force.v1");
+        put(value,"owner_kind","diagnostic_request");put(value,"request_id",requestId);
+        put(value,"worker_generation",expected.generation);put(value,"legacy_scope_task_id",expected.task);
+        put(value,"scope_token",expected.token);put(value,"app_uid",expected.uid);put(value,"app_pid",expected.appPid);
+        put(value,"app_start_ticks",expected.appStart);put(value,"boot_id",expected.boot);
+        put(value,"identity_file",identityFile.getPath());put(value,"native_leader_force",nativeForce.evidence());
+        put(value,"general_task_created",false);put(value,"generation_absence_proven",false);
+        return value;
+    }
+    void requireSingleRequestHelperExited()throws Exception{nativeForce.requireExited();}
+    void awaitSingleRequestHelperExitedForReaper()throws Exception{nativeForce.awaitExitedForReaper();}
     /** New explicit user-recovery observation; never resets the failed finisher.
      * The copied immutable scope still requires the original live App parent,
      * early identity, exact exited Process, full census and pidfd-bound cleanup.
@@ -65,8 +81,7 @@ final class OwnedGenerationScope {
     private OwnedGenerationScope(OwnedGenerationScope original){
         expected=original.expected;files=original.files;directory=original.directory;
         runner=original.runner;nativeDirectory=original.nativeDirectory;identityFile=original.identityFile;
-        boundLeader=original.boundLeader;leaderForceProcess=original.leaderForceProcess;
-        leaderForceAttempted=original.leaderForceAttempted;leaderForceAudit=original.leaderForceAudit;
+        nativeForce=original.nativeForce;
     }
     Cleanup finishRetainedRecovery(boolean directExitObserved,long submitted,long deadline)throws IOException{
         Mobi047LateRecovery.window(submitted,deadline,System.nanoTime());
@@ -84,7 +99,7 @@ final class OwnedGenerationScope {
         return retainedWarmAttempt.finish(true,submitted,deadline);
     }
     private void requireHelperExited()throws Exception{
-        requireLeaderForceHelperExited();
+        nativeForce.requireExited();
         Process prior=cleanupProcess;
         WorkerGenerationProof.need(prior==null||prior.waitFor(0,TimeUnit.NANOSECONDS)&&!prior.isAlive(),
                 "original or prior warm cleanup helper exit remains unknown");
@@ -98,8 +113,7 @@ final class OwnedGenerationScope {
         try{
             WorkerGenerationProof.need(!attempted,"cleanup invocation already attempted");attempted=true;
             WorkerGenerationProof.need(directExitObserved,"direct process exit is not yet observed");
-            requireLeaderForceHelperExited();
-            verifyApp();
+            verifyApp();nativeForce.requireExited();
             byte[] identityBytes=MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes;
             identity=WorkerGenerationProof.identity(identityBytes,expected);identityHash=identity.sha256;
             nonce=UUID.randomUUID().toString().replace("-","");
@@ -159,6 +173,7 @@ final class OwnedGenerationScope {
         put(audit,"app_start_ticks",expected.appStart);put(audit,"boot_id",expected.boot);
         put(audit,"identity_file",identityFile.getPath());put(audit,"identity_sha256",identityHash);
         put(audit,"direct_process_exit_observed",directExitObserved);
+        put(audit,"native_leader_force",nativeForce.evidence());
         put(audit,"finisher_submitted_monotonic_ns",finisherSubmitted);
         put(audit,"finisher_deadline_monotonic_ns",finisherDeadline);
         put(audit,"helper_finalization_reserve_ns",WorkerGenerationProof.FINALIZATION_RESERVE_NANOS);
@@ -174,100 +189,6 @@ final class OwnedGenerationScope {
         put(audit,"scope","pinned_sdk_inheriting_process_group_and_generation_markers");
         put(audit,"escaped_sessions_proven_absent",false);put(audit,"automatic_retry",false);put(audit,"error",error);
         sealed=new Cleanup(known,forceKnown,forceUsed,audit);return sealed;
-    }
-    /** Installed Qwen and Mini5 runners share this exact held-Process authority.
-     * Binding happens once immediately after the original ProcessBuilder.start;
-     * neither a caller-supplied PID nor a later reconstructed scope is accepted. */
-    synchronized void bindLeaderForce(Process actual,OwnedWorkerCancellation cancellation)throws IOException{
-        WorkerGenerationProof.need(actual!=null&&cancellation!=null
-                &&expected.task.equals(cancellation.taskId)&&expected.generation.equals(cancellation.generation),
-                "leader force owner differs");
-        WorkerGenerationProof.need("libhepta_local_runner.so".equals(runner.getName())
-                ||"libhepta_minicpm5_moe15b_runner.so".equals(runner.getName()),"leader force runner not enabled");
-        WorkerGenerationProof.need(boundLeader==null&&!leaderForceAttempted,"leader force binding already exists");
-        boundLeader=actual;
-        cancellation.bindForceAction(actual,expected.generation,expected.task,this::forceLeader);
-    }
-    private synchronized boolean forceLeader(Process actual,long originalDeadline)throws Exception{
-        WorkerGenerationProof.need(actual!=null&&actual==boundLeader&&!leaderForceAttempted,"foreign or repeated leader force");
-        leaderForceAttempted=true;
-        JSONObject audit=new JSONObject(),nativeAudit=null;
-        String nonce=null,identityHash=null,error=null;long submitted=0,deadline=0;
-        boolean exited=false,known=false,sent=false;Integer exit=null;
-        File receipt=null,intent=null;WorkerGenerationProof.Identity identity=null;
-        try{
-            verifyApp();
-            WorkerGenerationProof.need(actual.isAlive(),"held original leader no longer alive");
-            byte[] original=MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes;
-            identity=WorkerGenerationProof.identity(original,expected);identityHash=identity.sha256;
-            nonce=UUID.randomUUID().toString().replace("-","");
-            receipt=new File(directory,"leader-force-"+nonce+".json");
-            intent=new File(directory,"leader-force-"+nonce+".intent.json");
-            File stdout=new File(directory,"leader-force-"+nonce+".stdout");
-            File stderr=new File(directory,"leader-force-"+nonce+".stderr");
-            WorkerGenerationProof.need(!receipt.exists()&&!intent.exists(),"leader force output collision");
-            MobiMindPrivateFiles.writeNew(stdout,new byte[0]);MobiMindPrivateFiles.writeNew(stderr,new byte[0]);
-            File helper=new File(nativeDirectory,"libhepta_local_runner.so").getCanonicalFile();
-            WorkerGenerationProof.need(helper.getParentFile().equals(nativeDirectory)&&helper.isFile()&&helper.canExecute(),
-                    "installed leader force helper unavailable");
-            submitted=System.nanoTime();
-            WorkerGenerationProof.need(originalDeadline>submitted
-                    &&originalDeadline-submitted<=TimeUnit.MILLISECONDS.toNanos(OwnedWorkerCancellation.FORCE_OBSERVATION_MILLIS),
-                    "leader force outside original observation window");
-            deadline=Math.min(submitted+WorkerGenerationProof.BUDGET_NANOS,originalDeadline-500000000L);
-            WorkerGenerationProof.need(deadline-submitted>=WorkerGenerationProof.MINIMUM_BUDGET_NANOS,
-                    "leader force budget exhausted");
-            List<String> command=new ArrayList<>(Arrays.asList(helper.getPath(),
-                    "--hepta-owned-leader-force-v1",files.getPath(),expected.generation,expected.task,
-                    expected.token,Long.toString(expected.appPid),Long.toString(expected.appStart),expected.boot,
-                    identity.sha256,nonce,Long.toString(deadline),runner.getName()));
-            ProcessBuilder builder=new ProcessBuilder(command).directory(directory).redirectOutput(stdout).redirectError(stderr);
-            Map<String,String> env=builder.environment();
-            for(String name:WorkerGenerationProof.ENVIRONMENT)env.remove(name);
-            env.put("LD_LIBRARY_PATH",nativeDirectory.getPath()+":/vendor/lib64");
-            env.put("HEPTA_LOCAL_NATIVE_LIB_DIR",nativeDirectory.getPath());env.remove("GENIEX_QAIRT_LIB");
-            verifyApp();
-            WorkerGenerationProof.need(actual==boundLeader&&actual.isAlive()
-                    &&System.nanoTime()<deadline,"leader changed before force helper launch");
-            leaderForceProcess=builder.start();
-            exited=leaderForceProcess.waitFor(Math.max(0,deadline-System.nanoTime()),TimeUnit.NANOSECONDS);
-            if(exited)exit=leaderForceProcess.exitValue();
-            verifyApp();
-            WorkerGenerationProof.need(identity.sha256.equals(WorkerGenerationProof.sha256(
-                    MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes)),
-                    "leader early identity changed");
-            if(receipt.isFile())nativeAudit=new JSONObject(new String(
-                    MobiMindPrivateFiles.read(receipt,WorkerGenerationProof.RECEIPT_LIMIT,true).bytes,StandardCharsets.UTF_8));
-            byte[] intentBytes=nativeAudit!=null&&nativeAudit.opt("intent_published")==Boolean.TRUE
-                    ?MobiMindPrivateFiles.read(intent,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes:null;
-            sent=WorkerGenerationProof.bindLeaderForce(identity,nonce,runner.getName(),submitted,deadline,
-                    nativeAudit,intentBytes,exited,exit);known=true;
-        }catch(Exception failure){
-            if(failure instanceof InterruptedException)Thread.currentThread().interrupt();
-            error=failure.getClass().getSimpleName()+": "+String.valueOf(failure.getMessage());
-        }
-        put(audit,"schema","hepta.worker-leader.app-force.v1");put(audit,"task_id",expected.task);
-        put(audit,"worker_generation",expected.generation);put(audit,"scope_token",expected.token);
-        put(audit,"force_nonce",nonce);put(audit,"identity_sha256",identityHash);
-        put(audit,"target_runner",runner.getName());put(audit,"original_deadline_monotonic_ns",originalDeadline);
-        put(audit,"submitted_monotonic_ns",submitted);put(audit,"deadline_monotonic_ns",deadline);
-        put(audit,"helper_started",leaderForceProcess!=null);put(audit,"helper_exit_observed",exited);
-        put(audit,"helper_exit_code",exit);put(audit,"helper_currently_alive",leaderForceProcess!=null&&leaderForceProcess.isAlive());
-        put(audit,"force_signal_delivery_known",known);put(audit,"force_signal_delivered",known?Boolean.valueOf(sent):JSONObject.NULL);
-        put(audit,"native_force",nativeAudit);put(audit,"error",error);
-        put(audit,"process_exit_observed",false);put(audit,"generation_absence_proven",false);put(audit,"automatic_retry",false);
-        leaderForceAudit=audit;
-        WorkerGenerationProof.need(known,"original leader pidfd signal result remains unknown: "+error);
-        return sent;
-    }
-    synchronized JSONObject leaderForceEvidence(){
-        try{return leaderForceAudit==null?null:new JSONObject(leaderForceAudit.toString());}
-        catch(Exception impossible){throw new IllegalStateException(impossible);}
-    }
-    private void requireLeaderForceHelperExited()throws Exception{
-        Process helper=leaderForceProcess;
-        WorkerGenerationProof.need(helper==null||helper.waitFor(0,TimeUnit.NANOSECONDS)&&!helper.isAlive(),
-                "owned leader force helper exit remains unknown");
     }
     private void verifyApp()throws Exception{
         WorkerGenerationProof.need(android.os.Process.myUid()==expected.uid&&android.os.Process.myPid()==expected.appPid,

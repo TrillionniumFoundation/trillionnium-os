@@ -1238,7 +1238,7 @@ final class GeneralAppSession {
                     boolean calendarToolAttempted=false;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
-                        GeneralAppFlightResult.requireNoAuthentication(view.flightResult);
+                        view.requireFlightAuthentication();
                         if(GeneralAppCalendarDateTool.ready(this,view)){
                             calendarToolAttempted=true;
                             session.state(this,"正在本机读取当前日历并核对指定日期……");
@@ -1318,7 +1318,7 @@ final class GeneralAppSession {
                         session.state(this,"后台页面已变化，已丢弃旧动作，正在重新观察……");
                     }
                 }
-                requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
+                requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;finalView.requireFlightAuthentication();goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
                     pageRead.finalObservation(finalView);
                     productDetail.requireTerminal(finalView.evidence,goal,SystemClock.elapsedRealtime());
                     if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");

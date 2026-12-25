@@ -1,96 +1,227 @@
 {
-  "all_40_text_native_build_sources_byte_equal_owner": true,
-  "all_production_java_files_byte_equal_owner": true,
-  "classes": 2472,
-  "complete_public_jar_equal_owner": true,
-  "independent_public_build": {
-    "bytes": 4027,
-    "sha256": "df2b35243b1d396b8b2013f376469bf98c5a07908b65e4620b0b29dc32fd337b"
+  "all_production_java_byte_equal_owner": true,
+  "build_or_test_invocations_in_this_metadata_step": 0,
+  "complete_jar_equal_owner": true,
+  "completed_native_source_supplements": [
+    "native/generate_adapter.py",
+    "native/geniex012_abi.py",
+    "native/geniex013_abi.py",
+    "native/lfm3-tools.inc",
+    "native/lfm_tools_adapter.py",
+    "native/model-runtime.inc",
+    "native/owned-generation.inc",
+    "native/prompt-evidence.inc",
+    "native/prompt_evidence_adapter.py",
+    "native/publish-appuid.inc",
+    "native/sampler-profile.inc",
+    "native/sdk-exception-metadata.inc",
+    "native/sdk_exception_adapter.py",
+    "native/tests/test_warm_runtime.py",
+    "native/vendor/llama/PIN.json",
+    "native/warm-state.inc",
+    "native/warm_runtime_adapter.py"
+  ],
+  "current_phone_identity_claimed": false,
+  "existing_other592_public_result": {
+    "bytes": 4028,
+    "sha256": "d77fab1425e66394da20a99d5782d253e8d1b8d132b8cd95c3ff542f7dc8d095"
   },
-  "java_sources": 550,
-  "native_members": 73,
-  "new_test_execution_here": false,
-  "no_business_HOST_reexecution_here": true,
+  "existing_other592_result_covers_this_identity": false,
+  "expected_java_classes": 2474,
+  "java_sources": 551,
+  "native_source_inputs": {
+    "all_included_exact": true,
+    "owned_force": 6,
+    "text_worker": 40,
+    "unique_files": 85,
+    "vlm_compile": 40
+  },
+  "obsolete_unowned_include_omitted": "native/owned-leader-force.inc",
   "owner_build": {
-    "bytes": 7803,
-    "sha256": "3dbd22a9b4740fd28c6d369f043c56b493cc1af70b00f31b64978557ff53cb8b"
+    "bytes": 8303,
+    "sha256": "59ce1b25cac93162777b18db4ce6b8a91a996847455b72f9b1354e7868c7f621"
   },
   "owner_compiled_app": {
-    "bytes": 7334771,
-    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+    "bytes": 7345930,
+    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
   },
-  "owner_source_count": 1895,
-  "owner_source_delta": {
-    "bytes": 4416,
-    "sha256": "ad31b44c48b7b36e691d6b0e0996c3a8cf5687b897628f95b11d617d4ab4627c"
-  },
-  "owner_source_delta_from586": {
-    "added": 3,
-    "modified": 12,
-    "removed": 0
-  },
+  "owner_source_count": 1935,
   "owner_source_manifest": {
-    "bytes": 351534,
-    "sha256": "c9f0e7ac010b6ac8c1ecbe7ba6c41f7f609168adf4a4440b903726594bd09cce"
+    "bytes": 358324,
+    "sha256": "9ce2b28b1f7375b59685ad68f85b072320716d6becb54d95af15eddfd1a009d1"
   },
-  "phone_operations": 0,
-  "public_builder_invocations": 1,
-  "public_builder_unchanged_from_published587": {
-    "bytes": 14011,
-    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  "owner_unsigned_apk": {
+    "bytes": 80415616,
+    "sha256": "5421fff4a5ddf339b3d55608fa623fc0cd0a0d8d043a478ed4b9c5aed39d09bc"
   },
-  "public_payload_comparison": {
-    "bytes": 3130,
-    "sha256": "d95d192e7f44c5cb4f6b03baaaa3897d0ccea1047526bde5969470cb604ec833"
+  "previous591_complete796_build": {
+    "bytes": 4022,
+    "sha256": "0ddd45956f348556ad05041ee5d8ecc8c8c6560886be632e8b7900e405f3648f"
   },
-  "public_projection_adaptations": [
-    {
-      "all_original_function_asts_and_bodies_unchanged": true,
-      "kind": "previously_reviewed_host_path_parameterization",
-      "original": {
+  "previous780_build_applies_only_to_previous_manifest": true,
+  "private_inputs_distributed": false,
+  "public_build_comparison": {
+    "bytes": 2622,
+    "sha256": "5bff067acff7ab45ebea83fa2cd5acaf3409fdc0b1531b1b3d488836f44fc8d5"
+  },
+  "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON592.json",
+  "public_build_executed": true,
+  "public_build_pending": false,
+  "public_build_result": {
+    "bytes": 4027,
+    "sha256": "deaee05a7bcad3050b761601c94ff5ae15f2110164b5bb4b3031878cf55e61cf"
+  },
+  "public_build_result_file": "PUBLIC-BUILD-RESULT592.json",
+  "public_installed": false,
+  "public_projection_parent_version": 591,
+  "public_signed": false,
+  "public_unsigned_apk": {
+    "bytes": 80151923,
+    "sha256": "2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3"
+  },
+  "schema": "hepta.public592.source-projection.v1",
+  "source_adaptations": {
+    "assets/local-tool-benchmark/corpus.json": {
+      "carrier": "Root590 preserved public projection",
+      "owner": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    },
+    "native/local-vlm-runtime-pins.json": {
+      "carrier": "Existing public591 portable metadata",
+      "owner": {
+        "bytes": 19496,
+        "sha256": "c99df0b2b0d18557f1e31dac13e5309d473f7ce25b01784af2c3fc096e88d8cd"
+      },
+      "public": {
+        "bytes": 19451,
+        "sha256": "7a817339614cec9934f4fb867326a163c7bededd90c46290350ee8bb74a1cb7a"
+      }
+    },
+    "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py": {
+      "carrier": "Root590 preserved public projection",
+      "owner": {
         "bytes": 15288,
         "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
       },
-      "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
-      "producer_executed_here": false,
       "public": {
         "bytes": 15268,
         "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
       }
     },
-    {
-      "kind": "authorized_public_synthetic_substitution",
-      "path": "assets/local-tool-benchmark/corpus.json",
-      "private_corpus_published": false,
-      "private_gold_published": false,
+    "native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json": {
+      "carrier": "Existing public591 portable metadata",
+      "owner": {
+        "bytes": 16650,
+        "sha256": "83dc76447264acca44ae9ce5659b860ebf39e32891d65e66e4187e9bdac235cb"
+      },
       "public": {
-        "bytes": 1060,
-        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+        "bytes": 13125,
+        "sha256": "a7893ecbb8130d53e03d73b148cc933b60b43a1156b450c77fc5445ecbdcbb66"
+      }
+    },
+    "native/runtime-candidates/owned-force/REBUILD-RECIPE.json": {
+      "carrier": "Root590 preserved public projection",
+      "owner": {
+        "bytes": 2180,
+        "sha256": "765c76a3e59e3633b262442f7d0b5e97fca503f1cca6421e32fe792af636258b"
+      },
+      "public": {
+        "bytes": 2122,
+        "sha256": "6621ff66964317e9fbac778a078ad902acf2cfb1806296e31a8808d5f81fe3ed"
+      }
+    },
+    "native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py": {
+      "carrier": "Existing public591 portable metadata",
+      "owner": {
+        "bytes": 11011,
+        "sha256": "fc2a487adad333669299ff53950d24d9b8774d92dce8eb2a3cd4c47d9d7ae6fa"
+      },
+      "public": {
+        "bytes": 10930,
+        "sha256": "a107f0897e0f38517f4cf29bb7cfafd0413dbe4bd81ce05f4d51fea93645263e"
+      }
+    },
+    "native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json": {
+      "carrier": "Existing public591 portable metadata",
+      "owner": {
+        "bytes": 16513,
+        "sha256": "1931c47f5d0de433eadf0eaf90ff483bd41f0aaecf7798c24a3dca65b6d3c159"
+      },
+      "public": {
+        "bytes": 15245,
+        "sha256": "8b1618e76ea085ae5de4ef0a369b94676c64ced7e185d256ff6fef30131d67d4"
+      }
+    },
+    "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json": {
+      "carrier": "Root590 preserved public projection",
+      "owner": {
+        "bytes": 10601,
+        "sha256": "6a4592c8cbf2d1c2949230dd6ea59a21b9138d9349ca9e5eb0a560d0c43e2388"
+      },
+      "public": {
+        "bytes": 10240,
+        "sha256": "0be720e296d63eab1411f3faff93e02a004c48bfe11458091b9f38eb1ecd03f8"
+      }
+    },
+    "native/vlm-worker/SOURCE.json": {
+      "carrier": "Existing public591 portable metadata",
+      "owner": {
+        "bytes": 13128,
+        "sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a"
+      },
+      "public": {
+        "bytes": 9583,
+        "sha256": "9a9027c6dfe84eba04147ed899694a09e34144ecf0a3f76967b08f15baae8c41"
       }
     }
-  ],
-  "public_runtime_members": 95,
-  "public_source_count": 773,
-  "public_source_delta_from_published587": {
-    "added": 1,
-    "modified": 14,
-    "removed": 2
   },
-  "public_source_files_byte_equal_owner": 771,
-  "published": false,
-  "removed_587_only_source": [
-    "native/owned-direct-force.inc",
-    "src/org/trillionnium/hepta/local/OwnedWorkerDirectForce.java"
+  "source_additions": 0,
+  "source_changes_from_complete591": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "a50cf9c4e2c78cab597fd10951dc1b896dbd351af2832774380c2f07a21cf817"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 205353,
+        "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+      },
+      "before": {
+        "bytes": 204951,
+        "sha256": "373cfe637c43c62c6a12adf2cfefea518cbcba815ca1862d6437dc3a7a810515"
+      },
+      "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+    },
+    {
+      "after": {
+        "bytes": 8892,
+        "sha256": "37f6750b203fc9d0eeb663585530da2b36ad9d2f05828605edeb081f4781c127"
+      },
+      "before": {
+        "bytes": 8425,
+        "sha256": "90fe9f17c19ff83a41c081ed383dd1b9d708db685c4f832996af3a22493062ba"
+      },
+      "path": "src/org/trillionnium/hepta/local/TaskStartReadiness.java"
+    }
   ],
-  "revision": 1,
-  "schema": "hepta.public588.source-provenance.v1",
-  "shared_runtime_members": 94,
-  "source_adaptation_count": 2,
-  "source_parent_revision": 1,
-  "source_parent_version": 586,
-  "source_verifier_unchanged": {
-    "bytes": 4398,
-    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
-  },
-  "version_code": 588
+  "source_changes_from_complete591_count": 3,
+  "source_count": 796,
+  "source_files_equal_owner": 787,
+  "source_parent_version": 591,
+  "source_removals": 0,
+  "source_unchanged_from_complete591_count": 793,
+  "version_code": 592
 }

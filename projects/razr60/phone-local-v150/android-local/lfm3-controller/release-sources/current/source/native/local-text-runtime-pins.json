@@ -10,11 +10,18 @@
   "mm_fwht": 0,
   "mm_select": 2,
   "native_build_receipt": {
-    "bytes": 150940,
-    "path": "provenance/owned-leader-force/NATIVE-BUILD.json",
-    "sha256": "122699ae1746c9c5631156d06541bda4c23a1bd3c07fbb5e216d4bf965323a78"
+    "bytes": 1561,
+    "path": "provenance/nonwarm591/NATIVE-BUILD.json",
+    "sha256": "5bc1908e0ee8f903800aef160117ec388d115ac4a48cd918c1d05913a1273242"
   },
   "native_compile_API": 31,
+  "one_shot_owner_revision": {
+    "native_signal_not_exit_proof": true,
+    "phone_operations": 0,
+    "result_text_alias_uses_same_directory_identity": true,
+    "run_id_is_request_owner": true,
+    "worker_exit_required": true
+  },
   "ordinary_app_runtime_qualified": false,
   "other_43_APK_native_members_must_remain_identical": true,
   "other_44_APK_native_members_must_remain_identical_to_262": true,
@@ -88,9 +95,9 @@
       "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
     },
     {
-      "bytes": 10463,
-      "path": "native/owned-leader-force.inc",
-      "sha256": "6d820e228e0e496420ea77a931f501b30e8e5f2d0068cbca97ae2806588a11fa"
+      "bytes": 5302,
+      "path": "native/owned-once-arguments.inc",
+      "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
     },
     {
       "bytes": 2096,
@@ -103,9 +110,9 @@
       "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
     },
     {
-      "bytes": 4807,
+      "bytes": 4891,
       "path": "native/probe-worker.c",
-      "sha256": "3669582bd14a14998b8b367d11da37afba024aff69241183da578cd7011c0a87"
+      "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
     },
     {
       "bytes": 4700,
@@ -213,9 +220,9 @@
       "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
     },
     {
-      "bytes": 10978,
+      "bytes": 11287,
       "path": "native/warm-protocol.inc",
-      "sha256": "4183bd6f20fa8ec575270e5df304868dc419667919c39711aaefefc630d372d3"
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
     },
     {
       "bytes": 1194,
@@ -238,7 +245,7 @@
   "vendor_SDK_libraries_changed_from_262": false,
   "worker": {
     "apk_name": "libhepta_local_runner.so",
-    "bytes": 118472,
+    "bytes": 127616,
     "needed": [
       "libgeniex.so",
       "libllama.so",
@@ -248,7 +255,7 @@
       "libc.so"
     ],
     "runpath": "$ORIGIN",
-    "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f",
+    "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe",
     "source_name": "libhepta_local_runner.so"
   },
   "worker_build_qualified": true

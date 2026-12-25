@@ -1,116 +1,314 @@
 {
+  "schema": "hepta.public592.evidence-checkpoint.v1",
+  "version_code": 592,
+  "source_version": 592,
+  "revision": 1,
+  "documentation_candidate_revision": 1,
+  "prepared_against_commit": "f95ad0f90877b50e68dfdef4aef56dfb0e1c950a",
+  "status_kind": "Hepta592 source/build/documentation checkpoint with explicit completed and outstanding Phone validation.",
+  "source_count": 796,
+  "owner_source_count": 1935,
+  "java_sources": 551,
+  "java_classes": 2474,
+  "native_count": 74,
+  "source_parent_version": 591,
+  "source_changes_from_complete591": 3,
+  "source_unchanged_from_complete591": 793,
+  "owner_build_passed": true,
+  "owner_aggregate_qualification_passed": true,
+  "owner_qualification": {
+    "bytes": 11121,
+    "sha256": "71a316cf5ae438c3269bbfaa4c66c96a3b3d2e370121719f0835c1c990bcdc51"
+  },
+  "owner_qualification_fact_file": "HOST-QUALIFICATION592.json",
+  "actual592_host_cases": 18,
+  "actual592_host_checks": 32,
+  "inherited_tests_counted_as_new": false,
+  "original_budget36_passed": false,
+  "original_budget36_assertion_passed": 35,
+  "original_budget36_assertion_failures": 1,
+  "owner_signed": true,
+  "owner_installed": true,
+  "owner_installed_field_refers_to_recorded592_event": true,
+  "owner_signing_fact_file": "SIGNING592-FACTS.json",
+  "owner_installation_fact_file": "INSTALLATION592-FACTS.json",
+  "owner_signing_original": {
+    "bytes": 4684,
+    "sha256": "3cd8a1c7c80419fd1d9983d5c5a5c8d4fb383238afef539f6951907d790d597b"
+  },
+  "owner_installation_original": {
+    "bytes": 48110358,
+    "sha256": "38cebfeae70453036295a6a480e7e5d4c874419763cfa958fae6bf543a2ffa46"
+  },
+  "recorded592_identity": {
+    "version_code": 592,
+    "version_name": "0.592.0-local-bg-litert",
+    "signed_apk": {
+      "bytes": 80433399,
+      "sha256": "d51e3bc9bbef08479a5b6cc7da2838f97f73dee21593123fb4537e96821a2b3f"
+    }
+  },
+  "current_phone_identity": null,
+  "current_phone_identity_claimed": false,
+  "current_idle_inferred": false,
+  "identity_basis": "Recorded592 normal installation and matching same-version receipts; each future Phone operation must independently rebind its current identity and admission.",
+  "current_phone_status": "Last reviewed recorded product is592; no live-device or current-idle claim is created by this documentation.",
+  "public_rebuild_passed": true,
+  "public_build_pending": false,
+  "independent_public_build_invocations": 1,
+  "public_build_result": {
+    "bytes": 4027,
+    "sha256": "deaee05a7bcad3050b761601c94ff5ae15f2110164b5bb4b3031878cf55e61cf"
+  },
+  "public_build_comparison": {
+    "bytes": 2622,
+    "sha256": "5bff067acff7ab45ebea83fa2cd5acaf3409fdc0b1531b1b3d488836f44fc8d5"
+  },
+  "complete_jar_equal_owner": true,
+  "compiled_app": {
+    "bytes": 7345930,
+    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
+  },
+  "public_unsigned_apk": {
+    "bytes": 80151923,
+    "sha256": "2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3"
+  },
+  "public_signed": false,
+  "public_installed": false,
+  "owner_signature_applied_to_public_unsigned": false,
+  "source_lock_verified_after_build": true,
+  "private_public_member_differences_accounted_for": true,
+  "phone_operations_by_public_projection": 0,
+  "phone_operations_by_documentation": 0,
+  "builds_tests_signatures_by_documentation": 0,
   "all_app_success_claimed": false,
   "all_core_business_success_claimed": false,
+  "latest_same_version_business": {
+    "version_code": 592,
+    "qwen_notes_goal_verified": true,
+    "qwen_notes_model_decisions": 1,
+    "qwen_notes_accepted_typed_children": 5,
+    "qwen_notes_runtime_verified": true,
+    "qwen_notes_target_verified": true,
+    "qwen_notes_physical_inputs": 0,
+    "qwen_notes_inner_outer_release_verified": true,
+    "qwen_notes_consecutive_absence_samples": 2,
+    "qwen_notes_app_summary_process_exit_observed": true,
+    "qwen_notes_app_summary_exit_code": 0,
+    "qwen_notes_full_close_independently_verified": false,
+    "qwen_notes_pending_originals": [
+      "final_app_session_close",
+      "native_session_result",
+      "generation_cleanup"
+    ],
+    "per_request_receipt_is_final_close": false,
+    "evidence_summary": {
+      "bytes": 11791,
+      "sha256": "efc0070a86bfc22a76bf26e0922fdf090d49483c542a71c0445dc5cdbb598d6b"
+    },
+    "task_terminal": {
+      "bytes": 216637,
+      "sha256": "de49928c6199d2c5f623b81a6cda5fd8c97ab04ed2856ff74760ec2cc14d571e"
+    },
+    "resource_terminal": {
+      "bytes": 5403,
+      "sha256": "83dc791e93e82adef527d7b8ee57fe87cc60941e0cfa0f975d6e483878bd4ba2"
+    },
+    "outer_release": {
+      "bytes": 5283,
+      "sha256": "43f19e0b5712ae74197a32778d55d3876ad08d3990ea51a8af6bfbfe8c2c22ff"
+    },
+    "calculator_goal_verified": null,
+    "ctrip_flight_results_verified": null,
+    "product_goal_verified": null,
+    "contacts_read_and_cleanup_verified": null,
+    "remaining_app_businesses_verified": null,
+    "pending_means_not_yet_verified_not_an_automatic_failure": true
+  },
+  "phone_acceptance": "592 Qwen Notes goal and inner/outer release verified. Three final model-close originals remain pending.592 Stop/Calculator/Ctrip/Product and all-App acceptance are not claimed complete.",
+  "independent_cancellation_phone_acceptance": null,
+  "independent_cancellation_attempts": [
+    {
+      "attempt": 1,
+      "stage": "capture_before_Start",
+      "failure": "operation mutex EAGAIN",
+      "started": false,
+      "stop_dispatched": false,
+      "model_requests": 0,
+      "own_outer_released": true
+    },
+    {
+      "attempt": 2,
+      "stage": "published_driver_create_LOCK_NB",
+      "operation_lock_acquired": false,
+      "phone_operations": 0,
+      "display_created": false,
+      "state_created": false,
+      "started": false
+    },
+    {
+      "attempt": 3,
+      "stage": "published_driver_create_LOCK_NB",
+      "operation_lock_acquired": false,
+      "phone_operations": 0,
+      "display_created": false,
+      "state_created": false,
+      "started": false
+    }
+  ],
+  "bounded_mutex_helper_supplement": {
+    "maximum_wait_seconds": 5,
+    "poll_seconds": 0.05,
+    "host_real_lock_cases": 2,
+    "host_passed": true,
+    "applies_to": "BENCHMARK_CONTROL.transaction before the original lock only",
+    "published_driver_create_changed": false,
+    "phone_Stop_validated": false,
+    "result": {
+      "bytes": 1301,
+      "sha256": "cd234e0dabdff902d26b68d1e52d1fccc7cbfeef601e4297db136ae72d344ccc"
+    }
+  },
+  "concurrent_foreign_flight_scope": {
+    "reported_active_at_documentation_cutoff": true,
+    "adopted_or_released_by_this_documentation": false,
+    "current_idle_inferred": false
+  },
   "benchmark_32_request_phone_result": null,
-  "complete_jar_equal_owner": true,
-  "current_idle_inferred": false,
-  "current_phone_identity": null,
-  "final_model_cleanup_completed": null,
+  "benchmark592_completed_request_count": null,
+  "historical589_normal_abba": {
+    "version_code": 589,
+    "completed_requests": 32,
+    "normal_close_joins_verified": true,
+    "all_four_outer_scopes_released": true,
+    "batch_order": [
+      "Qwen_forward",
+      "Mini15_forward",
+      "Mini15_reverse",
+      "Qwen_reverse"
+    ],
+    "batch_strict_scores": [
+      {
+        "correct": 6,
+        "total": 8
+      },
+      {
+        "correct": 7,
+        "total": 8
+      },
+      {
+        "correct": 7,
+        "total": 8
+      },
+      {
+        "correct": 6,
+        "total": 8
+      }
+    ],
+    "strict_gold_scores": {
+      "Qwen": {
+        "correct": 12,
+        "total": 16
+      },
+      "Mini15": {
+        "correct": 14,
+        "total": 16
+      }
+    },
+    "nonFlight_scores": {
+      "Qwen": {
+        "correct": 12,
+        "total": 12
+      },
+      "Mini15": {
+        "correct": 12,
+        "total": 12
+      }
+    },
+    "callback_seconds_medians": {
+      "Qwen": {
+        "first_request": 13.1025,
+        "same_worker_second_request": 2.81
+      },
+      "Mini15": {
+        "first_request": 19.4915,
+        "same_worker_second_request": 3.745
+      }
+    },
+    "first_request_is_not_cold_cache_or_low_temperature_claim": true,
+    "original_comparison": {
+      "bytes": 58459,
+      "sha256": "5e3347aa3ba111a47fa00befc1dfa94c5cea996a2ae864d83fe7b2182251656e"
+    },
+    "counted_as592_requests": false,
+    "private_corpus_or_gold_distributed": false
+  },
+  "final_model_selection": {
+    "decided": true,
+    "profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "basis": "Historical589 measured callback latency,2583221408-byte Qwen assets and current business coverage.",
+    "mini15_had_higher_strict_gold_score": true,
+    "universal_optimality_claimed": false,
+    "frozen_acceptance": {
+      "bytes": 24865,
+      "sha256": "50b0ff31cc5e5c74484a7ea014bf3e81fe88a46a291e022ccff9e6b1e5bfd0b5"
+    }
+  },
+  "final_model_cleanup_completed": false,
+  "phone_model_cleanup_status": "not_executed",
+  "phone_model_cleanup_plan": {
+    "original_other_models_count": 45,
+    "Mini15_paths_count": 29,
+    "fresh_inventory_required": true,
+    "fresh_FD_maps_occupancy_required": true,
+    "fresh_idle_required": true,
+    "all_app_PASS_required": false,
+    "independent_Stop_success_required": false,
+    "new_approval_gate_added": false
+  },
+  "qwen4_saved_43_path_readback": {
+    "absent": 42,
+    "remaining_manifest_bytes": 310816,
+    "new_deletions_by_this_documentation": 0,
+    "previous_absence_attributed_to_this_cleanup": false,
+    "old_full_weight_size_is_not_current_pending_bytes": true
+  },
+  "coverage": {
+    "saved_inventory_version": 589,
+    "work_profile_launcher_packages": 61,
+    "launcher_components": 62,
+    "historical_target_matrix": 53,
+    "original_readonly_home_candidates": 47,
+    "not_a_fresh592_inventory": true,
+    "media_static_candidates": 17,
+    "camera_candidates": 1,
+    "verified_nonplaying_static_landing_pages_in_reviewed_subset": 0,
+    "media_and_camera_status": "pending_per_package_not_category_exclusion",
+    "static_entry_evidence": {
+      "bytes": 20939,
+      "sha256": "591a23d7a1a5fa4d026440cdd4e3bf352703d75ca2dabcf5f1f562bf703ddae3"
+    },
+    "two_detached_messaging_apps_remain_pending_with_original_new_task_path": true
+  },
+  "main_screen_jank_tested": false,
+  "main_screen_manual_concurrent_acceptance": null,
+  "thermal_tested": false,
+  "unplugged_operation_tested": false,
+  "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
+  "recorded_586_notes_fact": "PHONE586-NOTES-EXIT-FACTS.json",
   "historical586_notes_fact_unchanged": {
     "bytes": 5209,
     "sha256": "0122dc77934758da46d99a9db4fe7a0bbe606e0d8821bbf36fde2e211998e381"
   },
-  "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
-  "identity_basis": "Original actual588 installation and same-version records only. The documentation does not authorize use of 588 entrypoints after a later installation.",
-  "independent_cancellation_phone_acceptance": null,
-  "independent_public_build_invocations": 1,
-  "installation_status": "historical_actual588_normal_upgrade_passed",
-  "java_classes": 2472,
-  "java_sources": 550,
-  "latest_same_version_business": {
-    "fact_file": "PHONE588-ACCEPTANCE-FACTS.json",
-    "qwen_notes_goal_verified": true,
-    "qwen_notes_full_close_independently_verified": true,
-    "qwen_notes_inner_outer_release_verified": true,
-    "mini15_notes_goal_verified": true,
-    "mini15_notes_model_close_and_inner_outer_release_verified": true,
-    "calculator_goal_verified": true,
-    "calculator_full_close_independently_verified": false,
-    "calculator_outer_release_original_independently_verified": true,
-    "ctrip_query_accepted": true,
-    "ctrip_authentication_stop_recorded": true,
-    "ctrip_flight_results_verified": false,
-    "ctrip_final_return_attempted": false,
-    "all_core_business_success_claimed": false
-  },
-  "main_screen_jank_tested": false,
-  "main_screen_manual_concurrent_acceptance": null,
-  "owner_aggregate_qualification_passed": true,
-  "owner_build_passed": true,
-  "owner_installation_fact_file": "INSTALLATION588-FACTS.json",
-  "owner_installation_original": {
-    "bytes": 45081049,
-    "sha256": "0befbe93213b33439ec2fc040ba11b25236f04291580d9cf79d5f07a0256de17"
-  },
-  "owner_installed": true,
-  "owner_qualification": {
-    "bytes": 64484,
-    "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
-  },
-  "owner_signature_applied_to_public_unsigned": false,
-  "owner_signed": true,
-  "owner_signing_fact_file": "SIGNING588-FACTS.json",
-  "owner_signing_original": {
-    "bytes": 4921,
-    "sha256": "93f65fe5c1530f337c2068cdb54ae802b154d8761c1e4886b155e0acaaeae3a7"
-  },
-  "phone_acceptance": "Historical588 Qwen and Mini15 Notes passed including normal model close and inner/outer release. Calculator business and the dedicated outer release/quiescence originals passed; full model-close/generation originals remain independently unverified. Ctrip query was accepted but stopped at authentication without flight-result proof.",
-  "phone_operations_by_public_projection": 0,
-  "prepared_against_commit": "aeedfb3b9265f55119ad5eb4d21cd47af6b32468",
-  "private_public_member_differences_accounted_for": true,
-  "public_build_comparison": {
-    "bytes": 3130,
-    "sha256": "d95d192e7f44c5cb4f6b03baaaa3897d0ccea1047526bde5969470cb604ec833"
-  },
-  "public_build_pending": false,
-  "public_build_result": {
-    "bytes": 4027,
-    "sha256": "df2b35243b1d396b8b2013f376469bf98c5a07908b65e4620b0b29dc32fd337b"
-  },
-  "public_installed": false,
-  "public_rebuild_passed": true,
-  "public_signed": false,
-  "public_unsigned_apk": {
-    "bytes": 80128981,
-    "sha256": "9eb618b001117aa5853f9239bfb8cd2fba2074312224233000ad9990bbd5d357"
-  },
-  "published": true,
-  "recorded_586_notes_fact": "PHONE586-NOTES-EXIT-FACTS.json",
-  "remaining_acceptance": "Controlled benchmark, independent cancellation, remaining App businesses and performance remain unproved. Calculator full model-close/generation originals are separately pending; later-version results must not be assigned to source588.",
-  "revision": 1,
-  "schema": "hepta.public588.historical-acceptance-update.v1",
-  "signer_invocations_by_public_projection": 0,
-  "signing_status": "actual_once_passed",
-  "source_count": 773,
-  "source_lock_verified_after_build": true,
-  "source_parent_revision": 1,
-  "source_parent_version": 586,
-  "source_publication_commit": "aeedfb3b9265f55119ad5eb4d21cd47af6b32468",
-  "status_kind": "Published historical588 acceptance documentation revision 2; production source and historical receipts unchanged.",
-  "thermal_tested": false,
-  "unplugged_operation_tested": false,
-  "version_code": 588,
-  "source_version": 588,
-  "documentation_revision": 2,
-  "current_phone_identity_claimed": false,
-  "current_phone_status": "Later installation is outside this source588 historical ledger; a new operation must bind its actual installed version.",
-  "recorded_588_identity": {
-    "apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
-    "version_code": 588,
-    "version_name": "0.588.0-local-bg-litert"
-  },
-  "owner_installed_field_refers_to_recorded588_event": true,
-  "benchmark_32_request_started": false,
-  "benchmark_completed_request_count": 0,
+  "recorded588_fact_files": [
+    "PHONE588-ACCEPTANCE-FACTS.json",
+    "PHONE588-NOTES-FACTS.json"
+  ],
+  "historical588_documentation_commit": "f95ad0f90877b50e68dfdef4aef56dfb0e1c950a",
   "host_generated_cleanup_fact_file": "HOST-GENERATED-CLEANUP-FACTS.json",
-  "phone_model_retirement_45_executed": false,
-  "source_published": true,
-  "source_publication_parent": "e936eca3c17b4757fa2a9630cac4bf9f7a7b36a6",
-  "documentation_publication_pending": false,
-  "phone_operations_by_documentation": 0,
-  "builds_tests_signatures_by_documentation": 0,
-  "published_field_scope": "Source588 capsule at source_publication_commit; documentation publication has separate fields.",
-  "documentation_published": true,
-  "documentation_publication_commit": null,
-  "documentation_candidate_revision": 2
+  "remaining_acceptance": "Independent final close originals for592 Notes, actual592 Stop phases and remaining business/static-entry acceptance remain separate. No all-App, zero-jank, thermal, unplugged or hardware-PMU claim.",
+  "publication_reference": "The Git commit containing this file identifies this source and documentation checkpoint. Recorded Phone installation and each business acceptance are separate facts."
 }

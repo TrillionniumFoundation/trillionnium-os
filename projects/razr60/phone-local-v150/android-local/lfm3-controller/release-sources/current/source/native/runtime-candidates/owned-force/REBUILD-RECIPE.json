@@ -1,0 +1,65 @@
+{
+  "argv": [
+    "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang",
+    "-std=c11",
+    "-O2",
+    "-fPIE",
+    "-pie",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fvisibility=hidden",
+    "-Wl,--gc-sections,-z,relro,-z,now,-z,max-page-size=16384",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-function",
+    "SOURCE_ROOT/native/runtime-candidates/owned-force/source/owned-force.c",
+    "-o",
+    "OUTPUT_ROOT/libhepta_owned_force.so"
+  ],
+  "component": "owned-force",
+  "expected_needed": [
+    "libdl.so",
+    "libc.so"
+  ],
+  "ndk_release": "r28c",
+  "original_result": {
+    "bytes": 3092,
+    "path": "OWNER_EVIDENCE_ROOT/owned-force/NATIVE-BUILD.json",
+    "sha256": "8e31b9f2af064837acc452ae41ccb96ec9900e1dc6046800ee644e53fc9ec73e"
+  },
+  "recipe_executed": false,
+  "schema": "hepta.native-build.relative-recipe.v1",
+  "source_files": [
+    {
+      "bytes": 2832,
+      "path": "native/runtime-candidates/owned-force/source/exact/identity-hash.inc",
+      "sha256": "b7625c66267dea46d68b622c796dc4ad548f6c1426b798c108ff19c14d5021b4"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/runtime-candidates/owned-force/source/exact/owned-generation.inc",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/runtime-candidates/owned-force/source/exact/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 8085,
+      "path": "native/runtime-candidates/owned-force/source/exact/private-io.inc",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "bytes": 860,
+      "path": "native/runtime-candidates/owned-force/source/owned-force.c",
+      "sha256": "c7e023154d4ecd3c155810e5299dceca9a4929511973cb098696f86fd1396213"
+    },
+    {
+      "bytes": 10145,
+      "path": "native/runtime-candidates/owned-force/source/owned-force.inc",
+      "sha256": "8f38664467784cad154af7dca714a987825a99b17341ab15a015ea8861829f3a"
+    }
+  ],
+  "target_api": 31
+}

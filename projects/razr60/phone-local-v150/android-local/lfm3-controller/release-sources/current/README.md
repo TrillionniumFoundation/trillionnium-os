@@ -1,53 +1,59 @@
-# Hepta 588：手机本地模型与后台应用操作
+# Hepta 592：手机本地模型与后台应用操作
 
-本目录的 **公开源码版本为 588 revision 1**。这里记录已实际发生的 588 安装与手机验收，不宣称设备当前仍停留在 588，也不把后续版本的结果移给本版。公开投影包含 773 件源码文本、全部 550 件生产 Java，以及文本 native runtime 锁要求的 40 件输入源码。完整 owner 构建有 1,895 件输入和 2,472 个应用类；生产 Java 与 owner 逐字相同。
+本目录对应 **592 revision 1**。完整公开投影包含796件源码文本、全部551件生产Java和2474个应用类；owner完整构建有1935件输入和74个native成员。592完整构建、限定HOST资格、原证书签名、保留数据升级及本集合的一次独立公开重建均有原件。公开unsigned未签名、未安装。[源码来源](SOURCE-PROVENANCE.json) · [构建比较](PUBLIC-BUILD-COMPARISON592.json) · [592安装](INSTALLATION592-FACTS.json)
 
-**588 的完整 owner 构建、限定 HOST 资格、原证书签名、保留数据升级和一次独立公开重建均有真实原件。** Qwen 与 Mini15 分别完成了本版 Notally 的保存、离开、重开和精确读回，模型正常退出以及内、外层资源收尾也各有证据。计算器业务与外层释放已验证，完整模型关闭原件仍待独立核验；携程接受查询后进入认证页，未取得航班与票价结果。32 请求 ABBA 尚未启动，不据这几个样本评选模型赢家。[历史验收状态](STATUS.json) · [588 安装事实](INSTALLATION588-FACTS.json) · [588 手机结果](PHONE588-ACCEPTANCE-FACTS.json)
+**最终保留模型已确定为Qwen3.5-4B Q4_0，NPU、8192上下文、4线程。模型清理尚未执行。** 592已核实Qwen Notes目标通过，三件独立最终模型关闭原件仍待补。独立Stop、计算器、携程、小米购物及其它App的592完整实机验收尚未完成，不宣称全部核心业务或所有App通过。[分项状态](STATUS.json)
 
-## 588 源码与限定修复
+## 592手机证据
 
-588 从实际 586 源码形成，不把已构建、已签名但未安装的 587 当作已安装父版本。73 个 native 成员中，72 件保留，文本 worker 重新编译。
-
-- 文本 warm worker 在 SDK/model 关闭和终态发布完成后保留退出码，以 `_exit` 结束；App 仍须观察原 Process 退出并独立验证 generation 清理。
-- App 使用原 held Process 注册的 leader-force 绑定，经当前身份与 pidfd 检查执行有界定向 force。588 使用可选 `leader_force` 收据；不能套用 587 的 `direct_worker_force` 结构。信号发送成功不表示进程已退出，也不等于 generation 清理完成。
-- 携程最终页面读取、fresh read、非动作拒绝与配套消费者使用 588 自身的完整 JAR 资格。原目标归属、整图、动作 claim 和时效门仍有效；旧失败、登录页或未完成查询不会成为航班结果。
-- 587 独有的 `OwnedWorkerDirectForce.java`、`owned-direct-force.inc` 和对应测试子目录从当前投影移除，原件仍可由旧提交追溯。当前实现包括实际 588 的 `owned-leader-force.inc`。
-
-HOST 结果与手机结果分开记账。旧版资格、受控 HOST 子进程、签名和公开重建不构成 Android 初始化中停止、生成中取消、实际 force 或全部业务通过。[HOST 资格边界](HOST-VALIDATION.json)
-
-## 588 的实际手机结果
-
-| 任务 | 已验证的结果 | 仍需区分的边界 |
+| 项目 | 已核事实 | 仍待完成 |
 | --- | --- | --- |
-| Qwen Notes | 一次本地模型决策、五个接受的 typed 子动作，保存、列表重开与标题正文精确读回；模型 Process exit 0，内层和外层释放均有独立原件 | 正常退出没有调用 leader force，不是初始化或生成中取消验收 |
-| Mini15 Notes | 一次本地模型决策、五个 typed 子动作，同样完成保存与重开读回；原 Process exit 0、generation 三次完整空读、内外层释放通过 | 单次业务请求，不是受控 ABBA，也未测完整 RAM 峰值或独立 DSP 分配 |
-| 计算器 | 同一 worker 的两次模型请求、八个按键动作，588 原任务的可见结果为 21,199；业务、运行时与目标验证通过，物理输入为零；外层显示、任务和 helper 经连续两次缺席核验已释放 | App 摘要报告模型 exit 0；完整模型 close/generation 原件仍未独立核验，外层释放不替代该证明 |
-| 携程 | 2027 年 1 月 20 日北京到上海的单程表单读回、查询实际接受，随后到达认证页；内外层资源已退出 | 未验证航班和票价；最终页“返回”尚未尝试，不能断言所有游客路径都不可行 |
+| Qwen Notes | 一次手机本地模型决策、五个接受的typed子动作；保存、列表重开和标题正文精确读回通过；runtime与目标验证通过，主屏输入为零；内外层显示、任务和helper有连续两轮缺席证据 | App摘要报告原Process exit 0；最终App session-close、native session result、generation cleanup三件独立原件仍待核验，单请求收据不能代替最终close |
+| 独立Stop | 第一轮在已建控制页的capture锁竞争处停止，未Start、未Stop，原自有外层已释放；第二、第三轮在原create取得锁前拒绝，没有Phone调用、VD或STATE | 尚未验证592初始化中或生成中取消；短任务完成后的Stop也不证明这些阶段 |
+| 计算器、携程、小米购物 | 原入口及各自结果要求保留，592前置拒绝不计业务通过 | 同版业务、模型关闭与资源清理仍待实测；登录页、数据错误和未Start均不算成功 |
+| 专用首页、通讯录及其它App | 当前控制器与只读首页计划可按原准入使用 | 启动、单次AX读取、模型业务与清理分别记账，不以清单代替结果 |
 
-Qwen 原业务记录引用的完整 App session receipt、native session terminal 和 generation cleanup 已通过后补只读导出逐一核验。三份独立原件与同一原任务绑定：App 观察到 Process exit 0，SDK destroy/deinit 返回 0，generation 三次完整读取均为空，TERM 与 KILL 次数均为零。native terminal 自己的“未观察到退出”字段保留，因为该文件在退出前写入，真正退出由 App 持有的 Process 另行观察。后补证据不重写旧导出，也不重新运行业务。[Qwen 完整事实](PHONE588-NOTES-FACTS.json)
+这次携程创建拒绝的保存原件命中了一个当时运行的Notes后台控制页，其owner后来已自行释放。它不能解释成“携程被主屏同名App挡住”。后续仍有外方机票作用域活动的报告，新任务必须通过当前身份和完整准入；一次释放不证明整机空闲。
 
-Mini15 原请求报告 TTFT 3,111 ms、prompt 3,104.914 ms、decode 1,854.654 ms、生成 27 token。这些是一次业务请求的不同计时指标，与 Qwen 的请求总时口径不能直接相减或据此宣布优胜。两模型的缓存、温度和批次顺序没有因此获得受控比较。[同版业务及边界](PHONE588-ACCEPTANCE-FACTS.json)
+benchmark helper新增的同一互斥锁取得前5秒等待只有两项HOST真实锁用例通过。它不改变driver的create锁，不是全入口排队修复，也不是手机Stop通过。
 
-公开事实不含原笔记文字、AX、截图、账号、设备标识或私有评分 gold。尚未完成的 32 请求 ABBA、独立取消、其他 App 业务、主屏人工并发、jank、热、拔 USB 和逐算子硬件测量，不由正常业务样本替代。
+## 591到592的变化
 
-## 已完成的 HOST 中间产物清理
+592只改变Manifest版本值、MainActivity和TaskStartReadiness。普通“开始任务”要求已启用通用任务，或已选择后台空间和应用；条件不足时显示“请启用通用任务，或选择后台空间和应用。”勾选状态以当前页面为准，不因旧默认值反复切换。
 
-旧 public587 的五组固定构建中间产物已实际删除 2,572 件，逻辑内容为 293,657,291 字节；原清单、失败记录和一次性执行收据保留，最终源码及已确认运行依赖保持。该共享文件系统同期可用空间反而减少 211,468,288 字节，因此这里只报告删除量，不宣称净腾出约 300 MB。此操作没有删除手机模型；45 项模型候选仍未执行。[实际清理事实](HOST-GENERATED-CLEANUP-FACTS.json)
+2474类中2467类逐字相同、7类改变；74native全部保留。当前HOST新增组为18案32检查，继承的591组及590登录返回Java/reader组分别列明，没有重计为新执行。历史budget36仍保留35通过、1失败。[HOST资格与原失败](HOST-QUALIFICATION592.json)
 
-## 保留的 586 真实记录
+## 589的32请求比较：仅作历史结果
 
-586 Notes 完成笔记业务后，正常退出因 worker 未退出而失败。随后原 worker 的定向恢复、原 App held Process 退出观察、generation 清理及 General 独立恢复实际完成；原失败未改写。[586 Notes、退出与恢复事实](PHONE586-NOTES-EXIT-FACTS.json)
+正常ABBA四批各8请求，顺序为Qwen正序、Mini15正序、Mini15反序、Qwen反序。32请求的原normal关闭证据齐备，四个外层作用域已释放。这些是实际589记录，没有转记成592样本。
 
-实际 OEM 运行库的旧 Java `destroyForcibly()` 路径调用 SIGTERM。该历史发现与恢复原件保留，不自动成为 588 force 已在手机执行的证明。579 Calculator/Notes、582 Qwen/Mini Notes及其他失败也按原版本保留。[逐版本记录](VALIDATION.md)
+| 模型 | 严格gold得分 | 非Flight得分 | 首请求回调耗时中位数 | 同worker第二请求中位数 |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.5-4B Q4_0 | 12/16 | 12/12 | 13.1025秒 | 2.810秒 |
+| MiniCPM5 15B compact | 14/16 | 12/12 | 19.4915秒 | 3.745秒 |
 
-## 用户入口与能力
+Mini15严格得分更高。最终选择Qwen依据这次延迟、较小的2,583,221,408字节资产及当前业务覆盖，没有普适模型优胜结论。首请求不等于清缓存或低温冷机，回调耗时也不是RAM峰值、DSP分配或逐算子NPU测量。私有输入语料与gold不公开。[历史模型资料](MODELS.zh.md) · [证据范围](STATUS.json)
 
-从 org.trillionnium.hepta.local 的原生 launcher 打开 MainActivity，核对模型文件、Root、无障碍、工作资料与目标 App，再输入自然语言任务。模型在手机 worker 内产生工具调用，App 自己创建业务虚拟显示与 broker；HOST 控制页不代替手机模型逐轮操作业务 App。
+## 用户入口与覆盖
 
-笔记、计算器、商品、机票 typed 流程、通用读取/搜索及专用后台只读分别验收。53 项目录覆盖、启动成功、读取首页与真实业务完成不是同一结果。购物与航班数据由目标 App 自己联网；Hepta APK 不含 INTERNET 权限。[用户说明](USER-GUIDE_ZH.md) · [模型历史](MODELS.zh.md)
+用户从包名 org.trillionnium.hepta.local 对应的原生launcher进入MainActivity。手机模型worker生成工具调用，App负责业务broker和自有虚拟显示；自动验收的BackgroundControlActivity是独立测试控制页。旧实验Hepta图标或OwnerOpen辅助入口不能代替当前产品入口。[操作说明](USER-GUIDE_ZH.md)
 
-## 公开范围与独立重建
+四个typed业务、通用页面读取/搜索、专用只读首页与通讯录分别有验证条件。保存的589工作资料库存有61个launcher包、62个组件；历史53目标矩阵和原47项首页runner是不同子集，均不能称为592新鲜全量通过。飞书和微信已有保留旧detached recents、创建自有新后台task的原路径，仍是待测项。
 
-原八步离线 builder 和源码 verifier 保持逐字不变。本次公开 JAR 为 7,334,771 字节，SHA256 `81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90`，与 owner 整文件相等。2,472 类、应用 DEX、资源、94 项共用 runtime 及全部 73 native 成员一致。
+17个媒体条件项及相机都有保存的launcher登记；限定HOST审阅尚未找到它们已证实无播放／无采集的静态落地页。每项保留pending，不按“媒体类”永久排除。文字目录、菜单或关于页需有具体入口证据；静音不能规避播放问题。包名和组件见用户说明的静态入口表。
 
-公开 unsigned 为 80,128,981 字节，SHA256 `9eb618b001117aa5853f9239bfb8cd2fba2074312224233000ad9990bbd5d357`，未签名、未安装。私有 benchmark corpus 换成授权 synthetic 文本，三件私有资格资产排除，build identity 使用公开投影。Git 不包含二进制、权重、密钥、私有 gold、原始 Phone 记录或主机绝对路径。[构建步骤](BUILD.md) · [逐成员比较](PUBLIC-BUILD-COMPARISON.json) · [源码来源](SOURCE-PROVENANCE.json) · [native 来源](NATIVE-PROVENANCE.json)
+零主屏输入不等于零资源影响。主屏人工同时操作、jank、热、拔USB独立连续运行和重启恢复仍没有本版完整实测。
+
+## 完整公开重建
+
+本796集合已实际执行一次原八步离线builder。全部2474类、完整JAR、应用与依赖DEX、资源、74native均与owner一致。JAR为7,345,930字节，SHA256为 `2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d`。
+
+公开unsigned为80,151,923字节，SHA256为 `2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3`。私有包104项、公开包101项；99共用成员相同，两个差异仅为公开build identity和授权synthetic corpus，三件私有资格assets排除。95项共用runtime及全部74native一致。Git不含二进制、权重、密钥、私有gold、原始AX、截图、账号或私人主机路径。[八步与输入](BUILD.md) · [实际结果](PUBLIC-BUILD-RESULT592.json)
+
+## 历史与清理
+
+586 Notes业务通过、正常退出失败及随后定向恢复成功继续保留，原失败未改写。[586原事实](PHONE586-NOTES-EXIT-FACTS.json) 588的Notes、计算器和携程记录保持原版本归属，不替代592验收。[588业务事实](PHONE588-ACCEPTANCE-FACTS.json) · [588 Notes补证](PHONE588-NOTES-FACTS.json) · [逐版本记录](VALIDATION.md)
+
+历史HOST删除量和共享文件系统同期净空闲变化仍分别报告。[原清理事实](HOST-GENERATED-CLEANUP-FACTS.json) Qwen4旧43路径复核有42项已缺席，仅剩310,816字节manifest，不能继续按旧完整权重大小列待删，也不把此前缺席归功于本轮。
+
+最终模型清理按原45项及Mini15的29项计划准备，执行仍须通过新鲜库存、FD/maps占用和idle核验。全App通过或独立Stop成功不是新增清理前提。本草稿没有新增Phone删除或腾空间声明。

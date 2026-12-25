@@ -607,7 +607,7 @@ public final class Mini5MoeInferenceAdapter implements LocalInference {
         List<String> argv=Arrays.asList(value.runner.getPath(),descriptor.workerArgument,files.getPath(),value.generation,value.taskId,
                 Integer.toString(value.parent.pid),Integer.toString(value.parent.uid),Integer.toString(value.displayId),value.leaseSha,"8192",Long.toString(taskRemaining));
         ProcessBuilder builder=new ProcessBuilder(argv).directory(value.directory).redirectError(value.stderr);
-        Map<String,String> env=builder.environment();value.scope.initialEnvironment(env);
+        Map<String,String> env=builder.environment();value.scope.initialEnvironment(env,value.cancellation);
         String[] expected={"v1",value.taskId,value.generation,value.token,Long.toString(value.parent.start),value.parent.boot};
         for(int i=0;i<expected.length;i++)need(expected[i].equals(env.get(WorkerGenerationProof.ENVIRONMENT[i])),"independent parent/scope differs");
         env.put("LD_LIBRARY_PATH",nativeDir.getPath()+":/vendor/lib64");env.put("HEPTA_LOCAL_NATIVE_LIB_DIR",nativeDir.getPath());
@@ -622,7 +622,6 @@ public final class Mini5MoeInferenceAdapter implements LocalInference {
             controlPipe.redirect(builder);
             authority.requireCurrent();value.parent.verify();verifyAssets(value);
             value.process=builder.start();value.cancellation.attach(value.process,value.generation,value.taskId);value.lease.attach(value.process,value.cancellation);
-            value.scope.bindLeaderForce(value.process,value.cancellation);
             InputStream controlInput=controlPipe.reader(builder,value.process,value.protocol);boolean transferred=false;
             try{
                 value.session=new Mini5MoeProcessSession(value.process,value.protocol,value.cancellation,new FileOutputStream(stdout,false),
@@ -726,8 +725,6 @@ public final class Mini5MoeInferenceAdapter implements LocalInference {
             terminal.put("control_trace",value.controlTrace==null?null:value.controlTrace.ref());
             terminal.put("control_reader_created",value.session!=null);terminal.put("control_reader_drain",value.controlReaderDrain);
             terminal.put("generation_cleanup",value.generationCleanup==null?null:value.generationCleanup.evidence);
-            org.json.JSONObject leaderForce=value.scope==null?null:value.scope.leaderForceEvidence();
-            if(leaderForce!=null)terminal.put("leader_force",leaderForce);
             terminal.put("finisher_submitted_monotonic_ns",value.finishSubmitted);terminal.put("finisher_deadline_monotonic_ns",value.finishDeadline);
             terminal.put("automatic_retry",false);terminal.put("external_model_used",false);
             value.workerTerminal=write(new File(value.directory,"minicpm5-moe15b-worker-terminal.json"),json(terminal));

@@ -1509,11 +1509,9 @@ int execute_resident(int argc,char **argv){
 }
 } // namespace
 
-int main(int argc,char **argv) {
-    if(argc>1&&!std::strcmp(argv[1],"--hepta-owned-generation-cleanup-v1"))return hv_scope_cleanup(argc,argv);
-    if(argc==2&&!std::strcmp(argv[1],"--help")){
-        std::puts("Hepta current-frame VLM worker v1: explicit pinned model; HTP0 + GPUOpenCL; no dispatch. See PROTOCOL.md.");return 0;
-    }
+// The task/request functions finish their local RAII before returning here.
+// Do not enter vendor DSO/global destructors after explicit SDK teardown.
+static int hepta_vlm_run_main(int argc,char **argv) {
     struct sigaction action{};action.sa_handler=signal_handler;sigemptyset(&action.sa_mask);
     if(sigaction(SIGINT,&action,nullptr)||sigaction(SIGTERM,&action,nullptr))return 78;
     try {
@@ -1522,4 +1520,13 @@ int main(int argc,char **argv) {
     }
     catch(const std::exception &e){std::fprintf(stderr,"HEPTA_VLM_REFUSED %s\n",e.what());return 78;}
     catch(...){std::fputs("HEPTA_VLM_REFUSED unknown native exception\n",stderr);return 78;}
+}
+int main(int argc,char **argv) {
+    if(argc>1&&!std::strcmp(argv[1],"--hepta-owned-generation-cleanup-v1"))return hv_scope_cleanup(argc,argv);
+    if(argc==2&&!std::strcmp(argv[1],"--help")){
+        std::puts("Hepta current-frame VLM worker v1: explicit pinned model; HTP0 + GPUOpenCL; no dispatch. See PROTOCOL.md.");return 0;
+    }
+    const int result=hepta_vlm_run_main(argc,argv);
+    const int flush_result=std::fflush(nullptr);
+    _exit(result==0&&flush_result!=0?74:result);
 }

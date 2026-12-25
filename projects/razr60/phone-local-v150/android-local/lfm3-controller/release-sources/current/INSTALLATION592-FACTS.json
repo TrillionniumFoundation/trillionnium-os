@@ -1,0 +1,28 @@
+{
+  "basis": "Recorded normal installation receipt and the matching installed APK were separately verified by the root reviewer; this record does not establish present idle or business success.",
+  "business_success_claimed": false,
+  "current_idle_inferred": false,
+  "current_phone_identity_claimed": false,
+  "installed": true,
+  "original_result": {
+    "bytes": 48110358,
+    "sha256": "38cebfeae70453036295a6a480e7e5d4c874419763cfa958fae6bf543a2ffa46"
+  },
+  "original_sign_result": {
+    "bytes": 4684,
+    "sha256": "3cd8a1c7c80419fd1d9983d5c5a5c8d4fb383238afef539f6951907d790d597b"
+  },
+  "passed": true,
+  "phone_operations_by_public_projection": 0,
+  "public_synthetic_apk_installed": false,
+  "raw_phone_output_distributed": false,
+  "recorded_event_only": true,
+  "schema": "hepta.public592.recorded-installation-facts.v1",
+  "signed_apk": {
+    "bytes": 80433399,
+    "sha256": "d51e3bc9bbef08479a5b6cc7da2838f97f73dee21593123fb4537e96821a2b3f"
+  },
+  "unrelated_scopes_adopted": false,
+  "version_code": 592,
+  "version_name": "0.592.0-local-bg-litert"
+}

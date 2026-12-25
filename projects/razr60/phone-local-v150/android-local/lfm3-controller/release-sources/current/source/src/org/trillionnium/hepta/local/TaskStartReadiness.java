@@ -2,9 +2,14 @@ package org.trillionnium.hepta.local;
 
 /**
  * One captured Start-button decision and its visible explanation.
- * This is presentation only: task/process admission and recovery remain authoritative.
+ * The shared background-mode prerequisite also guards the ordinary owner Start.
+ * Task/process admission and recovery remain authoritative.
  */
 final class TaskStartReadiness {
+    static final String BACKGROUND_ONLY="请启用通用任务，或选择后台空间和应用。";
+    static boolean backgroundExecutionAllowed(boolean generalMode,boolean backgroundMode){
+        return generalMode||backgroundMode;
+    }
     static final String EMPTY_AUTOMATIC_TARGETS=
             "请先选择后台应用与模型：点击「管理自动目标与首选模型」。";
     enum Target { NONE, ACCESSIBILITY, MODEL, BACKGROUND_MODE, BACKGROUND_APPS,
@@ -52,6 +57,8 @@ final class TaskStartReadiness {
                 "点击「启用无障碍」检查 Hepta 服务，返回后会重新检查连接。",Target.ACCESSIBILITY);
         if(!value.configurationReady)return denied(value,detail(value.configurationMessage,"本地模型配置无法读取。"),
                 "点击「选择本地模型」检查配置；需要时在高级诊断中恢复上次配置。",Target.MODEL);
+        if(!backgroundExecutionAllowed(false,value.backgroundMode))
+            return denied(value,"尚未启用后台任务。",BACKGROUND_ONLY,Target.BACKGROUND_MODE);
         if((value.backgroundMode&&value.backgroundError!=null)
                 ||(value.automaticMode&&(!value.backgroundMode||value.backgroundError!=null)))
             return denied(value,detail(value.backgroundError,"自动目标需要启用后台空间操作。"),

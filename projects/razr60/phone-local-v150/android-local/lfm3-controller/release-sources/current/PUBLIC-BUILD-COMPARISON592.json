@@ -1,0 +1,77 @@
+{
+  "all2474_classes_equal": true,
+  "application_dependency_dex_and_resources_equal": true,
+  "common_equal_count": 99,
+  "common_runtime_members_equal": 95,
+  "compiled_app": {
+    "bytes": 7345930,
+    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
+  },
+  "complete_jar_equal_owner": true,
+  "current_phone_identity_claimed": false,
+  "extra_public_members": [],
+  "java_sources": 551,
+  "known_different_members": {
+    "assets/hepta-build-identity.json": {
+      "owner": {
+        "bytes": 226720,
+        "sha256": "7dd737bd20d017e43ba81d6c55bf84d71794740015670200ddafa32cc4ae042e"
+      },
+      "public": {
+        "bytes": 120017,
+        "sha256": "03cb053de5b4932d306ad00ffa63a994d612951e8caadf81a9b332fa5baeb5db"
+      }
+    },
+    "assets/local-tool-benchmark/corpus.json": {
+      "owner": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "native74_all_equal_owner": true,
+  "new_builds_by_this_comparison": 0,
+  "new_tests_by_this_comparison": 0,
+  "original591_796_result_unchanged": true,
+  "other592_projection_result_unchanged": true,
+  "owner_apk_reproduced": false,
+  "owner_payload_count": 104,
+  "owner_unsigned": {
+    "bytes": 80415616,
+    "sha256": "5421fff4a5ddf339b3d55608fa623fc0cd0a0d8d043a478ed4b9c5aed39d09bc"
+  },
+  "passed": true,
+  "phone_operations_by_this_comparison": 0,
+  "previous780_result_unchanged": true,
+  "private_assets_excluded": {
+    "assets/litert021-qualification/case-01-initial.json": {
+      "bytes": 16764,
+      "sha256": "cac9ee86e290604e60d4ecdbf7c4ebb4ed2e59c219dd3d343765aa4e56ac6b9d"
+    },
+    "assets/litert021-qualification/case-02-after-clear.json": {
+      "bytes": 17438,
+      "sha256": "9b5a39fd0a0ab9f773f2f3d0d549a3a9c4695a64cc2a6ed250f31cdc11595d90"
+    },
+    "assets/litert021-qualification/case-03-rejected-completion.json": {
+      "bytes": 17644,
+      "sha256": "b481f6aa1bfc62e1695016b3e24a68f4c4c28f89a7c247823ea65e8459771620"
+    }
+  },
+  "public_build_result": {
+    "bytes": 4027,
+    "sha256": "deaee05a7bcad3050b761601c94ff5ae15f2110164b5bb4b3031878cf55e61cf"
+  },
+  "public_payload_count": 101,
+  "public_runtime_members": 96,
+  "public_unsigned": {
+    "bytes": 80151923,
+    "sha256": "2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3"
+  },
+  "schema": "hepta.public592.payload-comparison.v1",
+  "signed_or_installed_by_public_rebuild": false,
+  "source_count": 796
+}

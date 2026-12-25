@@ -87,10 +87,10 @@ def build(args):
              and not {"sessions", "fixtures", "provenance", "screenshots"}.intersection(Path(name).parts), "runtime cannot replace production or import private fixtures")
         checked(args.runtime_root / name, row)
     native = {n: row for n, row in runtime.items() if n.endswith(".so")}
-    need(len(native) == 73 and sum(n.startswith("lib/") for n in native) == 69
+    need(len(native) == 74 and sum(n.startswith("lib/") for n in native) == 70
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",
-             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete69 lib plus4 LiteRT native cohort")
+             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete70 lib plus4 LiteRT native cohort")
     need({n: native.get(n) for n in (
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so", "lib/arm64-v8a/libhepta_mini47_retire.so")} == {
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {"bytes": 33480, "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"},
@@ -139,6 +139,7 @@ def build(args):
             for path in sorted(classes.rglob("*.class")):
                 put(z, path.relative_to(classes).as_posix(), path.read_bytes())
         need(zmap(jar) == expected_classes, "qualified owner production class members differ")
+        need(pin(jar) == lock["owner_complete_jar"], "complete qualified owner JAR bytes differ")
         dump(out / "APPLICATION-CLASSES.json", zmap(jar))
         dex = out / "dex"
         dex.mkdir()
@@ -196,7 +197,7 @@ def build(args):
         need(all(pin(Path(path)) == row for path, row in input_refs.items()), "external input changed during build")
         report.update(passed=True, production_classes_equal=True, application_dex_equal=True,
                       compiled_app=pin(jar), unsigned_apk=pin(apk), public_identity_sha256=hashlib.sha256(identity_raw).hexdigest(),
-                      native_member_count=73, native_lib_member_count=69, native_asset_member_count=4, dependency_dex_equal=True)
+                      native_member_count=74, native_lib_member_count=70, native_asset_member_count=4, dependency_dex_equal=True)
     except Exception as exc:
         report["error"] = type(exc).__name__ + ": " + str(exc)
     dump(out / "RESULT.json", report)

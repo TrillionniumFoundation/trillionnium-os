@@ -613,7 +613,7 @@ public final class VlmInferenceAdapter implements LocalInference {
                     "--generation",round.generation,"--task-id",round.owner.taskId,"--request-id",round.requestId,
                     "--model-profile",configuration.profile.id);
             ProcessBuilder builder=new ProcessBuilder(argv).directory(round.directory).redirectOutput(stdout).redirectError(stderr);
-            Map<String,String> env=builder.environment();round.scope.initialEnvironment(env);
+            Map<String,String> env=builder.environment();round.scope.initialEnvironment(env,round.cancellation);
             round.parent.bindEnvironment(env,round.owner.taskId,round.generation,round.token);
             String nativeDir=runner.getParent();
             env.put("HEPTA_LOCAL_NATIVE_LIB_DIR",nativeDir);env.put("LD_LIBRARY_PATH",nativeDir+":/vendor/lib64");
@@ -1105,7 +1105,7 @@ public final class VlmInferenceAdapter implements LocalInference {
                 "--model-profile",configuration.profile.id,"--task-generation",value.generation);
         value.residentArgv=Collections.unmodifiableList(new ArrayList<String>(argv));
         ProcessBuilder builder=new ProcessBuilder(argv).directory(round.generationDirectory).redirectError(value.residentStderr);
-        Map<String,String> env=builder.environment();round.scope.initialEnvironment(env);
+        Map<String,String> env=builder.environment();round.scope.initialEnvironment(env,round.cancellation);
         round.parent.bindEnvironment(env,value.taskId,round.generation,round.token);
         String nativeDir=runner.getParent();
         env.put("HEPTA_LOCAL_NATIVE_LIB_DIR",nativeDir);env.put("LD_LIBRARY_PATH",nativeDir+":/vendor/lib64");
