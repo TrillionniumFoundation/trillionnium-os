@@ -25,7 +25,20 @@ The ordinary UI had saved Sico-GUI 4B / NPU / tools / 8192 context / four thread
 
 The Calculator instructions were not dropped from the Sico prompt projection: the observed-button rule, independent-completion rule and next unmet requirement pass through the original calculator_progress object. The existing answer conversion remains partial when the policy has not allowed success; partial ends the task. Neither a correct arithmetic string nor resource cleanup establishes actual calculator input. The failure is retained without changing the success rule or automatically retrying the task.
 
-At this checkpoint, timing, token counts and the independent native round/output review are not yet collected into this publication. Task/resource evidence is not relabeled as a separately collected native receipt. Notes, Ctrip and the running HOME batch remain pending. [Sanitized case facts](PHONE-CALCULATOR618-SICO-FACTS.json)
+At this checkpoint, timing, token counts and the independent native round/output review are not yet collected into this publication. Task/resource evidence is not relabeled as a separately collected native receipt. Notes and Ctrip remain pending. The two HOME pilots below are read-only observations, outside the business-pass count; the remaining 45 HOME candidates have not run. [Sanitized case facts](PHONE-CALCULATOR618-SICO-FACTS.json)
+
+## 618 HOME: two initial pages, original batch failure retained
+
+Two of the 47 fixed candidates now have verified initial-page capture, complete AX, original inner cleanup, current inner-resource absence, normal owned outer release and restored ordinary controls. Both performed zero model inference, target-app input and physical-screen input. The consumer's `business_goal_verified` and `home_semantics_verified` remain false.
+
+| Initial page | Actual observation | Scope |
+| --- | --- | --- |
+| DeviceShield | Welcome/privacy prerequisite; the agreement was not accepted. | Read-only initial observation and resource cleanup. It did not enter the ordinary functional home. |
+| FileManager | File categories and an optional cloud sign-in card. | Read-only initial observation and cleanup, with no file operation, search or model task. |
+
+The original batch stopped on FileManager's fixed active-marker read with exit 41 after `stat` reported ENOENT; its exit 2 and completed-read-only count 1 remain unchanged. A separately authorized fresh capture verified the same consumed once request and its original cleanup, followed by normal release. The request was not replayed, and the failure is not generalized into permission to ignore exit 41. A subsequent HOST-only invocation of the original pilot gate accepted both release records and restored buttons.
+
+The remaining 18 and additional 27 candidates have not run. This is **2/47 initial observations and zero HOME business passes**, not a complete application-coverage claim. [Sanitized pilot facts](PHONE-HOME618-FACTS.json)
 
 ## 615 Sico Calculator: first inference succeeded, business failed
 
@@ -122,7 +135,7 @@ A new independent request afterward completed with exit 0 and verified cleanup. 
 
 ## Remaining 618 acceptance
 
-618 now has the two-round Sico Calculator evidence above, with business FAIL and normal resource exit. A completed Calculator goal, Notes, Flight and the current HOME batch still require their own task, accepted-action, independent-result and cleanup evidence. A saved model, one successful inference, a generic model done, an initial page or resource cleanup cannot fill a missing business result.
+618 now has the two-round Sico Calculator evidence above, with business FAIL and normal resource exit. A completed Calculator goal, Notes and Flight still require their own task, accepted-action, independent-result and cleanup evidence. Two HOME initial observations are verified separately; the remaining 45 candidates are unexecuted. A saved model, one successful inference, a generic model done, an initial page or resource cleanup cannot fill a missing business result.
 
 The complete HOME20 and single-field19 matrices, additional27 inventory candidates, live Web guest results, real orders, matched GPU comparison, sustained power/temperature, physical USB disconnection, lock-screen/reboot continuation and unrestricted human main-screen concurrency are not established by HOST qualification or installation. A history-card summary is not evidence of opening or copying its saved-body dialog.
 

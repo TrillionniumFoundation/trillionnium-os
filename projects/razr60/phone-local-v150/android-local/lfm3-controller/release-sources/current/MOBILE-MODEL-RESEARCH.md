@@ -14,7 +14,7 @@
 
 一次普通Sico计算器任务已完成两轮模型调用。实际只有第一轮清除点击，第二轮返回算术文本便结束；独立证明为按键数0、完整表达式未观察到、等号未接受，所以业务仍为FAIL。原任务和资源记录报告模型退出0且回执有效，broker和内外资源正常收尾。此处尚未包含独立native两轮计时或raw输出采集，未据此填TTFT、token/s或内存指标。[本版案例事实](PHONE-CALCULATOR618-SICO-FACTS.json)
 
-实际源码确认calculator_progress完整进入Sico提示，包含实际屏幕按键、原算式和禁止心算替代的要求。answer在未开放success时保持partial并结束任务；本轮不改成功定义、不把模型答案当业务证据。当前Notes、Ctrip和HOME批次结果待本版原件。
+实际源码确认calculator_progress完整进入Sico提示，包含实际屏幕按键、原算式和禁止心算替代的要求。answer在未开放success时保持partial并结束任务；本轮不改成功定义、不把模型答案当业务证据。当前Notes、Ctrip业务仍待本版原件；HOME两项初始观察与清理已独立核验，零模型、零目标输入，余45项未运行，不能计入模型业务成功率。[HOME事实](PHONE-HOME618-FACTS.json)
 
 ## 615失败与618目录修复
 

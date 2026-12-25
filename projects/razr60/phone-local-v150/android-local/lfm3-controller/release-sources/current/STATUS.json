@@ -34,7 +34,7 @@
   },
   "current_version_business_cases_in_this_publication": 1,
   "current_version_business_passes_in_this_publication": 0,
-  "current_version_HOME_initial_observations_in_this_publication": 0,
+  "current_version_HOME_initial_observations_in_this_publication": 2,
   "home47_fixed_plan_binding": "HOST_ONLY_PASSED",
   "business_passes_inferred_from_host": 0,
   "arbitrary_app_business_coverage": "NOT_ESTABLISHED",
@@ -133,7 +133,8 @@
     "device_results": "PHONE-RESULTS.md",
     "sico615_failure": "PHONE-MODEL-CALCULATOR615-SICO-FAILED.json",
     "portable_directory_test": "tests/native-directory-identity/RESULT.json",
-    "sico618_calculator": "PHONE-CALCULATOR618-SICO-FACTS.json"
+    "sico618_calculator": "PHONE-CALCULATOR618-SICO-FACTS.json",
+    "home618_pilots": "PHONE-HOME618-FACTS.json"
   },
   "host_cleanup_completed": {
     "historical69": {
@@ -179,5 +180,23 @@
     "outer_released": true,
     "independent_native_timing_collected_for_publication": false
   },
-  "home47_execution": "RUNNING_NO_PASS_CLAIMED_AT_CHECKPOINT"
+  "home47_execution": "TWO_INITIAL_OBSERVATIONS_VERIFIED_ORIGINAL_BATCH_FAILURE_RETAINED",
+  "home47_result": {
+    "candidate_count": 47,
+    "initial_observations": 2,
+    "remaining_unexecuted": 45,
+    "business_passes": 0,
+    "model_inference_calls": 0,
+    "target_app_inputs": 0,
+    "physical_inputs": 0,
+    "original_batch_exit_code": 2,
+    "original_batch_completed_readonly_count": 1,
+    "original_batch_modified": false,
+    "filemanager_same_once_request_reconciled": true,
+    "input_replays": 0,
+    "inner_and_outer_cleanup_verified": true,
+    "buttons_restored": true,
+    "remaining18_started": false,
+    "additional27_started": false
+  }
 }

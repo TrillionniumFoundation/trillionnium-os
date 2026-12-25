@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.public618.home-pilots.v1",
+  "version": 618,
+  "kind": "READONLY_INITIAL_OBSERVATIONS_NOT_BUSINESS_CASES",
+  "candidates": 47,
+  "initial_observations_verified": 2,
+  "remaining18_started": false,
+  "additional27_started": false,
+  "remaining_unexecuted": 45,
+  "business_passes": 0,
+  "model_inference_calls": 0,
+  "input_replays": 0,
+  "original_batch": {
+    "exit_code": 2,
+    "completed": false,
+    "completed_readonly_count": 1,
+    "original_result_retained_unchanged": true,
+    "filemanager_active_marker_read_exit_code": 41,
+    "stat_reported_enoent": true,
+    "specific_failed_stat_subcheck_unknown": true,
+    "exit41_ignoring_not_authorized": true
+  },
+  "filemanager_reconciliation": {
+    "fresh_capture_same_once_request": true,
+    "request_reissued": false,
+    "original_inner_cleanup_and_current_absence_verified": true,
+    "normal_owned_outer_release_verified": true
+  },
+  "original_host_pilot_gate": {
+    "passed": true,
+    "new_phone_actions": 0,
+    "original_contract_unchanged": true
+  },
+  "observations": [
+    {
+      "app": "DeviceShield",
+      "page_kind": "WELCOME_PRIVACY_PREREQUISITE",
+      "ax_complete": true,
+      "readonly_check_passed": true,
+      "home_semantics_verified": false,
+      "business_goal_verified": false,
+      "model_inference_performed": false,
+      "target_app_inputs": 0,
+      "physical_inputs": 0,
+      "original_inner_cleanup_verified": true,
+      "current_inner_absence_verified": true,
+      "owned_outer_release_verified": true,
+      "view_button_restored": true,
+      "evidence": {
+        "initial_view": {
+          "bytes": 5499,
+          "sha256": "099a68c8261eb9770d3e2e614a19a699d83396fa2ebfc743cd64bfa2b1c8b64e"
+        },
+        "inner_observation": {
+          "bytes": 8471,
+          "sha256": "ccb46b1ca230d1d0e374d5da9e8c11d5ff22f6a0a80f7b6fcf554b41fc0c0f44"
+        },
+        "outer_release": {
+          "bytes": 1678,
+          "sha256": "2f2f2edd1740586010d73bfeb18791a277be81029ce1ac0b7dc8e57b850d34da"
+        }
+      }
+    },
+    {
+      "app": "FileManager",
+      "page_kind": "FILE_CATEGORY_PAGE_WITH_OPTIONAL_CLOUD_SIGN_IN",
+      "ax_complete": true,
+      "readonly_check_passed": true,
+      "home_semantics_verified": false,
+      "business_goal_verified": false,
+      "model_inference_performed": false,
+      "target_app_inputs": 0,
+      "physical_inputs": 0,
+      "original_inner_cleanup_verified": true,
+      "current_inner_absence_verified": true,
+      "owned_outer_release_verified": true,
+      "view_button_restored": true,
+      "evidence": {
+        "initial_view": {
+          "bytes": 6932,
+          "sha256": "b73779114646b3cdc3fadc1287e01bccf8946e521435ad1eb5097b43e013b86b"
+        },
+        "inner_observation": {
+          "bytes": 8397,
+          "sha256": "1a750843ae5981b052c122ff80bf55919f04cddcc1854790cc238083478f3553"
+        },
+        "outer_release": {
+          "bytes": 1666,
+          "sha256": "fc5552fc0b5e89cfadba81d5ac0d8a4eed4866a96d3d2a68ab19f82847feb25f"
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "aggregate": {
+      "bytes": 8537,
+      "sha256": "d96f9ce39c8409ded389d6cf8d2c99c1611d12a11b3933e697c78e17da83bb38"
+    },
+    "original_failed_batch": {
+      "bytes": 3479,
+      "sha256": "8b1f13172144e118d0249fd4d0865c8687a8eeaa787fda53a1d154aaee9ecf6f"
+    }
+  },
+  "privacy": {
+    "raw_device_identity": false,
+    "session_or_task_identifiers": false,
+    "host_paths": false,
+    "raw_images_or_logs": false
+  }
+}
