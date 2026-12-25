@@ -1,0 +1,40 @@
+{
+  "new_inferences": 0,
+  "observations": {
+    "grammar.gbnf": {
+      "contains_cabin": true,
+      "contains_economy": false,
+      "contains_enum_keyword": false,
+      "contains_one_way": false,
+      "contains_trip_type": true,
+      "contents_exported": false,
+      "original_bytes": 1287,
+      "original_sha256": "d50e5f41388d01c674b8abce8c3c430a289223be16e1edc569964f1daad4e311"
+    },
+    "prompt.txt": {
+      "contains_cabin": false,
+      "contains_economy": false,
+      "contains_enum_keyword": false,
+      "contains_one_way": false,
+      "contains_trip_type": false,
+      "contents_exported": false,
+      "original_bytes": 293,
+      "original_sha256": "ed8047418b7ba3a9d2eb5112310c338788526b25a3da6e9f3567e03bc147def8"
+    },
+    "system.txt": {
+      "contains_cabin": true,
+      "contains_economy": false,
+      "contains_enum_keyword": false,
+      "contains_one_way": false,
+      "contains_trip_type": true,
+      "contents_exported": false,
+      "original_bytes": 1094,
+      "original_sha256": "18dd46c5675f65f8d9d3f27eca53b90df5487fae2b7e32c8bddec4e5bb2bc9e8"
+    }
+  },
+  "original_exports_sha256": "a87df4ea5bd6ced948eace2b180c52a8a50739b2494a0b3f11dc291cbd0e9698",
+  "original_scores_modified": false,
+  "phone_operations": 0,
+  "raw_text_exported": false,
+  "schema": "hepta.original589.flight-diagnostic-declared-domain-audit.v1"
+}

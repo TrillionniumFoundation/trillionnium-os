@@ -716,6 +716,67 @@
     "scope": "Deployment choice combining measured local latency, whole-device available memory, and separately verified App tasks; not universal model ranking."
   },
   "schema": "hepta.public589.paired32-research-summary.v1",
+  "score_interpretation": {
+    "benchmark_contract": {
+      "actual_input_audit_scope": "Original Qwen reverse prompt.txt, system.txt and grammar.gbnf from this 589 benchmark; the shared LocalToolBenchmarkContract declares only string types for these fields.",
+      "audit": {
+        "bytes": 1371,
+        "file": "BENCHMARK589-CONTRACT-INTERPRETATION.json",
+        "sha256": "23977c312681fcb9bbc3751cc1fde09fb6c10cc5b72ec4d6ace12bcf43005686"
+      },
+      "audited_inputs_contain_economy": false,
+      "audited_inputs_contain_one_way": false,
+      "canonical_enum_values_declared": false,
+      "canonical_normalization_mapping_declared": false,
+      "contract_source": {
+        "bytes": 4911,
+        "file": "source/src/org/trillionnium/hepta/local/LocalToolBenchmarkContract.java",
+        "sha256": "fdc95a3457688720be27c03c0cac16cade2e4969177c16bf0075052d6cc554d7"
+      },
+      "declared_cabin": "string",
+      "declared_trip_type": "string",
+      "gold_cabin": "economy",
+      "gold_trip_type": "one_way"
+    },
+    "default_recommendation_based_on_literal_agreement_difference": false,
+    "default_recommendation_basis": [
+      "Separately verified local App business tasks.",
+      "Measured App callback latency.",
+      "Whole-device MemAvailable snapshots, not model or DSP peak."
+    ],
+    "gold_changed": false,
+    "interpretation_limits": [
+      "single or 单程 versus one_way, and 经济舱 versus economy, do not by themselves establish a conceptual misunderstanding when the canonical strings were not declared.",
+      "The 12/16 and 14/16 counts must not rank these models' semantic understanding or estimate production App completion rates.",
+      "The original six score failures are retained; this explanation does not rescore them as passes.",
+      "Production typed flight uses a separate explicit schema/grammar; current Mini5 typed search_flights support remains false."
+    ],
+    "meaning": "Original GOLD all-field literal agreement rate, not a measure of conceptual or semantic comprehension.",
+    "new_inferences": 0,
+    "original_field_name_definitions": {
+      "batches[].semantic": "Original scorer's all-field literal agreement count.",
+      "models[].counts_by_case[].semantic": "Original scorer's all-field literal agreement count.",
+      "models[].counts_by_condition.*.semantic": "Original scorer's all-field literal agreement count.",
+      "models[].semantic_correct": "Original scorer's all-field literal agreement count.",
+      "production_flight.benchmark_shape.exact_semantics_scored_after_original_request": "Historical wording: the original post-request check compared literal values against GOLD; it did not independently establish conceptual understanding.",
+      "production_flight.benchmark_shape.string_grammar_permits_wrong_enum": "Historical wording: strings differing from GOLD are allowed; the benchmark did not declare a canonical enum that these strings violated."
+    },
+    "original_outputs_changed": false,
+    "original_score_counts_and_failures_preserved": true,
+    "original_score_field_names_preserved": true,
+    "original_scores": {
+      "mini5": {
+        "literal_agreement": 14,
+        "requests": 16
+      },
+      "qwen": {
+        "literal_agreement": 12,
+        "requests": 16
+      }
+    },
+    "phone_operations": 0,
+    "scorer_changed": false
+  },
   "source_observation_version": 589,
   "version_scope": "All benchmark requests and cited completed business cases are version589; this report does not infer the current installation from later in-flight upgrades."
 }
