@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 import org.json.JSONObject;
 
-/** One authorized receiver for eight fixed files in ordinary App staging storage. */
+/** One authorized receiver for ten fixed files in ordinary App staging storage. */
 public final class LocalModelReceiveProvider extends ContentProvider {
     static final String AUTHORITY="org.trillionnium.hepta.local.model-receive";
     private final Object gate=new Object();
@@ -168,6 +168,8 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if("begin_guiowl2b_q8_projector_v1".equals(method))return fixedAsset("guiowl2b-q8-projector");
         if("begin_lfm3vl_model_v1".equals(method))return fixedAsset("lfm3vl-model");
         if("begin_lfm3vl_projector_v1".equals(method))return fixedAsset("lfm3vl-projector");
+        if("begin_sico4b_model_v1".equals(method))return fixedAsset("sico4b-model");
+        if("begin_sico4b_projector_v1".equals(method))return fixedAsset("sico4b-projector");
         return null;
     }
     private static LocalModelImportAsset fixedAsset(String route){
@@ -179,6 +181,8 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if("guiowl2b-q8-projector".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.GUI_OWL_2B_Q8.id+"/projector");
         if("lfm3vl-model".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.LFM3_VL_2B.id+"/model");
         if("lfm3vl-projector".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.LFM3_VL_2B.id+"/projector");
+        if("sico4b-model".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.SICO_GUI_4B.id+"/model");
+        if("sico4b-projector".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.SICO_GUI_4B.id+"/projector");
         throw new IllegalArgumentException("fixed receive model route required");
     }
     private static String route(LocalModelImportAsset asset){
@@ -191,6 +195,8 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if(asset==fixedAsset("guiowl2b-q8-projector"))return "guiowl2b-q8-projector";
         if(asset==fixedAsset("lfm3vl-model"))return "lfm3vl-model";
         if(asset==fixedAsset("lfm3vl-projector"))return "lfm3vl-projector";
+        if(asset==fixedAsset("sico4b-model"))return "sico4b-model";
+        if(asset==fixedAsset("sico4b-projector"))return "sico4b-projector";
         throw new IllegalArgumentException("fixed receive model route required");
     }
     private static void requireAsset(Session session,LocalModelImportAsset asset){

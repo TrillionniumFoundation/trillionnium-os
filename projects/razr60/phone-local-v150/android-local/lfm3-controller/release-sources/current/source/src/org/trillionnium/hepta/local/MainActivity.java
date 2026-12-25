@@ -1118,7 +1118,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         try{
             boolean automatic=generalAutomaticMode();
             String budgetId=getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).getString("budget_id",GeneralAppBudget.STANDARD.id);
-            attempt=GeneralAppStartAttempt.fromOwnerButton(this,engine,owner,source,automatic,generalSelection,budgetId,!generalBudgetWriteFailed);
+            attempt=GeneralAppStartAttempt.fromOwnerButton(this,engine,owner,source,automatic,automatic?null:generalSelection,budgetId,!generalBudgetWriteFailed);
             generalStartAttempt=attempt;generalAttemptFeedback=null;attempt.requirePreparing();
             if(!"user_button".equals(source)||!generalUiIdle(false,true)||!startTask.isShown())
                 throw new IllegalStateException("请从当前 Hepta 控制页明确开始通用任务。");
@@ -1306,7 +1306,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         taskInput.setHint(GeneralAppStartPresentation.taskHint(generalMode(),automatic));
         GeneralAppBudget budget=null;try{budget=selectedGeneralBudget();}catch(IllegalArgumentException invalid){}
         if(generalStartAttempt!=null&&(!generalStartAttempt.current(this,engine.runtimeGeneration(),taskInput.getText().toString(),
-                automatic,GeneralAppStartAttempt.selectionKey(generalSelection),budget==null?null:budget.id)
+                automatic,GeneralAppStartAttempt.selectionKey(automatic?null:generalSelection),budget==null?null:budget.id)
                 ||generalApp.running()&&generalStartAttempt.rejectedOrUnavailable())){
             if(generalAttemptFeedback!=null&&generalAttemptFeedback.equals(generalFeedback))generalFeedback=null;
             generalStartAttempt=null;generalAttemptFeedback=null;

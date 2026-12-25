@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4868,
-      "sha256": "f1ea642bc016312789cea15772d675c4e7b71e938b16df73b55e994283fd2336"
+      "sha256": "6e174759a9ac861d11d0e7320cc306f1f1d514c773e9bc9ebb8bc3fe6d765fa5"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -2121,20 +2121,20 @@
       "sha256": "dce309b0c63f6b1df3329927bf490c3851ac192dd975cf30582fe75b64d8079a"
     },
     "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java": {
-      "bytes": 14725,
-      "sha256": "6c60cbebdc45d3a446fb45a6dbe1669cbc10ffb144a1d62752e7f855ff944d60"
+      "bytes": 14942,
+      "sha256": "46fa2916a72cde3fe4b5778fe627c8c1f22de338bc5a60d24453feb54079d6b3"
     },
     "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java": {
-      "bytes": 22994,
-      "sha256": "8a847b72a006df50367ae530920e93268030c6b183d752c95d161d24283f5b12"
+      "bytes": 23560,
+      "sha256": "472f464d6cecb4594be828473feb76b0ab53fb418e8b5b7d2e7a8e4ca37b7d7a"
     },
     "src/org/trillionnium/hepta/local/LocalModelSettings.java": {
       "bytes": 14423,
       "sha256": "097d5cb23cf2448363c4d19d27fffc1cd04dbdb1ed49a0c40c77846575c22f6d"
     },
     "src/org/trillionnium/hepta/local/LocalModelStagedSource.java": {
-      "bytes": 19918,
-      "sha256": "2207d7cf56aa23379830894480b3e92c958ff4586e39e1759785159797a57479"
+      "bytes": 20092,
+      "sha256": "d65830da42a2f3578de20d9c7a0c24e743a4ec73b2b540a8b70d05815fd0c08d"
     },
     "src/org/trillionnium/hepta/local/LocalProbeApplication.java": {
       "bytes": 48678,
@@ -2177,8 +2177,8 @@
       "sha256": "c730443b99696f62a03098bc474c4527e56f795402c21ce7e421c13cc82ea08f"
     },
     "src/org/trillionnium/hepta/local/MainActivity.java": {
-      "bytes": 209424,
-      "sha256": "57d4cec1bf48b6e8a54ca25f7a48807110dd2dbd193a3b1b025a1a9bcbc26f0b"
+      "bytes": 209454,
+      "sha256": "743218c54c80139f7a5e55241521499d5d5ad3b19bf58b7a3af0c4a2d9fea8dd"
     },
     "src/org/trillionnium/hepta/local/ManualCtripLogin.java": {
       "bytes": 17319,
@@ -3222,6 +3222,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 804,
-  "version_code": 611,
-  "version_name": "0.611.0"
+  "version_code": 615,
+  "version_name": "0.615.0"
 }

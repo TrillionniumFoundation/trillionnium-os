@@ -1,0 +1,81 @@
+{
+  "all_production_java_equal": true,
+  "credentials_included": false,
+  "git_base_commit": "54a5a02c965c03fde4acb9fbad827dda964999c5",
+  "java_source_count": 558,
+  "native_member_count": 74,
+  "native_recompiled": false,
+  "native_retained_from611": 74,
+  "owner_source_count": 1942,
+  "private_corpus_included": false,
+  "private_phone_logs_included": false,
+  "public_projection_parent_version": 611,
+  "public_source_count": 804,
+  "removed_source_members": [],
+  "schema": "hepta.public615.source-projection.v1",
+  "source_changes_from_public611": [
+    {
+      "after": {
+        "bytes": 4868,
+        "sha256": "6e174759a9ac861d11d0e7320cc306f1f1d514c773e9bc9ebb8bc3fe6d765fa5"
+      },
+      "before": {
+        "bytes": 4868,
+        "sha256": "f1ea642bc016312789cea15772d675c4e7b71e938b16df73b55e994283fd2336"
+      },
+      "git_blob_sha": "e4efc63fbb01fa8d24f2d64c2b7b618f32025422",
+      "path": "source/AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 14942,
+        "sha256": "46fa2916a72cde3fe4b5778fe627c8c1f22de338bc5a60d24453feb54079d6b3"
+      },
+      "before": {
+        "bytes": 14725,
+        "sha256": "6c60cbebdc45d3a446fb45a6dbe1669cbc10ffb144a1d62752e7f855ff944d60"
+      },
+      "git_blob_sha": "14b6675adddf1baf957948ab14cc6bb8723b4e5c",
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelReceiveFile.java"
+    },
+    {
+      "after": {
+        "bytes": 23560,
+        "sha256": "472f464d6cecb4594be828473feb76b0ab53fb418e8b5b7d2e7a8e4ca37b7d7a"
+      },
+      "before": {
+        "bytes": 22994,
+        "sha256": "8a847b72a006df50367ae530920e93268030c6b183d752c95d161d24283f5b12"
+      },
+      "git_blob_sha": "d5b5de18509759ea40240f22aa5599f38fe429cf",
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java"
+    },
+    {
+      "after": {
+        "bytes": 20092,
+        "sha256": "d65830da42a2f3578de20d9c7a0c24e743a4ec73b2b540a8b70d05815fd0c08d"
+      },
+      "before": {
+        "bytes": 19918,
+        "sha256": "2207d7cf56aa23379830894480b3e92c958ff4586e39e1759785159797a57479"
+      },
+      "git_blob_sha": "47368ec24780d7621ce2f9e3b9b93406c26cfa7b",
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelStagedSource.java"
+    },
+    {
+      "after": {
+        "bytes": 209454,
+        "sha256": "743218c54c80139f7a5e55241521499d5d5ad3b19bf58b7a3af0c4a2d9fea8dd"
+      },
+      "before": {
+        "bytes": 209424,
+        "sha256": "57d4cec1bf48b6e8a54ca25f7a48807110dd2dbd193a3b1b025a1a9bcbc26f0b"
+      },
+      "git_blob_sha": "32884bd76d04e4068865f104a52f38adf5b50526",
+      "path": "source/src/org/trillionnium/hepta/local/MainActivity.java"
+    }
+  ],
+  "source_parent_version": 611,
+  "version_code": 615,
+  "version_name": "0.615.0"
+}

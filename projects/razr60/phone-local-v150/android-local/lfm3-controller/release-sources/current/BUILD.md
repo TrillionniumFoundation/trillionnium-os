@@ -1,42 +1,44 @@
-# Build the release611 public source
+# Build the release 615 public source
 
-The public projection contains804 text files, including all 558 production Java files. The independent611 build produced2,501 classes and the exact qualified production application JAR. The complete source parent and previous public projection are609. Six Java files plus the Manifest changed; no source file was added or removed. [Precise source delta](SOURCE-PROJECTION611.json)
+The public projection contains 804 text files, including all 558 production Java files. The independent build produced all 2,501 classes and the exact qualified production JAR. Its complete source parent and previous public projection are 611; the build-time installed predecessor is 612. Four Java files and the Manifest changed, without source additions or removals. [Source delta](SOURCE-PROJECTION615.json)
 
-## Fixed local inputs
+## Fixed inputs
 
-[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) records exact toolchain bytes, eight ordered compiler dependencies, the expected classes/DEX/resources and96 runtime inputs. Copy [build/CONFIG611.example.json](build/CONFIG611.example.json) outside this tree and supply your local paths. The builder does not download a JDK, SDK, NDK, vendor library, signing credential or model weight.
+[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) fixes the toolchain, eight ordered compiler dependencies, all expected classes/DEX/resources and 96 runtime inputs. Copy [build/CONFIG615.example.json](build/CONFIG615.example.json) outside this source tree and supply local paths. The builder does not download tools, vendor libraries, credentials or weights.
 
-The runtime tree includes the published1,060-byte synthetic corpus. All 74 native members—70 libraries and4 assets—are packaged from the fixed inputs. Native compilation is not performed by this application build. Existing native-source recipes remain separately versioned.
+The runtime contains the published 1,060-byte synthetic corpus and 74 native members: 70 libraries and four assets. This application build packages fixed native inputs. It does not rebuild them; separately versioned native-source recipes remain in the repository.
 
 ```sh
 python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public611-build
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public615-build
 ```
 
-The original builder runs javac, D8, aapt compile, aapt link, zipalign, alignment, badging and permission inspection. It verifies the complete class set, JAR, DEX domains, resources, runtime bytes, version identity and input stability. The source verifier has one exact version-name adjustment for bare0.611.0; the other version rules remain.
+The original builder is unchanged. It runs javac, D8, aapt compile, aapt link, zipalign, alignment, badging and permission inspection. Complete classes, JAR, DEX, resources, runtime bytes, version and input stability are checked. The source verifier adds one exact bare `0.615.0` clause while retaining the existing `0.611.0` and other version rules.
 
-## Actual complete build
+## Actual independent build
 
-All 8 commands exited0. javac retained344 bytes of ordinary warning output; the other7 commands had empty stderr. No test harness or production overlay was added to the classpath. [Actual build](PUBLIC-BUILD-RESULT611.json)
+All eight commands exited 0. javac retained 344 bytes of warnings; the other seven stderr streams were empty. No test harness or production overlay entered the classpath. [Original build result](PUBLIC-BUILD-RESULT615.json)
 
-| Artifact | Actual result |
+| Artifact | Result |
 | --- | --- |
-| Production Java files / classes | 558 /2,501 |
-| Complete application JAR | 7,438,416 bytes |
-| JAR SHA-256 | `54a9f5b80c8f0a9c4749831056d664268fc73a91944fc051b229cdcd26fc809d` |
-| Public unsigned APK | 80,205,300 bytes |
-| Public APK SHA-256 | `f7624a83553af499cfef35d2a04add573c15d60335cbd6b612d13c888c7dad1c` |
-| Common APK payloads | 101, of which99 match byte for byte |
-| Native members | All 74 match byte for byte |
+| Production Java files / classes | 558 / 2,501 |
+| Complete application JAR | 7,438,619 bytes |
+| JAR SHA-256 | `0b6aa6c0772b069252302a95878edc485271a1ecb39ef6b35b47791febaa1c71` |
+| Public unsigned APK | 80,205,595 bytes |
+| Public APK SHA-256 | `9c00627186858065a018e11d0cd826e974a0401d432c4fffd89e0af06bc9ec30` |
+| Common APK payloads | 101; 99 byte-identical |
+| Native members | All 74 byte-identical |
 
-The two intentional payload differences are the public build identity and synthetic corpus. Three private qualification assets are omitted. The complete public APK is therefore different from the private owner APK, while its complete JAR, all production classes, both DEX domains, Manifest/resources and native bytes match. [Complete payload comparison](PUBLIC-BUILD-COMPARISON611.json)
+The public identity and synthetic corpus are the two intentional common-payload differences. Three private qualification assets are omitted. The public APK differs from the owner APK, while the complete JAR, every production class, both DEX domains, Manifest/resources and native bytes match. [Complete comparison](PUBLIC-BUILD-COMPARISON615.json)
 
-The nested source_scope.apk_built=false describes the preceding source-only check. The top-level unsigned APK and8 completed commands describe the subsequent actual build. Neither stage signs or installs the public APK.
+Nested `source_scope.apk_built=false` records the preceding source-only check. The top-level unsigned APK and eight commands record the subsequent build. Neither stage signs or installs the public APK.
 
-## Qualification and historical test fixtures
+## Qualification and historical fixtures
 
-The original complete 611 JAR passed31 terminal-size cases,93 note-parser cases with826 checks,71 actual General-entry cases with124 checks and35 inherited-suffix cases with118 checks. All production CodeSources in those actual runs resolved to the complete 611 JAR. Their exact original result digests and inheritance boundaries are in [PUBLIC-QUALIFICATION611.json](PUBLIC-QUALIFICATION611.json). This public rebuild did not rerun those tests or count them a second time.
+The original 615 JAR executed the automatic Start regression once: 35 cases and 95 assertions. All nine checked production CodeSources resolve to that complete JAR. The real Attempt/current and permission bindRun predicates execute, with HOST framework ports; live Android owner-button capture is not tested.
 
-The existing `tests/notes-owner` directory is the **609 historical portable fixture**. Its original result and CR-refusal expectations remain unchanged. It is not a611 qualification runner and is not expected to accept611's deliberately changed General CR contract. Use the609 Git checkpoint to reproduce that exact historical test. The full611 application build above is the current reproducible build.
+Sico receiver results remain the original 612 execution: 41 cases / 117 assertions. Its entire nine-family, 29-member producer closure is identical in 615. Notes, terminal bounds and other qualifications retain original versions only across unchanged closures; they are not new runs. [Qualification summary](PUBLIC-QUALIFICATION615.json)
 
-Private regression instructions and raw device fixtures are not distributed. Source inspection, public compilation, inherited HOST results and actual Phone acceptance remain separate. [Validation](VALIDATION.md) · [Device results](PHONE-RESULTS.md)
+Existing `tests/notes-owner` is the historical 609 portable fixture. Its original CR-refusal expectations remain unchanged. It is not the current qualification runner; reproduce that exact contract at its historical Git checkpoint. Private regression instructions and raw device fixtures are not distributed.
+
+Signed owner APK, public unsigned APK, HOST qualification and phone acceptance are separate artifacts. [Validation](VALIDATION.md) · [Device history](PHONE-RESULTS.md)

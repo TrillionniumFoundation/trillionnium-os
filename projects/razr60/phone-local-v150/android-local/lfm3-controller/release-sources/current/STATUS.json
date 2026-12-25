@@ -1,38 +1,34 @@
 {
-  "schema": "hepta.public611.checkpoint.v1",
-  "version_code": 611,
-  "version_name": "0.611.0",
-  "record_date": "2026-12-22",
-  "timezone": "America/New_York",
-  "installation": "PASSED",
-  "source_parent_version": 609,
-  "source_public_rebuild": "PASSED",
-  "host_complete_jar_qualification": "PASSED_WITH_DECLARED_INHERITANCE",
-  "controller_and_ui": "PUBLISHED_AND_BOUND",
-  "ordinary_main_business": "PENDING",
   "arbitrary_app_business_coverage": "NOT_ESTABLISHED",
-  "final_qwen_restore": "PENDING",
-  "business_passes_inferred_from_host": 0,
-  "public_apk_signed": false,
-  "public_apk_installed": false,
-  "private_source_apk_installed": true,
   "artifacts": {
-    "source": "PUBLIC-SOURCE-MANIFEST.json",
-    "build": "PUBLIC-BUILD-RESULT611.json",
-    "comparison": "PUBLIC-BUILD-COMPARISON611.json",
-    "qualification": "PUBLIC-QUALIFICATION611.json",
-    "installation": "INSTALLATION611-FACTS.json",
-    "device_results": "PHONE-RESULTS.md"
+    "build": "PUBLIC-BUILD-RESULT615.json",
+    "comparison": "PUBLIC-BUILD-COMPARISON615.json",
+    "device_results": "PHONE-RESULTS.md",
+    "qualification": "PUBLIC-QUALIFICATION615.json",
+    "signing": "SIGNING615-FACTS.json",
+    "source": "PUBLIC-SOURCE-MANIFEST.json"
+  },
+  "business_passes_inferred_from_host": 0,
+  "controller_and_ui": "HOST_PREPARATION_PENDING_ACTUAL_INSTALL_BINDING",
+  "final_qwen_restore": "PENDING",
+  "generic_done": {
+    "independent_goal_verification_required_for_verified_success": true,
+    "model_summary_displayed": true,
+    "normal_terminal_supported": true
   },
   "historical_phone_versions_preserved": [
     589,
     592,
     600,
     605,
-    609
+    609,
+    611
   ],
+  "host_complete_jar_qualification": "PASSED_WITH_DECLARED_INHERITANCE",
+  "installation": "PENDING_AT_HOST_CHECKPOINT",
   "missing_acceptance": [
-    "Main business receipts",
+    "615 installation and final C/U binding",
+    "615 Main business receipts",
     "final saved model configuration",
     "remaining app matrix",
     "physical USB disconnection",
@@ -40,10 +36,18 @@
     "unrestricted human concurrency",
     "real orders"
   ],
-  "generic_done": {
-    "normal_terminal_supported": true,
-    "independent_goal_verification_required_for_verified_success": true,
-    "model_summary_displayed": true
-  },
-  "no_global_device_reservation_claimed": true
+  "no_global_device_reservation_claimed": true,
+  "ordinary_main_business": "PENDING",
+  "owner_apk_signing": "PASSED",
+  "private_source_apk_installation_claimed": false,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "record_date": "2026-12-22",
+  "recorded_build_time_installed_predecessor_version": 612,
+  "schema": "hepta.public615.checkpoint.v1",
+  "source_parent_version": 611,
+  "source_public_rebuild": "PASSED",
+  "timezone": "America/New_York",
+  "version_code": 615,
+  "version_name": "0.615.0"
 }
