@@ -1,45 +1,44 @@
-# 独立构建 Hepta 596 公开源码
+# Build the release 605 public source
 
-公开来源共800件文本，其中全部554件生产Java与正式596来源相同。实际独立重建得到相同的2,489个类和7,392,030字节完整JAR。[来源与范围](SOURCE-PROVENANCE596.json)
+The public projection contains 804 text files, including all 558 production Java files from the complete release 605 source. Its independent build produced all 2,500 production classes and the exact qualified application JAR. [Source provenance](SOURCE-PROVENANCE605.json) and [precise source delta](SOURCE-PROJECTION605.json) identify the complete production parent 600 and the previous public source 596.
 
-## 输入与命令
+## Fixed local inputs
 
-[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 固定JDK工具、八个有序编译依赖、编译器运行库、预期类/DEX/资源及96项runtime输入。将 [CONFIG.example.json](CONFIG.example.json) 复制到源码树外，填写能够满足每个bytes/SHA-256的本地工具和依赖绝对路径。JDK、SDK、NDK、vendor库与模型权重均不由此构建器下载。
+[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) fixes the Java tools, eight ordered compiler dependencies, compiler runtime files, expected classes/DEX/resources, and 96 runtime inputs by size and SHA-256. Copy [build/CONFIG605.example.json](build/CONFIG605.example.json) outside this source tree and supply your local paths. The builder does not download a JDK, SDK, NDK, vendor library, signing credential or model weight.
 
-runtime根须提供EXTERNAL-INPUTS指定的96件材料，其中95件沿正式构建字节，另1件是本仓的合成corpus。74个native成员包括70个lib和4个资产；本次只装配固定字节。输出目录须尚不存在且位于源码树外。
+Provide the exact runtime tree described by EXTERNAL-INPUTS. It includes the retained runtime bytes and the published 1,060-byte synthetic corpus. The 74 native members comprise 70 libraries and four assets. This build packages their fixed bytes; it does not recompile them. Use a new output directory outside this source tree.
 
 ```sh
 python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public596-build
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public605-build
 ```
 
-实际使用的构建器与先前已验证版本全字节相同，步骤依次为javac、D8、aapt compile、aapt link、zipalign、alignment、badging、permissions。它检查全部生产类与完整JAR、应用DEX、资源、runtime成员、无INTERNET声明及构建前后的输入身份，不签名、不安装、不启动模型。
+The unchanged builder executes javac, D8, aapt compile, aapt link, zipalign, alignment, badging and permission inspection. It verifies every production class, the complete JAR, both DEX domains, resources, all runtime members, version identity and input stability. The controller APK does not add an INTERNET permission; the separate target application or Web helper has its own network behavior.
 
-## 实际完成的重建
+## Actual independent build
 
-八步均退出0。javac保留弃用API与unchecked提示，其余七步stderr为空。[原始结果的公开投影](PUBLIC-BUILD-RESULT596.json)
+All eight commands exited zero. javac retained the existing 329-byte compiler warning output; the other seven commands had empty stderr. Raw local logs are not distributed. [Build result](PUBLIC-BUILD-RESULT605.json)
 
-| 项目 | 实际值 |
+| Artifact or comparison | Result |
 | --- | --- |
-| Java / 生产类 | 554 / 2,489 |
-| 完整JAR字节数 | 7,392,030 |
-| 完整JAR SHA-256 | `6ebeabdc035b4709206ff7ebbc05c2a02b2ccf7099a24f98b27be17edaa35ba5` |
-| 应用DEX SHA-256 | `40476f99d164cd709eabe9a427059a1c360b8ea13e72fa7a8eec60b867881bec` |
-| 公开unsigned APK字节数 | 80,176,430 |
-| 公开unsigned APK SHA-256 | `92e644fce8c76f1063f804bfcd98fe264f116c89ee5258f77538454417336c5c` |
-| native成员 | 74件全部同字节，0新增、0替换 |
-| 共同APK成员 | 101件；99件同字节 |
+| Java files / production classes | 558 / 2,500 |
+| Complete JAR | 7,429,294 bytes |
+| JAR SHA-256 | `7b799c9907ab42aad097db500fdb110ce9cb82a2242d7926303a6ae8583a372e` |
+| Public unsigned APK | 80,199,030 bytes |
+| Public APK SHA-256 | `2a6bf981773c70374ccb3cf33433c22c68b04f92eada1e1719601893293f902d` |
+| Native members | All 74 byte-identical to the qualified release |
+| Common APK payloads | 101; 99 byte-identical |
 
-公开构建身份与corpus是两件预期差异，三个私有LiteRT资格资产没有进入公开包。整个公开APK与正式私有APK不相等；完整应用JAR、全部生产类、两个DEX、Manifest/资源以及全部native成员相等。[逐成员比较](PUBLIC-BUILD-COMPARISON596.json)
+The public identity and synthetic corpus are the two intentional payload differences. Three private qualification assets are excluded. The whole public APK therefore differs from the installed private APK, while the complete application JAR, all production classes, both DEX files, manifest/resources and all native members match. [Complete comparison](PUBLIC-BUILD-COMPARISON605.json) · [Privacy boundary](PUBLIC-SOURCE-BOUNDARY.json)
 
-## Native与测试的保留
+## Reproduce the affected Web checks
 
-[保留的native来源记录](NATIVE-PROVENANCE.json) 和 [两worker配方](build/NATIVE-WORKERS592.md) 保留此前演进来源。596相对595的74件native全字节不变，本轮没有重跑NDK编译。text与VLM的参数化源码配方仍在source/native/runtime-candidates目录。
+```sh
+python3 -I -B tests/web-owned-lifecycle/run.py --jar /absolute/new-public605-build/compiled-app.jar --config /absolute/build-config.json --out /absolute/new-web-host-check
+```
 
-原tests、外部runtime来源、source/tests中的取消/日历等回归材料全部保留。此次只完成公开源码重建和产物比较，没有重跑历史资格，也不把旧版本测试改写成596新执行。596原受影响范围的既有HOST资格与覆盖限制另列于 [PUBLIC-VERIFICATION596.json](PUBLIC-VERIFICATION596.json)。
+This compiles only the three published authored harnesses and loads production classes from the complete JAR: ownership 35 cases / 118 checks, custody 26 / 115, and Selection serialization 10 / 11. The same groups already passed against the original complete release; the portable package replay does not add cases to the qualification total. [Test source and scope](tests/web-owned-lifecycle/README.md) · [Actual portable result](tests/web-owned-lifecycle/RESULT.json)
 
-## 安装与手机验收
+[PUBLIC-QUALIFICATION605.json](PUBLIC-QUALIFICATION605.json) separately records the complete release's Web consumer 47 checks, history 19 / 66, exact unchanged-family bridges, and preserved historical failures. The history Java run passed; a wrapper URI-text mismatch was later adjudicated from the original logs without executing Java again. The older budget fixture's one failing assertion remains recorded.
 
-原正式596已经正常安装；本公开unsigned未签装。本轮596业务、取消和清理闭环仍待实际原件收口。USB断连、主屏Launcher、锁屏、重启与任意应用操作没有由此构建证明。
-
-原先无版本后缀的构建和来源材料已保存到history/public596-prior-current；各版本化文件继续保留。
+The public builder and tests do not sign, install, operate the Phone or execute a model. The separate signed release 605 was installed through the normal preserved-data upgrade. Its current device acceptance is tracked only in [PHONE-RESULTS.md](PHONE-RESULTS.md). Existing native recipes and versioned evidence remain available in the repository; they are not rerun or relabelled by this publication.

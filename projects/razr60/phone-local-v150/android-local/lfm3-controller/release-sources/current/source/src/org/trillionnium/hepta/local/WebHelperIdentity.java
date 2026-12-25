@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /** Actual ordinary installed package identity. Never trusts a caller-supplied UID. */
-final class WebHelperIdentity {
+public final class WebHelperIdentity {
     private static final String HELPER_APK_SHA256="edd439f2432f84ba97ed641eaba5d4f3e2b852f652f90e0ef311ca04ee150313";
     private static final long MAX_APK=256L*1024*1024,MAX_SET=512L*1024*1024;
     final String packageName;
@@ -57,6 +57,46 @@ final class WebHelperIdentity {
                 &&pm.checkPermission(WebEvidenceProtocol.PERMISSION,controller.packageName)==PackageManager.PERMISSION_GRANTED,
                 "signature evidence permission unavailable");
     }
+    /** Fixed package pair for the existing privileged display broker. The App
+     * path above remains unchanged; this is never caller-supplied identity. */
+    public static final class BrokerPeer {
+        private final Context context;
+        private final WebHelperIdentity controller,helper;
+        private final int ownerUid;
+        private BrokerPeer(Context context,int ownerUid,WebHelperIdentity controller,WebHelperIdentity helper){
+            this.context=context;this.ownerUid=ownerUid;this.controller=controller;this.helper=helper;
+        }
+        public int helperUid(){return helper.uid;}
+        public void requireCurrent()throws Exception{
+            WebEvidenceJson.need(Process.myUid()==0&&ownerUid>=10000&&ownerUid<100000
+                    &&controller.uid==ownerUid&&helper.uid>=10000&&helper.uid<100000
+                    &&helper.uid!=ownerUid,"fixed user-0 root-broker pair required");
+            controller.requireUnchanged(context);helper.requireUnchanged(context);
+            PackageManager pm=context.getPackageManager();
+            WebEvidenceJson.need(pm.checkSignatures(ownerUid,helper.uid)==PackageManager.SIGNATURE_MATCH
+                    &&helper.version==WebEvidenceProtocol.HELPER_VERSION_CODE
+                    &&WebEvidenceProtocol.HELPER_VERSION_NAME.equals(info(pm,helper.packageName).versionName),
+                    "broker paired helper identity changed");
+            android.content.pm.ServiceInfo service=pm.getServiceInfo(
+                    new android.content.ComponentName(WebEvidenceProtocol.HELPER_PACKAGE,WebEvidenceProtocol.SERVICE_CLASS),0);
+            WebEvidenceJson.need(service.exported&&service.enabled&&service.applicationInfo.enabled
+                    &&service.applicationInfo.uid==helper.uid&&WebEvidenceProtocol.PERMISSION.equals(service.permission),
+                    "broker paired evidence service changed");
+            android.content.pm.PermissionInfo permission=pm.getPermissionInfo(WebEvidenceProtocol.PERMISSION,0);
+            WebEvidenceJson.need(WebEvidenceProtocol.HELPER_PACKAGE.equals(permission.packageName)
+                    &&(permission.protectionLevel&android.content.pm.PermissionInfo.PROTECTION_MASK_BASE)
+                        ==android.content.pm.PermissionInfo.PROTECTION_SIGNATURE
+                    &&pm.checkPermission(WebEvidenceProtocol.PERMISSION,controller.packageName)==PackageManager.PERMISSION_GRANTED,
+                    "broker paired signature permission unavailable");
+        }
+    }
+    public static BrokerPeer requireBrokerPeer(Context context,int ownerUid)throws Exception{
+        WebEvidenceJson.need(Process.myUid()==0,"WebHelper task organizer requires original root broker");
+        BrokerPeer peer=new BrokerPeer(context,ownerUid,read(context,WebEvidenceProtocol.CONTROLLER_PACKAGE),
+                read(context,WebEvidenceProtocol.HELPER_PACKAGE));
+        peer.requireCurrent();return peer;
+    }
+
     static WebHelperIdentity read(Context context,String name)throws Exception{
         WebEvidenceJson.need(name.equals(WebEvidenceProtocol.CONTROLLER_PACKAGE)||name.equals(WebEvidenceProtocol.HELPER_PACKAGE),"fixed package only");
         PackageManager pm=context.getPackageManager();PackageInfo info=info(pm,name);int uid=info.applicationInfo.uid;

@@ -1,62 +1,54 @@
-# 手机实测记录：当前593，历史结果按版本保留
+# Phone results by actual installed version
 
-当前安装 **0.593.0-local-bg-litert**，签名APK SHA-256为 `edd5c9eea9589e4731d6b1322ab6d9d5212b4e4cd3598ed4b67844ac86b62f62`。592→593普通升级已完成；Qwen配置、模型文件、偏好、无障碍状态与既有归档和历史保留。安装过程没有物理屏输入。[当前状态与原件摘要](STATUS.json)
+## Current 605 checkpoint
 
-## 593手机业务：1个完整案例、1个应用
+The signed 605 package completed a normal upgrade from 600. The original installation result passed all 12 preservation conditions, retained the 74 native members set and checked the same complete archive content before, immediately before and after installation. C/U605 and its separate Web entry were subsequently published with the real installation identity. The public unsigned APK was not installed.
 
-<!-- ROOT-UPDATE: PHONE593-BUSINESS -->
-当前已核对一例Qwen / NotallyX笔记：1轮本机模型决策、5个被接受的工具动作，保存后离开，再按唯一标题重新打开，新页面的标题与正文均精确一致。模型退出0、后台代理退出0并读到EOF，目标实时任务与最近任务记录消失，外层测试窗口释放，其他任务未修改。物理屏输入和外部模型调用均为0。
+The installation preserved **LFM3-1.7B / NPU /8192 context /4 threads**. The ordinary UI was subsequently used to switch and save Qwen3.5 4B / NPU /8192/4; the automatic-routing Notes case below used that saved configuration. Release 605 has three completed business cases in two apps: two Notes cases and one Calculator case. The LFM3 case used one model decision and five accepted tool actions, with exact save→list→reopen verification, known cleanup and normal outer release. The LFM3 instruction explicitly named Notally; that case was not an automatic-app-selection acceptance test. A separate Qwen instruction did not name an app: a real local routing-model request selected the Notally candidate, followed by one writing decision and five tool actions, exact save/reopen verification and normal cleanup/release. The routing reason used an incorrect app label; the candidate, package and actual task evidence establish the target, not that reason text. Web and the full HOME20 matrix remain unverified. The 605 Shield read-only observation reached its welcome/privacy page, verified inner/outer cleanup and restored the ordinary buttons; it did not accept the agreement or prove normal home semantics. A later independent FileManager read-only task reached its category page; the cloud sign-in card was optional. Cleanup and ordinary-button restoration passed. The consumer still reports home_semantics_verified=false, and no file operation or model task was performed. Earlier pre-admission refusals remain unchanged. A new 605 Product attempt still ended in APP_REPORTED_DATA_ERROR after three accepted inputs; the network/account cause is unverified. The 600 cancellation/restart sequence was not rerun on 605. [Sanitized state and evidence pins](STATUS.json)
 
-该案例采用已安装593，单独计为593的1例、1个应用。私人标题、正文、截图及设备标识不公开，原capture与release的摘要保留在[STATUS.json](STATUS.json)。同一组较早的尝试在开始前因预算不符拒绝并正常释放，没有产生业务输入，不计入通过或业务失败。
+## Actual 605 LFM3 Notes measurement
 
-593商品任务已经实际执行：3次工具输入均被接受，模型生成了正确的查询文字，但新结果页布局不被当前商品结果核验器接受，终态为 `PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_DEADLINE_CAPTURE_RESERVE`。业务目标未完成，模型、目标与外层窗口清理通过。42个Java案例/127项检查及24个Python案例证明工具栏修复通过所列检查，不证明新结果页已被正确解析；后续修复仍单独记录。
+The original request contained 213 prompt tokens and generated 47 tokens. The SDK generation segment reported TTFT **116.509 ms** and decode **41.1056 tokens/s**; the native request interval was **5.337218 s** and the App interval **6.237 s**. Model preparation is separate: hash 1.244521 s, create 2.444560 s and vocabulary 0.361570 s. These are request intervals, not the complete save/reopen/cleanup task duration.
 
-当前593普通UI的“历史已保存的笔记”另显示“暂时无法读取笔记结果，请稍后刷新”，查看笔记按钮不可用。保存结果已在Notally中独立重开核对，Hepta历史卡读取问题不等于原笔记未保存；该界面问题仍在定位。
-<!-- /ROOT-UPDATE: PHONE593-BUSINESS -->
+The captured App receipt embeds the native request receipt. The task and resource results report normal worker exit 0, valid receipt, broker exit 0/EOF and owned live/recents absence; outer release is also verified. Independent final App-session and native-exit receipt files were not collected in this capture. HTP0 remains software evidence, without PMU measurement. This single explicit-app example is not a matched comparison with Qwen600 or the 589 ABBA study. [Sanitized metrics](PHONE-MODEL-NOTES605-LFM3.json)
 
-## 历史592：4个完整案例、2个应用
+## Actual 605 Qwen automatic-routing Notes measurement
 
-| 案例 | 模型请求与工具动作 | 实际完成标准 |
+The instruction omitted the app name. One real local-model catalogue proposal selected NotallyX, then one writing decision supplied five accepted tool actions. Exact title/body and numeric literals survived saving, leaving, unique-list reopening and two fresh AX reads. Physical inputs were 0 and no external model was used. The free-text routing reason incorrectly named Moto Notes; target selection is established by the candidate wire and actual app, not that explanation.
+
+The writing request was warm sequence 2: 203 prompt tokens, 42 generated tokens, SDK TTFT 336.317 ms and decode 16.9355 tokens/s. App elapsed time was 2.787s, native request time 2.778168s, and App call-to-callback 2.791s. This request did not include worker hash/create; neither its TTFT nor its request duration is the whole task duration. Routing App/native request receipts were not in the capture, so routing latency is unknown. MemAvailable snapshots were 4,728,934,400 and 4,693,975,040 bytes, not a peak or isolated allocation.
+
+Task/resource results report valid model exit 0, broker 0/EOF, target absence and outer release. Independent final App/native worker-exit files were not captured. HTP0 is software evidence, with no PMU measurement. This warm automatic-selection request and the LFM3 explicit-app/new-worker case are not a fair paired model ranking. [Sanitized metrics](PHONE-MODEL-NOTES605-QWEN-AUTO.json)
+
+## Actual 605 Qwen Calculator measurement
+
+An existing task explicitly named Calculator. One Qwen model proposal produced ten accepted button inputs: clear, eight expression keys and equals. Two complete owned AX observations agreed on the rendered result, 437; the answer was not typed directly. The business result, model/resource report, owned-task absence and normal outer release were verified. This is not an automatic-app-selection case.
+
+The request used 961 prompt tokens and generated 54 tokens. SDK TTFT was 1.145298s, decode was 14.7536 tokens/s, and the App/native request intervals were 14.735s/14.706523s. A new worker was started; hash 3.083259s and create 6.231706s are preparation phases, not SDK TTFT. System MemAvailable snapshots are not model or DSP peak measurements. The 67 collected originals did not include a separate final worker App-session/native-exit file; the original terminal/resource report exit0 and a valid receipt SHA. This short task is not a controlled model comparison. [Sanitized metrics](PHONE-MODEL-CALCULATOR605-QWEN.json)
+
+## Completed 600 observations
+
+| Actual version and task | Observed result | Limits |
 | --- | --- | --- |
-| Qwen Notes | 1次业务请求、5个接受动作 | 保存后离开，从列表重新打开，标题正文逐字一致 |
-| Mini5 Notes | 1次业务请求、5个接受动作 | 独立新笔记完成保存、离开、重开与精确读回 |
-| Qwen Calculator | 1次路由请求＋1次业务请求，共2次本机模型请求；8个接受动作 | 清空、六次数字/运算符按键、等号；新AX为731*29与21,199 |
-| Qwen Notes自动目标 | App记录1次本机路由请求＋1次业务请求、5个动作 | 从工作资料目录选择笔记应用，完成保存、离开和重开核对 |
+| 600 Qwen Notes | Save, leave and reopen with exact title/body verification; local request, inner cleanup and outer release completed. | One actual Notes case; its private instruction and content are not published. |
+| 600 nonwarm cancellation | A single ordinary Start/capture/Stop sequence reached a running local worker. User cancellation produced SIGTERM/exit143; process exit and cleanup were verified. | No forced kill, timeout or external model; this is cancellation, not completed task content. |
+| 600 fresh request after cancellation | A new independent request completed with exit 0 and verified cleanup, followed by normal outer release. | It is a separate restart observation, not a replay of the cancelled request. |
 
-四例的目标、工具流程、运行时、目标身份与清理均通过。模型正常退出，后台代理退出并读到EOF，目标实时任务与最近任务记录消失，自身控制窗口释放；主屏和外屏输入均为0，无外部模型请求。自动选择笔记的独立路由native回执未单独收取，保留App路由原件与业务原生请求序号2的证据范围。两种模型及重复笔记案例不会增加应用数。
+Both cancellation and restart used Qwen/NPU8192/4. HTP0 is software execution evidence; no independent PMU utilization measurement was taken. These records are not promoted to 605.
 
-[592原件摘要，保持原版本与原计数](PHONE-BUSINESS592-SUMMARY.json)
+## Other retained outcomes
 
-## 历史592商品、航班与取消
+- **596 Product:** the business attempt failed after a protected-history refusal. Original model-exit evidence alone did not establish full cleanup. A later exact recovery and independent absence check closed the retained inner resources, then the recovery carrier released normally. Business remained failed.
+- **600 Product:** the app's data-error outcome remains a failed query. An app-reported error does not by itself identify a network, account or integrity root cause.
+- **592/593 Product:** the toolbar and later results-page failures belong to their original versions; the corresponding source fixes and HOST checks do not become Phone passes.
+- **592 native Flight:** date selection, query and one login-page return completed, but current guest flight-result cards were unavailable. It was not a successful flight search or booking.
+- **Earlier Notes/Calculator:** the 592 four-case/two-app checkpoint and593 Notes case remain historical. Calculator button inputs and exact rendered result were verified under their original version.
+- **HOME:**605 Shield reached “欢迎使用手机管家”, a welcome/privacy/permission prerequisite. “同意并继续” was not pressed and `home_semantics_verified=false`; read-only observation, inner/outer cleanup and restored buttons passed. FileManager had several pre-admission refusals, then a later 605 read-only scope observed its normal file-category page with an optional cloud-login card. Initial observation, inner/outer cleanup and restored buttons passed; home_semantics_verified and business_goal_verified remained false. No file search, file operation or model task was accepted by that HOME result. Older root-missing failures remain in their original records. An initial page does not establish full application functionality.
 
-小米商城592案例一轮模型决策后发起3个工具子调用，2个输入被接受。第三个输入前触发 `PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT`，没有提交搜索。原AX中5个工具栏控件相同、下方新增搜索建议区域。593的限定修复处理这类变化，原592失败记录保留。
+The detailed older record is preserved in the [pre605 snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/blob/56349e09b059837b72674ced158ca852cdc158bf/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/PHONE-RESULTS.md) and existing versioned evidence files.
 
-携程592案例完成日期回读与查询提交，随后接受一次登录页返回并保留查询，但返回后仍是表单，没有当前游客航班卡。终态为 `FLIGHT_LOGIN_RETURN_NO_CURRENT_GUEST_RESULTS`。资源清理完成不代表航班查询成功。
+## What is still unverified
 
-592冷启动取消案例的 `cancel_requested=false`，TERM、force和signal次数均为0；请求达到128 token上限后失败退出，资源清理通过。原Stop在读取进程状态的传输步骤被拒绝，没有送达App，因此该案例不是取消成功。独立593测试辅助修复已通过主机检查。实际593序列已接受一次Start，紧接的观察在取得共享操作锁之前被拒绝，Stop未送达。原请求随后自然结束，模型清理通过，本次外层窗口已释放；`cancel_requested=false`，取消验收未成立。没有重发Start，也没有修改APK、任务时限、一次Stop限制或取消判定。
+A completed605 business case must include its own current target, model request, accepted tool actions, independent result and resource cleanup. HOST qualification or an older pass does not fill any of those fields.
 
-## 模型测量仍属于592
-
-最终保留Qwen。Mini5成功发生在其29份权重退役之前；保留这项实测不代表当前仍可直接选择并运行Mini5。
-
-Qwen Notes原短请求为191 prompt /29 generated tokens，native TTFT336.047ms、decode1798.041ms，约16.13tokens/s。Mini5 Notes为209 prompt /29 generated tokens，TTFT3166ms、decode2002.920ms，约14.48tokens/s。文本、tokenizer和准备区间不同，这些速率不表示完整笔记流程时间，也不构成通用模型排名。[计时域、内存和历史基准](MOBILE-MODEL-RESEARCH.md)
-
-Qwen回执报告HTP0、无自动CPU回退；这是软件后端证据，未进行独立NPU硬件计数器测量。
-
-## 593库存与专项验收
-
-593通过24条只读命令取得892条包与用户组合、111条启动器包记录，应用启动、输入和模型推理均为0。固定20个初始页目标的工作资料身份、版本与启动器对应关系已经核对。记录行数不等于独立App数，更不等于通过数。
-
-<!-- ROOT-UPDATE: PHONE593-SPECIALIZED -->
-593首两项初始页流程已实际运行。设备管理建立目标后台任务后，在截图后的无障碍读取中出现 `EXPLICIT_OBSERVATION_ROOT_MISSING`，没有形成完整初始页或AX；其原目标资源和外层窗口正常退出，查看按钮恢复。文件管理尚未打开目标App或调用模型，普通控制页观察就被占用的共享锁拒绝，随后单独释放该控制窗口。当前初始页读取0项通过，原失败保留，剩余18项未启动。
-
-单字段、专用通讯录与实际取消仍未通过本版专项验收。初始页可能是欢迎、权限、隐私或登录页；看到完整画面不代表到达功能首页。17项媒体和10项条件类仍为库存及范围记录，本轮不进行音视频播放。旧版初始页成绩不迁移到593。
-<!-- /ROOT-UPDATE: PHONE593-SPECIALIZED -->
-
-## 清理与保留
-
-手机三批精确删除为45＋29＋8，共 **82文件、36,318,814,449逻辑字节**：包括旧M47、LFM3/Gemma、Mini5实验权重及最后8个旧模型文件。保留Qwen，旧失败和每批实际删除原件都保留。这一总数不包含无关导入内容，也没有把目录大小或未执行候选计作删除。
-
-本方主机累计删除 **6,086,404,779逻辑字节**。最近已执行批次为50,061文件、890,132,406逻辑字节，同期文件系统可用空间差为−241,025,024字节；不能由逻辑删除量宣称净增空间。手机82文件也没有在此报告中折算为实测净释放量。另69组主机清理仍待执行。
-
-[当前维护汇总](STATUS.json) · [此前592维护检查点](CLEANUP592-SUMMARY.json) · [覆盖表](APP-COVERAGE.md) · [验证记录](VALIDATION.md)
+The complete20-app HOME matrix,19-app local-model single-field matrix, arbitrary multi-step app tasks, live Web guest results, real orders, matched GPU comparison, sustained power/temperature, physical USB disconnection, lock-screen operation, reboot continuation and unrestricted manual main-screen concurrency remain unverified. History-card loading does not alone prove the saved-body dialog or copying action.

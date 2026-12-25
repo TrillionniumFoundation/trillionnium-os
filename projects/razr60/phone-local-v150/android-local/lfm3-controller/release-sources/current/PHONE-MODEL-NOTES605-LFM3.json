@@ -1,0 +1,72 @@
+{
+  "accepted_local_tool_inputs": 5,
+  "actual_app_version": 605,
+  "apps": 1,
+  "automatic_app_selection_tested": false,
+  "backend": {
+    "automatic_cpu_fallback": false,
+    "hardware_pmu_proof": false,
+    "independent_native_result_read": false,
+    "native_request_receipt_embedded_in_app": true,
+    "resolved_device": "HTP0",
+    "sdk": "v0.13.0"
+  },
+  "cleanup": {
+    "broker_eof": true,
+    "broker_exit_code": 0,
+    "display_cleanup_known": true,
+    "independent_final_app_session_receipt_in_capture": false,
+    "independent_final_native_exit_receipt_in_capture": false,
+    "other_tasks_modified": false,
+    "outer_owned_release_verified": true,
+    "request_receipt_worker_retained": true,
+    "target_live_and_recents_absent": true,
+    "task_and_resource_report_normal_worker_exit_code": 0,
+    "task_model_receipt_valid": true
+  },
+  "comparison_limit": "One explicit-app Notes example on605; not a paired same-prompt/version comparison with Qwen600 or the independent589 ABBA32 requests. SDK TTFT excludes model preparation; request receipt is not task-final process-exit evidence.",
+  "context_tokens": 8192,
+  "examples": 1,
+  "explicit_named_app_selection": true,
+  "external_model_used": false,
+  "leading_zero_decimal_and_quantity_preserved": true,
+  "memory": {
+    "after_memavailable_bytes": 6846947328,
+    "before_memavailable_bytes": 8447463424,
+    "source": "kernel MemAvailable snapshots; not peak and not isolated model allocation",
+    "total_bytes": 15913943040
+  },
+  "model": "LFM3-1.7B-QAD-Q4_0",
+  "model_decisions": 1,
+  "model_report_is_goal_proof": false,
+  "physical_input_count": 0,
+  "preparation_phase_ms": {
+    "create": 2444.56,
+    "deinit": null,
+    "destroy": null,
+    "generate": 1259.479,
+    "hash": 1244.521,
+    "template_tokenize": 18.666,
+    "vocab": 361.57
+  },
+  "request": {
+    "app_elapsed_ms": 6237,
+    "decode_tokens_per_second": 41.105618700782586,
+    "generated_tokens": 47,
+    "generation_complete": true,
+    "native_elapsed_ms": 5337.218,
+    "new_model_instance": true,
+    "new_worker": true,
+    "prompt_tokens": 213,
+    "sdk_decode_us": 1143396,
+    "sdk_prompt_us": 115633,
+    "sdk_ttft_us": 116509,
+    "sequence": 1,
+    "stop_reason": "eos"
+  },
+  "requested_compute": "npu",
+  "save_leave_unique_reopen_exact_title_body": true,
+  "schema": "hepta.public.lfm3-notes605-metrics.v1",
+  "task_goal_verified": true,
+  "threads": 4
+}

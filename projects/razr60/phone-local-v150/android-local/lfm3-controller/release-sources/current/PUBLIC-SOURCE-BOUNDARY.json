@@ -5,7 +5,7 @@
   "dependency_dex_equal": true,
   "full_jar_byte_identical": true,
   "gold_distributed": false,
-  "java_source_count": 554,
+  "java_source_count": 558,
   "known_different_members": [
     "assets/hepta-build-identity.json",
     "assets/local-tool-benchmark/corpus.json"
@@ -18,32 +18,32 @@
   "private_corpus_distributed": false,
   "private_device_logs_distributed": false,
   "private_qualification_assets_excluded": 3,
-  "production_source_parent_version": 595,
+  "production_source_parent_version": 600,
   "public_apk_installed_or_phone_test_claimed": false,
   "public_build_comparison": {
-    "bytes": 3270,
-    "path": "PUBLIC-BUILD-COMPARISON596.json",
-    "sha256": "15c308827aceffb0eea37285087e29e44d4ec1e18ea3154f2e4964d7de0a6bc2"
+    "bytes": 3157,
+    "path": "PUBLIC-BUILD-COMPARISON605.json",
+    "sha256": "6d5868c1af79712657f76e3c4d77f6a6a53f7000b9c8ce72128a2a4bde9c70f5"
   },
   "public_build_passed": true,
   "public_build_result": {
-    "bytes": 4027,
-    "path": "PUBLIC-BUILD-RESULT596.json",
-    "sha256": "34b25a0d7851e0749e9d96641681309f38e8bf1ad142f440c4f4a371fa56c4a3"
+    "bytes": 4029,
+    "path": "PUBLIC-BUILD-RESULT605.json",
+    "sha256": "608bc4e991950e95b9554e15ba13669236d803ce9bcf5720520d4ab326a1d485"
   },
   "public_only": true,
   "public_payload_count": 101,
-  "public_projection_parent_version": 594,
-  "public_source_count": 800,
+  "public_projection_parent_version": 596,
+  "public_source_count": 804,
   "public_synthetic_corpus": {
     "bytes": 1060,
     "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
   "public_unsigned_apk": {
-    "bytes": 80176430,
-    "sha256": "92e644fce8c76f1063f804bfcd98fe264f116c89ee5258f77538454417336c5c"
+    "bytes": 80199030,
+    "sha256": "2a6bf981773c70374ccb3cf33433c22c68b04f92eada1e1719601893293f902d"
   },
   "resources_equal": true,
-  "schema": "hepta.public596.private-owner-boundary.v1",
-  "version_code": 596
+  "schema": "hepta.public605.private-owner-boundary.v1",
+  "version_code": 605
 }

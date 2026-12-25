@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.actual605.calculator-public-metrics.v1",
+  "app_version": 605,
+  "model": "Qwen3.5-4B Q4_0",
+  "backend_reported": "NPU / HTP0",
+  "case_count": 1,
+  "target_app": "Motorola Calculator in work profile user10",
+  "selection": "explicit leading application clause; no routing model request",
+  "business": {
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_decisions": 1,
+    "accepted_button_inputs": 10,
+    "expression_keys": 8,
+    "clear_keys": 1,
+    "equals_keys": 1,
+    "requested_expression": "199*2+39",
+    "observed_result": "437",
+    "result_from_two_complete_owned_AX_snapshots": true,
+    "answer_typed": false,
+    "physical_inputs": 0,
+    "external_model_used": false
+  },
+  "performance": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "request_sequence": 1,
+    "worker_started_this_request": true,
+    "prompt_tokens": 961,
+    "generated_tokens": 54,
+    "ttft_us": 1145298,
+    "prompt_time_us": 1143719,
+    "decode_time_us": 3660132,
+    "decode_tokens_per_second": 14.753566264823236,
+    "app_elapsed_ms": 14735,
+    "native_elapsed_ms": 14706.523,
+    "app_call_to_callback_ms": 14743,
+    "phase_timing": {
+      "schema": "hepta.native-phase-timing.v1",
+      "clock": "CLOCK_MONOTONIC",
+      "unit": "ms",
+      "stages": {
+        "hash": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 3083.259
+        },
+        "vocab": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 552.688
+        },
+        "create": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 6231.706
+        },
+        "template_tokenize": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 23.604
+        },
+        "generate": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 4804.247
+        },
+        "destroy": {
+          "started": false,
+          "ended": false,
+          "clock_valid": false,
+          "elapsed_ms": null
+        },
+        "deinit": {
+          "started": false,
+          "ended": false,
+          "clock_valid": false,
+          "elapsed_ms": null
+        }
+      }
+    },
+    "mem_available_before_bytes": 8579784704,
+    "mem_available_after_bytes": 4776685568,
+    "system_total_memory_bytes": 15913943040,
+    "memory_is_peak": false,
+    "hardware_execution_independently_verified": false
+  },
+  "cleanup": {
+    "original_app_terminal_and_resource_model_exit_code": 0,
+    "broker_exit_code": 0,
+    "live_and_recents_owned_tasks_absent": true,
+    "outer_release_verified": true,
+    "other_tasks_modified": false
+  },
+  "limits": [
+    "One existing task, not a controlled model comparison.",
+    "The SDK counters are embedded in the original App request receipt; they are not independent hardware PMU evidence.",
+    "The separate final model worker App-session/native-exit files were not collected in these 67 originals; final exit0 is reported by the original App terminal/resource with its receipt SHA.",
+    "MemAvailable values are system snapshots, not model/DSP/GPU peak usage.",
+    "The release record does not reevaluate the already verified business goal."
+  ]
+}

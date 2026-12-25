@@ -173,6 +173,7 @@ public final class PublicProfileRecentHistory {
         private final ProfileInstallation target;
         private final PublicOwnGroupPhysicalFence.RecentCensus census;
         private final Map<Integer,Row> rows;
+        private final Row runtimeSectionSeparatorRow;private final String runtimeSectionSeparatorStable;
         private final List<VisibleRow> visible;
         private final Map<Integer,String> tokens;
         private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormant;
@@ -325,11 +326,12 @@ public final class PublicProfileRecentHistory {
             List<Matcher> heads=matches(HEAD,internal);Map<Integer,Row> parsed=new LinkedHashMap<Integer,Row>();
             Map<Integer,String> ts=new LinkedHashMap<Integer,String>();Map<String,Integer> tokenOwners=new HashMap<String,Integer>();
             need(!heads.isEmpty()&&heads.size()<=ProfileTaskPolicy.MAX_LEAVES,"PUBLIC_HISTORY_ROW_BOUND");
+            Row lastInternal=null;
             for(int i=0;i<heads.size();i++){
                 Matcher h=heads.get(i);int id=(int)decimal(h.group(4));PublicOwnGroupPhysicalFence.RecentRecord f=census.records.get(id);
                 need(decimal(h.group(1))==i&&f!=null&&f.token.equals(h.group(3))&&f.label.equals(h.group(2)),"PUBLIC_HISTORY_ROW_IDENTITY");
                 String body=internal.substring(h.end(),i+1<heads.size()?heads.get(i+1).start():internal.length());
-                Row row=new Row(f,body);
+                Row row=new Row(f,body);lastInternal=row;
                 if(dormant.containsKey(id)){
                     if(archive!=null)row.resolvedAffinityEvidence=archive.affinity(id);
                     else if(current!=null&&current.live.launchAffinity(target)!=null)
@@ -356,6 +358,10 @@ public final class PublicProfileRecentHistory {
                 putToken(ts,tokenOwners,hidden.getKey(),label.group(1));
             }
             rows=Collections.unmodifiableMap(parsed);visible=Collections.unmodifiableList(visibleRows);tokens=Collections.unmodifiableMap(ts);
+            runtimeSectionSeparatorRow=!omitted&&lastInternal.stable.endsWith("\n\n")
+                    &&!lastInternal.stable.endsWith("\n\n\n")?lastInternal:null;
+            runtimeSectionSeparatorStable=runtimeSectionSeparatorRow==null?null
+                    :lastInternal.stable.substring(0,lastInternal.stable.length()-1);
         }
         private Snapshot(Snapshot source,PublicOwnGroupPhysicalFence.RecentCensus current){
             need(source!=null&&!source.rejectedProjection&&current!=null
@@ -382,6 +388,9 @@ public final class PublicProfileRecentHistory {
             raw=source.raw;preamble=source.preamble;encodedRecents=source.encodedRecents;
             hiddenField=source.hiddenField;rejectedProjection=false;target=source.target;census=current;
             rows=Collections.unmodifiableMap(rebound);visible=source.visible;tokens=source.tokens;
+            runtimeSectionSeparatorRow=source.runtimeSectionSeparatorRow==null?null
+                    :rebound.get(source.runtimeSectionSeparatorRow.fact.task);
+            runtimeSectionSeparatorStable=source.runtimeSectionSeparatorStable;
             dormant=Collections.unmodifiableMap(retained);currentReadEvidence=source.currentReadEvidence;
             selectedUnassigned=source.selectedUnassigned;selectedLaunchEvidence=source.selectedLaunchEvidence;
             recordedSelected=source.recordedSelected;
@@ -441,10 +450,17 @@ public final class PublicProfileRecentHistory {
         private String history(Set<Integer> owned,boolean runtime){StringBuilder out=new StringBuilder();
             append(out,runtime?preamble.replaceAll("(?m)^(mFreezeTaskListReordering(?:PendingTimeout)?)=(?:true|false)$","$1=false"):preamble);
             append(out,runtime?"hidden_field=complete_observation":"hidden_field="+hiddenField);
-            for(Row r:rows.values())if(!owned.contains(r.fact.task)){append(out,"internal|"+r.fact.label);append(out,r.stable);}
+            for(Row r:rows.values())if(!owned.contains(r.fact.task)){append(out,"internal|"+r.fact.label);append(out,runtime?runtimeStableBody(r):r.stable);}
             for(VisibleRow r:visible)if(!owned.contains(r.id)){append(out,"visible|"+r.id);append(out,r.stable);}
             for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!owned.contains(h.getKey()))append(out,"hidden|"+h.getValue());
             return out.toString();}
+        /** Only the blank separator before an observed Visible section is a
+         * runtime presentation byte. Preserve raw/body/stable and strict history;
+         * do not trim field content or normalize unknown extra blank lines.
+         * The validated constructor caches this one row; no repeated raw scan. */
+        private String runtimeStableBody(Row row){
+            return row==runtimeSectionSeparatorRow?runtimeSectionSeparatorStable:row.stable;
+        }
         private void sameHistory(Snapshot after,Set<Integer> own,long maxAgeAdvance){
             need(maxAgeAdvance>=0,"PUBLIC_HISTORY_AGE_INTERVAL");
             need(after!=null&&target.same(after.target)&&history(own).equals(after.history(own)),"PUBLIC_HISTORY_CHANGED");
@@ -1989,7 +2005,7 @@ public final class PublicProfileRecentHistory {
         private static String diagnosticRecordProjection(Snapshot snapshot,int id,Set<Integer> excluded){
             if(excluded.contains(id))return "";
             StringBuilder out=new StringBuilder();Row row=snapshot.rows.get(id);
-            if(row!=null){append(out,"internal|"+row.fact.label);append(out,row.stable);}
+            if(row!=null){append(out,"internal|"+row.fact.label);append(out,snapshot.runtimeStableBody(row));}
             for(VisibleRow value:snapshot.visible)if(value.id==id){append(out,"visible|"+value.id);append(out,value.stable);}
             String hidden=snapshot.census.hiddenLabels.get(id);if(hidden!=null)append(out,"hidden|"+hidden);
             return out.toString();

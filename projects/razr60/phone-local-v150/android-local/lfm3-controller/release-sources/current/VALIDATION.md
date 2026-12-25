@@ -1,63 +1,39 @@
-# 593验证记录
+# Validation of release 605
 
-## 完整构建、签名与安装
+## Build, installation and publication
 
-593以实际592完整来源为父，1935个来源文件中仅版本信息和 `GeneralAppProductQuery.java` 两叶改变，其余1933叶保持。完整构建重新编译551个生产Java文件，得到2474个类；6个Product类改变、2468个类与592相同。74个native成员全部保留，没有加入新的模型清理native修复。[精确源码变化](SOURCE-PROJECTION593.json)
+The complete source parent is600.605 changes seven existing source leaves and adds three Web leaves, including the version manifest;600's history r8 implementation is retained byte-for-byte. The complete source has1,942 files,558 Java files and2,500 production classes. All74 native members are retained without replacement or addition.
 
-完整JAR为7,347,173字节，SHA-256：
+The owner build completed its original nine-command pipeline, the seven signing steps used the same certificate, and the normal600→605 installation passed its original preservation checks. C/U605 publishes29 functional sources and23 runtime dependencies, with18 existing loaders, the Mini installed-identity check, and one additional Web loader. The Web entry helpers are separate fixed files. None of these HOST operations is a live website or application-business pass.
 
-`1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc`
+The independent public build ran all eight original steps. Its complete JAR, every production class, both DEX domains, resources and all74 native members equal the qualified owner build. The public unsigned APK is not the private signed APK. [Build](BUILD.md) · [Exact comparison](PUBLIC-BUILD-COMPARISON605.json)
 
-签名APK为80,433,399字节，SHA-256：
+## Affected complete-JAR evidence
 
-`edd5c9eea9589e4731d6b1322ab6d9d5212b4e4cd3598ed4b67844ac86b62f62`
+| Group | Actual605 result | Scope |
+| --- | --- | --- |
+| Web owned task/window |35 cases /118 checks| Original authored harness; production classes from the full JAR |
+| Held display custody and failure paths |26 /115| Fault callbacks and cleanup-unknown behavior; no physical Phone migration measurement |
+| Selection/journal serialization |10 /11| Actual full-JAR producer, including bootstrap-package mapping and negative fields |
+| Web consumer |47 checks| Exact published consumer contract with authored HOST inputs |
+| Protected history600 r8 |19 /66| Original actual-pair harness against the 605 JAR; all14 family members match600 |
 
-原七步签名检查通过，证书与当前应用相同，包未增加INTERNET权限。592→593普通升级已真实完成，Qwen模型及NPU/8192/4配置、偏好、无障碍状态、归档和历史保留；安装过程物理屏输入为0。升级前一次因仍有后台任务而拒绝的记录保留，不计作安装成功或数据变更。[安装与签名摘要](STATUS.json)
+The history Java run passed. Its original wrapper exited1 because it compared equivalent `file:/` and `file:///` URI strings literally. A separate read-only review decoded both paths and checked the original class-load evidence; Java was not rerun and the wrapper failure remains preserved.
 
-## 公开完整重建
+The public `tests/web-owned-lifecycle` package replays the same35/118,26/115 and10/11 groups. It was run successfully against the independently reproduced full JAR. It compiles only harnesses, adds no production overlay, and does not create additional cases in the qualification total.
 
-公开构建从796个公开来源文件重新编译全部551个生产Java，完整JAR和2474个类与实际593相同。应用DEX、依赖DEX、资源及74个native成员也逐字一致。native本轮复用已固定的74份产物，保留既有重建配方，未声称本轮重新编译native源码。
+Twenty-five unchanged class families bridge earlier bounded qualification domains, including Product parsing54 cases, Manual Ctrip60 checks, note history12/254, read-only root handling12/38 plus14/51, toolbar42/127 plusPython24, menu88/12,504 and policy9/80. These are byte-preserved inherited domains, not freshly executed605 suites. [Sanitized qualification](PUBLIC-QUALIFICATION605.json)
 
-公开包使用合成基准素材，并排除三份私人资格素材。共有101个公开载荷成员；与实际包共有的101项中99项相同，另外2项为构建身份和基准素材。实际包另有3份排除的私人素材，共104项。因此公开整APK不等于已安装签名APK，不能用公开包摘要替代安装身份。
+## Preserved failures and exact limits
 
-[公开构建结果](PUBLIC-BUILD-RESULT593.json) · [完整成员比较](PUBLIC-BUILD-COMPARISON593.json) · [公开/私人边界](PUBLIC-SOURCE-BOUNDARY.json) · [593复建步骤](build/README593.md) · [既有native配方](NATIVE-REBUILD-SOURCES592.json)
+The older36-assertion Product budget fixture remains **35 passing /1 failing**. Its `original_work_deadline_clips_read` case expected `WORKFLOW_DEADLINE` after a further read expired. The production pre-read rule requires more than1,000ms of remaining transition time; the original fixture had149ms and was refused earlier with `PRODUCT_SEARCH_WORKFLOW_TRANSITION_DEADLINE`. The deadline and input budgets were not extended, the rejected read was not scheduled, and no input was replayed. This known error-code/timing assertion is retained as a failure, not converted into an all-passing suite.
 
-## 商品修复：实际完整JAR验证
+600's narrower history rule is preserved. The broader 599 `three_terminal_lf_accepted` expectation is not inherited. The separate Notes quoted-multiline candidate is also outside 605; unsupported natural-language suffixes remain a known owner-parser limit. The accepted Notes cases do not establish arbitrary note phrasing.
 
-历史592的搜索前后AX表明，原5个工具栏控件一致，下方新出现搜索建议区，旧判断因此停止。593只在已有普通搜索按钮、同一原查询及工具栏5控件都一致时允许这一结构变化，完整目标身份、窗口、最终输入与时限门继续生效。
+The Web custody checks show the reviewed HOST failure behavior and strict unknown-result rejection. They do not measure Android remove-mode behavior or prove that an arbitrary website can complete. The source retains owned tokens and reports unknown cleanup until fresh same-scope evidence establishes absence; a retained resource is not called a successful close.
 
-已在 **实际593完整JAR** 上运行 **42个Java案例、127项检查**，并完成配对结果读取程序的 **24个Python案例**，全部通过。回放涵盖原22→23观察变化，以及控件、查询、窗口、任务、额外编辑器、覆盖区域、时限和重复最终输入的拒绝。运行时加载的是实际完整JAR；只编译测试harness，没有替换生产类。
+## Device acceptance is version-specific
 
-实际593手机任务随后接受了3次工具输入，模型查询文字正确，但新结果页未通过结果核验，完整业务未成功，模型与内外清理通过。这些结果保留为下一处真实页面问题，不回写主机检查或592失败。未重跑的历史资格保留原记录，本次检查不把它们改写为“全套重新通过”。
+605 installation/publication are complete. Three full business cases in two apps passed: explicit-app LFM3 Notes, Qwen Notes with local automatic routing, and explicit-app Qwen Calculator. Notes required save/leave/reopen; Calculator required real buttons and two matching complete AX results. Each includes resource cleanup. The 605 Shield read-only case also observed its welcome/privacy prerequisite, verified cleanup and restored ordinary buttons; normal home semantics were not verified and no agreement was accepted. FileManager later completed an independent read-only category-page observation, cleanup and button restoration; its home_semantics_verified/business_goal_verified flags remain false. Earlier admission refusals are preserved. Two HOME targets have initial observations; 18 original targets, 17 media candidates and 10 conditional candidates remain unverified beyond inventory. 605 Product still returns an App-reported data error after three accepted inputs; its root cause is unverified. Other business and Web acceptance remain pending. 600 has an actual Notes result, a running nonwarm cancellation, and an independent successful request afterward. Those three observations retain 600 labels. The 74 native members and cancellation classes are retained in 605; the absence of a 605 replay is an evidence limit, not an added upgrade gate. 596's failed Product task later recovered its owned resources; recovery did not change business failure to success.
 
-## 593手机业务与历史592
-
-<!-- ROOT-UPDATE: VALIDATION593-PHONE -->
-593已有 **1个案例、1个应用** 完整通过：Qwen在工作资料NotallyX完成新笔记的保存、离开、唯一标题重开和标题正文逐字核对，1轮模型决策、5个接受动作。原模型退出0、后台代理退出0/EOF、目标任务及最近任务记录缺席、外层控制窗口释放均已核对；其他任务未修改，物理屏输入与外部模型调用均为0。
-
-593商品业务实际未完成；初始页首两项流程中，设备管理截图后缺AX根节点，文件管理尚未发起目标读取便遭共享锁占用，两处后台控制窗口均正常释放、读取0项通过。计算器、单字段、专用通讯录和实际取消不从笔记案例外推。普通UI历史笔记卡另出现读取错误与查看按钮禁用；这是当前展示问题，不覆盖Notally内保存重开的独立成功。[本版摘要](STATUS.json)
-<!-- /ROOT-UPDATE: VALIDATION593-PHONE -->
-
-历史592的4个完整案例、2个应用仍属于592：Qwen笔记、Mini5笔记、Qwen计算器、自动选择目标的Qwen笔记。它们均有真实动作、独立结果与内外清理；历史592携程和小米商城未完成业务目标的记录也保留。[592原件摘要](PHONE-BUSINESS592-SUMMARY.json)
-
-当前源码在两个后台选项都关闭时于就绪显示与实际调度前拒绝开始。相应双开关实机交互仍需独立结果。原592冷启动取消记录没有实际送达Stop，`cancel_requested=false`；自然失败后的成功清理不算取消通过。独立593只读传输修复已完成主机资格及实际版本绑定；实际序列Start已接受，后续观察在取得共享操作锁前被拒绝，Stop未送达；原请求自然结束且模型与外层窗口清理通过，取消仍未验证，不修改APK、原8字段校验、RUNNING/2秒门、原时限或一次Stop限制。
-
-## 历史32请求比较
-
-589的ABBA顺序为Qwen正序、Mini5正序、Mini5反序、Qwen反序，每批8请求，共32请求、16个原worker。每个worker的冷暖两请求共享一次退出。
-
-两模型的格式均16/16合格，原GOLD字面匹配为12/16与14/16。共享输入没有完整声明航班枚举，这两个数字不能作为语义理解或生产业务成功率的排名。[原统计](BENCHMARK589-PAIRED32-SUMMARY.json) · [合同解释](BENCHMARK589-CONTRACT-INTERPRETATION.json)
-
-## 维护与数据状态
-
-手机45＋29＋8三批精确删除共82文件、36,318,814,449逻辑字节，最终保留Qwen。最后一批实际删除8份，另外2份由此前45文件批次删除，按跳过处理，不重复计数。Mini5业务成功发生在其29份实验权重退役之前；菜单项不表示当前文件存在。
-
-本方主机已完成删除累计6,086,404,779逻辑字节。69组、33,557叶的后续候选仍未执行，不计入累计量。逻辑字节、入场时分配量和文件系统净可用空间是不同指标；最近已执行HOST批次同期df差为负值，不据删除量宣称相同大小的空间净增加。[当前维护摘要](STATUS.json) · [此前592检查点](CLEANUP592-SUMMARY.json)
-
-## 测量范围
-
-原NPU配置、HTP回执与库映射提供实际软件后端证据。仍没有独立GPU/NPU硬件计数器、匹配GPU对照、持续功耗/温度或人工主屏并行帧率测量。
-
-普通入口可以在手机内发起任务，但停发HOST命令不等于USB物理断开。USB断线、锁屏和重启续跑仍未验收。准备中的锁拒绝、未创建窗口或0次原入口调用不计业务失败或成功；初始页、单字段、完整业务与取消分别统计。
-
-[应用覆盖](APP-COVERAGE.md) · [当前状态](STATUS.json) · [模型研究](MOBILE-MODEL-RESEARCH.md)
+No HOST fixture establishes valid private note bodies, personal account readiness, real orders, all-app operation, USB disconnection, lock-screen/reboot continuation, human main-screen parallel use, sustained thermals or independent NPU PMU utilization. Model output, accepted actions, independent goal proof, worker exit and owned-resource cleanup remain separate evidence layers. [Phone results](PHONE-RESULTS.md) · [Coverage](APP-COVERAGE.md)

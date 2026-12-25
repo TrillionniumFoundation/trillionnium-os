@@ -880,6 +880,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B,ModelProfile.QWEN4_Q3_V2,ModelProfile.SICO_GUI_2B,ModelProfile.SICO_GUI_2B,ModelProfile.GUI_OWL_2B_Q8,ModelProfile.GEMMA4_E2B_LITERT021,ModelProfile.GEMMA4_E2B_LITERT021_2K,ModelProfile.MINICPM5_MOE_15B_Q3_COMPACT};
         final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu","npu","npu","npu","npu","gpu","gpu","npu"};
         final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,true,false,false,false,false,false};
+        final boolean[] filesPresent=new boolean[profiles.length];
         java.util.Map<ModelProfile,LocalModelMenuAvailability.Result> modelFiles=new java.util.IdentityHashMap<>();
         for(int i=0;i<profiles.length;i++){
             LocalModelMenuAvailability.Result availability=modelFiles.get(profiles[i]);
@@ -887,40 +888,67 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 availability=LocalModelMenuAvailability.inspect(getFilesDir(),profiles[i]);
                 modelFiles.put(profiles[i],availability);
             }
+            filesPresent[i]=availability.filesPresent();
             labels[i]+="\n"+availability.label();
         }
-        int current=0;
+        int current=-1;
         try{LocalRuntimeConfig config=engine.configuration();
             for(int i=0;i<profiles.length;i++)if(config.profile==profiles[i]&&config.compute.equals(computes[i])
                     &&config.visualObservationOnly==observationOnly[i]){current=i;break;}}
         catch(Exception unavailable){/* The actual apply still rejects an unreadable prior configuration. */}
+        if(current>=0)labels[current]+="\n当前配置";
         final int[] selected={current};
-        new AlertDialog.Builder(this).setTitle("选择本地模型 · Gemma GPU 2048 / 4096 · GUI-Owl2B 4096 · 其余 8192 · 4 线程")
-                .setSingleChoiceItems(labels,current,(dialog,which)->{
-                    if(!controlUiCurrent())return;
-                    try{
-                        if(which<0||which>=profiles.length)throw new IllegalArgumentException("模型选项已变化");
-                        requireLocalModelFilesPresent(profiles[which]);selected[0]=which;
-                    }catch(Exception unavailable){
-                        android.widget.ListView choices=((AlertDialog)dialog).getListView();
-                        choices.clearChoices();choices.setItemChecked(selected[0],true);
-                        localModelSettingsState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));
-                    }
-                })
-                .setNegativeButton("取消",null).setPositiveButton("保存",(dialog,which)->{
-                    if(!controlUiCurrent())return;
-                    int choice=selected[0];
-                    try{
-                        if(choice<0||choice>=labels.length||profileCatalogueLoading||!app.canChangeLocalModelSettings(false))
-                            throw new IllegalStateException("设置范围或当前空闲状态已变化");
-                        requireLocalModelFilesPresent(profiles[choice]);
-                        if(profiles[choice].mini5Moe()&&!profiles[choice].runtimeAdmissionAvailable)
-                            throw new IllegalStateException("MiniCPM5 15B-A2.5B 本机推理验收尚未完成，配置未更改");
-                        if(profiles[choice].visual()&&!observationOnly[choice])modelSettings.startVisualTools(profiles[choice].id,computes[choice]);
-                        else modelSettings.start(profiles[choice].id,computes[choice],false);
-                        refresh();
-                    }catch(Exception error){localModelSettingsState.setText("未更改配置："+HeptaAccessibilityService.message(error));}
-                }).show();
+        showLocalModelChoices(labels,profiles,computes,observationOnly,filesPresent,current,selected,false);
+    }
+    /** Visible rows never replace the original profile/compute/mode index. */
+    private void showLocalModelChoices(String[] labels,ModelProfile[] profiles,String[] computes,
+            boolean[] observationOnly,boolean[] filesPresent,int current,int[] selected,boolean advanced){
+        LocalProbeApplication app=(LocalProbeApplication)getApplication();
+        if(!controlUiCurrent()||profileCatalogueLoading||!app.canChangeLocalModelSettings(false)){
+            localModelSettingsState.setText("请先等待任务、后台空间和模型队列完全空闲。");return;
+        }
+        if(labels.length!=profiles.length||computes.length!=profiles.length
+                ||observationOnly.length!=profiles.length||filesPresent.length!=profiles.length)
+            throw new IllegalStateException("模型菜单映射不完整");
+        final LocalModelMenuProjection menu=LocalModelMenuProjection.create(filesPresent,current,advanced);
+        final String[] visibleLabels=new String[menu.size()];
+        for(int row=0;row<visibleLabels.length;row++)visibleLabels[row]=labels[menu.sourceIndex(row)];
+        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(advanced?"选择本地模型 · 高级":"选择本地模型");
+        if(menu.size()==0)builder.setMessage("尚无完整导入的模型。可在高级选项中查看候选，并返回主页面导入完整文件。");
+        else builder.setSingleChoiceItems(visibleLabels,menu.visibleIndex(selected[0]),(dialog,which)->{
+            if(!controlUiCurrent())return;
+            try{
+                int choice=menu.sourceIndex(which);
+                requireLocalModelFilesPresent(profiles[choice]);selected[0]=choice;
+                ((AlertDialog)dialog).getButton(android.content.DialogInterface.BUTTON_POSITIVE).setEnabled(true);
+            }catch(Exception unavailable){
+                android.widget.ListView choices=((AlertDialog)dialog).getListView();
+                choices.clearChoices();int previous=menu.visibleIndex(selected[0]);
+                if(previous>=0)choices.setItemChecked(previous,true);
+                localModelSettingsState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));
+            }
+        });
+        if(menu.hiddenCount()>0)builder.setNeutralButton(advanced?"仅显示本机模型":"高级：未导入模型（"+menu.hiddenCount()+"）",(dialog,which)->{
+            if(!controlUiCurrent())return;
+            showLocalModelChoices(labels,profiles,computes,observationOnly,filesPresent,current,selected,!advanced);
+        });
+        builder.setNegativeButton("取消",null).setPositiveButton("保存",(dialog,which)->{
+            if(!controlUiCurrent())return;
+            int choice=selected[0];
+            try{
+                if(choice<0||choice>=profiles.length||menu.visibleIndex(choice)<0
+                        ||profileCatalogueLoading||!app.canChangeLocalModelSettings(false))
+                    throw new IllegalStateException("设置范围或当前空闲状态已变化");
+                requireLocalModelFilesPresent(profiles[choice]);
+                if(profiles[choice].mini5Moe()&&!profiles[choice].runtimeAdmissionAvailable)
+                    throw new IllegalStateException("MiniCPM5 15B-A2.5B 本机推理验收尚未完成，配置未更改");
+                if(profiles[choice].visual()&&!observationOnly[choice])modelSettings.startVisualTools(profiles[choice].id,computes[choice]);
+                else modelSettings.start(profiles[choice].id,computes[choice],false);
+                refresh();
+            }catch(Exception error){localModelSettingsState.setText("未更改配置："+HeptaAccessibilityService.message(error));}
+        });
+        AlertDialog dialog=builder.show();
+        dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setEnabled(menu.visibleIndex(selected[0])>=0);
     }
     private void restoreLocalModelFromOwnerButton(){
         if(recoveryOnlyMode)return;

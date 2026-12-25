@@ -1,0 +1,37 @@
+{
+  "complete_jar": {
+    "bytes": 7429294,
+    "sha256": "7b799c9907ab42aad097db500fdb110ce9cb82a2242d7926303a6ae8583a372e"
+  },
+  "fixtures": "Authored synthetic Platform data; IDs and UUIDs below are test constants, not Phone observations.",
+  "harnesses": {
+    "WebCustodyFaultHost.java": {
+      "bytes": 17713,
+      "sha256": "a4f8f464f97911bfe0be1fb5c7a1eb22c4b86ec382c598e79fb18a3a44554837"
+    },
+    "WebHelperOwnedTaskHost.java": {
+      "bytes": 14987,
+      "sha256": "70462f116015b5d1783fa95917274b3a2e7d34285aa5eca6e51dfcff937fe9db"
+    },
+    "WebJournalSelectionHost.java": {
+      "bytes": 4227,
+      "sha256": "b5c410d55d80542c742c6c61b6a91a50eafd474198fdb0fc692333f20d7d82e3"
+    }
+  },
+  "original_full_jar_groups": [
+    {
+      "cases": 35,
+      "checks": 118
+    },
+    {
+      "cases": 26,
+      "checks": 115
+    },
+    {
+      "cases": 10,
+      "checks": 11
+    }
+  ],
+  "phone_operations": 0,
+  "schema": "hepta.public605.web-host-inputs.v1"
+}

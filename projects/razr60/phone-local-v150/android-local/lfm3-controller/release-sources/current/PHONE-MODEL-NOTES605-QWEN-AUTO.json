@@ -1,0 +1,101 @@
+{
+  "accepted_tool_inputs": 5,
+  "app": "NotallyX",
+  "app_count": 1,
+  "automatic_cpu_fallback": false,
+  "case_count": 1,
+  "cleanup_proof_scope": "Task/resource report valid model exit0; broker exit0/EOF, owned target absence and outer release verified. Independent final App/native worker-exit files are not in this capture.",
+  "comparison_limit": "One automatic-selection case, warm second request. LFM3 used explicit target/new worker. Not a paired fair model ranking.",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "external_model_used": false,
+  "goal_verified": true,
+  "hardware_pmu_verified": false,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "numeric_literals_preserved": true,
+  "outer_release_verified": true,
+  "owner_names_app": false,
+  "physical_inputs": 0,
+  "private_owner_body_or_ids_disclosed": false,
+  "routing_metrics_absence_reason": "Routing raw proposal and selected wire are captured; its App/native request receipt is not in this capture.",
+  "routing_model_requests": 1,
+  "routing_reason_label_warning": "Free-text reason names Moto Notes, while selected wire and actual target identify NotallyX; that reason is not independent semantic-selection proof.",
+  "routing_request_metrics": null,
+  "saved_left_and_unique_exact_reopen_verified": true,
+  "schema": "hepta.public.actual605-qwen-auto-notes-metrics.v1",
+  "sdk_device": "HTP0",
+  "sdk_version": "v0.13.0",
+  "selection_source": "local_model_catalogue_proposal",
+  "system_memory_snapshots": {
+    "available_after_bytes": 4693975040,
+    "available_before_bytes": 4728934400,
+    "isolated_model_allocation": false,
+    "peak_measured": false,
+    "source": "kernel_memavailable",
+    "total_bytes": 15913943040
+  },
+  "task_cleanup_reported_complete": true,
+  "threads": 4,
+  "title_and_body_exact": true,
+  "version_code": 605,
+  "work_profile_user": 10,
+  "write_model_decisions": 1,
+  "write_request": {
+    "app_call_to_callback_ms": 2791,
+    "app_elapsed_ms": 2787,
+    "decode_time_us": 2479998,
+    "decode_tokens_per_second": 16.935497528627042,
+    "generated_tokens": 42,
+    "model_memory_already_reserved": true,
+    "native_request_elapsed_ms": 2778.168,
+    "phase_timing": {
+      "create": {
+        "clock_valid": false,
+        "elapsed_ms": null,
+        "ended": false,
+        "started": false
+      },
+      "deinit": {
+        "clock_valid": false,
+        "elapsed_ms": null,
+        "ended": false,
+        "started": false
+      },
+      "destroy": {
+        "clock_valid": false,
+        "elapsed_ms": null,
+        "ended": false,
+        "started": false
+      },
+      "generate": {
+        "clock_valid": true,
+        "elapsed_ms": 2760.224,
+        "ended": true,
+        "started": true
+      },
+      "hash": {
+        "clock_valid": false,
+        "elapsed_ms": null,
+        "ended": false,
+        "started": false
+      },
+      "template_tokenize": {
+        "clock_valid": true,
+        "elapsed_ms": 8.095,
+        "ended": true,
+        "started": true
+      },
+      "vocab": {
+        "clock_valid": false,
+        "elapsed_ms": null,
+        "ended": false,
+        "started": false
+      }
+    },
+    "prompt_time_us": 279808,
+    "prompt_tokens": 203,
+    "request_sequence": 2,
+    "ttft_us": 336317,
+    "worker_started_this_request": false
+  }
+}

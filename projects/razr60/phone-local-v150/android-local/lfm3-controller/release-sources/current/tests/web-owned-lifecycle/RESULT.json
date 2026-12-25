@@ -1,0 +1,53 @@
+{
+  "android_physical_migration_measured": false,
+  "commands": [
+    {
+      "exit_code": 0,
+      "name": "javac"
+    },
+    {
+      "exit_code": 0,
+      "name": "ownership"
+    },
+    {
+      "exit_code": 0,
+      "name": "custody"
+    },
+    {
+      "exit_code": 0,
+      "name": "selection"
+    }
+  ],
+  "compiled_app": {
+    "bytes": 7429294,
+    "sha256": "7b799c9907ab42aad097db500fdb110ce9cb82a2242d7926303a6ae8583a372e"
+  },
+  "fixtures": "authored Platform carriers and fault callbacks; no original Phone logs",
+  "groups": [
+    {
+      "cases": 35,
+      "checks": 118,
+      "group": "ownership",
+      "passed": true
+    },
+    {
+      "cases": 26,
+      "checks": 115,
+      "group": "custody",
+      "passed": true
+    },
+    {
+      "cases": 10,
+      "checks": 11,
+      "group": "selection",
+      "passed": true
+    }
+  ],
+  "harness_only": true,
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "production_recompiled": false,
+  "schema": "hepta.public605.web-host-replay.v1"
+}

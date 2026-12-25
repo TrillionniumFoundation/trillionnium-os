@@ -43,7 +43,7 @@ final class GeneralAppActionPolicy {
                 &&"ctrip.android.view:id/home_grid_flight_widget".equals(resource)
                 &&s.isEmpty()&&normalize(hint).isEmpty()
                 &&GeneralAppFlightResult.Spec.parse(owner).supported())return Verdict.ALLOW;
-        if(s.matches("(?:搜索|搜索文件|搜索文件和文件夹|查找|search|search files|search files and folders|search flights|查询|查询机票|机票|航班|火车票|酒店|单程|往返|出发|到达|日期|筛选|排序|下载|文档|图片|视频|音乐|最近|内部存储|内部存储空间|文件|文件夹|首页|发现|查看详情|下一页|上一页|展开|收起|添加笔记|新建笔记|创建笔记|新增笔记|新建|添加|create note|new note|add note|new|add|downloads|documents|pictures|videos|music|recent|internal storage|files|folders|home|details|next page|previous page|expand|collapse)"))return Verdict.ALLOW;
+        if(s.matches("(?:搜索|搜索「所有设备」文件|搜索文件|搜索文件和文件夹|查找|search|search files|search files and folders|search flights|查询|查询机票|机票|航班|火车票|酒店|单程|往返|出发|到达|日期|筛选|排序|下载|文档|图片|视频|音乐|最近|内部存储|内部存储空间|文件|文件夹|首页|发现|查看详情|下一页|上一页|展开|收起|添加笔记|新建笔记|创建笔记|新增笔记|新建|添加|create note|new note|add note|new|add|downloads|documents|pictures|videos|music|recent|internal storage|files|folders|home|details|next page|previous page|expand|collapse)"))return Verdict.ALLOW;
         if(s.matches("[0-9０-９.,，。＋+−\\-×*/÷=()%％√≤≥πe]{1,12}")||s.matches("(?:ac|ce|c|del|清除|退格)"))return Verdict.ALLOW;
         if(observedEntityRow&&label!=null&&label.length()>=2&&label.length()<=160&&owner!=null&&owner.contains(label))return Verdict.ALLOW;
         return Verdict.CONFIRM;
