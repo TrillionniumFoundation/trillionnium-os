@@ -103,7 +103,20 @@ final class ProfileCatalogueClient {
         Failure base=failed(explicit,uid,request,observed.getBoolean("process_wait_returned"),
                 observed.getBoolean("reader_alive"),null,code,process.captured(),cause);
         JSONObject evidence=base.evidence();mergeProcessEvidence(evidence,observed,process.captured());
-        return new Failure(base.getMessage(),cause,evidence,process);
+        return new Failure(failurePresentation(base.getMessage(),evidence),cause,evidence,process);
+    }
+    /** Display guidance only after the original output and root child exit are complete.
+     * Unknown transport, owner, schema or cleanup facts retain the original failure. */
+    static String failurePresentation(String fallback,JSONObject evidence){
+        if(evidence!=null&&"explicit".equals(evidence.opt("catalogue_kind"))
+                &&Boolean.TRUE.equals(evidence.opt("output_complete"))
+                &&Boolean.TRUE.equals(evidence.opt("original_error_identity_verified"))
+                &&Boolean.TRUE.equals(evidence.opt("catalogue_cleanup_known"))
+                &&Boolean.TRUE.equals(evidence.opt("root_app_process_exit_observed"))
+                &&Boolean.TRUE.equals(evidence.opt("terminal_code_matches_su_exit"))
+                &&org.trillionnium.hepta.background.ExplicitProfileCatalogueMain.PROFILE_NOT_READY.equals(evidence.opt("original_error_code")))
+            return "工作资料当前未运行、未解锁或已暂停。这次目录核验没有返回可执行目标。请在系统里启用并解锁工作资料，再返回 Hepta 重新读取应用或开始新任务。";
+        return fallback;
     }
     private static void mergeProcessEvidence(JSONObject evidence,JSONObject observed,byte[] captured){
         java.util.Iterator<String> names=observed.keys();
@@ -156,7 +169,8 @@ final class ProfileCatalogueClient {
                         ||result.getJSONArray("choices").length()!=0||!result.isNull("choice_wire")||!result.isNull("target_wire")
                         ||!org.trillionnium.hepta.background.ExplicitProfileTarget.CAPABILITY.equals(result.getString("capability"))
                         ||!Boolean.FALSE.equals(result.get("grants_action_authority"))
-                        ||!("EXPLICIT_CATALOGUE_DEADLINE".equals(code)||"EXPLICIT_CATALOGUE_UNAVAILABLE".equals(code)))return null;
+                        ||!("EXPLICIT_CATALOGUE_DEADLINE".equals(code)||"EXPLICIT_CATALOGUE_UNAVAILABLE".equals(code)
+                            ||org.trillionnium.hepta.background.ExplicitProfileCatalogueMain.PROFILE_NOT_READY.equals(code)))return null;
             }else if(!"hepta.profile-catalogue.v1".equals(result.getString("schema"))||result.getJSONArray("targets").length()!=0
                     ||!("PROFILE_CATALOGUE_DEADLINE".equals(code)||"PROFILE_CATALOGUE_UNAVAILABLE".equals(code)))return null;
             return code;

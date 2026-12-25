@@ -49,6 +49,63 @@ final class BackgroundSession {
     private static final String BROKER="org.trillionnium.hepta.background.BackgroundDisplayBroker";
     private static final int REQUEST_LIMIT=16384, RESPONSE_LIMIT=65536;
     private static final long TTL_MS=540000;
+    private volatile org.trillionnium.hepta.background.WebHelperWindowProof webHelperWindow;
+    private volatile PhoneObservation webHelperWindowObservation;
+    private volatile JSONObject webHelperCleanupEvidence;
+
+    boolean requiresWebHelperOwnership(){
+        return selection.allowedPackages.contains(org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE);
+    }
+    private int webHelperUid()throws Exception{
+        if(!requiresWebHelperOwnership()||profileTarget()!=null||publicOwnGroupScope!=null
+                ||selection.allowedPackages.size()!=1||!selection.initialPackage.equals(org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE))
+            throw new IOException("WEB_FIXED_USER0_SINGLE_HELPER_REQUIRED");
+        int uid=context.getPackageManager().getApplicationInfo(org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE,0).uid;
+        if(uid<10000||uid>=100000||uid==android.os.Process.myUid())throw new IOException("WEB_HELPER_UID_UNAVAILABLE");
+        return uid;
+    }
+    /** Worker-only, one send, within the original 1500-ms action freshness.
+     * Only this original BackgroundSession retains the decoded current AX pair. */
+    JSONObject readWebHelperWindow(PhoneObservation observation,int windowId,int actualTaskId,int expectedUid,
+            long originalDeadline,HeptaAccessibilityService.Cancellation cancellation)throws Exception{
+        if(android.os.Looper.myLooper()==android.os.Looper.getMainLooper())throw new IOException("WEB_WINDOW_WORKER_REQUIRED");
+        webHelperWindow=null;webHelperWindowObservation=null;requireActive();
+        if(displayId<=1||expectedUid!=webHelperUid())throw new IOException("WEB_WINDOW_HELPER_IDENTITY_CHANGED");
+        long began=SystemClock.elapsedRealtime(),end=Math.min(Math.min(originalDeadline,expiresElapsed),began+1500);
+        if(end<=began)throw new IOException("WEB_WINDOW_ORIGINAL_DEADLINE");
+        JSONObject request=request("web_window",org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE,end)
+                .put("window_id",windowId).put("task_id",actualTaskId);
+        BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+        RootRpcReply reply=exchangeTypedWithPeer(socketName,generation,request,(int)(end-began),
+                ()->retired||(cancellation!=null&&cancellation.isCancelled()),null);
+        long now=SystemClock.elapsedRealtime();
+        if(reply.peerUid!=0||now>=end)throw new IOException("WEB_WINDOW_ROOT_PEER_OR_DEADLINE");
+        org.trillionnium.hepta.background.WebHelperWindowProof proof=org.trillionnium.hepta.background.WebHelperWindowProof.read(
+                reply.response,generation,request.getString("request_id"),displayId,displayName,expiresElapsed,
+                windowId,actualTaskId,expectedUid,began,now);
+        accept(reply.response,true);requireActive();
+        synchronized(this){
+            if(retired||(cancellation!=null&&cancellation.isCancelled()))throw new IOException("WEB_WINDOW_RETIRED");
+            webHelperWindowObservation=observation;webHelperWindow=proof;
+        }
+        return proof.evidence();
+    }
+    synchronized void requireWebHelperWindow(PhoneObservation observation,int windowId,int actualTaskId){
+        if(!requiresWebHelperOwnership())return;
+        try{
+            requireActive();
+            org.trillionnium.hepta.background.WebHelperWindowProof proof=webHelperWindow;
+            if(proof==null||webHelperWindowObservation!=observation)throw new IOException("WEB_WINDOW_OBSERVATION_CHANGED");
+            proof.requireCurrent(generation,displayId,windowId,actualTaskId,SystemClock.elapsedRealtime());
+        }catch(Exception unavailable){throw new IllegalStateException("WEB_HELPER_OWNED_WINDOW_REQUIRED",unavailable);}
+    }
+    private void ensureWebHelperCleanup(JSONObject response)throws Exception{
+        if(!requiresWebHelperOwnership())return;
+        JSONObject proof=org.trillionnium.hepta.background.WebHelperWindowProof.cleanup(response,generation,displayId,webHelperUid());
+        if(!displayAbsent(context,displayId,displayName))throw new IOException("WEB_HELPER_DISPLAY_ABSENCE_REQUIRED");
+        webHelperCleanupEvidence=proof.put("display_absence_observed",true);
+    }
+
     /** No package is inferred from the model or from untrusted screen text. */
     static final class Selection implements BackgroundTaskTarget.SelectionBinding {
         final String initialPackage;
@@ -811,6 +868,14 @@ final class BackgroundSession {
                 throw new IOException("PUBLIC_SCOPE_RECONCILIATION_NOT_VERIFIED");
             retirePublicScope();
         }
+        if(requiresWebHelperOwnership()){
+            if("hepta.webhelper-retained-reconcile.v1".equals(proof.optString("schema"))){
+                JSONObject response=proof.getJSONObject("broker_response");
+                webHelperCleanupEvidence=org.trillionnium.hepta.background.WebHelperWindowProof.retainedCleanup(response,generation,
+                        response.getString("request_id"),displayId,webHelperUid(),proof.getLong("started_elapsed_ms"),proof.getLong("deadline_elapsed_ms"));
+                if(!displayAbsent(context,displayId,displayName))throw new IOException("WEB_HELPER_DISPLAY_ABSENCE_REQUIRED");
+            }else ensureWebHelperCleanup(proof.getJSONObject("broker_response"));
+        }
         retired=true;state="RELEASED";cleanupConfirmed=true;
     }
     synchronized JSONObject evidence(){
@@ -822,6 +887,7 @@ final class BackgroundSession {
                 .put("app_display_readback",appDisplayReadback==null?JSONObject.NULL:new JSONObject(appDisplayReadback.toString()))
                 .put("last_broker_response",lastResponse==null?JSONObject.NULL:new JSONObject(lastResponse.toString()));
             if(personalNotesCleanupEvidence!=null)value.put("personal_notes_cleanup",new JSONObject(personalNotesCleanupEvidence.toString()));
+            if(webHelperCleanupEvidence!=null)value.put("web_helper_cleanup",new JSONObject(webHelperCleanupEvidence.toString()));
             // BEGIN 195 PUBLICATION POLICY REFRESH
             String policyTrace=observationPublicationPolicyTrace;
             if(policyTrace!=null)value.put("observation_publication_policy_readback",new JSONObject(policyTrace));
@@ -841,11 +907,12 @@ final class BackgroundSession {
             .put("display_id",displayId).put("state",state).put("created_elapsed_ms",createdElapsed).put("expires_elapsed_ms",expiresElapsed)
             .put("boot_count",bootCount).put("selection",selection.json())
             // This durable pre-spawn ceiling covers every later permitted Xiaomi launch.
-            .put("owned_task_retirement_required",publicOwnGroupScope!=null||profileTarget()!=null||selection.allowedPackages.contains("com.xiaomi.shop"));
+            .put("owned_task_retirement_required",publicOwnGroupScope!=null||profileTarget()!=null||selection.allowedPackages.contains("com.xiaomi.shop")||requiresWebHelperOwnership());
         if(publicOwnGroupScope!=null)value.put("public_own_group_scope_wire",publicOwnGroupScope.wire())
                 .put("public_own_group_scope_sha256",publicOwnGroupScope.sha256).put("public_own_group_experimental",true)
                 .put("public_scope_serialization_grants_authority",false);
         if(requiresPersonalNotesRetirement())value.put("personal_notes_retirement_required",true);
+        if(requiresWebHelperOwnership())value.put("web_helper_task_retirement_required",true);
         if(profileTarget()!=null)value.put("profile_target_wire",profileTarget().wire()).put("profile_target_sha256",profileTarget().sha256)
                 .put("profile_isolation_required",true).put("profile_launch_attempted",profileLaunchAttempted);
         if(profileCleanupEvidence!=null)value.put("profile_cleanup",new JSONObject(profileCleanupEvidence.toString()));
@@ -1302,7 +1369,7 @@ final class BackgroundSession {
     private BrokerProtocol.DisplayPolicy readBrokerPolicy(JSONObject response,int id)throws Exception{
         if(response==null||id<=0||!Boolean.TRUE.equals(response.get("ok"))||!"ACTIVE".equals(response.getString("state"))
                 ||strictInt(response,"version")!=protocolVersion()||!isUuid(response.getString("request_id"))||!generation.equals(response.getString("generation"))
-                ||!java.util.Arrays.asList("create","state","launch","back","window","notes.create","web.search",
+                ||!java.util.Arrays.asList("create","state","launch","back","window","web_window","notes.create","web.search",
                     "prepare","prepare_state","permission_window","prepare_done").contains(response.getString("operation"))
                 ||strictLong(response,"expires_elapsed_ms")!=expiresElapsed
                 ||id!=strictInt(response,"display_id")||!displayName.equals(response.getString("display_name")))
@@ -1353,6 +1420,7 @@ final class BackgroundSession {
         }
         if(displayId>0&&id!=displayId)throw new IOException("后台屏幕标识发生变化");
         if("ACTIVE".equals(next)&&id<=0)throw new IOException("后台服务返回了主屏或无效屏幕");
+        if("ACTIVE".equals(next)&&requiresWebHelperOwnership()&&id<=1)throw new IOException("WEB_HELPER_PHYSICAL_DISPLAY_FORBIDDEN");
         JSONObject readback="ACTIVE".equals(next)?readAppDisplay(response,id):null;
         state=next;if(id>0)displayId=id;lastResponse=new JSONObject(response.toString());
         if(readback!=null)appDisplayReadback=readback;
@@ -1369,7 +1437,12 @@ final class BackgroundSession {
     private JSONObject exchangeForSession(JSONObject request,int timeout,HeptaAccessibilityService.Cancellation cancel)throws Exception{
         if(brokerOutput!=null&&profileTarget()!=null&&"back".equals(request.opt("op")))
             brokerOutput.recordProfileBackRequest(request,displayId,profileTarget().fullUid);
-        if(publicOwnGroupScope==null)return exchange(socketName,generation,request,timeout,cancel);
+        if(publicOwnGroupScope==null){
+            if(!requiresWebHelperOwnership())return exchange(socketName,generation,request,timeout,cancel);
+            RootRpcReply reply=exchangeWithPeer(socketName,generation,request,timeout,cancel);
+            if(reply.peerUid!=0)throw new IOException("WEB_HELPER_ROOT_SOCKET_REQUIRED");
+            return reply.response;
+        }
         final boolean closing="close".equals(request.getString("op"));
         final HeptaAccessibilityService.Cancellation original=cancel;
         HeptaAccessibilityService.Cancellation bound=new HeptaAccessibilityService.Cancellation(){public boolean isCancelled(){
@@ -1730,12 +1803,12 @@ final class BackgroundSession {
             }else if(!spawnAttempted){state="RELEASED";known=true;deleteJournal();}
             else if("RELEASED".equals(state)&&lastResponse!=null&&displayAbsent(context,displayId,displayName)){
                 // A failed launch can already return system-confirmed RELEASED and exit the broker.
-                ensureProfileCleanup(lastResponse);ensurePersonalNotesCleanup(lastResponse);known=true;deleteJournal();
+                ensureProfileCleanup(lastResponse);ensurePersonalNotesCleanup(lastResponse);ensureWebHelperCleanup(lastResponse);known=true;deleteJournal();
             }
             else{
                 JSONObject response=call("close",null,3500);accept(response,false);
                 known=response.getBoolean("ok")&&"RELEASED".equals(state)&&displayAbsent(context,displayId,displayName);
-                if(known){ensureProfileCleanup(response);ensurePersonalNotesCleanup(response);deleteJournal();}
+                if(known){ensureProfileCleanup(response);ensurePersonalNotesCleanup(response);ensureWebHelperCleanup(response);deleteJournal();}
                 else{
                     // The request has finished without release proof. Preserve the
                     // actual CLOSING reply in lastResponse; local retirement is UNKNOWN.
@@ -1747,7 +1820,7 @@ final class BackgroundSession {
         if(brokerProcess!=null){
             try{brokerExitObserved=brokerProcess.waitFor(700,TimeUnit.MILLISECONDS);if(brokerExitObserved)brokerExitCode=brokerProcess.exitValue();}
             catch(InterruptedException interrupted){Thread.currentThread().interrupt();}
-            if(!known&&!brokerExitObserved&&profileTarget()==null&&!requiresPersonalNotesRetirement())brokerProcess.destroy(); // Never counts as release evidence.
+            if(!known&&!brokerExitObserved&&profileTarget()==null&&!requiresPersonalNotesRetirement()&&!requiresWebHelperOwnership())brokerProcess.destroy(); // Never counts as release evidence.
         }
         if(brokerOutput!=null){
             try{if(brokerOutputThread!=null)brokerOutputThread.join(200);}
@@ -2366,6 +2439,7 @@ final class BackgroundSession {
             Os.remove(path.getPath());MobiMindPrivateFiles.syncDirectory(root.path);
             return new Cleanup(true,verifiedEvidence,null,null,null,receipt);
         }
+        if(journalRequiresWebHelper(old))return reconcileWebHelper(context,root,path,originalRead,old,prelaunchCheck);
         int recoveryVersion=publicScope==null?(target==null?BrokerProtocol.VERSION:BrokerProtocol.PROFILE_VERSION)
                 :(target==null?BrokerProtocol.PUBLIC_OWN_GROUP_VERSION:BrokerProtocol.PUBLIC_OWN_GROUP_PROFILE_VERSION);
         JSONObject closeRequest=new JSONObject().put("version",recoveryVersion)
@@ -2435,6 +2509,63 @@ final class BackgroundSession {
         return new Cleanup(known,evidence);
     }
     /** Old journals retain their old contract; new owned-task leases never infer recents absence. */
+
+    private static boolean journalRequiresWebHelper(JSONObject old)throws Exception{
+        if(!old.has("web_helper_task_retirement_required"))return false;
+        if(!Boolean.TRUE.equals(old.get("web_helper_task_retirement_required"))
+                ||!Boolean.TRUE.equals(old.get("owned_task_retirement_required"))
+                ||journalProfileTarget(old)!=null||journalPublicScope(old)!=null)
+            throw new IOException("WEB_RETIRED_JOURNAL_DOMAIN");
+        JSONObject selected=old.getJSONObject("selection");
+        JSONArray allowed=selected.getJSONArray("allowed_packages");
+        if(allowed.length()!=1||!org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE.equals(allowed.getString(0))
+                ||!org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE.equals(selected.getString("bootstrap_package")))
+            throw new IOException("WEB_RETIRED_JOURNAL_HELPER");
+        return true;
+    }
+    /** Ordinary recovery closes the held old broker; it never reconstructs task authority from the journal. */
+    private static Cleanup reconcileWebHelper(Context context,QualificationScopeConfig.FilesRoot root,File path,
+            MobiMindPrivateFiles.Read original,JSONObject old,ReconciliationCheck check)throws Exception{
+        String generation=old.getString("generation"),socket=old.getString("socket"),name=old.getString("display_name");
+        int display=old.getInt("display_id");
+        if(check==null||!journalRequiresWebHelper(old)||display<=1||!"CLEANUP_UNKNOWN".equals(old.getString("state"))
+                ||readBootCount(context)!=old.getInt("boot_count")||android.os.Process.myUid()!=old.getInt("app_uid"))
+            throw new IOException("WEB_RETAINED_RECOVERY_RESERVATION");
+        check.check();root.unchanged(context);original.unchangedPath();
+        int uid=context.getPackageManager().getApplicationInfo(org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE,0).uid;
+        if(uid<10000||uid>=100000||uid==android.os.Process.myUid())throw new IOException("WEB_RETAINED_HELPER_UID");
+        long began=SystemClock.elapsedRealtime();String requestId=UUID.randomUUID().toString();
+        JSONObject request=new JSONObject().put("version",BrokerProtocol.VERSION).put("request_id",requestId)
+                .put("generation",generation).put("deadline_elapsed_ms",began+3500).put("op","close");
+        File archive=new File(root.path,"web-retained-close-"+generation+"-"+requestId+".json");
+        JSONObject before=new JSONObject().put("schema","hepta.webhelper-retained-close-original.v1")
+                .put("original_journal_sha256",HeptaAccessibilityService.sha(original.bytes))
+                .put("original_journal",new JSONObject(new String(original.bytes,StandardCharsets.UTF_8)))
+                .put("request",request).put("business_admission_resumed",false);
+        MobiMindPrivateFiles.writeNew(archive,before.toString().getBytes(StandardCharsets.UTF_8));MobiMindPrivateFiles.syncDirectory(root.path);
+        check.check();original.unchangedPath();
+        JSONObject response=exchange(socket,generation,request,4000);
+        JSONObject proof=org.trillionnium.hepta.background.WebHelperWindowProof.retainedCleanup(
+                response,generation,requestId,display,uid,began,request.getLong("deadline_elapsed_ms"));
+        check.check();root.unchanged(context);original.unchangedPath();
+        boolean absent=displayAbsent(context,display,name);
+        if(!absent||readBootCount(context)!=old.getInt("boot_count")
+                ||!java.util.Arrays.equals(original.bytes,MobiMindPrivateFiles.read(path,16384,true).bytes))
+            throw new IOException("WEB_RETAINED_RECOVERY_COMMIT_CHANGED");
+        JSONObject evidence=new JSONObject().put("schema","hepta.webhelper-retained-reconcile.v1")
+                .put("generation",generation).put("cleanup_known",true).put("original_cleanup_state","CLEANUP_UNKNOWN")
+                .put("original_journal_sha256",HeptaAccessibilityService.sha(original.bytes))
+                .put("original_archive",archive.getName()).put("broker_response",response).put("web_helper_cleanup",proof)
+                .put("started_elapsed_ms",began).put("deadline_elapsed_ms",request.getLong("deadline_elapsed_ms"))
+                .put("display_absence_observed",true).put("automatic_resume",false);
+        File result=new File(root.path,"web-retained-close-"+generation+"-"+requestId+"-result.json");
+        MobiMindPrivateFiles.writeNew(result,evidence.toString().getBytes(StandardCharsets.UTF_8));MobiMindPrivateFiles.syncDirectory(root.path);
+        check.check();root.unchanged(context);original.unchangedPath();
+        if(!displayAbsent(context,display,name))throw new IOException("WEB_RETAINED_RECOVERY_DISPLAY_REAPPEARED");
+        Os.remove(path.getPath());MobiMindPrivateFiles.syncDirectory(root.path);
+        return new Cleanup(true,evidence);
+    }
+
     private static boolean ownedTaskRetirementRequired(JSONObject journal)throws Exception{
         if(journalProfileTarget(journal)!=null)return true;
         if(!journal.has("owned_task_retirement_required"))return false;

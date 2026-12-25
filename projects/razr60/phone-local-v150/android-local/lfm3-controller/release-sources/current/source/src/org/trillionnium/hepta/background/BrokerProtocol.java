@@ -430,7 +430,9 @@ public final class BrokerProtocol {
             if(preparation&&!profile)throw new Refusal("OPERATION_NOT_ALLOWED");
             boolean fixed=FixedIntentTools.isTool(op);
             if(profile)expected.add("target_sha256");
-            if(window){if(!profile)throw new Refusal("OPERATION_NOT_ALLOWED");expected.addAll(Arrays.asList("package","window_id","task_id"));}
+            boolean webWindow="web_window".equals(op);
+            if(webWindow&&version!=VERSION)throw new Refusal("WEB_WINDOW_LEGACY_SCOPE_REQUIRED");
+            if(window||webWindow){if(window&&!profile)throw new Refusal("OPERATION_NOT_ALLOWED");expected.addAll(Arrays.asList("package","window_id","task_id"));}
             if(profile&&fixed)throw new Refusal("PROFILE_FIXED_INTENT_NOT_ALLOWED");
             if ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||notesTarget) expected.add("package");
             if(fixed||notesCreate)expected.addAll(Arrays.asList("payload","attempt_id","target_uid"));
@@ -453,16 +455,17 @@ public final class BrokerProtocol {
             if(publicScope&&!ProfileIdentity.hash(scopeSha))throw new Refusal("PUBLIC_SCOPE_DIGEST_INVALID");
             if(profile&&!ProfileIdentity.hash(targetSha))throw new Refusal("PROFILE_TARGET_DIGEST_INVALID");
             int windowId=-1,taskId=-1;
-            if(window){long w=number(map,"window_id"),t=number(map,"task_id");
+            if(window||webWindow){long w=number(map,"window_id"),t=number(map,"task_id");
                 if(w<0||w>Integer.MAX_VALUE||t<=0||t>Integer.MAX_VALUE)throw new Refusal("PROFILE_WINDOW_REQUEST_INVALID");
                 windowId=(int)w;taskId=(int)t;
             }
             String id = string(map, "request_id"), gen = string(map, "generation");
             if (!uuid(id) || !uuid(gen)) throw new Refusal("INVALID_REQUEST_IDENTITY");
-            if (!fixed&&!notesTarget&&!notesCreate&&!preparation&&!policyRead&&!calendarProbe&&!calendarDate&&!Arrays.asList("create", "state", "launch", "back", "close", "window").contains(op))
+            if (!fixed&&!notesTarget&&!notesCreate&&!preparation&&!policyRead&&!calendarProbe&&!calendarDate&&!webWindow&&!Arrays.asList("create", "state", "launch", "back", "close", "window").contains(op))
                 throw new Refusal("OPERATION_NOT_ALLOWED");
-            String pkg = ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||window||notesTarget) ? string(map, "package") : null;
+            String pkg = ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||window||webWindow||notesTarget) ? string(map, "package") : null;
             if (pkg != null && !packageName(pkg)) throw new Refusal("INVALID_PACKAGE");
+            if(webWindow&&!WebHelperOwnedTask.PACKAGE.equals(pkg))throw new Refusal("WEB_WINDOW_HELPER_REQUIRED");
             if(calendarProbe&&!ProfileTarget.CTRIP.equals(pkg))throw new Refusal("CALENDAR_PROBE_PACKAGE_REQUIRED");
             if(calendarDate&&!ProfileTarget.CTRIP.equals(pkg))throw new Refusal("CALENDAR_DATE_PACKAGE_REQUIRED");
             CalendarDate calendar=calendarDate?new CalendarDate(map):null;
@@ -519,6 +522,10 @@ public final class BrokerProtocol {
                 if(config.publicOwnGroupScope==null||("profile_notes_create".equals(operation)&&targetUid!=config.profileTarget.fullUid))
                     throw new Refusal("PROFILE_NOTES_TARGET_UID_CHANGED");
             }
+            if("web_window".equals(operation)&&(config.profileTarget!=null||config.publicOwnGroupScope!=null
+                    ||config.generalAppLease||config.packages.size()!=1
+                    ||!config.packages.contains(WebHelperOwnedTask.PACKAGE)))
+                throw new Refusal("WEB_WINDOW_FIXED_SINGLE_HELPER_REQUIRED");
             if (packageName != null && !config.packages.contains(packageName))
                 throw new Refusal("PACKAGE_NOT_ALLOWED");
         }

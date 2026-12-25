@@ -229,7 +229,11 @@ final class WebFlightSession {
     }
     void attach(long deadline)throws Exception{
         need(!retired,"web task retired");long end=Math.min(deadline,SystemClock.elapsedRealtime()+10000);
-        client.connect(end);WebEvidenceReceipt response=client.attach(client.newAttach(end));
+        client.connect(end);
+        JSONObject ownedWindow=service.verifyWebHelperOwnedWindow(taskId,background,null,helper.uid,end,cancellation);
+        record("web-helper-before-attach-owned-window.json",ownedWindow);
+        service.requireWebHelperFinalWindow(taskId,background,null);
+        WebEvidenceReceipt response=client.attach(client.newAttach(end));
         record("web-helper-attached.json",response.callback());
     }
     PhoneObservation observe(PhoneObservation initial,Observer observer,long deadline)throws Exception{
@@ -687,6 +691,9 @@ final class WebFlightSession {
                 &&original.pageKey.equals(rechecked.pageKey)&&original.clickIds.equals(rechecked.clickIds)
                 &&original.editValues.equals(rechecked.editValues),"page target changed since model observation");
         rechecked.requireCurrent(action);
+        JSONObject ownedWindow=service.verifyWebHelperOwnedWindow(taskId,background,frame,helper.uid,deadline,cancellation);
+        record("web-helper-owned-window-"+run+".json",ownedWindow.put("model_run_id",run)
+                .put("source","actual_AX_pair_bracketed_around_authenticated_root_TaskInfo_read"));
         flightNativePermit=WebFlightNativeStability.prepare(rechecked,frame,action,run,currentCapture,fresh);
         if(flightNativePermit!=null)need(!flightNativeAttemptedRuns.contains(run)&&flightNativeAttemptedRuns.size()<64,
                 "booking invocation for this model run is already consumed or its bounded attempt budget is full");
@@ -697,6 +704,7 @@ final class WebFlightSession {
                     &&bridge.anchorDomPath.equals(rechecked.shopping.observedLinkAnchorPath(action)),
                     "fresh same-frame native product region changed");
             bridge.requireFrame(frame);
+            service.requireWebHelperFinalWindow(taskId,background,frame);
             WebEvidenceReceipt armed=client.armObservedLink(fresh,bridge.anchorDomPath,run,deadline);
             JSONObject actualArm=armed.arm();
             rechecked=rechecked.withObservedLinkArm(actualArm);

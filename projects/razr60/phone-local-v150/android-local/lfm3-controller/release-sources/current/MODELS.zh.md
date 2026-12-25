@@ -1,227 +1,95 @@
-# 手机本地模型：选择依据、实测结果与待完成项
+# 手机模型与 Snapdragon 8 Elite 方案
 
-> 交付说明。公开源码600的完整生产构建、原证书签名、HOST回归及原八步独立公开重建均已完成，公开JAR与生产JAR逐字一致。600已通过正常更新安装，原Qwen权重、运行配置、偏好、历史与归档均完成保留核验；同版实机验收待完成。默认选择仍为Qwen3.5-4B Q4_0／NPU／8192／4。592最终模型接受件与两阶段清理保留原版本，Notes593和Calculator592的业务及三份独立关闭原件现已全部闭合。本文保留589四批32请求的原评分：Qwen回调延迟和资产成本较低，严格金标仍低于Mini15。Stop单列，不作为已完成模型清理的条件。[STATUS.json](STATUS.json)
+## 选择结论
 
-> **版本与范围：** 589的32条正常请求在原版本真实完成，没有改记为596、597或600。592固定75路径计划中的74个候选模型文件已实际删除，Qwen的一个完整权重保留；后续导入与清单外资产须另按真实库存核对。592早前曾完整读到Sico两件共1,955,131,648字节，593历史只读盘点确认Sico及GUI-Owl各两件缺席，但未找到这四件的删除回执，不计入本轮清理成绩。六个外部staging来源因权限拒绝仍属未知，因此不能宣称手机所有目录只剩一种模型。[实测 M、O、P、R]
+当前推荐的文本默认候选是 **LFM3-1.7B QAD Q4_0，Hexagon NPU，8192 上下文，4 线程**；当前609最近一次身份读取仍为Qwen3.5-4B，后续普通界面配置和同版业务结果以STATUS.json为准。理由是它已在这台 razr 的 605 上完成真实备忘录业务及完整正常关闭，资产较小，且已接入 Hepta 的严格工具协议。这个结论限定于当前可用、可验证的方案，不代表所有手机任务的质量排名。
 
-## 最终为什么选择 Qwen
+视觉补充优先评估 **LFM3-VL-2B QAD Q4_0**。它只有约1.43 GB双资产，现有生产适配器可将图像绑定到点击工具。不过，当前已有文本模型业务不能替代 VL 图像推理的实测；输入文字、滚动和受保护窗口也仍有独立限制。
 
-**最终选择保留 Qwen3.5-4B Q4_0，配置为 NPU、8192 上下文、4 个 CPU 侧线程。** 四批对比已经完成：Qwen 的首请求与同实例第二请求回调中位数均较低，固定模型资产也较小，并已有笔记、计算器等生产业务适配和验收记录。这个选择同时承认 MiniCPM5 15B-A2.5B 的严格金标得分更高，没有把 Qwen 称为所有任务的最快或最准模型。[Qwen 官方模型卡][qwen35]
+更大 MoE 可以研究，但不作为尚未验收的默认路径。活跃参数决定单 token 运算量的一部分，总权重、量化格式、KV cache、专家缓存、UFS读取和系统内存共同决定手机是否稳定可用。
 
-固定 Qwen 文件为 `Qwen3.5-4B-Q4_0.gguf`，2,583,221,408 字节，SHA-256 为 `298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb`。[实测 A]
+## 本机硬件与真实边界
 
-选择默认模型要兼顾工具参数、真实业务读回、总等待时间、模型资产和工作进程退出。589 的原比较结果为：Qwen 严格语义 **12/16**，Mini15 为 **14/16**；两者格式与正常清理均为 **16/16**。Qwen 首请求／同实例第二请求回调中位数为 **13.1025／2.810 s**，Mini15 为 **19.4915／3.745 s**。最终取舍偏向 Qwen 的响应与存储成本，保留上述准确率差异。全部失分集中在同一归档票务案例的规范编码，具体限制见后文。[实测 D、F、H、I、J]
+实机记录为 XT2551-3、Android 16 / API 36、SM8750、Adreno 830 和 Hexagon v79。可见物理内存15,913,943,040字节，约14.82 GiB。已观测 HTP0/cDSP 路径，33/33层卸载，6个HVX线程、1个HMX上下文和8 MB VTCM。层数卸载或后端名称不能证明每个算子都由NPU执行。
 
-## 这台手机实际用了哪些计算单元
+VTCM是DSP局部高速存储，不是手机总RAM。当前SDK中DSP虚拟地址空间、单个映射大小和CPU/GPU共享内存也与RAM不同；约3.5 GB的相关地址空间限制不能通过“手机有16 GB RAM”消除。两个会话也不等于手机上有两个独立NPU。
 
-本机历史硬件与运行时记录对应 Snapdragon 8 Elite／SM8750、Adreno 830 和 Hexagon v79。Qualcomm 官方说明了 Oryon CPU、Adreno GPU、Hexagon NPU 的组成；MNN 项目文档也区分 QNN 与直接 Hexagon 后端。平台支持某个后端，与某次任务实际使用该后端，是两种证据。[Qualcomm 平台说明][soc] · [MNN NPU 文档][mnn]
+Qualcomm公开页面给出与上代相比的AI性能和每瓦性能提升，但没有足以将这套实际推理路径归结为一个可核算绝对TOPS的公开数据。因此选型依据当前后端、实际模型、内存、延迟和业务结果，而不编造Hexagon TOPS。
 
-已有 Qwen 原件记录 `HTP0`、`libggml-htp-v79.so`、cDSP 通道和 33/33 层卸载；589 首批的原请求回执也记录 `HTP0`。这比界面上选中“NPU”更具体，但**不能据此宣称所有算子都在 Hexagon 上执行**。哈希、分词、调度和 Android 工具控制仍涉及 CPU，`threads=4` 也是 CPU 侧配置。旧日志中的通用“offloaded … to GPU”文字要结合实际 HTP0 后端理解，不能单凭这个词改称 Adreno GPU 推理。[实测 A、D]
+来源：[Snapdragon 8 Elite](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform)。
 
-目前没有本机 PMU／硬件计数器、绝对 TOPS、推理能耗或长时间热稳定性的实测结论，也没有完成拔掉 USB 后的同等测试。厂商相对上一代的性能百分比、模型的 token/s，都不能换算成本机已测 TOPS。Gemma 的历史回执报告 GPU 后端，同样没有独立 GPU 计数器证明。[实测 A]
+## 候选与资产
 
-## 已跑过的模型与更大 MoE 的边界
-
-下表是固定资产的历史大小，GB 按十进制计算；不是运行内存峰值，也不是当前剩余存储空间。[实测 A、B]
-
-| 模型 | 固定资产大小 | 本机已有执行证据 | 目前能支持的结论 |
-| --- | ---: | --- | --- |
-| Qwen3.5-4B Q4_0 | 1 文件，2.583 GB | NPU／HTP0，8192／4；多版笔记、计算器；589 两批16请求已评分；592与593笔记业务及三份关闭原件已核 | 本次正式保留模型；589严格语义12/16 |
-| LFM3-1.7B QAD Q4_0 | 1 文件，1.050 GB | 547 版 NPU 中文笔记保存、离开、重开成功 | 真实速度优势值得保留，其他工具覆盖需分别看证据 |
-| Gemma4 E2B IT | 1 文件，2.482 GB | LiteRT-LM 0.21.0，SDK 报告 GPU，4096／4；多版笔记成功 | 已跑通 GPU 路线，SDK 速度口径需区分 |
-| MiniCPM5 15B-A2.5B compact | 29 文件，6.826 GB | Mobi 0.5.11／v79；558、582、588 有完整笔记成功；589 两批 16 请求已评分 | 真实可运行的较大 MoE；严格语义 14/16，回调延迟与资产更大 |
-| MiniCPM-V4.7 35B-A3B | 43 文件，17.769 GB | Mobi 0.5.10／v79；515 两次纯文本原生生成完成并退出 0 | 大模型确实生成过；所引笔记业务没有完整保存重开成功证明 |
-| Qwen4-35B-A3B compact-v2 研究包 | HOST 清单 43 文件，27.547 GB | 已有文件、适配和作者资料研究，没有本机生成验收 | 本机速度、工具质量与内存峰值仍无结论 |
-
-MiniCPM5 的 15B 是总参数，2.5B 是每次前向激活参数；MiniCPM-V4.7 的本项是 35B-A3B，**4.7 是版本号，并非 47B**。较小的激活参数不表示可以省略其他专家权重，也不保证端到端延迟一定更低。[MiniCPM5 官方卡][mini15] · [MiniCPM-V4.7 官方卡][mini47]
-
-Gemma E2B 在官方卡中属于 dense 模型，使用 effective 参数口径，并带有 Per-Layer Embeddings。本项目测试的是固定 LiteRT 包，不将它改称 MoE 或 GGUF Q4_0。[Gemma 官方卡][gemma]
-
-## 已有业务成功，以及速度应怎样比较
-
-588 的 Qwen 和 Mini15 都完成过一次真实笔记流程：模型给出提案，5 个受约束工具动作完成写入、保存、离开及重开读回；标题和正文核对通过，主屏与外屏输入为 0。Qwen 的 App session、native session、generation 三份关闭原件已经独立对齐：正常退出 0、SDK 清理返回成功、三次完整空进程检查且未发信号；Mini15 也有正常退出、generation 检查和内外层释放证明。这些是具体业务成功，不等于所有 App 或取消场景通过。[实测 B]
-
-589 的计算器原任务验证了 `731 × 29 = 21,199`：同一个工作进程内两次模型请求，8 个受约束按键，最终以 App 的可访问性结果核实；内层任务和外层控制空间均有原始释放证据。本文引用的该份事实表只核到模型退出摘要，完整 session-close／generation 原件不以摘要冒充独立验证。[实测 C]
-
-592的Qwen笔记也有独立的同版本验收：1次模型决策、5个受约束动作完成保存、返回列表、重开及标题正文读回，主屏与外屏输入为0。随后导出的App session、native session、generation三份原件已逐一联结：App持有的原Process观察到退出0，原生SDK的destroy／deinit均返回0，generation三次检查为空且未发TERM／KILL，内外层空间释放也有原始缺席证明。native进程内部自报“未观察自身退出”不替代App的真实wait结果。这是正常完成路径，不能据此扩展为Stop或其他App全部通过。[实测 N]
-
-历史速度有用，但要保留版本、输入长度和计时范围：
-
-| 历史样本 | 已记录数值 | 解释边界 |
+| 候选 | 固定资产规模与路径 | 当前证据及用途 |
 | --- | --- | --- |
-| 547 LFM3 中文笔记 | decode 42.457 token/s；资源建立至最终目标读回 15.803 s | 同版 Qwen 为 16.171 token/s、22.402 s；各一次、输出长度不同、缓存和温度未控制 |
-| 547 Gemma GPU 笔记 | SDK output 28.009 token/s；业务阶段 25.676 s | SDK output 不保证等同其他引擎的 decode；未记录可用的 TTFT |
-| 582 Mini15 笔记 | 准备 11.960 s；生成 TTFT 3.118 s；26 token 的 decode 1.744 s | 准备时间必须计入完整体验，不能只拿请求阶段与 Qwen 含加载的总时长比较 |
-| 515 MiniCPM-V4.7 纯文本请求 | 约 2,000–2,400 输入 token，TTFT 39.587–51.891 s；decode 8.280–8.811 token/s | 提示远长于短工具 JSON，预填充成本明显；不代表同短输入下的直接排名 |
+| LFM3-1.7B QAD Q4_0 | 1,049,615,680字节文本权重；HTP/NPU | 605备忘录一次模型决策、五项工具、保存重开与三份独立关闭记录通过 |
+| LFM3-VL-2B QAD Q4_0 | 语言1,049,615,648＋视觉投影378,996,032＝1,428,611,680字节 | 语言HTP0、视觉GPU OpenCL；源码接线与契约通过，真实图像推理和App任务待验收 |
+| Qwen3.5-4B Q4_0 | 已有NPU方案 | 历史计算器与备忘录完整成功；部分文件搜索和商品任务失败保留，不用旧成功替代新版本 |
+| Gemma 4 E2B GGUF视觉 | 3,349,516,256＋986,833,664＝4,336,349,920字节 | 语言HTP0＋视觉GPU；与LiteRT模型格式和接口分开 |
+| Gemma 4 E2B LiteRT | 已知候选2,481,831,936字节 | 历史GPU文本Notes成功；当前generate接口没有图像参数，不能宣称这条路径已完成多模态 |
+| Sico-GUI-2B | GUI专用候选 | 官方AndroidWorld结果是上游基准，不是本机全App结果；实际当前权重与工具接入另验 |
+| MiniCPM5 15B A2.5B | 历史29文件约6.826 GB | 历史16请求及Notes；仍需复核当前APK路径和存储收益 |
+| MiniCPM V4.7 35B A3B | 历史43文件约17.769 GB | 两次生成有结果，TTFT约51.891/39.587秒、8.280/8.811 tokens/s；未完成完整业务 |
+| Qwen4 35B A3B候选 | HOST历史43文件约27.547 GB | 没有据此宣称手机已完成生成或业务 |
 
-LFM3 的约 42 token/s 是本机原始回执的真实成绩，应保留其优势。Liquid 官方的端侧定位、Qualcomm 的模型条目提供背景，不能替代本机版本和任务证据。[实测 A] · [Liquid LFM3][lfm] · [Qualcomm 模型页][lfm-qcom]
+### 文本默认与视觉入口
 
-## 为什么大于 RAM 的 MoE 资产仍可能运行
+两份VL资产已在AI MAX完整校验，手机实际导入和图像业务要独立验收。VL当前只能用于有真实当前截图的一般视觉App路径，不能直接替代所有文本任务：`VlmInferenceAdapter.generate()`不接收纯文本调用；`generateObserved()`要求当前图像；类型化Notes与Calculator绑定也不接受视觉profile。视觉模式下自动选App还要求指令唯一指明目标，或手动选定应用。
 
-这里要区分三种容量：
+因此继续保留文本LFM3作为日常默认；视觉模型通过明确选择进入单项视觉任务。只有模型初始化成功，不能作为将VL设为全局默认的依据。
 
-- **模型文件大小**：包括未被当前 token 激活的专家，用于存储和加载；Mini15 的固定资产为 6,825,993,673 字节，MiniCPM-V4.7 为 17,769,032,040 字节。
-- **运行时内存**：包含当时映射的权重、KV cache、工作缓冲、App、驱动及系统其他进程；某个 CPU 子进程的 PSS 不能代表整套模型峰值。
-- **VTCM 与 DSP 虚拟地址窗口**：VTCM 是片上工作存储；文档所述约 3.5 GB／Hexagon session 是 32 位虚拟地址映射窗口，两者不是一个容量。[Hexagon 后端文档][hexagon]
+源码：[VlmInferenceAdapter](source/src/org/trillionnium/hepta/local/VlmInferenceAdapter.java)、[RuntimeInferenceAdapter](source/src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java)。
 
-动态映射、取消映射和多个虚拟会话，可以使运行时处理大于单个地址窗口的资产。两个 HTP 会话不代表手机装了两块物理 NPU。MiniCPM-V4.7 的历史资产约 16.55 GiB，大于本机历史内核报告的约 14.82 GiB 整机 RAM，却完成过原生生成；这说明不必让全部文件同时常驻内存，不保证任何缓存、上下文或温度下都能流畅运行。[实测 A]
+LFM3-VL语言SHA256为 `621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6`，视觉投影SHA256为 `1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e`。它们与文本LFM3权重不同，不能互换。
 
-因此，历史 Mini15 约 209 MB 的子进程 PSS 最大样本，不能写成“15B 模型只占 209 MB”；系统可用内存变化也不能直接当模型内存峰值。589 四批原传输中，Mini15 子进程最大 PSS 的各请求采样为 91,549,696–229,707,776 字节；Qwen 的 16 条请求没有同口径 PSS，原评分器保留缺测。它们都不能用于整套模型 RAM 峰值排名。[实测 A、J]
+来源：[LFM3-1.7B模型卡](https://huggingface.co/LiquidAI/LFM3-1.7B)、[Sico-GUI-2B模型卡](https://huggingface.co/microsoft/Sico-GUI-2B)。具体本机版本、原任务和关闭结果见 [STATUS.json](STATUS.json)。
 
-更多专家意味着更大资产与潜在的文件映射、页缓存和读入开销。它是否换来更好的工具准确率，需要本机相同输入的结果；参数规模本身不给出答案。
+## 为什么工具质量比单独生成速度更重要
 
-## Qwen4 和 Robin 项目的证据范围
+Hepta的LFM工具协议将当前任务、owner、观察、generation和prompt绑定到严格动作格式及封闭语法。模型的输出必须经过工具与当前窗口检查，再由后台服务执行。图像点击还要绑定图片哈希、原像素坐标和触摸接收者。不能将模型生成了JSON或看似合理的坐标视为动作正确。
 
-[Qwen4 官方模型卡][qwen4]和作者项目提供了更大 MoE 在端侧部署的路线。本项目对 Qwen4 的现有记录仍限于 HOST 文件与适配研究，没有本机生成、业务准确率或资源峰值验收。
+605的备忘录成功包含一次模型决策和五项类型化动作，不是五轮独立规划，也不等于任意应用探索能力。当前文本路径会拒绝缺乏grounding的空节点点击。608起修复了视觉模型误走文本节点过滤的问题，但仍保留视觉观察与输入归属检查。
 
-[afsozer 的 Hexagon 项目][afsozer]、[Robin 的 HVX/cDSP 项目][robin]属于作者自己的实现和设备报告。Robin 的 UFS 专家流式方案、约 2.86 GiB DMA-BUF 口径，既不是本机测量，也不等于全系统内存峰值；其 token/s 不纳入本机模型排名。这些材料可以解释可行的工程方向，不能替代本机验证。[实测 A]
+工具修复还解决已完成的推理输出在解析异常后被误判为未完成并取消worker的问题。完成返回应进入正常会话收尾；动作解析失败仍是原业务失败，不能改成成功。
 
-## 589 的完整 32 请求比较
+## 已有速度与质量数据怎样解释
 
-冻结方案按 **Qwen 正序 → Mini15 正序 → Mini15 逆序 → Qwen 逆序** 执行。四批各 8 条请求，来自笔记、票务、商品搜索和只读提取四个固定归档案例。每例新建一个工作进程，先执行第一条请求，再在同一个模型实例中执行第二条相同请求；共 16 个模型实例、32 条请求。四批原件均完成联结，随后使用同一 corpus、gold、接口合同和原评分器各评分一次，并运行一次原比较阶段。[实测 D、F、H、I、J]
+589版32请求ABBA比较中，Qwen严格12/16、Mini15严格14/16；非航班子集各12/12，格式及正常关闭各16/16。Qwen第一回调约13.1025秒、warm约2.810秒，Mini约19.4915秒、3.745秒。它是四类样例重复测试，温度、cache与RAM状态没有充分控制，不是32个独立App，更不是对所有应用的总体准确率。
 
-这些请求只评价归档输入上的工具选择、参数和原生运行，不把生成结果派发给业务 App。因此，它们补充了中文工具提案、同实例第二请求、加载与生成耗时、正常退出的证据；不直接证明商品详情读取、机票结果、登录处理或笔记实际保存成功。32 条是四个案例在两模型、冷暖及前后顺序下的重复观测，不是 32 个不同业务案例。
+历史单项Notes：LFM3约42.457 tokens/s和15.803秒业务，Qwen约16.171 tokens/s和22.402秒；LiteRT GPU文本Notes约28.009 SDK tokens/s和25.676秒业务。不同版本、样例、计时范围和缓存状态下的数字不能直接拼成统一性能榜。
 
-| 批次 | 模型与案例顺序 | 格式正确 | 原 gold 精确语义通过 | 正常清理验证 |
-| --- | --- | ---: | ---: | ---: |
-| 1 | Qwen 正序 | 8/8 | 6/8 | 8/8 |
-| 2 | Mini15 正序 | 8/8 | 7/8 | 8/8 |
-| 3 | Mini15 逆序 | 8/8 | 7/8 | 8/8 |
-| 4 | Qwen 逆序 | 8/8 | 6/8 | 8/8 |
-| **Qwen 合计** | 16 条请求 | **16/16** | **12/16（75%）** | **16/16** |
-| **Mini15 合计** | 16 条请求 | **16/16** | **14/16（87.5%）** | **16/16** |
+最终选择应比较任务成功率、正确工具率、TTFT、完整任务时间、PSS/DMA占用、温升、后台持续性和退出可靠性。当前优先选择已有完整业务与关闭证据的轻量模型，再增加视觉覆盖。
 
-### 得分差异集中在哪里
+## Hexagon后端与数值正确性
 
-两个模型的笔记、商品搜索和只读提取均为 **12/12**。票务案例中，Qwen 四次原输出逐字相同：城市、日期、人数与 gold 相等，但行程和舱位使用中文“单程／经济舱”，原 gold 要求 `one_way／economy`。Mini15 两次冷请求均通过；两次暖请求仅将行程写成 `single`，原 gold 为 `one_way`，其他字段相等，前后两批的对应输出也逐字相同。[实测 E、G、K、L]
+当前固定GenieX为v0.13.0提交 `4049bea75d67e4e4c5b376baba7da3c4f5990c53`；相关llama固定提交 `56354d960f6da37d0de1d52f3cc5254b24298423`。ABI未显式设置batch时，上游初始化路径存在2048/1024默认值及NPU预热回退512/256/128。成功初始化和回退不是数值正确性证明。
 
-固定提示将这两个字段声明为 string，没有明示上述英文枚举值，grammar 也未限制其枚举；该案例的 `archived_ax` 为 null。**原严格得分保持不变，同时把这一评分口径限制写清楚。** 它说明生成参数不满足精确规范值，不能据此断言模型误解城市、日期或当时界面，更不能把它等同于真实携程查询失败。本文不改 gold、提示或生产实现，不增加宽松分数。
+上游issue24201曾报告Snapdragon 8 Elite v79、旧版本Qwen4/9B在部分batch设置下的问题。该issue关闭或相关会话发现修复合入，均不能单独证明当前所有batch数值正确。需要固定同一权重，在CPU参考与HTP上比较超过32 token的prefill、有限值、输出或logits、工具决策，以及实际采用的batch。单token的all_positions比较不足以覆盖该风险。
 
-### 等待时间与首 token
+来源：[GenieX固定params.cpp](https://github.com/qualcomm/GenieX/blob/4049bea75d67e4e4c5b376baba7da3c4f5990c53/sdk/plugins/llama_cpp/src/params.cpp)、[llama.cpp issue24201](https://github.com/ggml-org/llama.cpp/issues/24201)、[PR27785](https://github.com/ggml-org/llama.cpp/pull/27785)。
 
-下表直接来自四批原比较。每行 8 条请求；“App 回调耗时”是原引擎请求调用至返回的墙钟时间，冷请求包含模型准备；原生 TTFT 是生成阶段首 token 时钟，不能替代从界面 Start 开始的总等待时间。[实测 J]
+## 更大MoE：可行方向与当前限制
 
-| 模型与条件 | App 回调中位数 | App 回调范围 | 原生 TTFT 中位数 |
-| --- | ---: | ---: | ---: |
-| Qwen 冷请求 | **13.1025 s** | 10.513–15.049 s | 0.4270 s |
-| Qwen 暖请求 | **2.810 s** | 1.216–3.878 s | 0.4280 s |
-| Mini15 冷请求 | **19.4915 s** | 17.719–27.940 s | 3.8570 s |
-| Mini15 暖请求 | **3.745 s** | 2.399–11.441 s | 1.9995 s |
+Mobiinfer-Android v0.4.9采用专家缓存、分层装载、CPU/Hexagon协作和可选推测解码等路线，值得作为独立候选评估。固定提交为 `e5ecac58707e3ba709070632a5fe7495dff0f381`。
 
-Qwen 冷请求另有哈希中位数 3.5386 s、模型创建中位数 6.2303 s。Mini15 没有同样分列的 hash／create 时钟，缺测不填零。票务与只读等输入长度不同，原生预填充耗时随之变化；两个模型 tokenizer 也不同，token/s 不作无条件横向排名。
+其Qwen4 Q2＋DFlash2的34.1 tokens/s数据来自 **Snapdragon 8 Elite Gen 5 v81**，不能写成这台第一代8 Elite v79的速度。作者列出的v79 Mini4.7/Qwen3VL数据也仍是上游设备测量。
 
-这里的“冷”只指新工作进程和首次模型加载，**没有清空系统文件页缓存，也未证明相同温度或相同整机后台负载**。ABBA 顺序减少了一部分简单的前后顺序偏差，却不能替代温控、功耗、PMU 或多轮统计。原比较没有给出全模型内存峰值，也未测拔掉 USB 后的持续性能。
+| 候选包 | 上游完整大小 |
+| --- | ---: |
+| Qwen4 Q2 | 24,791,840,811字节 |
+| Qwen4 Q3 Compact | 28,318,754,061字节 |
+| Mini4.7 Q2文本 | 12,085,731,803字节 |
+| Mini4.7 Q3视觉 | 19,315,173,512字节 |
+| Qwen3.5 MoE Q2 | 15,056,594,884字节 |
 
-### 选型结论与仍待完成的验收
+较低bit降低存储和带宽，但也可能损害路由与工具质量。卸载专家能降低常驻内存，但miss会增加UFS读取和尾延迟，且OS、目标App、KV、图像编码及DMA内存同时占用资源。配置文件中的6.6/7.5/9.7 GiB估算不能当作本机PSS/DMA实测。
 
-本次最终保留选择为 **Qwen3.5-4B Q4_0／NPU／8192／4**。它的严格金标分数较低，但本轮两种回调中位数均更低，资产为 2.583 GB，已有生产业务适配可继续使用；Mini15 的 14/16、更大模型能力与真实笔记成功均保留在事实记录中。Mini15 的 6.826 GB 是资产大小，本文没有声称 Qwen 的整套运行内存一定更小。
+当前候选还需处理native加载超时后的实际工作线程退出、与Hepta严格工具协议的兼容、正常CLOSE、崩溃恢复和后台主屏资源争用。Mobiinfer Android相关许可证要求商业使用另行书面授权；不能只看仓库某一个宽松许可文件，就将整套Android实现当作可直接商业集成。现阶段不将其未经验证地替换手机默认方案。
 
-上述32条全部是正常完成请求。**独立用户Stop／取消不是ABBA的第33条，也不进入原正常评分或比较。** 592的最终模型接受件已正式采用，两阶段清理也各自完成了真实锁内准入、完整文件校验和删除后核验。[实测 M、O、P]
+来源：[v0.4.9](https://github.com/IPADS-SAI/Mobiinfer-Android/releases/tag/v0.4.9)、[固定README](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/README_EN.md)、[Android许可](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/Android-App/LICENSE)、[Hexagon说明](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/e5ecac58707e3ba709070632a5fe7495dff0f381/Android-App/HEXAGON_RUNTIME.md)。
 
-592的一次独立Stop已由原界面送达：先前工作进程正常退出0；被取消的第二个工作进程已接收首个请求、尚未完成，App持有的原Process观察到退出143，native记录信号15。两个generation均有三次空检查，并补读确认相应进程与generation不再出现，外层控制空间也已释放。这证明该次取消的进程退出与限定范围清理。原分类仍是`cancelled_exit_143_sdk_cleanup_unverified`：虽然native报告SDK清理返回码0，完整会话关闭绑定未通过，不能宣称正常SDK关闭已验收。也没有把初始化、prefill、decode具体子阶段分清，未覆盖同一工作进程的第二次暖请求取消或SIGKILL硬件实测。原正常收集器因未开始的下一轮文件缺席返回41，保留该失败，没有修改正常消费者或给取消打新分。[实测 S]
+## 背景操作限制属于系统和应用问题
 
-## 本轮资产清理与模型菜单
+模型变大不能解决Android任务复用、工作资料未登录、受保护窗口、动态观察过期或共享任务协调器冲突。模型推理可完全在机内，App联网和支付授权仍由应用业务决定。
 
-两阶段使用同一份已采用的最终模型接受件。第二阶段先核第一阶段原 INPUTS、RESULT 与 once 回执，再真实盘点45个旧文件已缺席、30个保留文件仍完整，随后执行精确的 Mini15 29文件删除；没有把29个文件塞入原45删除规则，也没有重跑45阶段。[实测 M、O、P]
-
-| 实际阶段 | 已删除文件数 | 文件逻辑长度 | 核验后保留 |
-| --- | ---: | ---: | --- |
-| 第一阶段：Gemma、LFM3、MiniCPM-V4.7 固定候选 | 45 | 21,300,479,656 B | Qwen 1文件＋Mini15 29文件 |
-| 第二阶段：MiniCPM5 15B compact 固定资产 | 29 | 6,825,993,673 B | Qwen 1文件 |
-| **合计** | **74** | **28,126,473,329 B，约28.126 GB** | **Qwen权重2,583,221,408 B** |
-
-这些数字是实际删除文件的逻辑长度，不是整机 `df` 净增量，也不是运行内存回收量。原 Qwen 权重的 SHA 与 stat、运行配置、偏好均保持，未递归删除目录，APK、native 运行时、源码、任务原件和用户数据均不属于本次删集。执行时重新检查了安装身份、十域状态以及文件描述符／映射占用；该时点的核验不表示其他任务以后不会打开文件。
-
-592和593的模型选择菜单保留完整的候选目录。已删除的整套模型会显示“尚未导入本机”；选择和保存时都会检查所需文件，缺失或不完整的模型不能切换成功。菜单的这一步仅检查文件类型、长度与路径，保存流程另做完整验证。因此，“固定清单只保留 Qwen 资产”不等于“菜单只剩一个条目”；Qwen 的 NPU／GPU 条目本身也复用同一个权重文件。[实测 Q]
-
-600保留598新增的菜单投影：默认优先显示当前配置行，再显示本机文件存在的其它候选，未导入候选放在高级列表。当前配置行不会因为文件缺失而被隐藏；可见不等于完整校验通过，选择、保存和运行仍使用原模型身份与准入。Qwen的不同计算后端仍是不同原索引，同一权重可支持多个条目。该改动只整理显示顺序，不自动下载、导入、删除或切换模型；600完整JAR的88场景／12,504检查属于HOST验证，不是新的模型性能样本。[当前源码与验证](SOURCE-PROVENANCE.json) · [STATUS.json](STATUS.json)
-
-固定75件由MiniCPM-V4.7的43件、Mini15的29件以及Qwen、Gemma4 LiteRT、LFM3各1件组成，沿用历史完整哈希库存的封闭路径集合。它没有覆盖Sico和外部导入来源。[实测 O、P、R]
-
-**Sico-GUI-2B是待验证的通用GUI候选，593历史盘点时其两件内部资产已缺席。** 已保存的592只读原件核实了主模型1,286,904,448字节、F16视觉投影器668,227,200字节及两者完整SHA；当时原文件描述符与路径身份前后相同。该历史读取不代表文件持续存在。现有原UI模板使用`sico2_tools`、NPU、8192上下文、4线程、`visual_mode=tools`，4.5GiB是准入余量，不能写成实测内存峰值。HOST准备通过仍不等于在本机完成了视觉推理或GUI业务；Qwen的最终保留决定也没有把这一实验候选的效果提前判定。[实测 R]
-
-Sico上游模型卡把它定位为GUI专用模型；上游AndroidWorld等成绩属于作者的评测，不能移作这台手机的结果。[Sico官方模型卡][sico2] 当前程序的staging来源是App外部目录下的`imports`，支持六个固定文件入口；导入会复制并校验，原来源文件不会因此自动消失。实际staging存在、大小、引用和是否为不用的副本仍待独立原件核对。它与内部由pending记录管理的`.partial`导入临时文件也不是同一范围。最新593盘点没有执行删除；不扩展本轮45／29删除集合。[实测 R]
-
-## 交付时仍需保留的边界
-
-Qwen 是本次已经确定的最终保留模型，依据是完整 32 请求结果与既有生产业务证据的取舍；不是通用最优或全部 App 成功声明。Mini15 的较高严格得分、历史 LFM3 的速度优势、Gemma 的 GPU 成功和较大 MoE 的真实生成都会保留，不因最终选型而抹掉。
-
-本文不把HOST合同测试当作手机业务完成，不把一次正常关闭或一次取消退出当作所有取消阶段通过，也不把笔记和计算器成功延伸成所有App、购物详情或完整票务查询已经验收。
-
-携程已有更新到592的实际边界：本次查询被接受，进入登录页后，唯一一次“返回”也被接受，原查询没有重放；返回后页面是查询表单，没有取得当前航班结果，任务以`FLIGHT_LOGIN_RETURN_NO_CURRENT_GUEST_RESULTS`结束，业务目标仍为false。内外层清理与原释放已有证据，但没有验证航班列表或票价，也没有穷尽所有游客路径，不能把原因直接归为网络故障。588“未尝试游客返回”的旧事实仍属于当时记录，不再代表本次592的执行进度。[实测 B、T]
-
-## 600源码与逐版本验收更新
-
-600以完整598为父，保留597文件搜索标签和598本机模型菜单，新增受保护历史运行时比较的窄LF段落边界修复。完整600 JAR已通过19案／66检查、88场景／12,504检查、9案／80检查及synthetic证据补充22案／59检查；各组分别记账，不是手机业务或旧任务清理成功。597生产、签名及公开重建原件作为历史保留；当前600已签名并通过正常更新安装，实际版本与APK读回及保留核验均通过。旧小米任务现已通过原App精确恢复、独立缺席检查和恢复页外层释放闭合，原业务失败和旧history latch保留；600同版实机验收尚待完成。595小米商城两次尝试均未创建自有后台空间：第一次遇到已有控制会话，第二次在596更新期间未取得操作锁，没有Start、模型或业务输入；不把这些准入拒绝当作模型失败或商品通过。[构建结果](PUBLIC-BUILD-RESULT600.json) · [状态](STATUS.json)
-
-历史593商品搜索修复的原HOST测试为42个Java用例、127项检查、24个读取辅助用例通过。新实机任务的打开搜索、输入、普通搜索三个动作均被接受，完整94节点结果页已出现商品标题和展示价格；旧结果识别代码仍期待另一种页面布局，因此返回 `complete_unique_current_search_card_required`，最终以 `PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_DEADLINE_CAPTURE_RESERVE` 结束，详情未进入，业务仍未通过。原owner已释放外层虚拟屏。
-
-592独立计算器实际通过：两次本地模型请求、8个工具动作，在App中读到 `21,199`，内外层空间已释放。其后以593身份独立补读该历史任务的App和native session原件，核对退出0、两次请求完成、SDK destroy及deinit返回0；generation第三件也已独立读回：三次完整空检查、remaining／unknown／escaped计数均为0，未发TERM或KILL；不改变该任务实际版本。
-
-593首次笔记Start曾因App保存预算与请求不一致而拒绝，原失败保留。之后同版笔记的1次Qwen决策、5个工具动作已完成保存、列表和重开精确读回；App/native/generation三份最终原件现已完整联结，退出0、SDK清理0、三次空检查、TERM／KILL均0，内外层释放闭合。原件后来在595只读取得，不是595、597或600新业务。[Notes593完整事实](evidence/Notes593-verified-close.md)
-
-593历史资产盘点完成24条只读命令，身份前后相同。Sico两件、GUI-Owl两件及两项LFM内部固定路径均缺席；pending前后缺席；六个外部staging来源权限拒绝、仍为未知。未输入、导入、删除或执行模型。先前菜单未导入与当前资产缺席吻合，具体清理归属另查原件。
-
-HOST四个已执行清理批次累计删除25,203个文件、2,717,909,062逻辑字节，并移除52个已核空目录。第三批六组为7,423文件／217,448,928字节，第四批十一组为7,399文件／573,550,369字节；第四批221个保留文件的最终核验通过；未执行候选和早已缺席文件不计入。上述逻辑长度不等于共享文件系统的df净空闲增量。[STATUS.json](STATUS.json)
-
-### 本机证据定位
-
-以下摘要用于核对版本和数字，不包含账号、私人界面、设备标识或 benchmark 的私有原始输入：
-
-- **实测 A：** [MODEL-EVIDENCE.public.json](MODEL-EVIDENCE.public.json)汇总已保留的历史模型、资产与手机原件；各样本继续使用其实际版本和原始摘要值。
-- **实测 B：** 588 历史公开 `PHONE588-NOTES-FACTS.json`（`fa7fbc124d85da7cbf8faf1bfab82a037612dca147b656ef5f0fa1696d6f0842`）及 `PHONE588-ACCEPTANCE-FACTS.json`（`f08ee6103b44da358571947840e4b6bbc177bf4627561bada860d47ce66573a5`）。
-- **实测 C：** 589 计算器原件核对 `FACTS.json`，SHA-256：`b52228965bdcb399a0d7b1e73cf8fd5aca2a550f27b3f6e62184a94db1d4c46d`。本文只引用脱敏结果与验证范围。
-- **实测 D：** 589 Qwen 正序首批原评分器 `SCORE.json`，SHA-256：`9ef14e27c201bd0dbd2a93c8403a038ad0a64d2188dfacbe855879bb93346fc7`。
-- **实测 E：** 该首批票务参数差异核对，SHA-256：`1aeab3917537f3d9e4380faec632124184ad3a2222daea84184abb9176ce1093`；原分数、输入和生产源码均保持不变。
-- **实测 F：** 589 Mini15 正序第二批原评分器 `SCORE.json`，SHA-256：`98be1a51e721807a2d7482a3360d20b284a25410549b190ca2dc3992ea940151`。
-- **实测 G：** 该批票务参数差异核对，SHA-256：`3da53b603626be0ea1e5a07cf59e4db1d9cca728e198ab21968158086d0e7ef0`；仅分析已导出原件，没有重新评分或推理。
-
-- **实测 H：** 589 Mini15 逆序第三批原评分 `SCORE.json`，SHA-256：`3691e18167abbec0efe0e4f403498b37d583ee60851081291a10e8d58223ddea`。
-- **实测 I：** 589 Qwen 逆序第四批原评分 `SCORE.json`，SHA-256：`a47566743bef5f0fb8376fb96759ec781ba9e81e8f3ff44e5c2dc4c5dc1a2ed4`。
-- **实测 J：** 原四批 `COMPARISON.json`，58,459 字节，SHA-256：`5e3347aa3ba111a47fa00befc1dfa94c5cea996a2ae864d83fe7b2182251656e`；原评分器 SHA-256：`270b0c2759aa37ffa834679b9d83d7eabcbd8f18ee1ae5ac202d469b17bab613`。32 条全部由正常原件评分，取消不混入。
-- **实测 K：** Mini15 逆序票务参数核对，SHA-256：`61abd6c2b5215166a5e98c8117100f11b142d7144cb514beef6260ada0c54a8a`。
-- **实测 L：** Qwen 逆序票务参数核对，SHA-256：`5ebe03b057b22ec9fc7c6e3e3c6818820864b29dcc4eaf0096917d3346cc42d1`。一项 HOST 分析曾误用另一传输的文件角色名而拒绝，旧失败保留；按原 Qwen 的精确角色重新读取后完成核对，没有模型重跑或评分修改。
-
-- **实测 M：** 历史592签名与实际安装原件分别为 `3cd8a1c7c80419fd1d9983d5c5a5c8d4fb383238afef539f6951907d790d597b` 和 `38cebfeae70453036295a6a480e7e5d4c874419763cfa958fae6bf543a2ffa46`；已采用并保持原字节的 `ACCEPTANCE.json` 为24,865字节，SHA-256：`50b0ff31cc5e5c74484a7ea014bf3e81fe88a46a291e022ccff9e6b1e5bfd0b5`。接受件不声称当前全局空闲或全部 App 通过。
-- **实测 N：** 592笔记业务原事实 `efc0070a86bfc22a76bf26e0922fdf090d49483c542a71c0445dc5cdbb598d6b`，同任务三件关闭补充事实7,029字节，SHA-256：`1274221d23a03a2aae98e481d8f319c414a3014ea18fd6a3e228c6a04e182ab0`；后者保留旧事实在当时尚未独立核三件的历史。
-- **实测 O：** 第一阶段真实45文件删除 `RESULT.json` 为697,876字节，SHA-256：`ee25f6dce597021b09fea14d711ab1eeb93af7e8280eb0728f1122397d94d1f7`。第二阶段前的真实只读盘点结果为597,056字节，SHA-256：`5ed6dd835926d49a972de166a096ce0dc88b54e981d6d0cb8ea40fa0ba3043bc`。
-- **实测 P：** 第二阶段真实 Mini15 29文件删除 `RESULT.json` 为592,501字节，SHA-256：`1d6b7e414b702e967e089a39cf6c217deb3ce4817f8ddd6b5222525c7d53df51`；原结果为 `EXACT_MINI29_ABSENCE_AND_QWEN_PRESERVATION_VERIFIED`。
-- **实测 Q：** 592源码 `MainActivity.java` SHA-256：`2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f`；`LocalModelMenuAvailability.java` SHA-256：`ef9aebc8262a30a8d41908eda5916c0441d3cc9d41bf6dd26c3a6b1da55135d6`。这里只报告源码定义的菜单行为，没有新增 Phone 界面输入。
-
-- **实测 R：** 592 Sico两资产原只读结果为11,064字节，SHA-256：`288372aa1682547a41f9953f25a0a67c55eebe43a142cf113bf363394515e8c7`；原UI准备结果3,511字节，SHA-256：`7916d70305003524ef33d5b646ae990391fa2fbb5438161d34e7183786c051df`，其中模型请求和Phone输入均为0。原75路径保留计划SHA-256：`af208535261058011c4aff336ed5948f20781108b34fde7fbb64e224cdde866b`；当前`LocalModelStagedSource.java`为19,748字节，SHA-256：`dc10ff5b6d88a2423fe6dd1301628a916d6a404760e14bea3c6ed26c4475eb35`。来源身份、已存在资产、待实测候选和未知staging分开记录。
-- **实测 S：** 592独立取消的原Stop、部分终态、六份关闭原件及外层释放联结事实为22,190字节，SHA-256：`99381e22df1b032f4669e3275369ed7ac409f6da39c1263b46ac5da66bcb3cac`。它不产生ABBA新样本，不把SDK关闭未证实改成正常关闭。
-- **实测 T：** 592携程查询及登录返回原件核对事实为29,578字节，SHA-256：`834a4615ae4ede465fa1168899ecabc2d7ccbee8d2c22f84d16f94f66c45ba9a`；查询与返回均accepted，当前无结果，业务目标false。
-
-### 逐版本更新证据
-
-- 593实际安装原件：49,291,894字节，SHA-256 `6d48faa37adbd2448bda43c46bf3283cdb59359b1377c6f22ced5900546f837c`；签名原件 `7b33f1f37a337b62acfa9930232b20d4f37171a4cea32b297d368b6493a49752`。
-- 593商品执行与失败联结：14,869字节，SHA-256 `cb0d01cd65a2b4a7bd443933d5f79edcc8b1c447223ebec53f1e4a0fccb2cd74`。三个动作接受，结果页94节点，详情未进入，原业务false。
-- 592计算器两份关闭原件补读：`22e3540f3fee4574124a90c17650e7123ff5181d7b5bccb5d0f10b408f11db22`；第三份generation原件补读：`f02efbe6c74bbfabc0663a7b59a2fcab8db28cdf9fc3e27fe898b607362f3e22`。
-- 593历史资产盘点：37,165字节，SHA-256 `27ef64da591722f90f74ccf64b395932ce48f3ab50a3d98b11a126d86e019f69`；内部六固定路径缺席，外部六来源权限拒绝仍为未知。
-- 593公开八步重建：4,028字节，SHA-256 `755de6e5a37913769c8b8ec2becae924dd32939508c04442e2a8d8a9e0ba80da`；未签名或安装。
-- 已执行479文件HOST清理原结果：`d39d1ec51cba42edef8cb8cf3e5918c69f5fb4ac739b7ed50027eaea9d9007d5`；93条保留记录：`732ada0ca9e50ffbcf61ad352dc362c3668035ed57af9fcd47d1d6d55ae815bb`。
-
-- Notes593三份关闭及业务完整公开事实：[Notes593-verified-close.json](evidence/Notes593-verified-close.json)，2,118字节，SHA-256 `c9022e1ef8e8874f8557aac5036c7ee90ce693dd9c05b581e8fe936a108f41da`。
-- 最后六组HOST清理原结果：3,793字节，SHA-256 `6d5c331c29f7b8a6d35ec5396421ab14c373027ca95dd34ea0bc63cf88dc4cce`，7,423文件、217,448,928逻辑字节。
-- 597公开八步原结果：[PUBLIC-BUILD-RESULT597.json](PUBLIC-BUILD-RESULT597.json)，4,027字节，SHA-256 `6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b`。owner597签名原件4,687字节，SHA-256 `d95e28515e8802ff6beb66b234912772eb198acc58b63dc5c4d2c5dc0e4085f8`；597未安装，后续由600接续；597签名与公开构建原件保留为历史。
-
-### 上游来源
-
-以下链接沿用已经核验的主要一手资料。官方模型身份与架构、开源项目的后端说明、作者其他设备上的成绩分别使用；没有用这些链接替代本机实测。
-
-[qwen35]: https://huggingface.co/Qwen/Qwen3.5-4B
-[mini15]: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
-[mini47]: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B
-[gemma]: https://huggingface.co/google/gemma-4-E2B-it
-[lfm]: https://www.liquid.ai/blog/lfm3
-[lfm-qcom]: https://aihub.qualcomm.com/mobile/models/lfm3_1_7b
-[soc]: https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform
-[hexagon]: https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/developer.md
-[mnn]: https://github.com/alibaba/MNN/blob/master/docs/inference/npu.md
-[qwen4]: https://huggingface.co/Qwen/Qwen4-35B-A3B
-[afsozer]: https://github.com/afsozer/hexagon-qwen4
-[robin]: https://github.com/Robinheqd/qwen4-hvx-cdsp-engine
-
-[sico2]: https://huggingface.co/microsoft/Sico-GUI-2B
-
-- 600公开八步原结果：[PUBLIC-BUILD-RESULT600.json](PUBLIC-BUILD-RESULT600.json)，4,027字节，SHA-256 `12096c6bc0f3dd791b8bdbb195f097319a258eb35d4304dce2529bc7b92d2b12`；公开unsigned为80,178,127字节，SHA-256 `23e96486cbd0628d5dd4d2ac4042d0dd629c6692c647ecc735c60600ed359a21`，完整JAR与owner600逐字一致。未将公开构建记成签名、安装或模型执行。
+来源：[Android多显示Activity启动](https://source.android.com/docs/core/display/multi_display/activity-launch)、[Managed profiles](https://source.android.com/docs/devices/admin/managed-profiles)。

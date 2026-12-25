@@ -126,7 +126,10 @@ final class GeneralAppObservation implements AutoCloseable {
         // candidate or extra permission is introduced by dropping a blank container.
         for(Node node:new ArrayList<>(clicks.values())){
             if(!GeneralAppAutonomousClickMenu.keep((run.shoppingPreview.matched()||run.productDetail.active())?axPolicy(node,"click"):policy(node,"click"),node.children,
-                    notes.label(node.id,node.semantic(graph.nodes)),node.text,node.description,node.hint,node.resource)){
+                    notes.label(node.id,node.semantic(graph.nodes)),node.text,node.description,node.hint,node.resource)
+                    ||!run.inference.acceptsObservedImage()&&!GeneralAppAutonomousClickMenu.keepGrounded(axPolicy(node,"click"),notes.supported,run.shopping.matched(),
+                        run.intent.owner,run.resource.target().packageName,node.semantic(graph.nodes),
+                        node.hint,node.resource,node.password,observedEntityRow(node))){
                 clicks.remove(node.id);risks.remove(node.id);
                 if(!edits.containsKey(node.id)&&!scrolls.containsKey(node.id))projected.remove(node.id);
             }

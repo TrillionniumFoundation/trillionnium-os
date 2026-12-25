@@ -1,0 +1,259 @@
+{
+  "actual_601_fulljar_groups": {
+    "grounded_click_menu": {
+      "cases": 5,
+      "checks": 41
+    },
+    "routing": {
+      "cases": 4,
+      "checks": 74
+    }
+  },
+  "additional_public_empty_layout_validation": {
+    "java_cases": 41,
+    "java_checks": 108,
+    "java_result": {
+      "bytes": 4701,
+      "sha256": "968ae6fdd4b9a0da51a7432854a51afdf4a4071ebe07547d4db98c64cd2d52c1"
+    },
+    "new_phone_business_claimed": false,
+    "owner_public_build_rerun": false,
+    "paired_cases": 32,
+    "paired_checks": 64,
+    "paired_result": {
+      "bytes": 2571,
+      "sha256": "0f7b134103e7a165eba6daa90abf282597b3f7e0dbed6b138418d7a7d469bf52"
+    },
+    "private_capture_used": false,
+    "production_sources_compiled": 0,
+    "result": {
+      "bytes": 3632,
+      "sha256": "528fad62e8c4da995105a37e4a5e8b5b00fe58e9357a1536eef3292eb8b9993e"
+    },
+    "synthetic_nodes": 44
+  },
+  "complete_601_jar": {
+    "bytes": 7396303,
+    "sha256": "06db4e51313c31138395bbd317d2ae0b165f0bc14b5a1d57a4c571ef8adbe5d1"
+  },
+  "files": {
+    "tests/REGRESSIONS601-README.md": {
+      "bytes": 6403,
+      "sha256": "eb34faa3637a2a990dd0d1b7b06f0bf23c77ae9423615e60e9cc81c1fec3cb7c"
+    },
+    "tests/filemanager-empty-result/README.md": {
+      "bytes": 2476,
+      "sha256": "7fe73e3fad6fd522a3c18ef509bc78404810aa4dfb0d33c76b65f948119c4df3"
+    },
+    "tests/filemanager-empty-result/fixtures/AUTHORED-LAYOUT.json": {
+      "bytes": 23401,
+      "sha256": "d1a8858e6e6cd7bbb9133f62a0fee51bcc2d21971bf9ae46f28482eb66bd90fc"
+    },
+    "tests/filemanager-empty-result/source/ordinary_general_read.py": {
+      "bytes": 62600,
+      "sha256": "9b86b3993e3e3f7e8d8f8bd2120a234100c6bda833468db0d244ee45b25f5bf2"
+    },
+    "tests/filemanager-empty-result/tests/FileManagerEmptyResultHostTest.java": {
+      "bytes": 12719,
+      "sha256": "41c69173be3facc3e413424a261cf6723865e4bf3be6a4126401c38f896e802f"
+    },
+    "tests/filemanager-empty-result/tests/GeneralReadResultHostTest.java": {
+      "bytes": 18143,
+      "sha256": "ed6176168b37c77668f99815e99833b2b356d9e6162037fcb2cfe63bc79f43f9"
+    },
+    "tests/filemanager-empty-result/tests/test_layout_parity.py": {
+      "bytes": 1058,
+      "sha256": "ce2c39d8732f5f1cd05d3e3fd27b8e38453b4f8bd5432f0126839863464ce218"
+    },
+    "tests/grounded-click-menu/GroundedClickMenuHost.java": {
+      "bytes": 14393,
+      "sha256": "672885229b204b90b4496e949238cbda3d521d755d38fa7b38b7c84299bafda7"
+    },
+    "tests/grounded-click-menu/RUN_HOST.py": {
+      "bytes": 3557,
+      "sha256": "1c92dc5300fad8502b7213e409e63ff0b11b2874734e0565b97412e2adb24b22"
+    },
+    "tests/grounded-click-menu/ports/android/app/Application.java": {
+      "bytes": 204,
+      "sha256": "61f1a9722ac452d542ec506a19ac472ef63216ac40572534b25079e021798989"
+    },
+    "tests/grounded-click-menu/ports/android/content/Context.java": {
+      "bytes": 926,
+      "sha256": "02fc31bffd394fc59dd82d8f0622201237084deb2ec039ea60f8baeadf151034"
+    },
+    "tests/grounded-click-menu/ports/android/graphics/Rect.java": {
+      "bytes": 993,
+      "sha256": "05391d78bacfe4a8a25112a42f1a95c7eb9c2e156fe3335b94be52f91b547f60"
+    },
+    "tests/grounded-click-menu/ports/android/os/Handler.java": {
+      "bytes": 610,
+      "sha256": "15300108f0524b392c4c5d4ead6713ea7d0a99f1d97bbe21c1f2bc180ccc3e63"
+    },
+    "tests/grounded-click-menu/ports/android/os/Looper.java": {
+      "bytes": 386,
+      "sha256": "7907f9f9d14622b7261dfa886119daec184edfae61c9ee141aa68a53fdd83a28"
+    },
+    "tests/grounded-click-menu/ports/android/os/Process.java": {
+      "bytes": 253,
+      "sha256": "1564d101f8622b066f119f6e17aa29f83028ef8299afaba77b45c81ea2b86984"
+    },
+    "tests/grounded-click-menu/ports/android/os/SystemClock.java": {
+      "bytes": 717,
+      "sha256": "2444fb842192f048494bd4dabe588ee90d882038913406018a11be93107f2f27"
+    },
+    "tests/grounded-click-menu/ports/android/system/ErrnoException.java": {
+      "bytes": 354,
+      "sha256": "66a28e887b0d04277f2774d8a7dd2fd30038d66206b3df25896a2c05006dec2d"
+    },
+    "tests/grounded-click-menu/ports/android/system/Os.java": {
+      "bytes": 6771,
+      "sha256": "e6318a7a9d2e17b2c01a402ddc1ad55a1a0a5e2782a282ca4ab2b985edf15742"
+    },
+    "tests/grounded-click-menu/ports/android/system/OsConstants.java": {
+      "bytes": 397,
+      "sha256": "8cf9cfa274bcdf139c5e91184e73faac61ad9037656ce38a1922c4ed9a3669ec"
+    },
+    "tests/grounded-click-menu/ports/android/system/StructStat.java": {
+      "bytes": 366,
+      "sha256": "eb7c2ea0f5bcb2b7e330e251df61c10d490118d77cfd02df1d46217825fb6de4"
+    },
+    "tests/grounded-click-menu/ports/android/view/accessibility/AccessibilityNodeInfo.java": {
+      "bytes": 749,
+      "sha256": "a1e60fea1b72cc496e2701ee93979905c62e719d1bddb2425b5818b925b35ca0"
+    },
+    "tests/routing-response-retirement/RUN_HOST.py": {
+      "bytes": 5347,
+      "sha256": "a6133c9fb99b091d49d44db8429564f06a8623d3402f7838be5714c5833dc2af"
+    },
+    "tests/routing-response-retirement/RoutingResponseRetirementHost.java": {
+      "bytes": 18043,
+      "sha256": "ab482c4558e2b457f30741bfa094ca439f2af5049ac6ed275e5c453638699468"
+    },
+    "tests/routing-response-retirement/host_warm_worker.py": {
+      "bytes": 690,
+      "sha256": "bfa21eca8d91a29863b3b5a6f2c686c777f1bea8acf7eb24ff973c1ff3d05891"
+    },
+    "tests/routing-response-retirement/ports/android/app/Application.java": {
+      "bytes": 204,
+      "sha256": "61f1a9722ac452d542ec506a19ac472ef63216ac40572534b25079e021798989"
+    },
+    "tests/routing-response-retirement/ports/android/content/Context.java": {
+      "bytes": 926,
+      "sha256": "02fc31bffd394fc59dd82d8f0622201237084deb2ec039ea60f8baeadf151034"
+    },
+    "tests/routing-response-retirement/ports/android/os/Handler.java": {
+      "bytes": 610,
+      "sha256": "15300108f0524b392c4c5d4ead6713ea7d0a99f1d97bbe21c1f2bc180ccc3e63"
+    },
+    "tests/routing-response-retirement/ports/android/os/Looper.java": {
+      "bytes": 386,
+      "sha256": "7907f9f9d14622b7261dfa886119daec184edfae61c9ee141aa68a53fdd83a28"
+    },
+    "tests/routing-response-retirement/ports/android/os/Process.java": {
+      "bytes": 253,
+      "sha256": "1564d101f8622b066f119f6e17aa29f83028ef8299afaba77b45c81ea2b86984"
+    },
+    "tests/routing-response-retirement/ports/android/os/SystemClock.java": {
+      "bytes": 717,
+      "sha256": "2444fb842192f048494bd4dabe588ee90d882038913406018a11be93107f2f27"
+    },
+    "tests/routing-response-retirement/ports/android/system/ErrnoException.java": {
+      "bytes": 354,
+      "sha256": "66a28e887b0d04277f2774d8a7dd2fd30038d66206b3df25896a2c05006dec2d"
+    },
+    "tests/routing-response-retirement/ports/android/system/Os.java": {
+      "bytes": 6771,
+      "sha256": "e6318a7a9d2e17b2c01a402ddc1ad55a1a0a5e2782a282ca4ab2b985edf15742"
+    },
+    "tests/routing-response-retirement/ports/android/system/OsConstants.java": {
+      "bytes": 397,
+      "sha256": "8cf9cfa274bcdf139c5e91184e73faac61ad9037656ce38a1922c4ed9a3669ec"
+    },
+    "tests/routing-response-retirement/ports/android/system/StructStat.java": {
+      "bytes": 366,
+      "sha256": "eb7c2ea0f5bcb2b7e330e251df61c10d490118d77cfd02df1d46217825fb6de4"
+    }
+  },
+  "historical_public_test_files": {
+    "tests/ACTUAL-FIXTURE.json": {
+      "bytes": 401,
+      "sha256": "c9602bcb4cef391e5b89d7195e7d98752325b6fd43a4d941ffa4e2106b6b70c8"
+    },
+    "tests/POLICY597-README.md": {
+      "bytes": 3638,
+      "sha256": "22ad7b993d2c57f7c89c550cb2507550793666647e85af2efe369754eeb309a6"
+    },
+    "tests/POLICY597-SOURCE-MANIFEST.json": {
+      "bytes": 1747,
+      "sha256": "4f15ba8d50eb313c96e8c61e7f1c68a7c6ff7d8d2e054b105c75e5d4e5a9bcb2"
+    },
+    "tests/README.md": {
+      "bytes": 3319,
+      "sha256": "cfa1662021af6b8a0dda95b8d30da3b687b2f4995353d0bcecab8744161c4da7"
+    },
+    "tests/SOURCE-MANIFEST.json": {
+      "bytes": 2515,
+      "sha256": "e0b156107d28c33d502fe553dc5ece7dbbe624cca530ac4a32c6fade8fe87e35"
+    },
+    "tests/VisualAxPolicyFloorHost.java": {
+      "bytes": 10652,
+      "sha256": "9e68bfb33fda67f5996a159dd4b9a5f70703b4ee1e47259813c4ef02e56c284a"
+    },
+    "tests/profile-history-section-separator/ProfileHistorySectionSeparatorHostTest.java": {
+      "bytes": 13925,
+      "sha256": "bfddbe8528befe7771a54253622676ce1cd7c824c55ddbb14b9d47fb6cfb836a"
+    },
+    "tests/profile-history-section-separator/README.md": {
+      "bytes": 1451,
+      "sha256": "f4272b4f9a38f5ca1c3f11ce2e48ddacaef4393dbee0b26fc1d6d94c59d57d0d"
+    },
+    "tests/profile-history-section-separator/run_host.py": {
+      "bytes": 3848,
+      "sha256": "189c63551a29fe280ec7361bbd0f476f802a13f3365c8aacc349d68923beb796"
+    },
+    "tests/src/android/os/SystemClock.java": {
+      "bytes": 312,
+      "sha256": "f5063fce2205c145c846e638d6def2d65ca4b962afbcbe997b557aa432d699fb"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsCrossRootPairHost.java": {
+      "bytes": 4177,
+      "sha256": "412a12b6762d05ba2ea0444d93b8722e10725c245477d18ce3aee4721e9554ac"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsReadFixture.java": {
+      "bytes": 622,
+      "sha256": "6003a5b7e2a6660e7bab3287440b4f1f01a5b797248164acd2b9901d2a90daf9"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsReleasedAbsenceHost.java": {
+      "bytes": 16182,
+      "sha256": "dfe93f035e4aacda88a17737df3bc08dd56e3958dde17bcb218d6e4d163afd74"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsTwoRootLifecycleHost.java": {
+      "bytes": 20776,
+      "sha256": "5d0c75afbb06f3024ecbda86f3487b52542a29d835012831c0da244f4124e910"
+    },
+    "tests/src/org/trillionnium/hepta/local/Contacts582AppCleanupHost.java": {
+      "bytes": 6005,
+      "sha256": "8a3fdc5166b7597a9622b479495df818d75e68dcc50e54d4a07a6185ba6030a3"
+    },
+    "tests/src/org/trillionnium/hepta/local/ContactsCrossRootLocalPair.java": {
+      "bytes": 2182,
+      "sha256": "d7981554d9410fdb56610a2f4bb65a4689fd47f098028a9ef38a349b4586db99"
+    },
+    "tests/src/org/trillionnium/hepta/local/ExplicitWindowConvergenceHost.java": {
+      "bytes": 11196,
+      "sha256": "a24b1df8be72e501595e9656b519d5f38f07fcfd2965a7554c4eed7e33678b79"
+    }
+  },
+  "new_test_executions_by_projection": 0,
+  "phone_operations": 0,
+  "phone_transcripts_included": false,
+  "private_capture_included": false,
+  "private_empty_layout_fixture_excluded": true,
+  "production_compilation_included": false,
+  "production_java_source_count": 555,
+  "production_source_count": 800,
+  "public_test_files_before_this_manifest": 34,
+  "schema": "hepta.public601.synthetic-regression-sources.v1",
+  "standalone_empty_layout_public_fixture_pending": false,
+  "version_code": 601
+}

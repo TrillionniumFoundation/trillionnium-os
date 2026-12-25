@@ -13,6 +13,7 @@ import org.json.JSONObject;
 /** Read-only catalogue and chosen-installation resolution; no display/task/input API. */
 public final class ExplicitProfileCatalogueMain {
     public static final String SCHEMA="hepta.explicit-profile-catalogue.v2";
+    public static final String PROFILE_NOT_READY="EXPLICIT_CATALOGUE_PROFILE_NOT_READY";
     private static final long LIMIT_MS=7000;
     private ExplicitProfileCatalogueMain(){}
     public static void main(String[] args){
@@ -53,8 +54,13 @@ public final class ExplicitProfileCatalogueMain {
             }
             if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("EXPLICIT_CATALOGUE_DEADLINE");
             emit(emitted,owner,request,choices,choice,target,null);exit=0;
-        }catch(Throwable error){emit(emitted,owner,request,new JSONArray(),null,null,"EXPLICIT_CATALOGUE_UNAVAILABLE");}
+        }catch(Throwable error){emit(emitted,owner,request,new JSONArray(),null,null,failureCode(error));}
         System.exit(exit);
+    }
+    /** Failure diagnosis only. This never returns a choice or changes profile state. */
+    static String failureCode(Throwable error){
+        return error instanceof IOException&&"PROFILE_NOT_RUNNING_UNLOCKED".equals(error.getMessage())
+                ?PROFILE_NOT_READY:"EXPLICIT_CATALOGUE_UNAVAILABLE";
     }
     private static void emit(AtomicBoolean emitted,int owner,String request,JSONArray choices,
             ExplicitProfileChoice choice,ExplicitProfileTarget target,String error){

@@ -938,7 +938,9 @@ final class GeneralAppSession {
                         .put("prompt_utf8_bytes",prompt.getBytes(StandardCharsets.UTF_8).length).put("raw",request.raw)
                         .put("image_captured",false).put("external_model_used",false).put("grants_action_authority",false);
                 MobiMindPrivateFiles.writeNew(new File(routingDirectory,"MODEL.json"),routingModelEvidence.toString().getBytes(StandardCharsets.UTF_8));
-                automaticCandidate=automaticOffer.consume(request.raw);returned=true;
+                // The original model reply is complete even if App selection is refused.
+                // endTask still owns CLOSE, Process exit and generation cleanup.
+                returned=true;automaticCandidate=automaticOffer.consume(request.raw);
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
             recheckCatalogue();requireCurrent();
             automaticSelectionEvidence=new JSONObject().put("schema","hepta.general-app-model-selection.v1")

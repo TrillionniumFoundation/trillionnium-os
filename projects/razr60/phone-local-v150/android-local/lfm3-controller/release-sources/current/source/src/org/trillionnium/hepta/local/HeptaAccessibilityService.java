@@ -10076,6 +10076,45 @@ return null;}
         catch(Exception error){scope.refuse(message(error));throw new QualificationScope.Violation(message(error));}
         finally{if(window!=null)window.recycle();if(root!=null)root.recycle();}
     }
+    /** Two actual Android AX window/task reads bracket one authenticated broker read.
+     * No screenshot, expected task id or serialized flag creates input authority. */
+    JSONObject verifyWebHelperOwnedWindow(String taskId,BackgroundSession background,PhoneObservation expected,
+            int helperUid,long originalDeadline,Cancellation cancellation)throws Exception{
+        if(background==null||!background.requiresWebHelperOwnership()||!ownsBackground(taskId,background))
+            throw new IllegalStateException("WEB_HELPER_BACKGROUND_OWNER_REQUIRED");
+        if(expected!=null)requireBackgroundObservation(taskId,expected);
+        AccessibilityNodeInfo root=null;AccessibilityWindowInfo window=null;
+        int actualTask,windowId;
+        try{
+            root=selectedRoot(background,null);window=root==null?null:root.getWindow();
+            requireWebHelperActualWindow(background,expected,root,window);
+            windowId=window.getId();actualTask=actualProfileAccessibilityTaskId(window);
+        }finally{if(window!=null)window.recycle();if(root!=null)root.recycle();}
+        JSONObject result=background.readWebHelperWindow(expected,windowId,actualTask,helperUid,originalDeadline,cancellation);
+        requireWebHelperFinalWindow(taskId,background,expected);
+        return result;
+    }
+    private static void requireWebHelperActualWindow(BackgroundSession background,PhoneObservation expected,
+            AccessibilityNodeInfo root,AccessibilityWindowInfo window){
+        background.requireActive();
+        if(background.displayId()<=1||root==null||window==null||!root.isVisibleToUser()
+                ||window.getType()!=AccessibilityWindowInfo.TYPE_APPLICATION||window.getDisplayId()!=background.displayId()
+                ||window.getId()<0||root.getWindowId()!=window.getId()
+                ||!org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE.equals(string(root.getPackageName()))
+                ||(expected!=null&&(expected.windowId!=window.getId()
+                    ||!org.trillionnium.hepta.background.WebHelperOwnedTask.PACKAGE.equals(expected.packageName))))
+            throw new IllegalStateException("WEB_HELPER_ACTUAL_WINDOW_CHANGED");
+    }
+    void requireWebHelperFinalWindow(String taskId,BackgroundSession background,PhoneObservation expected){
+        AccessibilityNodeInfo root=null;AccessibilityWindowInfo window=null;
+        try{
+            if(!ownsBackground(taskId,background))throw new IllegalStateException("WEB_HELPER_OWNER_RETIRED");
+            root=selectedRoot(background,null);window=root==null?null:root.getWindow();
+            requireWebHelperActualWindow(background,expected,root,window);
+            background.requireWebHelperWindow(expected,window.getId(),actualProfileAccessibilityTaskId(window));
+            if(!ownsBackground(taskId,background))throw new IllegalStateException("WEB_HELPER_OWNER_RETIRED");
+        }finally{if(window!=null)window.recycle();if(root!=null)root.recycle();}
+    }
     private void backgroundBeforeDispatch(String taskId,PhoneObservation expected,ActionDecision action,AccessibilityNodeInfo node,boolean nodeRequired,ActionWork work)throws Exception{
         BackgroundSession background=backgroundFor(taskId);if(background==null)return;
         requireBackgroundObservation(taskId,expected);
@@ -10091,6 +10130,8 @@ return null;}
                 throw new IllegalStateException("后台目标窗口已变化");
             background.requireActive();actionCheck(work);
             requireActualProfileTask(background,expected,window);
+            if(background.requiresWebHelperOwnership())
+                background.requireWebHelperWindow(expected,window.getId(),actualProfileAccessibilityTaskId(window));
             if(!ownsBackground(taskId,background))throw new IllegalStateException("后台任务租约已退休");
             // A new window within the same verified owned display and package
             // invalidates this proposal; only a new observation/model run may continue.
@@ -10103,6 +10144,13 @@ return null;}
                 if(!refreshed)throw new StaleObservation("后台节点已不可用，需重新观察");
                 // Identity failures stay terminal, even when the same refresh also changes text.
                 requireBackgroundNodeWindow(background,expected,node);
+                if(background.requiresWebHelperOwnership()){
+                    AccessibilityWindowInfo actual=node.getWindow();
+                    try{
+                        if(actual==null)throw new IllegalStateException("WEB_HELPER_NODE_WINDOW_UNAVAILABLE");
+                        background.requireWebHelperWindow(expected,actual.getId(),actualProfileAccessibilityTaskId(actual));
+                    }finally{if(actual!=null)actual.recycle();}
+                }
                 if(!node.isVisibleToUser()||!node.isEnabled()
                         ||(!ref.signature.equals(nodeSignature(node,observedChildText(node,true,work==null?null:work.budget())))
                         &&!deferNativeSearchEntrySignature(taskId,expected,action,node,work)))
@@ -14005,7 +14053,9 @@ return null;}
             try{
                 if(cancel.isCancelled()||!ownsBackground(id,background))throw new IllegalStateException("后台任务已停止");
                 scopeFor(id).verifyUnchanged();authorizationBeforeDispatch(id,authorization,action,modelRunId);
-                background.requireActive();enterActionEffect(work);sent=true;
+                background.requireActive();
+                if(background.requiresWebHelperOwnership())requireWebHelperFinalWindow(id,background,expected);
+                enterActionEffect(work);sent=true;
                 JSONObject receipt=background.action("open".equals(action.action)?"launch":"back",action.packageName,actionCancellation(work,cancel),work==null?Long.MAX_VALUE:work.state.deadlineElapsed);
                 actionEffectReturned(work,Boolean.TRUE);
                 final boolean dispatched=receipt.optBoolean("dispatched",true);

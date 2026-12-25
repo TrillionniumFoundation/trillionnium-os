@@ -59,6 +59,16 @@ public final class BackgroundDisplayBroker {
     private volatile Throwable publicNotesCleanupFailure;
     private final PublicPolicyFailureAudit publicPolicyFailures=new PublicPolicyFailureAudit();
     private final Object dispatchGate = new Object();
+    private volatile WebHelperOwnedTask ownedWebTask;
+    private final WebHelperOwnedTask.DisplayCustody webDisplayCustody=new WebHelperOwnedTask.DisplayCustody();
+    private final ThreadLocal<Long> webCleanupReadDeadline=new ThreadLocal<Long>();
+    private final AtomicBoolean webRetainedServerStarted=new AtomicBoolean(false);
+    private volatile boolean webRetainedReplyPending;
+    private volatile String webRetainedServerError;
+    private volatile boolean webTaskLaunchAttempted;
+    private volatile JSONObject webOwnedWindow;
+    private volatile String webOwnedWindowRequest;
+    private org.trillionnium.hepta.local.WebHelperIdentity.BrokerPeer webHelperPeer;
     private final PublicProfileReadGate publicProfileReadGate=new PublicProfileReadGate();
     private final GeneralAppWindowRpcTiming generalWindowRpcTiming=new GeneralAppWindowRpcTiming(SystemClock::elapsedRealtime);
     private volatile WindowInfosCapture calendarWindowCapture;
@@ -219,6 +229,7 @@ public final class BackgroundDisplayBroker {
                 owner.awaitCleanup(owner.cleanupBudgetMs());
                 owner.holdProfileCustody();
                 owner.holdPublicNotesCustody();
+                owner.holdWebCustody();
             }, "HeptaBackgroundShutdown"));
             broker.startWatchdog();
             broker.initializeFramework();
@@ -249,6 +260,7 @@ public final class BackgroundDisplayBroker {
         // SIGKILL/OS death remains unprovable: Binder death can destroy the virtual display.
         if(broker!=null)broker.holdProfileCustody();
         if(broker!=null)broker.holdPublicNotesCustody();
+        if(broker!=null)broker.holdWebCustody();
         System.exit(exit);
     }
 
@@ -353,6 +365,11 @@ public final class BackgroundDisplayBroker {
             if(profileReadback==null||!config.profileTarget.same(profileReadback.target))
                 throw new BrokerProtocol.Refusal("PROFILE_INSTALLATION_IDENTITY_CHANGED");
             return; // Target PM identity was resolved in its actual user, not the controller's user.
+        }
+        if(config.packages.contains(WebHelperOwnedTask.PACKAGE)){
+            if(config.profileTarget!=null||config.publicOwnGroupScope!=null||config.generalAppLease||config.packages.size()!=1)
+                throw new BrokerProtocol.Refusal("WEB_FIXED_USER0_SINGLE_HELPER_REQUIRED");
+            webHelperPeer=org.trillionnium.hepta.local.WebHelperIdentity.requireBrokerPeer(shell,config.ownerUid);
         }
         for (String pkg : config.packages) {
             if ("org.trillionnium.hepta.local".equals(pkg) || "com.android.systemui".equals(pkg)
@@ -510,10 +527,12 @@ public final class BackgroundDisplayBroker {
                     if(publicNotesCustody!=null)publicNotesCustody.beforeCreate();
                     // Freeze before create; automatic ON readiness never obtains a new request budget.
                     final long displayInitializationDeadline=Math.min(Math.min(r.deadline,expires),SystemClock.elapsedRealtime()+5000);
+                    if(webScope())webDisplayCustody.beforeCreate();
                     VirtualDisplay created = displays.createVirtualDisplay(displayName, geometry.width, geometry.height, geometry.density,
                         surfaceReader.getSurface(), virtualFlags);
                     if(config.publicOwnGroupScope!=null)publicCreateReturnedHandle=created;
                     virtual = created;
+                    if(webScope()&&created!=null)webDisplayCustody.bind(created);
                     if(config.publicOwnGroupScope!=null&&created!=null&&closing.get())startPublicSurfaceDetach(created);
                     if (created == null) throw new BrokerProtocol.Refusal("DISPLAY_CREATION_FAILED");
                     displayId = created.getDisplay().getDisplayId();
@@ -690,9 +709,19 @@ public final class BackgroundDisplayBroker {
                 dispatched=backGeneralApp(r);
             } else if(config.profileTarget!=null&&"back".equals(r.operation)) {
                 dispatched=backProfile(r);
+            } else if ("web_window".equals(r.operation)) {
+                synchronized(dispatchGate){
+                    guard(r,true);
+                    if(displayId<=1||ownedWebTask==null||webHelperPeer==null||!WebHelperOwnedTask.PACKAGE.equals(r.packageName))
+                        throw new BrokerProtocol.Refusal("WEB_WINDOW_OWNED_TASK_UNAVAILABLE");
+                    webHelperPeer.requireCurrent();
+                    snapshot().requireNoOtherDisplay(r.packageName,displayId);
+                    webOwnedWindow=new JSONObject(ownedWebTask.windowEvidence(r.requestId,r.windowId,r.observedTaskId,SystemClock::elapsedRealtime));
+                    guard(r,true);webHelperPeer.requireCurrent();webOwnedWindowRequest=r.requestId;
+                }
             } else if ("launch".equals(r.operation)||FixedIntentTools.isTool(r.operation)) {
                 guard(r, true);
-                if(ownedSingleTask!=null)throw new BrokerProtocol.Refusal("OWNED_TASK_LAUNCH_ALREADY_ATTEMPTED");
+                if(ownedSingleTask!=null||ownedWebTask!=null)throw new BrokerProtocol.Refusal("OWNED_TASK_LAUNCH_ALREADY_ATTEMPTED");
                 TaskSnapshot before = snapshot(); before.requireNoOtherDisplay(r.packageName, displayId);
                 final FixedIntentTarget fixedTarget;
                 final Intent intent;
@@ -727,7 +756,25 @@ public final class BackgroundDisplayBroker {
                     if (!initialActivity.same(currentActivity))
                         throw new BrokerProtocol.Refusal("LAUNCH_ACTIVITY_INFO_CHANGED");
                     guard(r, true);
-                    if (BackgroundOwnedSingleTask.eligible(currentActivity,intent.getFlags()) && fixedTarget==null) {
+                    if (WebHelperOwnedTask.PACKAGE.equals(r.packageName)) {
+                        if(!webScope()||fixedTarget!=null||ownedWebTask!=null||webHelperPeer==null||displayId<=1
+                                ||webHelperPeer.helperUid()!=currentActivity.uid
+                                ||!WebHelperOwnedTask.eligible(currentActivity,intent.getFlags()))
+                            throw new BrokerProtocol.Refusal("WEB_HELPER_FIXED_TASK_CAPABILITY_UNAVAILABLE");
+                        webHelperPeer.requireCurrent();
+                        BackgroundTaskOrganizer organizer=new BackgroundTaskOrganizer(activityTasks,options,displayId,
+                            () -> { guard(r,true);webHelperPeer.requireCurrent();snapshot().requireNoOtherDisplay(r.packageName,displayId); },
+                            () -> { webHelperPeer.requireCurrent();snapshot().requireNoOtherDisplay(r.packageName,displayId); },
+                            () -> webOrganizerDeadline(cleanupStarted.get()?cleanupAt+CLEANUP_MS-100:Math.min(r.deadline,expires)));
+                        ownedWebTask=new WebHelperOwnedTask(new WebHelperTaskOrganizer(organizer),config.generation,r.requestId,
+                                displayId,currentActivity,intent.getFlags());
+                        webTaskLaunchAttempted=true;effectInFlight=true;
+                        try{ownedWebTask.prepare();}finally{effectInFlight=false;}
+                        BackgroundOwnedTaskPolicy.Activity checkedActivity=launchActivityInfo(
+                                intent.getComponent(),r.packageName,currentActivity.uid);
+                        if(!currentActivity.same(checkedActivity))throw new BrokerProtocol.Refusal("WEB_HELPER_ACTIVITY_CHANGED");
+                        webHelperPeer.requireCurrent();ownedWebTask.beforeDispatch();
+                    } else if (BackgroundOwnedSingleTask.eligible(currentActivity,intent.getFlags()) && fixedTarget==null) {
                         if(ownedSingleTask!=null)throw new BrokerProtocol.Refusal("OWNED_TASK_LAUNCH_ALREADY_ATTEMPTED");
                         BackgroundTaskOrganizer.recheckHome(shell,currentActivity);
                         BackgroundTaskOrganizer organizer=new BackgroundTaskOrganizer(activityTasks,options,displayId,
@@ -778,6 +825,7 @@ public final class BackgroundDisplayBroker {
                         if (!(launchResult instanceof Integer) || ((Integer) launchResult).intValue() < 0)
                             throw new BrokerProtocol.Refusal("FRAMEWORK_LAUNCH_NOT_ACCEPTED");
                         if(ownedSingleTask!=null)ownedSingleTask.accepted(((Integer)launchResult).intValue());
+                        if(ownedWebTask!=null)ownedWebTask.accepted(((Integer)launchResult).intValue());
                         if(publicNotesCustody!=null&&ownedSingleTask==null&&fixedTarget==null)
                             publicNotesCustody.acceptedOrdinaryLaunch(currentActivity.component,SystemClock.elapsedRealtime());
                     }
@@ -789,7 +837,8 @@ public final class BackgroundDisplayBroker {
                     TaskSnapshot after = snapshot(); after.requireNoOtherDisplay(r.packageName, displayId);
                     verifyLaunchedLocations(after);
                     if (r.packageName.equals(after.singleVisibleTop(displayId))
-                        && (ownedSingleTask==null || ownedSingleTask.observe())) { observed = true; break; }
+                        && (ownedSingleTask==null || ownedSingleTask.observe())
+                        && (ownedWebTask==null || ownedWebTask.observe())) { observed = true; break; }
                     Thread.sleep(40);
                 }
                 if (!observed) throw new BrokerProtocol.Refusal("LAUNCH_NOT_OBSERVED_ON_SESSION_DISPLAY");
@@ -802,6 +851,11 @@ public final class BackgroundDisplayBroker {
                 current.requireNoOtherDisplay(pkg, displayId);
                 int uid = shell.getPackageManager().getApplicationInfo(pkg, 0).uid;
                 if (uid < 0) throw new BrokerProtocol.Refusal("BACK_TARGET_UID_UNKNOWN");
+                if(WebHelperOwnedTask.PACKAGE.equals(pkg)){
+                    if(ownedWebTask==null||webHelperPeer==null||uid!=webHelperPeer.helperUid()||!ownedWebTask.observe())
+                        throw new BrokerProtocol.Refusal("WEB_BACK_OWNED_TASK_UNAVAILABLE");
+                    webHelperPeer.requireCurrent();
+                }
                 guard(r, true);
                 long now = SystemClock.uptimeMillis();
                 KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0, 0,
@@ -816,6 +870,10 @@ public final class BackgroundDisplayBroker {
                     if (!r.packageName.equals(fresh.singleVisibleTop(displayId)))
                         throw new BrokerProtocol.Refusal("BACK_TARGET_CHANGED");
                     fresh.requireNoOtherDisplay(r.packageName, displayId);
+                    if(WebHelperOwnedTask.PACKAGE.equals(r.packageName)){
+                        webHelperPeer.requireCurrent();
+                        if(ownedWebTask==null||!ownedWebTask.observe())throw new BrokerProtocol.Refusal("WEB_BACK_OWNED_TASK_CHANGED");
+                    }
                     if (closing.get()) throw new BrokerProtocol.Refusal("SESSION_CLOSING");
                     dispatched = true; effectInFlight = true;
                     try {
@@ -2157,6 +2215,7 @@ public final class BackgroundDisplayBroker {
             .put("source","broker_framework_readback").put("generation",config.generation)
             .put("display_id",displayId).put("display_name",displayName)
             .put("observed_started_elapsed_ms",readStarted).put("observed_ended_elapsed_ms",SystemClock.elapsedRealtime());
+        requireWebDestroyMode();
     }
 
     /** Runs inside the existing create/cleanup dispatchGate; no release can replace
@@ -2461,6 +2520,10 @@ public final class BackgroundDisplayBroker {
                     /* Only the new generation's fresh empty anchor; all other unresolved children still reject. */
                     ownedAnchorSeen=true;
                 }
+                else if("unknown".equals(name)&&!ownedAnchorSeen&&ownedWebTask!=null
+                        &&ownedWebTask.provesEmptyAnchor(id,type.getField("taskId").getInt(root),((int[])childIds)[childIndex])){
+                    ownedAnchorSeen=true;
+                }
                 else throw new BrokerProtocol.Refusal("TASK_COMPONENT_UNRESOLVED");
             }
             rows.add(new TaskRow(id, visible, top == null ? null : top.getPackageName(), packages));
@@ -2523,6 +2586,7 @@ public final class BackgroundDisplayBroker {
                     if(publicNotesCustody!=null&&publicNotesCustody.retain()){
                         quarantinePublicNotes("NOTES_CLEANUP_DEADLINE");printTerminal();return;
                     }
+                    if(webScope()&&(webDisplayCustody.retain()||webRetainedReplyPending)){state="CLEANUP_UNKNOWN";printTerminal();return;}
                     if (!known) state = "CLEANUP_UNKNOWN";
                     // Bound even a stalled cleanup or a client that stops reading the close response.
                     // Process death without confirmed absence is never labeled RELEASED.
@@ -2597,6 +2661,7 @@ public final class BackgroundDisplayBroker {
     }
 
     private void haltAfterBootRead(int exit) {
+        if(webScope()&&(webDisplayCustody.retain()||webRetainedReplyPending)){state="CLEANUP_UNKNOWN";printTerminal();return;}
         try {
             retirePublicScreenLease();
             retireBootRead();
@@ -2617,6 +2682,7 @@ public final class BackgroundDisplayBroker {
         cleanupAt = SystemClock.elapsedRealtime(); terminalReason = reason; state = "CLOSING";
         if(config.profileTarget!=null){beginProfileCleanup();return;}
         if(publicNotesCustody!=null){beginPublicNotesCleanup();return;}
+        if(webScope()){beginWebCleanup();return;}
         Thread cleanup = new Thread(() -> {
             boolean releaseCallFailed = false;
             try {
@@ -2625,6 +2691,8 @@ public final class BackgroundDisplayBroker {
                 synchronized (dispatchGate) {
                     BackgroundOwnedSingleTask ownedTasks=ownedSingleTask;
                     if(ownedTasks!=null)try { ownedTasks.retire(); } catch(Throwable error) { releaseCallFailed=true; }
+                    WebHelperOwnedTask webTasks=ownedWebTask;
+                    if(webTasks!=null)try{webTasks.retire();}catch(Throwable error){releaseCallFailed=true;}
                     VirtualDisplay owned = virtual;
                     if (owned != null) try { owned.release(); } catch (Throwable error) { releaseCallFailed = true; }
                     ImageReader reader = surfaceReader;
@@ -2639,7 +2707,8 @@ public final class BackgroundDisplayBroker {
                     if (dm == null) { gone = virtual == null && !createInFlight && !effectInFlight; break; }
                     boolean present = displayId > 0 && dm.getDisplay(displayId) != null;
                     for (Display d : dm.getDisplays()) if (displayName.equals(d.getName())) present = true;
-                    if (!present && (ownedSingleTask==null || ownedSingleTask.absent())) { gone = true; break; }
+                    if (!present && (ownedSingleTask==null || ownedSingleTask.absent())
+                            &&(ownedWebTask==null||ownedWebTask.absent())) { gone = true; break; }
                     Thread.sleep(25);
                 }
                 // A release exception can still end in proven absence; the actual absence is decisive.
@@ -2649,6 +2718,148 @@ public final class BackgroundDisplayBroker {
             finally { cleanupDone.countDown(); }
         }, "HeptaBackgroundCleanup");
         cleanup.setDaemon(true); cleanup.start();
+    }
+
+
+    private boolean webScope(){
+        return config.profileTarget==null&&config.publicOwnGroupScope==null&&!config.generalAppLease
+                &&config.packages.size()==1&&config.packages.contains(WebHelperOwnedTask.PACKAGE);
+    }
+    private void requireWebDestroyMode()throws Exception{
+        if(!webScope())return;
+        VirtualDisplay held=virtual;Display actual=displays==null?null:displays.getDisplay(displayId);
+        if(held==null||actual==null||!actual.isValid()||displayId<=1
+                ||held.getDisplay().getDisplayId()!=displayId||!displayName.equals(actual.getName()))
+            throw new IOException("WEB_HELD_DISPLAY_IDENTITY_CHANGED");
+        Object raw=Display.class.getMethod("getRemoveMode").invoke(actual);
+        int destroy=Display.class.getField("REMOVE_MODE_DESTROY_CONTENT").getInt(null);
+        if(!(raw instanceof Integer))throw new IOException("WEB_DISPLAY_REMOVE_MODE_UNAVAILABLE");
+        webDisplayCustody.destroyMode(((Integer)raw).intValue(),destroy);
+    }
+    private long webOrganizerDeadline(long ordinary){
+        Long retained=webCleanupReadDeadline.get();return retained==null?ordinary:retained.longValue();
+    }
+    private void requireWebCleanupIdentity(Object held,long deadline)throws Exception{
+        long now=SystemClock.elapsedRealtime();
+        if(!webScope()||held==null||held!=virtual||!closing.get()||!cleanupStarted.get()
+                ||createInFlight||effectInFlight||now>=deadline)
+            throw new IOException("WEB_CLEANUP_OWNER_OR_DEADLINE_CHANGED");
+        if(webHelperPeer!=null)webHelperPeer.requireCurrent();
+        TaskSnapshot actual=snapshot();actual.requireNoOtherDisplay(WebHelperOwnedTask.PACKAGE,displayId);
+        Display d=displays==null?null:displays.getDisplay(displayId);
+        if(d!=null){verifyDisplay();requireWebDestroyMode();}
+        else if(!webDisplayAbsent())throw new IOException("WEB_CLEANUP_DISPLAY_IDENTITY_UNKNOWN");
+        if(ownedWebTask==null){
+            if(webTaskLaunchAttempted)throw new IOException("WEB_CLEANUP_TASK_OBJECT_MISSING");
+            Object raw=Class.forName("android.app.IActivityTaskManager").getMethod("getAllRootTaskInfos").invoke(activityTasks);
+            if(!(raw instanceof java.util.List)||((java.util.List<?>)raw).size()>2048)
+                throw new IOException("WEB_EMPTY_DISPLAY_CENSUS_INCOMPLETE");
+            for(Object row:(java.util.List<?>)raw)if(row==null||row.getClass().getField("displayId").getInt(row)==displayId)
+                throw new IOException("WEB_UNHELD_DISPLAY_TASK_PRESENT");
+        }
+        if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("WEB_CLEANUP_DEADLINE");
+    }
+    private boolean webDisplayAbsent()throws Exception{
+        DisplayManager manager=displays;
+        if(manager==null||displayId<=1)return false;
+        if(manager.getDisplay(displayId)!=null)return false;
+        Display[] all=manager.getDisplays();if(all==null||all.length>256)throw new IOException("WEB_DISPLAY_CENSUS_INCOMPLETE");
+        for(Display d:all)if(d==null||displayName.equals(d.getName())||d.getDisplayId()==displayId)return false;
+        return true;
+    }
+    private boolean closeWebHeldDisplay(boolean retained,long deadline)throws Exception{
+        final VirtualDisplay held=virtual;long began=SystemClock.elapsedRealtime();
+        if(held==null&&!createInFlight){
+            if(webTaskLaunchAttempted||ownedWebTask!=null)throw new IOException("WEB_CLEANUP_HELD_HANDLE_MISSING");
+            webDisplayCustody.noCreate();return true;
+        }
+        if(began>=deadline)throw new IOException("WEB_CLEANUP_DEADLINE");
+        webCleanupReadDeadline.set(deadline);
+        try{return webDisplayCustody.close(held,ownedWebTask,began,deadline,SystemClock::elapsedRealtime,
+                new WebHelperOwnedTask.DisplayCustody.Operations(){
+                    public void requireIdentity(Object value,long until)throws Exception{requireWebCleanupIdentity(value,until);}
+                    public boolean displayAbsent(Object value,long until)throws Exception{
+                        if(value!=virtual||SystemClock.elapsedRealtime()>=until)throw new IOException("WEB_CLEANUP_HELD_HANDLE_CHANGED");
+                        return webDisplayAbsent();
+                    }
+                    public void release(Object value)throws Exception{
+                        if(value!=held||value!=virtual)throw new IOException("WEB_CLEANUP_RELEASE_HANDLE_CHANGED");
+                        held.release();
+                    }
+                    public void closeSurface()throws Exception{
+                        if(surfaceReader!=null)surfaceReader.close();if(displayThread!=null)displayThread.quitSafely();
+                    }
+                },retained);
+        }finally{webCleanupReadDeadline.remove();}
+    }
+    private void beginWebCleanup(){
+        Thread cleanup=new Thread(()->{
+            try{synchronized(dispatchGate){
+                boolean known=closeWebHeldDisplay(false,cleanupAt+CLEANUP_MS-100);
+                state=known?releasedState():"CLEANUP_UNKNOWN";
+            }}catch(Throwable unknown){state="CLEANUP_UNKNOWN";terminalReason+=":web_owned_cleanup_unknown";}
+            finally{cleanupDone.countDown();}
+        },"HeptaWebOwnedCleanup");
+        cleanup.setDaemon(true);cleanup.start();
+    }
+    /** The original close protocol is the only accepted operation after business retirement. */
+    private void startWebRetainedCloseServer(){
+        if(!webScope()||!webDisplayCustody.retain()||!webRetainedServerStarted.compareAndSet(false,true))return;
+        Thread serverThread=new Thread(()->{
+            try(LocalServerSocket cleanupServer=new LocalServerSocket(config.socketName)){
+                while(webDisplayCustody.retain()){
+                    LocalSocket peer=cleanupServer.accept();final AtomicBoolean finished=new AtomicBoolean(false);
+                    Thread timer=new Thread(()->{
+                        try{Thread.sleep(4000);}catch(InterruptedException ignored){}
+                        if(!finished.get())try{peer.close();}catch(IOException ignored){}
+                    },"HeptaWebCloseTransportDeadline");timer.setDaemon(true);timer.start();
+                    try{
+                        peer.setSoTimeout(3500);
+                        if(peer.getPeerCredentials().getUid()!=config.ownerUid)continue;
+                        BrokerProtocol.Request request=BrokerProtocol.Request.parse(BrokerProtocol.readFrame(peer.getInputStream()));
+                        request.authenticate(config,peer.getPeerCredentials().getUid());
+                        long now=SystemClock.elapsedRealtime();
+                        if(!"close".equals(request.operation)||request.deadline<=now||request.deadline-now>3500
+                                ||!closing.get()||serve||cleanupDone.getCount()!=0||createInFlight||effectInFlight)
+                            throw new IOException("WEB_RETAINED_CLOSE_NOT_ADMITTED");
+                        byte[] reply=receipts.replay(request);
+                        webRetainedReplyPending=true;
+                        if(reply==null){
+                            if(webDisplayCustody.inFlight())throw new IOException("WEB_RETAINED_CLOSE_IN_FLIGHT");
+                            java.util.concurrent.CountDownLatch done=new java.util.concurrent.CountDownLatch(1);
+                            Thread worker=new Thread(()->{
+                                try{synchronized(dispatchGate){
+                                    closeWebHeldDisplay(true,request.deadline);
+                                    state=webDisplayCustody.known()?releasedState():"CLEANUP_UNKNOWN";
+                                }}catch(Throwable unknown){state="CLEANUP_UNKNOWN";}
+                                finally{done.countDown();}
+                            },"HeptaWebRetainedClose");
+                            worker.setDaemon(true);worker.start();
+                            done.await(Math.max(1,request.deadline-SystemClock.elapsedRealtime()),TimeUnit.MILLISECONDS);
+                            if(done.getCount()!=0)state="CLEANUP_UNKNOWN";
+                            JSONObject result=new JSONObject(new String(response(request,"RELEASED".equals(state),
+                                    "RELEASED".equals(state)?null:"WEB_RETAINED_CLEANUP_UNKNOWN",false),StandardCharsets.UTF_8));
+                            result.put("web_retained_close",true).put("web_original_business_retired",true)
+                                    .put("web_retained_started_elapsed_ms",now).put("web_retained_deadline_elapsed_ms",request.deadline);
+                            reply=result.toString().getBytes(StandardCharsets.UTF_8);receipts.remember(request,reply);
+                        }
+                        BrokerProtocol.writeFrame(peer.getOutputStream(),reply);
+                    }catch(Throwable unknown){
+                        // The old UNKNOWN/task receipt is immutable. Invalid requests never authorize an effect.
+                    }finally{
+                        finished.set(true);try{peer.close();}catch(IOException ignored){}
+                        webRetainedReplyPending=false;
+                    }
+                }
+            }catch(Throwable unavailable){webRetainedServerError=code(unavailable);}
+        },"HeptaWebRetainedCloseServer");
+        serverThread.setDaemon(true);serverThread.start();
+    }
+    private void holdWebCustody(){
+        while(webScope()&&(webDisplayCustody.retain()||webRetainedReplyPending)){
+            startWebRetainedCloseServer();
+            try{Thread.sleep(250);}catch(InterruptedException ignored){}
+        }
     }
 
     private void beginPublicSurfaceDetach(){
@@ -3869,6 +4080,14 @@ public final class BackgroundDisplayBroker {
             if(taskLaunchPolicies.containsKey(r.requestId))value.put("task_launch_policy",taskLaunchPolicies.get(r.requestId));
         }
         if(ownedSingleTask!=null)value.put("owned_single_task",new JSONObject(ownedSingleTask.evidence()));
+        if(config.packages.contains(WebHelperOwnedTask.PACKAGE)){
+            value.put("web_task_launch_attempted",webTaskLaunchAttempted)
+                    .put("owned_web_task",ownedWebTask==null?JSONObject.NULL:new JSONObject(ownedWebTask.evidence()))
+                    .put("web_display_cleanup",new JSONObject(webDisplayCustody.evidence()))
+                    .put("web_retained_server_error",webRetainedServerError==null?JSONObject.NULL:webRetainedServerError);
+            if(r!=null&&r.requestId.equals(webOwnedWindowRequest)&&webOwnedWindow!=null)
+                value.put("web_owned_window",new JSONObject(webOwnedWindow.toString()));
+        }
         if(publicNotesCustody!=null)value.put("personal_notes_cleanup",new JSONObject(publicNotesCustody.evidence()))
                 .put("personal_notes_task_info_diagnostics",new JSONObject(publicNotesReadFailures.evidence()));
         if(r!=null&&r.generalPermission!=null)
