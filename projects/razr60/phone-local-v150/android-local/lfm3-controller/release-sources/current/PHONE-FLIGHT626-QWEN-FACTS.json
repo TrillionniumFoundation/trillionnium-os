@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.public626.native-flight-phone-case.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "target_package": "ctrip.android.view",
+  "controller_entry": "ordinary_main_vd_v1",
+  "business_started": true,
+  "business_pass": false,
+  "outcome": "BLOCKED_AUTHENTICATION_REQUIRED",
+  "result_supported": true,
+  "goal_verified": false,
+  "result_reason": "AUTHENTICATION_REQUIRED",
+  "runtime_verified_at_business_capture": true,
+  "target_verified_at_business_capture": true,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "runtime_config_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+  "model_rounds": 3,
+  "action_attempts": 4,
+  "routing_model_requests": 0,
+  "app_selection_source": "deterministic_explicit_target",
+  "app_selection_rule": "exact_leading_app_clause.v1",
+  "native_search_proposal": {
+    "tool": "search_flights",
+    "provider": "original_qwen_npu_warm_task",
+    "original_parameters_equal": true,
+    "proposal_only": true,
+    "grants_input_authority": false,
+    "business_success_proven": false,
+    "hardware_execution_independently_verified": false
+  },
+  "query": {
+    "from": "北京",
+    "to": "上海",
+    "departure_date": "2027-01-20",
+    "trip": "one_way",
+    "cabin": "economy",
+    "adults": 1,
+    "children": 0,
+    "infants": 0,
+    "booking_authorized": false,
+    "order_submission_authorized": false
+  },
+  "independent_observations": {
+    "actual_calendar_month_read": "2027年1月",
+    "literal_date_selected_and_form_read_back": true,
+    "year_from_owner_or_model": false,
+    "same_form_route_passengers_cabin_read": true,
+    "actual_query_accepted": true,
+    "query_input_route": "actual_ax_click",
+    "calendar_amount_is_verified_fare": false,
+    "flight_cards_and_prices_verified": false,
+    "model_report_is_proof": false
+  },
+  "model_cleanup_record": {
+    "source": "original App terminal; separate native metrics not included here",
+    "cleanup_known": true,
+    "process_started": true,
+    "process_exit_observed": true,
+    "exit_code": 0,
+    "receipt_valid": true
+  },
+  "inner_cleanup_known": true,
+  "outer_owned_release_verified": true,
+  "other_tasks_modified": false,
+  "physical_inputs": 0,
+  "release_main_inputs": 0,
+  "release_cover_inputs": 0,
+  "original_terminal": {
+    "bytes": 91792,
+    "sha256": "95e543283c2c3e52cddcd40a1597f0dea522aa3dc85f5f019697cf4f7f1c9cf6"
+  },
+  "original_business_capture_state": {
+    "bytes": 29217,
+    "sha256": "e4dc71eabe649aa6595d6e3e526f61d8a4b50e178e83d5a016cec41f23ea0bd4"
+  },
+  "original_release": {
+    "bytes": 10561,
+    "sha256": "fa0feb56454874cc9cbd37cd9a0f17a0c383a7ce8d4efc1d21ba14127398313c"
+  },
+  "original_release_state": {
+    "bytes": 29240,
+    "sha256": "0cb132ec9cb3c3a19c48d1fc655ecd4db68778f3c53347a5f14448be521cde65"
+  },
+  "cleanup_only_false_summary_used_as_business_verdict": false,
+  "native_metrics_included": false,
+  "credentials_or_phone_identity_distributed": false,
+  "old_failures_relabelled": false
+}

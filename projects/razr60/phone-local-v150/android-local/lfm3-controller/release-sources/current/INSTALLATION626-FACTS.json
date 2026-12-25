@@ -65,7 +65,7 @@
   },
   "current_configuration_inferred_from_old_setting": false,
   "raw_device_identity_distributed": false,
-  "phone_business_cases626": 0,
+  "phone_business_cases626": 3,
   "phone_business_passes626": 0,
   "attempts": [
     {
@@ -151,5 +151,11 @@
   "optional_sico_pair_present": true,
   "optional_sico_pair_preserved": true,
   "preservation_scope": "original installation before/after observations only",
-  "continuous_current_idle_claimed": false
+  "continuous_current_idle_claimed": false,
+  "subsequent_business_case_facts": [
+    "PHONE-FLIGHT626-QWEN-FACTS.json",
+    "PHONE-MOTO626-QWEN-FACTS.json",
+    "PHONE-PRODUCT626-QWEN-FACTS.json"
+  ],
+  "installation_event_business_actions_unchanged": 0
 }

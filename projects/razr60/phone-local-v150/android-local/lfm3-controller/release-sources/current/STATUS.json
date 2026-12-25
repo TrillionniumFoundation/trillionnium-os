@@ -30,9 +30,9 @@
     "bytes": 2971,
     "sha256": "cb01cfad2ee93ffa3f42fb0425dd30105815e62cf02def1044ba5bac4ecdf844"
   },
-  "current_version_business_cases_in_this_publication": 0,
+  "current_version_business_cases_in_this_publication": 3,
   "current_version_business_passes_in_this_publication": 0,
-  "phone_business_acceptance": "PENDING",
+  "phone_business_acceptance": "THREE_COMPLETED_TASKS_ZERO_BUSINESS_PASSES",
   "historical_failures_relabelled": false,
   "final_saved_model_configuration": "QWEN_NPU_8192_4_PRESERVED_AT_INSTALL_EVENT; NOT_ASSERTED_CONTINUOUSLY_CURRENT",
   "runtime_preservation_alternatives": 7,
@@ -72,7 +72,7 @@
     "added": 0,
     "removed": 0
   },
-  "ordinary_main_vd_native_ctrip_role": "SOURCE_AND_HOST_QUALIFIED; PHONE_PENDING",
+  "ordinary_main_vd_native_ctrip_role": "ACTUAL_ENTRY_DATE_FORM_AND_QUERY_OBSERVED; FLIGHT_GOAL_AUTHENTICATION_REQUIRED",
   "historical623_case_facts": [
     "PHONE-CALCULATOR623-LFM3-FACTS.json",
     "PHONE-FLIGHT623-LFM3-FACTS.json",
@@ -80,8 +80,9 @@
     "PHONE-CALCULATOR623-SICO-FACTS.json"
   ],
   "missing_acceptance": [
-    "ordinary Main virtual-display Ctrip with complete natural owner and actual flight results",
-    "626 Moto and Notally exact save/list/reopen",
+    "authenticated Ctrip query with independently verified flight cards and fares; actual ordinary Main query entry is already observed",
+    "626 Moto exact saved title/body and list/reopen; separate Notally workflow",
+    "626 Xiaomi real product results and details; original App data-error cause remains unestablished",
     "626 local-model Calculator, Sico visual business and other App workflows",
     "626 HOME and local-model single-field matrices",
     "arbitrary-App business coverage",
@@ -119,5 +120,36 @@
     "bytes_identical": true,
     "continuous_current_state_claimed": false
   },
-  "facts_update_parent_commit": "131fb7c0ec1d82529f27338eec5479ccf2f62210"
+  "facts_update_parent_commit": "d4e231a88a80d46c0973da66a61a18c5e9336612",
+  "current_version_business_case_facts": [
+    {
+      "file": "PHONE-FLIGHT626-QWEN-FACTS.json",
+      "outcome": "BLOCKED_AUTHENTICATION_REQUIRED",
+      "business_pass": false
+    },
+    {
+      "file": "PHONE-MOTO626-QWEN-FACTS.json",
+      "outcome": "FAILED_EXACT_EDITOR_READBACK",
+      "business_pass": false
+    },
+    {
+      "file": "PHONE-PRODUCT626-QWEN-FACTS.json",
+      "outcome": "FAILED_APP_REPORTED_DATA_ERROR",
+      "business_pass": false
+    }
+  ],
+  "business_cases_configuration": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "runtime_config_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "each_original_request_bound": true
+  },
+  "business_cases_cleanup": {
+    "model_and_inner_cleanup_verified": 3,
+    "owned_outer_releases_verified": 3,
+    "physical_main_or_cover_inputs": 0,
+    "cleanup_does_not_change_business_verdict": true
+  }
 }

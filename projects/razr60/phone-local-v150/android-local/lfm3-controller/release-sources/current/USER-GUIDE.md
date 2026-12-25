@@ -2,7 +2,7 @@
 
 Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-The last verified phone is 626. The third normal upgrade from 624 succeeded and preserved Qwen3.5 4B / NPU / 8192 / 4; the first two preinstallation refusals remain in the record. Its controller and supervisor are bound to that actual installation. The controls below retain the verified 624 interface and identify the new 626 role and grammar; complete new workflow results remain pending in this checkpoint. A prepared queue, readable page, HOST test or saved model is not a business pass. [Installation facts](INSTALLATION626-FACTS.json)
+The last verified phone is 626. The third normal upgrade from 624 succeeded and preserved Qwen3.5 4B / NPU / 8192 / 4; the first two preinstallation refusals remain in the record. Its controller and supervisor are bound to that actual installation. The controls below retain the verified 624 interface and identify the new 626 role and grammar; three new Qwen workflows have now returned original terminal results: Ctrip required authentication, Moto failed exact editor readback, and Xiaomi reported an App data error. They establish actual entry/tool execution but no business pass. A prepared queue, readable page, HOST test or saved model is not a business pass. [Installation facts](INSTALLATION626-FACTS.json)
 
 ## Prepare and choose Qwen NPU
 
@@ -32,17 +32,21 @@ A complete authored Moto example is:
 
 Use a new unique title for each actual task. Leading zeros, punctuation and decimal formatting are content to preserve, not values to normalize.
 
+The actual 626 Moto case accepted the public text-share request and preserved the title, but the editor exposed the original 29 UTF-16 body units plus 40 trailing LF characters. The original exact-or-one-LF check rejected it before leaving or reopening. Do not trim those characters to claim success; save/list/reopen remains unverified. [Original Moto outcome](PHONE-MOTO626-QWEN-FACTS.json)
+
 The 626 parsers and paired reader also accept this authored flight-query example:
 
 ```text
 在携程查询2027年2月18日广州到杭州的单程机票，1位成人，经济舱。读取真实航班和价格，只查询，不预订、不下单、不付款。
 ```
 
-Replace the date and route with the user's intended query. This is a syntax example, not observed availability or a completed booking. Product and flight goals need real current result cards; search is not checkout or payment.
+Replace the date and route with the user's intended query. This is a syntax example, not observed availability or a completed booking. Product and flight goals need real current result cards; search is not checkout or payment. The actual 626 Xiaomi task typed and read back its query and clicked search, then received an App data-error page without a verified product price or detail. A later network snapshot cannot establish that error's cause during the query. [Original product outcome](PHONE-PRODUCT626-QWEN-FACTS.json)
 
 ## Accounts and the visible Ctrip login window
 
 The current business targets belong to work profile **user10**. Hepta's controller/model live in the personal profile. A login in the user0 copy of an app does not establish a login in the user10 copy. No private login database was copied, and no cross-profile account-sharing mechanism is claimed.
+
+The actual 626 query reached the requested January 20, 2027 date and Beijing→Shanghai form, then displayed the target profile's login page. No verified flight or fare was returned. The user's normal authentication step remains necessary. [Original Ctrip outcome](PHONE-FLIGHT626-QWEN-FACTS.json)
 
 The ordinary UI has a Ctrip-specific **“打开携程后台手动登录”** button. It opens **“携程后台工作资料 · 本人登录”**, resolves the actual user10 Ctrip instance and does not fall back to the personal copy. The window displays its real background screen and current controls, with **“刷新后台画面”**, **“点按此控件”**, **“输入到后台”**, scrolling and **“关闭后台窗口”**. The user completes the real app's login/verification personally, closes the window and waits for cleanup before starting a query. Source availability does not establish that login was executed or succeeded.
 
@@ -56,7 +60,7 @@ Use **“任务与清理记录（展开）”** and **“查看原始任务详�
 
 Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their unchanged 623→624 entry implementation and the real623 Main-VD Calculator result remain historical facts. Version 626 adds a separate owned virtual-display Main role to the ordinary permission handoff; it does not replace Main with BackgroundControl or relax task/token/display checks. [626 role facts](MAIN-ENTRY626-FACTS.json) · [624 entry facts](MAIN-ENTRY624-FACTS.json)
 
-For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. With 626 installed and its controller published, ordinary Main-VD Ctrip phone acceptance still awaits a complete new task result. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
+For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. An actual 626 ordinary Main-VD task has now passed entry, read the real calendar/form and submitted the query. Authentication blocked the flight result; successful entry does not imply completed flight business. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
 
 ## On-phone execution and outstanding acceptance
 

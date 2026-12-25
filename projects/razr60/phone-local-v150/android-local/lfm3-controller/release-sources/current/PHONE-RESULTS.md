@@ -6,7 +6,44 @@ The original third normal 624→626 installation completed successfully. Its com
 
 The successful original upgrade preserved the complete archives, history, preferences, accessibility setting, active model and both optional Sico files. The Qwen3.5 4B / NPU / 8192 / 4 configuration was exactly the same 140 bytes before and after, with SHA-256 `bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7`. All 74 native members were retained from actual 624. The published controller has 31 sources and 23 direct dependencies; its factory performed no Phone actions.
 
-No completed 626 business result is included here yet. The new Main-VD role, complete flight wording, boot reader, Moto dispatch and accessibility input path still need their own task evidence. Installation, configuration preservation, controller publication and resource cleanup are separate from business completion. Older successes and failures below keep their original versions.
+Three subsequent Qwen tasks now have original terminal and release evidence: Ctrip authentication required, Moto exact-readback failure, and Xiaomi App data error. There are **three completed tasks and zero business passes** in this 626 checkpoint. All used Qwen3.5 4B / NPU / 8192 / 4 and ordinary Main on owned virtual displays. Model/inner cleanup and subsequent owned release were verified for each. Older successes and failures keep their original versions.
+
+## 626 original business results
+
+### Qwen Ctrip: actual Main query reached an authentication gate
+
+The first actual 626 Ctrip task ran through ordinary Main on an owned virtual display. Three local-model rounds and four input attempts produced the original Qwen `search_flights` proposal, actual January 2027 calendar selection and fresh date readback, the Beijing–Shanghai one-adult economy form, and an accepted query. The result was `AUTHENTICATION_REQUIRED`, with `goal_verified=false`; no flight cards or ticket prices were verified. The calendar's auxiliary amount was explicitly excluded as a fare. App selection followed the deterministic explicit App clause, with zero model-routing requests.
+
+Runtime and target verification passed in the business capture. The original App terminal reports model exit 0 and a valid cleanup receipt; inner cleanup and the separate owned outer release completed without physical-screen input or modifying other tasks. This is real evidence that the new Main and complete-query paths were exercised. It is not a completed flight search. [Original-case facts](PHONE-FLIGHT626-QWEN-FACTS.json)
+
+### Qwen Moto Notes: draft accepted, exact readback failed
+
+One local Qwen proposal entered the typed Moto workflow, and its single `notes.create` action was accepted through the target App's public SEND entry. The title matched the requested hash. The original body was 29 UTF-16 units / 53 UTF-8 bytes, while the observed editor text was 69 UTF-16 units: the original content followed by 40 LF characters. The diagnostic prefix hash matched the original payload; this check did not trim, rewrite or accept the observed text.
+
+The unchanged exact-or-one-terminal-LF rule rejected that page with `MOTO_NOTES_EXPECTED_PAGE_NOT_READ_BACK`. The workflow did not leave the editor, reopen the note or verify two fresh reopened reads. Accepting the public draft is not proof of saving the requested note. Model exit 0, a valid cleanup receipt, inner cleanup and normal owned outer release were independently retained. The business result remains false; the specific App-internal source of the extra line breaks is not established by this terminal record. [Original-case facts](PHONE-MOTO626-QWEN-FACTS.json)
+
+### Qwen Xiaomi Shop: accepted search, then App data error
+
+One local Qwen request proposed `search_products`. Three actual workflow children—open search, type and normal search—were accepted. The complete fresh editor read back the exact query “小米手环” before the search click. The workflow recorded 20 fresh observations: home, two editor reads, 16 `RESULTS_PENDING` observations and a final `APP_DATA_ERROR`.
+
+The error observation completed 13.191 seconds after the accepted submit, before the original pending and workflow deadlines. This was an App-reported failure, not a model or task timeout. The original complete final AX graph contained only a FrameLayout and the title “数据错误，请检查网络是否正常”; it had no captured image. No current product card, displayed price or detail page was verified. The final independent `this_task_submitted_query_verified` remains false because that result contract also requires a complete unique current search card; an accepted click does not overwrite the stronger result field.
+
+There was no dispatch after the recorded error, no input/model replay and no deadline extension. The model exited with code 0 and a valid cleanup receipt; inner cleanup and ordinary owned outer release were verified, with no other task changed or physical-screen input. The business result remains false. [Original product facts](PHONE-PRODUCT626-QWEN-FACTS.json)
+
+A separate post-cleanup snapshot made 15 read-only commands and no App launch, input, packet test or network-setting write. It found default Wi-Fi with INTERNET/VALIDATED/NOT_VPN, disabled global background/power/idle restrictions, no explicit global DNS/proxy or profile always-on-VPN value, and the target profile's installed App with INTERNET permission. The App was then stopped, its UID state was null and its effective reason was APP_BACKGROUND. These observations cannot establish whether the App was blocked during the query. Neither the business capture nor the later snapshot supplies the original HTTP, DNS or TLS error. The App data-error cause remains unestablished. Raw network dumps containing identifiers are excluded from this public tree.
+
+The original Xiaomi App request was 12.186 s, with native elapsed 12.144163 s, 208 prompt tokens and 13 generated tokens. SDK TTFT was 0.493956 s and decode 13.7684 tokens/s. The first request in this separate worker included 3.237510 s hashing and 6.841980 s model creation. HTP0 and no automatic CPU fallback were reported; independent hardware verification remains false. This constrained request is not a matched benchmark or the complete UI-task duration.
+
+### Qwen Ctrip request timing: two collected observations
+
+| Original request | Worker state | Prompt / generated tokens | SDK TTFT | SDK decode | Native request | App request |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Worker started for this request | 235 / 75 | 0.634863 s | 16.8034 tokens/s | 16.377312 s | 20.406 s |
+| 3 | Same retained worker | 4295 / 47 | 9.144342 s | 14.2077 tokens/s | 12.522204 s | 12.557 s |
+
+Both original App receipts embed successful native request records with `HTP0` selected and automatic CPU fallback false. No independent hardware trace or PMU measurement is claimed. SDK TTFT measures its generation profile, not total cold loading or time from tapping Start. The second request's receipt is not included, so no total three-round performance is computed. These different prompts are not a matched comparison against LFM3 or Sico. Engine-only authorization fields remain false and do not replace the controller's action or business checks. [Sanitized request observations](PHONE-FLIGHT626-QWEN-METRICS.json)
+
+
 
 ## 623 normal installation and publication
 

@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.public626.product-search-phone-case.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "target_package": "com.xiaomi.shop",
+  "controller_entry": "ordinary_main_vd_v1",
+  "business_started": true,
+  "business_pass": false,
+  "outcome": "FAILED_APP_REPORTED_DATA_ERROR",
+  "goal_verified": false,
+  "error": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR",
+  "runtime_verified_at_business_capture": true,
+  "target_verified_at_business_capture": true,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "threads": 4,
+  "runtime_config_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+  "model_rounds": 1,
+  "action_attempts": 3,
+  "routing_model_requests": 0,
+  "app_selection_source": "deterministic_explicit_target",
+  "typed_workflow": {
+    "tool": "search_products",
+    "model_decisions": 1,
+    "child_dispatch_calls": 3,
+    "accepted_child_inputs": 3,
+    "child_roles": [
+      "open_search",
+      "query_field",
+      "normal_search"
+    ],
+    "query": "小米手环",
+    "exact_query_read_back_before_submit": true,
+    "query_submit_click_accepted": true,
+    "model_values_grant_authority": false,
+    "automatic_retry": false,
+    "input_or_model_replayed": false,
+    "workflow_or_task_deadline_extended": false
+  },
+  "result": {
+    "fresh_observations": 20,
+    "results_pending_observations": 16,
+    "final_phase": "APP_DATA_ERROR",
+    "error_observation_completed_after_submit_ms": 13191,
+    "error_before_pending_deadline": true,
+    "error_before_workflow_deadline": true,
+    "model_request_timed_out": false,
+    "result_supported": true,
+    "result_verified": false,
+    "this_task_submitted_query_verified_final": false,
+    "displayed_price_fact_verified": false,
+    "detail_page_verified": false,
+    "order_or_payment_verified": false,
+    "independent_result_reason": "complete_unique_current_search_card_required"
+  },
+  "error_page": {
+    "complete": true,
+    "node_count": 2,
+    "text": "数据错误，请检查网络是否正常",
+    "resource": "com.xiaomi.shop:id/title",
+    "image_captured": false,
+    "http_dns_tls_cause_verified": false
+  },
+  "native_single_request": {
+    "original_app_receipt": {
+      "bytes": 14200,
+      "sha256": "74d127c1adeb46a905bdff87f78dee4b9131fb8122df08e9d774cc90280ae4df"
+    },
+    "request_sequence": 1,
+    "worker_started_this_request": true,
+    "app_elapsed_ms": 12186,
+    "native_elapsed_ms": 12144.163,
+    "sdk_ttft_us": 493956,
+    "prompt_tokens": 208,
+    "generated_tokens": 13,
+    "prefill_tokens_per_second": 422.61219032990164,
+    "decode_tokens_per_second": 13.768444419967212,
+    "hash_ms": 3237.51,
+    "create_ms": 6841.98,
+    "generate_ms": 1436.472,
+    "device_resolved": "HTP0",
+    "automatic_cpu_fallback": false,
+    "generate_attempts": 1,
+    "request_status": 0,
+    "hardware_execution_independently_verified": false,
+    "production_agent_ready": false,
+    "phone_actions_supported_by_engine": false,
+    "native_action_authorized": false,
+    "sdk_ttft_includes_cold_load": false,
+    "business_success_inferred_from_inference": false
+  },
+  "post_cleanup_network_snapshot": {
+    "original_result": {
+      "bytes": 14293,
+      "sha256": "35bb2bb7cb539ed4b605b29cc0f6be100037d69433adbaf48132fdc2345f0d3f"
+    },
+    "scope": "separate read-only snapshot after this task and owned outer release",
+    "readonly_phone_commands": 15,
+    "app_launches": 0,
+    "phone_inputs": 0,
+    "network_settings_written": 0,
+    "network_packets_sent_by_collector": false,
+    "default_network_capabilities": [
+      "WIFI",
+      "INTERNET",
+      "VALIDATED",
+      "NOT_VPN"
+    ],
+    "restrict_background": false,
+    "restrict_power": false,
+    "device_idle": false,
+    "restricted_networking": false,
+    "low_power_standby": false,
+    "explicit_private_dns_setting": null,
+    "explicit_http_proxy_setting": null,
+    "explicit_profile_always_on_vpn_setting": null,
+    "target_internet_permission_granted": true,
+    "target_profile_installed": true,
+    "target_profile_enabled": true,
+    "target_stopped": true,
+    "target_uid_state": null,
+    "target_effective_blocked_reason": "APP_BACKGROUND",
+    "query_time_network_state_observed": false,
+    "query_time_blocking_inferred_from_post_cleanup": false,
+    "endpoint_http_dns_tls_diagnosis_available": false,
+    "cause_of_app_data_error": "NOT_ESTABLISHED",
+    "raw_network_dumps_distributed": false
+  },
+  "model_cleanup_record": {
+    "source": "original App terminal",
+    "cleanup_known": true,
+    "process_started": true,
+    "process_exit_observed": true,
+    "exit_code": 0,
+    "receipt_valid": true
+  },
+  "inner_cleanup_known": true,
+  "outer_owned_release_verified": true,
+  "other_tasks_modified": false,
+  "physical_inputs": 0,
+  "release_main_inputs": 0,
+  "release_cover_inputs": 0,
+  "original_terminal": {
+    "bytes": 187149,
+    "sha256": "76974cd77ee6dc7996bc20d5c7bf3f1d2acde1563f38436ad415cf6fc63458c4"
+  },
+  "original_business_capture_state": {
+    "bytes": 25654,
+    "sha256": "983dcbebb4d54daf300f5473705e99544c13961735794f9af06421d1785e2b73"
+  },
+  "original_final_ax": {
+    "bytes": 12796,
+    "sha256": "6d3754fe8bed79cf5ec331ab0d973c2aa5944d0f59be028dbe884cbd52072977"
+  },
+  "original_release": {
+    "bytes": 5642,
+    "sha256": "d78b4963acfea5c1b8fb42b43618a986fba237c6fa811825ec6488326c420aee"
+  },
+  "original_release_state": {
+    "bytes": 23998,
+    "sha256": "fb4fa9e54c35372a79c89f43527098388bcf202981b53feaf2fc29bb1dfbab1b"
+  },
+  "cleanup_only_false_summary_used_as_business_verdict": false,
+  "private_raw_device_identity_distributed": false,
+  "old_failures_relabelled": false,
+  "captured_business_http_dns_tls_diagnostics_present": false
+}

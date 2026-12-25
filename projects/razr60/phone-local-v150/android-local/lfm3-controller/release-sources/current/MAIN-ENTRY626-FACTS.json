@@ -28,8 +28,18 @@
     "ordinary_start_refusal.py"
   ],
   "owner_preselection_algorithm_unchanged": true,
-  "phone_executed": false,
+  "phone_executed": true,
   "phone_ctrip_success": false,
   "previous623_main_calculator_success_not_relabelled": true,
-  "private_fixtures_distributed": false
+  "private_fixtures_distributed": false,
+  "phone_ctrip_observed": {
+    "fact": "PHONE-FLIGHT626-QWEN-FACTS.json",
+    "business_started": true,
+    "actual_date_and_query_observed": true,
+    "flight_result_verified": false,
+    "terminal_reason": "AUTHENTICATION_REQUIRED",
+    "inner_cleanup_known": true,
+    "outer_owned_release_verified": true
+  },
+  "phone_business_passes_inferred_from_entry": 0
 }
