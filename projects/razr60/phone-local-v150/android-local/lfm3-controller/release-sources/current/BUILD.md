@@ -1,6 +1,6 @@
-# 独立构建 Hepta 592 公开源码
+# 独立构建 Hepta 593 公开源码
 
-本配方使用当前796件公开源码、显式配置及runtime-root，编译全部551件生产Java，并核对完整2474类清单、JAR、应用DEX、资源与runtime载荷。这个完整集合已实际运行一次原八步builder；旧780集合、另一投影及591结果保持各自归属，没有继承其PASS代替本次构建。[本次原结果](PUBLIC-BUILD-RESULT592.json)
+本配方使用当前796件公开源码、显式配置及runtime-root，编译全部551件生产Java，并核对完整2474类清单、JAR、应用DEX、资源与runtime载荷。这个完整集合已实际运行一次原八步builder；旧780集合、另一投影及591结果保持各自归属，没有继承其PASS代替本次构建。[本次原结果](PUBLIC-BUILD-RESULT593.json)
 
 ## 输入与原命令
 
@@ -9,13 +9,13 @@
 将CONFIG.example.json复制到源码树外，填写实际工具和依赖路径。输出目录必须不存在，且不在源码目录内。从本current目录执行：
 
     python3 -I -B build/verify_public_source.py
-    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public592-build
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public593-build
 
 八步依次为javac、D8、aapt compile、aapt link、zipalign、alignment check、badging和permissions。builder前后核对锁定输入，不下载、不签名、不安装、不访问手机，不执行模型或APK内的维护库。模型权重、签名私钥和runtime二进制不在Git中分发。
 
 ## 源码完整性与公开投影
 
-全部551件生产Java与actual592 owner逐字相同。相对本项目完整591投影，仅Manifest、MainActivity、TaskStartReadiness三件变化，其余793件保持。
+全部551件生产Java与actual593 owner逐字相同。相对完整592投影，仅Manifest版本和GeneralAppProductQuery两件变化，其余794件保持。
 
 当前集合补齐早期公开投影缺失的native依赖及warm测试源。文本worker的40项、VLM的40项、owned-force的6项锁定输入共85个唯一文件均已覆盖；原native/tests/test_warm_runtime.py保留当前owner内容。已废弃、在当前owner中不存在的native/owned-leader-force.inc不再混入。具体成员及来源见[SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。
 
@@ -31,7 +31,7 @@
 - 三件历史LiteRT私有资格assets排除。
 - build identity写入本公开投影和synthetic corpus的真实哈希。
 
-私有包104项、公开包101项，99个共用成员完全一致；仅build identity与corpus两个共用成员不同，没有额外公开成员。95项共用runtime、全部74native、应用与依赖DEX及资源相同。[逐成员比较](PUBLIC-BUILD-COMPARISON592.json)
+私有包104项、公开包101项，99个共用成员完全一致；仅build identity与corpus两个共用成员不同，没有额外公开成员。95项共用runtime、全部74native、应用与依赖DEX及资源相同。[逐成员比较](PUBLIC-BUILD-COMPARISON593.json)
 
 ## 本次实际结果
 
@@ -39,14 +39,14 @@
 | --- | --- |
 | 原八步 | 全部exit 0 |
 | 源码／Java／应用类 | 796／551／2474 |
-| 完整JAR | 7,345,930字节；与owner整文件相同 |
-| JAR SHA256 | `2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d` |
-| Public unsigned | 80,151,923字节 |
-| Public unsigned SHA256 | `2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3` |
-| Native | 74成员全部与actual592 owner相同 |
-| 编译提示 | javac保留368字节提示；其它步骤stderr为空 |
+| 完整JAR | 7,347,173字节；与owner整文件相同 |
+| JAR SHA256 | `1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc` |
+| Public unsigned | 80,152,919字节 |
+| Public unsigned SHA256 | `614839f9a68ebbf716e4241674ae555d2b6b894f34ebc2c90dfeedca8e5bb6dc` |
+| Native | 74成员全部与actual593 owner相同 |
+| 编译提示 | javac保留349字节提示；其它步骤stderr为空 |
 | 本公开构建的Phone／模型／签名／安装操作 | 均为0 |
 
-实际安装事件使用owner的原证书签名包：80,433,399字节，SHA256为 `d51e3bc9bbef08479a5b6cc7da2838f97f73dee21593123fb4537e96821a2b3f`。它与本公开unsigned是不同产物。[签名原事实](SIGNING592-FACTS.json) · [安装原事实](INSTALLATION592-FACTS.json)
+实际安装事件使用owner的原证书签名包：80,433,399字节，SHA256为 `edd5c9eea9589e4731d6b1322ab6d9d5212b4e4cd3598ed4b67844ac86b62f62`。它与本公开unsigned是不同产物。[593安装与签名原件索引](STATUS.json)
 
-构建通过不等于手机业务或停止通过。592 Notes业务目标已核实，但三件最终模型关闭原件仍待独立核验；589的32请求比较是历史数据，592的Stop、计算器、携程与购物实测另记。[当前文档状态](STATUS.json)
+构建通过与手机业务验收分别记录。592笔记和计算器已有业务成功及完整关闭原件；589的32请求比较保持原版本。593商品搜索已实际提交并出现商品卡，结果布局识别及详情仍有缺口。[当前文档状态](STATUS.json)

@@ -50,21 +50,21 @@
   ],
   "complete_owner_build_bound": true,
   "current_native_added": 0,
-  "current_native_parent_version": 589,
-  "current_native_replaced": 2,
-  "current_native_retained": 72,
+  "current_native_parent_version": 592,
+  "current_native_replaced": 0,
+  "current_native_retained": 74,
   "expected_application_dex": {
-    "bytes": 7878380,
-    "sha256": "0605283b3af93a02f27d996ac625a404061783642fdaff84a34430797ae7a789"
+    "bytes": 7880528,
+    "sha256": "52ac0548d17f6e30a4217aaf96e1092f46c3c94252ac11b9f92b5652c419992c"
   },
   "expected_public_identity": {
     "bytes": 120017,
-    "sha256": "03cb053de5b4932d306ad00ffa63a994d612951e8caadf81a9b332fa5baeb5db"
+    "sha256": "467273754971c23b55c1c1ecdca90d7987f6131ddf470af4b3b0ab9a7940fb37"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "9d5fd51a03754d479b66397aa0cab7f857df3e9168ba2f746ef57793e549c285"
+      "sha256": "15ad4118e31d16db81b2b866f0656bab50037540e9fc41acf957847604cd23ad"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -75,20 +75,17 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "native_replacement_members": [
-    "lib/arm64-v8a/libhepta_local_runner.so",
-    "lib/arm64-v8a/libhepta_local_vlm_runner.so"
-  ],
+  "native_replacement_members": [],
   "owner_complete_jar": {
-    "bytes": 7345930,
-    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
+    "bytes": 7347173,
+    "sha256": "1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc"
   },
   "owner_complete_unsigned_apk": {
     "bytes": 80415616,
-    "sha256": "5421fff4a5ddf339b3d55608fa623fc0cd0a0d8d043a478ed4b9c5aed39d09bc"
+    "sha256": "0f365b446f147316a9a0b91c7c4f9b50124598ef484d2f024404c00ff80faf1c"
   },
   "private_benchmark_corpus_included": false,
-  "public_projection_parent_version": 591,
+  "public_projection_parent_version": 592,
   "public_projection_tool_source_version": 591,
   "public_runtime_member_count": 96,
   "runtime_members": {
@@ -482,7 +479,7 @@
   "source_parent_native_replaced": 0,
   "source_parent_native_retained": 74,
   "source_parent_revision": 1,
-  "source_parent_version": 591,
+  "source_parent_version": 592,
   "source_revision": 1,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
@@ -512,6 +509,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 592,
-  "version_name": "0.592.0-local-bg-litert"
+  "version_code": 593,
+  "version_name": "0.593.0-local-bg-litert"
 }

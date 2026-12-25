@@ -1,7 +1,5 @@
 {
   "all_production_java_byte_equal_owner": true,
-  "build_or_test_invocations_in_this_metadata_step": 0,
-  "complete_jar_equal_owner": true,
   "completed_native_source_supplements": [
     "native/generate_adapter.py",
     "native/geniex012_abi.py",
@@ -28,6 +26,45 @@
   },
   "existing_other592_result_covers_this_identity": false,
   "expected_java_classes": 2474,
+  "historical_591_to592_public_projection": {
+    "source_changes_from_complete591": [
+      {
+        "after": {
+          "bytes": 4884,
+          "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+        },
+        "before": {
+          "bytes": 4884,
+          "sha256": "a50cf9c4e2c78cab597fd10951dc1b896dbd351af2832774380c2f07a21cf817"
+        },
+        "path": "AndroidManifest.xml"
+      },
+      {
+        "after": {
+          "bytes": 205353,
+          "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+        },
+        "before": {
+          "bytes": 204951,
+          "sha256": "373cfe637c43c62c6a12adf2cfefea518cbcba815ca1862d6437dc3a7a810515"
+        },
+        "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+      },
+      {
+        "after": {
+          "bytes": 8892,
+          "sha256": "37f6750b203fc9d0eeb663585530da2b36ad9d2f05828605edeb081f4781c127"
+        },
+        "before": {
+          "bytes": 8425,
+          "sha256": "90fe9f17c19ff83a41c081ed383dd1b9d708db685c4f832996af3a22493062ba"
+        },
+        "path": "src/org/trillionnium/hepta/local/TaskStartReadiness.java"
+      }
+    ],
+    "source_changes_from_complete591_count": 3,
+    "source_unchanged_from_complete591_count": 793
+  },
   "java_sources": 551,
   "native_source_inputs": {
     "all_included_exact": true,
@@ -38,48 +75,56 @@
   },
   "obsolete_unowned_include_omitted": "native/owned-leader-force.inc",
   "owner_build": {
-    "bytes": 8303,
-    "sha256": "59ce1b25cac93162777b18db4ce6b8a91a996847455b72f9b1354e7868c7f621"
+    "bytes": 8640,
+    "sha256": "c14e9bfd21240d3844a43f595e80e2c1191390177b6f13eec35d5edba365bf3c"
   },
   "owner_compiled_app": {
-    "bytes": 7345930,
-    "sha256": "2677eee37c88672ac2e270ccb13abd3e70145f15092bcee4c9cd142d9ea03b1d"
+    "bytes": 7347173,
+    "sha256": "1f5626f6107e2726f0a5f3cd885106e7d34d5a4caa7449aae65a482e672eb9dc"
+  },
+  "owner_qualification": {
+    "bytes": 16229,
+    "sha256": "0e67eaab4cd93ddf8ce1198df49fa318b5adef8e6267b07a309b0d6e9c235dc4"
+  },
+  "owner_qualification_scope": {
+    "actual_Android_UI_success_claimed": false,
+    "actual_product_consumer_cases": 24,
+    "actual_product_consumer_checks": 24,
+    "actual_product_java_cases": 42,
+    "actual_product_java_checks": 127,
+    "business_success_claimed": false,
+    "inherited_tests_counted_as_new": false,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed": 35,
+    "original_budget36_passed": false
   },
   "owner_source_count": 1935,
   "owner_source_manifest": {
     "bytes": 358324,
-    "sha256": "9ce2b28b1f7375b59685ad68f85b072320716d6becb54d95af15eddfd1a009d1"
+    "sha256": "260860639450699133d1029e90c97f65205fd46e040fa430cc56da0f37732094"
   },
   "owner_unsigned_apk": {
     "bytes": 80415616,
-    "sha256": "5421fff4a5ddf339b3d55608fa623fc0cd0a0d8d043a478ed4b9c5aed39d09bc"
+    "sha256": "0f365b446f147316a9a0b91c7c4f9b50124598ef484d2f024404c00ff80faf1c"
+  },
+  "parent_public_projection": {
+    "bytes": 7111,
+    "sha256": "d4d47b74bebe149ae005878124e54b0c816f412a94465ddb0d9bb374f70ace9c"
   },
   "previous591_complete796_build": {
     "bytes": 4022,
     "sha256": "0ddd45956f348556ad05041ee5d8ecc8c8c6560886be632e8b7900e405f3648f"
   },
-  "previous780_build_applies_only_to_previous_manifest": true,
-  "private_inputs_distributed": false,
-  "public_build_comparison": {
-    "bytes": 2622,
-    "sha256": "5bff067acff7ab45ebea83fa2cd5acaf3409fdc0b1531b1b3d488836f44fc8d5"
-  },
-  "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON592.json",
-  "public_build_executed": true,
-  "public_build_pending": false,
-  "public_build_result": {
+  "previous592_complete796_build": {
     "bytes": 4027,
     "sha256": "deaee05a7bcad3050b761601c94ff5ae15f2110164b5bb4b3031878cf55e61cf"
   },
-  "public_build_result_file": "PUBLIC-BUILD-RESULT592.json",
-  "public_installed": false,
-  "public_projection_parent_version": 591,
-  "public_signed": false,
-  "public_unsigned_apk": {
-    "bytes": 80151923,
-    "sha256": "2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3"
-  },
-  "schema": "hepta.public592.source-projection.v1",
+  "previous780_build_applies_only_to_previous_manifest": true,
+  "private_inputs_distributed": false,
+  "public_build_executed": true,
+  "public_build_pending": false,
+  "public_projection_parent_version": 592,
+  "schema": "hepta.public593.source-projection.v1",
   "source_adaptations": {
     "assets/local-tool-benchmark/corpus.json": {
       "carrier": "Root590 preserved public projection",
@@ -182,46 +227,82 @@
     }
   },
   "source_additions": 0,
-  "source_changes_from_complete591": [
+  "source_changes_from_complete592": [
     {
       "after": {
         "bytes": 4884,
-        "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+        "sha256": "2a890e5e542cce1d3d5a537980cb120ad6d749120086c4436e9b588ca7341330"
       },
       "before": {
         "bytes": 4884,
-        "sha256": "a50cf9c4e2c78cab597fd10951dc1b896dbd351af2832774380c2f07a21cf817"
+        "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
       },
       "path": "AndroidManifest.xml"
     },
     {
       "after": {
-        "bytes": 205353,
-        "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+        "bytes": 28724,
+        "sha256": "7cdb99e53501916373e3b8d02185fa5acee194c9068d2446f016ebb24d454150"
       },
       "before": {
-        "bytes": 204951,
-        "sha256": "373cfe637c43c62c6a12adf2cfefea518cbcba815ca1862d6437dc3a7a810515"
+        "bytes": 24102,
+        "sha256": "28162caacf2e394bb996d7f474a2904c8f7fe99265724c56aae85e7de5aafa4c"
       },
-      "path": "src/org/trillionnium/hepta/local/MainActivity.java"
-    },
-    {
-      "after": {
-        "bytes": 8892,
-        "sha256": "37f6750b203fc9d0eeb663585530da2b36ad9d2f05828605edeb081f4781c127"
-      },
-      "before": {
-        "bytes": 8425,
-        "sha256": "90fe9f17c19ff83a41c081ed383dd1b9d708db685c4f832996af3a22493062ba"
-      },
-      "path": "src/org/trillionnium/hepta/local/TaskStartReadiness.java"
+      "path": "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java"
     }
   ],
-  "source_changes_from_complete591_count": 3,
+  "source_changes_from_complete592_count": 2,
   "source_count": 796,
   "source_files_equal_owner": 787,
-  "source_parent_version": 591,
+  "source_parent_version": 592,
   "source_removals": 0,
-  "source_unchanged_from_complete591_count": 793,
-  "version_code": 592
+  "source_unchanged_from_complete592_count": 794,
+  "version_code": 593,
+  "preparation_public_build_state": {
+    "executed": false,
+    "pending": true
+  },
+  "public_signed": false,
+  "public_installed": false,
+  "complete_jar_equal_owner": true,
+  "build_or_test_invocations_in_this_metadata_step": 0,
+  "public_build_result": {
+    "bytes": 4028,
+    "sha256": "755de6e5a37913769c8b8ec2becae924dd32939508c04442e2a8d8a9e0ba80da"
+  },
+  "public_build_result_file": "PUBLIC-BUILD-RESULT593.json",
+  "public_unsigned_apk": {
+    "bytes": 80152919,
+    "sha256": "614839f9a68ebbf716e4241674ae555d2b6b894f34ebc2c90dfeedca8e5bb6dc"
+  },
+  "historical592_public_build_completion": {
+    "public_build_result": {
+      "bytes": 4027,
+      "sha256": "deaee05a7bcad3050b761601c94ff5ae15f2110164b5bb4b3031878cf55e61cf"
+    },
+    "public_build_result_file": "PUBLIC-BUILD-RESULT592.json",
+    "public_build_comparison": {
+      "bytes": 2622,
+      "sha256": "5bff067acff7ab45ebea83fa2cd5acaf3409fdc0b1531b1b3d488836f44fc8d5"
+    },
+    "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON592.json",
+    "public_unsigned_apk": {
+      "bytes": 80151923,
+      "sha256": "2a3303beb4985aa796027fdd79f6c06eb1cb087cc83c9003ac58bb3c008fb5e3"
+    },
+    "public_signed": false,
+    "public_installed": false,
+    "complete_jar_equal_owner": true
+  },
+  "actual_git_parent": {
+    "commit": "1f21d47f97a63567702841e59fe991a78e2e8b39",
+    "source_provenance_blob": "8fee2cbd9b9ea8b38c4c8a9405a85e16aa24f464"
+  },
+  "public_build_comparison": {
+    "bytes": 2649,
+    "sha256": "d35d4a156ac05c3a5bd39f17f92ec002916020d68e3960ff1330b5d52b51301f"
+  },
+  "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON593.json",
+  "owner_apk_reproduced": false,
+  "private_public_member_differences_accounted_for": true
 }
