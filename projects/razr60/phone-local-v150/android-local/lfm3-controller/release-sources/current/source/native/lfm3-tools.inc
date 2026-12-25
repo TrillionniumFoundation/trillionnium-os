@@ -95,8 +95,8 @@ static bool hepta_lfm3_tools_prepare(const Options *o,const Input inputs[4],cons
             ||!hepta_lfm3_hex(f[3],64)||!hepta_lfm3_hex(f[4],64)||!*f[5]||!hepta_lfm3_hex(f[6],64)
             ||strcmp(f[7],inputs[2].digest)||strcmp(f[8],inputs[0].digest)||strcmp(f[9],inputs[1].digest)
             ||strcmp(f[6],t->policy.digest)||!*f[10]||!*f[11]
-            ||!hepta_lfm3_decimal(f[12],20,&t->omitted)||!hepta_lfm3_decimal(f[13],8,&t->history)
-            ||t->omitted+t->history>20)return false;
+            ||!hepta_lfm3_decimal(f[12],40,&t->omitted)||!hepta_lfm3_decimal(f[13],8,&t->history)
+            ||t->omitted+t->history>40)return false;
     char owner_sha[65];hash_bytes(f[11],strlen(f[11]),owner_sha);if(strcmp(owner_sha,f[3]))return false;
     hash_bytes(f[10],strlen(f[10]),t->tools_sha);
     size_t history_bytes=0;

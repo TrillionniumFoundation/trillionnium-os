@@ -608,6 +608,72 @@ final class GeneralAppResource {
             }
         }
 
+        /** A single packet for the fixed public SEND component, retained by the
+         * original Run. Preparation is not launch authority and never retries. */
+        private PreparedMotoNotes motoNotesPrepared;
+        PreparedMotoNotes prepareMotoNotes(WindowOwnership window,String attempt,String modelRun,String observation,
+                String graph,String windowSet,String title,String body,long originalDeadline)throws Exception{
+            requireReadActive();owner.requireCurrent();
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(selected.target);
+            long now=SystemClock.elapsedRealtime();
+            window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
+            long deadline=preparedBackDeadline(now,expires,window.expiresElapsedMs,Math.min(originalDeadline,now+4000));
+            JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppNotesCreateRequest.VERSION)
+                    .put("op",org.trillionnium.hepta.background.GeneralAppNotesCreateRequest.OP)
+                    .put("request_id",UUID.randomUUID().toString()).put("generation",generation)
+                    .put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
+                    .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256)
+                    .put("window_id",window.windowId).put("task_id",window.taskId).put("owner_task_id",task)
+                    .put("owner_sha256",intent.ownerSha256).put("model_run_id",modelRun).put("observation_id",observation)
+                    .put("graph_sha256",graph).put("window_set_sha256",windowSet).put("attempt_id",attempt)
+                    .put("window_ownership_wire",window.wire()).put("target_uid",selected.target.fullUid)
+                    .put("notes_title",title).put("payload",body);
+            BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+            synchronized(this){
+                if(motoNotesPrepared!=null)throw new IllegalStateException("GENERAL_MOTO_DRAFT_ALREADY_PREPARED");
+                motoNotesPrepared=new PreparedMotoNotes(window,request,attempt,now,deadline);return motoNotesPrepared;
+            }
+        }
+        final class PreparedMotoNotes {
+            final WindowOwnership window;final JSONObject request;
+            final String attempt;final long preparedAt,deadline;private final Thread thread=Thread.currentThread();
+            private boolean entered;
+            private PreparedMotoNotes(WindowOwnership w,JSONObject r,String a,long at,long until){
+                window=w;request=r;attempt=a;preparedAt=at;deadline=until;
+            }
+            void requireReady()throws Exception{
+                if(motoNotesPrepared!=this||entered||Thread.currentThread()!=thread)
+                    throw new IllegalStateException("GENERAL_MOTO_ORIGINAL_PREPARATION_REQUIRED");
+                requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();
+                if(now<preparedAt)throw new IllegalStateException("GENERAL_MOTO_PREPARATION_CLOCK");
+                window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
+                preparedBackDeadline(now,expires,window.expiresElapsedMs,deadline);
+            }
+            synchronized JSONObject send()throws Exception{
+                requireReady();entered=true;
+                BackgroundSession.RootRpcReply actual=null;String failure=null;
+                try{
+                    owner.requireCurrent();
+                    actual=BackgroundSession.exchangeGeneralNotesWithPeer("hepta-bg-"+generation,generation,request,
+                            (int)Math.min(10000,deadline-SystemClock.elapsedRealtime()+500),owner::cancelled,selected.choice);
+                    JSONObject reply=acceptResponse(actual,request,false);
+                    if(actual.peerUid!=0||!Boolean.TRUE.equals(reply.get("ok"))||!Boolean.TRUE.equals(reply.get("dispatched")))
+                        throw new IllegalStateException("GENERAL_MOTO_ROOT_RETURN_NOT_CONFIRMED");
+                    JSONObject checked=GeneralAppMotoNotesReceipt.validate(request,reply.getJSONObject("fixed_intent"),selected.target,window);
+                    checked.put("actual_root_peer_uid",actual.peerUid);save(false);return checked;
+                }catch(Exception error){failure=HeptaAccessibilityService.message(error);throw error;}
+                finally{
+                    JSONObject record=new JSONObject().put("schema","hepta.general-moto-notes-rpc.v1")
+                            .put("task_id",task).put("generation",generation).put("attempt_id",attempt).put("request",request)
+                            .put("actual_root_peer_uid",actual==null?JSONObject.NULL:actual.peerUid)
+                            .put("response",actual==null?JSONObject.NULL:actual.response)
+                            .put("error",failure==null?JSONObject.NULL:failure).put("replay_allowed",false);
+                    MobiMindPrivateFiles.writeNew(new File(directory,"moto-notes-rpc-"+attempt+".json"),
+                            record.toString().getBytes(StandardCharsets.UTF_8));
+                }
+            }
+        }
+
         PreparedBack prepareBack(WindowOwnership window,String attempt,String modelRun,String observation,
                 String graph,String windowSet,long originalDeadline)throws Exception{
             requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();

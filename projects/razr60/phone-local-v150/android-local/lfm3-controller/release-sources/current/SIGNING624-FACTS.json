@@ -1,0 +1,55 @@
+{
+  "apk_distributed_in_git": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "commands": [
+    {
+      "exit_code": 0,
+      "label": "unsigned-alignment"
+    },
+    {
+      "exit_code": 0,
+      "label": "unsigned-badging"
+    },
+    {
+      "exit_code": 0,
+      "label": "unsigned-permissions"
+    },
+    {
+      "exit_code": 0,
+      "label": "key-certificate"
+    },
+    {
+      "exit_code": 0,
+      "label": "sign-once"
+    },
+    {
+      "exit_code": 0,
+      "label": "signed-certificate"
+    },
+    {
+      "exit_code": 0,
+      "label": "signed-alignment"
+    }
+  ],
+  "credentials_distributed": false,
+  "no_internet_permission": true,
+  "original_result": {
+    "bytes": 4675,
+    "sha256": "fcef44568f1e9f72c995e60bcbe88fca8c0a5d05a2109454fa4e3f3cafd24d09"
+  },
+  "passed": true,
+  "phone_business_success_claimed": false,
+  "schema": "hepta.public624.signing-facts.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80531703,
+    "sha256": "12eaa847c3d4d9df2d556da65ef2bfd799431658757f8273d17ea8b19d3ba3a2"
+  },
+  "signer_invocations": 1,
+  "unsigned_apk": {
+    "bytes": 80513920,
+    "sha256": "ccc62d58e4346c418ad701f7e23979186974dae891f46e839b0ab9b204f034e5"
+  },
+  "version_code": 624,
+  "version_name": "0.624.0"
+}

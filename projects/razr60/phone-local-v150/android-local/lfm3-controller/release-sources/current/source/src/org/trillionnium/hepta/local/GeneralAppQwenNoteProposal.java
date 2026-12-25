@@ -54,6 +54,7 @@ final class GeneralAppQwenNoteProposal {
         final TaskAuthorization.Frame frame;
         final String originalInstruction,expectedTitle,expectedContent,observationId,system,ownerFieldSourcesJson;
         final File files;
+        final boolean moto;
         private final AtomicBoolean callbackClaimed=new AtomicBoolean();
         private DecisionGrammar grammar;
         private boolean grammarClaimed,submitted;
@@ -64,15 +65,16 @@ final class GeneralAppQwenNoteProposal {
             need(run!=null&&context!=null&&context.run==run&&run.resource!=null
                     &&run.inference instanceof RuntimeInferenceAdapter&&configured(run.runtime.configuration())
                     &&run.qwenNoteRequest==null&&run.originalBoundModelTask==null
-                    &&run.notallyWriteGrant==null&&run.actions==0&&run.modelRounds==0&&run.round==null
+                    &&run.notallyWriteGrant==null&&run.motoNotesGrant==null&&run.actions==0&&run.modelRounds==0&&run.round==null
                     &&run.notes.exactTask()&&!run.notes.writeForbidden,"ORIGINAL_CREATE_REQUEST");
-            run.requireCurrent();context.requireNotallyWorkflowSource();
+            run.requireCurrent();moto=GeneralAppMotoNotesTool.target(run.resource.target());
+            if(moto)context.requireMotoNotesWorkflowSource();else context.requireNotallyWorkflowSource();
             this.run=run;resource=run.resource;runtime=run.runtime;config=runtime.configuration();
             adapter=(RuntimeInferenceAdapter)run.inference;
             need(adapter.configuration()==config&&!adapter.requiresObservedBinding()
                     &&!adapter.acceptsObservedImage()&&adapter.modelOutputDispatchAllowed()
-                    &&GeneralAppNotallyNotes.supports(resource.target())
-                    &&context.notes.progress==run.notes&&context.notes.supported&&context.notes.notally
+                    &&(moto?GeneralAppMotoNotesTool.eligible(run):GeneralAppNotallyNotes.supports(resource.target()))
+                    &&context.notes.progress==run.notes&&context.notes.supported&&(moto?!context.notes.notally:context.notes.notally)
                     &&resource.owner==run&&resource.selected==run.selected&&resource.display>1,
                     "ORIGINAL_RUNTIME_AND_NOTALLY");
             this.files=files;
@@ -106,7 +108,7 @@ final class GeneralAppQwenNoteProposal {
                     &&run.intent.owner.equals(originalInstruction)&&run.notes.intent==run.intent
                     &&run.notes.exactTask()&&!run.notes.writeForbidden
                     &&expectedTitle.equals(run.notes.title)&&expectedContent.equals(run.notes.body)
-                    &&GeneralAppNotallyNotes.supports(resource.target()),"REQUEST_RETIRED_OR_CHANGED");
+                    &&(moto?GeneralAppMotoNotesTool.eligible(run):GeneralAppNotallyNotes.supports(resource.target())),"REQUEST_RETIRED_OR_CHANGED");
             run.requireCurrent();run.gate.ready();binding.requireCurrent(run.task,config);resource.requireReadActive();
         }
         void claimGrammar(TaskAuthorization.Frame sameFrame)throws Exception{

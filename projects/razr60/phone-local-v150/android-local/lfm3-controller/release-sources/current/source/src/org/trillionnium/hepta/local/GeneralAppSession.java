@@ -717,6 +717,7 @@ final class GeneralAppSession {
         volatile GeneralAppMobiNoteProposal.Request mobiNoteRequest;
         volatile GeneralAppMini5NoteProposal.Request mini5NoteRequest;
         GeneralAppNotallyWriteTool.Grant notallyWriteGrant;
+        GeneralAppMotoNotesTool.Grant motoNotesGrant;
         GeneralAppProductSearchTool.Grant productSearchGrant;
         GeneralAppCalculatorTool.Grant calculatorToolGrant;
         JSONObject calculatorWorkflowReference;
@@ -1120,7 +1121,7 @@ final class GeneralAppSession {
 
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
-            JSONObject notallyWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null;
+            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
@@ -1240,6 +1241,20 @@ final class GeneralAppSession {
                             toolWorkflowComplete=productDetailWorkflowResult.getBoolean("goal_verified");
                         }finally{
                             if(productDetail.active()&&productDetailWorkflowResult==null)productDetailWorkflowResult=productDetail.evidence(false);
+                        }
+                    }
+                }else if(resource!=null&&GeneralAppMotoNotesTool.target(resource.target())&&notes.localWrite){
+                    if(!GeneralAppMotoNotesTool.eligible(this))
+                        throw new IllegalStateException("Moto 备忘录的后台标题控件不支持虚拟屏；当前公开草稿流程需要 Qwen NPU 与完整原始标题、正文。可在支持的 Notally 中执行，未对旧标题控件重试。");
+                    try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
+                        observed=context.evidence;
+                        try{
+                            motoNotesWorkflowResult=executeQwenMotoNotesWrite(context);
+                            toolWorkflowComplete=motoNotesWorkflowResult.getBoolean("goal_verified");
+                        }finally{
+                            if(motoNotesWorkflowResult==null&&motoNotesGrant!=null)motoNotesWorkflowResult=motoNotesGrant.workflow.result();
+                            if(motoNotesWorkflowResult!=null)stepEvidence.put(new JSONObject()
+                                    .put("actor_kind","tool_workflow").put("model_issued",false).put("workflow",motoNotesWorkflowResult));
                         }
                     }
                 }else if(wantsNotallyWriteWorkflow()){
@@ -1452,6 +1467,7 @@ final class GeneralAppSession {
                             .put("goal_verified",goal).put("model_reported_complete",reportedComplete)
                             .put("tool_workflow_complete",toolWorkflowComplete)
                             .put("calculator_tool_workflow",calculatorWorkflowReference==null?JSONObject.NULL:calculatorWorkflowReference)
+                            .put("moto_notes_tool_workflow",motoNotesWorkflowResult==null?JSONObject.NULL:motoNotesWorkflowResult)
                             .put("notally_tool_workflow",notallyWorkflowResult==null?JSONObject.NULL:notallyWorkflowResult)
                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
                             .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
@@ -1696,6 +1712,74 @@ final class GeneralAppSession {
             MobiMindPrivateFiles.writeNew(new File(resource.directory,"typed-search-proposal.json"),evidence.toString().getBytes(StandardCharsets.UTF_8));
             if("search_flights".equals(proposal.tool))GeneralAppSearchOrigin.publishNative(this,request,proposal);
             stepEvidence.put(evidence);
+        }
+
+        private JSONObject executeQwenMotoNotesWrite(GeneralAppObservation context)throws Exception{
+            requireCurrent();context.requireMotoNotesWorkflowSource();
+            if(!GeneralAppMotoNotesTool.eligible(this)||!GeneralAppQwenNoteProposal.configured(runtime.configuration())
+                    ||!notes.exactTask()||notes.writeForbidden||qwenNoteRequest!=null||originalBoundModelTask!=null
+                    ||notallyWriteGrant!=null||motoNotesGrant!=null||round!=null||modelRounds!=0||actions!=0
+                    ||!(inference instanceof RuntimeInferenceAdapter))
+                throw new IllegalStateException("GENERAL_QWEN_MOTO_ORIGINAL_PROPOSAL_REQUIRED");
+            final GeneralAppQwenNoteProposal.Request request=GeneralAppQwenNoteProposal.create(
+                    this,context,RuntimeConfigTransaction.contextFiles(session.app));
+            qwenNoteRequest=request;request.requireScope();
+            final LocalInference.CurrentTask original=request.originalTask;
+            final DecisionGrammar grammar=DecisionGrammar.createQwenNoteProposal(request,request.frame);
+            final long began=SystemClock.elapsedRealtime(),grace=inference.requestCompletionGraceMillis();
+            final long timeout=Math.min(generalRequestTimeout(runtime.configuration(),began,context.started,workDeadline(),grace),
+                    workDeadline()-began-grace);
+            if(timeout<5000)throw new IllegalStateException("GENERAL_QWEN_MOTO_ORIGINAL_PROPOSAL_BUDGET");
+            final long nativeDeadline=began+timeout;
+            final Round pending=new Round(new Round.Authority(){
+                public void requireCurrent(){Run.this.requireCurrent();}
+                public boolean cancelled(){return Run.this.cancelled();}
+                public boolean owns(Round value){return round==value;}
+            },context.id,Math.min(workDeadline(),nativeDeadline+grace));
+            final AtomicReference<GeneralAppQwenNoteProposal.Proposal> accepted=new AtomicReference<>();
+            round=pending;boolean returned=false;GeneralAppQwenNoteProposal.Proposal proposal;
+            try{
+                session.state(this,"本机 NPU 模型正在把原指令转换为一次 write_note 工具提案……");
+                pending.publishHandle(modelCall(()->request.submit(nativeDeadline,pending.deadline,
+                        new GeneralAppQwenNoteProposal.Callback(){
+                    public void onProposal(GeneralAppQwenNoteProposal.Request exact,GeneralAppQwenNoteProposal.Proposal value){
+                        synchronized(pending){
+                            try{
+                                if(exact!=request||value==null)throw new IllegalStateException("GENERAL_QWEN_MOTO_FOREIGN_CALLBACK");
+                                value.requireCurrent(original,request);
+                                if(!accepted.compareAndSet(null,value))return;
+                                pending.success(value.rawText,value.modelRunId,SystemClock.elapsedRealtime());
+                            }catch(Exception failure){pending.failure(HeptaAccessibilityService.message(failure),SystemClock.elapsedRealtime());}
+                        }
+                    }
+                    public void onFailure(String error,boolean cleanupKnown){pending.failure(error,SystemClock.elapsedRealtime());}
+                })));
+                if(cancelled())pending.cancel();
+                while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
+                    requireCurrent();
+                    if(SystemClock.elapsedRealtime()>=pending.deadline){
+                        pending.cancel();throw new IllegalStateException("GENERAL_QWEN_MOTO_PROPOSAL_EXPIRED");
+                    }
+                }
+                requireCurrent();pending.requireAccepted();proposal=accepted.get();
+                if(proposal==null||!proposal.rawText.equals(pending.raw)||!proposal.modelRunId.equals(pending.modelRunId))
+                    throw new IllegalStateException("GENERAL_QWEN_MOTO_ACCEPTED_PROPOSAL_CHANGED");
+                proposal.requireCurrent(original,request);returned=true;
+            }finally{if(returned)pending.retire();else pending.cancel();if(round==pending)round=null;}
+            requireCurrent();modelRounds++;
+            MobiMindPrivateFiles.writeNew(new File(resource.directory,"model-"+proposal.modelRunId+".json"),new JSONObject()
+                    .put("schema","hepta.general-app-model-response.v1").put("task_id",task).put("observation_id",context.id)
+                    .put("model_run_id",proposal.modelRunId).put("runtime_generation",runtime.id).put("grammar_schema",grammar.schema)
+                    .put("grammar_sha256",grammar.sha256).put("prompt_utf8_bytes",intent.owner.getBytes(StandardCharsets.UTF_8).length)
+                    .put("prompt_sha256",GeneralAppContract.sha(intent.owner.getBytes(StandardCharsets.UTF_8)))
+                    .put("image_captured",false).put("image_sha256",JSONObject.NULL)
+                    .put("model_maximum_tokens",GeneralAppQwenNoteProposal.MAX_TOKENS).put("model_profile",runtime.configuration().profile.id)
+                    .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("qwen_note_proposal",proposal.evidence())
+                    .put("context_observation_used_as_model_input",false).put("external_model_used",false)
+                    .toString().getBytes(StandardCharsets.UTF_8));
+            proposal.requireCurrent(original,request);
+            session.state(this,"本机 write_note 提案已核对原指令，正在后台创建、保存并重新打开逐字核验……");
+            return GeneralAppMotoNotesTool.execute(this,original,request,proposal,context);
         }
 
         private boolean wantsNotallyWriteWorkflow(){

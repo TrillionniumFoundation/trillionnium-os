@@ -1651,6 +1651,8 @@ final class BackgroundSession {
     }
     static RootRpcReply exchangeWithPeer(String name,String generation,JSONObject request,int timeout,
             HeptaAccessibilityService.Cancellation cancellation)throws Exception{
+        if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppNotesCreateRequest.VERSION)
+            throw new IOException("General Notes needs its original selected-App transport binding");
         if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppEditCommitRequest.VERSION)
             throw new IOException("General edit-commit needs its original selected-App transport binding");
         if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppVisualRequest.VERSION)
@@ -1677,6 +1679,16 @@ final class BackgroundSession {
                 ||!choice.installation.packageName.equals(parsed.packageName))
             throw new IOException("General edit-commit selected-App request differs");
         org.trillionnium.hepta.background.GeneralAppEditCommitRequest.requireTarget(choice.installation);
+        return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,choice);
+    }
+    static RootRpcReply exchangeGeneralNotesWithPeer(String name,String generation,JSONObject request,int timeout,
+            HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget choice)throws Exception{
+        BrokerProtocol.Request parsed=BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+        if(choice==null||!choice.known()||parsed.generalNotes==null
+                ||!choice.installation.sha256.equals(parsed.profileTargetSha256)
+                ||!choice.installation.packageName.equals(parsed.packageName))
+            throw new IOException("General Notes selected-App request differs");
+        org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(choice.installation);
         return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,choice);
     }
     static RootRpcReply exchangeGeneralBackWithPeer(String name,String generation,JSONObject request,int timeout,
@@ -1710,6 +1722,9 @@ final class BackgroundSession {
         org.trillionnium.hepta.background.GeneralAppEditCommitRequest edit=general!=null
                 &&request.getInt("version")==org.trillionnium.hepta.background.GeneralAppEditCommitRequest.VERSION
                 ?BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8)).generalEditCommit:null;
+        org.trillionnium.hepta.background.GeneralAppNotesCreateRequest notes=general!=null
+                &&request.getInt("version")==org.trillionnium.hepta.background.GeneralAppNotesCreateRequest.VERSION
+                ?BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8)).generalNotes:null;
         boolean publicScope=general!=null||BrokerProtocol.isPublicOwnGroupVersion(request.getInt("version"));
         int responseVersion=general==null?request.getInt("version"):general.protocolVersion();
         byte[] bytes=request.toString().getBytes(StandardCharsets.UTF_8);
@@ -1766,6 +1781,12 @@ final class BackgroundSession {
                     if(proof.getInt("input_protocol_version")!=org.trillionnium.hepta.background.GeneralAppVisualRequest.VERSION
                             ||!visual.requestId.equals(proof.getString("request_id"))||!visual.attemptId.equals(proof.getString("attempt_id")))
                         throw new IOException("General visual response lacks its original input-domain receipt");
+                }else if(notes!=null){
+                    if(!general.installation.same(actual)||!org.trillionnium.hepta.background.GeneralAppNotesCreateRequest.OP.equals(result.getString("operation"))
+                            ||!Boolean.TRUE.equals(result.get("ok"))||!Boolean.TRUE.equals(result.get("dispatched")))
+                        throw new IOException("General Notes response target or effect differs");
+                    GeneralAppMotoNotesReceipt.validate(request,result.getJSONObject("fixed_intent"),actual,
+                            WindowOwnership.fromWire(notes.binding.windowWire,actual));
                 }else if(edit!=null){
                     if(!general.installation.same(actual)||!org.trillionnium.hepta.background.GeneralAppEditCommitRequest.OP.equals(result.getString("operation")))
                         throw new IOException("General edit-commit response target or operation differs");

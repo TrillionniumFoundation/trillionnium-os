@@ -367,10 +367,11 @@ public final class BrokerProtocol {
         public final CalendarDate calendarDate;
         public final GeneralAppBackRequest generalBack;
         public final GeneralAppEditCommitRequest generalEditCommit;
+        public final GeneralAppNotesCreateRequest generalNotes;
         public final GeneralAppPermissionRequest generalPermission;
         public final GeneralAppVisualRequest generalVisual;
-        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256,String notesTitle,GeneralAppBackRequest generalBack,GeneralAppPermissionRequest generalPermission,GeneralAppVisualRequest generalVisual,GeneralAppEditCommitRequest generalEditCommit) {
-            this.generalEditCommit=generalEditCommit;this.generalVisual=generalVisual;this.generalPermission=generalPermission;this.generalBack=generalBack;this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;this.notesTitle=notesTitle;
+        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256,String notesTitle,GeneralAppBackRequest generalBack,GeneralAppPermissionRequest generalPermission,GeneralAppVisualRequest generalVisual,GeneralAppEditCommitRequest generalEditCommit,GeneralAppNotesCreateRequest generalNotes) {
+            this.generalNotes=generalNotes;this.generalEditCommit=generalEditCommit;this.generalVisual=generalVisual;this.generalPermission=generalPermission;this.generalBack=generalBack;this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;this.notesTitle=notesTitle;
             this.payload=payload;this.attemptId=attemptId;this.targetUid=targetUid;
             this.version=version;this.profileTargetSha256=profileTargetSha256;this.displayScopeSha256=displayScopeSha256;this.windowId=windowId;this.observedTaskId=observedTaskId;
             this.bytes = bytes.clone(); requestId = id; generation = gen; operation = op;
@@ -384,26 +385,32 @@ public final class BrokerProtocol {
                     .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(input)).toString();
             } catch (CharacterCodingException error) { throw new Refusal("INVALID_UTF8"); }
             Map<String,Object> map = new FlatJson(text,true).parse();
+            if(number(map,"version")==GeneralAppNotesCreateRequest.VERSION){
+                GeneralAppNotesCreateRequest n=GeneralAppNotesCreateRequest.fromFields(map);
+                GeneralAppBackRequest b=n.binding;
+                return new Request(input,b.requestId,b.generation,n.OP,b.packageName,b.deadline,n.body,n.fixedAttemptId,n.targetUid,
+                        n.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,n.title,null,null,null,null,n);
+            }
             if(number(map,"version")==GeneralAppEditCommitRequest.VERSION){
                 GeneralAppEditCommitRequest e=GeneralAppEditCommitRequest.fromFields(map);
                 GeneralAppBackRequest b=e.binding;
                 return new Request(input,b.requestId,b.generation,e.OP,b.packageName,b.deadline,null,b.attemptId,-1,
-                        e.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,null,null,null,e);
+                        e.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,null,null,null,e,null);
             }
             if(number(map,"version")==GeneralAppVisualRequest.VERSION){
                 GeneralAppVisualRequest v=GeneralAppVisualRequest.fromFields(map);
                 return new Request(input,v.requestId,v.generation,v.operation,v.packageName,v.deadline,null,v.attemptId,-1,
-                        v.VERSION,v.targetSha256,v.scopeSha256,v.windowId,v.taskId,null,null,null,null,null,null,v,null);
+                        v.VERSION,v.targetSha256,v.scopeSha256,v.windowId,v.taskId,null,null,null,null,null,null,v,null,null);
             }
             if(number(map,"version")==GeneralAppBackRequest.VERSION){
                 GeneralAppBackRequest b=GeneralAppBackRequest.fromFields(map);
                 return new Request(input,b.requestId,b.generation,b.OP,b.packageName,b.deadline,null,b.attemptId,-1,
-                        b.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,b,null,null,null);
+                        b.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,b,null,null,null,null);
             }
             if(number(map,"version")==GeneralAppPermissionRequest.VERSION){
                 GeneralAppPermissionRequest p=GeneralAppPermissionRequest.fromFields(map);
                 return new Request(input,p.requestId,p.generation,p.operation,p.packageName,p.deadline,null,null,-1,
-                        p.VERSION,p.targetSha256,p.scopeSha256,p.windowId,p.taskId,p.controllerUi,null,null,null,null,p,null,null);
+                        p.VERSION,p.targetSha256,p.scopeSha256,p.windowId,p.taskId,p.controllerUi,null,null,null,null,p,null,null,null);
             }
             // Named Notes adds exactly one fixed string key; full key closure below remains mandatory.
             if(map.size()>10&&!"calendar_date".equals(map.get("op"))&&!"profile_notes_create".equals(map.get("op"))
@@ -500,17 +507,18 @@ public final class BrokerProtocol {
             PublicPermissionControllerUi.Locator controller=null;
             if(controllerUi){try{controller=PublicPermissionControllerUi.Locator.fromWire(string(map,"controller_ui_locator"));}
                 catch(IllegalArgumentException invalid){throw new Refusal("CONTROLLER_UI_LOCATOR_INVALID");}}
-            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha,notesTitle,null,null,null,null);
+            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha,notesTitle,null,null,null,null,null);
         }
         public void authenticate(Config config, int peerUid) throws Refusal {
             if (peerUid != config.ownerUid) throw new Refusal("CALLER_UID_MISMATCH");
             if (!generation.equals(config.generation)) throw new Refusal("GENERATION_MISMATCH");
-            if(generalEditCommit!=null){generalEditCommit.authenticate(config);}
+            if(generalNotes!=null){generalNotes.authenticate(config);}
+            else if(generalEditCommit!=null){generalEditCommit.authenticate(config);}
             else if(generalBack!=null){generalBack.authenticate(config);}
             else if(generalPermission!=null){generalPermission.authenticate(config);}
             else if(generalVisual!=null){generalVisual.authenticate(config);}
             else if(version!=config.protocolVersion())throw new Refusal("PROFILE_SCOPE_MISMATCH");
-            if(config.generalAppLease&&generalBack==null&&generalEditCommit==null&&generalPermission==null&&generalVisual==null&&!Arrays.asList("create","launch","state","display_policy","window","close").contains(operation))
+            if(config.generalAppLease&&generalNotes==null&&generalBack==null&&generalEditCommit==null&&generalPermission==null&&generalVisual==null&&!Arrays.asList("create","launch","state","display_policy","window","close").contains(operation))
                 throw new Refusal("GENERAL_APP_LEGACY_INPUT_NOT_ALLOWED");
             if(config.profileTarget==null){if(profileTargetSha256!=null)throw new Refusal("PROFILE_SCOPE_MISMATCH");}
             else if(!config.profileTarget.sha256.equals(profileTargetSha256))throw new Refusal("PROFILE_SCOPE_MISMATCH");
@@ -613,7 +621,8 @@ public final class BrokerProtocol {
                     value = quoted("controller_ui_locator".equals(key)
                             ? PublicPermissionControllerUi.Locator.MAX_WIRE_CHARS
                             : generalBackWire&&"window_ownership_wire".equals(key)
-                                ? GeneralAppBackRequest.MAX_WINDOW_WIRE_CHARS : 256);
+                                ? GeneralAppBackRequest.MAX_WINDOW_WIRE_CHARS
+                                : generalBackWire&&"payload".equals(key)?2048:256);
                 else { int start = p; while (p < text.length() && Character.isDigit(text.charAt(p))) p++;
                     value = Long.valueOf(decimal(text.substring(start, p))); }
                 if (result.containsKey(key)) throw new Refusal("DUPLICATE_FIELD");
@@ -633,8 +642,14 @@ public final class BrokerProtocol {
             boolean edit=Long.valueOf(GeneralAppEditCommitRequest.VERSION).equals(result.get("version"))
                     &&GeneralAppEditCommitRequest.OP.equals(result.get("op"));
             if(result.size()>24&&!visual&&!edit)throw new Refusal("REQUEST_FIELDS");
+            boolean notes=Long.valueOf(GeneralAppNotesCreateRequest.VERSION).equals(result.get("version"))
+                    &&GeneralAppNotesCreateRequest.OP.equals(result.get("op"));
+            // Only the new exact v10 payload can exceed the old scalar bound.
+            // Existing domains keep their original 256 UTF-16 acceptance set.
+            if(!notes&&result.get("payload") instanceof String&&((String)result.get("payload")).length()>256)
+                throw new Refusal("FIELD_SIZE");
             if(generalBackWire&&result.containsKey("window_ownership_wire")
-                    &&!visual&&!edit&&(!Long.valueOf(GeneralAppBackRequest.VERSION).equals(result.get("version"))
+                    &&!visual&&!edit&&!notes&&(!Long.valueOf(GeneralAppBackRequest.VERSION).equals(result.get("version"))
                         ||!GeneralAppBackRequest.OP.equals(result.get("op"))))
                 throw new Refusal("GENERAL_BACK_FIELD_SCOPE");
             return result;

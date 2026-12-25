@@ -33,6 +33,7 @@ final class GeneralAppNotes {
         boolean created,newEditorObserved,titleTyped,bodyTyped,titleDialogRequested,titleCommitted,leftEditor,reopenAccepted;
         int editorWindow=-1;String createGraph,titleGraph,bodyGraph,leftGraph,reopenGraph;
         GeneralAppNotallyEditOrigin ordinaryNotallyCreate;
+        MotoNotesWriteWorkflow motoWorkflow;
         private final Set<String> visualAttempts=new HashSet<>();
         Progress(GeneralAppTaskIntent intent){this.intent=intent;GeneralAppNoteFields.Fields fields=GeneralAppNoteFields.parse(intent.owner);ownerFields=fields;title=fields.title;body=fields.body;
             writeForbidden=GeneralAppNoteFields.writeForbidden(fields);localWrite=GeneralAppNoteFields.writeRequested(fields);}
@@ -85,6 +86,7 @@ final class GeneralAppNotes {
                 .put("leave_graph",nil(leftGraph)).put("reopen_graph",nil(reopenGraph));
             Map<String,Object> sources=ownerFields.sourceEvidence(intent.owner);
             if(sources!=null)result.put("owner_field_sources",new JSONObject(sources));
+            if(motoWorkflow!=null)result.put("moto_public_intent_workflow",motoWorkflow.progress());
             return result;
         }
     }
@@ -92,6 +94,7 @@ final class GeneralAppNotes {
         final Progress progress;final String graph,windowSet,target;final int window;
         final Map<String,Meaning> meanings=new LinkedHashMap<>();final Map<String,JSONObject> nodes=new LinkedHashMap<>();
         boolean supported,home,editor,titleDialog,notally,titleHintInterpreted,bodyHintInterpreted;String titleText="",bodyText="",titleNode,bodyNode;
+        int exactTitleMatches;String reopenNode,reopenTitle;
         View(Progress p,String graph,String windowSet,String target,int window){progress=p;this.graph=graph;this.windowSet=windowSet;this.target=target;this.window=window;}
         Meaning meaning(String id){return meanings.get(id);}
         String label(String id,String fallback){Meaning m=meaning(id);return m==null?fallback:m.label;}
@@ -118,7 +121,10 @@ final class GeneralAppNotes {
             }
             return "click".equals(action)&&(CREATE.equals(meaning.role)||TITLE.equals(meaning.role)||TITLE_OK.equals(meaning.role)||ROW.equals(meaning.role)||BODY.equals(meaning.role)||TITLE_VALUE.equals(meaning.role));
         }
-        boolean verified(){return supported&&progress.exactTask()&&editor&&progress.created&&progress.newEditorObserved
+        boolean verified(){
+            if(!notally&&progress.motoWorkflow!=null)return supported&&progress.exactTask()&&editor
+                    &&progress.motoWorkflow.verifiedView(target,graph,windowSet,window,titleText,bodyText);
+            return supported&&progress.exactTask()&&editor&&progress.created&&progress.newEditorObserved
                 &&progress.titleTyped&&progress.bodyTyped&&progress.titleCommitted&&progress.leftEditor&&progress.reopenAccepted
                 &&progress.title.equals(titleText)&&progress.body.equals(notally?bodyText:lineEnd(bodyText));}
         JSONObject evidence()throws Exception{
@@ -131,6 +137,17 @@ final class GeneralAppNotes {
             if(notally)evidence.put("entry_text",entryText());return evidence;
         }
         JSONObject result()throws Exception{
+            if(!notally&&progress.motoWorkflow!=null)return new JSONObject()
+                    .put("schema","hepta.general-moto-notes-saved-reopened-ax.v1").put("verified",verified())
+                    .put("verification_scope","original public SEND draft; actual leave, unique-title reopen and two fresh owned editor reads")
+                    .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
+                    .put("window_set_sha256",windowSet).put("title_node",nil(titleNode)).put("body_node",nil(bodyNode))
+                    .put("raw_title",titleText).put("raw_body",bodyText)
+                    .put("body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
+                    .put("raw_body_sha256",GeneralAppContract.sha(bodyText.getBytes(StandardCharsets.UTF_8)))
+                    .put("model_report_is_proof",false).put("database_byte_equality_claimed",false)
+                    .put("title_typed_by_ax",false).put("body_typed_by_ax",false)
+                    .put("progress",progress.evidence()).put("workflow",progress.motoWorkflow.result());
             JSONObject result=new JSONObject().put("schema","hepta.general-notes-saved-reopened-ax.v1").put("verified",verified())
                     .put("verification_scope","accepted authorized local tool edits, leave-editor, exact unique title reopen, fresh owned AX title/body readback")
                     .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
@@ -164,7 +181,7 @@ final class GeneralAppNotes {
             GeneralAppContract.need(!v.nodes.containsKey(id)&&n.getInt("window")==windows.selectedId,"GENERAL_NOTES_RAW_NODE_DOMAIN");v.nodes.put(id,n);}
         JSONObject fab=one(v,PREFIX+"fab"),grid=one(v,PREFIX+"note_grid"),search=one(v,PREFIX+"action_search"),heading=one(v,PREFIX+"title_text");
         v.home=grid!=null&&search!=null&&heading!=null&&"所有笔记".equals(heading.optString("text"));
-        if(v.home&&progress.localWrite&&!progress.created&&safe(fab)&&fab.optBoolean("clickable")&&action(fab,16))
+        if(v.home&&progress.motoWorkflow==null&&progress.localWrite&&!progress.created&&safe(fab)&&fab.optBoolean("clickable")&&action(fab,16))
             v.meanings.put(fab.getString("id"),new Meaning(fab.getString("id"),CREATE,"新建笔记",fab.getString("id"),grid.getString("id"),heading.getString("id")));
         JSONObject title=one(v,PREFIX+"title"),web=null,body=null;int webs=0,bodies=0;
         for(JSONObject n:v.nodes.values()){
@@ -174,7 +191,7 @@ final class GeneralAppNotes {
         v.editor=safe(title)&&webs==1&&bodies==1&&descendant(v,body,web)&&!v.home;
         if(v.editor){v.titleNode=title.getString("id");v.bodyNode=body.getString("id");v.titleText=title.optString("text");v.bodyText=body.optString("text");}
         progress.observe(v);
-        if(v.editor&&progress.localWrite&&progress.created&&progress.newEditorObserved&&!progress.reopenAccepted){
+        if(v.editor&&progress.motoWorkflow==null&&progress.localWrite&&progress.created&&progress.newEditorObserved&&!progress.reopenAccepted){
             if(progress.title!=null&&title.optBoolean("clickable")&&action(title,16))
                 v.meanings.put(v.titleNode,new Meaning(v.titleNode,TITLE,"编辑笔记标题："+v.titleText,v.titleNode,web.getString("id"),v.bodyNode));
             v.meanings.put(v.bodyNode,new Meaning(v.bodyNode,BODY,"笔记正文",v.bodyNode,web.getString("id"),v.titleNode));
@@ -186,13 +203,17 @@ final class GeneralAppNotes {
                 for(JSONObject child:v.nodes.values())if((PREFIX+"note_title").equals(child.optString("resource"))&&safe(child)&&descendant(v,child,row)){only=child;count++;}
                 if(count==1&&progress.title.equals(only.optString("text"))){matches++;selectedRow=row;selectedTitle=only;}
             }
-            if(matches==1&&progress.leftEditor&&progress.bodyTyped&&progress.titleCommitted&&!danger(progress.title))
+            v.exactTitleMatches=matches;
+            boolean publicReopen=progress.motoWorkflow!=null&&progress.motoWorkflow.left();
+            if(matches==1&&(publicReopen||progress.leftEditor&&progress.bodyTyped&&progress.titleCommitted)&&!danger(progress.title)){
                 v.meanings.put(selectedRow.getString("id"),new Meaning(selectedRow.getString("id"),ROW,progress.title,
                         selectedRow.getString("id"),selectedTitle.getString("id"),grid.getString("id")));
+                v.reopenNode=selectedRow.getString("id");v.reopenTitle=selectedTitle.optString("text");
+            }
         }
         // Only the title dialog caused by this Run's accepted title click is
         // eligible. Every actual underlying window remains in the complete set.
-        if(progress.localWrite&&progress.titleDialogRequested&&progress.newEditorObserved&&windows.rows.length()>1&&windows.contains(progress.editorWindow)
+        if(progress.motoWorkflow==null&&progress.localWrite&&progress.titleDialogRequested&&progress.newEditorObserved&&windows.rows.length()>1&&windows.contains(progress.editorWindow)
                 &&windows.selectedId!=progress.editorWindow&&!v.editor&&!v.home&&progress.title!=null){
             JSONObject edit=null,positive=null;int editCount=0,positiveCount=0;boolean titleHeading=false,destructive=false;
             for(JSONObject n:v.nodes.values())if(safe(n)){

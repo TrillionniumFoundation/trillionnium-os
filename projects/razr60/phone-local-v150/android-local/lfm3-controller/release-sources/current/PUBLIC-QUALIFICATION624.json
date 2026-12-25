@@ -1,0 +1,169 @@
+{
+  "historical_pending_fields_preserved_in_original_summary": true,
+  "passed": true,
+  "phone_business_success_claimed": false,
+  "phone_operations": 0,
+  "post_sign_supplements_counted_in_formal_java_total": false,
+  "production_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
+  },
+  "proofs": {
+    "apk_comparison": {
+      "bytes": 2025,
+      "sha256": "2120b8677ad07125828cd121cd7c26e4998f3b4956d0b529c6b80a4d9f5225f2"
+    },
+    "class_delta": {
+      "bytes": 41592,
+      "sha256": "f270200af98e9560962bb4eb6fcc8c4b77bbfe0096902f2fbb309c5db289cc52"
+    },
+    "current_apk_comparison": {
+      "bytes": 2046,
+      "sha256": "99e448c73b69d99a885d43c3e864b830e73b2c54ae63b4573109d1083f01ddc0"
+    },
+    "mini_host_supplement": {
+      "bytes": 9302,
+      "sha256": "29037ba3a1704e4fa209538dfe5fa8ef5dd96c1cceb89ac5e3f8586c255a4e6a"
+    },
+    "models_fulljar": {
+      "bytes": 26808,
+      "sha256": "cb7874eddd219b732f2c88c702c5b16d469fb9ad4ee1573cf2328ae17d5f7a2a"
+    },
+    "moto_fulljar": {
+      "bytes": 13780,
+      "sha256": "5fd3474f12b3b6c98c17e820c5eb79b83860fe22387426c4132e388c82a42f00"
+    },
+    "moto_host_supplement": {
+      "bytes": 18109,
+      "sha256": "34bff45bcd3e84d7cffdca0b4de1ca9090e461e49f322b094bcc426dd09ea64b"
+    },
+    "native_closure": {
+      "bytes": 38867,
+      "sha256": "c3b10de0bc2e607950b301189969c509a8978269beebf7d55ecd8e3a253ef7ee"
+    },
+    "native_source_gate": {
+      "bytes": 4996,
+      "sha256": "304bb048b4d56d3b71043c501954e0f6ec3613091903d237935310d318574c78"
+    },
+    "notes93_fulljar": {
+      "bytes": 3632,
+      "sha256": "f4cac0f9d14872e552e21cb18b7f7bba01342e0bd538f63156486a489252c999"
+    }
+  },
+  "qualification": {
+    "bytes": 9626,
+    "sha256": "3ab74e7e2cbca292f6536b3d4a62435bab40dbf28161ea075d9169d3228792cd"
+  },
+  "schema": "hepta.public624.full-jar-qualification.v1",
+  "separate_post_sign_supplements": {
+    "calculator_proof": {
+      "math21_all_byte_identical": false,
+      "negative_cases": 6,
+      "original_success_replays": 1,
+      "result": {
+        "bytes": 12537,
+        "sha256": "e09faaef393bf9760ad12889107e032e4aff026b048b7dbbcd306679a486754f"
+      }
+    },
+    "mini_new_domain": {
+      "actual_signed_installed_descriptor_binding_passed": true,
+      "host_cases": 27,
+      "result": {
+        "bytes": 9302,
+        "sha256": "29037ba3a1704e4fa209538dfe5fa8ef5dd96c1cceb89ac5e3f8586c255a4e6a"
+      }
+    },
+    "moto_reader": {
+      "assertions": 336,
+      "handoff": {
+        "bytes": 2672,
+        "sha256": "b8c53ad390f40fd50c976a5d8b5f86a0ef6f1e16be33e6f3245c92d3971af69e"
+      },
+      "host_cases": 260
+    },
+    "web_consumer": {
+      "cases": 47,
+      "result": {
+        "bytes": 10843,
+        "sha256": "2019d0815d67bbf81e1cab4b0b490aa78244cd115af5894bf2e04fa075421fea"
+      }
+    },
+    "web_full_jar": {
+      "assertions": 244,
+      "cases": 71,
+      "result": {
+        "bytes": 4244,
+        "sha256": "7580c2b7147691e45be73c73388b09032cb73b0a4d2ef9a3955bb648aef54d42"
+      }
+    }
+  },
+  "summary": {
+    "actual_automatic_start_assertions": 97,
+    "actual_automatic_start_cases": 35,
+    "actual_current623_source_added": 48,
+    "actual_current623_source_modified": 18,
+    "actual_harness_invocations": 13,
+    "actual_host_assertions": 2970,
+    "actual_host_cases": 964,
+    "actual_note_parser_assertions": 826,
+    "actual_note_parser_cases": 93,
+    "actual_permission_pair_assertions": 73,
+    "actual_permission_pair_cases": 27,
+    "actual_prefill_ui_assertions": 96,
+    "actual_prefill_ui_cases": 25,
+    "actual_preselection_assertions": 743,
+    "actual_preselection_cases": 363,
+    "actual_sico_projection_assertions": 177,
+    "actual_sico_projection_cases": 16,
+    "android_transport_executed": false,
+    "baseline_reexecuted": false,
+    "feedback_groups_without_assertion_counter": 15,
+    "host_supplements_counted_as_Java_cases": false,
+    "inherited_tests_counted_as_new": false,
+    "java_classes": 2534,
+    "java_sources": 565,
+    "legacy_consumer_cases": 93,
+    "legacy_consumer_checks": 922,
+    "legacy_consumer_reexecuted": false,
+    "model_executions": 0,
+    "models_original_fulljar": {
+      "cases": 481,
+      "counted_assertions": 1186,
+      "harness_invocations": 9
+    },
+    "moto_fulljar": {
+      "assertions": 958,
+      "cases": 390,
+      "harness_invocations": 3
+    },
+    "native_count": 74,
+    "native_executions": 0,
+    "native_members_added": 0,
+    "native_members_replaced": 1,
+    "native_members_retained": 73,
+    "native_source_generator_gate_verified": true,
+    "notes93_fulljar": {
+      "assertions": 826,
+      "cases": 93,
+      "harness_invocations": 1
+    },
+    "numerical_equivalence_verified": false,
+    "phone_operations": 0,
+    "post_sign_controller_qualification_pending": true,
+    "production_overlay": false,
+    "recorded_build_time_installed_predecessor_version": 623,
+    "source_count": 1993,
+    "source_parent_version": 621,
+    "source_parent_was_installed_at_build": false,
+    "supplementary_mini_native40_host_cases": 27,
+    "supplementary_moto_host_assertions": 336,
+    "supplementary_moto_host_cases": 260,
+    "version_code": 624,
+    "whole_class_added": 17,
+    "whole_class_modified": 110,
+    "whole_class_removed": 0,
+    "whole_class_unchanged": 2407
+  },
+  "version_code": 624,
+  "version_name": "0.624.0"
+}

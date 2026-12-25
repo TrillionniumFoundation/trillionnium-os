@@ -723,6 +723,8 @@ public final class BackgroundDisplayBroker {
                 if(profileOwnedTask==null||!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("PROFILE_NOTES_TASK_NOT_ACTIVE");
                 profileNotesComponent=profilePackages.notesTarget(config.profileTarget,Math.min(r.deadline,expires));
                 profileNotesRequest=r.requestId;guard(r,true);refreshProfileTaskEvidence();
+            } else if(config.profileTarget!=null&&r.generalNotes!=null) {
+                r.generalNotes.authenticate(config);dispatched=dispatchProfileNotes(r);
             } else if(config.profileTarget!=null&&"profile_notes_create".equals(r.operation)) {
                 dispatched=dispatchProfileNotes(r);
             } else if(config.profileTarget!=null&&"calendar_probe".equals(r.operation)) {
@@ -1253,15 +1255,17 @@ public final class BackgroundDisplayBroker {
             throw new BrokerProtocol.Refusal("PROFILE_NOTES_ACTIVE_SCOPE_REQUIRED");
         final long deadline=Math.min(r.deadline,expires);
         ProfileNotesTarget metadata=profilePackages.notesTarget(config.profileTarget,deadline);
-        if(!metadata.sha256.equals(r.notesComponentSha256)||metadata.target.fullUid!=r.targetUid)
+        if((r.generalNotes==null&&!metadata.sha256.equals(r.notesComponentSha256))||metadata.target.fullUid!=r.targetUid)
             throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
         WindowOwnership before=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
+        if(r.generalNotes!=null)r.generalNotes.requireCurrent(config.profileTarget,config.generation,displayId,before,SystemClock.elapsedRealtime());
         ProfileOwnedTask.NotesLaunch plan=profileOwnedTask.prepareNotes(metadata,before,r.attemptId,deadline);
         FixedIntentTools.forAction("notes.create").validatePayload(r.payload);
         Intent intent=FixedIntentDispatch.intent(FixedIntentTarget.managedNotes(metadata),r.payload,r.notesTitle)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         synchronized(dispatchGate){
             guard(r,true);ProfileNotesTarget fresh=profilePackages.notesTarget(config.profileTarget,deadline);
+            if(r.generalNotes!=null)r.generalNotes.requireCurrent(config.profileTarget,config.generation,displayId,before,SystemClock.elapsedRealtime());
             final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);
             profileOwnedTask.claimNotes(plan,fresh,(root,cookie,leafId)->profilePlatform.bindNotesLeaf(options,root,cookie,leafId));
             guard(r,true);if(!fixedToolsConsumed.add("profile_notes_create"))throw new BrokerProtocol.Refusal("PROFILE_NOTES_ALREADY_CONSUMED");
@@ -1280,12 +1284,16 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_NOTES_EDITOR_NOT_OBSERVED_IN_ORIGINAL_LEAF");
         if(!metadata.same(profilePackages.notesTarget(config.profileTarget,deadline)))throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
         guard(r,true);refreshProfileTaskEvidence();
-        fixedIntentProofs.put(r.requestId,withFixedNotesTitle(new JSONObject().put("schema",r.notesTitle==null?"hepta.profile-notes-fixed-intent.v1":FixedIntentTools.NAMED_PROFILE_SCHEMA)
+        JSONObject notesProof=withFixedNotesTitle(new JSONObject().put("schema",r.generalNotes!=null?GeneralAppNotesCreateRequest.RESULT_SCHEMA:
+                r.notesTitle==null?"hepta.profile-notes-fixed-intent.v1":FixedIntentTools.NAMED_PROFILE_SCHEMA)
                 .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
                 .put("action","notes.create").put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
                 .put("target",new JSONObject(FixedIntentTarget.managedNotes(metadata).evidence()))
                 .put("owned_window_before_wire",before.wire()).put("same_leaf",new JSONObject(plan.evidence()))
-                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false),r.notesTitle));
+                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false),r.notesTitle);
+        if(r.generalNotes!=null)notesProof.put("general_origin",new JSONObject(r.generalNotes.evidence()))
+                .put("profile_notes_component_wire",metadata.wire());
+        fixedIntentProofs.put(r.requestId,notesProof);
         return true;
     }
     /** Read-only ROM qualification. It cannot consume a calendar model intent or inject input. */

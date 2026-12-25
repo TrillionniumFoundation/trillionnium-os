@@ -9,6 +9,9 @@ final class GeneralAppToolWorkflowOrigins {
         if(action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child){
             GeneralAppNotallyWriteTool.requireDispatch(source,action,modelRun);return;
         }
+        if(action.toolChildOrigin instanceof GeneralAppMotoNotesTool.Child){
+            GeneralAppMotoNotesTool.requireDispatch(source,action,modelRun);return;
+        }
         if(action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child){
             GeneralAppProductSearchTool.requireDispatch(source,action,modelRun);return;
         }
@@ -24,6 +27,9 @@ final class GeneralAppToolWorkflowOrigins {
         if(action.toolChildOrigin==null)return;
         if(action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child){
             GeneralAppNotallyWriteTool.stampClaim(receipt,source,action,modelRun);return;
+        }
+        if(action.toolChildOrigin instanceof GeneralAppMotoNotesTool.Child){
+            GeneralAppMotoNotesTool.stampClaim(receipt,source,action,modelRun);return;
         }
         if(action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child){
             GeneralAppProductSearchTool.stampClaim(receipt,source,action,modelRun);return;

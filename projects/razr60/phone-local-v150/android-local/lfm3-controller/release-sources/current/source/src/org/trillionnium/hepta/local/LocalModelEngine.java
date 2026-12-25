@@ -81,7 +81,7 @@ public final class LocalModelEngine implements AutoCloseable {
     }
     private static final String PREFILL_SYSTEM="你正在执行手机本地数值诊断。只输出一个 JSON 对象，不调用工具，不修改任何应用，不解释推理过程。";
     private static final String PREFILL_PROMPT="这是固定的多词元预填充输入。请依次阅读这些事实：甲盒有十七颗蓝色珠子，乙盒有二十五颗蓝色珠子，两盒互不重叠，也没有移入或移出珠子。不要读取设备信息，不要搜索网络，不要执行任何工具。请把两盒珠子的总数放在 JSON 的 value 字段中，只输出这个对象。";
-    private static final String PREFILL_RUNNER_SHA256="6c8d6698a30f32e7e90301d0973be5c91c45bb75977b21db5df7835983252fa2";
+    private static final String PREFILL_RUNNER_SHA256="d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3";
 
     public static final class Request {
         public final String prompt, systemPrompt;

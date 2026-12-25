@@ -261,6 +261,14 @@ final class GeneralAppObservation implements AutoCloseable {
         reader.requireRead(this,deadline);
     }
 
+    void requireMotoNotesWorkflowSource()throws Exception{
+        need(!closed&&notes.supported&&!notes.notally&&notes.progress==run.notes
+                &&GeneralAppMotoNotesTool.target(run.resource.target())
+                &&graph.window.display==run.resource.display&&graph.window.display>1,
+                "GENERAL_MOTO_WORKFLOW_SOURCE");
+        run.requireCurrent();run.resource.requireReadActive();
+    }
+
     void requireNotallyWorkflowSource()throws Exception {
         need(!closed&&notes.supported&&notes.notally&&notes.progress==run.notes
                 &&GeneralAppNotallyNotes.supports(run.resource.target())
@@ -2086,6 +2094,69 @@ final class GeneralAppObservation implements AutoCloseable {
     /** Back has no invented AX node. A new complete observation and current
      * window-set seal precede the independent v6 root request. Once the claim
      * enters transport, even a missing reply is terminal for this attempt. */
+    /** Fixed exported SEND only, never a generic model action. All authority is
+     * the original concrete child, complete final read and one Run claim. */
+    JSONObject dispatchMotoNotesCreate(ActionDecision action,String modelRunId,GeneralAppMotoNotesTool.Child child)throws Exception{
+        requireMotoNotesWorkflowSource();
+        need(child!=null&&action.toolChildOrigin==child&&"notes.create".equals(action.action)
+                &&ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(action.actionSchema)
+                &&id.equals(action.observationId)&&run.resource.target().packageName.equals(action.packageName)
+                &&child.grant.run==run&&child.grant==run.motoNotesGrant
+                &&child.step.workflow==child.grant.workflow&&child.step.ordinal==1
+                &&notes.home&&notes.exactTitleMatches==0,"GENERAL_MOTO_ORIGINAL_DRAFT_CHILD");
+        GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);run.gate.check(action,modelRunId);
+        final long originalDeadline=Math.min(child.grant.workflow.deadline,
+                backPreparationDeadline(SystemClock.elapsedRealtime(),started,run.workDeadline(),run.resource.expires));
+        try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline,"GENERAL_MOTO_DRAFT")){
+            fresh.requireMotoNotesWorkflowSource();
+            freshNeed(fresh.notes.home&&fresh.notes.exactTitleMatches==0&&graph.sha256.equals(fresh.graph.sha256)
+                    &&graph.window.same(fresh.graph.window)&&after.taskTokenId.equals(fresh.after.taskTokenId)
+                    &&after.parentTaskId==fresh.after.parentTaskId,"GENERAL_MOTO_DRAFT_SOURCE_CHANGED");
+            final String attempt=UUID.randomUUID().toString();
+            GeneralAppResource.PreparedMotoNotes prepared=run.resource.prepareMotoNotes(fresh.after,attempt,modelRunId,
+                    fresh.id,fresh.graph.sha256,fresh.graph.window.set.sha256,
+                    child.grant.plan.title,child.grant.plan.content,originalDeadline);
+            JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
+                    .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation)
+                    .put("model_run_id",modelRunId).put("owner_sha256",run.intent.ownerSha256)
+                    .put("authorization_sha256",run.authorization.sha256).put("target_sha256",run.resource.target().sha256)
+                    .put("observation_id",id).put("fresh_observation_id",fresh.id)
+                    .put("graph_sha256",fresh.graph.sha256).put("window_set_sha256",fresh.graph.window.set.sha256)
+                    .put("action","notes.create").put("node_id",JSONObject.NULL).put("node_path",JSONObject.NULL)
+                    .put("input_route","general_app_notes_create_v10").put("display_id",fresh.graph.window.display)
+                    .put("window_id",fresh.graph.window.id).put("task_id_android",fresh.graph.window.task)
+                    .put("window_ownership",new JSONObject(fresh.after.evidence()))
+                    .put("dispatch_attempted",false).put("accepted",JSONObject.NULL).put("physical_input",false)
+                    .put("action_sha256",GeneralAppConfirmation.actionHash(action)).put("requires_human_confirmation",false)
+                    .put("confirmation_nonce",JSONObject.NULL)
+                    .put("text_utf8_bytes",child.grant.plan.content.getBytes(StandardCharsets.UTF_8).length)
+                    .put("text_sha256",GeneralAppContract.sha(child.grant.plan.content.getBytes(StandardCharsets.UTF_8)))
+                    .put("title_sha256",GeneralAppContract.sha(child.grant.plan.title.getBytes(StandardCharsets.UTF_8)));
+            GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),
+                    receipt.toString().getBytes(StandardCharsets.UTF_8));
+            GeneralAppSession.DispatchClaim claim=null;Exception failure=null;
+            try(FinalInputRead finalRead=fresh.finalInputRead(prepared.deadline,"GENERAL_MOTO_DRAFT",receipt)){
+                finalRead.graph.requireWindowCurrent();prepared.requireReady();finalRead.requireReady();
+                child.grant.requireCurrent();
+                claim=run.claimAction(attempt);need(claim!=null,"GENERAL_MOTO_DRAFT_STOPPED_OR_CONSUMED");
+                GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);finalRead.requireReady();
+                boolean accepted=claim.invoke(()->{
+                    JSONObject checked=prepared.send();receipt.put("root_notes_receipt",checked);
+                    return checked.getBoolean("validated")&&!checked.getBoolean("saved_note_verified");
+                });
+                run.actionReturned(action,accepted,graph.sha256);need(accepted,"GENERAL_MOTO_DRAFT_NOT_CONFIRMED");
+            }catch(Exception unknown){failure=unknown;receipt.put("error",HeptaAccessibilityService.message(unknown));}
+            if(claim!=null)receipt.put("dispatch_attempted",claim.dispatchAttempted)
+                    .put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);
+            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("replay_allowed",false);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),
+                    receipt.toString().getBytes(StandardCharsets.UTF_8));
+            if(failure!=null)throw new IllegalStateException(HeptaAccessibilityService.message(failure));
+            return receipt;
+        }
+    }
+
     private JSONObject dispatchSystemBack(ActionDecision action,String modelRunId)throws Exception{
         need(systemBack,"GENERAL_APP_SYSTEM_BACK_NOT_OFFERED");
         final GeneralAppProductSearchTool.Child productBack=action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child

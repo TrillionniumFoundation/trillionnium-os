@@ -188,8 +188,15 @@ final class GeneralAppActionHistory {
         // Verified repeated-wait facts, like the latest returned row, precede optional history/AX.
         JSONObject waitFeedback=observedWaitFeedback(prompt,current);
         if(waitFeedback!=null)history.put("observed_wait_feedback",waitFeedback);
+        // A repeated accepted tool with the same later AX/window sample is
+        // current continuation feedback. Reserve it before optional older rows.
+        // This remains observed data, never a substitute for an action result.
+        JSONObject pageFeedback=observedPageFeedback(prompt,current);
+        if(pageFeedback!=null)history.put("observed_page_feedback",pageFeedback);
         int minimum=bytes(prompt)-original;
-        if(minimum>budget)budget=Math.min(MAX_PROMPT_BYTES,hardBudget);
+        // If essential feedback needs more space, take only its exact minimum;
+        // optional older rows must not consume the space reserved for current AX.
+        if(minimum>budget)budget=Math.min(MAX_PROMPT_BYTES,Math.min(hardBudget,minimum));
         if(minimum>budget){
             prompt.remove("continuation_rule");prompt.remove("accepted_action_history");
             if(!rows.isEmpty())throw new IllegalStateException("GENERAL_APP_PROMPT_HISTORY_BOUND");
@@ -203,11 +210,6 @@ final class GeneralAppActionHistory {
                 history.put("recent",recent).put("older_rows_omitted",rows.size()-recent.length());break;
             }
             recent=candidate;
-        }
-        JSONObject feedback=observedPageFeedback(prompt,current);
-        if(feedback!=null){
-            history.put("observed_page_feedback",feedback);
-            if(bytes(prompt)-original>budget)history.remove("observed_page_feedback");
         }
         need(bytes(prompt)<=maximum);
     }

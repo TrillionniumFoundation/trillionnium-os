@@ -1,75 +1,46 @@
 {
-  "added_members": [],
-  "all_application_classes_equal": true,
-  "application_classes": 2517,
-  "application_dex_equal": true,
-  "common_count": 101,
-  "common_equal": 99,
-  "dependency_dex_equal": true,
-  "different_common_members": {
-    "assets/hepta-build-identity.json": {
-      "owner": {
-        "bytes": 228242,
-        "sha256": "0de451349777fdd90bb05aedd56912a797b87a9244835e0592a73dfd88a87dc0"
-      },
-      "public": {
-        "bytes": 121656,
-        "sha256": "d177dfdf7564db1d9545d3fe43663e414b559b061a66a41405d880dde6f84989"
-      }
-    },
-    "assets/local-tool-benchmark/corpus.json": {
-      "owner": {
-        "bytes": 6894,
-        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
-      },
-      "public": {
-        "bytes": 1060,
-        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
-      }
-    }
-  },
-  "excluded_private_qualification_member_count": 3,
-  "full_jar_equal": true,
-  "java_source_count": 561,
-  "manifest_resources_equal": true,
+  "application_classes": 2534,
+  "application_dex_identical": true,
+  "complete_jar_byte_identical": true,
+  "dependency_dex_identical": true,
+  "every_production_class_identical": true,
+  "expected_public_differences": [
+    "public synthetic benchmark corpus",
+    "public build identity",
+    "private qualification assets excluded"
+  ],
+  "external_runtime_inputs": 96,
+  "installed": false,
+  "java_source_files": 565,
+  "manifest_and_resources_identical": true,
   "model_executions": 0,
-  "native_changes": 0,
-  "native_count": 74,
-  "native_executions": 0,
-  "native_same_as_actual618": 74,
-  "numerical_equivalence_verified": false,
-  "owner_payload_count": 104,
+  "native_members_identical": 74,
+  "owner_apk_reproduced": false,
+  "owner_complete_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
+  },
   "owner_unsigned_apk": {
-    "bytes": 80493440,
-    "sha256": "988f23fd43b7a4040aac24bb72b9a1e8ce914690854fb5bf761dfc3710b6ea59"
+    "bytes": 80513920,
+    "sha256": "ccc62d58e4346c418ad701f7e23979186974dae891f46e839b0ab9b204f034e5"
   },
   "passed": true,
   "phone_operations": 0,
-  "private_corpus_distributed": false,
-  "production_application_jar": {
-    "bytes": 7491440,
-    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
+  "public_apk": {
+    "bytes": 80252023,
+    "sha256": "c7cded98d01c65d748b56f6671297d66fd6f31fcb27bcb7ca2af32497ae8ef5f"
   },
-  "production_build_receipt": {
-    "bytes": 7079,
-    "sha256": "4fcf3d47003b97413ab1ac61e5822136e65e7b28aef54e72b468e192b6329dfa"
+  "public_complete_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
   },
-  "public_application_jar": {
-    "bytes": 7491440,
-    "sha256": "32f86b107879964bd70c27987de352f5667753a65689409463a862e5380a741f"
-  },
-  "public_build_installed": false,
-  "public_build_result": {
+  "public_result": {
     "bytes": 4026,
-    "sha256": "49ae174fe281a300a08caede81c98232f5c2c4cd39187e6bbd462ad6a74608c9"
+    "sha256": "940e9aa078fc4f651aaad747553569418e41964f6ac8e568fbc103d893f85bf6"
   },
-  "public_build_signed": false,
-  "public_payload_count": 101,
-  "public_source_count": 807,
-  "public_unsigned_apk": {
-    "bytes": 80233397,
-    "sha256": "0b47a1430d5fb1f28c0fd1a4e34f08f34492b8ba5f2231256372de85b5de5815"
-  },
-  "schema": "hepta.public621.build-comparison.v1",
-  "version_code": 621
+  "public_source_files": 854,
+  "schema": "hepta.public624.complete-rebuild-comparison.v1",
+  "signed": false,
+  "version_code": 624,
+  "version_name": "0.624.0"
 }

@@ -119,6 +119,22 @@ public final class ActionDecision {
     }
 
 
+    /** Private Moto public-intent workflow. Model JSON cannot construct this origin. */
+    static ActionDecision motoNotesWorkflowChild(GeneralAppMotoNotesTool.Child origin,String action,
+            String observation,String node,String label){
+        if(origin==null||!("notes.create".equals(action)||"back".equals(action)||"click".equals(action))
+                ||observation==null||!OBSERVATION_ID.matcher(observation).matches())
+            throw new IllegalArgumentException("invalid Moto Notes workflow child");
+        if("click".equals(action)){
+            if(node==null||!NODE_ID.matcher(node).matches()||label==null||label.isEmpty())
+                throw new IllegalArgumentException("Moto reopen requires an observed exact title row");
+            ObservedTargetLabels.requireProjectedLabel(label);
+        }else if(node!=null||label!=null)throw new IllegalArgumentException("Moto draft/Back has no AX target");
+        return new ActionDecision(action,observation,"com.motorola.stylus",null,GENERAL_APP_ACTION_SCHEMA,
+                node,label,null,null,null,null,"Authorized public Notes draft workflow child; not a model decision",
+                -1,-1,0,null,0,origin);
+    }
+
     /** Live single-use Notally grant; strings carry data, never authority. */
     static ActionDecision notallyWorkflowChild(GeneralAppNotallyWriteTool.Child origin,String action,
             String observation,String node,String label,String value){
