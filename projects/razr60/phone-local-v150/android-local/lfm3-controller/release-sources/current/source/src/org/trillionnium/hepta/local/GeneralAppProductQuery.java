@@ -38,15 +38,19 @@ final class GeneralAppProductQuery {
             need(currentError(source,now,false)==null&&currentError(prepared,now,false)==null,"PRODUCT_SOURCE_OR_PREPARED_BINDING");
             Toolbar a=toolbar(source),b=toolbar(prepared);
             if(a==null)return null;
-            if(b==null||!a.semantics.equals(b.semantics))throw new InputChanged("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");
+            if(b==null)throw new InputChanged("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");
+            CtripFlightFields.Node n=a.tree.byId.get(proposedId),p=b.tree.byId.get(selectedId);
+            need(n!=null&&p!=null&&n.path.equals(p.path),"PRODUCT_INPUT_NODE_BINDING");
+            if("click".equals(action)&&n==a.normal)
+                need(literal.equals(a.field.text)&&literal.equals(b.field.text),"PRODUCT_QUERY_READBACK_DIFFERS_FROM_OWNER");
+            String semantics=a.inputSemantics(action,n);
+            if(!semantics.equals(b.inputSemantics(action,p)))throw new InputChanged("PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT");
             need(!source.getString("observation_id").equals(prepared.getString("observation_id"))
                     &&prepared.getLong("started_elapsed_ms")>=source.getLong("finished_elapsed_ms")
                     &&source.getInt("window_id")==prepared.getInt("window_id")
                     &&source.getInt("task_id_android")==prepared.getInt("task_id_android")
                     &&source.getString("window_set_sha256").equals(prepared.getString("window_set_sha256")),"PRODUCT_INPUT_READ_CHAIN");
-            CtripFlightFields.Node n=a.tree.byId.get(proposedId),p=b.tree.byId.get(selectedId);
-            need(n!=null&&p!=null&&n.path.equals(p.path),"PRODUCT_INPUT_NODE_BINDING");
-            pending=new InputContext(this,source,prepared,action,n,p,a.semantics,now);return pending;
+            pending=new InputContext(this,source,prepared,action,n,p,semantics,now);return pending;
         }
         /** Called only by the original live Run after its actual action history. */
         void accepted(JSONObject source,JSONObject returned,String text)throws Exception{
@@ -152,8 +156,9 @@ final class GeneralAppProductQuery {
             need(w.getInt("id")==window&&w.getInt("display")==display&&w.getInt("task")==task&&w.getInt("type")==1
                     &&p.pkg.equals(w.getString("package"))&&Boolean.TRUE.equals(w.get("root_refreshed"))&&w.getInt("root_window")==window,"PRODUCT_FINAL_WINDOW");
             Toolbar last=Toolbar.parse(nodes,window);
-            if(last==null||!semantics.equals(last.semantics))throw new InputChanged("PRODUCT_QUERY_TOOLBAR_CHANGED_AT_FINAL_READ");
+            if(last==null)throw new InputChanged("PRODUCT_QUERY_TOOLBAR_CHANGED_AT_FINAL_READ");
             CtripFlightFields.Node n=last.tree.byId.get(node);need(n!=null&&preparedPath.equals(n.path),"PRODUCT_FINAL_NODE");
+            if(!semantics.equals(last.inputSemantics(action,n)))throw new InputChanged("PRODUCT_QUERY_TOOLBAR_CHANGED_AT_FINAL_READ");
             finalGraph=graph;finalId=n.id;finalPath=n.path;finished=now;
             proof=new JSONObject().put("schema","hepta.general-product-input-context.v1").put("task_id",p.task).put("owner_sha256",p.ownerSha)
                     .put("generation",p.generation).put("authorization_sha256",p.authorization).put("target_sha256",p.target)
@@ -171,7 +176,7 @@ final class GeneralAppProductQuery {
             need(issued&&proof!=null&&returned.opt("product_input_context")==proof&&proofSha.equals(sha(proof.toString())),"PRODUCT_REAL_INPUT_CONTEXT_REQUIRED");
             need(source.equals(sourceValue.getString("observation_id"))&&sourceGraph.equals(sourceValue.getString("graph_sha256"))
                     &&sourceStarted==sourceValue.getLong("started_elapsed_ms")&&sourceFinished==sourceValue.getLong("finished_elapsed_ms")
-                    &&semantics.equals(original.semantics),"PRODUCT_SOURCE_CHANGED");
+                    &&semantics.equals(original.inputSemantics(action,original.tree.byId.get(sourceId))),"PRODUCT_SOURCE_CHANGED");
             need(action.equals(returned.getString("action"))&&sourceId.equals(returned.getString("proposed_node_id"))
                     &&preparedId.equals(returned.getString("node_id"))&&preparedPath.equals(returned.getString("node_path"))
                     &&prepared.equals(returned.getString("fresh_observation_id"))&&preparedGraph.equals(returned.getString("graph_sha256"))
@@ -197,6 +202,7 @@ final class GeneralAppProductQuery {
      * page/form mapping is called; actual package identity stays with the Run. */
     static final class Toolbar {
         final CtripFlightFields.Tree tree;final CtripFlightFields.Node field,normal;final String semantics;
+        private final String normalSearchSemantics;
         private Toolbar(JSONArray rows,int window)throws Exception{
             tree=new CtripFlightFields.Tree(rows,window);CtripFlightFields.Node root=tree.byPath.get("0");need(root!=null,"ROOT");
             for(CtripFlightFields.Node n:tree.nodes){
@@ -221,14 +227,67 @@ final class GeneralAppProductQuery {
                     .put("normal_search_label",semantic(tree.path(normal.path+"/0"))).put("mode_toggle",semantic(toggle))
                     .put("mode_toggle_label",semantic(tree.path(toggle.path+"/0"))).put("root_children",root.children);
             semantics=values.toString();
+            normalSearchSemantics=filledNormalSearchSemantics(root,field,toggle,normal,values);
+        }
+        String inputSemantics(String action,CtripFlightFields.Node node)throws InputChanged{
+            int children=tree.byPath.get("0").children;
+            if("click".equals(action)&&node==normal&&!field.text.isEmpty()&&(children==5||children==6)){
+                if(normalSearchSemantics==null)throw new InputChanged("PRODUCT_FILLED_SEARCH_REGION_UNSUPPORTED");
+                return normalSearchSemantics;
+            }
+            return semantics;
+        }
+        /** Only a normal Search click can use this closed editor family. The
+         * optional suggestions are below every input control and gain no role.
+         * Full raw graphs retain their actual child counts and clipped nodes. */
+        private String filledNormalSearchSemantics(CtripFlightFields.Node root,CtripFlightFields.Node query,
+                CtripFlightFields.Node toggle,CtripFlightFields.Node search,JSONObject values){
+            try{
+                need(!query.text.isEmpty()&&(root.children==5||root.children==6),"FILLED_SEARCH_FAMILY");
+                need(!root.editable&&!root.password&&!root.scrollable&&!root.selected&&!root.checkable&&!root.checked
+                        &&query.within(root)&&toggle.within(root)&&search.within(root),"FILLED_SEARCH_ROOT");
+                String historyPath=root.children==5?"0/4":"0/5";
+                requireFilledEditorTail(root,query,toggle,search,historyPath);
+                int floor=Math.max(query.bottom,Math.max(toggle.bottom,search.bottom));
+                CtripFlightFields.Node history=tree.path(historyPath);
+                need(history.top>floor,"FILLED_SEARCH_HISTORY_BELOW_CONTROLS");
+                if(root.children==6){
+                    CtripFlightFields.Node suggestions=tree.path("0/4");
+                    need(suggestions.parent.equals(root.id)&&"android.widget.ScrollView".equals(suggestions.clazz)
+                            &&suggestions.scrollable&&!suggestions.clickable&&!suggestions.editable&&!suggestions.password
+                            &&!suggestions.selected&&!suggestions.checkable&&!suggestions.checked&&suggestions.children>0
+                            &&suggestions.text.isEmpty()&&suggestions.description.isEmpty()&&suggestions.resource.isEmpty()
+                            &&suggestions.within(root)&&suggestions.top>floor,"FILLED_SEARCH_SUGGESTION_REGION");
+                }
+                for(CtripFlightFields.Node n:tree.nodes){
+                    boolean tail=n.path.equals(historyPath)||n.path.startsWith(historyPath+"/")
+                            ||root.children==6&&(n.path.equals("0/4")||n.path.startsWith("0/4/"));
+                    if(!tail)continue;
+                    need(!n.editable&&!n.password,"FILLED_SEARCH_TAIL_NOT_EDITOR");
+                    // Clipped/zero-area history nodes are not input candidates.
+                    // Both vertical endpoints must still be below the controls.
+                    if(n.visible)need(n.left>=root.left&&n.right>=root.left&&n.left<=root.right&&n.right<=root.right
+                            &&n.top>floor&&n.bottom>floor&&n.top<=root.bottom&&n.bottom<=root.bottom,
+                            "FILLED_SEARCH_TAIL_CANNOT_COVER_CONTROLS");
+                }
+                JSONObject stable=new JSONObject(values.toString()),rootValue=semantic(root);
+                stable.remove("root_children");rootValue.remove("children");
+                stable.put("editor_layout_family","filled_editor_optional_suggestions.v1")
+                        .put("editor_root",rootValue).put("back_anchor",semantic(tree.path("0/3")));
+                return stable.toString();
+            }catch(Exception unsupported){return null;}
         }
         /** Actual filled editor: the two promotional placeholder siblings are
          * absent. This only recognizes the same query/search controls; it adds
          * no Back/history input role and never infers a query from the owner. */
         private void requireFilledFiveChildEditor(CtripFlightFields.Node root,CtripFlightFields.Node query,
                 CtripFlightFields.Node toggle,CtripFlightFields.Node search)throws Exception{
+            requireFilledEditorTail(root,query,toggle,search,"0/4");
+        }
+        private void requireFilledEditorTail(CtripFlightFields.Node root,CtripFlightFields.Node query,
+                CtripFlightFields.Node toggle,CtripFlightFields.Node search,String historyPath)throws Exception{
             need(!query.text.isEmpty()&&query.within(root),"FILLED_FIVE_EDITOR_QUERY");
-            CtripFlightFields.Node back=tree.path("0/3"),history=tree.path("0/4"),heading=tree.path("0/4/0");
+            CtripFlightFields.Node back=tree.path("0/3"),history=tree.path(historyPath),heading=tree.path(historyPath+"/0");
             need(back.parent.equals(root.id)&&"android.view.ViewGroup".equals(back.clazz)&&back.children==0
                     &&back.click()&&!back.editable&&!back.scrollable&&!back.selected&&!back.checkable&&!back.checked
                     &&back.text.isEmpty()&&back.description.isEmpty()&&back.resource.isEmpty()&&back.within(root)
