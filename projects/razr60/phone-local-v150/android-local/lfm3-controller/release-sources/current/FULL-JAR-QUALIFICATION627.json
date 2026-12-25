@@ -1,0 +1,57 @@
+{
+  "actual_full_jar_assertions": 564,
+  "actual_full_jar_cases": 167,
+  "actual_production_overlay": false,
+  "android_framework_authority_executed": false,
+  "class_delta": {
+    "added": 0,
+    "byte_identical": 2532,
+    "modified": 5,
+    "removed": 0
+  },
+  "formal_qualification_receipt": {
+    "bytes": 26790,
+    "sha256": "07af7ff57874cab460149fe9898f75c92e983d25c66f3bd9d7a2b8e516d926df"
+  },
+  "java_classes": 2537,
+  "java_sources": 567,
+  "native_delta": {
+    "added": 0,
+    "removed": 0,
+    "replaced": 0,
+    "retained": 74
+  },
+  "original_failures_preserved": true,
+  "original_harness_code_sources": 7,
+  "paired_host_reader_inherited": {
+    "assertions": 219,
+    "cases": 120,
+    "reexecuted": false
+  },
+  "parent_historical_qualification": {
+    "cases": 616,
+    "counted_as_new": false,
+    "counted_assertions": 1627,
+    "reexecuted": false,
+    "version": 626
+  },
+  "passed": true,
+  "phone_business_passes_inferred": 0,
+  "phone_operations": 0,
+  "production_exporter_code_sources": 5,
+  "production_jar": {
+    "bytes": 7554367,
+    "sha256": "eaddae0398e425fed19b1c0f2c2af1e32c7e0e8c7f6d11af17a22e7f43ff53e9"
+  },
+  "public_rebuild": {
+    "application_dex_equal": true,
+    "complete_production_classes_equal": true,
+    "dependency_dex_equal": true,
+    "passed": true,
+    "steps": 8
+  },
+  "schema": "hepta.public627.full-jar-qualification-summary.v1",
+  "source_files": 1995,
+  "source_parent_version": 626,
+  "version_code": 627
+}

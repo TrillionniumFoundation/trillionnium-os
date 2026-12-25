@@ -1,0 +1,52 @@
+{
+  "accessibility_setting_preserved": true,
+  "actual_predecessor_version": 626,
+  "all_current_archives_preserved": true,
+  "business_actions": 0,
+  "business_success_claimed": false,
+  "census_commands_verified": 156,
+  "complete_archive_streams_verified": 6,
+  "configuration_continuously_current_claimed": false,
+  "consumed_claim_digests": 8,
+  "current_live_idle_inferred": false,
+  "history_commands_verified": 3028,
+  "history_records": 749,
+  "identity_commands_verified": 9,
+  "installed": true,
+  "native_added": 0,
+  "native_replaced": 0,
+  "native_retained": 74,
+  "normal_installation_attempt": 1,
+  "optional_model_streams_verified": 6,
+  "original_install_algorithm_reexecuted_for_correction": false,
+  "original_installation_algorithm_executions": 1,
+  "original_join": {
+    "bytes": 150696,
+    "sha256": "f484e16470ac622cfbfee2d0ac794d29c40b27cb182240c45ecfc854b2618a03"
+  },
+  "original_result": {
+    "bytes": 53954902,
+    "sha256": "20b6235337c991a042db9ac8de9d6e1d013459164b540f204ac607a749468a0e"
+  },
+  "passed": true,
+  "physical_cover_inputs": 0,
+  "physical_hardware_identity_preserved": true,
+  "physical_main_inputs": 0,
+  "preferences_preserved": true,
+  "private_writes": 0,
+  "raw_device_identity_or_paths_distributed": false,
+  "schema": "hepta.public627.installation-facts.v1",
+  "selected_model_files_preserved": true,
+  "selected_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "seven_runtime_contracts_preserved": true,
+  "signed_apk_sha256": "15a5bbbddea822b5e7b7edc3f06ae7d04adb18bfb6047e163556b48935332d1e",
+  "source_parent_version": 626,
+  "version_code": 627,
+  "version_name": "0.627.0"
+}

@@ -3592,8 +3592,8 @@
     "sha256": "818ad752b1408c041ebd96327dbc87ba57cc344e3f642e6182c06eab1f4a17df"
   },
   "org/trillionnium/hepta/local/GeneralAppNotes$View.class": {
-    "bytes": 8960,
-    "sha256": "6d21c878beff943a1ff0387ddd5cbde173fcb0de1cb64f3b51ecbfdc717445e7"
+    "bytes": 9018,
+    "sha256": "0a0de23ba714fe0ef9aa9bb967b193a3e8a1dda029b55ba6a9449871cf335255"
   },
   "org/trillionnium/hepta/local/GeneralAppNotes.class": {
     "bytes": 9505,
@@ -7173,11 +7173,11 @@
   },
   "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Binding.class": {
     "bytes": 3189,
-    "sha256": "36b04142d482624903b95e8febe772dc317636f26f0ac9e1663d533c83ff08c0"
+    "sha256": "35812d2b0b19f0a527424eac0d34055218df121d8b5936d976468337cac06893"
   },
   "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Frame.class": {
     "bytes": 3014,
-    "sha256": "f0a77fd9f05c4f670a4e5da722e7f881b2b7abfb995e0160d2b36f8175551df4"
+    "sha256": "ab38ff2395b75c862fe93825bb0a19f9a874ba12c367dbdf57811e7bf57c1207"
   },
   "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$IO.class": {
     "bytes": 1094,
@@ -7185,11 +7185,11 @@
   },
   "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Step.class": {
     "bytes": 3531,
-    "sha256": "7946c6020c3d73c8c8529e10eee1614620d9750927f1b652d87df7550ac52138"
+    "sha256": "6fa55c384e43687f74ab8defcfcc61c8815b244a1f11d10ace0699f0418c89f0"
   },
   "org/trillionnium/hepta/local/MotoNotesWriteWorkflow.class": {
-    "bytes": 14445,
-    "sha256": "58c0866596edd1357f9d72b31a8109457439461147fcc05b0ad2342255290210"
+    "bytes": 14913,
+    "sha256": "9750d7470eee06841d9d56d1914230dcd600abe5b7b7a8c7543989703cea20ef"
   },
   "org/trillionnium/hepta/local/NativeActionSnapshotCheck$1.class": {
     "bytes": 4099,

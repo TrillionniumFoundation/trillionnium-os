@@ -1,8 +1,8 @@
 {
   "files": {
     "AndroidManifest.xml": {
-      "bytes": 4884,
-      "sha256": "353632869d49e0283f5c090df3a0578d7da516d19bfcded4a1ea400fc0fef3bb"
+      "bytes": 4868,
+      "sha256": "faf250efc7d68f809764c512f749f691a15adcac5ba104f357c04464796bab07"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -2049,8 +2049,8 @@
       "sha256": "e4d664a687bce641d53914ceb448e68850467cdbe151d29ef66309b169b7695f"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNotes.java": {
-      "bytes": 21892,
-      "sha256": "2fe1c8f040636d752662aa96aa82656cdf34cfa3120968a48b8c63737d68eb6f"
+      "bytes": 21865,
+      "sha256": "9c85d415b21c3799fe8a85f876c38a47189172dd31d3b9e663cbb1e52b1aa439"
     },
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
       "bytes": 255440,
@@ -2621,8 +2621,8 @@
       "sha256": "ae89f9681ce85680e73c389aaec208d7ed87166902d77b00c92e71bc12906a12"
     },
     "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java": {
-      "bytes": 17278,
-      "sha256": "933029208720e6401406aad37bd8bbb0595e7c6b837cca545a5d9d064e82e0fc"
+      "bytes": 18269,
+      "sha256": "a6b6d110c594b994e1fb3763217a9bf9190266913b3e92eafff1402933670ef3"
     },
     "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java": {
       "bytes": 129276,
@@ -3430,6 +3430,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 856,
-  "version_code": 626,
-  "version_name": "0.626.0-local-bg-litert"
+  "version_code": 627,
+  "version_name": "0.627.0"
 }

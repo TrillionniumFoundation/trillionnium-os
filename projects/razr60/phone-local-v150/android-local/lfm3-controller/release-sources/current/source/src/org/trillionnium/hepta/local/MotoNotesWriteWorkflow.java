@@ -15,7 +15,11 @@ import org.trillionnium.hepta.background.ProfileNotesTarget;
  * public SEND draft, scoped Back, exact observed title row. No input API here.
  * The first return proves draft_opened only; two fresh editor reads follow reopen. */
 final class MotoNotesWriteWorkflow {
-    static final String SCHEMA="hepta.general-moto-notes-workflow.v1";
+    static final String SCHEMA="hepta.general-moto-notes-workflow.v2";
+    static final String BODY_RENDERING_POLICY="pinned Moto v360003421 Quill empty paragraphs: exact OWNER prefix plus 0..41 LF; OWNER terminal CR/LF refused; raw AX unchanged";
+    // The pinned APK initializes 41 <p><br></p> blocks (inclusive 0..40).
+    // AX exposes one flat value, with no origin bit for owner terminal LF.
+    static final int MAX_EDITOR_TRAILING_LF=41;
     static final long MAX_WORKFLOW_MS=45000,MAX_FRAME_AGE_MS=5000,READINESS_MS=4000;
     static final int MAX_READINESS_READS=3;
     static final String CREATE="notes.create";
@@ -110,6 +114,7 @@ final class MotoNotesWriteWorkflow {
         plan.requireOwner(binding.owner);
         FixedIntentTools.validateNotesTitle(FixedIntentTools.NOTES_CREATE,plan.title);
         FixedIntentTools.forAction(FixedIntentTools.NOTES_CREATE).validatePayload(plan.content);
+        need(bodyRepresentable(plan.content),"OWNER_TRAILING_LINE_ENDING_UNVERIFIABLE");
         this.binding=binding;this.plan=plan;started=now;deadline=Math.min(binding.workDeadline,now+MAX_WORKFLOW_MS);
     }
     private void live(long now){need(!retired&&now>=started&&now<deadline&&now<binding.workDeadline,"RETIRED_OR_EXPIRED");}
@@ -150,10 +155,19 @@ final class MotoNotesWriteWorkflow {
         step.finished=true;active=null;steps.put(new JSONObject().put("child",step.evidence()).put("return",receipt));
     }
     private boolean exact(Frame f){return plan.title.equals(f.title)&&bodyMatches(plan.content,f.body);}
-    /** Preserve all OWNER characters. Only the renderer's single final LF may
-     * be additional; never trim or normalize the supplied payload itself. */
-    static boolean bodyMatches(String expected,String actual){return expected!=null&&actual!=null
-            &&(expected.equals(actual)||(expected+"\n").equals(actual));}
+    /** A scoped rendering comparison, never a trim or a database-byte claim.
+     * The exact pinned Moto editor may expose its empty paragraph tail as LF.
+     * Owner trailing CR/LF is ambiguous in flat AX and is refused before SEND.
+     * Every interior character and the full owner prefix remain exact. */
+    static boolean bodyRepresentable(String expected){return expected!=null&&!expected.isEmpty()
+            &&expected.charAt(expected.length()-1)!='\n'&&expected.charAt(expected.length()-1)!='\r';}
+    static boolean bodyMatches(String expected,String actual){
+        if(!bodyRepresentable(expected)||actual==null||!actual.startsWith(expected))return false;
+        int extra=actual.length()-expected.length();
+        if(extra>MAX_EDITOR_TRAILING_LF)return false;
+        for(int i=expected.length();i<actual.length();i++)if(actual.charAt(i)!='\n')return false;
+        return true;
+    }
     private Frame ready(IO io,boolean editor)throws Exception{
         final long until=Math.min(deadline,io.now()+READINESS_MS);
         for(int i=0;i<MAX_READINESS_READS;i++){
@@ -214,7 +228,7 @@ final class MotoNotesWriteWorkflow {
             .put("model_decisions",1).put("model_reported_complete",false).put("automatic_retry",false)
             .put("terminal_record_grants_authority",false)
             .put("fixed_intent_outcome","draft_opened").put("saved_note_proven_by_intent",false)
-            .put("raw_body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
+            .put("raw_body_normalization",BODY_RENDERING_POLICY)
             .put("raw_readback_body_sha256",finalBody==null?JSONObject.NULL:hash(finalBody))
             .put("expected_body_sha256",hash(plan.content)).put("steps",steps).put("reads",reads)
             .put("error",failure==null?JSONObject.NULL:failure).put("physical_input_count",0)
