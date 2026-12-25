@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.public588.notes-model-request-measurements.v1",
+  "version_code": 588,
+  "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+  "measurement_scope": "Two different-title Notes examples on the same installed version. This is not a controlled cross-model or end-to-end benchmark.",
+  "samples": {
+    "qwen_notes": {
+      "model": "qwen3.5-4b-q4_0",
+      "prompt_tokens": 188,
+      "generated_tokens": 26,
+      "ttft_ms": 335.833,
+      "decode_tokens_per_second": 16.252508981073955,
+      "native_request_elapsed_ms": 12565.213,
+      "app_request_elapsed_ms": 15285,
+      "separate_preparation_ms": null,
+      "end_to_end_business_elapsed_ms": null,
+      "backend_report": {
+        "requested": "npu",
+        "resolved": "HTP0",
+        "sdk_version": "v0.13.0",
+        "automatic_cpu_fallback": false,
+        "independent_hardware_execution_verified": false
+      },
+      "evidence": {
+        "bytes": 14201,
+        "sha256": "bef371dfac91927535e9fa51119ef0605aa9d02747bd686832669a40e1dbc175"
+      }
+    },
+    "mini5_notes": {
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "context_tokens": 8192,
+      "max_tokens": 256,
+      "prompt_tokens": 205,
+      "generated_tokens": 27,
+      "prompt_ms": 3104.914,
+      "decode_ms": 1854.654,
+      "ttft_ms": 3111,
+      "derived_decode_tokens_per_second": 14.55797145990573,
+      "separate_preparation_ms": 12291,
+      "preparation_included_in_decode_ms": false,
+      "app_request_elapsed_ms": null,
+      "end_to_end_business_elapsed_ms": null,
+      "prompt_cache_reused": false,
+      "prompt_truncated": false,
+      "inference_complete": true,
+      "request_committed": true,
+      "backend": {
+        "runtime_manifest_sha256": "780c6ee847caaed0981488aab9bbaa90c5d4012c98917f941b35cb3782d91c9b",
+        "model_manifest_sha256": "eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839",
+        "memory_plan_sha256": "f532bbb8620c71181de965950e6065c638921f9c5795e1f8f658efc6ae85e154",
+        "source_commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+        "model_source_commit": "002278bc16840280ee9771cb790879dc72adbcff",
+        "production_source_pins_and_ready_request_terminal_hashes_match": true,
+        "raw_runtime_and_model_manifest_files_reread_in_this_review": false,
+        "raw_manifest_absence_in_saved_capture_is_not_runtime_manifest_absence": true,
+        "ready_memory_plan": {
+          "target_arch": 79,
+          "htp_sessions": 2,
+          "trained_top_k": 16,
+          "runtime_geometry_probed_on_phone": true
+        },
+        "mapped_library_basenames": [
+          "libcdsprpc.so",
+          "libhepta_minicpm5_moe15b_runner.so",
+          "libm511-base.so",
+          "libm511-cpu.so",
+          "libm511-hexagon.so",
+          "libm511.so",
+          "libm511a-common.so",
+          "libm511a.so",
+          "libm511o.so",
+          "libm511t.so"
+        ],
+        "hexagon_backend_and_rpc_library_mapped": true,
+        "cpu_library_also_mapped": true,
+        "source_runtime_manifest_member_includes_htp_v79": true,
+        "all_model_operators_executed_on_npu_claimed": false,
+        "pmu_measured": false,
+        "gpu_comparison_performed": false
+      },
+      "memory": {
+        "sample_count": 56,
+        "minimum_system_mem_available_bytes": 3126857728,
+        "system_metric_is_model_peak": false,
+        "complete_model_ram_peak_measured": false,
+        "dsp_attributed_bytes_measured": false
+      },
+      "evidence": {
+        "bytes": 1791,
+        "sha256": "54cd501f73a0107adcf09ad791bb35059662b03d56b7d4b385e92c2adbdf2436"
+      },
+      "preparation_evidence": [
+        {
+          "bytes": 1452,
+          "sha256": "a2fe893e9b43b1518c8aba2e398a7057443433e6203e67cfd3b2ea72a05c7d56"
+        },
+        {
+          "bytes": 1798,
+          "sha256": "53bd4f80b04d777520be2e94931dd2589babde8de9f2862d5dbf83a45db60713"
+        }
+      ],
+      "memory_evidence": {
+        "bytes": 11474,
+        "sha256": "45ec40b49d62775e26afb18b3fc9562b00b95e3129f5b7fd016419e8b566539a"
+      },
+      "runtime_evidence": [
+        {
+          "bytes": 2518,
+          "sha256": "7e73027da6ec49b3d2c566c05088abeaaaf2608aa38101a95457f85b65a1684b"
+        },
+        {
+          "bytes": 64918,
+          "sha256": "465a656668fef7e05b4eae903656d11abe3645220d5c4809325df55e64e6a468"
+        },
+        {
+          "bytes": 6796,
+          "sha256": "8a66e4e2b9ff4dcbde5e661554a04836cf87287617a28189719743ed9b9f5417"
+        }
+      ]
+    }
+  },
+  "comparison_limits": {
+    "titles_and_token_sequences_differ": true,
+    "matched_prompt": false,
+    "preparation_and_warm_conditions_not_matched": true,
+    "decode_is_only_generated_token_interval": true,
+    "ttft_not_end_to_end_business": true,
+    "separate_mini5_preparation_must_not_be_omitted": true,
+    "system_available_memory_not_model_or_dsp_peak": true,
+    "all_npu_operator_utilization_measured": false,
+    "cpu_work_absence_claimed": false,
+    "gpu_comparison_measured": false,
+    "statistically_significant_model_ranking_claimed": false,
+    "power_temperature_fps_measured": false,
+    "benchmark32_requests_completed": 0
+  }
+}

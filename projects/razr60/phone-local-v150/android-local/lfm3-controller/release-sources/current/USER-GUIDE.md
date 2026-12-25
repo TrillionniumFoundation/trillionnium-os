@@ -1,6 +1,8 @@
-# 589 源码发布补充：已构建、已签名，尚未安装
+# 589 状态补充：已安装，两项同版业务已核对
 
-当前公开源与独立重建对应 589；最后核实手机仍为 588。589 尚无完整 App 业务、首页或 32 请求比较结果。53 业务包与 8 辅助包是库存，不是已完成数；没有把历史 PASS 或后续资源恢复迁移为新版本成绩。589 保留同伴恢复 UI，并加入已审日历、close 提交时钟、严格 native force 与 terminal_exit 修复。具体构建/资格边界见 [README.md](README.md)、[STATUS.json](STATUS.json) 和 [HOST-QUALIFICATION589.json](HOST-QUALIFICATION589.json)。
+当前私有签名安装版已确认为 589，公开 unsigned 仍未签装。589 已有 2 个完整业务 PASS / 2 个 App：Qwen Notes 与 Calculator；其它业务、首页与 32 请求比较仍待验。[Notes 原件摘要](PHONE-BUSINESS589-NOTES.json) · [Calculator 原件摘要](PHONE-BUSINESS589-CALCULATOR.json)，安装事实见 [INSTALLATION589-FACTS.json](INSTALLATION589-FACTS.json)。53 业务包与 8 辅助包是库存，不是已完成数；没有把历史 PASS 或后续资源恢复迁移为新版本成绩。589 保留同伴恢复 UI，并加入已审日历、close 提交时钟、严格 native force 与 terminal_exit 修复。具体构建/资格边界见 [README.md](README.md)、[STATUS.json](STATUS.json) 和 [HOST-QUALIFICATION589.json](HOST-QUALIFICATION589.json)。
+
+588 后补实测为 **3 个完整案例 / 2 个 App**，另有 Ctrip 认证前置停止与 HOST 四文件清理，见 [588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md)。这些历史结果不迁移为 589；下文旧的待验与当前描述仍保留其原发布时点。
 
 ## 以下为原 588/586 及更早说明，按原发布时点保留
 

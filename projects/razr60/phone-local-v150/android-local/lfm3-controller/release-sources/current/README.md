@@ -1,6 +1,8 @@
 # Hepta 589 — 完整源码、公开重建与待验状态
 
-当前源码对应已完成构建和单次签名的 **589**。生产源码以已审 586 为父本，并保留同伴 588 的两项恢复 UI 改进；最新手机身份仍是 **588**。本页发布时没有执行 589 安装、手机业务回归或 32 次 ABBA 模型比较。构建成功、安装成功、业务目标完成与完整清理分别记账。
+当前源码对应已完成构建、原证书单次签名和从实际 588 保数据升级的 **589**。生产源码以已审 586 为父本，并保留同伴 588 的两项恢复 UI 改进；本次安装原件已独立核对。**589 已有 2 个完整业务 PASS / 2 个 App**：Qwen Notes 与 Qwen Calculator 均已核对原业务目标、模型与内层资源退出及自身外层释放。其它业务与 32 次 ABBA 比较仍待验。[Notes 原件摘要](PHONE-BUSINESS589-NOTES.json) · [Calculator 原件摘要](PHONE-BUSINESS589-CALCULATOR.json)。构建、安装、业务目标和完整清理分别记账。
+
+此前实际 588 已完成 3 个完整案例、覆盖 2 个 App：Qwen 与 Mini5 各一项 Notes、Qwen 一项 Calculator；Ctrip 的日期与查询提交已核对，但止于认证页，不计完整通过。详见 [588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md)，不迁移为 589 成绩。
 
 ## 本次交付
 
@@ -13,10 +15,10 @@
 | 公开 unsigned APK | 80,139,325 B；`84cfa3c3f1b4d5b7dc971a393b0d33bb2274bb6ffb6089cc729e5a90a9abb04b`；未签装 |
 | Native | 74 件：72 件保留、1 件 runner 替换、1 件独立 force helper 新增 |
 | 独立公开构建 | 原八步全部退出 0；完整 JAR、DEX、资源和锁定 native 成员通过比较 |
-| 实际手机 / 589 验收 | 最新已核 588；589 安装及业务待执行 |
+| 实际手机 / 589 验收 | 589 保数据安装通过；Qwen Notes 与 Calculator 共 2 个完整 PASS / 2 个 App，其它业务待验 |
 | 32 请求 ABBA | 已验证请求 0；不发布胜负或性能排名 |
 
-[构建配方](BUILD.md) · [完整类清单](EXPECTED-APPLICATION-CLASSES.json) · [公开构建原结果](PUBLIC-BUILD-RESULT589.json) · [成员比较](PUBLIC-BUILD-COMPARISON589.json) · [签名事实](SIGNING589-FACTS.json) · [当前状态](STATUS.json)
+[构建配方](BUILD.md) · [完整类清单](EXPECTED-APPLICATION-CLASSES.json) · [公开构建原结果](PUBLIC-BUILD-RESULT589.json) · [成员比较](PUBLIC-BUILD-COMPARISON589.json) · [签名事实](SIGNING589-FACTS.json) · [实际安装](INSTALLATION589-FACTS.json) · [当前状态](STATUS.json)
 
 ## 修复内容与范围
 

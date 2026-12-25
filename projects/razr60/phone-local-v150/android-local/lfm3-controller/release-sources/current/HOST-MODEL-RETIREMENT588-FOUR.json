@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.public588.exact-four-host-model-retirement.v1",
+  "passed": true,
+  "scope": "Four exact previously approved GGUF files on HOST; no Phone model weights removed by this batch.",
+  "files_deleted": 4,
+  "directories_deleted": 0,
+  "other_files_deleted": 0,
+  "retained": 0,
+  "files_reappeared": 0,
+  "deleted_logical_bytes": 3456969024,
+  "deleted_allocated_bytes_at_admission": 3457036288,
+  "df_available_change_bytes": 3451838464,
+  "df_change_is_deleted_size": false,
+  "combined_with_other_cleanup_totals": false,
+  "all_original_names_absent": true,
+  "all_four_file_leases_closed": true,
+  "lease_signal_count": 0,
+  "current_sources_and_runtime_dependencies_preserved": true,
+  "phone_operations": 0,
+  "phone_model_weights_deleted": 0,
+  "canonical_phone_lock_operations": 0,
+  "automatic_retry": false,
+  "pending_model_retirement_candidate_counted_as_deleted": false,
+  "other_candidate_bytes_counted_as_deleted": 0,
+  "evidence_commitments": {
+    "original_result": {
+      "bytes": 1422,
+      "sha256": "9377a5975b3051ed310bc1a6c75aa4292fc2677dba5357b8e9bb945a328b3a63"
+    },
+    "original_ledger": {
+      "bytes": 2847,
+      "sha256": "d7c4348ffb6e1113aca2ee3018a1d141fb40bfa60670d83ae65c0db72419acba"
+    },
+    "original_manifest": {
+      "bytes": 66066,
+      "sha256": "78836b265ec0f29861f16474fdc7d38d8466bd883bc487e45f41379023e90b5c"
+    },
+    "original_executor": {
+      "bytes": 14597,
+      "sha256": "8e6a0fc67706b3e46c21f4be282ad04181e042eccc6253855822e415d677ac7e"
+    }
+  }
+}

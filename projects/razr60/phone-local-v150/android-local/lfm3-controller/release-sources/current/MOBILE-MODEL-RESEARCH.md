@@ -1,3 +1,17 @@
+# 模型研究状态补充：589 两项业务与 588 历史测量
+
+当前私有安装版为 589，Qwen / NPU / 8192 / 4 保留；589 的 Qwen Notes 与 Calculator 已有 2 个完整业务 PASS / 2 个 App，均正常结束并核对模型退出、资源及自身外层释放。它们不证明所有关闭路径或强制取消分支，32 请求匹配比较仍未完成。[本版 Notes](PHONE-BUSINESS589-NOTES.json) · [本版 Calculator](PHONE-BUSINESS589-CALCULATOR.json)。589 Notes 的单次请求为 191 / 29 tokens，短 decode 约 16.36796 tokens/s；本例不是匹配 benchmark 或性能排名。以下两条 Notes 短请求与 Calculator 业务记录属于已结束的 **588** 实测，与本版结果分开。
+
+588 的 Qwen Notes 与 Mini5 Notes 均完成保存、列表、重开核对和完整清理。Qwen 请求为 188 / 26 tokens、TTFT 335.833 ms、decode 16.2525 tokens/s；Mini5 为 205 / 27 tokens、TTFT 3,111 ms、decode 1,854.654 ms，即约 14.5580 tokens/s。Mini5 的准备阶段另为 12,291 ms，不能省略后把 decode 或单请求时间当成业务端到端耗时。标题和 token 序列、准备与 warm 条件不同，两条短样本不构成优劣排名。[测量与计时边界](MODEL-NOTES588-MEASUREMENTS.json)
+
+Qwen 原回执报告 NPU 请求、HTP0 与无自动 CPU fallback；Mini5 的 ready、runtime map 和原回执互相匹配，包含 Hexagon 与 RPC 库，也映射 CPU 库。没有独立 PMU 或算子利用率测量，不宣称全部算子只在 NPU 执行。Mini5 最小系统 MemAvailable 3,126,857,728 B 不是模型或 DSP 峰值。GPU 对照、功耗、温度、FPS、USB/HOST 断开、人工主屏并行和锁屏运行仍未实测。
+
+[588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md) · [当前安装](INSTALLATION589-FACTS.json) · [当前状态](STATUS.json)
+
+## 以下完整保留此前发布时点的原文
+
+以下 588/586 源码与旧诊断描述保留其历史时点；后续 588 完整案例见上方补充，不能用旧待验描述覆盖新增原件。
+
 # razr 手机端模型与后台执行：技术选择
 
 ## 588 关闭链与研究边界

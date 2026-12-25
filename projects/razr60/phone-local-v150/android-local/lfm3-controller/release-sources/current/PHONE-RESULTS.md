@@ -1,3 +1,13 @@
+# 手机验收：589 已安装；588 实测按原版本补记
+
+实际 589 已从 588 保数据升级成功，原 Qwen / NPU / 8192 / 4 配置保持；安装前后完整身份、运行时、模型、历史和归档及空闲检查已核对。**589 已有 2 个完整 PASS / 2 个 App**。Qwen Notes 经 1 轮模型和 5 个工具动作完成保存、离开列表、重开后的精确内容读回。Qwen Calculator 经 1 个路由请求、1 个业务模型轮次和 8 个工具动作完成清屏、六键输入与等号，fresh AX 核对 `731*29 = 21,199`；没有直接键入结果。两例均核对模型退出码 0 与有效回执、broker 退出码 0 / EOF、内层 live/recents 消失及自身外层释放，主屏输入为 0，未调用外部模型。[Notes 原件摘要](PHONE-BUSINESS589-NOTES.json) · [Calculator 原件摘要](PHONE-BUSINESS589-CALCULATOR.json)。Calculator 早前两次创建因外部任务占用而在 Start 前拒绝、输入为 0，保留为独立准备记录，不记作 App 计算失败。其它 589 业务没有据此计为通过。安装中的空闲观测不代替下一任务的现场准入。[安装事实](INSTALLATION589-FACTS.json)
+
+[588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md)记录 588 的 **3 个完整案例 / 2 个 App**：Qwen Notes、Mini5 Notes、Qwen Calculator 均有原业务证明、模型与内层清理以及自身外层释放。588 Ctrip 已核对日期、8 项表单字段及实际查询接受，但终态为 `AUTHENTICATION_REQUIRED`，航班结果与票价均未验证。没有执行登录、协议勾选或注册。另有 HOST 四份 GGUF 的实际清理，未删除手机权重。[逐案脱敏原件](PHONE-BUSINESS588-NOTES-AND-FLIGHT.json)
+
+## 以下完整保留此前发布时点的原文
+
+下面原文中的“当前”“待验”和通过数属于当时的 588/586 历史；588 后续结果以上述独立补充为准，不改写旧快照，也不把历史提升为 589。
+
 # 手机验收：588 已安装，新业务待验
 
 ## 588 本次已核事实

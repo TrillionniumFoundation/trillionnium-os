@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.public589.actual-installation-fact.v1",
+  "version_code": 589,
+  "version_name": "0.589.0-local-bg-litert",
+  "actual_preinstall_version_code": 588,
+  "source_parent_version_code": 586,
+  "source_parent_is_separate_from_runtime_predecessor": true,
+  "installed": true,
+  "passed": true,
+  "verification_scope": "Root independently hashed the complete original installation result and checked its raw identity/runtime and preservation streams. This documentation did not run Phone operations.",
+  "signed_apk": {
+    "bytes": 80421111,
+    "sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0"
+  },
+  "original_installation_result": {
+    "bytes": 45909217,
+    "sha256": "930224becfb3dbf88c13779963a625ec011fea60ad01d61357ec4a137af4c9a2"
+  },
+  "preservation": {
+    "same_install_uid_and_boot": true,
+    "runtime_preserved": true,
+    "model_ready": true,
+    "active_model_preserved": true,
+    "preferences_preserved": true,
+    "history_preserved": true,
+    "complete_archives_preserved": true,
+    "original_model_configuration_bytes_preserved": true,
+    "configuration": {
+      "profile": "qwen3.5-4b-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4
+    }
+  },
+  "installation_observations": {
+    "global_idle": true,
+    "no_extra_virtual_displays": true,
+    "physical_inputs": 0,
+    "live_domains": 10,
+    "final_census": {
+      "bytes": 6259,
+      "sha256": "4b2a3b23f5e8106ffa38654d965054ff36f66bbfd8ac174f743f9974fc76f5af"
+    },
+    "future_fresh_idle_inferred": false
+  },
+  "native_current588_to589": {
+    "before_members": 73,
+    "after_members": 74,
+    "unchanged": 72,
+    "replaced": 1,
+    "added": 1,
+    "replaced_member": "lib/arm64-v8a/libhepta_local_runner.so",
+    "added_member": "lib/arm64-v8a/libhepta_owned_force.so"
+  },
+  "business_acceptance": {
+    "scope": "Installation is recorded independently from later same-version business.",
+    "installation_is_business_proof": false,
+    "historical588_passes_promoted": false,
+    "host_qualifications_promoted": false,
+    "later_same_version_business_files": [
+      "PHONE-BUSINESS589-NOTES.json",
+      "PHONE-BUSINESS589-CALCULATOR.json"
+    ]
+  },
+  "public_unsigned_installed": false,
+  "raw_phone_streams_published": false,
+  "private_runtime_identifiers_published": false,
+  "phone_operations_by_this_documentation": 0,
+  "source_build_runtime_test_changes_by_this_documentation": 0
+}

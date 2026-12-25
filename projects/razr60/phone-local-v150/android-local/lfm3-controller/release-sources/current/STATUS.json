@@ -232,28 +232,51 @@
   "concurrent_base_commit": "8e454ab50b0f0c03f111da7be0f54d2a46128c13",
   "current588_business": {
     "benchmark_results_promoted_from_host": false,
-    "complete_passes": 0,
+    "complete_passes": 3,
     "historical_results_promoted_to588": false,
-    "new_business_acceptance": "pending"
+    "new_business_acceptance": "Historical588 checkpoint completed for the three listed cases; no589 result is inferred.",
+    "complete_apps": 2,
+    "record_scope": "historical588_superseded_by_installed589",
+    "notes_complete_cases": 2,
+    "calculator_complete_cases": 1,
+    "ctrip_complete_passes": 0,
+    "ctrip_status": "AUTHENTICATION_REQUIRED",
+    "checkpoint_file": "HISTORICAL588-PHONE-CHECKPOINT.md",
+    "case_evidence_file": "PHONE-BUSINESS588-NOTES-AND-FLIGHT.json",
+    "model_measurements_file": "MODEL-NOTES588-MEASUREMENTS.json"
   },
   "current589_business": {
     "benchmark_results_promoted_from_host": false,
-    "complete_passes": 0,
+    "complete_passes": 2,
     "historical_results_promoted_to589": false,
-    "new_business_acceptance": "pending"
+    "new_business_acceptance": "Original Qwen Notes and Calculator cases completed with original goal, model/resource cleanup and own outer release; other589 business remains pending.",
+    "complete_apps": 2,
+    "notes_complete_cases": 1,
+    "calculator_complete_cases": 1,
+    "ctrip_complete_passes": 0,
+    "product_complete_passes": 0,
+    "model_and_inner_cleanup_verified": true,
+    "own_outer_release_verified": true,
+    "forced_shutdown_phone_qualification_claimed": false,
+    "case_evidence_files": [
+      "PHONE-BUSINESS589-NOTES.json",
+      "PHONE-BUSINESS589-CALCULATOR.json"
+    ],
+    "normal_model_exit_observed": true,
+    "pre_start_lock_refusals_not_business_failures": true
   },
   "current_phone_identity": {
-    "apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
-    "identity_scope": "Latest verified588 identity;589 has been built and signed but not installed by this publication. A new task requires fresh identity.",
-    "version_code": 588,
-    "version_name": "0.588.0-local-bg-litert"
+    "apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
+    "identity_scope": "Original installed589 checkpoint independently verified by Root; does not assert the state of a later task.",
+    "version_code": 589,
+    "version_name": "0.589.0-local-bg-litert"
   },
   "current_resource_state": {
     "fresh_global_idle_claimed": false,
     "installation_before_after_idle_observed": true,
-    "installation_facts": "INSTALLATION588-FACTS.json",
-    "scope": "No current-idle proof or installation permission is inferred from HOST target preparation.",
-    "source": "Latest retained588 identity and original installation; current peer activity requires fresh admission."
+    "installation_facts": "INSTALLATION589-FACTS.json",
+    "scope": "Installation before/after idle is an original observation, not future task admission; no fresh idle is inferred by this documentation.",
+    "source": "Original589 installation from actual588; model/runtime and existing configuration preserved."
   },
   "current_source_candidate": {
     "added_classes": 2,
@@ -270,7 +293,7 @@
     "dex_produced": true,
     "direct_source_parent_version": 586,
     "independent_public_apk_rebuild_executed": true,
-    "installed": false,
+    "installed": true,
     "java_classes": 2473,
     "java_sources": 551,
     "name": "calendar-close-force-terminal-exit589",
@@ -288,8 +311,8 @@
     "unchanged_class_count": 2397,
     "warm_shutdown_phone_success_claimed": false
   },
-  "documentation_revision": 8,
-  "facts_supplement_base_commit": "277d02d6ce8bc772d95b3a9af7aebe6ea24ee9bf",
+  "documentation_revision": 9,
+  "facts_supplement_base_commit": "098e8109fcd731f9d8646e65d86b282b1eb3fea0",
   "historical582_case_breakdown": {
     "calculator": 1,
     "notes": 3
@@ -368,7 +391,11 @@
     "prior_calendar_snapshot": "history/published586-calendar-candidate/README-history.md",
     "prior_calendar_source_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
     "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
-    "public588_snapshot": "history/published588"
+    "public588_snapshot": "history/published588",
+    "historical588_supplement": "HISTORICAL588-PHONE-CHECKPOINT.md",
+    "historical588_case_count": 3,
+    "historical588_distinct_app_count": 2,
+    "original588_publication_snapshot_unchanged": true
   },
   "host_cleanup_own585": {
     "added_to_existing_continuation_cumulative_total": false,
@@ -454,8 +481,7 @@
     "task_or_device_identity_included": false
   },
   "remaining_phone_acceptance": [
-    "Install signed589 through the existing data-preserving path from the actual preinstall cohort after fresh idle gates.",
-    "Run new same589 named/automatic Notes, Calculator, guest/auth Ctrip and Product checks; Contacts and safe AX remain separate.",
+    "Run new same589 guest/auth Ctrip and Product checks; other Notes/Calculator prompts, Contacts and safe AX remain separate.",
     "Verify native terminal exit and real bounded force on the installed build; no HOST result is a Phone signal/exit proof.",
     "The32-request ABBA comparison has zero validated requests in this release record.",
     "Main-screen concurrent human interaction, frame pacing, thermal and unplugged execution remain unverified."
@@ -465,5 +491,16 @@
   "source_count": 765,
   "status_checked_client_date": "2026-12-22",
   "timezone": "America/New_York",
-  "version_code": 589
+  "version_code": 589,
+  "host_cleanup_historical588_four": {
+    "scope": "Four exact HOST GGUF files; separate from earlier cleanup batches and all Phone model-retirement candidates.",
+    "fact_file": "HOST-MODEL-RETIREMENT588-FOUR.json",
+    "files_deleted": 4,
+    "logical_bytes": 3456969024,
+    "allocated_bytes": 3457036288,
+    "df_available_change_bytes": 3451838464,
+    "df_change_is_deleted_size": false,
+    "phone_model_weights_deleted": 0,
+    "current_dependencies_preserved": true
+  }
 }
