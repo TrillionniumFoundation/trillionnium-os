@@ -1,0 +1,31 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80384164,
+    "sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "full_jar_qualification": {
+    "bytes": 345171,
+    "sha256": "f19b0a3c475098f16701688eccd8d3779494b1c91593658881eda1205cdebf3e"
+  },
+  "installed": false,
+  "no_internet_permission": true,
+  "original_product_payload_unchanged": true,
+  "original_result": {
+    "bytes": 4908,
+    "sha256": "dba5544c5d7c087a77d834653dac5ed26add83fc85987df7c2c4e3d029afecb9"
+  },
+  "passed": true,
+  "phone_operations_by_signer": 0,
+  "public_apk_signed": false,
+  "qualified_full_jar": {
+    "bytes": 7328757,
+    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+  },
+  "schema": "hepta.public586.owner-signing-facts.v1",
+  "signed": true,
+  "signer_invocations": 1,
+  "standard_commands_passed": 7,
+  "stderr_bytes": 0,
+  "version_code": 586
+}

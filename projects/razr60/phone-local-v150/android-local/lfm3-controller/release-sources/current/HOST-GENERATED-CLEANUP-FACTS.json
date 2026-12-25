@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.public588.historical-host-generated-cleanup-facts.v1",
+  "scope": "Five fixed groups of obsolete public587 generated build artifacts",
+  "execution_passed": true,
+  "files_removed": 2572,
+  "logical_bytes_removed": 293657291,
+  "allocated_bytes_at_precheck": 300081152,
+  "directories_removed": 0,
+  "full_sha_verified_files": 2572,
+  "hash_failures": 0,
+  "scoped_process_matches": 0,
+  "scoped_process_unknowns": 0,
+  "required_current_dependencies_preserved": true,
+  "before_available_bytes": 117323739136,
+  "after_available_bytes": 117112270848,
+  "observed_available_bytes_change": -211468288,
+  "actual_filesystem_free_space_gain_claimed": false,
+  "space_boundary": "Logical bytes removed are not net disk space gained. The shared filesystem's measured available space decreased; unrelated concurrent activity was not isolated by this operation.",
+  "phone_operations": 0,
+  "phone_model_assets_removed": 0,
+  "model_retirement_45_candidates_executed": false,
+  "original_failures_and_once_preserved": true,
+  "extra_delete_or_retry_performed_for_documentation": false,
+  "originals": {
+    "dry_run": {
+      "bytes": 3181,
+      "sha256": "41575e13d6c4ce24f9e81cf82135c74499fb841db3c8ab08f87bca26d3aae555"
+    },
+    "execution": {
+      "bytes": 4456,
+      "sha256": "174adbbada7746571058d610758b0c829dba9b4838eed64c22e95798906bf8fd"
+    },
+    "closeout": {
+      "bytes": 8749,
+      "sha256": "5a8e87ce23a2c40198a202c140ef17d9f762452e76da5899a2e43c3a0b15ffcb"
+    },
+    "keep_after": {
+      "bytes": 7614,
+      "sha256": "41df77f7bc9cc5889c20dcdf76e08b0983fd85399231b1e058efb2fdfa420d0f"
+    }
+  }
+}

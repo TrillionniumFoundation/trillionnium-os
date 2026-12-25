@@ -1,0 +1,29 @@
+{
+  "all_standard_commands_exit_zero": true,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "credentials_distributed": false,
+  "no_INTERNET_permission": true,
+  "original_product_payload_unchanged": true,
+  "original_result": {
+    "bytes": 4921,
+    "sha256": "93f65fe5c1530f337c2068cdb54ae802b154d8761c1e4886b155e0acaaeae3a7"
+  },
+  "passed": true,
+  "public_unsigned_installed": false,
+  "public_unsigned_signed": false,
+  "schema": "hepta.public588.original-signing-facts.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80392356,
+    "sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305"
+  },
+  "signer_invocations": 1,
+  "signing_reexecuted_by_public_preparation": false,
+  "standard_command_count": 7,
+  "unsigned_owner_apk": {
+    "bytes": 80374088,
+    "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
+  },
+  "version_code": 588,
+  "version_name": "0.588.0-local-bg-litert"
+}

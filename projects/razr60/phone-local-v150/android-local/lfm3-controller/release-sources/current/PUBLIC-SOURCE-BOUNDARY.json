@@ -1,0 +1,51 @@
+{
+  "actual_byte_equal_common_payloads": 99,
+  "application_dex_equal": true,
+  "credentials_distributed": false,
+  "dependency_dex_equal": true,
+  "full_jar_byte_identical": true,
+  "java_source_count": 558,
+  "known_different_members": [
+    "assets/hepta-build-identity.json",
+    "assets/local-tool-benchmark/corpus.json"
+  ],
+  "model_weights_distributed": false,
+  "native_member_count": 74,
+  "native_replaced_from618": 0,
+  "native_retained_from618": 74,
+  "native_source_rebuild_performed": false,
+  "original_owner_distributed": false,
+  "owner_apk_reproduced": false,
+  "owner_payload_count": 104,
+  "private_corpus_distributed": false,
+  "private_device_logs_distributed": false,
+  "private_qualification_assets_excluded": 3,
+  "production_source_parent_version": 618,
+  "public_apk_installed_or_phone_test_claimed": false,
+  "public_build_comparison": {
+    "bytes": 3164,
+    "path": "PUBLIC-BUILD-COMPARISON620.json",
+    "sha256": "20a7a9a0785b07e8c37db26efc48a2c86e684513ea0cbeceb2209154d0827363"
+  },
+  "public_build_passed": true,
+  "public_build_result": {
+    "bytes": 4026,
+    "path": "PUBLIC-BUILD-RESULT620.json",
+    "sha256": "021f1d7d11e1a12571786cc23f2d1b09f9153b974fc2a1fce703defcfdb158b2"
+  },
+  "public_only": true,
+  "public_payload_count": 101,
+  "public_projection_parent_version": 618,
+  "public_source_count": 804,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "public_unsigned_apk": {
+    "bytes": 80214025,
+    "sha256": "7de3a4e02f3e8ed36cc5e5e4266b5ccf3e9402f5f3bc73b6b8ed8f240121012e"
+  },
+  "resources_equal": true,
+  "schema": "hepta.public620.private-owner-boundary.v1",
+  "version_code": 620
+}

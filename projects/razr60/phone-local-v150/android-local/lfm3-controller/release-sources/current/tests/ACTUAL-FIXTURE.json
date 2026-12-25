@@ -1,0 +1,9 @@
+{
+  "action": "click",
+  "observed_hint": "搜索「所有设备」文件",
+  "observed_label": "搜索「所有设备」文件",
+  "observed_model_reason": "user同意进入完整功能",
+  "observed_node_id": "n3",
+  "owner": "在超级文件中打开搜索框，输入 hepta-background-check，确认搜索框里的文字后返回超级文件首页。",
+  "target_package": "com.zui.filemanager"
+}

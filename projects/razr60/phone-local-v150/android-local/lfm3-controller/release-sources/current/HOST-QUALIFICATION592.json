@@ -1,0 +1,78 @@
+{
+  "inherited590_java": {
+    "bytes": 10702,
+    "sha256": "13a50ab5bbc90e35e6d1c4cb871dfceacc9e76aba9441396fb67c0a51b97c1b1"
+  },
+  "inherited590_reader": {
+    "bytes": 10002,
+    "sha256": "59f13e7233c44dd3361b06bc507d1f5e7646f3a6835ea36f8bface4b99bfdf72"
+  },
+  "inherited591_nonwarm": {
+    "bytes": 17822,
+    "sha256": "8bb5d4e887f259e286ee2b40f59694bea73921390986db8266e4f6a06b90d473"
+  },
+  "original_budget_failure": {
+    "bytes": 17704,
+    "sha256": "4d8e0e8f58fbe7f6427cd55cfc82c040e2b2cebb5799f6f94062c2ff0723138f"
+  },
+  "original_start_execution": {
+    "bytes": 1681,
+    "sha256": "66d6c8a8c738e7ca10995e997735f9349aeb3737ef1199ee4124586eaef31ba6"
+  },
+  "original_start_result": {
+    "bytes": 12664,
+    "sha256": "1d16b0ac9475f98ecc05f39f27c14d133d239b5dc4505838cc32b464738beab4"
+  },
+  "phone_operations": 0,
+  "preparation_fields_preserve_original_time_scope": true,
+  "public_native_compilations": 0,
+  "public_projection_tests_executed": 0,
+  "recorded_owner_qualification": {
+    "bytes": 11121,
+    "sha256": "71a316cf5ae438c3269bbfaa4c66c96a3b3d2e370121719f0835c1c990bcdc51"
+  },
+  "schema": "hepta.public592.recorded-host-qualification.v1",
+  "source_parent_installed_field_is_not_current_phone_identity": true,
+  "source_parent_tests_reexecuted": false,
+  "summary": {
+    "Main_prefix_ports_authored": true,
+    "actual592_cases": 18,
+    "actual592_checks": 32,
+    "actual_Android_UI_success_claimed": false,
+    "current_idle_inferred": false,
+    "current_native_replaced": 2,
+    "current_native_retained": 72,
+    "current_predecessor_version": 589,
+    "guest_return_phone_success_claimed": false,
+    "inherited590_consumer_cases": 16,
+    "inherited590_consumer_checks": 24,
+    "inherited590_java_cases": 20,
+    "inherited590_java_checks": 88,
+    "inherited591_cases": 31,
+    "inherited591_checks": 154,
+    "inherited_tests_counted_as_new": false,
+    "installed": false,
+    "java_classes": 2474,
+    "java_sources": 551,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_count": 74,
+    "old_failures_preserved": true,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed": 35,
+    "original_budget36_passed": false,
+    "passed": true,
+    "phone_operations": 0,
+    "revision": 1,
+    "schema": "hepta.final592.qualification-summary.v1",
+    "source_count": 1935,
+    "source_parent_native_retained": 74,
+    "source_parent_version": 591,
+    "source_parent_was_installed_at_build": false,
+    "target_controller_publication_claimed": false,
+    "target_runtime_adapters_qualified_here": false,
+    "version_code": 592,
+    "whole_class_changed": 7,
+    "whole_class_unchanged": 2467
+  }
+}

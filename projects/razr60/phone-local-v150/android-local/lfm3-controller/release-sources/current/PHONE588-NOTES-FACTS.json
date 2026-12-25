@@ -1,0 +1,162 @@
+{
+  "business": {
+    "accepted_tool_children": 5,
+    "accepted_virtual_key_events": 4,
+    "complete_fresh_ax_reads": 2,
+    "database_byte_equality_claimed": false,
+    "goal_verified": true,
+    "logical_edit_commits": 2,
+    "model_decisions": 1,
+    "model_reported_complete": false,
+    "physical_input_count": 0,
+    "save_leave_reopen_exact_title_body_verified": true,
+    "tool_workflow_complete": true
+  },
+  "evidence_kind": "One historical actual588 owner task; original business/release records and a later fixed independent close export are joined without rerunning the task.",
+  "evidence_review": {
+    "bytes": 22821,
+    "sha256": "c37ed1e3f5e69a8b8b5530dea04a0181a004c0c653e47dd64b0c2e810cf7fb81"
+  },
+  "inner_cleanup": {
+    "app_display_cleanup_known": true,
+    "broker_exit_code": 0,
+    "broker_exit_observed": true,
+    "broker_output_eof": true,
+    "foreign_history_preserved": true,
+    "independent_saved_censuses_confirm_owned_absence": true,
+    "owned_live_and_recents_absent": true
+  },
+  "installed_apk": {
+    "bytes": 80392356,
+    "sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305"
+  },
+  "limits": {
+    "ABBA_32_requests_completed": false,
+    "PMU_measured": false,
+    "all_apps_passed": false,
+    "init_or_generation_cancellation_verified": false,
+    "jank_tested": false,
+    "manual_main_screen_concurrency_tested": false,
+    "real_force_proved": false,
+    "thermal_tested": false,
+    "unplugged_tested": false
+  },
+  "model": {
+    "compute_requested": "npu",
+    "context_tokens": 8192,
+    "device_resolved": "HTP0",
+    "hardware_execution_independently_verified": false,
+    "native_request_elapsed_ms": 12565.213,
+    "profile": "qwen3.5-4b-q4_0",
+    "request_completed": true,
+    "request_elapsed_ms": 15285,
+    "request_receipt_is_exit_proof": false,
+    "single_sample_not_controlled_benchmark": true
+  },
+  "model_cleanup": {
+    "SDK_destroy_deinit_independently_verified": true,
+    "app_summary_cleanup_known": true,
+    "app_summary_equal_task_resource_journal": true,
+    "app_summary_exit_code": 0,
+    "app_summary_receipt_valid": true,
+    "app_summary_same_Process_exit_observed": true,
+    "full_session_close_original_in_saved_export": false,
+    "full_session_close_original_available_in_later_fixed_export": true,
+    "native_session_close_independently_read": true,
+    "generation_cleanup_original_independently_read": true,
+    "referenced_session_close_sha256": "85ee303b066b7b41347135e0a27b4bb1f6420bf1c2d2f9d6fd15a2d9efe0c2b5",
+    "independent_originals": {
+      "app_session": {
+        "bytes": 6423,
+        "sha256": "85ee303b066b7b41347135e0a27b4bb1f6420bf1c2d2f9d6fd15a2d9efe0c2b5"
+      },
+      "native_session": {
+        "bytes": 853,
+        "sha256": "94fae62aac3a2c6bfe51878d00faca50c2599c66d6814999da3ac2933a524209"
+      },
+      "generation_cleanup": {
+        "bytes": 1388,
+        "sha256": "4951fa2799ad804420da934c928c6b6fdc1af6b0bc8f7a1a568c37c56142278d"
+      }
+    },
+    "app_process_exit_observed": true,
+    "app_process_exit_code": 0,
+    "native_self_exit_observed": false,
+    "native_self_exit_field_explanation": "The native terminal receipt is written before process exit; exit0 is separately observed through the retained App Process.",
+    "sdk_destroy_rc": 0,
+    "sdk_deinit_rc": 0,
+    "requests_received": 1,
+    "requests_completed": 1,
+    "cleanup_classification": "normal_close_with_observed_sdk_cleanup",
+    "term_attempts": 0,
+    "force_attempts": 0,
+    "force_invoked": false,
+    "leader_force_present": false,
+    "generation_scan_complete": true,
+    "generation_scans": 3,
+    "generation_empty_readbacks": 3,
+    "generation_remaining_owned_count": 0,
+    "generation_unknown_count": 0,
+    "generation_term_attempts": 0,
+    "generation_kill_attempts": 0,
+    "generation_cleanup_known": true,
+    "group_presence_probe_signal": 0,
+    "escaped_sessions_proven_absent": false,
+    "scope": "Independent originals prove normal cleanup of the pinned original SDK generation. They do not prove all escaped sessions absent, force execution, cancellation, or current device idle."
+  },
+  "new_model_requests_by_public_preparation": 0,
+  "new_phone_operations_by_public_preparation": 0,
+  "original_evidence": {
+    "capture": {
+      "bytes": 1949389,
+      "sha256": "43775b64d69009a4875b4056cd5c7f3db5450e27c89255d6061fe4e59979ec52"
+    },
+    "final_journal": {
+      "bytes": 13464,
+      "sha256": "12613b9eb6d82d701a0c906ffd666a001fe9857b8538ac395d0aa87abcdfdc7f"
+    },
+    "release": {
+      "bytes": 5283,
+      "sha256": "565f036f346abe1d3eeb74f4965f9f46a76ba05559bba12f616f1dedf4b2162a"
+    },
+    "release_quiescence": {
+      "bytes": 738,
+      "sha256": "60c7b94cd58173bc77b7926d4ce02c9158b64d41d32650c635badce12e2362c5"
+    },
+    "request_receipt": {
+      "bytes": 14201,
+      "sha256": "bef371dfac91927535e9fa51119ef0605aa9d02747bd686832669a40e1dbc175"
+    },
+    "resource": {
+      "bytes": 6156,
+      "sha256": "a656107940217d004ab61f50de35e9fc1b4b8c1c646ae020780d798780167b69"
+    },
+    "terminal": {
+      "bytes": 215160,
+      "sha256": "d6198e5942c88a228ac467b73e44c9d52e709a438d292e14aa93e3435dd031f8"
+    },
+    "workflow": {
+      "bytes": 86965,
+      "sha256": "b1b7fd18795b817bef3015634ae5a1215ffdd86c0ce21effadd7df6769ab5059"
+    }
+  },
+  "outer_release": {
+    "consecutive_absence_samples": 2,
+    "deadline_extended": false,
+    "helper_display_task_and_recents_absent": true,
+    "owned_release_verified": true,
+    "passed": true,
+    "release_cleanup_only_does_not_reevaluate_business": true,
+    "request_repeated": false
+  },
+  "private_note_text_AX_screenshots_account_device_identifiers_published": false,
+  "schema": "hepta.public588.notes-business-facts.v2",
+  "target_package": "com.philkes.notallyx",
+  "version_code": 588,
+  "evidence_review_close_followup": {
+    "bytes": 6987,
+    "sha256": "72c1ee5fc9ea88f83fd1959f55f7fa19175f700290c912fefef71d1ec9fa71b0"
+  },
+  "historical_source_version": 588,
+  "current_phone_identity_claimed": false
+}

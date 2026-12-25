@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.notes593.business-summary.public.v1",
+  "business_version": 593,
+  "goal_verified": true,
+  "local_model_profile": "qwen3.5-4b-q4_0",
+  "compute_configuration": "npu",
+  "context_tokens": 8192,
+  "local_model_decisions": 1,
+  "accepted_tool_actions": [
+    {
+      "index": 1,
+      "action": "click",
+      "role": "create_note",
+      "accepted": true
+    },
+    {
+      "index": 2,
+      "action": "type",
+      "role": "title_value",
+      "accepted": true
+    },
+    {
+      "index": 3,
+      "action": "type",
+      "role": "body_value",
+      "accepted": true
+    },
+    {
+      "index": 4,
+      "action": "back",
+      "role": "leave_created_editor",
+      "accepted": true
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "role": "reopen_exact_title",
+      "accepted": true
+    }
+  ],
+  "exact_title_and_body_readback": true,
+  "saved_left_and_reopened": true,
+  "database_byte_equality_claimed": false,
+  "inner_cleanup_verified": true,
+  "outer_release_verified": true,
+  "model_final_summary": {
+    "app_observed_exit_code": 0,
+    "cleanup_known": true,
+    "independent_app_native_generation_originals_pending": true
+  },
+  "source_fact": {
+    "bytes": 14338,
+    "sha256": "238c6258e5e94313babf00ad7609d2dde6cbfb922ecac068132130d7bc71a0ee"
+  },
+  "new_phone_operations_by_summary": 0,
+  "all_app_success_claimed": false
+}

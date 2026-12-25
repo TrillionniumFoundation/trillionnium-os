@@ -1,0 +1,21 @@
+{
+  "Git_mutations_by_preparation": 0,
+  "actual587_installation_proved": false,
+  "actual588_installation_proved": true,
+  "historical_586_notes_fact_byte_preserved": {
+    "bytes": 5209,
+    "sha256": "0122dc77934758da46d99a9db4fe7a0bbe606e0d8821bbf36fde2e211998e381"
+  },
+  "original587_signing_fact_and_old_business_records_retained_in_Git": true,
+  "original_public587_publication_receipt": {
+    "bytes": 889,
+    "sha256": "204797d6faa3a9693c4cc2dc041190ee4c83a82c5340365a7af1d5d64d2038bd"
+  },
+  "phone_operations_by_preparation": 0,
+  "prepared_base_commit": "e936eca3c17b4757fa2a9630cac4bf9f7a7b36a6",
+  "prepared_base_root_tree": "7b43ac52ea0c244eea56d53a54c6270587da2a28",
+  "public_build_completed_followup_recorded": true,
+  "public_source_projection_original_pending_receipt_preserved": true,
+  "schema": "hepta.public588.prepared-publication-context.v1",
+  "signer_invocations_by_preparation": 0
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.public.versioned-note-facts.v1",
+  "version_code": 556,
+  "sample_count": 1,
+  "passed": true,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "threads": 4,
+  "device_resolved": "HTP0",
+  "business": {
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "model_rounds": 1,
+    "routing_model_requests": 0,
+    "accepted_tool_children": 5,
+    "operations": [
+      "create note",
+      "type title",
+      "type body",
+      "return to list",
+      "reopen exact title"
+    ],
+    "saved_then_left_and_reopened": true,
+    "title_exact_readback": true,
+    "body_exact_readback": true,
+    "fresh_independent_final_ax": true,
+    "model_reported_complete": false,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "host_start_ui_inputs": 1,
+    "host_drove_each_business_action": false
+  },
+  "timing": {
+    "admission_to_independent_final_ax_ms": 29731,
+    "app_callsite_request_to_callback_ms": 14837,
+    "app_callsite_request_to_validated_ms": 14858,
+    "app_request_elapsed_ms": 14833,
+    "business_resource_to_independent_final_ax_ms": 25008,
+    "clock_scope": "App monotonic elapsedRealtime for business endpoints; native CLOCK_MONOTONIC stage durations kept separate",
+    "decode_ms": 3098.67,
+    "decode_tokens_per_second": 16.45867420538489,
+    "generated_tokens": 51,
+    "host_capture_and_release_latency_excluded": true,
+    "native_phase_timing": {
+      "clock": "CLOCK_MONOTONIC",
+      "schema": "hepta.native-phase-timing.v1",
+      "stages": {
+        "create": {
+          "clock_valid": true,
+          "elapsed_ms": 7413.545,
+          "ended": true,
+          "started": true
+        },
+        "deinit": {
+          "clock_valid": false,
+          "elapsed_ms": null,
+          "ended": false,
+          "started": false
+        },
+        "destroy": {
+          "clock_valid": false,
+          "elapsed_ms": null,
+          "ended": false,
+          "started": false
+        },
+        "generate": {
+          "clock_valid": true,
+          "elapsed_ms": 3585.321,
+          "ended": true,
+          "started": true
+        },
+        "hash": {
+          "clock_valid": true,
+          "elapsed_ms": 3225.127,
+          "ended": true,
+          "started": true
+        },
+        "template_tokenize": {
+          "clock_valid": true,
+          "elapsed_ms": 24.2,
+          "ended": true,
+          "started": true
+        },
+        "vocab": {
+          "clock_valid": true,
+          "elapsed_ms": 551.715,
+          "ended": true,
+          "started": true
+        }
+      },
+      "unit": "ms"
+    },
+    "native_request_elapsed_ms": 14809.461,
+    "prefill_ms": 486.365,
+    "prefill_tokens_per_second": 427.6623523485448,
+    "preparation_to_independent_final_ax_ms": 29732,
+    "prompt_tokens": 208,
+    "recorded_pre_generate_stage_subtotal_ms": 11214.587,
+    "sample_count": 1,
+    "ttft_ms": 581.027,
+    "warm_followup_measured": false,
+    "workflow_to_independent_final_ax_ms": 7909,
+    "workflow_to_reopened_ax_ms": 7566
+  },
+  "memory": {
+    "sampled_system_memavailable_before_bytes": 9417023488,
+    "sampled_system_memavailable_after_bytes": 5760946176,
+    "sampled_system_memavailable_delta_bytes": -3656077312,
+    "system_memory_difference_is_not_model_RSS_PSS": true,
+    "peak_memory_measured": false,
+    "lifetime_minimum_measured": false,
+    "process_RSS_measured": false,
+    "process_PSS_measured": false
+  },
+  "runtime": {
+    "new_worker_first_request": true,
+    "worker_started_this_request": true,
+    "request_sequence": 1,
+    "model_hash_count": 1,
+    "model_create_count": 1,
+    "sdk_init_count": 1,
+    "automatic_cpu_fallback": false,
+    "hardware_execution_independently_verified": false,
+    "cold_filesystem_cache_controlled": false,
+    "warm_followup_measured": false
+  },
+  "native_evidence": {
+    "original_collected_JSON_files_verified": 29,
+    "original_app_receipt_independently_read": true,
+    "native_receipt_embedded_in_original_app_receipt": true,
+    "native_result_file_independently_read": false,
+    "full_five_fixed_file_capture_present": false,
+    "worker_stdout_independently_read": false,
+    "worker_stderr_independently_read": false,
+    "request_process_retained_after_generation": true,
+    "final_cleanup_process_exit_observed": true,
+    "final_cleanup_exit_code": 0
+  },
+  "cleanup": {
+    "business_display_cleanup_known": true,
+    "broker_exit_observed": true,
+    "broker_exit_code": 0,
+    "owned_outer_release_verified": true,
+    "outer_released": true,
+    "release_is_cleanup_only_not_new_business_verification": true
+  },
+  "prior_prestart_attempts": [
+    {
+      "attempt": 1,
+      "business_start_observed": false,
+      "model_execution_observed": false,
+      "included_in_business_success_rate_denominator": false
+    },
+    {
+      "attempt": 2,
+      "business_start_observed": false,
+      "model_execution_observed": false,
+      "refusal": "caller budget differs from saved App budget",
+      "refusal_before_input": true,
+      "released": true,
+      "failed_record_preserved": true,
+      "included_in_business_success_rate_denominator": false
+    }
+  ],
+  "limits": {
+    "CPU_used_for_App_AX_tool_dispatch_and_recorded_ARMv8_hash": true,
+    "CPU_utilization_measured": false,
+    "main_screen_FPS_measured": false,
+    "model_peak_RSS_PSS_measured": false,
+    "new_best_default_model_claimed": false,
+    "no_disk_cache_cold_control": true,
+    "no_success_rate_over_prestart_scopes": true,
+    "no_warm_followup_request": true,
+    "one_business_sample": true,
+    "per_operator_NPU_PMU_cycles_measured": false,
+    "unplugged_tested": false,
+    "zero_CPU_claimed": false
+  },
+  "source_evidence": {
+    "full_private_fact_summary": {
+      "bytes": 15399,
+      "sha256": "61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d"
+    },
+    "source_index": {
+      "bytes": 22052,
+      "sha256": "22e4637e60907f1d7b83ead87d5e70ddd75eaca64d0c1d54f59c3f4a0c314f5f"
+    },
+    "qualified_capture_state": {
+      "bytes": 29030,
+      "sha256": "27c36d989deb3915e19cc93d80bbc2706937e4d09d65fdbe6c3383a59a803035"
+    },
+    "original_app_receipt": {
+      "bytes": 14204,
+      "sha256": "fa6ee1e4f789804264f5a1a19bdfff22149764373e92b533301fb694a38b5bc1"
+    },
+    "independent_final_AX": {
+      "bytes": 16959,
+      "sha256": "c5b5290b0d111027ea1d745a93bff15c30de8cf75066038046d8c7c82a718633"
+    },
+    "owned_release": {
+      "bytes": 5319,
+      "sha256": "9096edb2efe6624c6ad2875d9bd691ce7017f5655703cc7da301774a0eacb5d6"
+    }
+  },
+  "private_identifiers_or_note_text_included": false,
+  "phone_operations_by_summary": 0
+}

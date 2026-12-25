@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.public586.notes-exit-facts.v1",
+  "checked_client_date": "2026-12-22",
+  "version_code": 586,
+  "phone_business": {
+    "workflow": "Notally create, edit, leave, reopen and exact AX readback",
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_rounds": 1,
+    "accepted_tool_inputs": 5,
+    "physical_display_inputs": 0,
+    "external_model_used": false,
+    "overall_acceptance_passed": false,
+    "model_cleanup_known": false,
+    "process_exit_observed": false
+  },
+  "original_task_result": {
+    "bytes": 216623,
+    "sha256": "fb7d01cd44a8b981b5dbd61a989e1177a1f74a85977d6c23e83d7b5ec099f872"
+  },
+  "original_native_session": {
+    "bytes": 854,
+    "sha256": "92aa2da3beec1290a6e51ed169e666ab631024e70028001141a06ec5a085a1fa",
+    "requests_received": 1,
+    "requests_completed": 1,
+    "last_request_status": 0,
+    "model_hash_count": 1,
+    "sdk_init_count": 1,
+    "model_create_count": 1,
+    "sdk_destroy_rc": 0,
+    "sdk_deinit_rc": 0,
+    "control_done_delivered": 1
+  },
+  "original_app_session": {
+    "bytes": 2776,
+    "sha256": "91a4c413402cf2a81ac01dad8f1f4fe23c91620ccfadda582d9aceae7021e294",
+    "cleanup_classification": "exit_unobserved",
+    "term_destroy_attempts": 1,
+    "force_destroy_attempts": 1,
+    "process_exit_observed": false
+  },
+  "host_join_review": {
+    "bytes": 11357,
+    "sha256": "2cf0da80dcfd7bbc0c3b046e20cd309dd467cc7e52859bb76cea9ce5f78f293a",
+    "independent_full_business_consumer_rerun": false
+  },
+  "device_runtime": {
+    "capture": {
+      "bytes": 36107,
+      "sha256": "65b78843412f39b4c26fac3dd01fae8e1b9a4ae1e17e4c801f8c7d032157ac15"
+    },
+    "apk_and_app_mapping_identity_verified": true,
+    "physical_inputs": 0,
+    "signals_sent": 0,
+    "library_files_published": false,
+    "inspection": {
+      "bytes": 2440,
+      "sha256": "28fe951faa5f77b977d9b91eb7e446dffd6a4a81cea14b756d41289a78767bfe"
+    },
+    "finding": "The captured OEM Process.destroyForcibly calls destroy; UNIXProcess has no force override; mapped libopenjdk UNIXProcess_destroyProcess calls kill with signal 15.",
+    "historical_syscall_trace": false
+  },
+  "candidate_fix": {
+    "installed": false,
+    "production_source_modified": false,
+    "change": "After explicit SDK/model cleanup and terminal publication, preserve the status and use _exit to avoid library unload handlers; parent exit observation and generation cleanup remain mandatory.",
+    "source_sha256": "904136f3bd7a5cd457d9a18fe8d5e64bc0a5b25b1d0c342705c65fb243fd21a9",
+    "host_result": {
+      "bytes": 4722,
+      "sha256": "07d1b51ca7a2cfcf3c6ddbef544181bff7d391ec358a67ad78391dedb5af3212"
+    },
+    "host_cases_passed": 12,
+    "fake_sdk": true,
+    "actual_vendor_hang_site_proven": false,
+    "android_fix_acceptance_passed": false
+  },
+  "remaining": [
+    "Install and validate the next qualified lifecycle fix.",
+    "Complete same-version calculator, product, flight and controlled local-model benchmark acceptance.",
+    "Measure physical-screen concurrency, heat, unplugged operation and final model retention."
+  ],
+  "privacy": "Private task IDs, instruction text, account content, device identifiers, raw AX/screenshots, runtime binaries and weights are excluded.",
+  "retained_recovery": {
+    "executed_on_installed_version": 586,
+    "operator_direct_force": {
+      "bytes": 8113,
+      "sha256": "541ba9a485e50cfc1771ae30078a793c1508c1582c5cfecc9a8400a2e0ae80a5",
+      "identity_verified": true,
+      "pidfd_signal_attempts": 1,
+      "signal": 9,
+      "kernel_exit_observed": true,
+      "original_app_alive_after": true,
+      "original_inputs_unchanged": true,
+      "numeric_pid_signal_used": false,
+      "group_signal_used": false
+    },
+    "original_app_late_observation": {
+      "bytes": 8599,
+      "sha256": "c9a2c4747a1b897199bc2a5f0f68f4a2cd9ce4cb4c5cc7c3b38cf170b7e20661",
+      "original_Process_exit_observed": true,
+      "exit_code": 137,
+      "cleanup_known": true,
+      "generation_cleanup_known": true,
+      "generation_helper_exit_code": 0,
+      "generation_remaining_owned_count": 0,
+      "generation_helper_used_force": false,
+      "original_failed_cleanup_changed": false,
+      "slot_release_record": false
+    },
+    "original_general_reconciliation": {
+      "bytes": 5987,
+      "sha256": "3f833738dee343409b02595825e9e652fcb1c4ef23781c741c83f164df0d0345",
+      "phase": "recovered",
+      "active": false,
+      "cleanup_known": true,
+      "recovered_current_absence": true,
+      "journal_retired_by_app": true,
+      "journal_retired_by_host": false,
+      "old_failure_changed": false,
+      "business_acceptance_rewritten": false
+    },
+    "independent_outer_release": {
+      "bytes": 1556,
+      "sha256": "2eadaefb6e9d63abc87087acf3902bef25cab27410e391e48f97a2a95445e501",
+      "owned_release_verified": true,
+      "other_tasks_modified": false
+    },
+    "background_control_inputs": 2,
+    "physical_display_inputs": 0,
+    "model_requests": 0,
+    "business_tool_inputs": 0,
+    "foreign_state_modified": false,
+    "acceptance_boundary": "Recovery released the retained resources; it does not turn the original failed lifecycle test into a normal-completion pass."
+  }
+}

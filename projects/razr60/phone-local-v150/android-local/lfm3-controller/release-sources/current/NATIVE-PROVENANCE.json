@@ -1,0 +1,700 @@
+{
+  "actual589_to591": {
+    "added": 0,
+    "replaced": 2,
+    "unchanged": 72
+  },
+  "actual591_to592": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
+  "actual592_to593": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
+  "actual593_to597": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
+  "actual597_to600": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
+  "actual600_to609": {
+    "added": 0,
+    "replaced": 0,
+    "unchanged": 74
+  },
+  "asset_count": 4,
+  "current_all74_payload_members_equal_retained_public_runtime": true,
+  "current_native_runtime_closure": {
+    "bytes": 40760,
+    "sha256": "d5ee5856164774ffaf3c12426061ab8f4ca911ee81a8ce2e4107f496ff962602"
+  },
+  "current_owner_build": {
+    "bytes": 102423,
+    "sha256": "95a4c3f7e9821f056c2d5f27df5995cab9b4e95c0aa19d327abad0a2703ff59c"
+  },
+  "historical592_independent_native_compare": {
+    "bytes": 5691,
+    "sha256": "c7df4d4209fc9d68f12108dd31610c46de3ff25e1c92fd864211033458696806"
+  },
+  "independent_public_native_compile_executed": false,
+  "lib_count": 70,
+  "native_count": 74,
+  "native_members": {
+    "assets/litert021/native/libLiteRt.so": {
+      "bytes": 8660792,
+      "sha256": "266fee9eb93ff340dd92eda0c8f032683653bef89a8c6c47b22b17711ba67e52"
+    },
+    "assets/litert021/native/libLiteRtClGlAccelerator.so": {
+      "bytes": 4218336,
+      "sha256": "3e16a192adf3388686c116f2923e2122d872ca118693e1bab47f52df067d7b4b"
+    },
+    "assets/litert021/native/liblitert_jni.so": {
+      "bytes": 237240,
+      "sha256": "62ec6fa2d7128e4d8e3e1c5c5e71f15c329af8268052ecd1500027b067df3ca0"
+    },
+    "assets/litert021/native/liblitertlm_jni.so": {
+      "bytes": 10005600,
+      "sha256": "4180e9a025a2e527d0fa4e3f81a43127e6b3645e4e3f2bd591e0c2efc368d189"
+    },
+    "lib/arm64-v8a/libMNN.so": {
+      "bytes": 6408488,
+      "sha256": "5019009bfc9b209afeb89d23db0f1c52985cc1111e3364a448f7c7ed7a4c457d"
+    },
+    "lib/arm64-v8a/libc++_shared.so": {
+      "bytes": 9236352,
+      "sha256": "77a34d3f03b17709f3f6473f37cb7795314e51fa3e5e652b5c37d53cfd05c754"
+    },
+    "lib/arm64-v8a/libgeniex.so": {
+      "bytes": 5191872,
+      "sha256": "5f0f73a3f3e48a36dd0f8e77754121dfd74d68f13a7fa82ce59b55ff78c33b8c"
+    },
+    "lib/arm64-v8a/libgeniex_plugin_llama_cpp.so": {
+      "bytes": 367776,
+      "sha256": "ff120065363d4166b826dcb21343adf0351ac30298b342d8527fecd114413e43"
+    },
+    "lib/arm64-v8a/libggml-base.so": {
+      "bytes": 1064976,
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+    },
+    "lib/arm64-v8a/libggml-cpu.so": {
+      "bytes": 898688,
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+    },
+    "lib/arm64-v8a/libggml-hexagon.so": {
+      "bytes": 1177864,
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+    },
+    "lib/arm64-v8a/libggml-htp-v79.so": {
+      "bytes": 1856564,
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+    },
+    "lib/arm64-v8a/libggml-opencl.so": {
+      "bytes": 4829432,
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+    },
+    "lib/arm64-v8a/libggml.so": {
+      "bytes": 30480,
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    "lib/arm64-v8a/libhepta_local_runner.so": {
+      "bytes": 127616,
+      "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe"
+    },
+    "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
+      "bytes": 263720,
+      "sha256": "4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef"
+    },
+    "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {
+      "bytes": 33480,
+      "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"
+    },
+    "lib/arm64-v8a/libhepta_mini47_retire.so": {
+      "bytes": 64656,
+      "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
+    },
+    "lib/arm64-v8a/libhepta_minicpm5_moe15b_runner.so": {
+      "bytes": 1543824,
+      "sha256": "dc115da6112a1bed57e092ddd741d819cde95deb29686e4e22a970eea289f1b9"
+    },
+    "lib/arm64-v8a/libhepta_mobi0510_runner.so": {
+      "bytes": 1520472,
+      "sha256": "7748369fa2879d6e8f7caa5ed531ca23ae686794584a0f1b548e788102d161a1"
+    },
+    "lib/arm64-v8a/libhepta_mobi054_runner.so": {
+      "bytes": 1388256,
+      "sha256": "0a45a728d3cf2af597b919f94bff6475c24b376b5b36ed817f784117672ccd39"
+    },
+    "lib/arm64-v8a/libhepta_mobimind_runner.so": {
+      "bytes": 2186768,
+      "sha256": "b3899c03f88070e0042132dc9f17d81437d2b018c3406598f97939fc52ff9020"
+    },
+    "lib/arm64-v8a/libhepta_model_import.so": {
+      "bytes": 7576,
+      "sha256": "56aa0a9b2d993c37e84aae9586369efaf2830d678f6e15bad3fcfe8a51d82908"
+    },
+    "lib/arm64-v8a/libhepta_owned_force.so": {
+      "bytes": 31568,
+      "sha256": "253a420c58781a064e384f574ede68c7c1aaa2a423d2a52294fe72bbd6257e9a"
+    },
+    "lib/arm64-v8a/libhepta_qwen4_054_runner.so": {
+      "bytes": 1468840,
+      "sha256": "68d7b6557baec82f4b419951d72764dcd67426863af1165409e5bc44de660281"
+    },
+    "lib/arm64-v8a/libhepta_ui_venus_runner.so": {
+      "bytes": 59200,
+      "sha256": "cbb0ab2776c38476291e125fe855b495c500246dd82072ca8e6283e03d03f189"
+    },
+    "lib/arm64-v8a/libllama-common.so": {
+      "bytes": 4347192,
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+    },
+    "lib/arm64-v8a/libllama.so": {
+      "bytes": 4452696,
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+    },
+    "lib/arm64-v8a/libm048-base.so": {
+      "bytes": 1170640,
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
+    },
+    "lib/arm64-v8a/libm048-cpu.so": {
+      "bytes": 1456504,
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
+    },
+    "lib/arm64-v8a/libm048-hexagon.so": {
+      "bytes": 1145440,
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
+    },
+    "lib/arm64-v8a/libm048-htp-v79.so": {
+      "bytes": 1003560,
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
+    },
+    "lib/arm64-v8a/libm048.so": {
+      "bytes": 59096,
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
+    },
+    "lib/arm64-v8a/libm048a-common.so": {
+      "bytes": 3671288,
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
+    },
+    "lib/arm64-v8a/libm048a.so": {
+      "bytes": 3359496,
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
+    },
+    "lib/arm64-v8a/libm048infer.so": {
+      "bytes": 2215504,
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
+    },
+    "lib/arm64-v8a/libm054-base.so": {
+      "bytes": 1158328,
+      "sha256": "deb022f10db6f1b5b714835f2fdfc095c49696b4ae3caecbb42ac6aec7d4e2e7"
+    },
+    "lib/arm64-v8a/libm054-cpu.so": {
+      "bytes": 1446768,
+      "sha256": "024cb95541e966d8d12db2ae89fbc2c8f482cfea7e7f9f7b943437635cc82bef"
+    },
+    "lib/arm64-v8a/libm054-hexagon.so": {
+      "bytes": 1431080,
+      "sha256": "64a82f3b95e0fa795c249ee21bc1b0a7260a05631c1e6a8e231791a46c144cf4"
+    },
+    "lib/arm64-v8a/libm054-htp-v79.so": {
+      "bytes": 1374632,
+      "sha256": "151a9ef9c33d55957fa4f90602766f055cfc3f32a740b39c706432b8d4df59cc"
+    },
+    "lib/arm64-v8a/libm054.so": {
+      "bytes": 58200,
+      "sha256": "eb8ad35901327b8b5d15543e480067204ee11345780a80909f04e4a56c617d85"
+    },
+    "lib/arm64-v8a/libm054a-common.so": {
+      "bytes": 3873336,
+      "sha256": "b6188a0cb6011854cd9e53617f5fb4f18f8cc5653f134b85d64d464bea617a91"
+    },
+    "lib/arm64-v8a/libm054a.so": {
+      "bytes": 4296184,
+      "sha256": "2c951f9d387236b33055e7ba25fb7d50f85b0a835cabbad8f95e01c6ca0892c3"
+    },
+    "lib/arm64-v8a/libm05o.so": {
+      "bytes": 1168896,
+      "sha256": "86f5f7fd370377a7108b62ab8ee00fbc3c17c3ef2bc4997e46cddcc379719c1d"
+    },
+    "lib/arm64-v8a/libm05t.so": {
+      "bytes": 972528,
+      "sha256": "b795aeca636950c7330d3bda513a43da2ac63312455a4456225782319fe34e89"
+    },
+    "lib/arm64-v8a/libm08o.so": {
+      "bytes": 1235528,
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
+    },
+    "lib/arm64-v8a/libm08t.so": {
+      "bytes": 966000,
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
+    },
+    "lib/arm64-v8a/libm48.so": {
+      "bytes": 961440,
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
+    },
+    "lib/arm64-v8a/libm51.so": {
+      "bytes": 1233712,
+      "sha256": "41083864aea8badbb57ddacdba106db4b18fc8d3e3a7dc6863552d9376bcef33"
+    },
+    "lib/arm64-v8a/libm510-base.so": {
+      "bytes": 1158664,
+      "sha256": "d3d145f72faef58e5328b6b04915f4425c85e8d886c64027ea3e686cbc6dfd8f"
+    },
+    "lib/arm64-v8a/libm510-cpu.so": {
+      "bytes": 1450720,
+      "sha256": "5fb06c41acbcdd3f9136f41ba0b782914d7c85ddcfbfc5dadb655282a80cf6bb"
+    },
+    "lib/arm64-v8a/libm510-hexagon.so": {
+      "bytes": 1485688,
+      "sha256": "d8b72d0d4042e688890310c6fddb47e4d6e84cc1c62da450f4394abc12ac2521"
+    },
+    "lib/arm64-v8a/libm510-htp-v79.so": {
+      "bytes": 1436328,
+      "sha256": "b6be5de43c38e3c8f5205b3187afb375655c90dcad5971e923e6357a5c3323ad"
+    },
+    "lib/arm64-v8a/libm510.so": {
+      "bytes": 58328,
+      "sha256": "b770c7a78da165a55902eef16d90450d14928cd5e1bdd1def55ab151d746b011"
+    },
+    "lib/arm64-v8a/libm510a-common.so": {
+      "bytes": 3910224,
+      "sha256": "50bd60b649b2ed03c5539460b54870657604904f96a4580c082f08381b503145"
+    },
+    "lib/arm64-v8a/libm510a.so": {
+      "bytes": 4976656,
+      "sha256": "41f07b9b0d7096397b0de12f2e3231e214f3a6979d194f5300e216869966b1d8"
+    },
+    "lib/arm64-v8a/libm511-base.so": {
+      "bytes": 1161064,
+      "sha256": "71a94e00336a3a70fc210c7cc4636b16952e3251a5e3b5d12d25cb25c3a111a8"
+    },
+    "lib/arm64-v8a/libm511-cpu.so": {
+      "bytes": 1450832,
+      "sha256": "ee591c96e151a00a3424598c40fb5df4003daa13f2f9fa8fd974c0c690920db0"
+    },
+    "lib/arm64-v8a/libm511-hexagon.so": {
+      "bytes": 1505672,
+      "sha256": "9faf0e2f55a9aceb52cfe330de4e5811f54aad233fb2ffc24b16afe86b7f3a0c"
+    },
+    "lib/arm64-v8a/libm511-htp-v79.so": {
+      "bytes": 1504328,
+      "sha256": "e605f3a8284940357256c216aafe4c4dff974ac7dec296b25deed2ec271d5316"
+    },
+    "lib/arm64-v8a/libm511.so": {
+      "bytes": 58344,
+      "sha256": "e83721e8808baa6a332ad64c1bf0089591b49c7c652b8be14e3bd01d9f5f936e"
+    },
+    "lib/arm64-v8a/libm511a-common.so": {
+      "bytes": 3967264,
+      "sha256": "bb973d9fc7478c2b4bab754a02c60a986b4ed67477ed898c5ab1db59b0e03f37"
+    },
+    "lib/arm64-v8a/libm511a.so": {
+      "bytes": 5135512,
+      "sha256": "cb904fd44d75882c80bd9ca251f6b3bb2d129221fa614e45b48057863aa49472"
+    },
+    "lib/arm64-v8a/libm511o.so": {
+      "bytes": 1168928,
+      "sha256": "d556525f6d2a160a62adbe313a7fedf8ae742299d1b988faf6f5bf318bd036d5"
+    },
+    "lib/arm64-v8a/libm511t.so": {
+      "bytes": 972760,
+      "sha256": "7ff890ef32239404933a6a888a097f1583d340393b649b93257368ef740d367c"
+    },
+    "lib/arm64-v8a/libm51o.so": {
+      "bytes": 1168928,
+      "sha256": "f734b1646190b2c7d357ccb675ff51854081df6084e408c74ae38aa86b0cba9f"
+    },
+    "lib/arm64-v8a/libm51t.so": {
+      "bytes": 972536,
+      "sha256": "48acc45eaaab354c401902780fe8661c00f3d812f059810756720d407879fbb6"
+    },
+    "lib/arm64-v8a/libm54.so": {
+      "bytes": 1233712,
+      "sha256": "ed3c509c0d8f26a5c5ecd0e1037a408cad9be357a351c480a95f26b967b2ab13"
+    },
+    "lib/arm64-v8a/libm55.so": {
+      "bytes": 1233712,
+      "sha256": "9593d3bb70ebbd3560b7d0950e5f15118529a55e13a3e60e46d12ec1a36a3466"
+    },
+    "lib/arm64-v8a/libmtmd.so": {
+      "bytes": 2080200,
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+    },
+    "lib/arm64-v8a/libomp.so": {
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    },
+    "lib/arm64-v8a/libonnxruntime.so": {
+      "bytes": 17908496,
+      "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+    },
+    "lib/arm64-v8a/libonnxruntime4j_jni.so": {
+      "bytes": 100632,
+      "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+    },
+    "lib/arm64-v8a/libopencv_java4.so": {
+      "bytes": 6448864,
+      "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+    }
+  },
+  "old_780_projection_source_gap_closed": true,
+  "private_original_receipts_distributed": false,
+  "production_native_source_inputs": {
+    "native/first-token-checkpoint.h": {
+      "bytes": 2019,
+      "sha256": "89922ad7ee4a4a38605133e2c65cd7565963403cd2081a129fa002a951f66e1f"
+    },
+    "native/generate_adapter.py": {
+      "bytes": 16232,
+      "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864"
+    },
+    "native/geniex012_abi.py": {
+      "bytes": 1000,
+      "sha256": "e0559fac85deb6863cade35cc879a8197fd9e5d1525d53f3fce881b2b0b6a6bc"
+    },
+    "native/geniex013-bootstrap.h": {
+      "bytes": 3151,
+      "sha256": "6ea25c0761e7c6bcc94e560fd75b6a2591167651d405b16b50c631a60adaeb94"
+    },
+    "native/geniex013-selected.h": {
+      "bytes": 292,
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    "native/geniex013_abi.py": {
+      "bytes": 957,
+      "sha256": "d0ada77a1ae85b19c07836a74f5f08719a05e362271ada87525ebe0e45c7d797"
+    },
+    "native/lfm3-tools.inc": {
+      "bytes": 15029,
+      "sha256": "2679fc91740ae174dd5f57fabcbf433a8a896b009dcdb82d110a118eb9dc452f"
+    },
+    "native/lfm_tools_adapter.py": {
+      "bytes": 2653,
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42"
+    },
+    "native/model-profile.h": {
+      "bytes": 3241,
+      "sha256": "b351582ed3ac014b76ac78210c28ab2f0dbeee4401e1462517dbfe0b78557725"
+    },
+    "native/model-runtime.inc": {
+      "bytes": 6354,
+      "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
+    },
+    "native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/owned-once-arguments.inc": {
+      "bytes": 5302,
+      "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+    },
+    "native/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/phase-timing.h": {
+      "bytes": 2899,
+      "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
+    },
+    "native/probe-worker.c": {
+      "bytes": 4891,
+      "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
+    },
+    "native/prompt-budget.h": {
+      "bytes": 4700,
+      "sha256": "4ccfef4e4fbe6214db5a5ca3da89da12aab2e255d24da9476ca7f4b7c715c6b9"
+    },
+    "native/prompt-evidence.inc": {
+      "bytes": 6092,
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd"
+    },
+    "native/prompt_evidence_adapter.py": {
+      "bytes": 1105,
+      "sha256": "deb988a8d3fd2299cb9441cbb2df7bff120d842ebc323971bf119962cf62a509"
+    },
+    "native/publish-appuid.inc": {
+      "bytes": 1147,
+      "sha256": "e6551438e8190ac56026a072bc06af7f2db4297bdcbecff1eca7e7363a322835"
+    },
+    "native/runtime-candidates/owned-force/source/exact/identity-hash.inc": {
+      "bytes": 2832,
+      "sha256": "b7625c66267dea46d68b622c796dc4ad548f6c1426b798c108ff19c14d5021b4"
+    },
+    "native/runtime-candidates/owned-force/source/exact/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/runtime-candidates/owned-force/source/exact/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/runtime-candidates/owned-force/source/exact/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.c": {
+      "bytes": 860,
+      "sha256": "c7e023154d4ecd3c155810e5299dceca9a4929511973cb098696f86fd1396213"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.inc": {
+      "bytes": 10145,
+      "sha256": "8f38664467784cad154af7dca714a987825a99b17341ab15a015ea8861829f3a"
+    },
+    "native/sampler-profile.inc": {
+      "bytes": 2293,
+      "sha256": "7ee715fa0e0e1cd3490b64dc521c7718a4318f85aaf492e120664327b6ae85e4"
+    },
+    "native/sdk-exception-boundary.cpp": {
+      "bytes": 2084,
+      "sha256": "58c3238de13cd4873b37b4ec344f57e77fb285898315c71dfd79efb4e79b40cb"
+    },
+    "native/sdk-exception-boundary.h": {
+      "bytes": 1425,
+      "sha256": "1d01129aefbf2ec4f10afe7ec78a1efddc389afc952b4e50eda6b4742de769c4"
+    },
+    "native/sdk-exception-metadata.inc": {
+      "bytes": 913,
+      "sha256": "7bb6b853f4aff7e0c5082d0f4c0e6f874d358d34a1531006dc3b220aead43db8"
+    },
+    "native/sdk_exception_adapter.py": {
+      "bytes": 1897,
+      "sha256": "7e6838b1bf0770d053bda728a576196481a6e5231ccef63fb13a0105c7889a1e"
+    },
+    "native/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    "native/vendor/geniex.h": {
+      "bytes": 50035,
+      "sha256": "f5329c5c2f0cfb8f7dfccd3c421998f1869fc0aabb11ae40d196b61354e23223"
+    },
+    "native/vendor/llama/LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "native/vendor/llama/PIN.json": {
+      "bytes": 3362,
+      "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff"
+    },
+    "native/vendor/llama/ggml-alloc.h": {
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    "native/vendor/llama/ggml-backend.h": {
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    "native/vendor/llama/ggml-cpu.h": {
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    "native/vendor/llama/ggml-opt.h": {
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    "native/vendor/llama/ggml.h": {
+      "bytes": 114152,
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    "native/vendor/llama/gguf.h": {
+      "bytes": 11428,
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    "native/vendor/llama/llama.h": {
+      "bytes": 91980,
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    "native/vlm-worker/native/admission.h": {
+      "bytes": 669,
+      "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
+    },
+    "native/vlm-worker/native/generation-bridge.c": {
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    "native/vlm-worker/native/geniex013-engine.h": {
+      "bytes": 1688,
+      "sha256": "0c094d13b96a52ccdd6c69e5a5f897a7b116c15e3d1b231e8e3e17d2bcfbefd3"
+    },
+    "native/vlm-worker/native/geniex013-selected.h": {
+      "bytes": 292,
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    "native/vlm-worker/native/guard-io.h": {
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    "native/vlm-worker/native/link-probe.cpp": {
+      "bytes": 2496,
+      "sha256": "71fb7ced9634d7f869cc5fed3c69b32bbdc96e844df9bf01b39f6bac3bd52c4a"
+    },
+    "native/vlm-worker/native/linked-backends.h": {
+      "bytes": 1826,
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    "native/vlm-worker/native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/vlm-worker/native/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/vlm-worker/native/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    "native/vlm-worker/native/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    "native/vlm-worker/native/stage-clock.h": {
+      "bytes": 1641,
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    "native/vlm-worker/native/vlm-worker.cpp": {
+      "bytes": 101411,
+      "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+    },
+    "native/vlm-worker/vendor/llama/LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "native/vlm-worker/vendor/llama/PIN.json": {
+      "bytes": 10446,
+      "sha256": "074774e2f7034b38a2ea20d09d1b928db838275a378eb4683a2c6d8622752be2"
+    },
+    "native/vlm-worker/vendor/llama/common/chat.h": {
+      "bytes": 23635,
+      "sha256": "03ed13cee4fe7e69fd6e4a8c878ab9ebc8a4b2e7a4957084d8974a9e29a3d531"
+    },
+    "native/vlm-worker/vendor/llama/common/common.h": {
+      "bytes": 61010,
+      "sha256": "810c6c6ca4af978994205c0621a63a75439e5dad5c9779154c20e302f23b9d5f"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/caps.h": {
+      "bytes": 1297,
+      "sha256": "937984a046e38c303aa1bc0077d9b29a825211859c06c92d595e629628dfb94c"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/lexer.h": {
+      "bytes": 5445,
+      "sha256": "c6eac8d9adbcdf0b3bdecc4789a1eadd1c66ec1832fa77e87d430cb45f0d65f5"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/parser.h": {
+      "bytes": 533,
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/runtime.h": {
+      "bytes": 28289,
+      "sha256": "3bbcbd506c9b6efc373ded10942cfce538df25f9d02fb91a8acc952b8f63cf65"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/string.h": {
+      "bytes": 2294,
+      "sha256": "9d2cd7d287fdb0246d4762c82a0ae7fe348d22de931ba0946cc6a3e0f0c060a3"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/utils.h": {
+      "bytes": 5189,
+      "sha256": "a2172202e7378487c6b7eb44700cbcf0cb2e8bdf84f621f364a5272a0238a98d"
+    },
+    "native/vlm-worker/vendor/llama/common/jinja/value.h": {
+      "bytes": 33570,
+      "sha256": "272067856d0d4a651c7c17d586783fcf89cfd2172a44e2740fc2f157109214a9"
+    },
+    "native/vlm-worker/vendor/llama/common/json-schema.h": {
+      "bytes": 6871,
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
+    },
+    "native/vlm-worker/vendor/llama/common/json.h": {
+      "bytes": 13476,
+      "sha256": "a352f31307f1be2bdb34c027b876f42a1c5d1ea775cc8e4f11d703b16c40d22f"
+    },
+    "native/vlm-worker/vendor/llama/common/peg-parser.h": {
+      "bytes": 25053,
+      "sha256": "707fac64d1766d21e9bea3a2e53931335505b71a2b18e2f4ad0c8b63c881bd09"
+    },
+    "native/vlm-worker/vendor/llama/common/sampling.h": {
+      "bytes": 6443,
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29"
+    },
+    "native/vlm-worker/vendor/llama/common/trie.h": {
+      "bytes": 4002,
+      "sha256": "4e17236571ca5b6e617e63519c502d6f0003a76fc5876cc182633f63cb701aa1"
+    },
+    "native/vlm-worker/vendor/llama/common/unicode.h": {
+      "bytes": 1139,
+      "sha256": "219b9257ac567a3e6bcf0f552c9a9ddc01d46a15eb4d2829ae5e069e643f0ec5"
+    },
+    "native/vlm-worker/vendor/llama/ggml-alloc.h": {
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    "native/vlm-worker/vendor/llama/ggml-backend.h": {
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    "native/vlm-worker/vendor/llama/ggml-cpu.h": {
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    "native/vlm-worker/vendor/llama/ggml-opt.h": {
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    "native/vlm-worker/vendor/llama/ggml.h": {
+      "bytes": 114152,
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    "native/vlm-worker/vendor/llama/gguf.h": {
+      "bytes": 11428,
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    "native/vlm-worker/vendor/llama/llama-cpp.h": {
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    "native/vlm-worker/vendor/llama/llama.h": {
+      "bytes": 91980,
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    "native/vlm-worker/vendor/llama/mtmd-helper.h": {
+      "bytes": 26453,
+      "sha256": "be910287889be06749c4b836acdac369473661421a15c0120d3cb018197c3d10"
+    },
+    "native/vlm-worker/vendor/llama/mtmd.h": {
+      "bytes": 33458,
+      "sha256": "1dc938cd32f21e38c7c3f0b51ab7a70e5c6e0054590c814eb508bad4c5cc6da8"
+    },
+    "native/warm-protocol.inc": {
+      "bytes": 11287,
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
+    },
+    "native/warm-state.inc": {
+      "bytes": 1194,
+      "sha256": "dca5621913e137364d041df497683b220ddd6a36a53a8a456521be4335ce2b10"
+    },
+    "native/warm_runtime_adapter.py": {
+      "bytes": 5107,
+      "sha256": "804f891e470313e670cf0b3b45d7c340e8828ab8471de762d98c9a737ff656ad"
+    },
+    "native/worker-upstream.c": {
+      "bytes": 30066,
+      "sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e"
+    }
+  },
+  "recipe_host_paths_parameterized": true,
+  "recipes": [
+    "native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json",
+    "native/runtime-candidates/owned-force/REBUILD-RECIPE.json",
+    "native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json",
+    "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json"
+  ],
+  "schema": "hepta.public609.native-provenance.v1",
+  "signal_receipt_is_not_process_exit_proof": true
+}

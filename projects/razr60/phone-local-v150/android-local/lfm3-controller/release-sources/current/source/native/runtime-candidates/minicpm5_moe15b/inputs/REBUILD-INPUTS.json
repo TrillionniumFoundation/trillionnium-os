@@ -1,0 +1,72 @@
+{
+  "commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+  "historical_ndk_subset_receipt": {
+    "bytes": 4480,
+    "sha256": "d254e0caad8a6a34521e6131631a8a0bbee9a5508807f0f091b3c50444f0b6b6"
+  },
+  "historical_runtime_manifest_sha256": "780c6ee847caaed0981488aab9bbaa90c5d4012c98917f941b35cb3782d91c9b",
+  "historical_source_receipt_sha256": "551c43f9573f0c62e8f59bd82dcf0903b7dbc8b1964c869455d0a3a5697c13f9",
+  "historical_worker_derivation": {
+    "bytes": 7580,
+    "sha256": "bb37ecd307c046b6f7ee88e5ee7d2331babea408d2fe2fc7fb5e0cb495ca07f6"
+  },
+  "model_identity": {
+    "bytes": 6825993673,
+    "files": 29,
+    "model_directory": "minicpm5-moe15b-q3k-compact",
+    "source_header_sha256": "f9ede37c3439e7c2b71420475f21eb33a3ca5d53f65e515bbb7a1be30a3cd84b",
+    "weights_read_or_downloaded": false
+  },
+  "official_apk": {
+    "bytes": 54560124,
+    "sha256": "473265392dec2c1f1a2f9ab8b17b5f5150139cf34ba82abc64a7ff5d0d9bdd74"
+  },
+  "official_pair": [
+    {
+      "bytes": 1505672,
+      "member": "lib/arm64-v8a/libggml-hexagon.so",
+      "sha256": "f37f42c5d03b851c7a146632b066819f51c532fce7e946e5a6915c183050fcf0",
+      "transformed": {
+        "bytes": 1505672,
+        "sha256": "9faf0e2f55a9aceb52cfe330de4e5811f54aad233fb2ffc24b16afe86b7f3a0c"
+      },
+      "transformed_name": "libm511-hexagon.so"
+    },
+    {
+      "bytes": 1504328,
+      "member": "lib/arm64-v8a/libggml-htp-v79.so",
+      "sha256": "505f0a9ee0e94fff3e88312d6cb8eed4e006325fca8a66e71c1372647297afdf",
+      "transformed": {
+        "bytes": 1504328,
+        "sha256": "e605f3a8284940357256c216aafe4c4dff974ac7dec296b25deed2ec271d5316"
+      },
+      "transformed_name": "libm511-htp-v79.so"
+    }
+  ],
+  "openmp_original": {
+    "bytes": 1233712,
+    "sha256": "55dedb923405c99e208f5d00dc70abe09912b532ff4e1a49d88e7a375dafd20c"
+  },
+  "openmp_transformed": {
+    "bytes": 1233712,
+    "sha256": "9593d3bb70ebbd3560b7d0950e5f15118529a55e13a3e60e46d12ec1a36a3466"
+  },
+  "runtime_header": {
+    "bytes": 1168,
+    "sha256": "89b69c10da1d0d715cad240631017635e768c38bee76528b32a8fd9ec2031a3c"
+  },
+  "schema": "hepta.mini5.public-rebuild-inputs.v1",
+  "target_page_size_bytes": 4096,
+  "upstream_changes": [
+    {
+      "after_sha256": "cb490c58737e58ebe56ba344d21c6c7f2aab3687c0948f88f542e4567f1040b2",
+      "before_sha256": "3d0a4d8acbf02f85021f43b18fe3bad23752936ba98af8e093c46f6e729e5816",
+      "relative": "CMakeLists.txt"
+    },
+    {
+      "after_sha256": "e477add9ece1553900f316289800b78b21948d03cb274a10100713cd0bd4d7d4",
+      "before_sha256": "de23d391c133793c3aee7a6fbfa48ae95c3ff7fcef715377834ccca13400b1e1",
+      "relative": "ggml/src/ggml-backend-reg.cpp"
+    }
+  ]
+}

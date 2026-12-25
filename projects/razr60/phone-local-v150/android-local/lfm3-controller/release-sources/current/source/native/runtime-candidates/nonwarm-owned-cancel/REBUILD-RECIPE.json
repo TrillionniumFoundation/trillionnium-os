@@ -1,0 +1,412 @@
+{
+  "actual_input": {
+    "bytes": 4391,
+    "local_audit_path_omitted": true,
+    "sha256": "6d4a0c131900cccd2a037921ec57861fc804a1b96bd61785f216a70698b646b6"
+  },
+  "binary": {
+    "bytes": 127616,
+    "local_audit_path_omitted": true,
+    "sha256": "4d120dd03f53efe204dd62abd49c4923c00763d4faaedb51eaefab6871fbeafe"
+  },
+  "corrected_builder_executed": false,
+  "corrected_rebuild_builder": {
+    "bytes": 8248,
+    "local_audit_path_omitted": true,
+    "sha256": "e86f561297d81be6ca5f0b01efbcccc23c3cc09f6ca8743c05cfdcfeb51475c1"
+  },
+  "generated_worker": {
+    "bytes": 37606,
+    "local_audit_path_omitted": true,
+    "sha256": "d2d853712a6181bd4c63668fcd803147fb62803d7696bd6b45f9cfef2a2e8d35"
+  },
+  "generated_worker_sha256": "d2d853712a6181bd4c63668fcd803147fb62803d7696bd6b45f9cfef2a2e8d35",
+  "ndk_release": "r28c",
+  "original_recipe": {
+    "bytes": 10601,
+    "local_audit_path_omitted": true,
+    "sha256": "6a4592c8cbf2d1c2949230dd6ea59a21b9138d9349ca9e5eb0a560d0c43e2388"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.nonwarm591.native-rebuild-recipe.v1",
+  "sdk_or_vendor_upgrade": false,
+  "source_files": [
+    {
+      "bytes": 2019,
+      "path": "native/first-token-checkpoint.h",
+      "sha256": "89922ad7ee4a4a38605133e2c65cd7565963403cd2081a129fa002a951f66e1f"
+    },
+    {
+      "bytes": 16232,
+      "path": "native/generate_adapter.py",
+      "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864"
+    },
+    {
+      "bytes": 1000,
+      "path": "native/geniex012_abi.py",
+      "sha256": "e0559fac85deb6863cade35cc879a8197fd9e5d1525d53f3fce881b2b0b6a6bc"
+    },
+    {
+      "bytes": 3151,
+      "path": "native/geniex013-bootstrap.h",
+      "sha256": "6ea25c0761e7c6bcc94e560fd75b6a2591167651d405b16b50c631a60adaeb94"
+    },
+    {
+      "bytes": 292,
+      "path": "native/geniex013-selected.h",
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    {
+      "bytes": 957,
+      "path": "native/geniex013_abi.py",
+      "sha256": "d0ada77a1ae85b19c07836a74f5f08719a05e362271ada87525ebe0e45c7d797"
+    },
+    {
+      "bytes": 15029,
+      "path": "native/lfm3-tools.inc",
+      "sha256": "2679fc91740ae174dd5f57fabcbf433a8a896b009dcdb82d110a118eb9dc452f"
+    },
+    {
+      "bytes": 2653,
+      "path": "native/lfm_tools_adapter.py",
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42"
+    },
+    {
+      "bytes": 3241,
+      "path": "native/model-profile.h",
+      "sha256": "b351582ed3ac014b76ac78210c28ab2f0dbeee4401e1462517dbfe0b78557725"
+    },
+    {
+      "bytes": 6354,
+      "path": "native/model-runtime.inc",
+      "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/owned-generation.inc",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 5302,
+      "path": "native/owned-once-arguments.inc",
+      "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 2899,
+      "path": "native/phase-timing.h",
+      "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
+    },
+    {
+      "bytes": 4891,
+      "path": "native/probe-worker.c",
+      "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
+    },
+    {
+      "bytes": 4700,
+      "path": "native/prompt-budget.h",
+      "sha256": "4ccfef4e4fbe6214db5a5ca3da89da12aab2e255d24da9476ca7f4b7c715c6b9"
+    },
+    {
+      "bytes": 6092,
+      "path": "native/prompt-evidence.inc",
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd"
+    },
+    {
+      "bytes": 1105,
+      "path": "native/prompt_evidence_adapter.py",
+      "sha256": "deb988a8d3fd2299cb9441cbb2df7bff120d842ebc323971bf119962cf62a509"
+    },
+    {
+      "bytes": 1147,
+      "path": "native/publish-appuid.inc",
+      "sha256": "e6551438e8190ac56026a072bc06af7f2db4297bdcbecff1eca7e7363a322835"
+    },
+    {
+      "bytes": 2293,
+      "path": "native/sampler-profile.inc",
+      "sha256": "7ee715fa0e0e1cd3490b64dc521c7718a4318f85aaf492e120664327b6ae85e4"
+    },
+    {
+      "bytes": 2084,
+      "path": "native/sdk-exception-boundary.cpp",
+      "sha256": "58c3238de13cd4873b37b4ec344f57e77fb285898315c71dfd79efb4e79b40cb"
+    },
+    {
+      "bytes": 1425,
+      "path": "native/sdk-exception-boundary.h",
+      "sha256": "1d01129aefbf2ec4f10afe7ec78a1efddc389afc952b4e50eda6b4742de769c4"
+    },
+    {
+      "bytes": 913,
+      "path": "native/sdk-exception-metadata.inc",
+      "sha256": "7bb6b853f4aff7e0c5082d0f4c0e6f874d358d34a1531006dc3b220aead43db8"
+    },
+    {
+      "bytes": 1897,
+      "path": "native/sdk_exception_adapter.py",
+      "sha256": "7e6838b1bf0770d053bda728a576196481a6e5231ccef63fb13a0105c7889a1e"
+    },
+    {
+      "bytes": 7208,
+      "path": "native/sha256-dispatch.h",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "bytes": 50035,
+      "path": "native/vendor/geniex.h",
+      "sha256": "f5329c5c2f0cfb8f7dfccd3c421998f1869fc0aabb11ae40d196b61354e23223"
+    },
+    {
+      "bytes": 1078,
+      "path": "native/vendor/llama/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 3362,
+      "path": "native/vendor/llama/PIN.json",
+      "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff"
+    },
+    {
+      "bytes": 3689,
+      "path": "native/vendor/llama/ggml-alloc.h",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "bytes": 29832,
+      "path": "native/vendor/llama/ggml-backend.h",
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    {
+      "bytes": 7753,
+      "path": "native/vendor/llama/ggml-cpu.h",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "bytes": 14040,
+      "path": "native/vendor/llama/ggml-opt.h",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "bytes": 114152,
+      "path": "native/vendor/llama/ggml.h",
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    {
+      "bytes": 11428,
+      "path": "native/vendor/llama/gguf.h",
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    {
+      "bytes": 91980,
+      "path": "native/vendor/llama/llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    {
+      "bytes": 8085,
+      "path": "native/vlm-worker/native/private-io.inc",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "bytes": 11287,
+      "path": "native/warm-protocol.inc",
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
+    },
+    {
+      "bytes": 1194,
+      "path": "native/warm-state.inc",
+      "sha256": "dca5621913e137364d041df497683b220ddd6a36a53a8a456521be4335ce2b10"
+    },
+    {
+      "bytes": 5107,
+      "path": "native/warm_runtime_adapter.py",
+      "sha256": "804f891e470313e670cf0b3b45d7c340e8828ab8471de762d98c9a737ff656ad"
+    },
+    {
+      "bytes": 30066,
+      "path": "native/worker-upstream.c",
+      "sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e"
+    }
+  ],
+  "target_api": 31,
+  "parameterized_recorded_commands": [
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot=NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-std=c++11",
+        "-O2",
+        "-fPIC",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-ISOURCE_ROOT/native",
+        "-c",
+        "SOURCE_ROOT/native/sdk-exception-boundary.cpp",
+        "-o",
+        "OUTPUT_ROOT/sdk-exception.o"
+      ],
+      "elapsed_seconds": 0.094203,
+      "exit_code": 0,
+      "label": "compile-boundary",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot=NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "-std=c11",
+        "-O2",
+        "-fPIE",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-IOUTPUT_ROOT/generated",
+        "-ISOURCE_ROOT/native/vendor",
+        "-ISOURCE_ROOT/native",
+        "-c",
+        "SOURCE_ROOT/native/probe-worker.c",
+        "-o",
+        "OUTPUT_ROOT/worker-text.o"
+      ],
+      "elapsed_seconds": 0.693694,
+      "exit_code": 0,
+      "label": "compile-text",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot=NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-fPIE",
+        "-pie",
+        "-nostdlib++",
+        "OUTPUT_ROOT/worker-text.o",
+        "OUTPUT_ROOT/sdk-exception.o",
+        "-LOUTPUT_ROOT/link-dependencies",
+        "-lgeniex",
+        "-lllama",
+        "OUTPUT_ROOT/link-dependencies/libggml-base.so",
+        "-ldl",
+        "-lm",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,-rpath-link,OUTPUT_ROOT/link-dependencies",
+        "-Wl,-z,max-page-size=16384",
+        "-o",
+        "OUTPUT_ROOT/libhepta_local_runner.so"
+      ],
+      "elapsed_seconds": 0.098445,
+      "exit_code": 0,
+      "label": "link-text",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "-Ws",
+        "OUTPUT_ROOT/libhepta_local_runner.so"
+      ],
+      "elapsed_seconds": 0.003338,
+      "exit_code": 0,
+      "label": "elf",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36904,
+        "local_audit_path_omitted": true,
+        "sha256": "06dc5e922f6b7708ba23f01e02cd909882279bd0f07eb43a4d83748895e52d04"
+      }
+    },
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objcopy",
+        "OUTPUT_ROOT/payload/libhepta_local_runner.so"
+      ],
+      "elapsed_seconds": 0.002267,
+      "exit_code": 0,
+      "label": "strip",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readobj",
+        "-h",
+        "-l",
+        "-d",
+        "-Ws",
+        "OUTPUT_ROOT/payload/libhepta_local_runner.so"
+      ],
+      "elapsed_seconds": 0.002337,
+      "exit_code": 0,
+      "label": "payload-elf",
+      "stderr": {
+        "bytes": 0,
+        "local_audit_path_omitted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 58537,
+        "local_audit_path_omitted": true,
+        "sha256": "5cedd6117eed3012ef2a8b9a2829df52bf6f8f2c266aad13ad5047f371b47045"
+      }
+    }
+  ],
+  "public_projection": {
+    "raw_local_audit_files_distributed": false,
+    "command_paths": "NDK_ROOT, SOURCE_ROOT, OUTPUT_ROOT, SYSROOT_ROOT and RUNTIME_ROOT are caller-supplied canonical directories; argument ordering and flags are retained",
+    "qualification_or_build_reexecuted_by_projection": false
+  }
+}

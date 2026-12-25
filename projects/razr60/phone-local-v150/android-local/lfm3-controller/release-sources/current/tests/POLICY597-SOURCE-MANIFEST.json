@@ -1,0 +1,59 @@
+{
+  "all_consumed_fields_equal_original": true,
+  "app_build_compiles_test_sources": false,
+  "consumed_fields": [
+    "action",
+    "owner",
+    "target_package",
+    "observed_label",
+    "observed_hint",
+    "observed_node_id",
+    "observed_model_reason"
+  ],
+  "files": {
+    "tests/ACTUAL-FIXTURE.json": {
+      "bytes": 401,
+      "sha256": "c9602bcb4cef391e5b89d7195e7d98752325b6fd43a4d941ffa4e2106b6b70c8"
+    },
+    "tests/VisualAxPolicyFloorHost.java": {
+      "bytes": 10652,
+      "sha256": "9e68bfb33fda67f5996a159dd4b9a5f70703b4ee1e47259813c4ef02e56c284a"
+    }
+  },
+  "full_jar_required": {
+    "bytes": 7392050,
+    "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
+  },
+  "historical_other_tests_not_rerun": true,
+  "omitted_unused_fixture_fields": [
+    "model_reason_is_not_policy_input",
+    "new_phone_commands",
+    "observed_rows",
+    "original_review",
+    "resource_id_available_in_review",
+    "review_origin",
+    "schema",
+    "tests_neutral_resource_is_authored"
+  ],
+  "original_fixture": {
+    "bytes": 1253,
+    "sha256": "fbab89d461bbc911b34ac8e4c744ea4ea4a1930f3f30767306c3bec5e741e6bc"
+  },
+  "original_full_jar_cases": 9,
+  "original_full_jar_checks": 80,
+  "original_full_jar_test": {
+    "bytes": 6967,
+    "sha256": "af8114de0c846ed952dba7758f6c1c7a45b0fd9960b28d9cd22213e0cb5e1cbf"
+  },
+  "phone_operations": 0,
+  "private_original_paths_distributed": false,
+  "production_source": false,
+  "public_test_executions": 0,
+  "qualification": {
+    "bytes": 891820,
+    "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
+  },
+  "schema": "hepta.public597.policy-host-test-sources.v1",
+  "test_source_bytes_equal_original": true,
+  "test_source_count": 1
+}

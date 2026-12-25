@@ -1,0 +1,111 @@
+{
+  "actual_ui": {
+    "actual_android_ui_executed": false,
+    "cases": 25,
+    "checks": 96,
+    "code_source_verified": true,
+    "complete_jar": {
+      "bytes": 7446677,
+      "sha256": "3dd35ff2f95efcb58e7d4adee47fcdbb25e4b87f2175af306f98eb9e6094bb9f"
+    },
+    "fixture_scope": "authored synthetic immutable Engine.Result",
+    "harness": "tests/prefill-diagnostic-presentation/PrefillDiagnosticPresentationHost.java",
+    "harness_pin": {
+      "bytes": 6045,
+      "sha256": "f738b1f208931a551e4e98a7734f50688ff8a7b009a5245fc18d248e7451d856"
+    },
+    "model_executions": 0,
+    "native_executions": 0,
+    "numerical_equivalence_verified": false,
+    "production_overlay": false,
+    "public_reexecution_performed": false,
+    "result": "tests/prefill-diagnostic-presentation/RESULT.json",
+    "result_pin": {
+      "bytes": 1021,
+      "sha256": "3930181dccc2bf47950f7f1fcd0e4497a1e6cea071f861c8dfddecafaf679024"
+    }
+  },
+  "complete_jar": {
+    "bytes": 7446677,
+    "sha256": "3dd35ff2f95efcb58e7d4adee47fcdbb25e4b87f2175af306f98eb9e6094bb9f"
+  },
+  "inherited616": {
+    "cases": 331,
+    "counted_as_new_cases": false,
+    "counted_checks": 1587,
+    "reexecuted_here": false,
+    "source": "SOURCE-PROVENANCE616.json"
+  },
+  "inherited618": {
+    "candidate_cases": 24,
+    "candidate_checks": 66,
+    "complete_parent_qualification": {
+      "bytes": 8415,
+      "sha256": "9daa8d2a26916f3a02055efbf0deeff1560bd5550bd1f837412836fc617c062a"
+    },
+    "counted_as_new_cases": false,
+    "portable_public_fixture_scope": "authored_public_synthetic",
+    "portable_public_result": "tests/native-directory-identity/RESULT.json",
+    "portable_public_result_pin": {
+      "bytes": 5908,
+      "sha256": "563a22a873570016e6f8e0380e1b15f0ce8f6d0ac512bb0f75ee5b4add0309b6"
+    },
+    "qualification": {
+      "bytes": 14343,
+      "sha256": "1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e"
+    },
+    "reexecuted_here": false
+  },
+  "inherited_failures_preserved": true,
+  "inherited_notes_web_history_receiver_suites_reexecuted": false,
+  "installed_identity_claimed": false,
+  "model_weight_bytes_read": 0,
+  "original_build_time_summary": {
+    "actual_fulljar_CodeSource": true,
+    "actual_new_cases": 25,
+    "actual_new_checks": 96,
+    "actual_ui_android_execution": false,
+    "baseline_qualification_reexecuted": false,
+    "business_success_claimed": false,
+    "core_start_owner_native_deadline_unchanged": true,
+    "current_idle_inferred": false,
+    "inherited_tests_counted_as_new": false,
+    "installed": false,
+    "java_classes": 2502,
+    "java_sources": 558,
+    "main_ui_changed": true,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_count": 74,
+    "native_executions": 0,
+    "native_replaced": 0,
+    "native_retained": 74,
+    "numerical_equivalence_verified": false,
+    "parent616_cases": 331,
+    "parent616_counted_checks": 1587,
+    "parent618_native_candidate_cases": 24,
+    "parent618_native_candidate_checks": 66,
+    "passed": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "signed": false,
+    "signer_invocations": 0,
+    "source_count": 1942,
+    "source_parent_version": 618,
+    "version_code": 620,
+    "whole_class_added": 0,
+    "whole_class_modified": 9,
+    "whole_class_removed": 0,
+    "whole_class_unchanged": 2493
+  },
+  "original_qualification": {
+    "bytes": 9450,
+    "sha256": "f299e96f91412567135a991e7ea4c7f8376cce74cc4a9eefd07921e825192d47"
+  },
+  "phone_business_success_claimed": false,
+  "private_logs_or_owner_instructions_distributed": false,
+  "public_model_executions": 0,
+  "public_phone_operations": 0,
+  "schema": "hepta.public620.affected-qualification.v1",
+  "version_code": 620
+}

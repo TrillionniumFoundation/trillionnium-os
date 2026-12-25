@@ -1,0 +1,45 @@
+{
+  "all_production_java_equal": true,
+  "credentials_included": false,
+  "java_source_count": 558,
+  "native_member_count": 74,
+  "native_recompiled": false,
+  "native_replaced_from618": 0,
+  "native_retained_from618": 74,
+  "owner_source_count": 1942,
+  "private_corpus_included": false,
+  "private_phone_logs_included": false,
+  "public_baseline_reported_git_commit": "54a5a02c965c03fde4acb9fbad827dda964999c5",
+  "public_projection_parent_version": 618,
+  "public_source_count": 804,
+  "removed_source_members": [],
+  "schema": "hepta.public620.source-projection.v1",
+  "source_changes_from_public618": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "81a5f021bef7cb041509b3976e9c1afd0c90ddb7c8caf58daf67707c766f7809"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "1cbb0dabc9d4870a2308ab93c1c47e7b002ee19ed5dd8d089d4aa35748a34ceb"
+      },
+      "git_blob_sha": "08754efd00ab69d95477104ffa80ca33f2bac7c6",
+      "path": "source/AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 216621,
+        "sha256": "9c43e7a4558800f7a3550a3d3643f3bab30281ebbd0567a202e33d595bd054ad"
+      },
+      "before": {
+        "bytes": 211177,
+        "sha256": "ddd9ded6239ae2851cfd3963d4c0f5753c1bab4b30ff9b30d3d65092e42478f8"
+      },
+      "git_blob_sha": "b089d2348b3640ddf989deb1954d6cab1254b191",
+      "path": "source/src/org/trillionnium/hepta/local/MainActivity.java"
+    }
+  ],
+  "source_parent_version": 618,
+  "version_code": 620
+}

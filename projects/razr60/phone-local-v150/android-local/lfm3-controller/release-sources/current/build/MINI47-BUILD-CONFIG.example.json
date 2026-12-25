@@ -1,0 +1,8 @@
+{
+  "build_root": "/absolute/new-native-build",
+  "ndk_carrier_root": "/absolute/ndk-seven-carrier",
+  "ndk_manifest": "/absolute/NDK-SOURCE-MANIFEST.json",
+  "recovery_result": null,
+  "retained_ndk_root": "/absolute/retained-ndk-root",
+  "tool_root": "/absolute/explicit-tool-root"
+}

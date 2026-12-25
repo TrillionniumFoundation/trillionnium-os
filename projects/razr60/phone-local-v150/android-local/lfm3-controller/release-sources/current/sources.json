@@ -1,0 +1,179 @@
+{
+  "checked_client_date": "2026-12-22",
+  "date_basis": "America/New_York client context; not execution-host clock",
+  "schema": "hepta.public-model-primary-sources.v1",
+  "scope": "Documentation research only; no weights downloaded or model executed",
+  "sources": [
+    {
+      "claims_supported": [
+        "Qwen3.5-4B模型身份与官方模型说明"
+      ],
+      "id": "qwen35",
+      "kind": "official_model_card",
+      "limits": [
+        "本项目Q4_0文件SHA、速度和业务结果来自本机原件"
+      ],
+      "publisher": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+    },
+    {
+      "claims_supported": [
+        "15B总参数、2.5B激活参数",
+        "28层，第0层dense，第1至27层MoE",
+        "160 routed experts；16 routed加1 shared激活"
+      ],
+      "id": "mini15",
+      "kind": "official_model_card",
+      "limits": [
+        "6,825,993,673B为本项目固定compact资产，不是所有官方发行大小",
+        "作者其他手机速度不移植到本机"
+      ],
+      "publisher": "OpenBMB",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "claims_supported": [
+        "MiniCPM-V4.7的35B-A3B身份",
+        "作者LES、量化及DSpark端侧部署路线"
+      ],
+      "id": "mini47",
+      "kind": "official_model_card",
+      "limits": [
+        "4.7是版本，不是47B",
+        "本项目17,769,032,040B纯文本资产与515生成结果来自私有原件"
+      ],
+      "publisher": "OpenBMB",
+      "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B"
+    },
+    {
+      "claims_supported": [
+        "E2B列于dense模型",
+        "2.3B effective、含embedding约5.1B",
+        "effective命名与Per-Layer Embeddings解释"
+      ],
+      "id": "gemma",
+      "kind": "official_model_card",
+      "limits": [
+        "本项目固定LiteRT-LM包不据此改称GGUF Q4_0"
+      ],
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it"
+    },
+    {
+      "claims_supported": [
+        "LFM3-1.7B混合架构及端侧定位",
+        "官方4-bit约1GB口径"
+      ],
+      "id": "lfm",
+      "kind": "official_release_article",
+      "limits": [
+        "42.45699794599929tok/s来自本项目547实机回执"
+      ],
+      "published_date": "2026-10-27",
+      "publisher": "Liquid AI",
+      "url": "https://www.liquid.ai/blog/lfm3"
+    },
+    {
+      "claims_supported": [
+        "Qualcomm提供LFM3-1.7B条目与模型链接"
+      ],
+      "id": "lfm-qcom",
+      "kind": "official_model_page",
+      "limits": [
+        "所读页面同时显示Not supported与Supported Mobile Devices栏目，不作本机现行SDK兼容保证",
+        "没有采用其作者指标填本机表"
+      ],
+      "publisher": "Qualcomm",
+      "url": "https://aihub.qualcomm.com/mobile/models/lfm3_1_7b"
+    },
+    {
+      "claims_supported": [
+        "Oryon CPU、Adreno GPU、Hexagon NPU组件",
+        "性能和能效百分比为相对前代"
+      ],
+      "id": "soc",
+      "kind": "official_platform_page",
+      "limits": [
+        "没有推导本机绝对TOPS、token/s、功耗或热稳定性"
+      ],
+      "publisher": "Qualcomm",
+      "url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform"
+    },
+    {
+      "claims_supported": [
+        "共享DDR与VTCM用途不同",
+        "单Hexagon session约3.5GB的32位虚拟地址窗口",
+        "动态映射/取消映射与多虚拟会话可处理更大模型",
+        "CPU侧与HTP v79库分工"
+      ],
+      "id": "hexagon",
+      "kind": "official_project_documentation",
+      "limits": [
+        "master会变化",
+        "不能反推旧本机引擎有完全相同实现",
+        "未提供本机VTCM精确容量、PMU或峰值测量"
+      ],
+      "publisher": "ggml-org / llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/developer.md"
+    },
+    {
+      "claims_supported": [
+        "QNN与直接Hexagon后端分开",
+        "8 Elite对应Hexagon79",
+        "备用后端与缺失支持的边界"
+      ],
+      "id": "mnn",
+      "kind": "official_project_documentation",
+      "limits": [
+        "文档不是本项目MNN实机成绩",
+        "支持NPU不等于所有算子均在NPU"
+      ],
+      "publisher": "Alibaba MNN",
+      "url": "https://github.com/alibaba/MNN/blob/master/docs/inference/npu.md"
+    },
+    {
+      "claims_supported": [
+        "35B/3B active加20B n-gram embedding与2B MTP",
+        "2026-12-07更新MTP模块且主权重不变",
+        "tokenizer及不同框架支持需分别固定"
+      ],
+      "id": "qwen4",
+      "kind": "official_model_card",
+      "limits": [
+        "本项目compact-v2用DFlash2，不混称官方2B MTP",
+        "未纳入本机Qwen4生成或业务结果"
+      ],
+      "publisher": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "claims_supported": [
+        "作者公开v79 HVX引擎与离线Android参考App",
+        "作者在Honor Magic7 Pro / SM8750报告运行，属于他设备实测"
+      ],
+      "id": "qwen4-afsozer",
+      "kind": "author_project",
+      "limits": [
+        "历史固定快照性能和热策略审阅见已有MOBILE-MOE-RESEARCH.zh.md",
+        "未在本机下载、构建或运行"
+      ],
+      "publisher": "afsozer",
+      "url": "https://github.com/afsozer/hexagon-qwen4"
+    },
+    {
+      "claims_supported": [
+        "作者公开Snapdragon8Elite的HVX cDSP与UFS专家流式方案",
+        "2.86GiB DMA-BUF为作者映射/buffer口径",
+        "作者默认persistent-doorbell 128-token样本2.57tok/s、68.42s；MTP样本1.19tok/s、125.75s，不能只凭首字比较整体"
+      ],
+      "id": "qwen4-robin",
+      "kind": "author_project",
+      "limits": [
+        "不是本机测量或全系统内存峰值",
+        "不同MTP条件性能按原固定研究阅读"
+      ],
+      "publisher": "Robinheqd",
+      "url": "https://github.com/Robinheqd/qwen4-hvx-cdsp-engine"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "actual_device_results_claimed": false,
+  "android_execution": false,
+  "baseline_reexecuted": false,
+  "benign_interleavings_accepted": 3,
+  "cases": 24,
+  "checks": 66,
+  "compile_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile_stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compiler": {
+    "bytes": 1305304,
+    "name": "x86_64-linux-gnu-gcc-15",
+    "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+  },
+  "error": null,
+  "executable": {
+    "bytes": 31304,
+    "sha256": "34aead49b6d8e88f55afd2be5d9edeb956609a5f0db39b194b43ed88c9b42296"
+  },
+  "fixture_scope": "authored_public_synthetic",
+  "harness": {
+    "bytes": 7496,
+    "sha256": "966fe7fc0abc4b5f633aec6108a98dcca359bf586ae292061dd69ce1e86a931d"
+  },
+  "input_sources": {
+    "admission.h": {
+      "bytes": 669,
+      "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
+    },
+    "generation-bridge.c": {
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    "geniex013-engine.h": {
+      "bytes": 1688,
+      "sha256": "0c094d13b96a52ccdd6c69e5a5f897a7b116c15e3d1b231e8e3e17d2bcfbefd3"
+    },
+    "geniex013-selected.h": {
+      "bytes": 292,
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    "guard-io.h": {
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    "link-probe.cpp": {
+      "bytes": 2496,
+      "sha256": "71fb7ced9634d7f869cc5fed3c69b32bbdc96e844df9bf01b39f6bac3bd52c4a"
+    },
+    "linked-backends.h": {
+      "bytes": 1826,
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    "owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "private-io.inc": {
+      "bytes": 8658,
+      "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
+    },
+    "sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    "stage-clock.h": {
+      "bytes": 1641,
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    "vlm-worker.cpp": {
+      "bytes": 101411,
+      "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+    }
+  },
+  "limitations": [
+    "The original Android stderr does not identify a particular changed directory or stat field.",
+    "A link-time fstat hook schedules real mkdir, chmod and file creation between held and named snapshots.",
+    "The UID mismatch uses an authored getuid port.",
+    "Six security-stat controls use authored stat fields with the production comparator."
+  ],
+  "memory_budget_modified": false,
+  "model_executions": 0,
+  "model_weight_bytes_read": 0,
+  "native_model_inference": false,
+  "native_worker_elf_rebuilt": false,
+  "passed": true,
+  "phone_operations": 0,
+  "production_functions_compiled": true,
+  "production_overlay": false,
+  "result": {
+    "candidate": true,
+    "cases": 24,
+    "cases_detail": [
+      {
+        "name": "private_directory",
+        "passed": true
+      },
+      {
+        "name": "insecure_directory_mode",
+        "passed": true
+      },
+      {
+        "name": "owner_uid_port_rejection",
+        "passed": true
+      },
+      {
+        "name": "final_symlink",
+        "passed": true
+      },
+      {
+        "name": "ancestor_symlink",
+        "passed": true
+      },
+      {
+        "name": "noncanonical_dot",
+        "passed": true
+      },
+      {
+        "name": "noncanonical_parent",
+        "passed": true
+      },
+      {
+        "name": "not_directory",
+        "passed": true
+      },
+      {
+        "name": "second_request_child_creation",
+        "passed": true
+      },
+      {
+        "name": "same_value_chmod",
+        "passed": true
+      },
+      {
+        "name": "new_input_in_directory",
+        "passed": true
+      },
+      {
+        "name": "inode_replacement",
+        "passed": true
+      },
+      {
+        "name": "mode_change",
+        "passed": true
+      },
+      {
+        "name": "special_mode_change",
+        "passed": true
+      },
+      {
+        "name": "symlink_replacement",
+        "passed": true
+      },
+      {
+        "name": "directory_removed",
+        "passed": true
+      },
+      {
+        "name": "six_authored_security_stat_controls",
+        "passed": true
+      },
+      {
+        "name": "held_content_changed",
+        "passed": true
+      },
+      {
+        "name": "held_file_noop_chmod",
+        "passed": true
+      },
+      {
+        "name": "held_hardlink_added",
+        "passed": true
+      },
+      {
+        "name": "held_inode_replaced",
+        "passed": true
+      },
+      {
+        "name": "file_mode",
+        "passed": true
+      },
+      {
+        "name": "file_hardlink",
+        "passed": true
+      },
+      {
+        "name": "file_symlink",
+        "passed": true
+      }
+    ],
+    "checks": 66,
+    "failures": 0,
+    "passed": true
+  },
+  "runner": {
+    "bytes": 4231,
+    "sha256": "e133b5db3a1110c45d2105e657edf7bbe787e41c3d7a81521d0c94f516c45a8b"
+  },
+  "schema": "hepta.public618.native-directory-host.v1",
+  "source": {
+    "bytes": 8658,
+    "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1148,
+    "sha256": "f7eb40d8e6b895e719c7d9471a60b0a38c14a3b0406a7aafc538889faa2302fb"
+  }
+}
