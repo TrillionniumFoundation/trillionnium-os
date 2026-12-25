@@ -1,9 +1,17 @@
 {
-  "actual_git_parent": {
-    "commit": "1aa47914a7416ff36a25712cb9e61432b16d692f",
-    "source_provenance_sha256": "b4783a57f621ffa9ec4b41b34e56322c6d7a81aaaa3bda1a57793562de9e75f3"
+  "actual_full_jar_test": {
+    "bytes": 14062,
+    "sha256": "10b3eacf505202b8b91c678006e6d48a62c7e4696b0802c6b8b6856ee8510500"
   },
-  "all2489_classes_equal_owner": true,
+  "actual_git_parent": {
+    "commit": "0d44faa448bb6e61faa72d412baf979bd21fbb4c",
+    "source_provenance_sha256": "aebfaba3ba142c8364845988f33210795a468771d9c7298a497de8950d0c9799"
+  },
+  "additional_synthetic_archive_test": {
+    "bytes": 7126,
+    "sha256": "26913f63d43be5736d9c79ed2fa6d0e83ae5c3dca905ec440756dda6ef255af5"
+  },
+  "all2490_classes_equal_owner": true,
   "all_production_java_byte_equal_owner": true,
   "application_dex_equal_owner": true,
   "build_or_test_invocations_in_this_metadata_step": 0,
@@ -33,7 +41,7 @@
     "sha256": "d77fab1425e66394da20a99d5782d253e8d1b8d132b8cd95c3ff542f7dc8d095"
   },
   "existing_other592_result_covers_this_identity": false,
-  "expected_java_classes": 2489,
+  "expected_java_classes": 2490,
   "historical592_public_build_completion": {
     "complete_jar_equal_owner": true,
     "public_build_comparison": {
@@ -90,6 +98,92 @@
       "original_budget36_assertion_failures": 1,
       "original_budget36_assertion_passed": 35,
       "original_budget36_passed": false
+    }
+  },
+  "historical597_public_build_completion": {
+    "all2489_classes_equal_owner": true,
+    "application_dex_equal_owner": true,
+    "build_or_test_invocations_in_this_metadata_step": 0,
+    "complete_jar_equal_owner": true,
+    "native74_equal_owner": true,
+    "owner_apk_reproduced": false,
+    "private_public_member_differences_accounted_for": true,
+    "public_build_comparison": {
+      "bytes": 2540,
+      "sha256": "09579d992e5e5b7852bc3e7e080b95ed52bf0166047cd8855031e6e3898e9121"
+    },
+    "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON597.json",
+    "public_build_result": {
+      "bytes": 4027,
+      "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b"
+    },
+    "public_build_result_file": "PUBLIC-BUILD-RESULT597.json",
+    "public_installed": false,
+    "public_signed": false,
+    "public_unsigned_apk": {
+      "bytes": 80176295,
+      "sha256": "127f7983facf006f6fe429740e91f3d83c6535e45d77db7ca58e00ff49eaffdf"
+    }
+  },
+  "historical597_qualification": {
+    "result": {
+      "bytes": 891820,
+      "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
+    },
+    "scope": {
+      "actual597_group_executions": 1,
+      "actual_Android_UI_success_claimed": false,
+      "actual_policy_added_cases": 5,
+      "actual_policy_added_checks": 46,
+      "actual_policy_cases": 9,
+      "actual_policy_checks": 80,
+      "actual_policy_original_cases": 4,
+      "actual_policy_original_checks": 34,
+      "business_success_claimed": false,
+      "current_idle_inferred": false,
+      "current_model_files_complete": null,
+      "current_phone_identity_not_asserted": true,
+      "inherited596_history_cases": 12,
+      "inherited596_history_checks": 254,
+      "inherited596_inline_accepted": 10,
+      "inherited596_inline_cases": 54,
+      "inherited596_inline_rejected": 44,
+      "inherited596_manual_checks": 60,
+      "inherited596_shield_new_cases": 14,
+      "inherited596_shield_new_checks": 51,
+      "inherited596_shield_original_cases": 12,
+      "inherited596_shield_original_checks": 38,
+      "inherited_tests_counted_as_new": false,
+      "inherited_toolbar_java_cases": 42,
+      "inherited_toolbar_java_checks": 127,
+      "inherited_toolbar_python_cases": 24,
+      "inherited_toolbar_python_checks": 24,
+      "installed": false,
+      "java_classes": 2489,
+      "java_sources": 554,
+      "model_executions": 0,
+      "native_added": 0,
+      "native_count": 74,
+      "native_replaced": 0,
+      "native_retained": 74,
+      "old_failures_preserved": true,
+      "original_budget36_assertion_failures": 1,
+      "original_budget36_assertion_passed": 35,
+      "original_budget36_passed": false,
+      "passed": true,
+      "phone_operations": 0,
+      "recorded_build_time_installed_predecessor_version": 595,
+      "revision": 1,
+      "schema": "hepta.final597.qualification-summary.v1",
+      "source_count": 1938,
+      "source_parent_version": 596,
+      "target_controller_publication_claimed": false,
+      "valid_saved_note_body_verified": false,
+      "version_code": 597,
+      "whole_class_added": 0,
+      "whole_class_modified": 1,
+      "whole_class_removed": 0,
+      "whole_class_unchanged": 2488
     }
   },
   "historical_591_to592_public_projection": {
@@ -159,7 +253,226 @@
     "source_changes_from_complete592_count": 2,
     "source_unchanged_from_complete592_count": 794
   },
-  "java_sources": 554,
+  "historical_593_to597_public_projection": {
+    "owner_production_delta_from596_count": 2,
+    "source_changes_from_complete593": [
+      {
+        "after": {
+          "bytes": 4884,
+          "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
+        },
+        "before": {
+          "bytes": 4884,
+          "sha256": "2a890e5e542cce1d3d5a537980cb120ad6d749120086c4436e9b588ca7341330"
+        },
+        "path": "AndroidManifest.xml"
+      },
+      {
+        "after": {
+          "bytes": 367731,
+          "sha256": "24f672907ea002b80c3d656f06c8713098dc605066a2b92aacbf21550844c68d"
+        },
+        "before": {
+          "bytes": 367635,
+          "sha256": "4a9d864c77f46513aa5ad4a2fd9235704cc6ffe5dee049abbde7f127b6d55724"
+        },
+        "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+      },
+      {
+        "after": {
+          "bytes": 17241,
+          "sha256": "baa20e8b2ce8d097c47272c2a374f14f2b7eb55fc4920a13aa23aa939f92e0b0"
+        },
+        "before": {
+          "bytes": 16566,
+          "sha256": "b668ff19e9d9d13f550544b7a0844dad26a8ea3a159b0fbad11c8188b2098988"
+        },
+        "path": "src/org/trillionnium/hepta/background/GeneralAppVisualChannels.java"
+      },
+      {
+        "after": {
+          "bytes": 29078,
+          "sha256": "cca27c53cf0ffd65c5f60b6cde818eeecde91769b5d8136b84ed90d359958e6a"
+        },
+        "before": {
+          "bytes": 25921,
+          "sha256": "032cf7af2f185a5a5d5a1c1385751e9bda9b1495358687e4af46bef3cda13014"
+        },
+        "path": "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java"
+      },
+      {
+        "after": {
+          "bytes": 6087,
+          "sha256": "611ec508647c1b79df707c082fe512afe3d6ef4b5a2aea40e071169a6974af6e"
+        },
+        "before": {
+          "bytes": 6056,
+          "sha256": "2ddf8596d75eb5de0a2db4f4524cd1e2cb2932258fab7cab0eb8dad9e2ea4c1e"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java"
+      },
+      {
+        "after": {
+          "bytes": 71488,
+          "sha256": "bfd93ef0996cdc788d266e2a4e2cc261110115366e67ef306d72234f96278629"
+        },
+        "before": {
+          "bytes": 68065,
+          "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+      },
+      {
+        "after": {
+          "bytes": 12508,
+          "sha256": "cfca39488f15603fb3df79f42d416459dc0e5e5c1d677c59e33022665e79d6ab"
+        },
+        "before": {
+          "bytes": 12358,
+          "sha256": "1dab0fe55736b4c3ba4c6c207f28a91debbea65c69220a38ef100e0f20728c15"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java"
+      },
+      {
+        "after": {
+          "bytes": 10485,
+          "sha256": "e4d664a687bce641d53914ceb448e68850467cdbe151d29ef66309b169b7695f"
+        },
+        "before": {
+          "bytes": 10425,
+          "sha256": "089fbee0b9d65a6ea115440a5f52d71115656c1d4a0c1999b07d3b2861be07c1"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java"
+      },
+      {
+        "after": {
+          "bytes": 235368,
+          "sha256": "43b2dc0437b75f72e70d53dda07ed4cc0b95492a3fb3cf267acbd4676e909c83"
+        },
+        "before": {
+          "bytes": 234907,
+          "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+      },
+      {
+        "after": {
+          "bytes": 34303,
+          "sha256": "80d5622024a0d62e5fa038e2aa773b921297050b3ede6bf48193d21408f56c21"
+        },
+        "before": {
+          "bytes": 28724,
+          "sha256": "7cdb99e53501916373e3b8d02185fa5acee194c9068d2446f016ebb24d454150"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java"
+      },
+      {
+        "after": {
+          "bytes": 97575,
+          "sha256": "8e603b2ccd956e1eaa3736d1be25408e1716e0cb9d4376749372c44ac053c0d0"
+        },
+        "before": {
+          "bytes": 94845,
+          "sha256": "76f4069622a19ee0a1888f73b993213b46b6c9de4bd881309acb490b1791b920"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java"
+      },
+      {
+        "after": {
+          "bytes": 195676,
+          "sha256": "d77c6be3b644dba208b5c15afc94cb703cb88fe9cd4bd9eeeeaa096833b7369a"
+        },
+        "before": {
+          "bytes": 192547,
+          "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
+        },
+        "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java"
+      },
+      {
+        "after": {
+          "bytes": 206267,
+          "sha256": "792a59ed1f8f7ca382e75fa79098cda0f143395e8e4b027504adb52a68fffe63"
+        },
+        "before": {
+          "bytes": 205353,
+          "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
+        },
+        "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+      },
+      {
+        "after": {
+          "bytes": 17319,
+          "sha256": "3b7e0fee43e0e4d302c8b18efe9f3dbdd93ee80a70ed2224362eb3a6d3a801ff"
+        },
+        "before": null,
+        "path": "src/org/trillionnium/hepta/local/ManualCtripLogin.java"
+      },
+      {
+        "after": {
+          "bytes": 3819,
+          "sha256": "cf1f0a8c768e0afb6f9e9942bc8e19695893b774e24b3941aee05e1a282ad27b"
+        },
+        "before": null,
+        "path": "src/org/trillionnium/hepta/local/ManualCtripLoginContract.java"
+      },
+      {
+        "after": {
+          "bytes": 12337,
+          "sha256": "deabd16a82fe7be613832228f09f6b3a457c4319b4589f0bfffd1f1e744349fb"
+        },
+        "before": null,
+        "path": "src/org/trillionnium/hepta/local/ManualCtripLoginUi.java"
+      },
+      {
+        "after": {
+          "bytes": 74045,
+          "sha256": "8e30f2a2f6e06220396b2a0cea1ac455186fb625fe25a1ada06c5ed0ae0ddec6"
+        },
+        "before": {
+          "bytes": 61371,
+          "sha256": "0dae33aaff10ad38bd6cd65f2e29b5dad995274e5d327a23d29b90a87b9597aa"
+        },
+        "path": "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java"
+      },
+      {
+        "after": {
+          "bytes": 22421,
+          "sha256": "ba9a2470c18561328131ff387942698823e6d87036098a8fce5c48de131dac54"
+        },
+        "before": {
+          "bytes": 11577,
+          "sha256": "e02d897451811793547e25cac7290c58cbd2da363f6cf4cb8436194a4ce3caae"
+        },
+        "path": "src/org/trillionnium/hepta/local/XiaomiProductSearchResults.java"
+      }
+    ],
+    "source_changes_from_complete593_count": 15,
+    "source_changes_from_complete596": {
+      "AndroidManifest.xml": {
+        "after": {
+          "bytes": 4884,
+          "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
+        },
+        "before": {
+          "bytes": 4884,
+          "sha256": "0c65ffd91e8df0bb8bf3648c5c66b9a5690922806f014d193df3bbe120248c75"
+        }
+      },
+      "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java": {
+        "after": {
+          "bytes": 6087,
+          "sha256": "611ec508647c1b79df707c082fe512afe3d6ef4b5a2aea40e071169a6974af6e"
+        },
+        "before": {
+          "bytes": 6056,
+          "sha256": "2ddf8596d75eb5de0a2db4f4524cd1e2cb2932258fab7cab0eb8dad9e2ea4c1e"
+        }
+      }
+    },
+    "source_unchanged_from_complete593_count": 781
+  },
+  "history_tests_are_outside_production_source_count": true,
+  "java_sources": 555,
   "native74_equal_owner": true,
   "native_source_inputs": {
     "all_included_exact": true,
@@ -171,85 +484,63 @@
   "obsolete_unowned_include_omitted": "native/owned-leader-force.inc",
   "owner_apk_reproduced": false,
   "owner_build": {
-    "bytes": 10902,
-    "sha256": "0ff8e8e829659a41dc0dbadbe1a61aa5615cfc343bc345d3f509e3a2413c98d5"
+    "bytes": 96505,
+    "sha256": "9985468803cc1834998501d73f08ab00d323226bb0eeab2565a4c9dcea1525f3"
   },
   "owner_compiled_app": {
-    "bytes": 7392050,
-    "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
+    "bytes": 7394404,
+    "sha256": "c40eff148bedd8ba3b2db62aeed7220859b58183bb110066856dd40a53449192"
   },
-  "owner_production_delta_from596_count": 2,
+  "owner_production_delta_from598_count": 2,
   "owner_qualification": {
-    "bytes": 891820,
-    "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
+    "bytes": 3553,
+    "sha256": "f45503d803074254676462b5bef2cc10b29440ee213b82c3e2624a97086df4e4"
   },
   "owner_qualification_scope": {
-    "actual597_group_executions": 1,
-    "actual_Android_UI_success_claimed": false,
-    "actual_policy_added_cases": 5,
-    "actual_policy_added_checks": 46,
-    "actual_policy_cases": 9,
-    "actual_policy_checks": 80,
-    "actual_policy_original_cases": 4,
-    "actual_policy_original_checks": 34,
+    "actual_full_jar_history_cases": 19,
+    "actual_full_jar_history_checks": 66,
+    "actual_full_jar_menu_cases": 88,
+    "actual_full_jar_menu_checks": 12504,
+    "actual_full_jar_policy_cases": 9,
+    "actual_full_jar_policy_checks": 80,
+    "additional_synthetic_archive_cases": 22,
+    "additional_synthetic_archive_checks": 59,
     "business_success_claimed": false,
     "current_idle_inferred": false,
-    "current_model_files_complete": null,
-    "current_phone_identity_not_asserted": true,
-    "inherited596_history_cases": 12,
-    "inherited596_history_checks": 254,
-    "inherited596_inline_accepted": 10,
-    "inherited596_inline_cases": 54,
-    "inherited596_inline_rejected": 44,
-    "inherited596_manual_checks": 60,
-    "inherited596_shield_new_cases": 14,
-    "inherited596_shield_new_checks": 51,
-    "inherited596_shield_original_cases": 12,
-    "inherited596_shield_original_checks": 38,
+    "device_validation_pending": true,
     "inherited_tests_counted_as_new": false,
-    "inherited_toolbar_java_cases": 42,
-    "inherited_toolbar_java_checks": 127,
-    "inherited_toolbar_python_cases": 24,
-    "inherited_toolbar_python_checks": 24,
-    "installed": false,
-    "java_classes": 2489,
-    "java_sources": 554,
+    "java_classes": 2490,
+    "java_sources": 555,
     "model_executions": 0,
     "native_added": 0,
     "native_count": 74,
     "native_replaced": 0,
     "native_retained": 74,
     "old_failures_preserved": true,
-    "original_budget36_assertion_failures": 1,
-    "original_budget36_assertion_passed": 35,
-    "original_budget36_passed": false,
     "passed": true,
     "phone_operations": 0,
-    "recorded_build_time_installed_predecessor_version": 595,
-    "revision": 1,
-    "schema": "hepta.final597.qualification-summary.v1",
-    "source_count": 1938,
-    "source_parent_version": 596,
-    "target_controller_publication_claimed": false,
-    "valid_saved_note_body_verified": false,
-    "version_code": 597,
-    "whole_class_added": 0,
-    "whole_class_modified": 1,
-    "whole_class_removed": 0,
-    "whole_class_unchanged": 2488
+    "production_overlay": false,
+    "schema": "hepta.public600.host-qualification-summary.v1",
+    "source_count": 1939,
+    "source_parent_version": 598,
+    "version_code": 600,
+    "whole_class_added_from598": 0,
+    "whole_class_modified_from598": 11,
+    "whole_class_removed_from598": 0,
+    "whole_class_unchanged_from598": 2479
   },
-  "owner_source_count": 1938,
+  "owner_source_count": 1939,
   "owner_source_manifest": {
-    "bytes": 358837,
-    "sha256": "2a938262a30c57c26546ba682a626aba318b99e324d2a3c88e2fee1ef89f50c9"
+    "bytes": 359012,
+    "sha256": "328033e8bb46c822ccfe9137bafa266d868e9d1efa4d9138c182a130a54b6250"
   },
   "owner_unsigned_apk": {
-    "bytes": 80436096,
-    "sha256": "42242b70e7c30ad43b0bc378b972ccfe436923114a306bf5ed239dffc8bd4bc1"
+    "bytes": 80440192,
+    "sha256": "4253464f7ce25e4e4fa62b6fc5b5206b8015f710f90cfc6ae4c3afc829da797c"
   },
   "parent_public_projection": {
-    "bytes": 10653,
-    "sha256": "b4783a57f621ffa9ec4b41b34e56322c6d7a81aaaa3bda1a57793562de9e75f3"
+    "bytes": 21055,
+    "sha256": "aebfaba3ba142c8364845988f33210795a468771d9c7298a497de8950d0c9799"
   },
   "policy_test_is_outside_production_source_count": true,
   "preparation_public_build_state": {
@@ -268,29 +559,33 @@
     "bytes": 4028,
     "sha256": "755de6e5a37913769c8b8ec2becae924dd32939508c04442e2a8d8a9e0ba80da"
   },
+  "previous597_complete799_build": {
+    "bytes": 4027,
+    "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b"
+  },
   "previous780_build_applies_only_to_previous_manifest": true,
   "private_inputs_distributed": false,
   "private_public_member_differences_accounted_for": true,
   "public_build_comparison": {
     "bytes": 2540,
-    "sha256": "09579d992e5e5b7852bc3e7e080b95ed52bf0166047cd8855031e6e3898e9121"
+    "sha256": "13a1fc7561ccf691367459b2a4db08ca8438f11da2f5f58ee74c2c71fc8978bc"
   },
-  "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON597.json",
+  "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON600.json",
   "public_build_executed": true,
   "public_build_pending": false,
   "public_build_result": {
     "bytes": 4027,
-    "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b"
+    "sha256": "12096c6bc0f3dd791b8bdbb195f097319a258eb35d4304dce2529bc7b92d2b12"
   },
-  "public_build_result_file": "PUBLIC-BUILD-RESULT597.json",
+  "public_build_result_file": "PUBLIC-BUILD-RESULT600.json",
   "public_installed": false,
-  "public_projection_parent_version": 593,
+  "public_projection_parent_version": 597,
   "public_signed": false,
   "public_unsigned_apk": {
-    "bytes": 80176295,
-    "sha256": "127f7983facf006f6fe429740e91f3d83c6535e45d77db7ca58e00ff49eaffdf"
+    "bytes": 80178127,
+    "sha256": "23e96486cbd0628d5dd4d2ac4042d0dd629c6692c647ecc735c60600ed359a21"
   },
-  "schema": "hepta.public597.source-projection.v1",
+  "schema": "hepta.public600.source-projection.v1",
   "source_adaptations": {
     "assets/local-tool-benchmark/corpus.json": {
       "carrier": "Root590 preserved public projection",
@@ -392,225 +687,77 @@
       }
     }
   },
-  "source_additions": 3,
-  "source_changes_from_complete593": [
+  "source_additions": 1,
+  "source_changes_from_complete597": [
     {
       "after": {
-        "bytes": 4884,
-        "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
+        "bytes": 4868,
+        "sha256": "6a530390207bee1e70eba74fbd9578eccb65df39be7d440c83b1df4341c8a8ff"
       },
       "before": {
         "bytes": 4884,
-        "sha256": "2a890e5e542cce1d3d5a537980cb120ad6d749120086c4436e9b588ca7341330"
+        "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
       },
       "path": "AndroidManifest.xml"
     },
     {
       "after": {
-        "bytes": 367731,
-        "sha256": "24f672907ea002b80c3d656f06c8713098dc605066a2b92aacbf21550844c68d"
+        "bytes": 200687,
+        "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
       },
       "before": {
-        "bytes": 367635,
-        "sha256": "4a9d864c77f46513aa5ad4a2fd9235704cc6ffe5dee049abbde7f127b6d55724"
+        "bytes": 199430,
+        "sha256": "1e90f63587c8b6a12565bea8f858fbc43c8ebfb3197de2d082c72f5507102119"
       },
-      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+      "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
     },
     {
       "after": {
-        "bytes": 17241,
-        "sha256": "baa20e8b2ce8d097c47272c2a374f14f2b7eb55fc4920a13aa23aa939f92e0b0"
+        "bytes": 1765,
+        "sha256": "dce309b0c63f6b1df3329927bf490c3851ac192dd975cf30582fe75b64d8079a"
       },
-      "before": {
-        "bytes": 16566,
-        "sha256": "b668ff19e9d9d13f550544b7a0844dad26a8ea3a159b0fbad11c8188b2098988"
-      },
-      "path": "src/org/trillionnium/hepta/background/GeneralAppVisualChannels.java"
+      "before": null,
+      "path": "src/org/trillionnium/hepta/local/LocalModelMenuProjection.java"
     },
     {
       "after": {
-        "bytes": 29078,
-        "sha256": "cca27c53cf0ffd65c5f60b6cde818eeecde91769b5d8136b84ed90d359958e6a"
+        "bytes": 208355,
+        "sha256": "e1111dbb397d2f8fcf292d3b50685bd5835f9d71ce1571c74db865f19fb29c96"
       },
       "before": {
-        "bytes": 25921,
-        "sha256": "032cf7af2f185a5a5d5a1c1385751e9bda9b1495358687e4af46bef3cda13014"
-      },
-      "path": "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java"
-    },
-    {
-      "after": {
-        "bytes": 6087,
-        "sha256": "611ec508647c1b79df707c082fe512afe3d6ef4b5a2aea40e071169a6974af6e"
-      },
-      "before": {
-        "bytes": 6056,
-        "sha256": "2ddf8596d75eb5de0a2db4f4524cd1e2cb2932258fab7cab0eb8dad9e2ea4c1e"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java"
-    },
-    {
-      "after": {
-        "bytes": 71488,
-        "sha256": "bfd93ef0996cdc788d266e2a4e2cc261110115366e67ef306d72234f96278629"
-      },
-      "before": {
-        "bytes": 68065,
-        "sha256": "f535f414d2c5da3429300ad2b0bd442957837b2e4881e312f904bf4b81df0b2d"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
-    },
-    {
-      "after": {
-        "bytes": 12508,
-        "sha256": "cfca39488f15603fb3df79f42d416459dc0e5e5c1d677c59e33022665e79d6ab"
-      },
-      "before": {
-        "bytes": 12358,
-        "sha256": "1dab0fe55736b4c3ba4c6c207f28a91debbea65c69220a38ef100e0f20728c15"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java"
-    },
-    {
-      "after": {
-        "bytes": 10485,
-        "sha256": "e4d664a687bce641d53914ceb448e68850467cdbe151d29ef66309b169b7695f"
-      },
-      "before": {
-        "bytes": 10425,
-        "sha256": "089fbee0b9d65a6ea115440a5f52d71115656c1d4a0c1999b07d3b2861be07c1"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java"
-    },
-    {
-      "after": {
-        "bytes": 235368,
-        "sha256": "43b2dc0437b75f72e70d53dda07ed4cc0b95492a3fb3cf267acbd4676e909c83"
-      },
-      "before": {
-        "bytes": 234907,
-        "sha256": "79b565ea524c3ecfa50badefd186aa587337b92f66b0102ba38ecd2b343d570e"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
-    },
-    {
-      "after": {
-        "bytes": 34303,
-        "sha256": "80d5622024a0d62e5fa038e2aa773b921297050b3ede6bf48193d21408f56c21"
-      },
-      "before": {
-        "bytes": 28724,
-        "sha256": "7cdb99e53501916373e3b8d02185fa5acee194c9068d2446f016ebb24d454150"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java"
-    },
-    {
-      "after": {
-        "bytes": 97575,
-        "sha256": "8e603b2ccd956e1eaa3736d1be25408e1716e0cb9d4376749372c44ac053c0d0"
-      },
-      "before": {
-        "bytes": 94845,
-        "sha256": "76f4069622a19ee0a1888f73b993213b46b6c9de4bd881309acb490b1791b920"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java"
-    },
-    {
-      "after": {
-        "bytes": 195676,
-        "sha256": "d77c6be3b644dba208b5c15afc94cb703cb88fe9cd4bd9eeeeaa096833b7369a"
-      },
-      "before": {
-        "bytes": 192547,
-        "sha256": "8eb8b8a921d5531d422969251d37c12e0d60490a8644ae982025080323128233"
-      },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java"
-    },
-    {
-      "after": {
         "bytes": 206267,
         "sha256": "792a59ed1f8f7ca382e75fa79098cda0f143395e8e4b027504adb52a68fffe63"
       },
-      "before": {
-        "bytes": 205353,
-        "sha256": "2c680bd9d9f20ec3ee1b9cd277cbff3abef3b3048c10d317accb1b41fee8cf1f"
-      },
       "path": "src/org/trillionnium/hepta/local/MainActivity.java"
-    },
-    {
-      "after": {
-        "bytes": 17319,
-        "sha256": "3b7e0fee43e0e4d302c8b18efe9f3dbdd93ee80a70ed2224362eb3a6d3a801ff"
-      },
-      "before": null,
-      "path": "src/org/trillionnium/hepta/local/ManualCtripLogin.java"
-    },
-    {
-      "after": {
-        "bytes": 3819,
-        "sha256": "cf1f0a8c768e0afb6f9e9942bc8e19695893b774e24b3941aee05e1a282ad27b"
-      },
-      "before": null,
-      "path": "src/org/trillionnium/hepta/local/ManualCtripLoginContract.java"
-    },
-    {
-      "after": {
-        "bytes": 12337,
-        "sha256": "deabd16a82fe7be613832228f09f6b3a457c4319b4589f0bfffd1f1e744349fb"
-      },
-      "before": null,
-      "path": "src/org/trillionnium/hepta/local/ManualCtripLoginUi.java"
-    },
-    {
-      "after": {
-        "bytes": 74045,
-        "sha256": "8e30f2a2f6e06220396b2a0cea1ac455186fb625fe25a1ada06c5ed0ae0ddec6"
-      },
-      "before": {
-        "bytes": 61371,
-        "sha256": "0dae33aaff10ad38bd6cd65f2e29b5dad995274e5d327a23d29b90a87b9597aa"
-      },
-      "path": "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java"
-    },
-    {
-      "after": {
-        "bytes": 22421,
-        "sha256": "ba9a2470c18561328131ff387942698823e6d87036098a8fce5c48de131dac54"
-      },
-      "before": {
-        "bytes": 11577,
-        "sha256": "e02d897451811793547e25cac7290c58cbd2da363f6cf4cb8436194a4ce3caae"
-      },
-      "path": "src/org/trillionnium/hepta/local/XiaomiProductSearchResults.java"
     }
   ],
-  "source_changes_from_complete593_count": 15,
-  "source_changes_from_complete596": {
+  "source_changes_from_complete597_count": 3,
+  "source_changes_from_complete598": {
     "AndroidManifest.xml": {
       "after": {
-        "bytes": 4884,
-        "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
+        "bytes": 4868,
+        "sha256": "6a530390207bee1e70eba74fbd9578eccb65df39be7d440c83b1df4341c8a8ff"
       },
       "before": {
         "bytes": 4884,
-        "sha256": "0c65ffd91e8df0bb8bf3648c5c66b9a5690922806f014d193df3bbe120248c75"
+        "sha256": "9cf31c036c7cb1d95c44f296297054fdbe972bff608993e09f8a0e2abdbf4e0f"
       }
     },
-    "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java": {
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": {
       "after": {
-        "bytes": 6087,
-        "sha256": "611ec508647c1b79df707c082fe512afe3d6ef4b5a2aea40e071169a6974af6e"
+        "bytes": 200687,
+        "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
       },
       "before": {
-        "bytes": 6056,
-        "sha256": "2ddf8596d75eb5de0a2db4f4524cd1e2cb2932258fab7cab0eb8dad9e2ea4c1e"
+        "bytes": 199430,
+        "sha256": "1e90f63587c8b6a12565bea8f858fbc43c8ebfb3197de2d082c72f5507102119"
       }
     }
   },
-  "source_count": 799,
-  "source_files_equal_owner": 790,
-  "source_parent_version": 596,
+  "source_count": 800,
+  "source_files_equal_owner": 791,
+  "source_parent_version": 598,
   "source_removals": 0,
-  "source_unchanged_from_complete593_count": 781,
-  "version_code": 597
+  "source_unchanged_from_complete597_count": 796,
+  "version_code": 600
 }

@@ -1,3 +1,7 @@
+## Version 600: history section separator
+
+The [synthetic history regression](profile-history-section-separator/README.md) uses the complete production JAR and a complete earlier JAR to check the single observed section separator and unchanged persisted evidence. It contains no phone capture or private task identifiers. The actual full 600 JAR passed 22 cases and 59 checks; that run is a HOST regression, not Android cleanup or business acceptance.
+
 # Current 597 Policy test
 
 The unchanged VisualAxPolicyFloorHost.java and a minimal, privacy-reviewed fixture are preserved for the complete 597 JAR. See [POLICY597-README.md](POLICY597-README.md) for the original compile/run interface and [POLICY597-SOURCE-MANIFEST.json](POLICY597-SOURCE-MANIFEST.json) for exact inputs. These tests are outside the 554 production Java sources.

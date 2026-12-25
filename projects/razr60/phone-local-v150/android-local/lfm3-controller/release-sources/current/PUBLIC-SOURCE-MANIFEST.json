@@ -1,8 +1,8 @@
 {
   "files": {
     "AndroidManifest.xml": {
-      "bytes": 4884,
-      "sha256": "61afba31d6cefb50a74d7cdfc9c6122b1e93ca9ade3f73d550ec521d0cb2a765"
+      "bytes": 4868,
+      "sha256": "6a530390207bee1e70eba74fbd9578eccb65df39be7d440c83b1df4341c8a8ff"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -1437,8 +1437,8 @@
       "sha256": "55090d22e92e3516b242b5b8d89d07e9c17de46756efe92f6fbc2928133a0c98"
     },
     "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": {
-      "bytes": 199430,
-      "sha256": "1e90f63587c8b6a12565bea8f858fbc43c8ebfb3197de2d082c72f5507102119"
+      "bytes": 200687,
+      "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
     },
     "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java": {
       "bytes": 16043,
@@ -2100,6 +2100,10 @@
       "bytes": 4914,
       "sha256": "ef9aebc8262a30a8d41908eda5916c0441d3cc9d41bf6dd26c3a6b1da55135d6"
     },
+    "src/org/trillionnium/hepta/local/LocalModelMenuProjection.java": {
+      "bytes": 1765,
+      "sha256": "dce309b0c63f6b1df3329927bf490c3851ac192dd975cf30582fe75b64d8079a"
+    },
     "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java": {
       "bytes": 14504,
       "sha256": "0643fe43e58c38ec5cf066b782d6c6d551930dfda79b8b0dc4a868bc4f2623d5"
@@ -2157,8 +2161,8 @@
       "sha256": "c730443b99696f62a03098bc474c4527e56f795402c21ce7e421c13cc82ea08f"
     },
     "src/org/trillionnium/hepta/local/MainActivity.java": {
-      "bytes": 206267,
-      "sha256": "792a59ed1f8f7ca382e75fa79098cda0f143395e8e4b027504adb52a68fffe63"
+      "bytes": 208355,
+      "sha256": "e1111dbb397d2f8fcf292d3b50685bd5835f9d71ce1571c74db865f19fb29c96"
     },
     "src/org/trillionnium/hepta/local/ManualCtripLogin.java": {
       "bytes": 17319,
@@ -3197,11 +3201,11 @@
       "sha256": "0fac3135d639b17e340a5b068810c8ab52460dc05926f78db292e85d9d06aa12"
     }
   },
-  "java_source_count": 554,
+  "java_source_count": 555,
   "package": "org.trillionnium.hepta.local",
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
-  "source_count": 799,
-  "version_code": 597,
-  "version_name": "0.597.0-local-bg-litert"
+  "source_count": 800,
+  "version_code": 600,
+  "version_name": "0.600.0"
 }

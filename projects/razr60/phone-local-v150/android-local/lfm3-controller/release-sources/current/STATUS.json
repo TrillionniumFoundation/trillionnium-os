@@ -1,57 +1,56 @@
 {
-  "schema": "hepta.public597.evidence-checkpoint.v1",
-  "version_code": 597,
-  "source_version": 597,
-  "revision": 1,
-  "status_kind": "Qualified and signed597 source plus actual independent public rebuild; last confirmed phone596,597 normal update and same-version business pending.",
-  "prepared_against_commit": "1aa47914a7416ff36a25712cb9e61432b16d692f",
-  "source_count": 799,
-  "owner_source_count": 1938,
-  "java_sources": 554,
-  "java_classes": 2489,
+  "schema": "hepta.public600.evidence-checkpoint.v1",
+  "version_code": 600,
+  "source_version": 600,
+  "revision": 2,
+  "status_kind": "Complete 600 source, signed production APK, full-JAR HOST qualification, independent public rebuild and actual normal installation with preservation verification. Historical 596 scoped cleanup is complete; same-version600 business validation remains pending.",
+  "source_count": 800,
+  "owner_source_count": 1939,
+  "java_sources": 555,
+  "java_classes": 2490,
   "native_count": 74,
-  "source_parent_version": 596,
+  "source_parent_version": 598,
   "owner_build_passed": true,
   "owner_build": {
-    "bytes": 10902,
-    "sha256": "0ff8e8e829659a41dc0dbadbe1a61aa5615cfc343bc345d3f509e3a2413c98d5"
+    "bytes": 96505,
+    "sha256": "9985468803cc1834998501d73f08ab00d323226bb0eeab2565a4c9dcea1525f3"
   },
   "owner_qualification": {
-    "bytes": 891820,
-    "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
+    "bytes": 3553,
+    "sha256": "f45503d803074254676462b5bef2cc10b29440ee213b82c3e2624a97086df4e4"
   },
   "owner_signed": true,
-  "owner_installed": false,
+  "owner_installed": true,
   "current_phone_identity": {
-    "version_code": 596,
-    "version_name": "0.596.0-local-bg-litert",
+    "version_code": 600,
+    "version_name": "0.600.0",
     "signed_apk": {
-      "bytes": 80453879,
-      "sha256": "28209657d5e04aa22bbbf7cff8ff6bd203d46cbf32dcf2e94326ffe59a329267"
+      "bytes": 80457975,
+      "sha256": "84654418ffcaf81a90a608dc8863b606165d6294accdd25b9bb1114bffac5fb5"
     }
   },
-  "identity_basis": "Version596 completed normal installation and matching original signed APK; version597 sign/build are separate and do not imply installation.",
+  "identity_basis": "Actual normal600 installation terminal result and matching APK/version readback. A separate operator attempt stopped with FileExistsError before operation-lock acquisition and any Phone command; it is not the successful installation producer.",
   "current_idle_inferred": false,
   "signing_original": {
-    "bytes": 4687,
-    "sha256": "d95e28515e8802ff6beb66b234912772eb198acc58b63dc5c4d2c5dc0e4085f8"
+    "bytes": 4596,
+    "sha256": "4581be44e9f5c8aaf49ced94c313786095e39093f0b539440910f5a00134fe94"
   },
   "configuration_preferences_history_preserved_at_install": true,
   "public_rebuild_passed": true,
   "public_build_pending": false,
   "independent_public_build_invocations": 1,
   "public_build_result": {
+    "file": "PUBLIC-BUILD-RESULT600.json",
     "bytes": 4027,
-    "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b",
-    "file": "PUBLIC-BUILD-RESULT597.json"
+    "sha256": "12096c6bc0f3dd791b8bdbb195f097319a258eb35d4304dce2529bc7b92d2b12"
   },
   "compiled_app": {
-    "bytes": 7392050,
-    "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
+    "bytes": 7394404,
+    "sha256": "c40eff148bedd8ba3b2db62aeed7220859b58183bb110066856dd40a53449192"
   },
   "public_unsigned_apk": {
-    "bytes": 80176295,
-    "sha256": "127f7983facf006f6fe429740e91f3d83c6535e45d77db7ca58e00ff49eaffdf"
+    "bytes": 80178127,
+    "sha256": "23e96486cbd0628d5dd4d2ac4042d0dd629c6692c647ecc735c60600ed359a21"
   },
   "complete_jar_equal_owner": true,
   "production_classes_equal": true,
@@ -151,7 +150,8 @@
     },
     "counted_as592_requests": false,
     "private_corpus_or_gold_distributed": false,
-    "counted_as597_requests": false
+    "counted_as597_requests": false,
+    "counted_as600_requests": false
   },
   "phone_model_cleanup_actual": {
     "files_removed": 74,
@@ -261,7 +261,8 @@
       }
     },
     "not_a_fresh593_inventory": true,
-    "not_a_fresh597_inventory": true
+    "not_a_fresh597_inventory": true,
+    "not_a_fresh600_inventory": true
   },
   "historical592_checkpoint": {
     "schema": "hepta.public592.evidence-checkpoint.v1",
@@ -816,22 +817,22 @@
     }
   },
   "remaining_acceptance": [
-    "Original retained Xiaomi task cleanup, then normal597 update and same-version device acceptance",
-    "FileManager597 actual read-only search and current result evidence after the label fix",
-    "Actual Product result/detail readback;595 create refusals are not business executions",
+    "Same-version600 business evidence and per-task cleanup after the completed normal installation; use fresh admission for each new task",
+    "FileManager600 actual read-only search and current result evidence after the inherited597 label fix",
+    "Actual Product result/detail readback and per-task cleanup; historical595 create refusals and596 business failure remain separate",
     "Ctrip background-instance login and actual flight results;592 query/return obtained no results",
-    "Remaining per-App coverage",
+    "Two same-version readonly-home pilots and the original14 ordinary apps, then remaining per-App coverage without treating a home read as business completion",
     "Cancellation exact stages and normal SDK close bindings",
     "Human concurrent main-display use, jank, thermal, unplugged and reboot acceptance"
   ],
-  "publication_reference": "This Git commit identifies597 source and documentation; separately versioned phone installation and historical business evidence retain their original scope.",
+  "publication_reference": "This checkpoint identifies600 source and HOST evidence. Phone installation, historical businesses and cleanup retain their original version and scope.",
   "public_build_comparison": {
+    "file": "PUBLIC-BUILD-COMPARISON600.json",
     "bytes": 2540,
-    "sha256": "09579d992e5e5b7852bc3e7e080b95ed52bf0166047cd8855031e6e3898e9121",
-    "file": "PUBLIC-BUILD-COMPARISON597.json"
+    "sha256": "13a1fc7561ccf691367459b2a4db08ca8438f11da2f5f58ee74c2c71fc8978bc"
   },
   "private_public_member_differences_accounted_for": true,
-  "current_phone_status": "Last confirmed actual596 installed. First normal597 attempt refused before APK replacement because an existing596 General Xiaomi task retained profile custody in CLEANUP_UNKNOWN. No current global-idle guarantee.",
+  "current_phone_status": "Actual600/0.600.0 installation and matching signed APK readback are confirmed by the original terminal receipt. Qwen weights, runtime, preferences, history and archives were preserved. The retained596 task and recovery-page scope closed independently with the original business failure and history latch preserved. Installation-time idle checks do not establish ongoing global idle.",
   "historical593_release": {
     "source_count": 796,
     "owner_source_count": 1935,
@@ -1020,57 +1021,16 @@
     "old_gui2_deletion_candidate": "HOLD: current target paths absent"
   },
   "historical593_controller_lock_mode": "original immediate LOCK_EX|LOCK_NB; prior592 five-second host supplement is not inherited",
-  "source_changes_from_complete596": 2,
-  "source_unchanged_from_complete596": 797,
-  "owner_source_changes_from596": 2,
-  "owner_source_unchanged_from596": 1936,
-  "public_source_changed_from593": 15,
-  "public_source_added_from593": 3,
-  "public_source_unchanged_from593": 781,
   "owner_aggregate_qualification_passed": true,
-  "owner_installation_pending": true,
+  "owner_installation_pending": false,
   "owner_signer_invocations": 1,
   "owner_signed_apk": {
-    "bytes": 80453879,
-    "sha256": "6a48f1ced343080779dfb83997f54dbbcfe93db1b99b46ede4afc1280f2c059e"
+    "bytes": 80457975,
+    "sha256": "84654418ffcaf81a90a608dc8863b606165d6294accdd25b9bb1114bffac5fb5"
   },
   "last_confirmed_installation_original": {
-    "version_code": 596,
-    "bytes": 49304543,
-    "sha256": "c52a9fae98a18008bf2feb497431b71708e217a2543044757a97f4f08840481d"
-  },
-  "current597_host_tests": {
-    "policy_cases": 9,
-    "policy_checks": 80,
-    "full_production_jar": true,
-    "production_overlay": false,
-    "historical_tests_counted_as_new": false,
-    "phone_business_success_implied": false,
-    "result": {
-      "bytes": 6967,
-      "sha256": "af8114de0c846ed952dba7758f6c1c7a45b0fd9960b28d9cd22213e0cb5e1cbf"
-    },
-    "public_test_entry": "tests/POLICY597-README.md",
-    "historical_budget_expectation_resolution": {
-      "actual_execution_version": 592,
-      "cases": 36,
-      "checks": 5908,
-      "passed": true,
-      "original_failed_result_preserved": true,
-      "original_35_of36_rescored": false,
-      "result": {
-        "bytes": 18407,
-        "sha256": "bef206b6d41055ca56596108c122ef2c3f5a05f53aac7a60d98ec9066c67eea4"
-      },
-      "await_capture_requireCurrent_methods_byte_equal_in597": true,
-      "new597_tests_executed": false,
-      "scope": "Corrected old error-code expectations for original limits; the149ms case rejects before an additional read or input. Does not establish current product business success."
-    }
-  },
-  "current597_business": {
-    "filemanager_search": "pending_same_version_device_execution",
-    "product": "pending_same_version_device_execution",
-    "all_app_success_claimed": false
+    "bytes": 49008018,
+    "sha256": "ef4a86db0722130909e53d9e1101f364d1b006fb327c271c135fdbd10c84c316"
   },
   "historical592_calculator_complete": {
     "business_verified": true,
@@ -1154,5 +1114,307 @@
     ],
     "old_task_adopted": false,
     "old_marker_deleted": false
+  },
+  "historical597_release": {
+    "version_code": 597,
+    "owner_installed": false,
+    "subsequent_plan": "Superseded by600 before installation; original597 successful build/sign/public rebuild and refused installation remain unchanged.",
+    "source_count": 799,
+    "owner_source_count": 1938,
+    "java_sources": 554,
+    "java_classes": 2489,
+    "native_count": 74,
+    "source_parent_version": 596,
+    "owner_build": {
+      "bytes": 10902,
+      "sha256": "0ff8e8e829659a41dc0dbadbe1a61aa5615cfc343bc345d3f509e3a2413c98d5"
+    },
+    "owner_qualification": {
+      "bytes": 891820,
+      "sha256": "60aa9060cf6a8fe967d25baaacf08f06a734ae7b6db1d40147eb29373e9a8eea"
+    },
+    "owner_signed": true,
+    "signing_original": {
+      "bytes": 4687,
+      "sha256": "d95e28515e8802ff6beb66b234912772eb198acc58b63dc5c4d2c5dc0e4085f8"
+    },
+    "owner_signed_apk": {
+      "bytes": 80453879,
+      "sha256": "6a48f1ced343080779dfb83997f54dbbcfe93db1b99b46ede4afc1280f2c059e"
+    },
+    "owner_signer_invocations": 1,
+    "public_build_result": {
+      "bytes": 4027,
+      "sha256": "6d4c083a29b63afd48cbfba6a313681201ce00ca0eafa8c9ace41378181c349b",
+      "file": "PUBLIC-BUILD-RESULT597.json"
+    },
+    "public_build_comparison": {
+      "bytes": 2540,
+      "sha256": "09579d992e5e5b7852bc3e7e080b95ed52bf0166047cd8855031e6e3898e9121",
+      "file": "PUBLIC-BUILD-COMPARISON597.json"
+    },
+    "compiled_app": {
+      "bytes": 7392050,
+      "sha256": "d9a1b2e283d6bf1c1fc92c58fd2c5215d6801728891338669fa5aa4d2dda8a4d"
+    },
+    "public_unsigned_apk": {
+      "bytes": 80176295,
+      "sha256": "127f7983facf006f6fe429740e91f3d83c6535e45d77db7ca58e00ff49eaffdf"
+    },
+    "source_changes_from_complete596": 2,
+    "source_unchanged_from_complete596": 797,
+    "owner_source_changes_from596": 2,
+    "owner_source_unchanged_from596": 1936,
+    "public_source_changed_from593": 15,
+    "public_source_added_from593": 3,
+    "public_source_unchanged_from593": 781,
+    "current597_host_tests": {
+      "policy_cases": 9,
+      "policy_checks": 80,
+      "full_production_jar": true,
+      "production_overlay": false,
+      "historical_tests_counted_as_new": false,
+      "phone_business_success_implied": false,
+      "result": {
+        "bytes": 6967,
+        "sha256": "af8114de0c846ed952dba7758f6c1c7a45b0fd9960b28d9cd22213e0cb5e1cbf"
+      },
+      "public_test_entry": "tests/POLICY597-README.md",
+      "historical_budget_expectation_resolution": {
+        "actual_execution_version": 592,
+        "cases": 36,
+        "checks": 5908,
+        "passed": true,
+        "original_failed_result_preserved": true,
+        "original_35_of36_rescored": false,
+        "result": {
+          "bytes": 18407,
+          "sha256": "bef206b6d41055ca56596108c122ef2c3f5a05f53aac7a60d98ec9066c67eea4"
+        },
+        "await_capture_requireCurrent_methods_byte_equal_in597": true,
+        "new597_tests_executed": false,
+        "scope": "Corrected old error-code expectations for original limits; the149ms case rejects before an additional read or input. Does not establish current product business success."
+      }
+    },
+    "current597_business": {
+      "filemanager_search": "pending_same_version_device_execution",
+      "product": "pending_same_version_device_execution",
+      "all_app_success_claimed": false
+    }
+  },
+  "version_name": "0.600.0",
+  "prepared_against_commit_prefix": "0d44",
+  "configuration_preferences_history_preserved_at_install_version": 600,
+  "source_changes_from_complete598": 2,
+  "source_unchanged_from_complete598": 1937,
+  "source_delta_scope": "Manifest version plus PublicProfileRecentHistory; full598 source includes inherited597 search-label policy and598 model-menu projection.",
+  "current600_host_tests": {
+    "full_production_jar": {
+      "bytes": 7394404,
+      "sha256": "c40eff148bedd8ba3b2db62aeed7220859b58183bb110066856dd40a53449192"
+    },
+    "production_overlay": false,
+    "phone_operations": 0,
+    "historical_tests_counted_as_new": false,
+    "cross_group_unique_case_total_claimed": false,
+    "history_original_pair": {
+      "cases": 19,
+      "checks": 66,
+      "passed": true,
+      "private_phone_fixtures_published": false
+    },
+    "local_model_menu": {
+      "scenarios": 88,
+      "checks": 12504,
+      "passed": true
+    },
+    "search_label_policy": {
+      "cases": 9,
+      "checks": 80,
+      "passed": true
+    },
+    "three_group_result": {
+      "bytes": 14062,
+      "sha256": "10b3eacf505202b8b91c678006e6d48a62c7e4696b0802c6b8b6856ee8510500"
+    },
+    "synthetic_legacy_evidence": {
+      "cases": 22,
+      "checks": 59,
+      "passed": true,
+      "whole_original_producer_object_replayed": true,
+      "legacy_evidence_origin": "Complete synthetic raw processed on HOST by original full598 JAR; not an archived phone Snapshot.",
+      "result": {
+        "bytes": 7126,
+        "sha256": "26913f63d43be5736d9c79ed2fa6d0e83ae5c3dca905ec440756dda6ef255af5"
+      }
+    },
+    "prior_host_receipt_parse_failure_preserved": {
+      "bytes": 8305,
+      "sha256": "30cf7f93f806a0d69da48dcef8424d55277a5b2826a20051dd35186a7ea9e532"
+    },
+    "phone_business_success_implied": false,
+    "old_task_cleanup_granted": false
+  },
+  "current600_business": {
+    "filemanager_search": "pending_same_version_device_execution",
+    "product": "pending_same_version_device_execution",
+    "readonly_home_pilots": "pending_same_version_device_execution",
+    "all_app_success_claimed": false
+  },
+  "runtime_history_section_separator_fix": {
+    "source_inherited_from": 598,
+    "modified_production_family": "PublicProfileRecentHistory",
+    "scope": "Only the last internal record immediately before an observed Visible section and exactly two trailing LF; remove one delimiter LF only for protected runtime comparison and its diagnostic projection.",
+    "row_stable_unchanged": true,
+    "strict_snapshot_evidence_unchanged": true,
+    "original_evidence_validators_unchanged": true,
+    "arbitrary_whitespace_normalization": false,
+    "old_baseline_reset": false,
+    "old_failed_latch_rewritten": false,
+    "legacy_digest_only_compatibility_added": false,
+    "source_sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4",
+    "resolved_by_this_source_change": false
+  },
+  "model_menu_projection": {
+    "introduced_in": 598,
+    "inherited_in": 600,
+    "default_rows": "Current configuration first, including when its files are missing; then other candidates whose file-presence check succeeds.",
+    "advanced_rows": "Additional unimported candidates using unchanged original profile/compute/mode indices.",
+    "file_presence_is_runtime_admission": false,
+    "downloads_or_imports_performed_by_menu": false,
+    "files_deleted_by_menu": false,
+    "configuration_changed_by_projection": false,
+    "source_sha256": "dce309b0c63f6b1df3329927bf490c3851ac192dd975cf30582fe75b64d8079a"
+  },
+  "historical596_scoped_recovery": {
+    "application_version_code": 596,
+    "original_business_goal": false,
+    "original_failure_preserved": true,
+    "original_history_latch_preserved": true,
+    "original_baseline_reset": false,
+    "business_replayed": false,
+    "recovery_button_inputs": 1,
+    "producer_recovery_result": {
+      "bytes": 426,
+      "sha256": "d7679f318eb9397abc19f2666c9e0b98ff2b07f0274e7896965b4b9a9c160863"
+    },
+    "original_app_checker_exit_observed": true,
+    "original_app_checker_exit_code": 0,
+    "journal_retired": true,
+    "independent_absence": {
+      "bytes": 29007,
+      "sha256": "f4bdfaba67e6b6f75e5224f836cf1105465c91bce9fbad099027477500f23c18"
+    },
+    "absence_samples": 2,
+    "original_task_display_model_absent": true,
+    "foreign_dormant_history_preserved": true,
+    "physical_device_identity_unchanged": true,
+    "recovery_cleanup_attempt": {
+      "bytes": 4326,
+      "sha256": "2a834da4b40661b8f8157b9a27273beeb6e4a1ebed505ad6c4ac545bdeee72cf"
+    },
+    "reconciliation": {
+      "bytes": 6586,
+      "sha256": "fcf278135389f6ed801da5e9257c9d478a6784c4b7fb0275c22f66c969bbe427"
+    },
+    "recovery_own_outer_release": {
+      "bytes": 11562,
+      "sha256": "a432187d9dc10c044c17e672729d80ae5f2c67819d95fa68593fc57c75627681"
+    },
+    "recovery_outer_quiescence": {
+      "bytes": 958,
+      "sha256": "4ed616fde3d3860c52248a32f97a6f34e492c94ff4cf80acdb2da26a741731d2"
+    },
+    "recovery_outer_final_consecutive_absence_samples": 2,
+    "post_input_observer_refusal_preserved": {
+      "bytes": 3912,
+      "sha256": "8bdf962d4f4fe078c818adb68471e0511f6eb01930796b315de782e6e6c5309f"
+    },
+    "post_input_refusal_scope": "Fixed read-scope refusal during observation after the one recovery button returned0; resolved by a read-only reconciliation, without replaying the recovery input.",
+    "new_business_authority_granted": false,
+    "counted_as600_business": false,
+    "current_global_idle_inferred": false,
+    "resolved_by_original_app_recovery": true
+  },
+  "public_native_members": {
+    "count": 74,
+    "lib": 70,
+    "assets": 4,
+    "equal_owner": true
+  },
+  "current600_public_build": {
+    "version_code": 600,
+    "source_count": 800,
+    "java_sources": 555,
+    "java_classes": 2490,
+    "steps": 8,
+    "all_steps_exit_zero": true,
+    "production_overlay": false,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "signed": false,
+    "installed": false,
+    "owner_apk_reproduced": false,
+    "payload_comparison": {
+      "public_payload_count": 101,
+      "owner_payload_count": 104,
+      "common_equal_count": 99,
+      "common_different_count": 2,
+      "private_assets_excluded_count": 3,
+      "public_runtime_members": 96,
+      "common_runtime_members_equal": 95,
+      "extra_public_members": []
+    },
+    "source_provenance": {
+      "file": "SOURCE-PROVENANCE.json",
+      "bytes": 26565,
+      "sha256": "f7a0fcb98692976b9ffc01b6e0674fbbdcde50304cf11cf5948c173d38029982"
+    },
+    "verifier_version_name_rule": "Exact 600 -> 0.600.0 branch; historical suffix rule unchanged for other versions.",
+    "original_eight_step_builder_unchanged": true,
+    "prior_version_name_verifier_failure_preserved": true
+  },
+  "previous_confirmed_phone_identity": {
+    "version_code": 596,
+    "version_name": "0.596.0-local-bg-litert",
+    "signed_apk": {
+      "bytes": 80453879,
+      "sha256": "28209657d5e04aa22bbbf7cff8ff6bd203d46cbf32dcf2e94326ffe59a329267"
+    }
+  },
+  "owner_installation_confirmed": true,
+  "current600_installation": {
+    "passed": true,
+    "installed": true,
+    "result": {
+      "bytes": 49008018,
+      "sha256": "ef4a86db0722130909e53d9e1101f364d1b006fb327c271c135fdbd10c84c316"
+    },
+    "version_and_apk_readback_matched": true,
+    "user_identities_and_boot_preserved": true,
+    "runtime_preserved": true,
+    "model_preserved": true,
+    "preferences_preserved": true,
+    "history_preserved": true,
+    "archive_preserved": true,
+    "archive_before_after_equal": true,
+    "global_idle_checks_passed_at_install": true,
+    "main_display_inputs": 0,
+    "cover_display_inputs": 0,
+    "business_inputs": 0,
+    "private_data_writes": 0,
+    "current_global_idle_inferred": false,
+    "preserved_inventory_files": 36446,
+    "preserved_inventory_directories": 4276
+  },
+  "separate600_operator_attempt": {
+    "passed": false,
+    "failure": "FileExistsError",
+    "preexisting_output_directory": true,
+    "before_operation_lock": true,
+    "phone_commands": 0,
+    "effects": 0,
+    "successful_installation_producer": false,
+    "failure_preserved": true
   }
 }
