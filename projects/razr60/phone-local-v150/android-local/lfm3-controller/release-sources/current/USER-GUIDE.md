@@ -1,134 +1,79 @@
-# 589 状态补充：已安装，两项同版业务已核对
+# Hepta 589 user guide
 
-当前私有签名安装版已确认为 589，公开 unsigned 仍未签装。589 已有 2 个完整业务 PASS / 2 个 App：Qwen Notes 与 Calculator；其它业务、首页与 32 请求比较仍待验。[Notes 原件摘要](PHONE-BUSINESS589-NOTES.json) · [Calculator 原件摘要](PHONE-BUSINESS589-CALCULATOR.json)，安装事实见 [INSTALLATION589-FACTS.json](INSTALLATION589-FACTS.json)。53 业务包与 8 辅助包是库存，不是已完成数；没有把历史 PASS 或后续资源恢复迁移为新版本成绩。589 保留同伴恢复 UI，并加入已审日历、close 提交时钟、严格 native force 与 terminal_exit 修复。具体构建/资格边界见 [README.md](README.md)、[STATUS.json](STATUS.json) 和 [HOST-QUALIFICATION589.json](HOST-QUALIFICATION589.json)。
+The installed release is **589**. Three complete cases have been verified across two apps: Qwen Notes, Qwen Calculator and Mini5 Notes. The Xiaomi shopping case stopped on the app's own data-error page and completed cleanup. Opening an app or reading its first screen does not establish that all of its features work.
 
-588 后补实测为 **3 个完整案例 / 2 个 App**，另有 Ctrip 认证前置停止与 HOST 四文件清理，见 [588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md)。这些历史结果不迁移为 589；下文旧的待验与当前描述仍保留其原发布时点。
+[中文说明](USER-GUIDE_ZH.md) · [Current phone results](PHONE-RESULTS.md) · [App coverage](APP-COVERAGE.md)
 
-## 以下为原 588/586 及更早说明，按原发布时点保留
+## Prepare the phone
 
-# Hepta 手机使用指南
+Open the native **Hepta 本地助手** launcher for `org.trillionnium.hepta.local`. Old prototype apps are not this entry point. Follow the current “后台运行准备” / “查看下一步” controls to verify background execution permission and enable accessibility.
 
-## 588 当前安装与使用边界
+The target app must be available in the unlocked work profile. Its account and data are separate from the personal-profile copy. The app picker does not copy accounts, create arbitrary profiles or bypass first-run setup.
 
-当前私有安装版为 **588**，从 586 保留数据升级成功，当前 Qwen NPU 配置保持；[安装事实](INSTALLATION588-FACTS.json) 只证明升级和保留项，不证明新业务通过。公开 unsigned APK 未签名、未安装。
+The default model is **Qwen3.5-4B Q4_0 on NPU**. Press “选择本地模型”, choose “Qwen3.5 4B · Hexagon NPU（实验）”, confirm that its files are available, and press “保存”. Check “当前模型” and the file status on the main card. The 8192-token context and four threads are fixed for this configuration; they are not two additional fields to fill in.
 
-本版修复日历完整图中的一次有界重读、本地 warm worker 的 generation 绑定强制退出及相应状态展示。遇到退出未闭合时，业务目标完成仍不能替代模型退出、槽释放或全局空闲；使用原界面给出的有限恢复入口，不凭旧版本日志重复动作。588 笔记、计算器、机票、商品及首页验收仍分别待测，不能沿用下文旧版本 PASS。
+To use Mini5, select “MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）” through the same controls, save it and check the main card. This also uses fixed 8192 / 4 settings and is a different model from MiniCPM-V4.7. Mini5 has an independently completed Notes case on 589, which does not qualify every routing or application path. Model weights are not distributed in this repository; missing files must be supplied through the supported legitimate import path.
 
-手机原生入口、后台 broker 的权限与设备依赖仍受现有检查约束。HOST 已退出或 USB 断开后的持续执行尚无本版断线实测，不据源码宣称已通过。[当前状态](STATUS.json) · [构建边界](BUILD.md)
+## Start one concrete task
 
-## 以下为 586 及更早版本的保留记录
+First check “通用任务 · 本机模型操作所选工作资料应用”. The app can restore a previously saved unchecked state, so verify the checkbox before starting. Then press “本次应用…（更改）” and use “选择本次通用任务应用” to select the work-profile app. A fixed app name means the task remains manually targeted. Qwen's directory-based app selection and Mini5's unique leading-name matching are different paths.
 
-当前安装为 **586**，本版使用入口见 [USER-GUIDE_ZH.md](USER-GUIDE_ZH.md)。已收录一例携程业务失败并完成内部及自身外层清理；后续 Notes 已由 1 次 Qwen 请求和 5 个接受的工具输入完成原业务目标，并精确核对保存后列表重开内容；内部资源已释放，但原模型 worker 的退出、模型槽与外层释放仍未闭合。当前 NPU warm worker 收尾修复正在准备，尚无 586 完整业务 PASS。以下 585 流程说明与 582 成绩保留其历史版本，不能用作 586 已通过的证明。
+These are ordinary controls on the phone. Users do not need HOST create, display or release commands. An unchecked general-task option selects a different existing task path; the steps here describe the checked path.
 
-585 已完成完整构建、标准签名及从实际 584 的正常升级，原模型与运行时保全。585 的业务结果按本版原件另行验收；下述 582 的 **4 个完整 PASS / 2 个 App** 保留原执行版本，不迁移为 585 成绩。 普通入口沿实际 584 的 Main 流程保留；[MAIN-ENTRY584.json](MAIN-ENTRY584.json) 是原版代码审计，不能代替新版业务验收。
+Write the intended result and any limits, then press “开始任务” once. Review any requested confirmation against the current page. Wait for the task result and cleanup before starting another task. Do not replay an old input or keep pressing Start when the original task remains active or unresolved.
 
-## 1. 先完成准备
+### Notes
 
-1. 打开 **Hepta 本地助手**。
-2. 查看“后台运行准备”，按“查看下一步”完成“核验后台执行权限”和“启用无障碍”。
-3. 确认工作资料已建立、解锁，并安装需要操作的 App。需要账号时，在该工作资料副本中完成正常登录；个人资料的账号不会自动复制。
-4. 在本地模型设置中选择已有完整文件的模型并保存。一般任务基线是 **Qwen3.5-4B Q4_0 / NPU / 8192 context / 4 threads**。
+Choose Notes / NotallyX from the current directory. Use a new, unique title and the complete body, and request saving, returning to the list, reopening the note and checking both fields exactly. For example:
 
-若提示模型文件缺失，先保留可用模型设置。582 保留了 570 的缺件选择和保存检查；实际点选及文件在保存前消失等行为尚待手机验收。Mini5 的历史笔记成功不代表清理后其权重仍存在。
+> 在 NotallyX 新建并保存一条备忘录，标题为“今日清单一”，正文为“牛奶和面包”。保存后返回列表，再打开该备忘录确认标题和正文。
 
-应用选择器不会代建任意工作资料、复制账号或自动登录。root、无障碍、工作资料和完整模型都须真实可用。
+Replace the quoted content and use a title that has not already been used. Each field is limited to 94 UTF-16 code units; most Chinese characters use one, while some emoji use two. This is a source-supported example, not an additional measured case. It creates a note in the work-profile app.
 
-## 2. 选择 App 并开始
+Qwen and Mini5 each completed this workflow on 589: one model decision and five tool actions, followed by independent exact-content verification. A populated editor or a model's completion statement is not proof that the note was saved and reopened. These cases used different text and are not a controlled performance ranking.
 
-1. 进入“通用任务 · 本机模型操作所选工作资料应用”。
-2. 点击“选择本次通用任务应用”，选择工作资料中的目标 App。也可使用 Qwen 的“选择工作资料应用的方式”→“由本机模型根据指令自动选择”。
-3. 自动模式返回后应显示“本次应用：按指令选择（更改）”。若仍显示一个固定 App，本次就是手动选择目标。
-4. 在“指令输入（点击开始后执行）”写明要做的事、对象和限制，然后按“开始任务”。
-5. 需要中止时按“停止”。若提示上一次通用任务尚未清理，按“清理上一次通用任务”，等待明确结果后再开始。
+Previously saved and verified notes are available under “历史已保存的笔记” → “查看笔记” → “复制标题和正文”. They are historical results, not a fresh result for the current task. When the current task is idle, “打开工作资料中的Notally” also opens the work-profile copy for manual viewing.
 
-“根据任务自动选择已保存的目标与模型”是另一项旧设置，不是上述通用任务目录选择器。其部分 Moto 笔记配置依赖 LFM3，不能在只保留 Qwen 时当作通用自动模式。
+### Calculator
 
-Mini5 的对应选择方式是“按指令开头的应用名称选择（需唯一匹配）”。它按明确名称唯一匹配，不等同 Qwen 的目录模型选择。先确认模型文件完整，再使用其已支持的场景。
+The verified Qwen instruction requested `731×29` using the phone application. The actual workflow cleared the calculator, entered six keys, pressed equals and read `21,199` from fresh accessibility data. The model did not type its own calculated answer. Other expressions and Mini5 Calculator remain separate acceptance targets.
 
-个人资料中已经打开同名 App，不应要求用户关闭它来凑出成功。任务应操作所选工作资料副本；目标或页面归属无法确认时，保留失败提示。
+### Shopping and flights
 
-## 3. 常见任务
+For shopping, specify the query and whether product details are required. Search cards and a detail page need separate evidence. A displayed price does not establish the lowest price, stock, purchase suitability or a final checkout price. The current Xiaomi case stopped after three search inputs with `APP_REPORTED_DATA_ERROR`. Cleanup succeeded; the underlying cause remains under read-only diagnosis.
 
-### 备忘录
+For flights, specify route, full date, passengers, cabin and trip type. Selecting a date or submitting the query is an intermediate step. Completion requires actual visible flight cards, times and fares; calendar helper prices are not flight fares.
 
-写清目标 App、标题和完整正文，并要求“保存后返回列表，再打开该备忘录确认标题和正文”。582 保留 579 与已审 580 的自然语法，包括已配对的“新建并保存”“该备忘录”“确认”同义表达；支持的完整未加引号结构包括“新建并保存一条备忘录，标题为……，正文为……。保存后返回列表，再打开该备忘录确认标题和正文”。
+Login, verification codes, agreements and registration are user account decisions. A personal-profile login does not log in the work-profile copy. When the recognised authentication page appears, the task stops with that reason; it does not accept agreements or register automatically. A historical588 date-and-query success followed by authentication does not count as a589 flight pass.
 
-**完成标准：** 保存后离开编辑页，从列表重新打开，再逐字核对标题和正文。输入框有文字、模型说“已保存”或清理成功，都不能替代这个结果。
+Neither workflow grants permission to add to a cart, submit an order, pay, send a message or register an account.
 
-历史 558 的笔记场景中，Qwen、Mini5 各有一次完整通过记录。579 明确命名的自然指令已由同一任务 29 份独立原件完成保存、列表、重开核对；旧 collector 失败记录未改，也没有重跑笔记。无 App 名 579 请求确实由模型选中 NotallyX，但在业务动作前遇到历史保护拒绝，不能合并算成功。582 的明确命名笔记和未指定 App 名笔记均已有独立完整 PASS。两项结果分别按真实 582 安装身份、原业务与回读原件验收；标题里出现旧版本数字不改变实际 APK 版本。两项 Qwen 笔记的完整业务、内层清理与自身外层释放已验证。582 另有一项 Mini5 命名笔记完整通过，1 次模型决策、5 个逻辑工具动作；其标题不同，不能当成与 Qwen 完全相同的 prompt。
+## Read-only home and Contacts
 
-### 计算器
+First select the HOME or Contacts target with the separate “选择其他工作资料应用” selector. Check this selection independently of the general-task “本次应用” selector.
 
-例如：
+“查看所选应用后台首页” captures an owned initial screen and accessibility information **without model inference or page input**. A welcome, privacy or login page can be an accurately captured initial view. Capture success is not semantic HOME verification or full application coverage.
 
-> 请计算731×29，使用手机应用完成运算并读取屏幕上的结果。
+Contacts has a separate “用本机模型只读通讯录” entry. Use the selected app's current name and authorised visible content. General Start, Dialer launch and an older model-free capture are not substitutes for this workflow.
 
-完成时要从计算器 App 读到 21,199，不能以模型心算代替。582 已实际完成这个自动选 App 的例子：1 次路由模型请求、1 次业务请求、8 个接受的工具动作，从页面独立读到 21,199，清理及自身外层释放通过。558 的同类结果和 557 的 SingleAX 只读记录保留各自历史范围。582 在 Mini5 自动选择路径使用同一句指令时，路由在推理前拒绝，0 次推理；不属于模型计算错误，也不记业务通过。Mini5 的应用名称唯一匹配条件保持原样。
+Do not blindly launch media, camera, microphone or measurement apps. A safe static entry must be identified before a read-only check.
 
-### 航班查询
+## Stop and resolve an unfinished task
 
-完整请求示例：
+Use the current task's Stop control. If it retains an unknown cleanup state or model slot, use the existing finite recovery control for that domain and wait for its result:
 
-> 在携程查询2027年1月20日北京到上海的单程机票，1名成人，经济舱，查看真实航班、起降时间和票价。不提交订单，不支付。
+| Domain | Existing control |
+| --- | --- |
+| General task | 清理上一次通用任务 |
+| Model-free background home | 清理所选应用后台空间 |
+| Contacts model task | 清理通讯录模型任务 |
 
-完成标准包括正确路线、日期、人数、舱位和真实可见航班卡。进入日历、读到年份、点过查询或看到登录页，都不是航班结果通过。
+The business goal, original model exit, inner app resource cleanup and test-control outer release are separate facts. Recovery does not rewrite an earlier business failure. Do not delete a journal or claim, extend a lease, kill an old numeric PID, replay an old action or take over another session.
 
-582 的四次创建均在前置检查阶段拒绝，尚未实际开始本版航班业务；不是查询已执行后失败。历史任务分别遇到日期复读和原生登录页面。正常游客入口仍待实测，不能由单次登录页判断所有携程查询都强制登录。若当前正常路径明确要求账号或验证码，由用户在工作资料副本处理；不要绕过认证。到期的确认或任务不会自动延长、补点或重放。
+## Independence and physical-screen limits
 
-### 商品搜索和详情
+The APK, local model and broker execute on the phone. HOST software supplies deployment, controlled test orchestration and evidence export; it does not choose each model/tool step. This source-level separation is **not an unplugged-execution test**.
 
-完整请求示例：
+The physical display guard checks identity and ownership rather than freezing the foreground app or scrolling pixels. An incoherent observation can refuse the current action. Concurrent human use, USB disconnection, HOST exit, lock-screen operation, reboot continuation, frame pacing, thermal behaviour and independent GPU/NPU PMU measurements remain unverified. Zero injected physical-screen input does not mean zero resource contention.
 
-> 在小米商城搜索小米手环，查看真实商品名称、价格和商品详情。不加入购物车，不提交订单，不支付。
-
-搜索卡的名称和价格与详情页证据分开判断。应打开模型从当前结果中选择的真实商品，再核对详情标题、商品身份、价格和说明。不能只因为标题含查询词，就宣称商品一定符合用途。
-
-558 曾在三个搜索动作后耗尽读取额度；579 也接受了三个搜索输入，但后续仍处于加载状态。582 已实际尝试商品业务，末页显示“数据错误，请检查网络是否正常”，目标没有完成；自身外层释放通过。该页面提示不能定位底层网络原因，完整商品详情仍未通过。585 对这一明确错误增加任务主卡说明，仍保留原失败状态与完整详情；提示改善不代表网络或商品业务已修复。有限阶段采样与加载状态修复的 HOST 配对不替代这次手机结果。此请求不授权购物车、订单或付款。
-
-## 4. 只读页面与通讯录
-
-普通模型只读请求可写：“在所选 App 里读取当前页面一段已经显示的文字。”582 也兼容该完整语法前的单个“请”。App 名称应与当前选择一致，不添加拨号、发送、播放或采集动作。一次可见字段读取不等于整页理解或完整业务通过。
-
-“查看所选应用后台首页”是**无模型**查看入口。首次欢迎页、权限说明页或登录页也可能被读到，它们不能计作正常业务完成。582 的 DeviceShield 首次只读首页尝试因 EXPLICIT_OBSERVATION_WINDOW_CHANGED 停止，内层与自身外层释放已核；没有取得首页 PASS，其余首页矩阵仍待验。585 对已归属的同一任务增加有限被动重采，原任务时限、完整页面和归属验证都保留，不重放启动或输入；实际页面是否收敛仍待手机原件。
-
-通讯录使用独立入口：
-
-1. 点击“选择其他工作资料应用”，选工作资料中的通讯录。
-2. 按当前显示的 App 名称填写只读指令，例如名称为“通讯录”时：“在通讯录里读取当前页面一段已经显示的文字。”
-3. 点击“用本机模型只读通讯录”。中止用“停止”；资源未确认退出时用“清理通讯录模型任务”。
-
-通用任务会提前拒绝不适用的通讯录路由并指向专用入口。旧无模型首页成功不能代替通讯录模型通过。579 的首次专用模型域实际遇到侧根与未启动模型清理回执问题；582 已配对两根归属、窗口、历史及清理协议，并采用更严格的未启动模型回执合同；手机端到端仍待原件。该旧失败任务的独立资源维护和 App marker 退休已经完成，未改写业务失败。582 保留三个专用控件和现有 Explicit 控件在预算设置前的排布，事件与权限逻辑不变。
-
-媒体、相机、录音及测量类 App 只有在确认入口不会自动播放或采集后才进入只读测试。覆盖清单不意味着可以逐个盲启动。
-
-## 5. 遇到失败时
-
-先看任务的明确原因。账号登录、首次设置、目标归属、模型缺件、操作确认、时限和业务条件分别判断。操作需要确认时，只在当前有效页面上判断本次具体动作；不要用“全部自动确认”替代授权。
-
-普通后台首页空间的恢复入口是“清理所选应用后台空间”；通用任务用“清理上一次通用任务”；通讯录模型用“清理通讯录模型任务”。等待各自明确收尾结果。582 所保留的原任务退休后清理只在原 Run 已停止、回调已退出且原归属证明完整时准入；不能据此恢复业务或处理未知任务，实际手机行为仍待验。清理完成只表示资源收拢，不会把先前业务失败改成成功。
-
-完整 App 范围与未完成项在 [APP-COVERAGE.md](APP-COVERAGE.md)。已有 53 个业务 App 和 8 个辅助包的范围映射；没有“全部 App 已通过”的结论。
-
-## 6. 日常使用边界
-
-日常任务由手机 APK、本地模型、固定运行库、root 与无障碍权限完成。当前 Qwen 使用文本和可访问性内容，没有准入视觉 projector。Canvas、安全窗口、密码字段或不暴露可访问性节点的内容可能无法读取；已接入 Sico-GUI/GUI-Owl profile 不等于本机完整视觉业务通过。
-
-已有测试在拥有归属的虚拟显示内进行，物理主屏和外屏输入为零。任意主屏并发操作、帧率影响、物理拔线、杀进程后续跑及重启后续跑均未作为已通过项目。无需为了继续正常测试把这些未测项变成动主屏的前置门。
-
-## 7. 维护者：入口、证据与清理
-
-MainActivity 提供用户可见入口。受控测试可在独立外层显示复用普通页面，并预填任务参数；开始仍经真实按钮触发手机 App、本地模型与工具执行。预填参数不能替代当前资料、UID、组件、窗口、display 和权限验证。
-
-普通个人资料任务与工作资料目标分别核验。生产框架区分物理设备身份和可变画面，不要求每次主屏焦点或页面都不变。后台窗口、当前观察、原时限和归属条件仍须满足。
-
-Contacts 独立模型域同时绑定所选通讯录与实际承载窗口的两个 UID、原指令、runtime generation、完整 AX、独立复读和模型/业务两条清理链。模型前拒绝、业务失败、模型退出、业务清理及外层释放分别记录。未知阶段不能用新建 noWorker、删 marker 或重放旧动作改成成功。
-
-HOST 控制器的发布时 Q 输入与运行时实际递归依赖不同；清理旧目录前须保留当前运行入口会读取的 helper、verifier、模板和 SDK。本次按精确清单删除了 7 个旧未对齐 APK 与两棵 loose classes 内共 4,883 个文件，当前依赖保全；这是 HOST 清理，手机 Mini47 文件退役与实机租约资格仍待完成。手机日常任务本身不依赖历史 HOST 实验链。
-
-公开材料仅含源码、构建清单、去标识摘要及原件散列。联系人、短信、手机 AX 原文、截图、设备身份、私有归档、cleanup key 和签名凭据不公开。历史缺件和失败保持原事实。
-
-## 8. 584 独立模型比较
-
-584 在有效的 BackgroundControlActivity 控制页诊断区增加“本地工具模型比较 · 正序”“本地工具模型比较 · 反序”“停止本次模型比较”和“核对并收尾原模型比较”。普通物理 MainActivity 不显示这组诊断按钮；日常自然语言任务仍使用前述通用入口，比较面板不能代替任务完成验收。
-
-批次仅记录模型对固定数据的输出，不把答案执行到任何 App。异常时保留原 pending 和结果，按专用恢复核验实际 worker 退出，不能手删文件解除阻断。32 请求的输入、冷暖和评分边界见 [BENCHMARK584.md](BENCHMARK584.md)；目前没有匹配比较结论。手机只保留最终默认模型前，Mini5 唯一权重仍需保留用于这批比较，结束后再由原普通 UI 恢复已验证的 Qwen 配置。
+Current app requirements and results are in [APP-COVERAGE.md](APP-COVERAGE.md), [VALIDATION.md](VALIDATION.md) and [STATUS.json](STATUS.json). Previous release results are retained through [the588 checkpoint](HISTORICAL588-PHONE-CHECKPOINT.md), existing historical files and Git history; they are not current589 passes.

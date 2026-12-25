@@ -1,12 +1,30 @@
-# 模型研究状态补充：589 两项业务与 588 历史测量
+# 本地模型研究：589 当前结果与历史依据
 
-当前私有安装版为 589，Qwen / NPU / 8192 / 4 保留；589 的 Qwen Notes 与 Calculator 已有 2 个完整业务 PASS / 2 个 App，均正常结束并核对模型退出、资源及自身外层释放。它们不证明所有关闭路径或强制取消分支，32 请求匹配比较仍未完成。[本版 Notes](PHONE-BUSINESS589-NOTES.json) · [本版 Calculator](PHONE-BUSINESS589-CALCULATOR.json)。589 Notes 的单次请求为 191 / 29 tokens，短 decode 约 16.36796 tokens/s；本例不是匹配 benchmark 或性能排名。以下两条 Notes 短请求与 Calculator 业务记录属于已结束的 **588** 实测，与本版结果分开。
+当前安装版为589，默认基线为Qwen / NPU / 8192 / 4，Mini5为可选模型。**本版完整业务为3个案例 /2个App**：Qwen Notes、Qwen Calculator、Mini5 Notes。业务目标、原模型退出、目标资源清理和自身外层释放各自核对，不由模型声明完成替代。[Qwen Notes](PHONE-BUSINESS589-NOTES.json) · [Calculator](PHONE-BUSINESS589-CALCULATOR.json) · [Mini5 Notes](PHONE-BUSINESS589-MINI5-NOTES.json)
 
-588 的 Qwen Notes 与 Mini5 Notes 均完成保存、列表、重开核对和完整清理。Qwen 请求为 188 / 26 tokens、TTFT 335.833 ms、decode 16.2525 tokens/s；Mini5 为 205 / 27 tokens、TTFT 3,111 ms、decode 1,854.654 ms，即约 14.5580 tokens/s。Mini5 的准备阶段另为 12,291 ms，不能省略后把 decode 或单请求时间当成业务端到端耗时。标题和 token 序列、准备与 warm 条件不同，两条短样本不构成优劣排名。[测量与计时边界](MODEL-NOTES588-MEASUREMENTS.json)
+## 589短样本应如何比较
 
-Qwen 原回执报告 NPU 请求、HTP0 与无自动 CPU fallback；Mini5 的 ready、runtime map 和原回执互相匹配，包含 Hexagon 与 RPC 库，也映射 CPU 库。没有独立 PMU 或算子利用率测量，不宣称全部算子只在 NPU 执行。Mini5 最小系统 MemAvailable 3,126,857,728 B 不是模型或 DSP 峰值。GPU 对照、功耗、温度、FPS、USB/HOST 断开、人工主屏并行和锁屏运行仍未实测。
+| 原Notes请求 | Qwen | Mini5 |
+| --- | --- | --- |
+| prompt / generated tokens | 191 /29 | 209 /29 |
+| native TTFT | 本次摘要未补值，不用588数值替代 | 3000 ms |
+| native decode | 约16.36796 tokens/s | 1811.272 ms，约16.01085 tokens/s |
+| App模型准备 | 不从历史样本推定 | 12400.306610 ms |
+| App请求提交至接受 | 不从历史样本推定 | 4923.552811 ms |
 
-[588 历史实测补充](HISTORICAL588-PHONE-CHECKPOINT.md) · [当前安装](INSTALLATION589-FACTS.json) · [当前状态](STATUS.json)
+Mini5从准备开始至请求接受为17777.105827 ms，含453.246406 ms段间间隔；准备与请求两个活动段之和17323.859421 ms。它们不是完整笔记工具业务的端到端时长。两项任务文本、token长度、tokenizer和准备条件不同，不能从单次decode或表内空缺做优劣排名。
+
+Qwen原回执报告HTP0和无自动CPU fallback。Mini5的ready含两个HTP sessions、目标arch79，runtime/manifest与原native回执相符；映射中同时有Hexagon、CPU和RPC库。没有独立PMU或逐算子利用率证明，不宣称全部计算只在NPU。
+
+Mini5有56个原native采样，最小系统MemAvailable为2608390144 B，最大采样worker PSS为275403776 B。它们分别是系统余量和worker采样值，不是完整DSP、模型或整机峰值。GPU对照、功耗、温度、FPS、人工主屏并行、锁屏、USB/HOST断开仍未完成实测。
+
+## 独立基准的当前证据层级
+
+一批589 Qwen forward原App记录的8请求与4次正常模型关闭，已通过64份固定原件的实际文件别名/held-FD核验，沿原consumer/scorer评分：**格式8/8、精确参数6/8**。Notes、Product与只读类各自冷/热两次通过；航班冷/热两次城市和日期正确，但trip_type为“单程”、cabin为“经济舱”，不满足`one_way`/`economy`精确枚举合同。输出未派发给业务App，不据此改写真实商品数据错误或携程认证结果。
+
+旧HOST observe来源路径拒绝、原STATE和过期scope保持；补采和评分未发新推理。这里只是一个模型、一个forward批次、四类原输入，完整32请求ABBA和跨模型排名尚未完成。HTP0来自软件回执，不是独立PMU证据。模型选择仍保Qwen默认、Mini5选项。原评分与完整验证口径见[VALIDATION.md](VALIDATION.md)。
+
+588的两条Notes短测量属于历史，与589结果分开：[MODEL-NOTES588-MEASUREMENTS.json](MODEL-NOTES588-MEASUREMENTS.json)、[588实测补充](HISTORICAL588-PHONE-CHECKPOINT.md)。下文保留各原发布时点的研究和测量，不用旧“当前”叙述替代本节。[当前手机结果](PHONE-RESULTS.md) · [当前状态](STATUS.json)
 
 ## 以下完整保留此前发布时点的原文
 
