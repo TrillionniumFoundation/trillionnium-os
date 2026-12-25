@@ -57,12 +57,17 @@ final class ExplicitAgentSession {
         ExplicitAgentSession session=((LocalProbeApplication)app).explicitAgentWithoutInitialize();
         return hasPending(app)||session!=null&&session.running();
     }
+    /** The UI and Start share this original profile gate; this grants no task authority. */
+    static boolean supportsConfiguration(LocalRuntimeConfig config){
+        return ModelProfile.QWEN35_4B.id.equals(config.profile.id)&&!config.profile.visual()
+                &&!config.profile.mobi047()&&!config.visualObservationOnly;
+    }
     void start(ExplicitProfilePreferences.Selection selected,String owner){
         app.requireExplicitAgentIdle(false);
         ExplicitReadTaskIntent intent=ExplicitReadTaskIntent.parse(owner);TaskAuthorization authorization=TaskAuthorization.parse(owner);
         if(selected==null||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确选择工作资料应用和当前任务。");
         LocalRuntimeConfig config=app.modelEngine().configuration();
-        if(!ModelProfile.QWEN35_4B.id.equals(config.profile.id)||config.profile.visual()||config.profile.mobi047()||config.visualObservationOnly)
+        if(!supportsConfiguration(config))
             throw new IllegalStateException("此只读任务入口目前使用已配置的 Qwen3.5-4B 文本模型；请先在模型设置中选择它。");
         Run run=new Run(this,selected,intent,authorization);begin(run);state("正在核验所选应用，准备本机模型任务……");
         startWorker(run,"hepta-explicit-agent");

@@ -1,39 +1,10 @@
 {
   "schema": "hepta.root.public-release-status.v3",
-  "version_code": 609,
-  "version_name": "0.609.0-local-bg-litert",
-  "status_kind": "verified609_source_and_business_snapshot",
-  "installed_identity_independently_verified": true,
-  "installed_apk": {
-    "bytes": 80482551,
-    "sha256": "ed5bb995005df94e21f1e206268437e5e75baddacf8bb825764adc4da0dcb797"
-  },
-  "original_identity_read": {
-    "job_id": "1a2ad3dfac9-d253-266dd",
-    "actual_exit_code": 0,
-    "readonly_queries": 12,
-    "two_samples_equal": true,
-    "phone_main_inputs": 0,
-    "phone_cover_inputs": 0,
-    "current_idle_inferred": false
-  },
-  "last_observed_runtime": {
-    "model_profile": "lfm3-1.7b-qad-q4_0",
-    "compute": "npu",
-    "context_tokens": 8192,
-    "threads": 4,
-    "observation_scope": "released609 LFM3 task; current settings require a fresh read"
-  },
-  "current609_business": {
-    "automatic_app_selection": "qwen_notes_passed_current_catalogue_local_model",
-    "calculator": "root_preflight_blocked_before_start; historical592_success_not_current609",
-    "notes": "qwen_save_leave_reopen_exact_content_and_three_independent_closes_passed",
-    "notes_lfm3_multiline": "business_and_three_independent_closes_passed; explicit_target_catalogue_match; closure_readback_on611_without_business_reexecution",
-    "files": "pending_current609_fresh_business",
-    "product": "query_accepted_then_app_reported_data_error; network_post_terminal_diagnostics_complete; root_cause_open",
-    "native_flight": "current609_result_pending; prior592_query_login_return_without_results",
-    "vl": "source_contract_and_assets_known; current_image_and_business_pending"
-  },
+  "version_code": 616,
+  "version_name": "0.616.0-local-bg-litert",
+  "status_kind": "qualified_signed616_normal_upgrade_from_observed615_pending",
+  "installed_identity_independently_verified": false,
+  "installed_apk": null,
   "original609_qualification": {
     "notes_cases": [
       35,
@@ -88,63 +59,18 @@
     "unknown_external_staging_items": 6
   },
   "remaining": [
-    "current609 Calculator and Files business results",
+    "616 installation and same-version Notes/Calculator/Files with independent close evidence",
     "product App data error root cause and actual detail result",
     "native Ctrip authenticated or guest current flight results",
     "current-image visual inference and App task",
-    "CPU versus HTP batched-prefill numerical correctness",
+    "CPU versus HTP batched-prefill numerical correctness; five real cases remain unexecuted",
+    "GPU thermal stability and sustained workload tests",
+    "MoE on-device validation",
     "USB unplug, process loss and reboot recovery actual tests",
     "thermal, memory pressure and main-display resource contention",
     "remaining App-by-App business coverage"
   ],
-  "current609_settings_attempts": [
-    {
-      "job_id": "1a2ad4ff7b3-d253-26848",
-      "actual_exit_code": 2,
-      "passed": false,
-      "start_dispatched": false,
-      "own_display_created": false,
-      "phone_main_inputs": 0,
-      "phone_cover_inputs": 0,
-      "business_app_inputs": 0,
-      "reason": "preexisting_recovery_controller"
-    },
-    {
-      "job_id": "1a2ad5106f7-d253-26874",
-      "actual_exit_code": 2,
-      "passed": false,
-      "start_dispatched": false,
-      "own_display_created": false,
-      "phone_main_inputs": 0,
-      "phone_cover_inputs": 0,
-      "business_app_inputs": 0,
-      "reason": "preexisting_recovery_controller"
-    }
-  ],
-  "publication_status_at_capture": "public609_source_committed_and_remote_readback_verified",
-  "current609_product_observation": {
-    "task_id": "962829306b814bbabba0c276854d91f9",
-    "session_name": "product609_network50d_r1",
-    "goal_passed": false,
-    "error_code": "APP_REPORTED_DATA_ERROR",
-    "owned_scope_released": true,
-    "root_owned_test": false,
-    "diagnosis_complete": false,
-    "submit_to_error_seconds": 13.197,
-    "query_deadline_seconds": 30,
-    "accepted_tools": 3,
-    "query_replayed": false,
-    "post_terminal_network_read_commands": 29,
-    "network_write_commands": 0,
-    "internet_permission": true,
-    "access_network_state_permission": true,
-    "default_network_validated": true,
-    "background_appops": "allow",
-    "restrict_background": false,
-    "user10_package_stopped": false,
-    "query_time_network_or_auth_root_cause": "unknown",
-    "evidence_sha256": "7f8c64ce2043b9644fbff7f123096096fb451a781504af2fd6c1e8723a3dc4bf"
-  },
+  "publication_status_at_capture": "source616_and_five_documents_prepared; no_git_publication_by_this_document_step",
   "notes609_qwen": {
     "verified": true,
     "local_model": "qwen3.5-4b-q4_0",
@@ -227,44 +153,6 @@
     "foreign_scope_released_by_root": false,
     "physical_inputs": 0
   },
-  "source_publication": {
-    "commit": "33c82f02a10073debdcbecb363b0a473ae7b3158",
-    "branch": "codex/hepta525-mobile-capsule",
-    "files": 70,
-    "remote_readback_verified": true,
-    "force": false,
-    "pr": 217,
-    "pr_state": "draft"
-  },
-  "npu_prefill_diagnostic_candidate": {
-    "host_build_passed": true,
-    "installed": false,
-    "model_executions": 0,
-    "actual_numeric_comparison": false,
-    "fixed_context": 8192,
-    "fixed_threads": 4,
-    "cases": [
-      "cpu",
-      "htp16",
-      "htp31",
-      "htp32",
-      "htp-default"
-    ],
-    "full_vocabulary_float32": true,
-    "actual_context_params_required": true,
-    "production_default_unchanged": true,
-    "build_result_sha256": "8744f25ca92fbf865c97a58dc9654ca41519ba6a26acf879687824fac7753c83",
-    "comparator_host_fixtures": {
-      "passed": 10,
-      "total": 10,
-      "fixture_vocab_size": 8,
-      "synthetic_only": true,
-      "production_cli_vocab_size": 248320,
-      "actual_model_executions": 0,
-      "result_sha256": "5ae558c8fd2393ec5495f2db9417f220fec6a1d9768d60c160b2f4a3d2b2d3f6",
-      "source_sha256": "aaba97bb87de57c41190ebbf554bfb6a996e50ea74c73667e2ed01c3a6a7af9a"
-    }
-  },
   "installed_identity_is_historical_snapshot": true,
   "recommended_general_baseline": "qwen3.5-4b-q4_0/npu/8192/4",
   "lightweight_text_candidate": "lfm3-1.7b-qad-q4_0/npu/8192/4",
@@ -319,8 +207,6 @@
     "routing": "deterministic_explicit_target",
     "routing_model_requests": 0,
     "target_user": 10,
-    "outer_display_id": 583,
-    "inner_display_id": 584,
     "app_close_independent": true,
     "native_close_independent": true,
     "generation_close_independent": true,
@@ -348,7 +234,126 @@
       "generation": "6464b31639825e9dafd228e93e15297e4679a6e5589208b49ee598c8ff1c6fe2"
     }
   },
-  "npu611_prefill_diagnostic_candidate": {
+  "installed": false,
+  "current_phone_identity_claimed": true,
+  "historical609_installation": {
+    "installed_identity_independently_verified": true,
+    "installed_apk": {
+      "bytes": 80482551,
+      "sha256": "ed5bb995005df94e21f1e206268437e5e75baddacf8bb825764adc4da0dcb797"
+    },
+    "is_current616_installation": false
+  },
+  "historical609_identity_read": {
+    "job_id": "1a2ad3dfac9-d253-266dd",
+    "actual_exit_code": 0,
+    "readonly_queries": 12,
+    "two_samples_equal": true,
+    "phone_main_inputs": 0,
+    "phone_cover_inputs": 0,
+    "current_idle_inferred": false
+  },
+  "historical609_runtime_observation": {
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "observation_scope": "released609 LFM3 task; current settings require a fresh read"
+  },
+  "historical609_business": {
+    "automatic_app_selection": "qwen_notes_passed_current_catalogue_local_model",
+    "calculator": "root_preflight_blocked_before_start; historical592_success_not_current609",
+    "notes": "qwen_save_leave_reopen_exact_content_and_three_independent_closes_passed",
+    "notes_lfm3_multiline": "business_and_three_independent_closes_passed; explicit_target_catalogue_match; closure_readback_on611_without_business_reexecution",
+    "files": "pending_current609_fresh_business",
+    "product": "query_accepted_then_app_reported_data_error; network_post_terminal_diagnostics_complete; root_cause_open",
+    "native_flight": "current609_result_pending; prior592_query_login_return_without_results",
+    "vl": "source_contract_and_assets_known; current_image_and_business_pending"
+  },
+  "historical609_settings_attempts": [
+    {
+      "job_id": "1a2ad4ff7b3-d253-26848",
+      "actual_exit_code": 2,
+      "passed": false,
+      "start_dispatched": false,
+      "own_display_created": false,
+      "phone_main_inputs": 0,
+      "phone_cover_inputs": 0,
+      "business_app_inputs": 0,
+      "reason": "preexisting_recovery_controller"
+    },
+    {
+      "job_id": "1a2ad5106f7-d253-26874",
+      "actual_exit_code": 2,
+      "passed": false,
+      "start_dispatched": false,
+      "own_display_created": false,
+      "phone_main_inputs": 0,
+      "phone_cover_inputs": 0,
+      "business_app_inputs": 0,
+      "reason": "preexisting_recovery_controller"
+    }
+  ],
+  "historical609_product_observation": {
+    "goal_passed": false,
+    "error_code": "APP_REPORTED_DATA_ERROR",
+    "owned_scope_released": true,
+    "root_owned_test": false,
+    "diagnosis_complete": false,
+    "submit_to_error_seconds": 13.197,
+    "query_deadline_seconds": 30,
+    "accepted_tools": 3,
+    "query_replayed": false,
+    "post_terminal_network_read_commands": 29,
+    "network_write_commands": 0,
+    "internet_permission": true,
+    "access_network_state_permission": true,
+    "default_network_validated": true,
+    "background_appops": "allow",
+    "restrict_background": false,
+    "user10_package_stopped": false,
+    "query_time_network_or_auth_root_cause": "unknown",
+    "evidence_sha256": "7f8c64ce2043b9644fbff7f123096096fb451a781504af2fd6c1e8723a3dc4bf"
+  },
+  "historical609_source_publication": {
+    "commit": "33c82f02a10073debdcbecb363b0a473ae7b3158",
+    "branch": "codex/hepta525-mobile-capsule",
+    "files": 70,
+    "remote_readback_verified": true,
+    "force": false,
+    "pr": 217,
+    "pr_state": "draft"
+  },
+  "historical_npu609_prefill_diagnostic_candidate": {
+    "host_build_passed": true,
+    "installed": false,
+    "model_executions": 0,
+    "actual_numeric_comparison": false,
+    "fixed_context": 8192,
+    "fixed_threads": 4,
+    "cases": [
+      "cpu",
+      "htp16",
+      "htp31",
+      "htp32",
+      "htp-default"
+    ],
+    "full_vocabulary_float32": true,
+    "actual_context_params_required": true,
+    "production_default_unchanged": true,
+    "build_result_sha256": "8744f25ca92fbf865c97a58dc9654ca41519ba6a26acf879687824fac7753c83",
+    "comparator_host_fixtures": {
+      "passed": 10,
+      "total": 10,
+      "fixture_vocab_size": 8,
+      "synthetic_only": true,
+      "production_cli_vocab_size": 248320,
+      "actual_model_executions": 0,
+      "result_sha256": "5ae558c8fd2393ec5495f2db9417f220fec6a1d9768d60c160b2f4a3d2b2d3f6",
+      "source_sha256": "aaba97bb87de57c41190ebbf554bfb6a996e50ea74c73667e2ed01c3a6a7af9a"
+    }
+  },
+  "historical_npu611_prefill_diagnostic_candidate": {
     "source_parent_version": 611,
     "isolated_from_source609_snapshot": true,
     "host_build_passed": true,
@@ -371,5 +376,174 @@
       "sha256": "13627cddd13fe6b85e18797033b5c619bfd63edb9d726ef1f7b91379a1eb309a"
     },
     "signing_result_sha256": "dd705b8267210b1255ff0cf766a6847d7db479a74a7e0857e5cbb6fa8b554e05"
+  },
+  "historical_results_not_counted_as616": true,
+  "signed616": {
+    "passed": true,
+    "signed": true,
+    "version_code": 616,
+    "version_name": "0.616.0-local-bg-litert",
+    "signed_apk": {
+      "bytes": 80490743,
+      "sha256": "a9ad42f01d8a9ce938f4fb48961bdc708c523ff900d01e5b572e861d229b0a87"
+    },
+    "result": {
+      "bytes": 4867,
+      "sha256": "6734eab05c41a219a3394128aeea9e418e94d0a76d3eaa99ba88df8dcc4f16d5"
+    },
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "no_internet_permission": true,
+    "integrated_candidate": true,
+    "diagnostic_only": false,
+    "normal_business_or_numerical_qualification": false
+  },
+  "complete616_host_qualification": {
+    "passed": true,
+    "source_parent_version": 615,
+    "source_manifest_members": 1942,
+    "public_source_texts": 803,
+    "java_sources": 558,
+    "java_release": 8,
+    "compiler_dependencies": 8,
+    "application_classes": 2502,
+    "compiled_app": {
+      "bytes": 7444884,
+      "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+    },
+    "qualification": {
+      "bytes": 10721,
+      "sha256": "656b16b9e12adef2960b3d7309c087d6617d3314573c60daed0e1f2e48b0ba76"
+    },
+    "actual_cases": 331,
+    "actual_counted_checks": 1587,
+    "terminal_cases_without_separate_check_count": 31,
+    "production_overlay": false,
+    "original_failure_preserved": true,
+    "automatic_expectations_changed": 3,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "native_executions": 0,
+    "numerical_forward_cases_executed": 0,
+    "packaging_commands_passed": 8,
+    "unsigned_apk": {
+      "bytes": 80472960,
+      "sha256": "98e4d403ceaaa9ef92f5e6edfbd72236c249df5ff61e0f66eff1e5c77a9fa809"
+    }
+  },
+  "public616_build": {
+    "executed": true,
+    "pending": false,
+    "passed": true,
+    "source_count": 803,
+    "java_sources": 558,
+    "expected_application_classes": 2502,
+    "owner_outputs_bound": true,
+    "expected_native_members": 74,
+    "native_retained": 73,
+    "native_replaced": 1,
+    "native_added": 0,
+    "proprietary_binary_distributed": false,
+    "whole_owner_apk_reproduced": false,
+    "public609_result_reused_as616": false,
+    "source_projection_base_commit": "435a409399b99973686741a117b118dd426119c1",
+    "original_job": "1a2ae0f1a54-d253-27f39",
+    "steps": 8,
+    "all_step_exit_codes_zero": true,
+    "application_classes": 2502,
+    "complete_jar_equal_owner": true,
+    "application_dex_equal": true,
+    "dependency_dex_equal": true,
+    "manifest_and_resources_equal": true,
+    "native_members_equal": 74,
+    "native_lib_member_count": 70,
+    "native_asset_member_count": 4,
+    "compiled_app": {
+      "bytes": 7444884,
+      "sha256": "f4a905875adb564d41f80023785ce446cab35668779a12d5fa0c457b7dc68db5"
+    },
+    "unsigned_apk": {
+      "bytes": 80212779,
+      "sha256": "8254a117a0279fdd6ec882e9324d53d7a5736093c7f360be40d7b8d700fde0a1"
+    },
+    "public_payload_member_count": 101,
+    "owner_payload_member_count": 104,
+    "common_members_equal": 99,
+    "expected_different_common_members": [
+      "assets/hepta-build-identity.json",
+      "assets/local-tool-benchmark/corpus.json"
+    ],
+    "private_qualification_assets_excluded": 3,
+    "private_qualification_assets_included": false,
+    "result_sha256": "98f069fba30fb6fb49d2c0141441d12367c4844bf75587a48d12170f9009f6c7",
+    "build_signed": false,
+    "build_installed": false,
+    "build_phone_operations": 0,
+    "build_model_executions": 0
+  },
+  "runtime_preservation616": {
+    "supported_contract_formats": 6,
+    "policy": "preserve the actual existing validated runtime configuration; do not select a new default",
+    "requested_default_model_change": false,
+    "installed_readback_pending": true,
+    "recommended_complex_tools": {
+      "profile": "qwen3.5-4b-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4
+    },
+    "lightweight_text_backup": {
+      "profile": "lfm3-1.7b-qad-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4
+    }
+  },
+  "current616_business": {
+    "notes": "pending_installation_and_same_version_business",
+    "calculator": "pending_installation_and_same_version_business",
+    "files": "pending_installation_and_same_version_business",
+    "product": "pending; historical609_app_data_error_remains_failure",
+    "native_flight": "pending; login_or_result_page_not_yet_verified",
+    "visual_gui": "pending_current_image_and_same_version_business"
+  },
+  "prefill616": {
+    "host_request_boundary_passed": true,
+    "cases": [
+      "cpu",
+      "htp16",
+      "htp31",
+      "htp32",
+      "htp-default"
+    ],
+    "actual_cases_completed": 0,
+    "actual_numeric_comparison": false,
+    "full_vocabulary_float32": true,
+    "actual_context_params_required": true,
+    "implicit_cpu_fallback_allowed": false,
+    "production_default_changed": false
+  },
+  "historical_evidence_identifiers_omitted": [
+    "product task/session identifiers",
+    "calculator display identifiers"
+  ],
+  "installation_succeeded_by_this_task": false,
+  "installed_identity_scope": "target616",
+  "latest_independent_phone_identity": {
+    "version_code": 615,
+    "version_name": "0.615.0",
+    "apk_sha256": "c491a6001a4c28aa5043ce9fe980ae308c97480925e61183fa9a88c0b72da57d",
+    "verified": true,
+    "readonly_commands": 7,
+    "exit_code": 0,
+    "model_or_business_execution": false
+  },
+  "current_phone_identity_claim_scope": "latest independent615 readback only; target616 not installed",
+  "installation_attempt616": {
+    "passed": false,
+    "installed": false,
+    "expected_predecessor_version": 612,
+    "blocked_before_arm_or_install_write": true,
+    "reason": "expected_installed_apk_path_changed",
+    "latest_readback_version": 615
   }
 }

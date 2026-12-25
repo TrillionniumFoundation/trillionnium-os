@@ -48,8 +48,8 @@ public final class GeneralAppRetiredOwnerRecovery {
         need(ownerRequested&&retired&&cancellationDrained&&visualDrained&&permissionDrained&&modelIdle,
                 "GENERAL_RETIRED_OWNER_WORK_NOT_FINISHED");
         JSONObject files=new JSONObject();
-        for(String name:FILES)files.put(name,pin(originals.read(name,GeneralAppContract.MAX_JOURNAL)));
-        if(permissionPresent)for(String name:PERMISSION)files.put(name,pin(originals.read(name,GeneralAppContract.MAX_JOURNAL)));
+        for(String name:FILES)files.put(name,pin(name,originals.read(name,GeneralAppCompletedRecovery.bound(name))));
+        if(permissionPresent)for(String name:PERMISSION)files.put(name,pin(name,originals.read(name,GeneralAppCompletedRecovery.bound(name))));
         JSONObject v=new JSONObject().put("schema",ORIGIN_SCHEMA).put("task_id",lease.task).put("generation",lease.generation)
                 .put("owner_uid",lease.ownerUid).put("target_sha256",lease.target.sha256).put("scope_sha256",lease.scope.sha256)
                 .put("journal_sha256",lease.journalSha256).put("runtime_generation",runtime).put("model_profile",profile)
@@ -128,14 +128,14 @@ public final class GeneralAppRetiredOwnerRecovery {
     }
     private static byte[] checked(JSONObject refs,String name,GeneralAppCompletedRecovery.Originals originals)throws Exception{
         JSONObject p=refs.getJSONObject(name);GeneralAppContract.keys(p,"bytes","sha256");
-        long n=n(p,"bytes");need(n>0&&n<=GeneralAppContract.MAX_JOURNAL&&ProfileIdentity.hash(s(p,"sha256")),
+        long n=n(p,"bytes");need(n>0&&n<=GeneralAppCompletedRecovery.bound(name)&&ProfileIdentity.hash(s(p,"sha256")),
                 "GENERAL_RETIRED_OWNER_ORIGINAL_PIN");
-        byte[] bytes=originals.read(name,GeneralAppContract.MAX_JOURNAL);
+        byte[] bytes=originals.read(name,GeneralAppCompletedRecovery.bound(name));
         need(bytes!=null&&bytes.length==n&&s(p,"sha256").equals(GeneralAppContract.sha(bytes)),"GENERAL_RETIRED_OWNER_ORIGINAL_CHANGED");
         return bytes;
     }
-    private static JSONObject pin(byte[] bytes)throws Exception{
-        need(bytes!=null&&bytes.length>0&&bytes.length<=GeneralAppContract.MAX_JOURNAL,"GENERAL_RETIRED_OWNER_ORIGINAL_BOUND");
+    private static JSONObject pin(String name,byte[] bytes)throws Exception{
+        need(bytes!=null&&bytes.length>0&&bytes.length<=GeneralAppCompletedRecovery.bound(name),"GENERAL_RETIRED_OWNER_ORIGINAL_BOUND");
         return new JSONObject().put("bytes",bytes.length).put("sha256",GeneralAppContract.sha(bytes));
     }
     public static JSONObject requireRecovery(JSONObject proof,GeneralAppContract.Lease lease,Origin origin,

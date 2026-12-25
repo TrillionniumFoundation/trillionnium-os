@@ -239,10 +239,18 @@ final class GeneralAppSession {
         // Conservative boundary: constructors and every later path are outside
         // the no-business-dispatch rejection domain, even if they throw.
         if(attempt!=null)attempt.handoff();
-        Run run=new Run(this,selected,intent,authorization,automatic,permissionStart);
-        if(permissionStart!=null)permissionStart.bindRun(run,attempt,app);
-        GeneralAppStartMemory.requireSame(runtime,run.runtime);
-        if(attempt==null)begin(run);else beginWithStartEvidence(run,attempt);
+        Run run=null;String preAdmissionStage="RUN_CONSTRUCTION";
+        try{
+            run=new Run(this,selected,intent,authorization,automatic,permissionStart);
+            preAdmissionStage="RUN_BINDING";
+            if(permissionStart!=null)permissionStart.bindRun(run,attempt,app);
+            GeneralAppStartMemory.requireSame(runtime,run.runtime);
+            preAdmissionStage="SESSION_ADMISSION";
+            if(attempt==null)begin(run);else beginWithStartEvidence(run,attempt);
+        }catch(RuntimeException failure){
+            if(attempt!=null)attempt.failAfterHandoffBeforeAdmission(preAdmissionStage,run==null?null:run.task,failure);
+            throw failure;
+        }
         state(run,permissionStart!=null&&permissionStart.runtimeHandoff
                 ?"正在准备本次任务；后台身份交接完成前请保持此控制页可见。"
                 :automatic?"正在读取工作资料应用，解析本次指令的目标……":"正在核验所选应用，准备本机模型任务……");

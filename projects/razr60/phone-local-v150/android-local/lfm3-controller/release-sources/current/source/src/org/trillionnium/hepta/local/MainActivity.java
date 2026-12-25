@@ -524,6 +524,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         acknowledgeMobi048=button("确认048诊断中断");diagnostics.addView(acknowledgeMobi048);
         acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
         if(getClass()==BackgroundControlActivity.class){
+            diagnostics.addView(text("隔离数值诊断：保存 Qwen/NPU 配置不变。每次仅执行一个固定输入，不操作应用；输出尚须 CPU/HTP 比较。",12));
+            for(final LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values()){
+                final Button diagnostic=button("预填充数值诊断 · "+selected.label);diagnostics.addView(diagnostic);
+                diagnostic.setOnClickListener(v->runPrefillDiagnostic(diagnostic,selected));
+            }
             runLocalToolBenchmark=button("本地工具模型比较 · 正序");diagnostics.addView(runLocalToolBenchmark);
             runLocalToolBenchmarkReverse=button("本地工具模型比较 · 反序");diagnostics.addView(runLocalToolBenchmarkReverse);
             localToolBenchmarkState=text(localToolBenchmark.presentation(),12);diagnostics.addView(localToolBenchmarkState);
@@ -913,19 +918,23 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         final LocalModelMenuProjection menu=LocalModelMenuProjection.create(filesPresent,current,advanced);
         final String[] visibleLabels=new String[menu.size()];
         for(int row=0;row<visibleLabels.length;row++)visibleLabels[row]=labels[menu.sourceIndex(row)];
-        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(advanced?"选择本地模型 · 高级":"选择本地模型");
+        final String menuTitle=advanced?"选择本地模型 · 高级":"选择本地模型";
+        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(menuTitle);
         if(menu.size()==0)builder.setMessage("尚无完整导入的模型。可在高级选项中查看候选，并返回主页面导入完整文件。");
         else builder.setSingleChoiceItems(visibleLabels,menu.visibleIndex(selected[0]),(dialog,which)->{
             if(!controlUiCurrent())return;
             try{
                 int choice=menu.sourceIndex(which);
                 requireLocalModelFilesPresent(profiles[choice]);selected[0]=choice;
+                ((AlertDialog)dialog).setTitle(menuTitle);
                 ((AlertDialog)dialog).getButton(android.content.DialogInterface.BUTTON_POSITIVE).setEnabled(true);
             }catch(Exception unavailable){
                 android.widget.ListView choices=((AlertDialog)dialog).getListView();
                 choices.clearChoices();int previous=menu.visibleIndex(selected[0]);
                 if(previous>=0)choices.setItemChecked(previous,true);
-                localModelSettingsState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));
+                String feedback="未更改选择："+HeptaAccessibilityService.message(unavailable);
+                ((AlertDialog)dialog).setTitle(feedback);
+                localModelSettingsState.setText(feedback);
             }
         });
         if(menu.hiddenCount()>0)builder.setNeutralButton(advanced?"仅显示本机模型":"高级：未导入模型（"+menu.hiddenCount()+"）",(dialog,which)->{
@@ -1114,7 +1123,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         try{
             boolean automatic=generalAutomaticMode();
             String budgetId=getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).getString("budget_id",GeneralAppBudget.STANDARD.id);
-            attempt=GeneralAppStartAttempt.fromOwnerButton(this,engine,owner,source,automatic,generalSelection,budgetId,!generalBudgetWriteFailed);
+            attempt=GeneralAppStartAttempt.fromOwnerButton(this,engine,owner,source,automatic,automatic?null:generalSelection,budgetId,!generalBudgetWriteFailed);
             generalStartAttempt=attempt;generalAttemptFeedback=null;attempt.requirePreparing();
             if(!"user_button".equals(source)||!generalUiIdle(false,true)||!startTask.isShown())
                 throw new IllegalStateException("请从当前 Hepta 控制页明确开始通用任务。");
@@ -1302,7 +1311,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         taskInput.setHint(GeneralAppStartPresentation.taskHint(generalMode(),automatic));
         GeneralAppBudget budget=null;try{budget=selectedGeneralBudget();}catch(IllegalArgumentException invalid){}
         if(generalStartAttempt!=null&&(!generalStartAttempt.current(this,engine.runtimeGeneration(),taskInput.getText().toString(),
-                automatic,GeneralAppStartAttempt.selectionKey(generalSelection),budget==null?null:budget.id)
+                automatic,GeneralAppStartAttempt.selectionKey(automatic?null:generalSelection),budget==null?null:budget.id)
                 ||generalApp.running()&&generalStartAttempt.rejectedOrUnavailable())){
             if(generalAttemptFeedback!=null&&generalAttemptFeedback.equals(generalFeedback))generalFeedback=null;
             generalStartAttempt=null;generalAttemptFeedback=null;
@@ -1410,6 +1419,25 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
         finally{generalConfirmationDialog=null;shownGeneralConfirmation=null;}
         refresh(false);
+    }
+
+    private void runPrefillDiagnostic(Button button,LocalModelEngine.PrefillCase selected){
+        if(getClass()!=BackgroundControlActivity.class||!controlUiCurrent()||!hasWindowFocus()
+                ||isFinishing()||isDestroyed()||!button.isShown()||!button.isEnabled())return;
+        if(engine.isBusy()||tasks.isRunning()||tasks.isBlocked()){
+            probeOutput.setText("已有任务正在运行或退出待确认，请先停止并等待。");return;
+        }
+        try{
+            ((BackgroundControlActivity)this).startAttemptEntry();
+            probeOutput.setText("正在执行 "+selected.label+" 固定输入诊断；不会修改保存配置。");
+            engine.start(LocalModelEngine.Request.prefill(selected),result->runOnUiThread(()->{
+                renderProbe(result);
+                probeOutput.append("\n诊断采集绑定："+result.receipt.optBoolean("prefill_evidence_binding_valid",false)
+                        +"；进程退出："+result.processExitObserved+"；数值一致性尚未比较。");
+                refresh();
+            }));
+            refresh();
+        }catch(Exception refused){probeOutput.setText("诊断未启动："+refused);refresh();}
     }
 
     private void runProbe(boolean image,int maxTokens){
@@ -2268,9 +2296,18 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型");
         LocalProbeApplication modelApp=(LocalProbeApplication)getApplication();
         if(explicitAgent!=null){
-            runExplicitAgent.setEnabled(explicitAgentUiIdle(false,false)&&explicitSelection!=null);
+            boolean explicitModelSupported=readinessConfiguration!=null&&ExplicitAgentSession.supportsConfiguration(readinessConfiguration);
+            runExplicitAgent.setEnabled(explicitAgentUiIdle(false,false)&&explicitSelection!=null&&explicitModelSupported);
             boolean pending=ExplicitAgentSession.hasPending(this);recoverExplicitAgent.setVisibility(pending?View.VISIBLE:View.GONE);
-            recoverExplicitAgent.setEnabled(explicitAgentUiIdle(true,false));explicitAgentState.setText(explicitAgent.message());
+            recoverExplicitAgent.setEnabled(explicitAgentUiIdle(true,false));
+            String explicitState=explicitAgent.message();
+            if(!explicitModelSupported){
+                if(readinessConfiguration==null)explicitState+="\n当前本地模型配置不可用，请先查看上方模型状态。";
+                else if(GeneralAppSession.generalToolsConfiguration(readinessConfiguration))
+                    explicitState+="\n当前模型与此只读入口不兼容。请启用上方“通用任务”，选择应用、输入任务，再点击“开始”；无需切换当前模型。";
+                else explicitState+="\n此只读入口仅支持 Qwen3.5-4B 文本模型。请查看上方模型状态与“通用任务”配置说明。";
+            }
+            explicitAgentState.setText(explicitState);
         }
         if(explicitReadOnly!=null){
             boolean selectedIdle=!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canUseExplicitReadOnly(false);

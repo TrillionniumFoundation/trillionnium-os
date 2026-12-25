@@ -173,6 +173,9 @@ def generate(root, out):
                  '    hepta_timing_begin(HEPTA_TIMED_GENERATE);')
     adapted=migrate_geniex013(adapted)
     adapted=add_lfm3_tools(adapted)
+    # Diagnostic-only CPU reference; the normal invocation retains both original gates.
+    replace_once("(strcmp(o.compute,\"npu\")&&strcmp(o.compute,\"gpu\"))","(strcmp(o.compute,\"npu\")&&strcmp(o.compute,\"gpu\")&&!(hepta_prefill_enabled&&hepta_prefill_cpu&&!strcmp(o.compute,\"cpu\")))")
+    replace_once("    if(!device.device_id||strcmp(device.device_id,expected_device)||device.ngl==0){error=\"requested_accelerator_not_selected\";goto sdk_cleanup;}","    if(hepta_prefill_enabled&&hepta_prefill_cpu){\n        if(device.device_id!=NULL||device.ngl!=0){error=\"diagnostic_cpu_not_selected\";goto sdk_cleanup;}\n    }else if(!device.device_id||strcmp(device.device_id,expected_device)||device.ngl==0){error=\"requested_accelerator_not_selected\";goto sdk_cleanup;}")
     (out/'worker-appuid.c').write_text(adapted)
     difference=''.join(difflib.unified_diff(source.splitlines(True),adapted.splitlines(True),fromfile='frozen/worker-upstream.c',tofile='generated/worker-appuid.c'))
     (out/'worker-adapter.diff').write_text(difference)

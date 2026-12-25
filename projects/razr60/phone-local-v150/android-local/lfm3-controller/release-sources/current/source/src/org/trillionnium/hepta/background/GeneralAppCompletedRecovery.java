@@ -13,7 +13,7 @@ import org.json.JSONObject;
 public final class GeneralAppCompletedRecovery {
     public static final String ORIGIN_SCHEMA="hepta.general-app-completed-broker-origin.v1";
     public static final String RECOVERY_SCHEMA="hepta.general-app-completed-current-absence.v1";
-    public static final int MAX_ORIGIN=16384,MAX_BROKER=2097152;
+    public static final int MAX_ORIGIN=16384,MAX_BROKER=2097152,MAX_TERMINAL=2097152;
     private static final String[] BASE_FILES={"RESULT.json","RESOURCE-RESULT.json","BROKER-DRAIN.json","broker-output-stream.txt"};
     private static final String[] PERMISSION_FILES={"GENERAL-PERMISSION-START.json","GENERAL-PERMISSION-RESULT.json"};
     private GeneralAppCompletedRecovery(){}
@@ -117,6 +117,8 @@ public final class GeneralAppCompletedRecovery {
     }
     public static int bound(String name)throws Exception{
         if("broker-output-stream.txt".equals(name))return MAX_BROKER;
+        // Terminal evidence is larger than the lease journal; keep the existing held-file ceiling.
+        if("RESULT.json".equals(name)||"RESOURCE-RESULT.json".equals(name))return MAX_TERMINAL;
         need(Arrays.asList(BASE_FILES).contains(name)||Arrays.asList(PERMISSION_FILES).contains(name),"GENERAL_COMPLETED_ORIGINAL_NAME");
         return GeneralAppContract.MAX_JOURNAL;
     }
