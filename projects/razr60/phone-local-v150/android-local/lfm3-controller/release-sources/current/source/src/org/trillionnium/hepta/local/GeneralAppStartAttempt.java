@@ -19,7 +19,7 @@ final class GeneralAppStartAttempt {
     private static final String PROCESS_INSTANCE=UUID.randomUUID().toString();
     interface Clock {long elapsed();long wall();}
     interface Store {void writeNew(String name,byte[] bytes)throws Exception;}
-    enum Phase {PREPARING,HANDOFF_STARTED,ADMITTED,REJECTED,EVIDENCE_UNAVAILABLE}
+    enum Phase {PREPARING,HANDOFF_STARTED,ADMITTED,REJECTED,HANDOFF_FAILED,EVIDENCE_UNAVAILABLE}
     final String id,instructionSha256,requestSha256;
     private final String request,selectionKey,budgetId;
     private final Object controller,runtime;
@@ -38,13 +38,13 @@ final class GeneralAppStartAttempt {
             throw new IllegalArgumentException("original Start identity and recorder required");
         this.id=id;instructionSha256=owner==null?null:sha(owner.getBytes(StandardCharsets.UTF_8));
         this.controller=controller;this.runtime=runtime;this.automatic=automatic;
-        this.selectionKey=selectionKey;this.budgetId=budgetId;this.clock=clock;this.store=store;
+        this.selectionKey=selectionKey(automatic,selectionKey);this.budgetId=budgetId;this.clock=clock;this.store=store;
         ownerThread=Thread.currentThread();startedElapsed=clock.elapsed();
         if(startedElapsed<0)throw new IllegalArgumentException("Start monotonic clock unavailable");
         request=new JSONObject().put("schema",SCHEMA).put("attempt_id",id)
                 .put("instruction_present",owner!=null).put("instruction_sha256",nullable(instructionSha256))
                 .put("started_elapsed_ms",startedElapsed).put("started_wall_ms",clock.wall())
-                .put("binding",new JSONObject(binding.toString())).put("business_task_created",false)
+                .put("binding",new JSONObject(binding.toString()).put("selected_target_sha256",nullable(this.selectionKey))).put("business_task_created",false)
                 .put("input_authority",false).put("cleanup_authority",false).toString();
         byte[] bytes=request.getBytes(StandardCharsets.UTF_8);requestSha256=sha(bytes);
         if(bytes.length>32768)throw new IllegalArgumentException("Start evidence above bound");
@@ -98,6 +98,38 @@ final class GeneralAppStartAttempt {
         stage="SESSION_ADMISSION";phase=Phase.EVIDENCE_UNAVAILABLE;
         try{write("outcome.json",record("ADMITTED",task));phase=Phase.ADMITTED;}
         catch(Exception unavailable){failureMessage=message(unavailable);throw evidenceFailure(unavailable);}}
+    /** A terminal failure of this original handoff, never a pre-Run rejection.
+     * The caller is confined to construction/binding/admission before FGS or worker
+     * dispatch. An unreturned constructor leaves creation/effects unknown. Failed
+     * admission publication and every already-terminal phase remain untouched. */
+    synchronized boolean failAfterHandoffBeforeAdmission(String failureStage,String allocatedTask,Throwable failure){
+        thread();if(phase!=Phase.HANDOFF_STARTED)return false;
+        boolean constructed=allocatedTask!=null;
+        if(failure==null||!("RUN_CONSTRUCTION".equals(failureStage)||"RUN_BINDING".equals(failureStage)
+                ||"SESSION_ADMISSION".equals(failureStage))
+                ||constructed&&!allocatedTask.matches("[0-9a-f]{32}")
+                ||"RUN_CONSTRUCTION".equals(failureStage)==constructed)
+            throw new IllegalArgumentException("exact original pre-admission failure boundary required");
+        phase=Phase.EVIDENCE_UNAVAILABLE;stage=failureStage;failureMessage=message(failure);
+        try{
+            Object laterDispatch=constructed?Boolean.FALSE:JSONObject.NULL;
+            JSONObject result=record("FAILED_AFTER_HANDOFF_BEFORE_ADMISSION",null)
+                    .put("publication_semantics","immutable_terminal_after_original_pre_admission_exception")
+                    .put("reason",failureMessage).put("error_class",failure.getClass().getName())
+                    .put("allocated_task_id",nullable(allocatedTask))
+                    .put("run_construction",constructed?"RETURNED":"NOT_RETURNED_UNKNOWN")
+                    .put("this_attempt_created_run",constructed?Boolean.TRUE:JSONObject.NULL)
+                    .put("this_attempt_published_admission",false)
+                    .put("this_attempt_requested_foreground_service",laterDispatch)
+                    .put("this_attempt_dispatched_worker",laterDispatch)
+                    .put("this_attempt_launched_target_app",laterDispatch)
+                    .put("this_attempt_requested_model",laterDispatch)
+                    .put("pre_run_rejection",false).put("cleanup_established",false);
+            write("outcome.json",result);phase=Phase.HANDOFF_FAILED;return true;
+        }catch(Exception unavailable){
+            failureMessage=failureMessage+"\n交接失败终结记录未能完整保存："+message(unavailable);return false;
+        }
+    }
     private JSONObject record(String outcome,String task){
         long now=clock.elapsed();if(now<startedElapsed)throw new IllegalStateException("Start monotonic clock regressed");
         return new JSONObject().put("schema",SCHEMA+".decision").put("attempt_id",id)
@@ -115,12 +147,13 @@ final class GeneralAppStartAttempt {
     }
     synchronized boolean current(Object controller,Object runtime,String owner,boolean automatic,String selectionKey,String budgetId){
         return this.controller==controller&&this.runtime==runtime&&this.automatic==automatic
-                &&equal(this.selectionKey,selectionKey)&&equal(this.budgetId,budgetId)
+                &&equal(this.selectionKey,selectionKey(automatic,selectionKey))&&equal(this.budgetId,budgetId)
                 &&equal(instructionSha256,owner==null?null:sha(owner.getBytes(StandardCharsets.UTF_8)));
     }
-    synchronized boolean rejectedOrUnavailable(){return phase==Phase.REJECTED||phase==Phase.EVIDENCE_UNAVAILABLE;}
+    synchronized boolean rejectedOrUnavailable(){return phase==Phase.REJECTED||phase==Phase.HANDOFF_FAILED||phase==Phase.EVIDENCE_UNAVAILABLE;}
     synchronized String failurePresentation(Throwable error){
         if(phase==Phase.REJECTED)return "暂不能开始通用任务："+failureMessage+"\n本次开始未受理，拒绝记录已保存。调整后再次点击开始会重新核验。";
+        if(phase==Phase.HANDOFF_FAILED)return "本次开始在任务受理前失败；原交接与终结记录已保存。该记录不授予清理或自动重试权限。\n"+failureMessage;
         if(phase==Phase.ADMITTED)return "本次任务已受理；后续状态请查看任务与清理记录。\n"+message(error);
         if(phase==Phase.HANDOFF_STARTED)return "本次开始已进入任务交接，当前结果尚未确认；请查看原任务记录，不要重复开始。\n"+message(error);
         return "暂不能开始通用任务：本次开始证据保存不完整，未继续派发；不能用旧记录代替本次结果。\n"
@@ -130,6 +163,7 @@ final class GeneralAppStartAttempt {
         return running?"通用后台任务进行中":currentRefusal?"暂不能开始通用任务":ready?"可以开始通用后台任务":"通用后台任务待准备";
     }
     private static IllegalStateException evidenceFailure(Exception failure){return new IllegalStateException("本次开始证据未能完整保存，未继续派发。",failure);}
+    private static String selectionKey(boolean automatic,String selectedKey){return automatic?null:selectedKey;}
     static String selectionKey(GeneralAppPreferences.Selection selection){return selection==null?null:selection.target.sha256;}
     static GeneralAppStartAttempt fromOwnerButton(MainActivity activity,LocalModelEngine engine,String owner,String source,
             boolean automatic,GeneralAppPreferences.Selection selected,String budgetId,boolean budgetSaved)throws Exception{

@@ -1,0 +1,71 @@
+{
+  "actual_version_code": 615,
+  "case_result": {
+    "accepted_app_clicks": 1,
+    "business_cases": 1,
+    "business_passed": 0,
+    "external_model": false,
+    "goal_verified": false,
+    "native_requests_completed_for_second_request": 0,
+    "normal_task_close_valid": false,
+    "owned_generation_cleanup_known": true,
+    "physical_inputs": 0,
+    "request_success_callbacks": 1,
+    "requests_prepared": 2,
+    "requests_with_native_completed_result": 1,
+    "unforced": true,
+    "worker_actual_exit_code": 78
+  },
+  "comparison_scope": "One failed Calculator case; first screenshot-conditioned local inference and one finite-AX-mapped action succeeded. No completed Calculator or Notes business comparison, no global model ranking.",
+  "compute": {
+    "automatic_device_fallback": false,
+    "hardware_pmu_measured": false,
+    "language": "HTP0",
+    "vision": "GPUOpenCL",
+    "vision_description": "QUALCOMM Adreno(TM) 830",
+    "zero_cpu_operations_proven": false
+  },
+  "failure": {
+    "actual_changed_directory_or_field_identified": false,
+    "native_error": "resident private directory changed",
+    "old_case_reclassified": false,
+    "second_app_error": "resident memory budget requires the original current owned child"
+  },
+  "first_request": {
+    "app_callback_elapsed_seconds": 47.030671024,
+    "constrained_decode_stage_seconds": 11.776827236,
+    "context_tokens": 8192,
+    "generated_tokens_including_eog": 75,
+    "image_height": 2992,
+    "image_tokens": 1000,
+    "image_width": 1224,
+    "max_output_tokens": 256,
+    "model_and_projector_full_sha_verified": true,
+    "multimodal_prefill_seconds": 17.747925566,
+    "native_elapsed_seconds": 46.477992274,
+    "native_return_code": 0,
+    "prompt_positions": 2049,
+    "prompt_tokens_including_image": 2999,
+    "raw_output_bytes": 267,
+    "threads": 4,
+    "ttft_measured": false
+  },
+  "memory": {
+    "max_process_lifetime_hwm_bytes": 928362496,
+    "max_sample_process_rss_bytes": 903438336,
+    "min_system_available_bytes": 3157024768,
+    "process_hwm_does_not_include_all_htp_or_gpu_allocations": true,
+    "samples": 12,
+    "system_available_is_not_peak": true
+  },
+  "model_profile": "sico-gui-4b-q4_0",
+  "original_evidence_sha256": {
+    "aggregate": "95ab1df493124f2e8fa1087a86847a09310cffba66928ec814398d80ab15c36f",
+    "app_first": "00bdb6ab8ad984b95d94ed2ed5a7f4be8f148a72fd2778d851d08ef0f93ce06b",
+    "app_second": "46fafcfb236911e82af39681e2e2366556b5e68c3cfa1a6aac6694944aa7b691",
+    "native": "9cd9c8933c222d200f5cb99c8eb03ecbc854d404b3db00ccc9da1943c2b49e85",
+    "retirement": "355977e7331ba1cdef7b972ea4d3c22be12eb339a5c3cfc80b62afc0d9d21699",
+    "stderr": "608895e7ea15dd27ce99b89f5f09da293070208a53bd6df36790383e9b051be2"
+  },
+  "schema": "hepta.sico615.failed-calculator.actual-metrics.v1"
+}

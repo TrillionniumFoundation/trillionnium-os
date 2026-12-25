@@ -524,6 +524,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         acknowledgeMobi048=button("确认048诊断中断");diagnostics.addView(acknowledgeMobi048);
         acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
         if(getClass()==BackgroundControlActivity.class){
+            diagnostics.addView(text("隔离数值诊断：保存 Qwen/NPU 配置不变。每次仅执行一个固定输入，不操作应用；输出尚须 CPU/HTP 比较。",12));
+            for(final LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values()){
+                final Button diagnostic=button("预填充数值诊断 · "+selected.label);diagnostics.addView(diagnostic);
+                diagnostic.setOnClickListener(v->runPrefillDiagnostic(diagnostic,selected));
+            }
             runLocalToolBenchmark=button("本地工具模型比较 · 正序");diagnostics.addView(runLocalToolBenchmark);
             runLocalToolBenchmarkReverse=button("本地工具模型比较 · 反序");diagnostics.addView(runLocalToolBenchmarkReverse);
             localToolBenchmarkState=text(localToolBenchmark.presentation(),12);diagnostics.addView(localToolBenchmarkState);
@@ -1414,6 +1419,25 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
         finally{generalConfirmationDialog=null;shownGeneralConfirmation=null;}
         refresh(false);
+    }
+
+    private void runPrefillDiagnostic(Button button,LocalModelEngine.PrefillCase selected){
+        if(getClass()!=BackgroundControlActivity.class||!controlUiCurrent()||!hasWindowFocus()
+                ||isFinishing()||isDestroyed()||!button.isShown()||!button.isEnabled())return;
+        if(engine.isBusy()||tasks.isRunning()||tasks.isBlocked()){
+            probeOutput.setText("已有任务正在运行或退出待确认，请先停止并等待。");return;
+        }
+        try{
+            ((BackgroundControlActivity)this).startAttemptEntry();
+            probeOutput.setText("正在执行 "+selected.label+" 固定输入诊断；不会修改保存配置。");
+            engine.start(LocalModelEngine.Request.prefill(selected),result->runOnUiThread(()->{
+                renderProbe(result);
+                probeOutput.append("\n诊断采集绑定："+result.receipt.optBoolean("prefill_evidence_binding_valid",false)
+                        +"；进程退出："+result.processExitObserved+"；数值一致性尚未比较。");
+                refresh();
+            }));
+            refresh();
+        }catch(Exception refused){probeOutput.setText("诊断未启动："+refused);refresh();}
     }
 
     private void runProbe(boolean image,int maxTokens){

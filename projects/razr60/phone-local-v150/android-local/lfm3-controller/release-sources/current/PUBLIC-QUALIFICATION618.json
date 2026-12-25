@@ -1,0 +1,116 @@
+{
+  "complete_jar": {
+    "bytes": 7444885,
+    "sha256": "adb2e57cc8da4266b465b5e27cda8a6d6680afa0c840248c5b9b80b1fd5bd9d6"
+  },
+  "device_results": "PHONE-RESULTS.md",
+  "inherited616": {
+    "byte_bridge": {
+      "bytes": 468546,
+      "sha256": "c463a965c9f5cae43082a6a8f16abac42023e24da32050fcbe2e2cbdf006e24a"
+    },
+    "cases": 331,
+    "counted_as_new_cases": false,
+    "counted_checks": 1587,
+    "qualification": {
+      "bytes": 10721,
+      "sha256": "656b16b9e12adef2960b3d7309c087d6617d3314573c60daed0e1f2e48b0ba76"
+    },
+    "reexecuted_here": false
+  },
+  "inherited_failures_preserved": true,
+  "inherited_notes_web_history_receiver_suites_reexecuted": false,
+  "model_weight_bytes_read": 0,
+  "original_build_time_summary": {
+    "actual_Android_UI_success_claimed": false,
+    "actual_helper_baseline_cases": 24,
+    "actual_helper_baseline_checks": 66,
+    "actual_helper_candidate_cases": 24,
+    "actual_helper_candidate_checks": 66,
+    "actual_installed_identity": null,
+    "actual_jar_pin_bindings": 2,
+    "actual_native_compiled": true,
+    "baseline_qualification_reexecuted": false,
+    "business_success_claimed": false,
+    "changed_java_logic_leaves": 0,
+    "changed_native_logic_leaves": 1,
+    "current615_native_replaced": 2,
+    "current615_native_retained": 72,
+    "current_idle_inferred": false,
+    "current_model_files_complete": null,
+    "identity_inode_mode_owner_symlink_negative_controls": true,
+    "inherited_tests_counted_as_new": false,
+    "installed": false,
+    "java_classes": 2502,
+    "java_memory_ownership_guard_unchanged": true,
+    "java_sources": 558,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_count": 74,
+    "native_replaced": 1,
+    "native_retained": 73,
+    "parent616_cases": 331,
+    "parent616_counted_checks": 1587,
+    "passed": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "real_mkdir_chmod_file_interleaving": true,
+    "recorded_installed_predecessor": 615,
+    "schema": "hepta.final618.qualification-summary.v1",
+    "signer_invocations": 0,
+    "signing_authorized": true,
+    "source_count": 1942,
+    "source_parent_version": 616,
+    "strict_regular_file_validation_unchanged": true,
+    "version_code": 618,
+    "whole_class_added": 0,
+    "whole_class_modified": 2,
+    "whole_class_removed": 0,
+    "whole_class_unchanged": 2500
+  },
+  "original_directory_qualification": {
+    "baseline_cases": 24,
+    "baseline_checks": 66,
+    "candidate_cases": 24,
+    "candidate_checks": 66,
+    "original_private_device_logs_distributed": false,
+    "result": {
+      "bytes": 14343,
+      "sha256": "1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e"
+    }
+  },
+  "original_qualification": {
+    "bytes": 8415,
+    "sha256": "9daa8d2a26916f3a02055efbf0deeff1560bd5550bd1f837412836fc617c062a"
+  },
+  "original_qualification_limits": [
+    "Original Android stderr does not identify the changed directory or stat field.",
+    "Link-time fstat hook schedules real mkdir/chmod/file creation between production held and named snapshots.",
+    "UID mismatch uses an authored getuid port; real filesystem stat is unchanged.",
+    "Six metadata controls use authored stat fields with the compiled production comparator.",
+    "Original Sico615 business remains failed; continuous Android calls and new business completion are pending.",
+    "SDK C++ closure passed; vendor OpenCL device namespace is not a HOST execution proof."
+  ],
+  "portable_directory": {
+    "android_business_success_claimed": false,
+    "android_worker_rebuilt": false,
+    "authored_ports": [
+      "link-time fstat scheduling",
+      "getuid mismatch port",
+      "six security-stat comparator controls"
+    ],
+    "baseline_reexecuted": false,
+    "benign_real_filesystem_interleavings": 3,
+    "cases": 24,
+    "checks": 66,
+    "fixture_scope": "authored_public_synthetic",
+    "production_functions_compiled": true,
+    "production_overlay": false,
+    "result": "tests/native-directory-identity/RESULT.json"
+  },
+  "preparation_pending_fields_are_historical": true,
+  "private_logs_or_owner_instructions_distributed": false,
+  "public_model_executions": 0,
+  "public_phone_operations": 0,
+  "schema": "hepta.public618.affected-qualification.v1"
+}

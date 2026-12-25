@@ -51,8 +51,9 @@ def build(source,ndk,libs,out,sysroot_override,objdump):
         p=libs/m['name']
         if p.is_symlink() or p.stat().st_size!=m['bytes'] or sha(p)!=m['sha256']:raise ValueError('runtime changed: '+m['name'])
         runtime.append(dict(m,path=str(p)))
-    # Existing backend/vision/opencl tests are historical; this revision changes only terminal main.
-    # The pinned terminal-exit qualification is HOST stub execution, not Android inference.
+    # Existing backend/vision/opencl and terminal-exit qualifications are inherited.
+    # This build changes only the private-directory identity comparison.
+    # The separate actual-source filesystem qualification is HOST-only.
     native=source/'native';obj=out/'generation-bridge.o';target=out/'libhepta_local_vlm_runner.so'
     flags=['-O2','-fPIE','-Wall','-Wextra','-Werror','-fvisibility=hidden',
         '-ffile-prefix-map='+str(source)+'=hepta-vlm-worker']
@@ -132,8 +133,10 @@ def build(source,ndk,libs,out,sysroot_override,objdump):
         'new_cpp_runtime_added':False,'symbol_closure_sha256':sha(out/'SYMBOL-CLOSURE.json'),
         'required_api_imports':required,'sha2_instruction_owners':owners,
         'linked_backend_abi':linked_backend_abi,'host_regressions_reexecuted':False,
+        'directory_identity_host_qualification':{'bytes': 14343, 'sha256': '1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e'},
+        'directory_identity_host_cases_per_group':24,'directory_identity_host_checks_per_group':66,
+        'directory_identity_baseline_and_candidate_groups':2,
         'terminal_exit_host_qualification':{
-            'local_audit_path_omitted':True,
             'bytes':8682,'sha256':'d2502438abf62067120ba689ba10dfbfa33b9923c352b1b1722477cba92cee0d'},
         'terminal_exit_host_cases':11,'terminal_exit_host_checks':44,
         'worker':{'path':str(target),'bytes':target.stat().st_size,'sha256':sha(target)},

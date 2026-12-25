@@ -1,18 +1,64 @@
 # Phone results by actual installed version
 
-## 611 installation and current acceptance window
+## 618 installation and publication
 
-The signed611 package completed a normal upgrade from actual 609. Installation, model readiness and runtime/data preservation passed;74 native members were retained, and no physical-screen input was issued by the installation flow. The controller, UI binding and separate Web entry were then published against that actual installation. [Sanitized installation facts](INSTALLATION611-FACTS.json)
+The signed 618 package completed a normal upgrade from actual 616. The original installation passed all 15 recorded preservation conditions. All three archive snapshots matched across seven roots, 38,075 files and 4,399 directories. It retained 73 native members and replaced only the pinned VLM runner; the text-worker changes from 616 remain. Both previously imported Sico files were present and preserved by size, complete SHA and stat checks. Installation issued zero business or physical-screen inputs. [Sanitized installation facts](INSTALLATION618-FACTS.json)
 
-The installation preserved LFM3 1.7B / NPU /8192 /4 threads. It does not prove that later settings remain unchanged. FinalQwen restoration and saved-setting readback are pending in this checkpoint.
+The installation retained Qwen3.5 4B / NPU /8192 /4. This is an event-time configuration, not a claim that later ordinary UI settings cannot change. The ordinary controller, supervisor and separate Web entry were published against actual 618. The 18 original HOST loaders, bound Mini installation and additional Web loader passed; these are not model or app-business trials.
 
-Ordinary Main business acceptance is still in progress. The initial611 Product admissions were refused before helper/Start because the operation lock or another Hepta background settings session was active. These zero-business admission attempts do not show that personal foreground apps prevent background execution, and do not count as completed Product trials. No611 task success is inferred from HOST qualification or previous-version outcomes.
+This checkpoint records one actual 618 business execution and zero business passes. The Calculator case below failed its independent goal after two model rounds. The independent public build reproduced the complete production JAR, DEX, resources and native payload. Its public unsigned APK was not installed. [Public comparison](PUBLIC-BUILD-COMPARISON618.json)
 
-The complete public611 source build passed independently. Its public unsigned APK was not signed or installed. Installation facts here refer only to the separately signed611 production package.
+## 618 Sico Calculator: two model rounds, business still failed
+
+The ordinary UI had saved Sico-GUI 4B / NPU / tools / 8192 context / four threads. The one task used the existing 600-second, 40-round budget. The target was selected by the explicit app name; model-routing requests were zero.
+
+| Actual evidence | Result |
+| --- | --- |
+| Model rounds | 2 successive accepted replies |
+| First effect | One accepted clear-button click |
+| Second effect | Done with reported completion false; arithmetic text is not an app result |
+| Calculator proof | Clear observed; accepted arithmetic/digit keys 0; full expression not observed; equals not accepted |
+| Business | FAIL: requested expression not observed |
+| Original model cleanup report | Process exit observed, exit code 0, valid receipt |
+| Target/broker and outer helper | Normal owned-resource cleanup, broker exit 0/EOF, subsequent outer release |
+| Physical-screen input | 0 |
+
+The Calculator instructions were not dropped from the Sico prompt projection: the observed-button rule, independent-completion rule and next unmet requirement pass through the original calculator_progress object. The existing answer conversion remains partial when the policy has not allowed success; partial ends the task. Neither a correct arithmetic string nor resource cleanup establishes actual calculator input. The failure is retained without changing the success rule or automatically retrying the task.
+
+At this checkpoint, timing, token counts and the independent native round/output review are not yet collected into this publication. Task/resource evidence is not relabeled as a separately collected native receipt. Notes, Ctrip and the running HOME batch remain pending. [Sanitized case facts](PHONE-CALCULATOR618-SICO-FACTS.json)
+
+## 615 Sico Calculator: first inference succeeded, business failed
+
+One 600-second ordinary visual Calculator task actually started. The first screenshot-conditioned local request completed and supplied one accepted app click. The second request was prepared but did not reach native inference. The task therefore failed its independent goal; it did not produce a verified Calculator answer.
+
+The independent native stderr ends with “HEPTA_VLM_REFUSED resident private directory changed”. The worker exited 78 after READY and the first request's RETIRED record, before a normal task CLOSE. Java subsequently rejected the second request because the original live owned child was no longer available. Its earlier memory-admission check and complete model/native preflight had passed. This was not evidence that the first inference never ran or that NPU support was absent.
+
+The first successful native request selected HTP0 for language and Adreno 830 GPUOpenCL for vision, with no automatic device fallback. CPU assistance was not ruled out and no hardware PMU was measured.
+
+| First615 request measure | Observed value |
+| --- | ---: |
+| App call to callback |47.030671024s |
+| Native request |46.477992274s |
+| Multimodal prefill |17.747925566s |
+| Constrained decode stage |11.776827236s |
+| Prompt tokens including image |2,999, including 1,000 image tokens |
+| Prompt positions / generated tokens including EOG |2,049 /75 |
+| Source screenshot |1,224×2,992 |
+| Context / threads / maximum output |8,192 /4 /256 |
+
+TTFT was not measured in this record. Twelve memory samples reached a maximum sampled process RSS of 903,438,336 bytes; process lifetime HWM was 928,362,496 bytes and minimum system MemAvailable was 3,157,024,768 bytes. These do not measure the full model, accelerator or device-memory peak.
+
+Unforced owned-generation cleanup and target/outer resource absence were recorded. The normal model task-close receipt remained invalid. Cleanup is not business success. The actual log does not identify which directory or stat field changed. The 618 production fix and real-filesystem HOST regression address the directory comparison; the 615 failed case is not rerun or relabeled. [Complete sanitized request evidence](PHONE-MODEL-CALCULATOR615-SICO-FAILED.json)
+
+## Imports and read-only pages remain separate results
+
+Both fixed Sico files were imported through the ordinary 612 model-import dialog. All ten options were visible in that actual dialog; no new scroll permission was needed. A later 615 ordinary UI save selected Sico for the failed task above. Import, menu selection and successful first inference each have a narrower scope than complete business success.
+
+On 615, DeviceShield's read-only initial page showed its welcome/privacy prerequisite. No consent was accepted; inner/outer cleanup and button restoration passed, while home semantics and business verification remained false. FileManager's next create was refused by the canonical lock before Phone operations or owned helper creation. The remaining 18 and additional 27 cases were not executed by that batch. No historical initial page is counted as a 618 result.
 
 ## Historical results retained below
 
-The following609,605,600 and older records keep their original version, inputs and evidence scope. They are not611 regressions or new measurements.
+The following 609, 605, 600 and older records retain their actual versions, inputs and collection limits. They are not 618 reruns or new measurements.
 
 ## 609 installation and first complete business case
 
@@ -73,10 +119,11 @@ The 605 HOME observations count as two initial-page observations, not two busine
 
 A new independent request afterward completed with exit 0 and verified cleanup. Both cancellation and restart used Qwen/NPU8192/4. These are 600 results. The unchanged cancellation classes and 74 native members explain preserved implementation; they do not promote the observations to 609 or create an additional upgrade gate.
 
-## Remaining acceptance
 
-The accepted609 Notes case has its own current target, actual requests, accepted actions, independent goal proof and resource cleanup. Other609 business cases still require their own evidence; HOST qualification and an older version's pass do not fill those fields.
+## Remaining 618 acceptance
 
-The complete HOME20 and single-field19 matrices, arbitrary multi-step app tasks, live Web guest results, real orders, matched GPU comparison, sustained power/temperature, physical USB disconnection, lock-screen/reboot continuation and unrestricted human main-screen concurrency remain unverified. A history-card loading summary does not itself prove the saved-body dialog or copy action.
+618 now has the two-round Sico Calculator evidence above, with business FAIL and normal resource exit. A completed Calculator goal, Notes, Flight and the current HOME batch still require their own task, accepted-action, independent-result and cleanup evidence. A saved model, one successful inference, a generic model done, an initial page or resource cleanup cannot fill a missing business result.
 
-The detailed earlier measurements and original failures remain in the [605 snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/blob/450df1f08ea4408716b4da7cb878b1eee081c8b0/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/PHONE-RESULTS.md) and existing versioned records.
+The complete HOME20 and single-field19 matrices, additional27 inventory candidates, live Web guest results, real orders, matched GPU comparison, sustained power/temperature, physical USB disconnection, lock-screen/reboot continuation and unrestricted human main-screen concurrency are not established by HOST qualification or installation. A history-card summary is not evidence of opening or copying its saved-body dialog.
+
+Earlier failures and measurements remain in the versioned records and [605 snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/blob/450df1f08ea4408716b4da7cb878b1eee081c8b0/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/PHONE-RESULTS.md). Old cleanup-only releases deliberately do not reevaluate business; their false evaluation fields do not overwrite earlier complete proofs.

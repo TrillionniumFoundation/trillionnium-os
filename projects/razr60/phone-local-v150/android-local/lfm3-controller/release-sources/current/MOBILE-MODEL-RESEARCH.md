@@ -1,78 +1,66 @@
-# 手机本地模型、后台工具与测量边界
+# 手机本地模型、后台执行与测量边界
 
-609已完成正常安装和控制器发布，安装事件保留 **Qwen3.5 4B / Hexagon NPU /8192上下文 /4线程**；当前使用仍应查看主卡与文件校验。609已有1项Qwen无App名自动路由笔记完成完整保存/离开/列表重开/逐字核对及内外清理。已有的605两项Notes、一项Calculator和600取消/重启结果可支持使用选择，但保持各自版本标签。[指南](USER-GUIDE_ZH.md) · [实际结果](PHONE-RESULTS.md)
+本页对应618实际安装检查点。完整616来源、文本runner与明确诊断入口保留；618只修正驻留VLM目录身份比较并更新相应绑定。独立公开构建、真实生产helper回归及正常安装均已完成，当前尚无本页新增的618完整业务通过。[当前状态](STATUS.json) · [详细模型表](MODELS.zh.md)
 
-## 硬件与运行路线
+## 本机运行与外部验收的边界
 
-项目已核硬件为SM8750 / Snapdragon8 Elite、Android16、16GB级内存；历史内核可管理内存约14.82GiB。不同芯片或桌面的吞吐不能外推为本机结果。[Qualcomm产品资料](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform)
+普通任务由手机上的Android任务循环调用本机模型worker。模型只提出受约束动作；Android层在实际用户、安装、任务、窗口、节点与时限检查后执行，并重新获取目标画面。特权后台代理由手机本机启动并通过本机socket通信，HOST负责部署、验收与原件采集，不是inner broker或模型推理服务。
 
-| 路线 | 项目内配置 | 已有证据与当前限制 |
+本机设计仍依赖实际root授权、无障碍与工作资料状态。商城、携程或Web目标可需要网络和登录。源码级“本机执行”、原任务外部模型0、主屏输入0，与物理拔USB/断网、锁屏或重启后持续执行是不同结论，后一组没有由源码或HOST资格代替实测。[任务循环](source/src/org/trillionnium/hepta/local/GeneralAppSession.java)
+
+启动到最终结果必须持续绑定同一目标与资源。只有launchDisplayId不能证明Android没有复用旧task；输入前须核实际task/window/display，收尾再核live、recents、VD与worker。用户主屏的任意像素变化不必然停止任务，但非原子采样不一致或其他Hepta后台会话会令原守卫拒绝。零物理输入不等于已证明任意人工并行。
+
+## 618连续调用与业务失败分别记录
+
+一次普通Sico计算器任务已完成两轮模型调用。实际只有第一轮清除点击，第二轮返回算术文本便结束；独立证明为按键数0、完整表达式未观察到、等号未接受，所以业务仍为FAIL。原任务和资源记录报告模型退出0且回执有效，broker和内外资源正常收尾。此处尚未包含独立native两轮计时或raw输出采集，未据此填TTFT、token/s或内存指标。[本版案例事实](PHONE-CALCULATOR618-SICO-FACTS.json)
+
+实际源码确认calculator_progress完整进入Sico提示，包含实际屏幕按键、原算式和禁止心算替代的要求。answer在未开放success时保持partial并结束任务；本轮不改成功定义、不把模型答案当业务证据。当前Notes、Ctrip和HOME批次结果待本版原件。
+
+## 615失败与618目录修复
+
+615的一次普通Sico Calculator已完成截图推理并接受一次点击，之后第二请求在native执行前失败。独立stderr为“resident private directory changed”，实际worker退出78；Java的下一次活worker/请求归属门因此拒绝。初次内存准入和model/native完整校验曾通过，不把这个失败归为模型从未启动或NPU不可用。[原脱敏指标](PHONE-MODEL-CALCULATOR615-SICO-FAILED.json)
+
+旧helper比较持有目录FD与重新打开的规范目录时，同时要求nlink、size、mtime、ctime相等。正常创建下一轮目录、同值chmod或文件创建恰好位于两次stat之间，会触发这种比较。618仅将目录比较改为真正的身份字段：两个对象都为目录，dev/inode/完整mode/UID/GID相等。0700、owner、canonical无符号链接、关闭错误拒绝和resident初始目录身份门不变。
+
+文件same_stat、输入hash/readback、输出父目录检查及Java原worker存活/归属门保持原字节。目录的动态元数据不再冒充目录身份，但inode或权限变化仍拒绝。原Android错误没有记录具体目录/字段；测试复现和代码修复不提供该缺失的现场细节。
+
+真实生产C函数在HOST文件系统中完成24例66检查，覆盖三个合法interleave和替换inode、模式、owner、符号链接、文件变更反例。公开portable只复跑候选同一范围；不是Android连续模型调用。[可移植结果](tests/native-directory-identity/RESULT.json) · [生产源码](source/native/vlm-worker/native/private-io.inc)
+
+## 测量如何比较
+
+| 测量 | 包含什么 | 不能替代什么 |
 | --- | --- | --- |
-| Qwen3.5 4B | GGUF Q4_0、GenieX0.13.0、HTP0、8192/4 |609自动路由笔记通过；605另有自动笔记和明确App计算器通过，600取消/重启通过。各版本结果分别记录。 |
-| LFM3-1.7B | 本机NPU文本路线、8192/4 |605明确App的Notes通过；605后来经普通界面切回并保存Qwen。菜单可用性须重新检查。 |
-| MiniCPM5 15B-A2.5B | 历史Q3K compact专家包、MobiInfer-Android隔离worker |历史Notes通过，完整29文件包已退役；不能据旧结果称当前可切换。 |
-| Gemma/LiteRT及其他视觉候选 | 独立模型、投影文件与后端合同 |菜单、HOST下载或源码入口不证明当前已导入、已运行或App验收通过。 |
+| hash/create/prepare | 完整文件验证、加载和worker准备 | 生成TTFT |
+| App call→callback | 此次模型调用的App侧区间 | 完整工具任务、业务核验和清理 |
+| SDK TTFT | 对应SDK定义的生成段首token时间 | 未采集的路由请求或端到端首响应 |
+| prefill、constrained decode | 原引擎报告的具体阶段 | 跨tokenizer、不同输出约束的公平胜率 |
+| RSS/PSS/VmHWM | 被采样进程的页或高水位 | 整个GPU/DSP、驱动、系统缓存和整机峰值 |
+| HTP0/GPUOpenCL日志 | 软件后端与原执行记录 | 独立PMU、逐算子归属或功耗 |
 
-原始来源：[Qwen](https://huggingface.co/Qwen/Qwen3.5-4B)、[LFM3](https://huggingface.co/LiquidAI/LFM3-1.7B)、[Mini5](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)、[Gemma](https://huggingface.co/google/gemma-4-E2B-it)、[MobiInfer-Android](https://github.com/IPADS-SAI/Mobiinfer-Android)。这些链接是模型/运行时来源，不表示此次更新采用了上游最新特性。
+615 Sico首轮App47.030671024s、native46.477992274s；语言HTP0，视觉GPUOpenCL/Adreno830，prompt2999含image1000，generated75。它没有TTFT原值，并且最终业务失败。605、609的短Notes提案有不同prompt、输出及冷暖状态；不能将其token/s直接作为视觉多轮业务的质量或速度排名。[模型计时表](MODELS.zh.md)
 
-Qwen的HTP0、NPU选择与无自动CPU fallback是软件证据。固定MM_SELECT=2、FA_SELECT=2、MM_FWHT=0描述所选矩阵/注意力路径；Q4_0是权重存储格式，不是FP16全权重。Mini5历史的两个HTP会话也不代表两块物理NPU。没有独立PMU、逐算子利用率或公平GPU对照测量。[GenieX后端说明](https://github.com/qualcomm/GenieX/blob/main/sdk/plugins/llama_cpp/README.md)
+605三例覆盖两个App，609有一项真正无App名的Qwen路由笔记。其独立路由App/native请求与最终worker退出叶的采集限制各自保留。不得以task/resource的embedded数据冒称另有独立原文件。
 
-模型菜单先列当前配置及文件齐备选项，高级候选另列；点选和保存均核文件，保存还执行原完整校验。MiniCPM5与MiniCPM-V4.7不能混称。其他GUI模型的下载、CPU/GPU示例或宣传分数不等于本机NPU工具合同通过。[菜单](source/src/org/trillionnium/hepta/local/LocalModelMenuProjection.java) · [可用性](source/src/org/trillionnium/hepta/local/LocalModelMenuAvailability.java)
+589的32请求ABBA是四固定案例、冷暖、两模型与两次重复，不是32个完整App业务。原GOLD英文enum未在请求中声明，字面匹配与语义质量不同；准备、冷/暖和完整任务耗时应分别记录。[原比较](BENCHMARK589-PAIRED32.md) · [解释](BENCHMARK589-CONTRACT-INTERPRETATION.json)
 
-## 实际609的自动路由笔记
+## 完整来源、native与继承
 
-本次指令不含App名称，真实本机路由选择NotallyX，再由独立写入提议驱动5个工具动作。完整的保存、离开编辑页、从列表重开、逐字核对后缀已实际执行；唯一标题列表与两份新完整AX证明原文字段相等，内外清理通过。[脱敏609原指标](PHONE-MODEL-NOTES609-QWEN-AUTO.json)
+618完整Java编译保留558源和2,502类。相对616，2,500类逐字相同；变化的两个类只对应新VLM固定身份与引用。native73项相同、VLM runner一项替换，616文本runner更新原样保留。相对更早615则是72项相同和两项替换。安装前驱与历史artifact比较域分别记账。[公开完整比较](PUBLIC-BUILD-COMPARISON618.json)
 
-写入请求为warm序号2：205prompt/42generated，SDK TTFT340.335ms，decode16.7467tokens/s，App2.819s/native2.807603s，原调用至回调2.823s；本请求没有重复hash/create。路由请求的独立App/native原件不在29叶采集中，路由时延不推算。终态/resource/journal报告worker0和有效receipt，独立最终App-session/native-exit文件未采。MemAvailable前后5,202,477,056/5,247,733,760字节是快照，HTP0是软件证据，均不是峰值或PMU测量。一例不用于模型排名或泛化成功率。
+616的331例1,587项资格由精确class桥继承，不写成618新增执行；显式prefill诊断的原23例82项仅证明HOST请求合同，不证明CPU/HTP数值等价或五组实际样本已经完成。普通GUI请求prefillCase为空，没有加入每轮CPU参考或自动fallback。
 
-## 历史605的三个请求样本
+公开构建使用固定的74个native成员；它证明APK装配与正式来源一致，不冒称通过旧text recipe重新生成了616当前text二进制。VLM新ELF另有本次真实Android编译与SDK闭包原件。公开排除模型权重、私有资格资产、owner原文、设备身份、签名凭据和HOST绝对路径。[构建说明](BUILD.md) · [公开边界](PUBLIC-SOURCE-BOUNDARY.json)
 
-| 实际任务 | prompt / generated | SDK TTFT | native decode | App / native请求区间 |
-| --- | --- | --- | --- | --- |
-| LFM3明确App笔记 |213/47|116.509ms|41.1056tokens/s|6.237s /5.337218s |
-| Qwen自动路由后的笔记写入 |203/42|336.317ms|16.9355tokens/s|2.787s /2.778168s |
-| Qwen明确App计算器 |961/54|1.145298s|14.7536tokens/s|14.735s /14.706523s |
+## 更大模型与实际可用性
 
-两项笔记都完成保存、离开、唯一列表重开和两份fresh AX原文核对；计算器经过10次真实按钮输入、两份完整AX结果核对。各任务的内外清理均有原记录。这三例覆盖两个App，不能推成所有App操作通过。
+Mini5的历史完整Notes和Mini4.7的原生生成必须保留，但旧Mini5 29文件包已经退役，不再称当前可切换。文件大于RAM仍可能通过映射、专家流式和缓存运行；激活参数不代表下载量、常驻内存或完整任务速度。
 
-LFM3使用新worker，hash1.244521s、create2.444560s等准备另列。Qwen笔记写入是warm序号2，不含本次hash/create；此前真实路由请求的App/native原件没有收录，路由时延未知。计算器的新worker hash3.083259s、create6.231706s也不计入SDK TTFT。请求区间不包含完整工具、保存重开及清理的端到端时间，三例的指令和冷暖条件不同，不用于公平模型排名。
+Qwen4等作者项目的不同设备、后端、草稿与专家路由条件保留在[MoE研究](MOBILE-MOE-RESEARCH.zh.md)。新的GUI模型卡、HOST完整下载和菜单候选不自动证明本机NPU工具合同、工作资料隔离或业务成功。本版Sico双文件已有普通导入与安装保留证据，两轮连续调用也已记录；完整业务成功仍需新的实际工具和目标证据。
 
-自动Notes的路由reason错误命名了另一个笔记App；候选wire、目标包及实际执行仍指向NotallyX。公开结果不把该自由文本当语义证据。App内嵌请求回执与任务/resource报告表明正常退出；这三次采集缺少独立末次App-session/native-exit文件，不据此声称另有最终原件。MemAvailable前后快照不是模型/DSP峰值。原指标：[LFM3](PHONE-MODEL-NOTES605-LFM3.json)、[Qwen自动Notes](PHONE-MODEL-NOTES605-QWEN-AUTO.json)、[Qwen计算器](PHONE-MODEL-CALCULATOR605-QWEN.json)。
+## 清理与历史事实
 
-## 历史32请求：固定任务比较
+历史手机退役45＋29＋8共82文件、36,318,814,449逻辑字节只计一次，后来的模型导入另列。该历史不能推成“当前手机只剩Qwen”。
 
-589的ABBA记录为4个固定案例×冷/暖×2模型×2次重复，共32个真实请求，每模型16请求和8个worker；它不是32个App业务。[完整比较](BENCHMARK589-PAIRED32.md) · [合同解释](BENCHMARK589-CONTRACT-INTERPRETATION.json)
+HOST旧69组清理已删除33,557叶、4,545,312,639逻辑字节。后续九组旧构建中间件删除7,469叶、314,690,603逻辑字节、332,967,936分配字节；该次df净增193,835,008字节。再后六组605中间件删除5,004叶、209,857,866逻辑字节、222,101,504分配字节，df净增214,245,376字节。每批是独立已完成原账，重复尝试不再计数。
 
-| 原589指标 | Qwen | Mini5 |
-| --- | --- | --- |
-| 格式合规 |16/16|16/16|
-| 原GOLD字面匹配 |12/16|14/16|
-| 冷请求App回调中位数 |13.1025s|19.4915s|
-| 暖请求App回调中位数 |2.810s|3.745s|
-| 系统可用内存量级 |约5.3GB|约2.93GB|
-
-基准输入未声明GOLD中的英文enum；同义字面值不匹配不足以证明概念理解错误，12/16与14/16不是语义排名。生产航班接口另有七个平铺字段和固定枚举，与基准嵌套对象不同；拒绝后没有自动反馈enum再生成。Mini5基准输出和Notes成功不等于它已接同一生产typed航班合同。[生产提案](source/src/org/trillionnium/hepta/local/GeneralAppSearchProposal.java)
-
-更早短样本的完整计时、范围与失败保留在[605研究快照](https://github.com/TrillionniumFoundation/trillionnium-os/blob/450df1f08ea4408716b4da7cb878b1eee081c8b0/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MOBILE-MODEL-RESEARCH.md)及[592计时原口径](PHONE-MODEL-COMPARISON592-NOTES.json)，不重复累加或改标609。
-
-## 大MoE和候选部署
-
-Mini5约15B总参数、2.5B激活参数；较小激活量减少部分计算，并不免除全部权重、专家缓存、KV、Android和目标App开销。项目历史compact29文件为6,825,993,673字节，约6.36GiB。更大MoE还受闪存带宽、专家缺页、冷启动和散热影响，不能只按激活参数估计占用或速度。
-
-后续研究来源包括[Mini5 LiteRT](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT)、[LFM3-DFlash2](https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2)、[Sico-GUI](https://huggingface.co/microsoft/Sico-GUI-4B)和[hexqwen](https://github.com/MrOplus/hexqwen/blob/main/docs/STATUS.md)。候选下载或其他平台指标不证明本机推理、工作资料隔离及完整工具任务；609没有因此替换74个native成员。Sico4B两份固定GGUF仅在HOST下载校验完成，尚无609导入或推理通过；普通SAF源码入口不等于当前后台自动导入可用。现C609的严格单activity/Hepta焦点协议不能直接驱动DocumentsUI，现固定receive表也未包含4B。
-
-## 手机内动作与显示隔离
-
-普通流程是当前AX→本机模型动作→身份与语义检查→click/type/scroll/back/wait→新观察。Notes、Calculator、Flight、Product另有结果核验；未知任务的模型done不自动成为完整业务通过。[任务循环](source/src/org/trillionnium/hepta/local/GeneralAppSession.java) · [观察](source/src/org/trillionnium/hepta/local/GeneralAppObservation.java)
-
-Android可能复用已有task，仅给launchDisplayId不足以证明隔离。实际输入绑定用户、UID、安装、task、window、display和节点，收尾再核资源缺席。root代理、无障碍服务和工作资料属于现有依赖，账号与个人空间分离；商城、航班、Web仍可能需要网络。609商城实测仍为App数据错误；当前任务活跃期间2.650622秒样本显示目标UID为TOP、页面RESUMED/visible、effective blocked=NONE和Wi-Fi VALIDATED。这只能排除该短样本中的Android策略阻断，不能证明HTTP端点、账号或服务端正常。[AOSP多显示启动规则](https://source.android.com/docs/core/display/multi_display/activity-launch)
-
-609保留已核的Web归属和退出保留机制及600较窄的history-r8规则。cleanup未知时不能报告成功；同scope独立fresh证据用于收尾。HOST资格不替代真实网站查询或物理迁移测量。[验证](VALIDATION.md)
-
-守卫不要求主屏每个像素不变，但人工切换App可能令非原子观察暂不一致而拒绝当前动作。手机本地推理、零物理屏输入，与USB拔线、锁屏、重启、任意人工并行、FPS和功耗测量是不同结论；后一组尚未验收。
-
-## 清理与历史
-
-历史手机退役45＋29＋8共82文件、36,318,814,449逻辑字节只计一次；后来的LFM导入和实际模型设置另列，不能据旧退役宣布当前只剩Qwen。HOST旧69组已删33,557叶、4,545,312,639逻辑字节；重复目录尝试新增删除为0。随后授权9组旧构建中间件已删7,469叶、314,690,603逻辑字节、332,967,936分配字节，实测文件系统可用空间增加193,835,008字节；同期写入未排除，净差不是独占回收量。
-
-原源码、资格、签名、失败记录与当前构建/控制器依赖保留；新的清理候选不等于已删除。[状态及原证据摘要](STATUS.json) · [605历史快照](https://github.com/TrillionniumFoundation/trillionnium-os/blob/450df1f08ea4408716b4da7cb878b1eee081c8b0/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/STATUS.json)
+df净差受同期写入影响，不等于文件独占释放量。源码、完整JAR/APK、唯一native、签名与模型最终版、资格和失败原件继续保留；新候选清单不算已经删除。当前业务清理、模型staging与HOST构建垃圾也分别处理。[版本化手机结果](PHONE-RESULTS.md)

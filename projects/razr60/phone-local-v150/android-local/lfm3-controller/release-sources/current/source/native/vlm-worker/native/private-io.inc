@@ -17,6 +17,14 @@ static bool same_stat(const struct stat *a,const struct stat *b) {
         a->st_nlink==b->st_nlink&&a->st_size==b->st_size&&a->st_mtim.tv_sec==b->st_mtim.tv_sec&&
         a->st_mtim.tv_nsec==b->st_mtim.tv_nsec&&a->st_ctim.tv_sec==b->st_ctim.tv_sec&&a->st_ctim.tv_nsec==b->st_ctim.tv_nsec;
 }
+/* Directory contents may change while the app prepares the next resident
+ * request.  Keep the descriptor/name security identity exact; entry count,
+ * allocation size and modification/change times are not directory identity.
+ * Regular-file snapshots continue to use the complete same_stat above. */
+static bool same_directory_identity(const struct stat *a,const struct stat *b) {
+    return S_ISDIR(a->st_mode)&&S_ISDIR(b->st_mode)&&a->st_dev==b->st_dev&&a->st_ino==b->st_ino&&
+        a->st_mode==b->st_mode&&a->st_uid==b->st_uid&&a->st_gid==b->st_gid;
+}
 /* Resolve each component relative to an already held directory.  realpath
  * followed by an absolute open only rejects aliases at the time of the check;
  * O_NOFOLLOW on that open does not protect ancestors replaced afterwards.
@@ -69,7 +77,7 @@ static bool private_directory_stat(const char *path,struct stat *out) {
     int fd=open_canonical(path,O_RDONLY|O_DIRECTORY);
     struct stat held,named;
     bool ok=fd>=0&&fstat(fd,&held)==0&&stat_canonical(path,&named)==0
-        &&same_stat(&held,&named)&&S_ISDIR(held.st_mode)&&held.st_uid==getuid()
+        &&same_directory_identity(&held,&named)&&S_ISDIR(held.st_mode)&&held.st_uid==getuid()
         &&(held.st_mode&0777)==0700;
     if(fd>=0&&close(fd)!=0)ok=false;
     if(ok&&out)*out=held;

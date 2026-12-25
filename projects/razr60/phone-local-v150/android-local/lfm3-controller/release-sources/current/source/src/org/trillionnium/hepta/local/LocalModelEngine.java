@@ -70,25 +70,47 @@ public final class LocalModelEngine implements AutoCloseable {
         catch(Exception unknown){settingsBlocked=true;}
     }
 
+    /** Isolated diagnostic request: never a saved compute/profile or a tool action. */
+    enum PrefillCase {
+        CPU("cpu","CPU 参考",0), HTP16("htp16","HTP 16",16),
+        HTP31("htp31","HTP 31",31), HTP32("htp32","HTP 32",32),
+        HTP_DEFAULT("htp-default","HTP 默认",0);
+        final String id,label;final int requestedUbatch;
+        PrefillCase(String id,String label,int requestedUbatch){this.id=id;this.label=label;this.requestedUbatch=requestedUbatch;}
+        String compute(){return this==CPU?"cpu":"npu";}
+    }
+    private static final String PREFILL_SYSTEM="你正在执行手机本地数值诊断。只输出一个 JSON 对象，不调用工具，不修改任何应用，不解释推理过程。";
+    private static final String PREFILL_PROMPT="这是固定的多词元预填充输入。请依次阅读这些事实：甲盒有十七颗蓝色珠子，乙盒有二十五颗蓝色珠子，两盒互不重叠，也没有移入或移出珠子。不要读取设备信息，不要搜索网络，不要执行任何工具。请把两盒珠子的总数放在 JSON 的 value 字段中，只输出这个对象。";
+    private static final String PREFILL_RUNNER_SHA256="6c8d6698a30f32e7e90301d0973be5c91c45bb75977b21db5df7835983252fa2";
+
     public static final class Request {
         public final String prompt, systemPrompt;
         public final File imageOrNull;
         public final DecisionGrammar controllerGrammar;
         public final int maxTokens;
         public final long timeoutMs;
+        private final PrefillCase prefillCase;
         public Request(String prompt, String systemPrompt, File imageOrNull, int maxTokens, long timeoutMs) {
             this(prompt,systemPrompt,imageOrNull,maxTokens,timeoutMs,null);
         }
         public Request(String prompt, String systemPrompt, File imageOrNull, int maxTokens, long timeoutMs, DecisionGrammar controllerGrammar) {
+            this(prompt,systemPrompt,imageOrNull,maxTokens,timeoutMs,controllerGrammar,null);
+        }
+        private Request(String prompt,String systemPrompt,File imageOrNull,int maxTokens,long timeoutMs,
+                DecisionGrammar controllerGrammar,PrefillCase prefillCase){
             this.prompt = prompt;
             this.systemPrompt = systemPrompt;
             this.imageOrNull = imageOrNull;
             this.maxTokens = maxTokens;
             this.timeoutMs = timeoutMs;
             this.controllerGrammar = controllerGrammar;
+            this.prefillCase = prefillCase;
+        }
+        static Request prefill(PrefillCase selected){
+            if(selected==null)throw new IllegalArgumentException("explicit diagnostic case required");
+            return new Request(PREFILL_PROMPT,PREFILL_SYSTEM,null,64,120000L,null,selected);
         }
     }
-
     public interface Listener { void onFinished(Result result); }
 
     public static final class Result {
@@ -1437,6 +1459,10 @@ public final class LocalModelEngine implements AutoCloseable {
                 throw new IOException("request lacks its original runtime generation");
             LocalRuntimeConfig config = snapshot.configuration();
             snapshot.source.unchanged();
+            requirePrefillRequest(r,config,task);
+            final String requestCompute=r.prefillCase==null?config.compute:r.prefillCase.compute();
+            if(r.prefillCase!=null){put(receipt,"prefill_case",r.prefillCase.id);put(receipt,"saved_compute",config.compute);
+                put(receipt,"saved_configuration_modified",false);put(receipt,"prefill_diagnostic_only",true);}
             put(receipt,"runtime_generation_id",snapshot.id);
             put(receipt,"runtime_configuration_sha256",snapshot.source.sha());
             put(receipt,"runtime_configuration_present",snapshot.source.exists);
@@ -1449,7 +1475,7 @@ public final class LocalModelEngine implements AutoCloseable {
             put(receipt, "model_id", config.profile.repository);
             put(receipt, "model_profile", config.profile.id);
             put(receipt, "model_revision", config.profile.revision);
-            put(receipt, "compute_requested", config.compute);
+            put(receipt, "compute_requested", requestCompute);
             put(receipt, "context_tokens", config.contextTokens);
             put(receipt, "fallback_allowed", false);
             put(receipt, "image_sent_to_model", false);
@@ -1491,6 +1517,12 @@ public final class LocalModelEngine implements AutoCloseable {
             if (!runner.getParentFile().equals(nativeDir) || !runner.isFile() || !runner.canExecute())
                 throw new IOException("installed nativeLibraryDir runner unavailable");
             if (!new File(nativeDir, "libgeniex_plugin_llama_cpp.so").isFile()) throw new IOException("llama_cpp plugin not installed");
+            if(r.prefillCase!=null){
+                MobiMindPrivateFiles.Read executable=MobiMindPrivateFiles.read(runner,1048576,false);
+                if(executable.bytes.length!=134616||!PREFILL_RUNNER_SHA256.equals(sha256(executable.bytes)))
+                    throw new IOException("installed diagnostic runner identity differs");
+                executable.unchangedPath();put(receipt,"prefill_runner_sha256",PREFILL_RUNNER_SHA256);
+            }
             put(receipt, "model_directory", model.getPath());
             put(receipt, "model_path", selectedModel.getPath());
             put(receipt, "model_sha256_verified", config.profile.sha256);
@@ -1529,7 +1561,7 @@ public final class LocalModelEngine implements AutoCloseable {
             List<String> args = new ArrayList<>(Arrays.asList(runner.getPath(),
                 "--expected-parent-pid", Integer.toString(android.os.Process.myPid()),
                 "--model-profile", config.profile.id,
-                "--request-id", h.runId, "--mode", LocalRuntimeConfig.MODE, "--runtime", LocalRuntimeConfig.RUNTIME, "--compute", config.compute,
+                "--request-id", h.runId, "--mode", LocalRuntimeConfig.MODE, "--runtime", LocalRuntimeConfig.RUNTIME, "--compute", requestCompute,
                 "--model", selectedModel.getPath(), "--prompt-file", prompt.getPath(),
                 "--result-file", resultFile.getPath(), "--text-file", rawFile.getPath(),
                 "--ctx-size", Integer.toString(config.contextTokens), "--max-tokens", Integer.toString(r.maxTokens),
@@ -1539,6 +1571,7 @@ public final class LocalModelEngine implements AutoCloseable {
             if(task!=null){args.add("--warm-generation");args.add(task.generation());args.add("--warm-task-id");args.add(task.taskId);
                 args.add("--warm-session-dir");args.add(task.directory().getPath());}
             else args.add("--hepta-owned-once-v1");
+            if(r.prefillCase!=null){args.add("--hepta-prefill-diagnostic-v1");args.add(r.prefillCase.id);}
             put(receipt, "argv", task==null||task.session==null?new JSONArray(args):JSONObject.NULL);
             put(receipt,"worker_started_this_request",task==null||task.session==null);
             put(receipt, "prompt_sha256", sha256(r.prompt.getBytes(StandardCharsets.UTF_8)));
@@ -1638,7 +1671,7 @@ public final class LocalModelEngine implements AutoCloseable {
                 && LocalRuntimeConfig.RUNTIME.equals(nativeResult.optString("runtime"))
                 && LocalRuntimeConfig.matchesSdkVersion(nativeResult.opt("sdk_version"))
                 && LocalRuntimeConfig.SDK_COMMIT.equals(nativeResult.opt("sdk_source_commit"))
-                && config.compute.equals(nativeResult.optString("compute_requested"))
+                && requestCompute.equals(nativeResult.optString("compute_requested"))
                 && selectedModel.getPath().equals(nativeResult.optString("model_path"))
                 && config.profile.id.equals(nativeResult.optString("model_profile"))
                 && config.profile.sha256.equals(nativeResult.optString("model_sha256_verified"))
@@ -1648,9 +1681,7 @@ public final class LocalModelEngine implements AutoCloseable {
                 && nativeResult.has("chat_template_enable_thinking")&&!nativeResult.optBoolean("chat_template_enable_thinking",true)
                 && nativeResult.has("automatic_cpu_fallback")&&!nativeResult.optBoolean("automatic_cpu_fallback",true)
                 && nativeResult.optInt("n_ctx_create", 0) == config.contextTokens
-                && config.matchesResolvedDevice(nativeResult.optString("device_resolved"),
-                    !nativeResult.has("device_warning") || !nativeResult.isNull("device_warning"),
-                    nativeResult.optInt("n_gpu_layers_create", 0))
+                && requestDeviceMatches(r,config,nativeResult)
                 && nativeBudgetValid(nativeResult, config, r.maxTokens)
                 && grammarBinding
                 && nativeInputs!=null&&sha256(r.prompt.getBytes(StandardCharsets.UTF_8)).equals(nativeInputs.optString("prompt"))
@@ -1672,9 +1703,10 @@ public final class LocalModelEngine implements AutoCloseable {
                 &&nativeResult.optInt("model_reset_rc",-1)==0&&nativeResult.optInt("request_status",-1)==0
                 &&nativeResult.optBoolean("worker_retained",false)&&!nativeResult.optBoolean("process_exit_observed",true)
                 &&nativeResult.has("worker_exit_status_planned")&&nativeResult.isNull("worker_exit_status_planned");
+            if(r.prefillCase!=null){boolean diagnosticBound=readPrefillEvidence(r,config,h.runId,run,nativeResult,receipt);
+                binding=binding&&diagnosticBound;}
             put(receipt, "native_result_binding_valid", binding);
-            put(receipt, "runtime_device_selection_valid", config.matchesResolvedDevice(nativeResult.optString("device_resolved"),
-                    !nativeResult.has("device_warning") || !nativeResult.isNull("device_warning"), nativeResult.optInt("n_gpu_layers_create", 0)));
+            put(receipt, "runtime_device_selection_valid", requestDeviceMatches(r,config,nativeResult));
             put(receipt, "device_resolved", nativeResult.opt("device_resolved"));
             put(receipt, "native_context_budget_valid", nativeBudgetValid(nativeResult, config, r.maxTokens));
             complete = (task==null?(observed && exit != null && exit == 0):
@@ -1844,6 +1876,71 @@ public final class LocalModelEngine implements AutoCloseable {
         } catch(InterruptedException interrupted){Thread.currentThread().interrupt();return;}
         catch(Exception unknownHelper){return;}
         h.child.set(null);active.compareAndSet(h,null);PROCESS_ACTIVE.compareAndSet(h,null);
+    }
+
+    private static void requirePrefillRequest(Request request,LocalRuntimeConfig config,WarmTask task)throws IOException{
+        if(request.prefillCase==null)return;
+        if(task!=null||config.profile!=ModelProfile.QWEN35_4B||!"npu".equals(config.compute)
+                ||config.contextTokens!=8192||config.threads!=4||config.visualObservationOnly
+                ||request.imageOrNull!=null||request.controllerGrammar!=null
+                ||request.maxTokens!=64||request.timeoutMs!=120000L
+                ||!PREFILL_PROMPT.equals(request.prompt)||!PREFILL_SYSTEM.equals(request.systemPrompt))
+            throw new IOException("diagnostic requires the saved Qwen3.5-4B NPU/8192/4 and fixed owned-once request; no settings change");
+    }
+    private static boolean requestDeviceMatches(Request request,LocalRuntimeConfig config,JSONObject nativeResult){
+        if(request.prefillCase==PrefillCase.CPU)
+            return nativeResult.has("device_resolved")&&nativeResult.isNull("device_resolved")
+                    &&nativeResult.has("device_warning")&&nativeResult.isNull("device_warning")
+                    &&nativeResult.has("n_gpu_layers_create")&&nativeResult.optInt("n_gpu_layers_create",-1)==0;
+        return config.matchesResolvedDevice(nativeResult.optString("device_resolved"),
+                !nativeResult.has("device_warning")||!nativeResult.isNull("device_warning"),
+                nativeResult.optInt("n_gpu_layers_create",0));
+    }
+    /** Binds saved diagnostics only. It never marks numerical equivalence or authorizes an action. */
+    private static boolean readPrefillEvidence(Request request,LocalRuntimeConfig config,String runId,File run,
+            JSONObject nativeResult,JSONObject receipt){
+        if(request.prefillCase==null)return true;
+        put(receipt,"prefill_diagnostic_only",true);put(receipt,"prefill_numerical_equivalence_verified",false);
+        try{
+            MobiMindPrivateFiles.Read metadata=MobiMindPrivateFiles.read(new File(run,"prefill-logits.json"),65536,true);
+            JSONObject value=new JSONObject(new String(metadata.bytes,StandardCharsets.UTF_8));
+            put(receipt,"prefill_metadata",value);put(receipt,"prefill_metadata_sha256",sha256(metadata.bytes));
+            put(receipt,"prefill_metadata_bytes",metadata.bytes.length);
+            MobiMindPrivateFiles.Read logits=MobiMindPrivateFiles.read(new File(run,"prefill-logits.f32"),OUTPUT_LIMIT,true);
+            JSONObject budget=nativeResult.optJSONObject("prompt_budget");
+            int width=value.optInt("row_width",-1),nonfinite=0;
+            java.nio.ByteBuffer data=java.nio.ByteBuffer.wrap(logits.bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+            while(data.remaining()>=4){float sample=data.getFloat();if(Float.isNaN(sample)||Float.isInfinite(sample))nonfinite++;}
+            boolean bound="hepta.prefill-boundary-diagnostic.v1".equals(value.optString("schema"))
+                    &&runId.equals(value.optString("request_id"))&&request.prefillCase.id.equals(value.optString("case"))
+                    &&request.prefillCase.compute().equals(value.optString("compute"))
+                    &&config.profile.id.equals(value.optString("model_profile"))&&config.profile.sha256.equals(value.optString("model_sha256"))
+                    &&value.optInt("requested_n_batch",-1)==0
+                    &&value.optInt("requested_n_ubatch",-1)==request.prefillCase.requestedUbatch
+                    &&Boolean.TRUE.equals(value.opt("actual_params_observed"))&&value.optInt("context_blocks",0)>0
+                    &&value.optInt("actual_n_batch",0)>0&&value.optInt("actual_n_ubatch",0)>0
+                    &&value.optInt("actual_n_ubatch",0)<=value.optInt("actual_n_batch",0)
+                    &&value.optInt("input_ids_count",0)>32&&budget!=null
+                    &&value.optInt("input_ids_count",-1)==budget.optInt("input_ids_count",-2)
+                    &&value.optString("input_ids_sha256").matches("[0-9a-f]{64}")
+                    &&value.optString("input_ids_sha256").equals(budget.optString("input_ids_sha256"))
+                    &&value.optInt("forward_calls",-1)==1&&Boolean.FALSE.equals(value.opt("all_positions"))
+                    &&value.optInt("top_n",-1)==0&&value.optInt("forward_rc",-1)==0
+                    &&Boolean.TRUE.equals(value.opt("shape_valid"))&&value.optInt("n_rows",-1)==1
+                    &&width>0&&width==value.optInt("vocab_size",-1)&&4L*width==logits.bytes.length
+                    &&Boolean.TRUE.equals(value.opt("logits_published"))&&value.optLong("logits_bytes",-1)==logits.bytes.length
+                    &&sha256(logits.bytes).equals(value.optString("logits_sha256"))
+                    &&value.optLong("nonfinite_count",-1)==nonfinite
+                    &&"IEEE754-float32-little-endian".equals(value.optString("logits_encoding"))
+                    &&Boolean.TRUE.equals(value.opt("diagnostic_only"))&&Boolean.FALSE.equals(value.opt("business_action_authorized"))
+                    &&Boolean.TRUE.equals(value.opt("does_not_prove_worker_exit_or_cleanup"));
+            metadata.unchangedPath();logits.unchangedPath();
+            put(receipt,"prefill_logits_sha256",sha256(logits.bytes));put(receipt,"prefill_logits_bytes",logits.bytes.length);
+            put(receipt,"prefill_nonfinite_count_independently_read",nonfinite);
+            put(receipt,"prefill_evidence_binding_valid",bound);return bound;
+        }catch(Exception unavailable){
+            put(receipt,"prefill_evidence_binding_valid",false);put(receipt,"prefill_evidence_error",unavailable.toString());return false;
+        }
     }
 
     private static boolean nativeBudgetValid(JSONObject nativeResult, LocalRuntimeConfig config, int generation) {

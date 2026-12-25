@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.public618.installation-facts.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "actual_version_code": 618,
+  "version_name": "0.618.0-local-bg-litert",
+  "normal_upgrade_from": 616,
+  "source_parent_version": 616,
+  "signing_checkpoint_recorded_installed_predecessor": 615,
+  "passed": true,
+  "installed": true,
+  "controller_and_supervisor_published": true,
+  "model_ready": true,
+  "runtime_preserved": true,
+  "archive_snapshots_equal": true,
+  "archive_roots": 7,
+  "archive_files": 38075,
+  "archive_directories": 4399,
+  "preservation_conditions_passed": 15,
+  "physical_display_inputs": 0,
+  "business_actions": 0,
+  "native": {
+    "total": 74,
+    "retained_from_actual616": 73,
+    "replaced": 1,
+    "added": 0
+  },
+  "runtime_at_installation": {
+    "profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "format_version": 2,
+    "continuous_current_state_claimed": false
+  },
+  "sico_fixed_files": {
+    "count": 2,
+    "both_present": true,
+    "full_sha_size_stat_preserved": true,
+    "import_event_reexecuted": false,
+    "business_pass_claimed": false
+  },
+  "signed_apk": {
+    "bytes": 80490743,
+    "sha256": "0350d005ebfd3f1c4cdd81f8d5a7898eed4d21fa4cb46c01168d58761ce49e7b"
+  },
+  "original_installation": {
+    "bytes": 51348459,
+    "sha256": "70fafed105bc3cf179637089410f7774f8a3993b6247c02f46c7ae0a0acbf936"
+  },
+  "original_join": {
+    "bytes": 145505,
+    "sha256": "cc109fe0a2009f64a7edf8157247966d746c9424299bfc1c572a0e962733ecdf"
+  },
+  "original_publication": {
+    "bytes": 2971,
+    "sha256": "c421c7bdb68ff1869dc7eb3969025b9650c7d2baabf7e15c60f3c75dd727ecde"
+  },
+  "business_success_inferred": false,
+  "public_apk_signed_or_installed": false,
+  "raw_device_identity_distributed": false
+}

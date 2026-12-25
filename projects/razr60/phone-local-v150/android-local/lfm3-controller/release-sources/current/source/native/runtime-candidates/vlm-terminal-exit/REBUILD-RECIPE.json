@@ -1,13 +1,24 @@
 {
   "binary": {
-    "bytes": 263720,
+    "bytes": 263656,
     "local_audit_path_omitted": true,
-    "sha256": "4deffb94e79ea1c460965c29975d71195880c4fa77473cf4736d54a4c858f9ef"
+    "sha256": "da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a"
   },
   "builder": {
-    "bytes": 11011,
+    "bytes": 11228,
+    "path": "native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py",
+    "public_static_audit_paths_omitted": 2,
+    "sha256": "40a920dfc4456c072e0587236eb5efb9cc51d5f6062530682cc3cc5a0213ae3d"
+  },
+  "directory_identity_qualification": {
+    "bytes": 14343,
     "local_audit_path_omitted": true,
-    "sha256": "fc2a487adad333669299ff53950d24d9b8774d92dce8eb2a3cd4c47d9d7ae6fa"
+    "sha256": "1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e"
+  },
+  "native_build_receipt": {
+    "bytes": 10850,
+    "local_audit_path_omitted": true,
+    "sha256": "d4124e8ade9df1089dc4c1eea7aa22f5cfb3385a6d0e6b8abe4c55caffcb2b9f"
   },
   "ndk_release": "r28c",
   "ndk_supplement": {
@@ -15,7 +26,72 @@
     "local_audit_path_omitted": true,
     "sha256": "b31ef924cbbeb4fd8b591ea7af2fb6c4071d38425613af95d925038147741bf1"
   },
+  "parameterized_recorded_commands": [
+    [
+      "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+      "--target=aarch64-linux-android30",
+      "--sysroot=SYSROOT_ROOT",
+      "-std=c11",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=SOURCE_ROOT=hepta-vlm-worker",
+      "-c",
+      "SOURCE_ROOT/native/generation-bridge.c",
+      "-o",
+      "OUTPUT_ROOT/generation-bridge.o"
+    ],
+    [
+      "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+      "--target=aarch64-linux-android30",
+      "--sysroot=SYSROOT_ROOT",
+      "--driver-mode=g++",
+      "-std=c++17",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=SOURCE_ROOT=hepta-vlm-worker",
+      "-pie",
+      "-nostdlib++",
+      "-isystemSOURCE_ROOT/vendor/llama",
+      "-isystemSOURCE_ROOT/vendor/llama/common",
+      "SOURCE_ROOT/native/vlm-worker.cpp",
+      "OUTPUT_ROOT/generation-bridge.o",
+      "-LRUNTIME_ROOT",
+      "-lllama-common",
+      "-lmtmd",
+      "-lllama",
+      "-lggml",
+      "-lggml-base",
+      "-ldl",
+      "-lm",
+      "-Wl,-rpath,$ORIGIN",
+      "-Wl,-rpath-link,RUNTIME_ROOT",
+      "-Wl,-z,max-page-size=16384",
+      "-Wl,-z,now",
+      "-Wl,-z,relro",
+      "-Wl,--no-undefined",
+      "-o",
+      "OUTPUT_ROOT/libhepta_local_vlm_runner.so"
+    ]
+  ],
+  "parent_recipe": {
+    "bytes": 16513,
+    "local_audit_path_omitted": true,
+    "sha256": "1931c47f5d0de433eadf0eaf90ff483bd41f0aaecf7798c24a3dca65b6d3c159"
+  },
   "phone_operations": 0,
+  "public_projection": {
+    "command_paths": "NDK_ROOT, SOURCE_ROOT, OUTPUT_ROOT, SYSROOT_ROOT and RUNTIME_ROOT are caller-supplied canonical directories; flags and order unchanged",
+    "qualification_or_build_reexecuted_by_projection": false,
+    "raw_local_audit_files_distributed": false
+  },
   "runtime": [
     {
       "bytes": 4452696,
@@ -63,13 +139,13 @@
       "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
     }
   ],
-  "schema": "hepta.vlm591.native-rebuild-recipe.v1",
+  "schema": "hepta.vlm618.native-rebuild-recipe.v1",
   "sdk_or_vendor_upgrade": false,
   "source_files": [
     {
-      "bytes": 13128,
+      "bytes": 10381,
       "path": "native/vlm-worker/SOURCE.json",
-      "sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a"
+      "sha256": "accc2b38769ebc93b1a02889608f31ca65bb8275b303d622c9cce1ec1963d321"
     },
     {
       "bytes": 669,
@@ -117,9 +193,9 @@
       "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
     },
     {
-      "bytes": 8085,
+      "bytes": 8658,
       "path": "native/vlm-worker/native/private-io.inc",
-      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+      "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
     },
     {
       "bytes": 7208,
@@ -270,179 +346,72 @@
       "bytes": 33458,
       "path": "native/vlm-worker/vendor/llama/mtmd.h",
       "sha256": "1dc938cd32f21e38c7c3f0b51ab7a70e5c6e0054590c814eb508bad4c5cc6da8"
-    },
-    {
-      "bytes": 11956,
-      "path": "native/vlm-worker/tools/build_android.py",
-      "sha256": "be14cea89896a9b1f300df77a229adceef26b6c75ad0d6643f40c1a03a370e8d"
-    },
-    {
-      "bytes": 1487,
-      "path": "native/vlm-worker/tools/freeze.py",
-      "sha256": "ffc95355ea1986145b7af02edde8c2d90d19af363ff8e99bd019d75c607e215e"
-    },
-    {
-      "bytes": 3841,
-      "path": "native/vlm-worker/tools/test_hash_fence.py",
-      "sha256": "59d38ab537949c2b6d64fcaafb340ab6bcb64961b2bf041b99211029ce114443"
-    },
-    {
-      "bytes": 4024,
-      "path": "native/vlm-worker/tools/test_linked_backends.py",
-      "sha256": "fccfc533438ce86175e67ca06839bf2d01fe760b723945d109a26397836727af"
-    },
-    {
-      "bytes": 5433,
-      "path": "native/vlm-worker/tools/test_opencl_lifecycle.py",
-      "sha256": "1350cf6ad8ee0b273b70aaa454f361613a0e5b80cf681a03ab5fefa021ae665f"
-    },
-    {
-      "bytes": 2987,
-      "path": "native/vlm-worker/tools/test_resident_policy.py",
-      "sha256": "fe3a7b815b376282f4d0132615e86b0c0901a74c61bb74a3c31da4cf144f6a2d"
-    },
-    {
-      "bytes": 3789,
-      "path": "native/vlm-worker/tools/test_resident_resources.py",
-      "sha256": "ee3a46840656589ec1d27ec24573a3b1bf126406fa3eadcea002970f273d1e88"
-    },
-    {
-      "bytes": 3926,
-      "path": "native/vlm-worker/tools/test_runtime_pins.py",
-      "sha256": "053120ef81056270abc868527ee010654e5a415ab412a84690f510de4f0d7777"
-    },
-    {
-      "bytes": 2430,
-      "path": "native/vlm-worker/tools/test_stage_clock.py",
-      "sha256": "fcd2e74bc8a1b47f92a12f33e8ddbe8d2116033b42f14feb0cec210665c658c5"
-    },
-    {
-      "bytes": 5639,
-      "path": "native/vlm-worker/tools/test_vision_init_order.py",
-      "sha256": "3aa47f875984b023ba4ca6d6bd418411909cf40cfbb8e1741f88895631e69802"
-    },
-    {
-      "bytes": 3008,
-      "path": "native/vlm-worker/tests/guard-test.c",
-      "sha256": "6bd082a746cc30844ddc81a39019ee169be7d700bfa3c786e847e437e5cb491d"
-    },
-    {
-      "bytes": 5935,
-      "path": "native/vlm-worker/tests/hash-fence-policy-fixture.cpp",
-      "sha256": "e666ccdb590c8672081e48ec7c7718fc3d5353ca419a859098efaa0c894ea3fb"
-    },
-    {
-      "bytes": 2043,
-      "path": "native/vlm-worker/tests/linked-backends-fixture.cpp",
-      "sha256": "64d386b88fade541b741f1a6f0ad2681eee9a408839b2f4fb7af25d2ad3e2d7f"
-    },
-    {
-      "bytes": 2014,
-      "path": "native/vlm-worker/tests/linked-backends-test.cpp",
-      "sha256": "241dda670ef4ac5ffa1227a7af362440674dd8b4cd2b8473378b56c65a336eaa"
-    },
-    {
-      "bytes": 10274,
-      "path": "native/vlm-worker/tests/opencl-lifecycle-fixture.cpp",
-      "sha256": "a8ba8c89d157f4f27e512b25fa64c9af5b3ea97702e4d0277fb96e2d355219a1"
-    },
-    {
-      "bytes": 7229,
-      "path": "native/vlm-worker/tests/resident-policy-fixture.cpp",
-      "sha256": "3376771e30db1b2f1f55061710a06f6a30a453dafc49ab94b86dd903fa2dc745"
-    },
-    {
-      "bytes": 11836,
-      "path": "native/vlm-worker/tests/resident-resources-fixture.cpp",
-      "sha256": "ee3272cec710624e5c9c81eead41c956760df33e508aad6f01dd1898fe967dd8"
-    },
-    {
-      "bytes": 6376,
-      "path": "native/vlm-worker/tests/runtime-pin-test.c",
-      "sha256": "1579fd248e900cbdd0acb2ec5aeb405192f6a50c9c1f99ff07f6ba7736e2a13b"
-    },
-    {
-      "bytes": 2333,
-      "path": "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json",
-      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
-    },
-    {
-      "bytes": 2097,
-      "path": "native/vlm-worker/tests/stage-clock-test.cpp",
-      "sha256": "bf1ace95b662bc9950120d0c6e8f7e3f1638f4fa89a77de5087d2ad180dca238"
-    },
-    {
-      "bytes": 5643,
-      "path": "native/vlm-worker/tests/vision-init-order-fixture.cpp",
-      "sha256": "9a9083296cb208c76767a61df47b73245fc3bcc0f6fe87c7e9bf0c32367de6d8"
-    },
-    {
-      "bytes": 16593,
-      "path": "native/vlm-worker/tools/test_capacity_diagnostics.py",
-      "sha256": "3dd401f0f55fb8d7712dd631bc8fa677ce0a61865de827b2f040d4108b205bb5"
     }
+  ],
+  "source_parent_616_same_compile_inputs": [
+    "native/vlm-worker/native/admission.h",
+    "native/vlm-worker/native/generation-bridge.c",
+    "native/vlm-worker/native/geniex013-engine.h",
+    "native/vlm-worker/native/geniex013-selected.h",
+    "native/vlm-worker/native/guard-io.h",
+    "native/vlm-worker/native/link-probe.cpp",
+    "native/vlm-worker/native/linked-backends.h",
+    "native/vlm-worker/native/owned-generation.inc",
+    "native/vlm-worker/native/parent-death-guard.h",
+    "native/vlm-worker/native/sha256-dispatch.h",
+    "native/vlm-worker/native/stage-clock.h",
+    "native/vlm-worker/native/vlm-worker.cpp",
+    "native/vlm-worker/vendor/llama/LICENSE",
+    "native/vlm-worker/vendor/llama/PIN.json",
+    "native/vlm-worker/vendor/llama/common/chat.h",
+    "native/vlm-worker/vendor/llama/common/common.h",
+    "native/vlm-worker/vendor/llama/common/jinja/caps.h",
+    "native/vlm-worker/vendor/llama/common/jinja/lexer.h",
+    "native/vlm-worker/vendor/llama/common/jinja/parser.h",
+    "native/vlm-worker/vendor/llama/common/jinja/runtime.h",
+    "native/vlm-worker/vendor/llama/common/jinja/string.h",
+    "native/vlm-worker/vendor/llama/common/jinja/utils.h",
+    "native/vlm-worker/vendor/llama/common/jinja/value.h",
+    "native/vlm-worker/vendor/llama/common/json-schema.h",
+    "native/vlm-worker/vendor/llama/common/json.h",
+    "native/vlm-worker/vendor/llama/common/peg-parser.h",
+    "native/vlm-worker/vendor/llama/common/sampling.h",
+    "native/vlm-worker/vendor/llama/common/trie.h",
+    "native/vlm-worker/vendor/llama/common/unicode.h",
+    "native/vlm-worker/vendor/llama/ggml-alloc.h",
+    "native/vlm-worker/vendor/llama/ggml-backend.h",
+    "native/vlm-worker/vendor/llama/ggml-cpu.h",
+    "native/vlm-worker/vendor/llama/ggml-opt.h",
+    "native/vlm-worker/vendor/llama/ggml.h",
+    "native/vlm-worker/vendor/llama/gguf.h",
+    "native/vlm-worker/vendor/llama/llama-cpp.h",
+    "native/vlm-worker/vendor/llama/llama.h",
+    "native/vlm-worker/vendor/llama/mtmd-helper.h",
+    "native/vlm-worker/vendor/llama/mtmd.h",
+    "native/vlm-worker/tools/build_android.py",
+    "native/vlm-worker/tools/freeze.py",
+    "native/vlm-worker/tools/test_hash_fence.py",
+    "native/vlm-worker/tools/test_linked_backends.py",
+    "native/vlm-worker/tools/test_opencl_lifecycle.py",
+    "native/vlm-worker/tools/test_resident_policy.py",
+    "native/vlm-worker/tools/test_resident_resources.py",
+    "native/vlm-worker/tools/test_runtime_pins.py",
+    "native/vlm-worker/tools/test_stage_clock.py",
+    "native/vlm-worker/tools/test_vision_init_order.py",
+    "native/vlm-worker/tests/guard-test.c",
+    "native/vlm-worker/tests/hash-fence-policy-fixture.cpp",
+    "native/vlm-worker/tests/linked-backends-fixture.cpp",
+    "native/vlm-worker/tests/linked-backends-test.cpp",
+    "native/vlm-worker/tests/opencl-lifecycle-fixture.cpp",
+    "native/vlm-worker/tests/resident-policy-fixture.cpp",
+    "native/vlm-worker/tests/resident-resources-fixture.cpp",
+    "native/vlm-worker/tests/runtime-pin-test.c",
+    "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json",
+    "native/vlm-worker/tests/stage-clock-test.cpp",
+    "native/vlm-worker/tests/vision-init-order-fixture.cpp",
+    "native/vlm-worker/tools/test_capacity_diagnostics.py"
   ],
   "source_root": "native/vlm-worker",
   "target_api": 30,
-  "vendor_opencl_verification_pending": true,
-  "parameterized_recorded_commands": [
-    [
-      "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
-      "--target=aarch64-linux-android30",
-      "--sysroot=SYSROOT_ROOT",
-      "-std=c11",
-      "-O2",
-      "-fPIE",
-      "-Wall",
-      "-Wextra",
-      "-Werror",
-      "-fvisibility=hidden",
-      "-ffile-prefix-map=SOURCE_ROOT=hepta-vlm-worker",
-      "-c",
-      "SOURCE_ROOT/native/generation-bridge.c",
-      "-o",
-      "OUTPUT_ROOT/generation-bridge.o"
-    ],
-    [
-      "NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
-      "--target=aarch64-linux-android30",
-      "--sysroot=SYSROOT_ROOT",
-      "--driver-mode=g++",
-      "-std=c++17",
-      "-O2",
-      "-fPIE",
-      "-Wall",
-      "-Wextra",
-      "-Werror",
-      "-fvisibility=hidden",
-      "-ffile-prefix-map=SOURCE_ROOT=hepta-vlm-worker",
-      "-pie",
-      "-nostdlib++",
-      "-isystemSOURCE_ROOT/vendor/llama",
-      "-isystemSOURCE_ROOT/vendor/llama/common",
-      "SOURCE_ROOT/native/vlm-worker.cpp",
-      "OUTPUT_ROOT/generation-bridge.o",
-      "-LRUNTIME_ROOT",
-      "-lllama-common",
-      "-lmtmd",
-      "-lllama",
-      "-lggml",
-      "-lggml-base",
-      "-ldl",
-      "-lm",
-      "-Wl,-rpath,$ORIGIN",
-      "-Wl,-rpath-link,RUNTIME_ROOT",
-      "-Wl,-z,max-page-size=16384",
-      "-Wl,-z,now",
-      "-Wl,-z,relro",
-      "-Wl,--no-undefined",
-      "-o",
-      "OUTPUT_ROOT/libhepta_local_vlm_runner.so"
-    ]
-  ],
-  "public_projection": {
-    "raw_local_audit_files_distributed": false,
-    "command_paths": "NDK_ROOT, SOURCE_ROOT, OUTPUT_ROOT, SYSROOT_ROOT and RUNTIME_ROOT are caller-supplied canonical directories; argument ordering and flags are retained",
-    "qualification_or_build_reexecuted_by_projection": false
-  }
+  "vendor_opencl_verification_pending": true
 }

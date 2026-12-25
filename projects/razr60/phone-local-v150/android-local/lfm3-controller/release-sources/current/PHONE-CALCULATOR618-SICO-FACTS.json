@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.public618.sico-calculator-case.v1",
+  "version_code": 618,
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "business": "calculator",
+  "business_result": "FAIL",
+  "independent_goal_verified": false,
+  "model_profile": "sico-gui-4b-q4_0",
+  "configuration": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "visual_mode": "tools"
+  },
+  "budget": {
+    "business_seconds": 600,
+    "maximum_rounds": 40
+  },
+  "observed_model_rounds": 2,
+  "routing_model_requests": 0,
+  "selection": "explicit_app_name",
+  "accepted_actions": {
+    "clear_clicks": 1,
+    "arithmetic_digit_keys": 0,
+    "equals": 0,
+    "done": 1
+  },
+  "result_proof": {
+    "clear_observed": true,
+    "expression_observed": false,
+    "equals_accepted": false,
+    "reason": "REQUESTED_EXPRESSION_NOT_OBSERVED",
+    "model_reported_complete": false
+  },
+  "original_cleanup_report": {
+    "model_process_exit_observed": true,
+    "model_exit_code": 0,
+    "model_receipt_valid": true,
+    "broker_exit_code": 0,
+    "broker_eof": true,
+    "target_live_and_recents_absent": true,
+    "owned_outer_release_verified": true,
+    "other_scopes_modified": false
+  },
+  "physical_input_count": 0,
+  "external_model_used": false,
+  "actual_prompt_static_review": {
+    "calculator_progress_projected": true,
+    "observed_keys_required": true,
+    "mental_arithmetic_not_independent_evidence": true,
+    "partial_is_terminal": true,
+    "success_policy_unchanged": true
+  },
+  "timing": null,
+  "independent_native_request_review": "PENDING_AT_THIS_CHECKPOINT",
+  "raw_owner_task_ids_device_identity_or_logs_distributed": false,
+  "evidence_digests": {
+    "task_result": {
+      "bytes": 25635,
+      "sha256": "accdb69057f8d58697a3ac54126cc2779af34602064a7991e13bf51b35994f35"
+    },
+    "resource": {
+      "bytes": 5498,
+      "sha256": "b44d0cccc51c322806e7359f875785505b15adaf8482b55ed0e09543675066ac"
+    },
+    "outer_release_state": {
+      "bytes": 22769,
+      "sha256": "da411c4f72338a297ea08285fc548e45091ba7900d5936b852aed871cb86dcbb"
+    }
+  },
+  "phone_case_reexecuted": false,
+  "old615_failure_reclassified": false
+}
