@@ -1004,12 +1004,43 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
 
     /** The actual visible owner button binds either the personal MainActivity
      * or the separately validated background controller; no screen is migrated. */
+    /** Fresh SDK-visible Main VD facts; host unique ID stays a reference.
+     * The root peer independently binds the actual TaskInfo/Binder and display. */
+    private OrdinaryMainVirtualEntry ordinaryMainVirtualEntry()throws Exception{
+        android.view.Display display=getDisplay();Intent intent=getIntent();
+        if(getClass()!=MainActivity.class||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()
+                ||!controlUiCurrent()||isFinishing()||isDestroyed()||!hasWindowFocus()
+                ||getWindow()==null||!getWindow().getDecorView().isShown()
+                ||display==null||intent==null||getComponentName()==null)
+            throw new IllegalArgumentException("MAIN_VD_OWNER_NOT_VISIBLE");
+        android.content.pm.ActivityInfo info=getPackageManager().getActivityInfo(getComponentName(),0);
+        if(info==null||info.applicationInfo==null||info.targetActivity!=null
+                ||!OrdinaryMainVirtualEntry.PACKAGE.equals(info.packageName)
+                ||!MainActivity.class.getName().equals(info.name)
+                ||!Intent.ACTION_MAIN.equals(intent.getAction())
+                ||!intent.hasCategory(Intent.CATEGORY_LAUNCHER))
+            throw new IllegalArgumentException("MAIN_VD_MANIFEST_OR_INTENT");
+        return OrdinaryMainVirtualEntry.bind(android.os.Process.myUid(),info.applicationInfo.uid,
+                getTaskId(),display.getDisplayId(),display.getFlags(),display.getName(),display.isValid(),isTaskRoot(),
+                getComponentName().flattenToString(),info.launchMode,info.taskAffinity,intent.getFlags(),
+                intent.getIntExtra(BackgroundControlEntry.DISPLAY_EXTRA,-1),
+                intent.getStringExtra(BackgroundControlEntry.UNIQUE_EXTRA),
+                intent.getStringExtra(BackgroundControlEntry.NAME_EXTRA),
+                intent.getStringExtra(BackgroundControlEntry.GENERATION_EXTRA));
+    }
     private org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator controllerUiFromOwnerButton(String owner)throws Exception{
         android.app.Activity activity=this;
         if(activity==null||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())
             throw new IllegalArgumentException("CONTROLLER_UI_MAIN_THREAD_REQUIRED");
         android.view.Display actual=activity.getDisplay();
         if(actual==null||!actual.isValid())throw new IllegalArgumentException("CONTROLLER_UI_DISPLAY_UNAVAILABLE");
+        if(actual.getDisplayId()>1&&activity.getClass()==MainActivity.class){
+            OrdinaryMainVirtualEntry current=ordinaryMainVirtualEntry();
+            return org.trillionnium.hepta.background.PublicPermissionControllerUi.fromOrdinaryMainVirtualButton(
+                    android.os.Process.myUid(),android.os.Process.myPid(),current.task,current.display,
+                    android.os.SystemClock.elapsedRealtime(),HeptaAccessibilityService.sha(owner.getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                    current.hostUnique,current.name,current.generation);
+        }
         if(actual.getDisplayId()>1){
             if(activity.getClass()!=BackgroundControlActivity.class||!controlUiCurrent()
                     ||activity.isFinishing()||activity.isDestroyed()||!activity.hasWindowFocus()
@@ -1126,6 +1157,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             if(!controlUiCurrent())throw new IllegalStateException("CONTROL_ENTRY_NOT_CURRENT");
             if(getClass()==BackgroundControlActivity.class){
                 BackgroundControlEntry current=((BackgroundControlActivity)this).startAttemptEntry();
+                value.put("task_id",current.task).put("display_id",current.display).put("generation",current.generation)
+                        .put("display_name",current.name).put("host_display_unique_id_reference",current.hostUnique)
+                        .put("unique_id_observed_by_app",false).put("validated",true);
+            }else if(getClass()==MainActivity.class&&display!=null&&display.getDisplayId()>1){
+                OrdinaryMainVirtualEntry current=ordinaryMainVirtualEntry();
                 value.put("task_id",current.task).put("display_id",current.display).put("generation",current.generation)
                         .put("display_name",current.name).put("host_display_unique_id_reference",current.hostUnique)
                         .put("unique_id_observed_by_app",false).put("validated",true);

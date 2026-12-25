@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.public626.complete-jar-qualification.v1",
+  "version_code": 626,
+  "passed": true,
+  "complete_jar": {
+    "bytes": 7553995,
+    "sha256": "e73b9bbe48dee2095f564239dd96cbeeee9411610e0ef126e7f21fdf1e980615"
+  },
+  "original_qualification": {
+    "bytes": 10404,
+    "sha256": "1aecb26433177aeb50876b0be7c1612d1b7a642760ef55ddceb472eaf4a2789e"
+  },
+  "production_overlay": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "native_executions": 0,
+  "android_framework_authority_executed": false,
+  "actual_cases": 616,
+  "actual_counted_assertions": 1627,
+  "groups": [
+    {
+      "name": "main_role_and_affected_preselection",
+      "cases": 473,
+      "checks": 883,
+      "includes_paired_host_consumer": true,
+      "result": {
+        "bytes": 15625,
+        "sha256": "6228e24920c4af39cb93bec4cb9b84e4951dcc69d8e6590bf6ea02a1cde64e76"
+      }
+    },
+    {
+      "name": "binary_handoff_protocol",
+      "cases": 8,
+      "checks": null,
+      "result": {
+        "bytes": 3771,
+        "sha256": "cfc37544f4749ccfe8a6baad358a5f2f7ee9b759256c7ade087acfb6c34c150c"
+      }
+    },
+    {
+      "name": "flight_owner_and_paired_reader",
+      "cases": 38,
+      "checks": 554,
+      "java_checks": 274,
+      "host_checks": 280,
+      "result": {
+        "bytes": 2866,
+        "sha256": "a99d39fe616905e1999a7893998f7074d18ad4665c9a98c5570288d15229a5f2"
+      }
+    },
+    {
+      "name": "bounded_boot_reader",
+      "cases": 26,
+      "checks": 56,
+      "result": {
+        "bytes": 6586,
+        "sha256": "6b4ba575e4e3b9ecbc173d3bec252b573183359ffcc374ac63a3585b9bbd3d8b"
+      }
+    },
+    {
+      "name": "ax_node_input_contract",
+      "cases": 54,
+      "checks": 88,
+      "result": {
+        "bytes": 6470,
+        "sha256": "c5a8b25e8c4de4f15095af87502173c7a162647948ec99f3500c81e3de0779e7"
+      }
+    },
+    {
+      "name": "moto_profile_dispatch",
+      "cases": 17,
+      "checks": 46,
+      "java_result_passed": true,
+      "subsequent_wrapper_assertion_failure_preserved": true,
+      "java_reexecution_during_review": false,
+      "result": {
+        "bytes": 4389,
+        "sha256": "4e6eb84ecd945575477a508bdc8837183f6092297b1719f14061d8d75a70d923"
+      }
+    }
+  ],
+  "source_parent_version": 624,
+  "source_files": 1995,
+  "java_sources": 567,
+  "java_classes": 2537,
+  "source_delta": {
+    "modified": 11,
+    "added": 2,
+    "removed": 0
+  },
+  "class_delta": {
+    "unchanged": 2448,
+    "modified": 86,
+    "added": 3,
+    "removed": 0,
+    "proof": {
+      "bytes": 31717,
+      "sha256": "12b5c46653b0e31cdd47644dbf8e93c857c422f4a4a5afbb1e8533f892dc777b"
+    }
+  },
+  "native_from624": {
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "inherited624": {
+    "cases": 964,
+    "counted_assertions": 2970,
+    "reexecuted": false,
+    "counted_as_new": false,
+    "qualification": {
+      "bytes": 9626,
+      "sha256": "3ab74e7e2cbca292f6536b3d4a62435bab40dbf28161ea075d9169d3228792cd"
+    }
+  },
+  "original_host_failures_preserved": true,
+  "private_phone_fixtures_distributed": false,
+  "hardware_numerical_equivalence_verified": false,
+  "scope": "Actual production classes from the complete626 JAR with HOST framework/clock/stream fixtures and paired readers; no Phone business claim."
+}

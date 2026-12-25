@@ -6,7 +6,6 @@ import android.net.LocalSocket;
 import android.net.Credentials;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.provider.Settings;
 import java.io.*;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -96,10 +95,12 @@ final class GeneralAppOwnerPreselectionBroker {
   final AtomicReference<LocalSocket> accepted=new AtomicReference<LocalSocket>();
   final AtomicReference<LocalServerSocket> listener=new AtomicReference<LocalServerSocket>();
   final AtomicBoolean bound=new AtomicBoolean();
+  final ProfileRecoveryBootCount bootCount=new ProfileRecoveryBootCount(SystemClock::elapsedRealtime);
   final GeneralAppOwnerPreselectionProtocol.StartupTransfer phase=new GeneralAppOwnerPreselectionProtocol.StartupTransfer(start);
   Thread watchdog=new Thread(()->{
    while(phase.pending()){
     if(phase.expire(SystemClock.elapsedRealtime(),bound.get())){
+     bootCount.abortForDeadline();
      close(accepted.get());LocalServerSocket server=listener.get();if(server!=null)try{server.close();}catch(IOException ignored){}
      // No VD/organizer/launch exists on this CAS-owned side. A blocked framework
      // call or accept cannot retain an unbounded root process after its deadline.
@@ -119,9 +120,11 @@ final class GeneralAppOwnerPreselectionBroker {
    final Context shell=system.createPackageContext("com.android.shell",0);
    final DisplayManager displays=(DisplayManager)shell.getSystemService(Context.DISPLAY_SERVICE);
    final Object tasks=Class.forName("android.app.ActivityTaskManager").getMethod("getService").invoke(null);
-   need(phase.pending()&&displays!=null&&tasks!=null
-    &&Settings.Global.getInt(shell.getContentResolver(),Settings.Global.BOOT_COUNT)==start.context.bootCount,
-     "OWNER_PRESELECTION_FRAMEWORK_OR_BOOT");
+   need(phase.pending()&&displays!=null&&tasks!=null,"OWNER_PRESELECTION_FRAMEWORK_OR_BOOT");
+   // The standalone root process has no registered IApplicationThread for ContentResolver.
+   // Reuse the bounded, owned SettingsService command and the original bind deadline.
+   PublicOwnGroupBootIdentity.requireCurrent(bootCount,start.context.bootCount,
+    SystemClock.elapsedRealtime(),start.bindDeadline());
    final LocalServerSocket server=new LocalServerSocket(start.socketName);listener.set(server);
    need(phase.pending(),"OWNER_PRESELECTION_INITIAL_EXPIRED");
    final LocalSocket socket=server.accept();accepted.set(socket);

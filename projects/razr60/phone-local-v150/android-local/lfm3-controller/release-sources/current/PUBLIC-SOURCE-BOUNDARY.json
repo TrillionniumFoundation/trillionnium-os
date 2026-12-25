@@ -4,74 +4,52 @@
   "credentials_distributed": false,
   "dependency_dex_equal": true,
   "full_jar_byte_identical": true,
-  "java_source_count": 561,
+  "java_source_count": 567,
   "known_different_members": [
     "assets/hepta-build-identity.json",
     "assets/local-tool-benchmark/corpus.json"
   ],
   "model_weights_distributed": false,
-  "native_equal_actual_source_parent621": 74,
+  "native_equal_source_parent624": 74,
   "native_member_count": 74,
   "native_source_rebuild_performed": false,
+  "new_portable_replays": 0,
   "original_owner_distributed": false,
   "original_phone_permission_pair_distributed": false,
   "original_start_request_distributed": false,
   "owner_apk_reproduced": false,
   "owner_payload_count": 104,
-  "portable_qualifications": [
-    {
-      "cases": 16,
-      "checks": 177,
-      "fixture": "authored synthetic; no original Phone request/pair",
-      "name": "sico",
-      "result": {
-        "bytes": 4665,
-        "path": "PUBLIC-SICO-PROJECTION623.json",
-        "sha256": "49a084e0ad96e60709973e6e3b2c3988c5991829c723f60e6179f22130eacb3f"
-      }
-    },
-    {
-      "cases": 27,
-      "checks": 73,
-      "fixture": "authored synthetic; no original Phone request/pair",
-      "name": "permission_pair",
-      "result": {
-        "bytes": 8931,
-        "path": "PUBLIC-PERMISSION-PAIR623.json",
-        "sha256": "1f0a9ac32d6b79fb8eab52eadb4c081d21302e5d8253bc2bc6ebe079b895050e"
-      }
-    }
-  ],
   "private_corpus_distributed": false,
   "private_device_logs_distributed": false,
   "private_qualification_assets_excluded": 3,
-  "production_source_parent_version": 621,
+  "private_qualification_fixtures_distributed": false,
+  "production_source_parent_version": 624,
   "public_apk_installed_or_phone_test_claimed": false,
   "public_build_comparison": {
-    "bytes": 5558,
-    "path": "PUBLIC-BUILD-COMPARISON623.json",
-    "sha256": "42ad14d652efb55306e63347ca16d3ca33d1c2e68a20ab7eaf503d2387cf1ccd"
+    "bytes": 13849,
+    "path": "PUBLIC-BUILD-COMPARISON626.json",
+    "sha256": "1fa5cc10a4e2f95c0a7d6a6749c5163e08f3d65882e12d0e07c755df44a4a309"
   },
   "public_build_passed": true,
   "public_build_result": {
-    "bytes": 4027,
-    "path": "PUBLIC-BUILD-RESULT623.json",
-    "sha256": "f5998ce6a7f7681df4c658c26ae94bd7ae378093629794fcd484c32e768490d1"
+    "bytes": 4026,
+    "path": "PUBLIC-BUILD-RESULT626.json",
+    "sha256": "2c8a08db780a439ea10a83ccf0716036643a687cd866575a78ff65201c084ea5"
   },
   "public_payload_count": 101,
-  "public_projection_parent_version": 621,
-  "public_source_count": 807,
+  "public_projection_parent_version": 624,
+  "public_source_count": 856,
   "public_synthetic_corpus": {
     "bytes": 1060,
     "path": "assets/local-tool-benchmark/corpus.json",
     "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
   "public_unsigned_apk": {
-    "bytes": 80234074,
-    "sha256": "817a060ece9c93eb2bf1047fb18973049f0f1aa94de13b4594496a4f54d09853"
+    "bytes": 80260071,
+    "sha256": "1dbf1316e638131474d24d894f1d2d3aa4559365196cbf8aaeba1e7160a78d45"
   },
   "raw_device_identity_distributed": false,
   "resources_equal": true,
-  "schema": "hepta.public623.private-owner-boundary.v1",
-  "version_code": 623
+  "schema": "hepta.public626.private-owner-boundary.v1",
+  "version_code": 626
 }

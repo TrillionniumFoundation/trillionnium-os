@@ -347,8 +347,21 @@ final class GeneralAppResource {
         }
         PreparedVisual prepareVisual(WindowOwnership window,String attempt,String modelRun,String observation,
                 String graph,String windowSet,GeneralAppVisualCapture source,ActionDecision action,long originalDeadline)throws Exception {
+            return preparePoint(window,attempt,modelRun,observation,graph,windowSet,source,action,originalDeadline,null);
+        }
+        PreparedVisual prepareAxNode(WindowOwnership window,String attempt,String modelRun,String observation,
+                String graph,String windowSet,GeneralAppVisualCapture source,ActionDecision action,long originalDeadline,
+                GeneralAppObservation.AxNodeClick axNode)throws Exception {
+            if(axNode==null)throw new IllegalStateException("GENERAL_AX_POINT_LIVE_GRANT_REQUIRED");
+            axNode.prepare(this,source,action,modelRun,observation,graph,windowSet,originalDeadline);
+            return preparePoint(window,attempt,modelRun,observation,graph,windowSet,source,action,originalDeadline,axNode);
+        }
+        private PreparedVisual preparePoint(WindowOwnership window,String attempt,String modelRun,String observation,
+                String graph,String windowSet,GeneralAppVisualCapture source,ActionDecision action,long originalDeadline,
+                GeneralAppObservation.AxNodeClick axNode)throws Exception {
             requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();
-            if(source==null||action==null||!action.visualPoint()||!source.frame.imageSha256.equals(action.imageSha256)
+            if(source==null||action==null||(axNode==null?(!action.visualPoint()||!source.frame.imageSha256.equals(action.imageSha256)):
+                    (action.visualPoint()||!source.matchesAxNode(axNode)))
                     ||!observation.equals(source.frame.observationId)||!observation.equals(action.observationId)
                     ||source.frame.displayId!=display||source.frame.windowId!=window.windowId
                     ||!task.equals(source.frame.taskId)||!intent.ownerSha256.equals(source.frame.ownerSha256)
@@ -376,7 +389,7 @@ final class GeneralAppResource {
                     .put("model_run_id",modelRun).put("observation_id",observation).put("graph_sha256",graph).put("window_set_sha256",windowSet)
                     .put("attempt_id",attempt).put("window_ownership_wire",window.wire()).put("image_sha256",source.frame.imageSha256)
                     .put("pixels_sha256",source.pixelsSha256).put("width",source.frame.width).put("height",source.frame.height)
-                    .put("rotation",source.frame.rotation).put("x",action.x).put("y",action.y);
+                    .put("rotation",source.frame.rotation).put("x",axNode==null?action.x:axNode.point.x).put("y",axNode==null?action.y:axNode.point.y);
             if(calendarChild!=null)request.put("calendar_grant_id",calendarChild.grant.id)
                     .put("calendar_date",calendarChild.grant.date.toString())
                     .put("calendar_reading_sha256",calendarChild.reading.sha256)
@@ -397,7 +410,7 @@ final class GeneralAppResource {
                 fresh.requireMatches(selected.target,generation,display,window.windowId,window.taskId,SystemClock.elapsedRealtime());
                 if(fresh.parentTaskId!=window.parentTaskId||!fresh.taskTokenId.equals(window.taskTokenId))
                     throw new IllegalStateException("GENERAL_VISUAL_PREPARATION_TASK_CHANGED");
-                PreparedVisual prepared=new PreparedVisual(request,proof,source,fresh,calendarChild);
+                PreparedVisual prepared=new PreparedVisual(request,proof,source,fresh,calendarChild,axNode);
                 prepared.requireReady();return prepared;
             } catch(Exception error){failure=HeptaAccessibilityService.message(error);throw error;}
             finally {writeVisualRpc(request,actual,failure,"prepare");}
@@ -440,12 +453,15 @@ final class GeneralAppResource {
         final class PreparedVisual {
             final GeneralAppVisualCapture source;final WindowOwnership window;
             final GeneralAppCalendarDateTool.Child calendarChild;
+            private final GeneralAppObservation.AxNodeClick axNode;
             final String id;final long preparedAt,inputDeadline,requestDeadline;
             private final JSONObject request;private final Thread thread=Thread.currentThread();
             private boolean captureIssued,entered,discarded;
             private PreparedVisual(JSONObject request,JSONObject proof,GeneralAppVisualCapture source,WindowOwnership window,
-                    GeneralAppCalendarDateTool.Child calendarChild)throws Exception {
-                this.request=new JSONObject(request.toString());this.source=source;this.window=window;this.calendarChild=calendarChild;
+                    GeneralAppCalendarDateTool.Child calendarChild,GeneralAppObservation.AxNodeClick axNode)throws Exception {
+                this.request=new JSONObject(request.toString());this.source=source;this.window=window;this.calendarChild=calendarChild;this.axNode=axNode;
+                if(axNode!=null&&(calendarChild!=null||!source.matchesAxNode(axNode)))
+                    throw new IllegalStateException("GENERAL_AX_POINT_PRIVATE_SOURCE");
                 if((calendarChild!=null)!=request.has("calendar_grant_id")
                         ||(calendarChild!=null&&calendarChild.roundedPanel)!=org.trillionnium.hepta.background.GeneralAppVisualRequest.roundedOperation(request.getString("op")))
                     throw new IllegalStateException("GENERAL_CALENDAR_PANEL_PRIVATE_REQUEST_SCOPE");
@@ -483,6 +499,7 @@ final class GeneralAppResource {
             void requirePixelScope(GeneralAppObservation view)throws Exception{
                 requireReady();
                 if(calendarChild!=null)calendarChild.requirePanel(view,source);
+                if(axNode!=null)axNode.requirePrepared(view);
             }
             boolean matchesPixels(String full,String panel){
                 return calendarChild==null?source.pixelsSha256.equals(full)

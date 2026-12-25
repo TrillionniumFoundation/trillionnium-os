@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.public626.signing-facts.v1",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "passed": true,
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80539895,
+    "sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "unsigned_owner_apk": {
+    "bytes": 80522112,
+    "sha256": "3e026b0aedb1f8211384e453a900a6ca086291e124a400a3e35987416a8c8ee9"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "signer_invocations": 1,
+  "commands": [
+    {
+      "name": "unsigned-alignment",
+      "exit_code": 0
+    },
+    {
+      "name": "unsigned-badging",
+      "exit_code": 0
+    },
+    {
+      "name": "unsigned-permissions",
+      "exit_code": 0
+    },
+    {
+      "name": "key-certificate",
+      "exit_code": 0
+    },
+    {
+      "name": "sign-once",
+      "exit_code": 0
+    },
+    {
+      "name": "signed-certificate",
+      "exit_code": 0
+    },
+    {
+      "name": "signed-alignment",
+      "exit_code": 0
+    }
+  ],
+  "original_payload_unchanged": true,
+  "no_internet_permission": true,
+  "phone_operations": 0,
+  "installation_established": false,
+  "original_result": {
+    "bytes": 4687,
+    "sha256": "1caa71d1bc91f73208a56474d9ee02a07348166791309b1c3ba422909abea12f"
+  },
+  "signing_secrets_distributed": false,
+  "apk_distributed": false
+}

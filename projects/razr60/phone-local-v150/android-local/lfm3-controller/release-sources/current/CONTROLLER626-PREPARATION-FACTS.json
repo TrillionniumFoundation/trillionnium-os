@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.public626.controller-preparation.v1",
+  "version_code": 626,
+  "host_prepared": true,
+  "actual_installation_bound": false,
+  "published": false,
+  "source_files": 31,
+  "direct_dependencies": 23,
+  "ordinary_loaders": 20,
+  "separate_loaders": [
+    "Mini",
+    "Web"
+  ],
+  "functional": {
+    "bytes": 30558,
+    "sha256": "f4b338fa3023158b0f33d644977eef70363987f498f4b1cd773a026383822814"
+  },
+  "supplemental_metadata": {
+    "bytes": 4904,
+    "sha256": "89f6c6c93afdc882adc389dc8fe721f9193a717ffc2b203c6a42c36b95e42902"
+  },
+  "ready": {
+    "bytes": 2201,
+    "sha256": "93620cdb153af03fa19ea40b43053974438fb7a9151cd113206d7bbb587da4e7"
+  },
+  "prepare": {
+    "bytes": 1860,
+    "sha256": "6b338af6f74ef000b09a5022abbfebe5390b85c02a31d5b9bbd14e16c7eb39bf"
+  },
+  "actual_identity": null,
+  "actual_installation_join": null,
+  "phone_operations": 0,
+  "code_ancestor_version": 623,
+  "qualified_functional_parent": 624,
+  "normal_actual_predecessor": 624,
+  "producer_families": {
+    "math": 21,
+    "mini": 51,
+    "xiaomi": 27,
+    "all_members_byte_identical_to624": true
+  },
+  "web_family": {
+    "byte_identical": 68,
+    "modified": 0
+  },
+  "preselection_family": {
+    "byte_identical": 76,
+    "modified": 46,
+    "total": 122,
+    "whole_family_byte_identical": false
+  },
+  "mini_historical_fixed_artifact": {
+    "from": 623,
+    "to": 626,
+    "retained": 73,
+    "replaced": 1
+  },
+  "normal_operational_native": {
+    "from": 624,
+    "to": 626,
+    "retained": 74,
+    "replaced": 0,
+    "verified_by": "normal comparison and runtime join, not by Mini operational-label parsing"
+  },
+  "paired_readers": [
+    "ordinary_controller_handoff.py",
+    "ordinary_start_refusal.py",
+    "ordinary_flight_calendar.py",
+    "ordinary_moto_notes.py"
+  ],
+  "all_app_pass": false,
+  "final_compact_mini_size_binding_required": true,
+  "final_compact_mini_bytes": null
+}

@@ -436,7 +436,8 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
             throw new IOException("CONTROLLER_UI_TOP_UID_UNKNOWN");
         PublicPermissionControllerUi.BackgroundState background=null;
         if(integer(row,"displayId")>1){
-            if(displays==null||!PublicPermissionControllerUi.BACKGROUND_COMPONENT.equals(top))
+            if(displays==null||(!PublicPermissionControllerUi.BACKGROUND_COMPONENT.equals(top)
+                    &&!PublicPermissionControllerUi.COMPONENT.equals(top)))
                 throw new IOException("CONTROLLER_UI_BACKGROUND_COMPONENT_REQUIRED");
             android.view.Display display=displays.getDisplay(integer(row,"displayId"));
             if(display==null)throw new IOException("CONTROLLER_UI_BACKGROUND_DISPLAY_MISSING");

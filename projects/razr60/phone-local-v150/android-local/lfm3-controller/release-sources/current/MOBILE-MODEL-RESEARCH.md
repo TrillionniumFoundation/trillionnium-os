@@ -1,6 +1,6 @@
 # 手机本地模型、后台执行与测量边界
 
-本页对应623实际安装检查点。完整621提前绑定、620诊断界面、616文本runner和618VLM目录身份修复均保留；623增加Sico原提示四字段投影与携程准备阶段typed ReadChanged收敛。完整公开构建和正常升级完成；当前623 Main LFM3 Calculator通过，同版携程未完成，620 Calculator/Notally、618 Sico失败与HOME历史分别记账。[当前状态](STATUS.json) · [详细模型表](MODELS.zh.md)
+本页对应626源码检查点：完整生产构建、616个受影响HOST用例和签名已完成，最后核实的手机安装仍为624。前两次626正常升级均在外部虚拟显示的原预检门被拒绝，尚未安装，不能声称本次修复已改善真机业务。完整624基础、625的Moto节点输入和626新增MainVD角色、Flight句法、boot读取、Qwen限定分流均已合并。623 Main LFM3 Calculator成功、同版携程/Sico失败以及更早620/618记录分别保留。[当前状态](STATUS.json) · [详细模型表](MODELS.zh.md)
 
 ## 本机运行与外部验收的边界
 
@@ -10,9 +10,17 @@
 
 启动到最终结果必须持续绑定同一目标与资源。只有launchDisplayId不能证明Android没有复用旧task；输入前须核实际task/window/display，收尾再核live、recents、VD与worker。用户主屏的任意像素变化不必然停止任务，但非原子采样不一致或其他Hepta后台会话会令原守卫拒绝。零物理输入不等于已证明任意人工并行。
 
-## 623当前证据与620历史性能
+## 模型可选与专用工具资格
 
-623从实际621保留七项运行配置合同和74个native成员，安装时保留Qwen，后由普通UI保存LFM3再完成计算器1提案/10真实键/437及内外清理。另一次BackgroundControl携程在本地确认未获批准后超时，goal仍false；普通Main携程角色限制另行保留。Sico四字段投影不新增动作或改变answer终止与独立PASS标准，本版视觉业务仍需原件。
+626这组验收请对携程结构化查询、小米结构化查询和Moto专用笔记流程选择 **Qwen3.5 4B / NPU / 8192 / 4**。`search_flights`、`search_products` 与Moto typed流程都有Qwen资格门；菜单中可选择LFM3或Sico，不代表它们取得这些专用工具。LFM3已有计算器与Notally结果及约36–42 tokens/s样本，保留为另一种已证方案，不据此预先宣布所有任务的最佳默认模型。
+
+## 623原手机证据与620历史性能
+
+623从实际621保留七项运行配置合同和74个native成员，安装时保留Qwen，后由普通UI保存LFM3再完成计算器1提案/10真实键/437及内外清理。另一次BackgroundControl携程5模型轮/3输入，在本地确认未获批准后超时，goal仍false；旧普通Main携程角色限制单独保留。
+
+其后Sico携程在preselection INITIAL阶段记录FRAMEWORK_PERMISSION_DENIED，模型尚未启动。两项Sico计算器分别为1轮done/0动作、13轮/13真实点击后表达式不完整和请求期限结束；均无独立业务通过。后一项模型退出137且回执无效，单凭退出码不能归因为NPU崩溃。各项普通外层释放已独立核验，主屏/外屏输入0。[原版本事实](PHONE-RESULTS.md)
+
+Sico四字段投影保留原allowed_done_statuses、done_semantics、completion_rule与tool_rejection；它不新增动作、不把answer改成成功，也不改变独立PASS规则。语法、角色、原生协议与模型任务质量要分别判断。
 
 620 LFM3 Calculator/Notally各有完整业务证明，App请求为7.419s与5.414s，SDK生成TTFT为754.270ms与198.828ms，decode约37.0385与42.2020tokens/s。两项是不同cold工作负载各一例，含hash/create准备；软件HTP0/no-fallback不等于独立硬件trace。[620指标](PHONE-MODEL620-LFM3-FACTS.json) · [623业务](PHONE-CALCULATOR623-LFM3-FACTS.json)
 
@@ -20,7 +28,7 @@
 
 一次普通Sico计算器任务已完成两轮模型调用。实际只有第一轮清除点击，第二轮返回算术文本便结束；独立证明为按键数0、完整表达式未观察到、等号未接受，所以业务仍为FAIL。原任务和资源记录报告模型退出0且回执有效，broker和内外资源正常收尾。此处尚未包含独立native两轮计时或raw输出采集，未据此填TTFT、token/s或内存指标。[本版案例事实](PHONE-CALCULATOR618-SICO-FACTS.json)
 
-实际源码确认calculator_progress完整进入Sico提示，包含实际屏幕按键、原算式和禁止心算替代的要求。answer在未开放success时保持partial并结束任务；本轮不改成功定义、不把模型答案当业务证据。当前Notes、Ctrip业务仍待本版原件；HOME两项初始观察与清理已独立核验，零模型、零目标输入，余45项未运行，不能计入模型业务成功率。[HOME事实](PHONE-HOME618-FACTS.json)
+实际源码确认calculator_progress完整进入Sico提示，包含实际屏幕按键、原算式和禁止心算替代的要求。answer在未开放success时保持partial并结束任务；本轮不改成功定义、不把模型答案当业务证据。该618检查点的Notes、Ctrip业务仍待原件；HOME两项初始观察与清理已独立核验，零模型、零目标输入，余45项未运行，不能计入模型业务成功率。[HOME事实](PHONE-HOME618-FACTS.json)
 
 ## 615失败与618目录修复
 
@@ -51,6 +59,14 @@
 
 ## 完整来源、native与继承
 
+626完整编译567个Java源、2537类。相对完整624，2448类原字节相同、86类改变、3类新增；全部74个native成员相同。六组实际完整JAR资格为616例1627个计数检查，包含配对HOST reader，8个协议case没有另造assertion计数。624原964/2970不重计为本版执行。公开合成fixture、生产原资格和手机结果各自记录。[本版验证](VALIDATION.md) · [公开完整比较](PUBLIC-BUILD-COMPARISON626.json)
+
+新的MainVD角色保留实际owner/token/task/display，Flight两个App解析器与HOST reader同步接受完整查询句。preselection只接已有受限boot读取合同，旧105B错误未记录精确throw点这一限制不变。Moto只让eligible Qwen进入typed公共分享流程，其他profile继续原General循环；625继承的节点点位也必须经过完整AX、fresh pixels与原action claim，不凭序列化坐标取得输入权限。
+
+source624是完整代码父；构建时记录的623与后来真实安装的624是不同事实。固定artifact从623到626为73native同、text1变；当前正常升级624到626为74全同。这两个域由各自原件绑定，不以其中一个替代另一个。31源/23依赖的控制器仍待实际626安装事件发布，不从HOST准备推定当前已安装。
+
+以下623数据保留原版本范围。
+
 623完整编译561个Java源和2,517类。相对621仅Manifest与四个Java叶变化，2,490类原字节同、27类变，74native全同。正式完整JAR新执行406例993检查；公开合成fixture另为43/250，不叠加成业务数。共享Broker的Web方法做常量池解析后的路径比较，原raw字节不同如实记录。[本版比较](PUBLIC-BUILD-COMPARISON623.json) · [资格](VALIDATION.md)
 
 以下618数据保留原版本范围。
@@ -65,7 +81,7 @@
 
 Mini5的历史完整Notes和Mini4.7的原生生成必须保留，但旧Mini5 29文件包已经退役，不再称当前可切换。文件大于RAM仍可能通过映射、专家流式和缓存运行；激活参数不代表下载量、常驻内存或完整任务速度。
 
-Qwen4等作者项目的不同设备、后端、草稿与专家路由条件保留在[MoE研究](MOBILE-MOE-RESEARCH.zh.md)。新的GUI模型卡、HOST完整下载和菜单候选不自动证明本机NPU工具合同、工作资料隔离或业务成功。本版Sico双文件已有普通导入与安装保留证据，两轮连续调用也已记录；完整业务成功仍需新的实际工具和目标证据。
+Qwen4等作者项目的不同设备、后端、草稿与专家路由条件保留在[MoE研究](MOBILE-MOE-RESEARCH.zh.md)。新的GUI模型卡、HOST完整下载和菜单候选不自动证明本机NPU工具合同、工作资料隔离或业务成功。历史Sico双文件已有普通导入与安装保留证据，618两轮连续调用也已记录；这些不证明626安装或Sico完整业务成功，后者仍需新的实际工具和目标证据。
 
 ## 清理与历史事实
 

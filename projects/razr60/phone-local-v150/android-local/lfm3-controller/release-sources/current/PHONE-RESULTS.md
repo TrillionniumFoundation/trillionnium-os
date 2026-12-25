@@ -1,12 +1,18 @@
 # Phone results by actual installed version
 
+## 626 source checkpoint; phone remains624
+
+626 has a completed production build, affected-domain full-JAR qualification and signature. Its first two normal624→626 installation attempts were refused at the original nonphysical-display check, before arming installation or writing private data. There is no installed626 identity, bound626 publication or626 phone business result at this checkpoint. [626 installation facts](INSTALLATION626-FACTS.json)
+
+The actual624 preservation installation and its published controller remain separate completed events. All74 native members in626 equal624; this byte comparison is not an upgrade or business trial. The new MainVD role, complete flight wording, boot reader, Moto dispatch and accessibility input path remain phone-pending. No older failure is relabelled by HOST qualification.
+
 ## 623 normal installation and publication
 
 The signed 623 package completed a normal upgrade from actual 621. The first attempt was refused before installation because a foreign nonphysical display existed; no install command or private write occurred. A separate fresh attempt passed the unchanged admission gates and completed installation. The refusal remains unchanged.
 
 Three archive snapshots matched across seven roots, 39,026 files and 4,469 directories. All 74 native members were retained. Both optional Sico files were present and preserved by full size/SHA/stat checks. Installation performed zero business or physical-screen input. [Installation facts](INSTALLATION623-FACTS.json)
 
-Installation retained Qwen3.5 4B / NPU /8192 /4. A subsequent ordinary Main settings operation saved LFM3 / NPU /8192 /4 and normally released its own scope. Settings and fresh inventory are not business passes. The actual controller and supervisor bind 30 sources and 23 dependencies. [Published-controller facts](CONTROLLER623-FACTS.json)
+Installation retained Qwen3.5 4B / NPU / 8192 / 4. A subsequent ordinary Main settings operation saved LFM3 / NPU / 8192 / 4 and normally released its own scope. Settings and fresh inventory are not business passes. The actual controller and supervisor bind 30 sources and 23 dependencies. [Published-controller facts](CONTROLLER623-FACTS.json)
 
 ## 623 LFM3 Calculator through ordinary Main: PASS
 
@@ -27,17 +33,36 @@ The result was read from the original business terminal. A later cleanup-only ob
 
 ## 623 LFM3 native Ctrip through BackgroundControl: not completed
 
-The supported BackgroundControl entry started the local-model task. A model-proposed action required local confirmation; the displayed control label and reason did not identify a useful action. Confirmation was not approved and expired. The terminal retained verified model/runtime and target, but goal remained false; model/inner cleanup and subsequent normal outer release passed. There is no verified flight-result or fare success. [Versioned Ctrip facts](PHONE-FLIGHT623-LFM3-FACTS.json)
+The supported BackgroundControl entry started the local-model task and reached five model rounds with three actual inputs. A model-proposed action required local confirmation; the displayed control label and reason did not identify a useful action. Confirmation was not approved and expired. The terminal retained verified model/runtime and target, but goal remained false; model/inner cleanup and subsequent normal outer release passed. There is no verified flight-result or fare success. [Versioned Ctrip facts](PHONE-FLIGHT623-LFM3-FACTS.json)
 
 This task also exposed an owner-wording gap in the independent flight-query contract. That original rejection is retained; a later grammar candidate cannot retroactively make this task pass. The supported original wording and future correction require their own fresh task evidence.
 
-The ordinary Main virtual-display role is separately unsupported for native Ctrip's permission locator, which still requires BackgroundControlActivity. Successful Main Calculator execution does not establish Main Ctrip support. The 623 permission-read fix is downstream and does not change that role gate.
+In623, ordinary Main on a virtual display is separately unsupported for native Ctrip's permission locator, which requires BackgroundControlActivity. Successful Main Calculator execution does not establish Main Ctrip support. The623 permission-read fix is downstream and does not change that role gate. Version 626 adds a separate role with HOST qualification; its phone result remains pending.
 
-This checkpoint therefore has two 623 business cases: one Calculator pass and one uncompleted Ctrip case. Notes, Sico visual business, Web and HOME results remain pending. Settings, inventory, HOST qualification and resource cleanup do not add business passes.
+The original two-case623 checkpoint is preserved. The additional623 entries below record later Sico attempts separately. Settings, inventory, HOST qualification and resource cleanup do not add business passes.
+
+## 623 Sico native Ctrip: preselection refused before a model task
+
+The ordinary UI had saved Sico-GUI4B / NPU / tools /8192 /4. Start reached target-unbound preselection but the local socket connection was refused. The original broker terminal recorded `FRAMEWORK_PERMISSION_DENIED` in `INITIAL`; drain reported exit70, no adoption, no virtual display and no input. The model process had not started. Inner cleanup and subsequent normal outer release were verified.
+
+The105-byte terminal does not identify a precise throw site. This is a preselection failure, not a Sico inference-quality result. The 626 boot-reader integration addresses a confirmed source-contract gap, but cannot supply the missing throw-site evidence or retroactively make this attempt succeed. [Sanitized preselection facts](PHONE-FLIGHT623-SICO-PRESELECTION-FACTS.json)
+
+## 623 Sico Calculator: answer without App execution
+
+One task returned done/partial after one model round, with zero business actions. Independent Calculator proof remained `CLEAR_AND_READBACK_REQUIRED`. The app had previously displayed the same arithmetic task; a correct answer string therefore did not show newly performed key presses. The original normal outer release passed, with other scopes unchanged and zero main/cover input.
+
+A second task used a fresh expression. It completed13 model rounds and accepted13 actual clicks. After the final clear, only three expression keys were observed; equals was not accepted and the requested full expression/result was not proved. The task ended with a resident-request deadline error. Process exit and cleanup were known, but the model cleanup reported exit137 with an invalid receipt. Exit137 alone does not establish an NPU crash or a successful native close. Subsequent normal outer release passed.
+
+| Actual623 Sico attempt | Business evidence | Outcome |
+| --- | --- | --- |
+| Previously displayed expression | One done/partial reply; zero actions | FAIL: clear/readback required |
+| Fresh expression | 13 rounds /13 accepted clicks; incomplete expression; no equals | FAIL: requested expression not observed and request deadline |
+
+No raw-output reconstruction, uncollected token timing or hardware attribution is added here. These two failures remain separate from the earlier618 consecutive-call evidence and from the626 HOST fixes. [Sanitized Calculator facts](PHONE-CALCULATOR623-SICO-FACTS.json)
 
 ## 620 LFM3 historical Calculator and Notally passes
 
-Two complete cases on actual 620 independently passed: Calculator used one typed proposal and ten real keys with result 437; Notally saved, left the editor, reopened the uniquely titled note and verified its exact contents. Both used local LFM3 / NPU /8192 /4 and completed owned cleanup. They remain 620 cases, not 623 retests.
+Two complete cases on actual 620 independently passed: Calculator used one typed proposal and ten real keys with result 437; Notally saved, left the editor, reopened the uniquely titled note and verified its exact contents. Both used local LFM3 / NPU / 8192 / 4 and completed owned cleanup. They remain 620 cases, not 623 retests.
 
 | Original request | Prompt / generated | SDK TTFT | Decode | App / native interval |
 | --- | --- | --- | --- | --- |
@@ -58,7 +83,7 @@ The sections below retain their original versioned evidence and checkpoint scope
 
 The signed 618 package completed a normal upgrade from actual 616. The original installation passed all 15 recorded preservation conditions. All three archive snapshots matched across seven roots, 38,075 files and 4,399 directories. It retained 73 native members and replaced only the pinned VLM runner; the text-worker changes from 616 remain. Both previously imported Sico files were present and preserved by size, complete SHA and stat checks. Installation issued zero business or physical-screen inputs. [Sanitized installation facts](INSTALLATION618-FACTS.json)
 
-The installation retained Qwen3.5 4B / NPU /8192 /4. This is an event-time configuration, not a claim that later ordinary UI settings cannot change. The ordinary controller, supervisor and separate Web entry were published against actual 618. The 18 original HOST loaders, bound Mini installation and additional Web loader passed; these are not model or app-business trials.
+The installation retained Qwen3.5 4B / NPU / 8192 / 4. This is an event-time configuration, not a claim that later ordinary UI settings cannot change. The ordinary controller, supervisor and separate Web entry were published against actual 618. The 18 original HOST loaders, bound Mini installation and additional Web loader passed; these are not model or app-business trials.
 
 This checkpoint records one actual 618 business execution and zero business passes. The Calculator case below failed its independent goal after two model rounds. The independent public build reproduced the complete production JAR, DEX, resources and native payload. Its public unsigned APK was not installed. [Public comparison](PUBLIC-BUILD-COMPARISON618.json)
 

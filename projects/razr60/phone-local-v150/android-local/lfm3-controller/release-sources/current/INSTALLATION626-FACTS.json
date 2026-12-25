@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.public626.installation-checkpoint.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "signed_apk": {
+    "bytes": 80539895,
+    "sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "last_verified_installed_version": 624,
+  "last_verified_installed_name": "0.624.0",
+  "installed626": false,
+  "actual626_identity": null,
+  "actual626_installation_join": null,
+  "automatic_retry": false,
+  "foreign_scope_modified": false,
+  "global_device_idle_claimed": false,
+  "normal_predecessor_version": 624,
+  "normal_host_check_passed": true,
+  "normal_runtime_alternatives": 7,
+  "current_native_comparison": {
+    "from": 624,
+    "to": 626,
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "recorded_build_time_predecessor": 623,
+  "historical_artifact_comparison": {
+    "from": 623,
+    "to": 626,
+    "retained": 73,
+    "replaced": 1
+  },
+  "source_parent_version": 624,
+  "source_parent_installation_at_build": "NOT_ESTABLISHED_BY_THE_BUILD_RECEIPT",
+  "actual626_runtime_configuration": null,
+  "current_configuration_inferred_from_old_setting": false,
+  "raw_device_identity_distributed": false,
+  "phone_business_cases626": 0,
+  "phone_business_passes626": 0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "PREINSTALL_REFUSAL",
+      "error": "nonphysical display exists",
+      "installed": false,
+      "installation_armed": false,
+      "install_command_issued": false,
+      "private_writes": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_actions": 0,
+      "original_result": {
+        "bytes": 383240,
+        "sha256": "de6c2a72c190976464720cf4eefbb869b587c42847164ea739f57fd3858f756d"
+      }
+    },
+    {
+      "attempt": 2,
+      "outcome": "PREINSTALL_REFUSAL",
+      "error": "nonphysical display exists",
+      "installed": false,
+      "installation_armed": false,
+      "install_command_issued": false,
+      "private_writes": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_actions": 0,
+      "original_result": {
+        "bytes": 383241,
+        "sha256": "5798171ff642bb61fe68797dbd8b7a07d5e3e5e8ffea2526784ca7cd5af99fdc"
+      }
+    }
+  ]
+}

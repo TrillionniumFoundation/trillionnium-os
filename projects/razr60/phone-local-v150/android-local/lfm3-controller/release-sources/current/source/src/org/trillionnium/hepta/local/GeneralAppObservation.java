@@ -1511,6 +1511,7 @@ final class GeneralAppObservation implements AutoCloseable {
         GroundingRejection noteConflict=calendarNode==null?notallyEditHistoryRejection(
                 run.resource.target(),run.notes,notes,evidence,action,modelRunId,run.task,run.resource.generation,verdict):null;
         if(noteConflict!=null)throw noteConflict;
+        if(axNodePointCandidate(action,proposed,verdict))return dispatchAxNodePoint(action,modelRunId);
         if(flightLoginDetour)need(verdict==GeneralAppActionPolicy.Verdict.ALLOW&&calendarNode==null,
                 "GENERAL_FLIGHT_LOGIN_RETURN_ORIGINAL_POLICY");
         final GeneralAppFlightResult.LoginReturn loginReturn=flightLoginDetour?
@@ -1983,6 +1984,162 @@ final class GeneralAppObservation implements AutoCloseable {
             if(focused!=null&&focused!=target.handle)focused.recycle();
             if(root!=null&&root!=target.handle&&root!=focused)root.recycle();
             if(window!=null)window.recycle();
+        }
+    }
+
+    /** Private App-side custody for one text-model-selected AX title control.
+     * This never changes the model decision into an image/coordinate decision. */
+    static final class AxNodeClick {
+        final GeneralAppObservation source;final ActionDecision action;final String modelRun;
+        final GeneralAppAxNodePoint point;final long deadline;
+        private final GeneralAppResource resource;private final LocalInference inference;private final Object configuration;
+        private final Thread thread=Thread.currentThread();
+        private GeneralAppObservation fresh;private boolean imageIssued,preparationIssued;
+        private AxNodeClick(GeneralAppObservation source,ActionDecision action,String modelRun,long deadline)throws Exception{
+            this.source=source;this.action=action;this.modelRun=modelRun;this.deadline=deadline;
+            resource=source.run.resource;inference=source.run.inference;configuration=source.run.runtime.configuration();
+            point=GeneralAppAxNodePoint.inspect(source.evidence,action.nodeId);
+            requireWindow(source);
+        }
+        void requireOwnerThread()throws Exception{need(Thread.currentThread()==thread,"GENERAL_AX_POINT_OWNER_THREAD");}
+        void requireWindow(GeneralAppObservation view)throws Exception{
+            GeneralAppSession.Run run=source.run;run.requireCurrent();run.resource.requireReadActive();
+            need((view==source||view==fresh)&&view.run==run&&!view.closed&&view.visual==null
+                    &&view.calendarRead==null&&view.calendarVisual==null
+                    &&run.resource==resource&&resource.selected==run.selected&&run.inference==inference
+                    &&run.inference.configuration()==configuration&&run.runtime.configuration()==configuration
+                    &&GeneralAppSession.generalBoundTextToolsConfiguration(run.runtime.configuration())
+                    &&run.inference.requiresObservedBinding()&&!run.inference.acceptsObservedImage()
+                    &&action.toolChildOrigin==null&&!action.visualPoint()&&"click".equals(action.action)
+                    &&source.id.equals(action.observationId)&&point.pkg.equals(action.packageName),
+                    "GENERAL_AX_POINT_LIVE_TEXT_DOMAIN");
+            need(point.task.equals(run.task)&&point.owner.equals(run.intent.ownerSha256)
+                    &&point.authorization.equals(run.authorization.sha256)&&point.generation.equals(run.resource.generation)
+                    &&point.target.equals(run.resource.target().sha256)&&point.uid==run.resource.target().fullUid
+                    &&point.display==run.resource.display&&point.display>1,
+                    "GENERAL_AX_POINT_LIVE_OWNER_CHANGED");
+            GeneralAppNotes.Meaning meaning=view.notes.meaning(action.nodeId);Node node=view.graph.nodes.get(action.nodeId);
+            need(view.notes.supported&&!view.notes.notally&&view.notes.editor&&!view.notes.titleDialog
+                    &&view.notes.progress==run.notes&&meaning!=null&&GeneralAppNotes.TITLE.equals(meaning.role)
+                    &&view.notes.allows(meaning,"click",null)&&node!=null
+                    &&view.clicks.containsKey(node.id)&&view.axPolicy(node,"click")==GeneralAppActionPolicy.Verdict.ALLOW,
+                    "GENERAL_AX_POINT_CURRENT_ALLOWED_TITLE");
+            point.requireSame(GeneralAppAxNodePoint.inspect(view.evidence,action.nodeId));
+            need(node.fingerprint.equals(point.fingerprint),"GENERAL_AX_POINT_LIVE_NODE_CHANGED");
+            view.graph.requireWindowCurrent();
+        }
+        void requireCurrent(GeneralAppObservation view,long cutoff,boolean completeGraph)throws Exception{
+            requireWindow(view);
+            need(cutoff<=deadline&&SystemClock.elapsedRealtime()<cutoff
+                    &&SystemClock.elapsedRealtime()-source.started<90000,"GENERAL_AX_POINT_ORIGINAL_DEADLINE");
+            if(completeGraph)try(Graph current=Graph.read(view.run,cutoff)){
+                freshNeed(view.graph.sha256.equals(current.sha256)&&view.graph.window.same(current.window),
+                        "GENERAL_AX_POINT_COMPLETE_GRAPH_CHANGED");
+                Node n=finalInputNode(view.graph,current,view.graph.nodes.get(point.node),"GENERAL_AX_POINT_CAPTURE");
+                requireNode(current,n);
+            }
+            WindowOwnership current=view.run.resource.window(view.graph.window.id,view.graph.window.task,
+                    Math.min(cutoff,SystemClock.elapsedRealtime()+4000));
+            freshNeed(view.after.taskTokenId.equals(current.taskTokenId)&&view.after.parentTaskId==current.parentTaskId,
+                    "GENERAL_AX_POINT_CURRENT_TASK_CHANGED");
+            view.run.requireCurrent();need(SystemClock.elapsedRealtime()<cutoff,"GENERAL_AX_POINT_ORIGINAL_DEADLINE");
+        }
+        void beginImage(GeneralAppObservation view,long cutoff)throws Exception{
+            requireOwnerThread();need(view==source&&!imageIssued&&cutoff==deadline,"GENERAL_AX_POINT_ONE_LOCAL_SOURCE");
+            requireWindow(view);imageIssued=true;
+        }
+        void bindFresh(GeneralAppObservation current)throws Exception{
+            requireOwnerThread();need(imageIssued&&fresh==null&&current!=source&&current.run==source.run,
+                    "GENERAL_AX_POINT_NEW_OBSERVATION_REQUIRED");
+            point.requireSame(GeneralAppAxNodePoint.inspect(current.evidence,point.node));
+            fresh=current;requireCurrent(current,deadline,false);
+        }
+        void prepare(GeneralAppResource resource,GeneralAppVisualCapture image,ActionDecision decision,String requestRun,
+                String observation,String graph,String windows,long cutoff)throws Exception{
+            requireOwnerThread();need(!preparationIssued&&fresh!=null&&resource==source.run.resource
+                    &&decision==action&&modelRun.equals(requestRun)&&source.id.equals(observation)
+                    &&point.graph.equals(graph)&&point.windows.equals(windows)&&cutoff==deadline
+                    &&image!=null&&image.matchesAxNode(this),"GENERAL_AX_POINT_PRIVATE_PREPARATION");
+            requireWindow(fresh);point.requireGeometry(image.frame.displayId,image.frame.width,image.frame.height);
+            preparationIssued=true;
+        }
+        void requirePrepared(GeneralAppObservation view)throws Exception{
+            need(preparationIssued&&view==fresh,"GENERAL_AX_POINT_PREPARED_VIEW");requireWindow(view);
+        }
+        void requireNode(Graph graph,Node node)throws Exception{
+            need(graph!=null&&node!=null&&graph.run==source.run&&graph.sha256.equals(point.graph)
+                    &&graph.window.set.sha256.equals(point.windows)&&graph.window.display==point.display
+                    &&graph.window.id==point.window&&graph.window.task==point.androidTask
+                    &&node.id.equals(point.node)&&node.path.equals(point.path)&&node.fingerprint.equals(point.fingerprint)
+                    &&node.bounds.contains(point.x,point.y),"GENERAL_AX_POINT_FINAL_NODE_CHANGED");
+        }
+    }
+
+    private boolean axNodePointCandidate(ActionDecision action,Node node,GeneralAppActionPolicy.Verdict verdict){
+        GeneralAppNotes.Meaning meaning=notes.meaning(node.id);
+        return verdict==GeneralAppActionPolicy.Verdict.ALLOW&&action.toolChildOrigin==null&&!action.visualPoint()
+                &&"click".equals(action.action)&&!run.inference.acceptsObservedImage()
+                &&GeneralAppSession.generalBoundTextToolsConfiguration(run.runtime.configuration())
+                &&notes.supported&&!notes.notally&&notes.editor&&!notes.titleDialog&&meaning!=null
+                &&GeneralAppNotes.TITLE.equals(meaning.role)&&notes.allows(meaning,"click",null);
+    }
+
+    /** Select one route before any dispatch. No ACTION_CLICK is attempted here,
+     * and a failed/unknown v8 result never falls back to an AX action. */
+    private JSONObject dispatchAxNodePoint(ActionDecision action,String modelRunId)throws Exception{
+        final long originalDeadline=actionPreparationDeadline(SystemClock.elapsedRealtime(),started,
+                run.workDeadline(),run.resource.expires);
+        final AxNodeClick bound=new AxNodeClick(this,action,modelRunId,originalDeadline);
+        final GeneralAppVisualCapture image=GeneralAppVisualCapture.captureAxNode(this,originalDeadline,bound);
+        need(visual==null&&modelFrame()==null&&!evidence.getBoolean("image_captured"),
+                "GENERAL_AX_POINT_NO_MODEL_IMAGE");
+        try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline,"GENERAL_APP_AX_POINT")){
+            bound.bindFresh(fresh);
+            freshNeed(graph.window.same(fresh.graph.window)&&after.taskTokenId.equals(fresh.after.taskTokenId)
+                    &&after.parentTaskId==fresh.after.parentTaskId,"GENERAL_AX_POINT_FRAME_CHANGED");
+            final Node selected=finalInputNode(graph,fresh.graph,graph.nodes.get(action.nodeId),"GENERAL_AX_POINT_PREPARE");
+            bound.requireNode(fresh.graph,selected);
+            final String attempt=UUID.randomUUID().toString();
+            final GeneralAppResource.PreparedVisual prepared=run.resource.prepareAxNode(fresh.after,attempt,modelRunId,
+                    id,graph.sha256,graph.window.set.sha256,image,action,originalDeadline,bound);
+            final GeneralAppVisualCapture.Fresh actual=image.capturePrepared(fresh,prepared);
+            JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
+                    .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation).put("model_run_id",modelRunId)
+                    .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
+                    .put("target_sha256",run.resource.target().sha256).put("observation_id",id).put("fresh_observation_id",fresh.id)
+                    .put("graph_sha256",fresh.graph.sha256).put("window_set_sha256",fresh.graph.window.set.sha256).put("action","click")
+                    .put("node_id",selected.id).put("node_path",selected.path).put("input_route","general_app_ax_node_v8")
+                    .put("ax_node_point",bound.point.evidence()).put("image_sha256",image.frame.imageSha256)
+                    .put("pixels_sha256",image.pixelsSha256).put("x",bound.point.x).put("y",bound.point.y)
+                    .put("local_input_freshness_image",image.evidence).put("fresh_visual",actual.evidence())
+                    .put("model_decision_schema",action.actionSchema).put("model_supplied_coordinates",false)
+                    .put("image_sent_to_model",false).put("fallback_after_ax_dispatch",false)
+                    .put("original_preparation_deadline_elapsed_ms",originalDeadline)
+                    .put("display_id",fresh.graph.window.display).put("window_id",fresh.graph.window.id).put("task_id_android",fresh.graph.window.task)
+                    .put("window_ownership",new JSONObject(prepared.window.evidence()))
+                    .put("dispatch_attempted",false).put("accepted",JSONObject.NULL).put("physical_input",false)
+                    .put("action_sha256",GeneralAppConfirmation.actionHash(action)).put("requires_human_confirmation",false)
+                    .put("confirmation_nonce",JSONObject.NULL).put("text_utf8_bytes",0).put("text_sha256",JSONObject.NULL);
+            GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            GeneralAppSession.DispatchClaim claim=null;Exception failure=null;
+            try(FinalInputRead finalRead=fresh.finalInputRead(prepared,receipt)){
+                final Node target=finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_AX_POINT_FINAL");
+                bound.requireNode(finalRead.graph,target);finalRead.requireNodeCurrent(target);
+                actual.requireFor(image,prepared);bound.requirePrepared(fresh);prepared.requireReady();finalRead.requireReady();
+                claim=run.claimAction(attempt);need(claim!=null,"GENERAL_APP_ATTEMPT_STOPPED_OR_CONSUMED");
+                GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);finalRead.requireReady();
+                boolean accepted=claim.invoke(()->{
+                    JSONObject root=prepared.send(actual);receipt.put("root_visual_receipt",root);return root.getBoolean("ok");
+                });
+                if(accepted)run.notes.accepted(fresh.notes,fresh.notes.meaning(selected.id),action.action,action.text);
+                run.actionReturned(action,accepted,graph.sha256);need(accepted,"GENERAL_AX_POINT_NOT_ACCEPTED");
+            }catch(Exception unknown){failure=unknown;receipt.put("error",HeptaAccessibilityService.message(unknown));}
+            if(claim!=null)receipt.put("dispatch_attempted",claim.dispatchAttempted).put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);
+            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("replay_allowed",false);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            if(failure!=null){if(claim==null&&failure instanceof StaleFrame)throw failure;throw new IllegalStateException(HeptaAccessibilityService.message(failure));}
+            return receipt;
         }
     }
 

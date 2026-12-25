@@ -1,14 +1,16 @@
-# Hepta 624 user guide
+# Hepta user guide — 626 source checkpoint
 
 Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-624 has completed a preservation installation and controller publication. Individual 624 phone business workflows remain separately accepted. A prepared queue, a readable page or a HOST test is not a business pass.
+The last verified phone is 624. Version 626 is built, qualified and signed, but its first two normal-installation attempts were refused by the existing foreign-display guard before installation. The controls below retain the verified 624 interface; the new 626 role and grammar are identified explicitly. A prepared queue, readable page, HOST test or saved model is not a business pass.
 
 ## Prepare and choose Qwen NPU
 
 If Start is disabled, tap **“查看下一步”** and follow the current reason. Requirements include a connected accessibility service, permitted local root access, complete model files, available memory, an enabled and unlocked work profile, and no unresolved original task or cleanup. The UI provides **“启用无障碍”**, **“打开 Magisk 管理器”**, **“核验后台执行权限”** and, when appropriate, **“清理上一次通用任务”**.
 
 Open **“选择本地模型”**, choose the entry beginning **“Qwen3.5 4B · Hexagon NPU（实验）”**, then tap **“保存”**. Read the actual **“当前配置”** after the transaction: Qwen, NPU, 8192 context and four threads. This is the recommended configuration, not a claim that a past setting remains current. Installation preserved the setting at installation time; later UI saves can change it. Missing files must be imported through the normal workflow. Sico model/projector files and the different Mini profiles are not interchangeable.
+
+For the 626 acceptance workflows, use **Qwen3.5 4B / NPU / 8192 / 4** for the typed flight search, typed product search and typed Moto Notes route. These specialized tools are not offered to LFM3 or Sico merely because those profiles appear in the model menu. LFM3's earlier Calculator and Notally speed/result samples remain useful separate evidence; they do not establish the best default model for every App.
 
 ## Start a concrete task
 
@@ -18,9 +20,25 @@ Open **“选择本地模型”**, choose the entry beginning **“Qwen3.5 4B ·
 4. Enter one goal under **“指令输入（点击开始后执行）”**. The offered limits are five minutes/20 rounds or ten minutes/40 rounds.
 5. Tap **“开始任务”** once. Keep the controller visible when the UI requests it for identity or permission handoff. After admission, the phone runs the observation/model/action loop.
 
-For a first Notes task, manually choose NotallyX and use a new unique quoted title and body. Request save, leave the editor, reopen from the list by title, and exact readback. Quoted body line breaks are preserved; each field remains limited to94 UTF-16 code units. Calculator completion needs real keys and a newly observed result, not the model's answer.
+For a first Notes task, manually choose NotallyX and use a new unique quoted title and body. Request save, leave the editor, reopen from the list by title, and exact readback. Quoted body line breaks are preserved; each field remains limited to 94 UTF-16 code units. Calculator completion needs real keys and a newly observed result, not the model's answer.
 
-624 adds a public text-share route for Moto Notes because the target app itself prevents its title widget from editing outside the main display. Saving, leaving, listing and exact reopening still require real phone evidence. Product and flight queries need real result cards; search is not checkout or payment.
+The retained 624 Moto Notes route uses the target App's public text-share entry. In 626, only eligible Qwen3.5 4B / NPU / 8192 / 4 requests enter this typed workflow; LFM and Sico retain the General loop and are not made Qwen requests. Either path must save, leave, list and reopen with exact title/body evidence. HOST qualification does not establish that the target's title dialog can be opened on the phone.
+
+A complete authored Moto example is:
+
+```text
+在Moto笔记中创建笔记，标题为“本地记录001234”，正文为“订单编号 001234，预算 199.00 元，数量 2。”。保存后离开编辑页，再从笔记列表重新打开，逐字核对标题和正文。
+```
+
+Use a new unique title for each actual task. Leading zeros, punctuation and decimal formatting are content to preserve, not values to normalize.
+
+The 626 parsers and paired reader also accept this authored flight-query example:
+
+```text
+在携程查询2027年2月18日广州到杭州的单程机票，1位成人，经济舱。读取真实航班和价格，只查询，不预订、不下单、不付款。
+```
+
+Replace the date and route with the user's intended query. This is a syntax example, not observed availability or a completed booking. Product and flight goals need real current result cards; search is not checkout or payment.
 
 ## Accounts and the visible Ctrip login window
 
@@ -36,12 +54,12 @@ Use **“任务与清理记录（展开）”** and **“查看原始任务详�
 
 **“停止”** requests cancellation of the current task. Wait for its actual terminal state or recovery instructions before starting another. Recovery does not relabel a failed business as a success, and historical saved-note cards do not establish a save by the current task.
 
-Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their 23 entry-class members are byte-identical between actual 623 and 624; no HOST test extras are needed for ordinary buttons. Shared business code changed and is separately qualified. The real 623 Main-VD Calculator result 437 remains a 623 result. [Entry source facts](MAIN-ENTRY624-FACTS.json)
+Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their unchanged 623→624 entry implementation and the real623 Main-VD Calculator result remain historical facts. Version 626 adds a separate owned virtual-display Main role to the ordinary permission handoff; it does not replace Main with BackgroundControl or relax task/token/display checks. [626 role facts](MAIN-ENTRY626-FACTS.json) · [624 entry facts](MAIN-ENTRY624-FACTS.json)
 
-Native Ctrip permission ownership accepts a real focused ordinary Main on physical display0/1, or a separately identified BackgroundControl on an owned virtual display. Ordinary Main placed on a virtual display does not yet support that Ctrip role. A BackgroundControl test cannot be relabelled as complete ordinary-Main phone acceptance.
+For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. At this uninstalled 626 checkpoint, ordinary Main-VD Ctrip phone acceptance is still pending. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
 
 ## On-phone execution and outstanding acceptance
 
 The app itself starts the local privileged broker and native model process. Leaving the UI detaches listeners rather than directly stopping the General task, subject to the visible startup handoff requirements. This source path is not proof of successful new tasks after USB disconnection, Wi-Fi debugging shutdown or reboot; lock-screen continuation, sustained power/temperature and unrestricted human main-screen concurrency also remain separately tested conditions.
 
-The current 47-app plan, 53 business-app inventory, 8 auxiliary packages and 18 prepared targets are explicitly separated in [APP-COVERAGE.md](APP-COVERAGE.md). None is an all-app pass count. [The preceding 623 guide](USER-GUIDE623.md) is retained verbatim.
+The current 47-app plan, 53 business-app inventory, 8 auxiliary packages and 18 prepared targets are explicitly separated in [APP-COVERAGE.md](APP-COVERAGE.md). None is an all-app pass count. The preceding [624 guide](USER-GUIDE624.md) and [623 guide](USER-GUIDE623.md) are retained verbatim.

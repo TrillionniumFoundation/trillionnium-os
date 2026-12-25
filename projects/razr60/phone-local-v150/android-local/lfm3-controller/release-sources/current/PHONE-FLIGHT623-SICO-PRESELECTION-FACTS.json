@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.public623.sico-preselection-failure.v1",
+  "actual_version": 623,
+  "target": "Ctrip",
+  "controller_entry": "BackgroundControl",
+  "configured_model": {
+    "profile": "sico-gui-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "visual_mode": "tools"
+  },
+  "business_started": false,
+  "model_process_started": false,
+  "model_quality_evaluated": false,
+  "error": "Connection refused",
+  "broker_terminal": {
+    "state": "INITIAL",
+    "error": "FRAMEWORK_PERMISSION_DENIED",
+    "bytes": 105,
+    "sha256": "337627e0553ad89353e4223eeb541c71cd809d61a0d78bf97e579db6ecc37f66"
+  },
+  "model_terminal": {
+    "bytes": 1529,
+    "sha256": "74788da2cb8ffd6ab0c9d6f0434e61f0146f51b2006a1e6fc73a7634082d77e3"
+  },
+  "drain": {
+    "bytes": 461,
+    "sha256": "dab45a81f8d2819d47427489ffd1408b0b72daab9b17a8d122713337d0d5e6cb",
+    "exit_code": 70,
+    "adopted": false,
+    "virtual_display_created": false,
+    "inputs": 0
+  },
+  "precise_throw_site_observed": false,
+  "cleanup_known": true,
+  "normal_outer_release_verified": true,
+  "main_cover_inputs": 0,
+  "later_source_fix_changes_original_outcome": false,
+  "original_owner_and_device_identity_distributed": false
+}

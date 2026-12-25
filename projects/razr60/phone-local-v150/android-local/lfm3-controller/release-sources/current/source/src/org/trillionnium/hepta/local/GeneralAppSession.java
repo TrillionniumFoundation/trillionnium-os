@@ -1243,9 +1243,8 @@ final class GeneralAppSession {
                             if(productDetail.active()&&productDetailWorkflowResult==null)productDetailWorkflowResult=productDetail.evidence(false);
                         }
                     }
-                }else if(resource!=null&&GeneralAppMotoNotesTool.target(resource.target())&&notes.localWrite){
-                    if(!GeneralAppMotoNotesTool.eligible(this))
-                        throw new IllegalStateException("Moto 备忘录的后台标题控件不支持虚拟屏；当前公开草稿流程需要 Qwen NPU 与完整原始标题、正文。可在支持的 Notally 中执行，未对旧标题控件重试。");
+                }else if(resource!=null&&GeneralAppMotoNotesTool.target(resource.target())&&notes.localWrite
+                        &&GeneralAppMotoNotesTool.eligible(this)){
                     try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
                         observed=context.evidence;
                         try{

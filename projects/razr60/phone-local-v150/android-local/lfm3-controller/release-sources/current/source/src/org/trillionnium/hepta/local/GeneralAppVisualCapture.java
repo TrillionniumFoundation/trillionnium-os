@@ -27,12 +27,13 @@ final class GeneralAppVisualCapture {
     private final GeneralAppObservation view;
     private final Geometry geometry;
     private final GeneralAppCalendarReadGrant calendarRead;
+    private final GeneralAppObservation.AxNodeClick axNode;
 
     private GeneralAppVisualCapture(GeneralAppObservation view,Geometry geometry,File path,String sha,String pixelSha,
             long requested,long callback,long persisted,long sourceTimestamp,Pending pending,GeneralAppObservation.GuiOwlAxImageRead axImage,
-            GeneralAppCalendarReadGrant calendarRead)throws Exception{
+            GeneralAppCalendarReadGrant calendarRead,GeneralAppObservation.AxNodeClick axNode)throws Exception{
         this.view=view;this.geometry=geometry;this.pixelsSha256=pixelSha;
-        this.calendarRead=calendarRead;
+        this.calendarRead=calendarRead;this.axNode=axNode;
         GeneralAppSession.Run run=view.run;
         frame=new LocalInference.CurrentFrame(path,run.task,run.intent.ownerSha256,view.id,run.resource.generation,
                 run.resource.target().packageName,sha,geometry.width,geometry.height,geometry.display,
@@ -58,6 +59,8 @@ final class GeneralAppVisualCapture {
                 .put("grants_coordinate_authority",false).put("business_completion_verified",false);
         if(calendarRead!=null)evidence.put("image_purpose","local_calendar_ocr_only").put("image_sent_to_model",false)
                 .put("calendar_read_grant_id",calendarRead.id).put("calendar_read_grant",calendarRead.evidence());
+        if(axNode!=null)evidence.put("image_purpose","local_ax_input_freshness_only").put("image_sent_to_model",false)
+                .put("ax_node_point",axNode.point.evidence());
     }
 
     /** One diagnostic-only, uncropped image of the original empty owned home.
@@ -254,22 +257,31 @@ final class GeneralAppVisualCapture {
     }
 
     static GeneralAppVisualCapture capture(final GeneralAppObservation view,final long deadline)throws Exception{
-        return capture(view,deadline,null,null);
+        return capture(view,deadline,null,null,null);
     }
     static GeneralAppVisualCapture captureAxImage(final GeneralAppObservation view,final long deadline,
             final GeneralAppObservation.GuiOwlAxImageRead axImage)throws Exception{
         if(axImage==null)throw new IllegalStateException("GENERAL_GUI_AX_IMAGE_READ_REQUIRED");
-        axImage.requireCapture(view,deadline);return capture(view,deadline,axImage,null);
+        axImage.requireCapture(view,deadline);return capture(view,deadline,axImage,null,null);
     }
     static GeneralAppVisualCapture captureCalendar(final GeneralAppObservation view,final long deadline,
             final GeneralAppCalendarReadGrant grant)throws Exception {
         if(grant==null)throw new IllegalStateException("GENERAL_CALENDAR_LIVE_READER_REQUIRED");
-        grant.requireOwnerThread();grant.requireCalendar(view);return capture(view,deadline,null,grant);
+        grant.requireOwnerThread();grant.requireCalendar(view);return capture(view,deadline,null,grant,null);
+    }
+    static GeneralAppVisualCapture captureAxNode(final GeneralAppObservation view,final long deadline,
+            final GeneralAppObservation.AxNodeClick bound)throws Exception{
+        if(bound==null)throw new IllegalStateException("GENERAL_AX_POINT_LIVE_GRANT_REQUIRED");
+        bound.beginImage(view,deadline);return capture(view,deadline,null,null,bound);
     }
     private static GeneralAppVisualCapture capture(final GeneralAppObservation view,final long deadline,
-            final GeneralAppObservation.GuiOwlAxImageRead axImage,final GeneralAppCalendarReadGrant calendarRead)throws Exception{
+            final GeneralAppObservation.GuiOwlAxImageRead axImage,final GeneralAppCalendarReadGrant calendarRead,
+            final GeneralAppObservation.AxNodeClick axNode)throws Exception{
         final GeneralAppSession.Run run=view.run;
-        if(calendarRead==null){
+        if(axNode!=null){
+            if(calendarRead!=null||axImage!=null)throw new IllegalStateException("GENERAL_AX_POINT_EXCLUSIVE_LOCAL_CAPTURE");
+            axNode.requireCurrent(view,deadline,true);
+        }else if(calendarRead==null){
             if(!run.inference.acceptsObservedImage())throw new IllegalStateException("GENERAL_APP_VISUAL_RUNTIME_REQUIRED");
             if(axImage==null)view.requireVisualCurrent(deadline,true);else axImage.beforeCapture(view,deadline);
         }else{
@@ -285,7 +297,7 @@ final class GeneralAppVisualCapture {
                     pending::waiting,()->{
                         // Repeat the original live checks after any service-wide cooldown.
                         run.requireCurrent();run.resource.requireReadActive();
-                        if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
+                        if(axNode!=null)axNode.requireWindow(view);else if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
                         geometry.requireSame(Geometry.read(run));return true;
                     },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){
@@ -329,25 +341,28 @@ final class GeneralAppVisualCapture {
             // Both modes retain complete owned-window and privileged leaf reads.
             // Pixel mode requires the same full graph; typed AX-image mode
             // independently retains only unchanged original live AX targets.
-            if(calendarRead!=null)view.requireCalendarCurrent(calendarRead,deadline,true);
+            if(axNode!=null)axNode.requireCurrent(view,deadline,true);
+            else if(calendarRead!=null)view.requireCalendarCurrent(calendarRead,deadline,true);
             else if(axImage==null)view.requireVisualCurrent(deadline,true);
             else axImage.afterCapture(view,deadline,pending.requested,pending.callback,persisted);
             geometry.requireSame(Geometry.read(run));actual.unchangedPath();
             String pixelSha=pixels(actual.bytes,geometry,run);
             GeneralAppVisualCapture captured=new GeneralAppVisualCapture(view,geometry,path,sha,pixelSha,
-                    pending.requested,pending.callback,persisted,sourceTimestamp,pending,axImage,calendarRead);
+                    pending.requested,pending.callback,persisted,sourceTimestamp,pending,axImage,calendarRead,axNode);
             captured.requireCurrent();return captured;
         }finally{pending.retire();if(bitmap!=null)bitmap.recycle();}
     }
 
     void requireCurrent()throws Exception{
-        if(calendarRead==null)view.requireVisualCurrent(view.run.workDeadline(),false);
+        if(axNode!=null)axNode.requireCurrent(view,axNode.deadline,false);
+        else if(calendarRead==null)view.requireVisualCurrent(view.run.workDeadline(),false);
         else view.requireCalendarCurrent(calendarRead,calendarRead.deadline,false);
         geometry.requireSame(Geometry.read(view.run));
     }
 
     /** The stored file is only source identity. This read does not renew its
      * capture clock or make the old image a current input target. */
+    boolean matchesAxNode(GeneralAppObservation.AxNodeClick bound){return bound!=null&&axNode==bound&&calendarRead==null;}
     void requireStoredImage()throws Exception {
         view.run.requireCurrent();MobiMindPrivateFiles.Read actual=MobiMindPrivateFiles.read(frame.image,VlmPins.IMAGE_BYTES_LIMIT,true);
         if(!frame.imageSha256.equals(GeneralAppContract.sha(actual.bytes)))throw new IllegalStateException("GENERAL_VISUAL_SOURCE_PNG_CHANGED");
@@ -429,7 +444,7 @@ final class GeneralAppVisualCapture {
             AccessibilityScreenshotCapture.request(run.service,geometry.display,pending.deadline,
                     pending::waiting,()->{
                         prepared.requireCaptureReady();
-                        if(calendarRead==null)fresh.requireVisualWindow();else fresh.requireCalendarWindow(calendarRead);
+                        if(axNode!=null)axNode.requireWindow(fresh);else if(calendarRead==null)fresh.requireVisualWindow();else fresh.requireCalendarWindow(calendarRead);
                         geometry.requireSame(Geometry.read(run));return true;
                     },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
@@ -520,7 +535,7 @@ final class GeneralAppVisualCapture {
     }
     private void requirePreparedGraph(GeneralAppObservation view,GeneralAppResource.PreparedVisual prepared)throws Exception {
         prepared.requireReady();
-        if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
+        if(axNode!=null)axNode.requireWindow(view);else if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
         try(GeneralAppObservation.Graph graph=GeneralAppObservation.Graph.readPreparedVisual(view.run,prepared.inputDeadline,prepared)) {
             if(!view.graph.sha256.equals(graph.sha256)||!view.graph.window.same(graph.window))
                 throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_FRESH_GRAPH_CHANGED");

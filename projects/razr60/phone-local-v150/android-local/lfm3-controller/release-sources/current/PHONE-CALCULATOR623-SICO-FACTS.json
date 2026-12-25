@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.public623.sico-calculator-failures.v1",
+  "actual_version": 623,
+  "configured_model": {
+    "profile": "sico-gui-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "visual_mode": "tools"
+  },
+  "cases": [
+    {
+      "name": "answer_without_new_app_execution",
+      "model_rounds": 1,
+      "accepted_business_actions": 0,
+      "done_status": "partial",
+      "business_pass": false,
+      "proof_error": "CLEAR_AND_READBACK_REQUIRED",
+      "previously_displayed_expression": true,
+      "original_terminal": {
+        "bytes": 17481,
+        "sha256": "dd220a2cac630c328c2cae0ab6d4474a7ea8ba02e93e476469276c0b49b8967c"
+      },
+      "release_state": {
+        "bytes": 23920,
+        "sha256": "17702d979aac7964ecd00756b46727d292a63e5c4cc4486daf428048e03e2576"
+      },
+      "owned_outer_release_verified": true,
+      "other_scopes_modified": false,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "model_cleanup_exit_code": 0,
+      "model_cleanup_receipt_valid": true,
+      "model_process_exit_observed": true,
+      "cleanup_known": true
+    },
+    {
+      "name": "fresh_expression_incomplete_after_thirteen_rounds",
+      "model_rounds": 13,
+      "accepted_clicks": 13,
+      "clear_observed": true,
+      "accepted_expression_keys_after_last_clear": 3,
+      "equals_observed": false,
+      "business_pass": false,
+      "proof_error": "REQUESTED_EXPRESSION_NOT_OBSERVED",
+      "terminal_error": "Failure: Deadline: original resident request deadline or clock expired",
+      "model_cleanup_exit_code": 137,
+      "model_cleanup_receipt_valid": false,
+      "model_process_exit_observed": true,
+      "cleanup_known": true,
+      "npu_crash_inferred": false,
+      "original_terminal": {
+        "bytes": 120567,
+        "sha256": "ccbe81e007d72b2d577a1251c1f5f96e3b84f840ecd52bd463111236a543054a"
+      },
+      "release_state": {
+        "bytes": 24043,
+        "sha256": "43eced72f1df520bdb778f8d564af85e3e0461ae953d365a1f483ee2b9bfd38e"
+      },
+      "owned_outer_release_verified": true,
+      "other_scopes_modified": false,
+      "main_inputs": 0,
+      "cover_inputs": 0
+    }
+  ],
+  "timings_collected_in_this_summary": false,
+  "raw_output_reconstructed": false,
+  "phone_passes": 0,
+  "later626_host_tests_relabel_original_failures": false,
+  "private_raw_files_distributed": false
+}

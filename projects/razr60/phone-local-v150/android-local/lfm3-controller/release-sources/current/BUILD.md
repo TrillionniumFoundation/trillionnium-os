@@ -1,37 +1,35 @@
-# Rebuilding public source 624
+# Rebuilding public source 626
 
-The public build was executed once with the exact inputs in `EXTERNAL-INPUTS.json`. All eight commands passed. The resulting complete application JAR equals the qualified production JAR:
+The public projection contains **856 text sources**. The production build compiles all **567 Java sources** into **2,537 classes**. The independent public build runs the existing eight-command pipeline against exact offline inputs and compares its entire JAR with production:
 
 ```text
-bytes: 7538596
-sha256: b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d
+bytes: 7553995
+sha256: e73b9bbe48dee2095f564239dd96cbeeee9411610e0ef126e7f21fdf1e980615
 ```
 
-All 2534 application classes, application and dependency DEX, Android manifest, resources and the 74 packaged native inputs were checked. [PUBLIC-BUILD-COMPARISON624.json](PUBLIC-BUILD-COMPARISON624.json) records the comparison; [PUBLIC-BUILD-RESULT624.json](PUBLIC-BUILD-RESULT624.json) preserves the public builder's result.
+[PUBLIC-BUILD-RESULT626.json](PUBLIC-BUILD-RESULT626.json) and [PUBLIC-BUILD-COMPARISON626.json](PUBLIC-BUILD-COMPARISON626.json) record the actual public execution and payload comparison. Public source membership is pinned by [PUBLIC-SOURCE-MANIFEST.json](PUBLIC-SOURCE-MANIFEST.json); the complete production source has 1,995 files. The source projection keeps the entire 624 baseline and the reviewed 625 node-input additions before applying the 626 role, flight, boot and Moto-dispatch changes.
 
-## Exact inputs
+## Exact offline inputs
 
-The manifest contains 854 public text files and all 565 production Java files. The tools are the pinned Java/Javac, D8, AAPT2 and zipalign executables. Eight compiler dependencies, the zipalign runtime library and 96 runtime members must be supplied by the caller. Native membership is 70 library entries plus four LiteRT asset libraries. No compiler, native library, model or APK binary is fetched by this builder.
-
-Use `CONFIG.example.json` as the path template, substituting the caller's actual local paths. Each supplied file must match its complete size and SHA-256 in `EXTERNAL-INPUTS.json`. The Java installation must include its runtime files, not just the launcher.
+Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and 96 runtime members listed in `EXTERNAL-INPUTS.json`. All full sizes and SHA-256 values must match. The Java installation must include its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
 python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-output
 ```
 
-The output must be fresh and outside this source tree. The builder verifies all source membership and exact dependency pins before compiling. It runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then checks that its inputs did not change.
+Use a fresh output directory outside this source tree. The original builder validates source membership and input pins, then runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks. Inputs are checked again after execution.
 
-## Public APK boundary
+## Native and APK boundaries
 
-The output is unsigned and was not installed. It uses the public synthetic benchmark corpus and a public build identity. Private qualification assets are excluded. Its entire APK hash therefore differs from the signed owner APK even though the complete production JAR, DEX, manifest, resources and fixed native members match.
+All 74 native members are retained byte-for-byte from the complete 624 parent: 70 library entries and four LiteRT asset libraries. The current text runner is `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; the current VLM runner is `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. No native recompilation or model execution is attributed to the 626 Java/APK build.
 
-This build does not invoke a model, contact a phone, use signing credentials or exercise App business behavior. A 344-byte compiler warning stream is retained in the original result.
+The 624 history40 source closure, original derivation program and relocated native recipe remain in [NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json). Its two limits changed from 20 to 40; the eight retained items and 6144-byte history bound did not change. Historical text-build copies and the active VLM source are separate inputs. The public Java builder consumes pinned native binaries; preserving the recipe does not claim a new independent native build.
 
-## Native history40 source
+The public unsigned APK differs from the signed owner APK because it contains a synthetic corpus and public identity and excludes three private qualification assets. The complete JAR, DEX, manifest, resources and native payload are compared separately. The public APK was neither signed nor installed.
 
-`NATIVE-REBUILD-SOURCES624.json` binds the exact 40-file text source tree and the rebuilt worker. `source/native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json` preserves the original commands with explicit path variables and the exact NDK r28c / API 31 tool and vendor-library pins. It also records the generator step and the byte-copy operation before payload processing.
+## Production signature and device state
 
-`build/native_history40_original.py` is the original unchanged derivation program. Its input contract requires the previous build receipts and exact preimage; it is supplied as source provenance, not as a claim that private original receipts are distributed. The relocated recipe is a public projection of the actual successful native build and was not independently executed here. The public Java/APK builder consumes the exact native payload.
+The completed production signature is recorded in [SIGNING626-FACTS.json](SIGNING626-FACTS.json). It does not prove installation. The last verified phone is 624; the first two 626 normal-upgrade attempts were refused by the unchanged foreign-display guard before arming or writing. The build-time record of 623 and the later actual 624 predecessor remain separate historical facts. [Installation checkpoint](INSTALLATION626-FACTS.json)
 
-Only the text runner changes from 623, to `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`. The other 73 native entries are unchanged. No numerical equivalence follows from that byte comparison.
+Full-JAR fixtures, public rebuild, signing, installation and phone business results are distinct gates. See [VALIDATION.md](VALIDATION.md) and [PHONE-RESULTS.md](PHONE-RESULTS.md). The preceding build instructions remain verbatim in [BUILD624.md](BUILD624.md).

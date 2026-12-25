@@ -15,6 +15,7 @@ public final class PublicPermissionControllerUi {
     public static final int BACKGROUND_FLAGS=0x18800000;
     private static final String LOCATOR="hepta.main-activity-start-locator.v1";
     private static final String BACKGROUND_LOCATOR="hepta.background-control-start-locator.v1";
+    private static final String MAIN_VD_LOCATOR="hepta.ordinary-main-vd-start-locator.v1";
     private static final long MAX_START_AGE_MS=15000;
     private PublicPermissionControllerUi(){}
     private static void need(boolean ok,String code){if(!ok)throw new IllegalArgumentException(code);}
@@ -24,35 +25,43 @@ public final class PublicPermissionControllerUi {
         public final int uid,pid,task,display;
         public final long captured;
         public final String ownerSha256,component,displayUniqueId,displayName,controlGeneration;
-        public final boolean background;
+        public final boolean background,ordinaryMainVirtual;
         private Locator(int uid,int pid,int task,int display,long captured,String owner){
             this(uid,pid,task,display,captured,owner,null,null,null);
         }
         private Locator(int uid,int pid,int task,int display,long captured,String owner,
                 String unique,String name,String generation){
-            background=unique!=null||name!=null||generation!=null;
-            need(uid>=10000&&uid<90000&&pid>0&&task>0&&(background?display>1:(display==0||display==1))
+            this(uid,pid,task,display,captured,owner,unique,name,generation,false);
+        }
+        private Locator(int uid,int pid,int task,int display,long captured,String owner,
+                String unique,String name,String generation,boolean ordinaryMainVirtual){
+            this.ordinaryMainVirtual=ordinaryMainVirtual;
+            background=!ordinaryMainVirtual&&(unique!=null||name!=null||generation!=null);
+            boolean virtual=background||ordinaryMainVirtual;
+            need(uid>=10000&&uid<90000&&pid>0&&task>0&&(virtual?display>1:(display==0||display==1))
                     &&captured>=0&&ProfileIdentity.hash(owner),"CONTROLLER_UI_LOCATOR_INVALID");
-            if(background)need(label(unique)&&unique.startsWith("virtual:")&&label(name)
+            if(virtual)need(label(unique)&&unique.startsWith("virtual:")&&label(name)
                     &&ProfileIdentity.uuid(generation),"CONTROLLER_UI_BACKGROUND_LOCATOR_INVALID");
             this.uid=uid;this.pid=pid;this.task=task;this.display=display;this.captured=captured;ownerSha256=owner;
             component=background?BACKGROUND_COMPONENT:COMPONENT;displayUniqueId=unique;displayName=name;controlGeneration=generation;
         }
         public String wire(){
-            String prefix=background?BACKGROUND_LOCATOR+"|background_control_user_button":LOCATOR+"|main_activity_user_button";
+            String prefix=ordinaryMainVirtual?MAIN_VD_LOCATOR+"|ordinary_main_vd_user_button":
+                    background?BACKGROUND_LOCATOR+"|background_control_user_button":LOCATOR+"|main_activity_user_button";
             return prefix+"|"+uid+"|"+pid+"|"+task+"|"+display+"|"+captured+"|"+ownerSha256
-                    +(background?"|"+controlGeneration+"|"+encode(displayUniqueId)+"|"+encode(displayName):"");
+                    +((background||ordinaryMainVirtual)?"|"+controlGeneration+"|"+encode(displayUniqueId)+"|"+encode(displayName):"");
         }
         public static Locator fromWire(String wire){
             need(wire!=null&&wire.length()<=MAX_WIRE_CHARS,"CONTROLLER_UI_LOCATOR_INVALID");
             String[] p=wire.split("\\|",-1);
             boolean main=p.length==8&&LOCATOR.equals(p[0])&&"main_activity_user_button".equals(p[1]);
             boolean background=p.length==11&&BACKGROUND_LOCATOR.equals(p[0])&&"background_control_user_button".equals(p[1]);
-            need(main||background,"CONTROLLER_UI_LOCATOR_SOURCE");
+            boolean mainVd=p.length==11&&MAIN_VD_LOCATOR.equals(p[0])&&"ordinary_main_vd_user_button".equals(p[1]);
+            need(main||background||mainVd,"CONTROLLER_UI_LOCATOR_SOURCE");
             for(int i=2;i<=6;i++)need(p[i].matches("0|[1-9][0-9]*"),"CONTROLLER_UI_LOCATOR_INTEGER");
             try{
                 Locator out=main?new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7]):
-                        new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7],decode(p[9]),decode(p[10]),p[8]);
+                        new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7],decode(p[9]),decode(p[10]),p[8],mainVd);
                 need(out.wire().equals(wire),"CONTROLLER_UI_LOCATOR_NONCANONICAL");return out;
             }catch(NumberFormatException bad){throw new IllegalArgumentException("CONTROLLER_UI_LOCATOR_INTEGER",bad);}
         }
@@ -68,6 +77,11 @@ public final class PublicPermissionControllerUi {
     public static Locator fromBackgroundControlButton(int uid,int pid,int task,int display,long captured,String ownerSha256,
             String unique,String name,String generation){
         return new Locator(uid,pid,task,display,captured,ownerSha256,unique,name,generation);
+    }
+    /** Distinct MainActivity-on-VD role. This does not reinterpret either old wire role. */
+    public static Locator fromOrdinaryMainVirtualButton(int uid,int pid,int task,int display,long captured,String ownerSha256,
+            String unique,String name,String generation){
+        return new Locator(uid,pid,task,display,captured,ownerSha256,unique,name,generation,true);
     }
     private static boolean label(String value){
         if(value==null||value.isEmpty()||value.length()>256)return false;
@@ -95,12 +109,15 @@ public final class PublicPermissionControllerUi {
             this.launchMode=launchMode;this.affinity=affinity;this.intentFlags=intentFlags;
         }
         void require(Locator locator){
-            need(locator.background&&display==locator.display&&display>1&&type==5&&flags==7040&&valid
+            need((locator.background||locator.ordinaryMainVirtual)&&display==locator.display&&display>1&&type==5&&flags==7040&&valid
                     &&locator.displayUniqueId.equals(unique)&&locator.displayName.equals(name)
                     // Android TaskInfo may expose the UID-qualified runtime affinity.
                     // Only the bound App UID or the exact manifest spelling is admitted.
-                    &&launchMode==0&&(BACKGROUND_AFFINITY.equals(affinity)
-                        ||(locator.uid+":"+BACKGROUND_AFFINITY).equals(affinity))&&intentFlags==BACKGROUND_FLAGS,
+                    &&((locator.background&&launchMode==0&&(BACKGROUND_AFFINITY.equals(affinity)
+                        ||(locator.uid+":"+BACKGROUND_AFFINITY).equals(affinity)))
+                        ||(locator.ordinaryMainVirtual&&launchMode==2&&("org.trillionnium.hepta.local".equals(affinity)
+                            ||(locator.uid+":org.trillionnium.hepta.local").equals(affinity))))
+                    &&intentFlags==BACKGROUND_FLAGS,
                     "CONTROLLER_UI_BACKGROUND_IDENTITY_CHANGED");
         }
     }
@@ -205,7 +222,7 @@ public final class PublicPermissionControllerUi {
                     &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
                     &&(actual.orig==null||locator.component.equals(actual.orig)),
                     "CONTROLLER_UI_ACTUAL_TASK_INVALID");
-            if(locator.background){
+            if(locator.background||locator.ordinaryMainVirtual){
                 need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
                 actual.backgroundState.require(locator);
             }
@@ -405,7 +422,7 @@ public final class PublicPermissionControllerUi {
                     &&locator.component.equals(actual.intentComponent)&&locator.component.equals(actual.base)
                     &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
                     &&(actual.orig==null||locator.component.equals(actual.orig)),"CONTROLLER_UI_ACTUAL_TASK_INVALID");
-            if(locator.background){
+            if(locator.background||locator.ordinaryMainVirtual){
                 need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
                 actual.backgroundState.require(locator);
             }
@@ -498,7 +515,7 @@ public final class PublicPermissionControllerUi {
                             &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
                             &&(actual.orig==null||locator.component.equals(actual.orig)),
                             "CONTROLLER_RUNTIME_ACTUAL_TASK_INVALID");
-                    if(locator.background){
+                    if(locator.background||locator.ordinaryMainVirtual){
                         need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
                         actual.backgroundState.require(locator);
                     }

@@ -114,8 +114,9 @@ public final class NativeAppGoal {
             + FIELD_SPACE + "到" + FIELD_SPACE + "([\\p{IsHan}]{2,12}?)" + FIELD_SPACE
             + "(?:的" + FIELD_SPACE + ")?单程" + FIELD_SPACE + "(?:机票|航班)" + FIELD_SPACE
             + "[，,]" + FIELD_SPACE + "(?:1|一)" + FIELD_SPACE + "(?:名|位)" + FIELD_SPACE + "成人"
-            + "[，,]" + FIELD_SPACE + "读取真实航班和票价[。.]"
-            + FIELD_SPACE + "只查询[，,]不预订[、，,]不提交订单[、，,]不支付[。.]?";
+            + "(?:[，,]" + FIELD_SPACE + "经济舱)?" + "[，,。.]" + FIELD_SPACE
+            + "读取真实航班和(?:票价|价格)[，,。.]"
+            + FIELD_SPACE + "只查询[，,]不预订[、，,]不(?:提交订单|下单)[、，,]不(?:支付|付款)[。.]?";
     private static final Pattern READ_ACTUAL_FLIGHT_ZH = Pattern.compile(PREFIX + APP + QUERY + FIELD_SPACE
             + "([0-9]{4})年([0-9]{1,2})月([0-9]{1,2})日" + FIELD_SPACE + READ_ACTUAL_FLIGHT_ROUTE);
     private static final Pattern READ_ACTUAL_FLIGHT_ISO = Pattern.compile(PREFIX + APP + QUERY + FIELD_SPACE
