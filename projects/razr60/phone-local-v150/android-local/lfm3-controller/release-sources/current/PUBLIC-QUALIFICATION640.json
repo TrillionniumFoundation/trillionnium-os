@@ -1,0 +1,131 @@
+{
+  "android_lifecycle_executed": false,
+  "build_result": {
+    "bytes": 6227,
+    "sha256": "8211df96f63ad731eb3d1bca4470d4de028e872da9b84e1dcae180e0bd2f4695"
+  },
+  "business_success_claimed": false,
+  "case_count": 288,
+  "checks": 711,
+  "historical_qualification_counts_recounted": false,
+  "model_executions": 0,
+  "native_executions": 0,
+  "numerical_equivalence_proven": false,
+  "original_result": {
+    "bytes": 32918,
+    "sha256": "464cca3d8aea49092d1647ed91d6ddd2b30c7f706e452f26c3639c81ee4aa85b"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_jar": {
+    "bytes": 7594591,
+    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+  },
+  "production_overlay": false,
+  "production_source_compiled_by_tests": false,
+  "production_stubs": false,
+  "schema": "hepta.public640.four-suite-qualification.v1",
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+  },
+  "suites": {
+    "gdn_engine": {
+      "case_result": {
+        "bytes": 22045,
+        "sha256": "35846885b2dfd85454c8b45bf8d3e1a774ad5f82d029aa89feca9a12bc348166"
+      },
+      "cases": 150,
+      "checks": 288,
+      "class_load_log": {
+        "bytes": 98720,
+        "sha256": "1fd02e670364e0a1dfba13875e38ab25eefdf7b2f17d5b4dfb6ffa4ffb54db1b"
+      },
+      "harness": {
+        "bytes": 19685,
+        "path": "tests/review640/GdnDiagnosticAppHost.java",
+        "sha256": "f2ddf4d82bf94fe30ee651aff842f284d3d54b575f2dccfce36f4f6d68b7bc60"
+      },
+      "loaded_production_class_count": 44,
+      "passed": true,
+      "production_jar": {
+        "bytes": 7594591,
+        "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+      },
+      "production_overlay": false
+    },
+    "gdn_presentation": {
+      "case_result": {
+        "bytes": 7312,
+        "sha256": "150bd16543f50ed34b11a1a24d98c34fdb3a88c49f9c95b1250c7e426a2fd4c1"
+      },
+      "cases": 72,
+      "checks": 150,
+      "class_load_log": {
+        "bytes": 76809,
+        "sha256": "493a058e17ff027d35872c781a4fec8e791cab1efe09e1ce83d8bd27b981dc55"
+      },
+      "harness": {
+        "bytes": 5781,
+        "path": "tests/review640/MainGdnPresentationHost.java",
+        "sha256": "79cb44a1ffb3c63686aa5bc7ae02ee43d5f1a850f51f8ed8d505c4ec86a54857"
+      },
+      "loaded_production_class_count": 19,
+      "passed": true,
+      "production_jar": {
+        "bytes": 7594591,
+        "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+      },
+      "production_overlay": false
+    },
+    "jd_null_child_recovery": {
+      "case_result": {
+        "bytes": 4783,
+        "sha256": "d8b83c4305680c9bab87d6fac68c6e692476957524606f48f1bb3ef03e9c2b8a"
+      },
+      "cases": 34,
+      "checks": 161,
+      "class_load_log": {
+        "bytes": 80749,
+        "sha256": "c1fddfed8c219786288b5ca8fcddfdc8276bd74e4021abf7cd36c738bc805be7"
+      },
+      "harness": {
+        "bytes": 18776,
+        "path": "tests/review640/NullChildRecoveryHost.java",
+        "sha256": "3a35b310ea6195e8c95bcf5d07c786352e8d77b458667847baba944d82a374b3"
+      },
+      "loaded_production_class_count": 23,
+      "passed": true,
+      "production_jar": {
+        "bytes": 7594591,
+        "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+      },
+      "production_overlay": false
+    },
+    "main_startup_ui": {
+      "case_result": {
+        "bytes": 4220,
+        "sha256": "b64333d8550d242359f192748d6a91bff527ea3902ef8d3ff00d469c39a76657"
+      },
+      "cases": 32,
+      "checks": 112,
+      "class_load_log": {
+        "bytes": 103053,
+        "sha256": "3d4e6a944772b7faa62526c2e4521e5f20ca9db934cb3fe61fb98613f4d62529"
+      },
+      "harness": {
+        "bytes": 20366,
+        "path": "tests/review640/MainStartupUiHost.java",
+        "sha256": "a215fdd6c8c56666f258edd3c3b07c7a09489d1e2ac179666e839205c2240b36"
+      },
+      "loaded_production_class_count": 26,
+      "passed": true,
+      "production_jar": {
+        "bytes": 7594591,
+        "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+      },
+      "production_overlay": false
+    }
+  },
+  "version_code": 640
+}

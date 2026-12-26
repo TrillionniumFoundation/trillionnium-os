@@ -1157,12 +1157,13 @@ final class GeneralAppObservation implements AutoCloseable {
     static final class CaptureReadTiming {
         private static final String[] NAMES={"idle_gate","graph_a","window_rpc_1","graph_b","window_rpc_2","graph_c","publish_observation"};
         private final long origin,deadline;
+        final GraphReadRecovery childRecovery;
         private final long[] began=new long[7],ended=new long[7],total=new long[7];
         private final int[] reads=new int[7],returns=new int[7],lastAttempt=new int[7];
         private final boolean[] finished=new boolean[7],returned=new boolean[7];
         private int attempts,active=-1,next,returnedInAttempt;
         private boolean clockValid=true,sequenceValid=true;
-        CaptureReadTiming(long origin,long deadline){this.origin=origin;this.deadline=deadline;}
+        CaptureReadTiming(long origin,long deadline){this.origin=origin;this.deadline=deadline;childRecovery=new GraphReadRecovery(origin,deadline);}
         void beginRead(){
             if(active!=-1)sequenceValid=false;
             if(attempts<Integer.MAX_VALUE)attempts++;else sequenceValid=false;
@@ -1199,6 +1200,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     .put("read_attempts",attempts).put("stages",stages).put("clock_valid",clockValid).put("sequence_valid",sequenceValid)
                     .put("last_attempt_all_stages_returned",returnedInAttempt==7)
                     .put("original_capture_started_elapsed_ms",origin).put("original_capture_deadline_elapsed_ms",deadline)
+                    .put("missing_child_recovery",childRecovery.evidence())
                     .put("grants_action_authority",false).put("model_or_input_replayed",false);
         }
     }
@@ -1222,14 +1224,14 @@ final class GeneralAppObservation implements AutoCloseable {
         Graph a=null,b=null,c=null;
         try{
             timing.begin(1,SystemClock.elapsedRealtime());
-            try{a=Graph.read(run,deadline);timing.returned(1);}
+            try{a=Graph.readCapture(run,deadline,timing.childRecovery);timing.returned(1);}
             finally{timing.end(1,SystemClock.elapsedRealtime());}
             WindowOwnership first;
             timing.begin(2,SystemClock.elapsedRealtime());
             try{first=run.resource.window(a.window.id,a.window.task,finalWindowReadDeadline(actionPreparation,SystemClock.elapsedRealtime(),deadline));timing.returned(2);}
             finally{timing.end(2,SystemClock.elapsedRealtime());}
             timing.begin(3,SystemClock.elapsedRealtime());
-            try{b=Graph.read(run,deadline);timing.returned(3);}
+            try{b=Graph.readCapture(run,deadline,timing.childRecovery);timing.returned(3);}
             finally{timing.end(3,SystemClock.elapsedRealtime());}
             if(!a.sha256.equals(b.sha256)||!a.window.same(b.window))recordFirstGraphDifference(run,a,b);
             requireCapturePair(a,b,stableGraph,"GENERAL_APP_GRAPH_CHANGED");
@@ -1241,7 +1243,7 @@ final class GeneralAppObservation implements AutoCloseable {
             // bounded proof RPC. Always read AX again after it: the longer
             // proof must never make an older page current by itself.
             timing.begin(5,SystemClock.elapsedRealtime());
-            try{c=Graph.read(run,deadline);timing.returned(5);}
+            try{c=Graph.readCapture(run,deadline,timing.childRecovery);timing.returned(5);}
             finally{timing.end(5,SystemClock.elapsedRealtime());}
             if(!b.sha256.equals(c.sha256)||!b.window.same(c.window))recordFirstGraphDifference(run,b,c);
             requireCapturePair(b,c,stableGraph,preparationCode+"_GRAPH_CHANGED_AFTER_PROOF");
@@ -2906,6 +2908,7 @@ final class GeneralAppObservation implements AutoCloseable {
 
     static final class StaleFrame extends java.io.IOException {
         private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,finalGraphChildMissing;
+        private MissingGraphChild missingChild;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
@@ -2963,10 +2966,91 @@ final class GeneralAppObservation implements AutoCloseable {
     /** Only a failed child read while constructing a complete graph sets this
      * private flag. Action-path disappearance remains a distinct hard failure
      * for the retained calendar input, and error text cannot create this flag. */
-    private static AccessibilityNodeInfo requireGraphChild(AccessibilityNodeInfo parent,int index)throws StaleFrame{
-        AccessibilityNodeInfo child=parent.getChild(index);
-        if(child==null)throw new StaleFrame("GENERAL_APP_CHILD_UNAVAILABLE",false,false,false,false,true);
+    private static AccessibilityNodeInfo requireGraphChild(Node parent,int index,Window window,int visited,boolean noPrefetch)throws StaleFrame{
+        AccessibilityNodeInfo child=noPrefetch&&android.os.Build.VERSION.SDK_INT>=33
+                ?parent.handle.getChild(index,0):parent.handle.getChild(index);
+        if(child==null){
+            StaleFrame failure=new StaleFrame("GENERAL_APP_CHILD_UNAVAILABLE",false,false,false,false,true);
+            failure.missingChild=new MissingGraphChild(parent.path,index,parent.children,visited,
+                    window.id,window.display,window.task,SystemClock.elapsedRealtime());
+            throw failure;
+        }
         return child;
+    }
+
+    /** Structural failure diagnostics only: no text, action target or partial graph. */
+    static final class MissingGraphChild {
+        final String parentPath;final int index,declared,visited,window,display,task;final long observed;
+        MissingGraphChild(String parentPath,int index,int declared,int visited,int window,int display,int task,long observed){
+            needUnchecked(parentPath!=null&&parentPath.length()<=4096&&parentPath.matches("0(?:/[0-9]{1,3})*")
+                    &&declared>0&&declared<=MAX_NODES&&index>=0&&index<declared
+                    &&visited>0&&visited<=MAX_NODES&&window>=0&&display>1&&task>0&&observed>=0,
+                    "GENERAL_APP_MISSING_CHILD_DIAGNOSTIC_BOUND");
+            this.parentPath=parentPath;this.index=index;this.declared=declared;this.visited=visited;
+            this.window=window;this.display=display;this.task=task;this.observed=observed;
+        }
+        JSONObject evidence()throws Exception{return new JSONObject().put("parent_path",parentPath)
+                .put("child_index",index).put("missing_path",parentPath+"/"+index)
+                .put("declared_child_count",declared).put("visited_node_count",visited)
+                .put("window_id",window).put("display_id",display).put("task_id",task)
+                .put("observed_elapsed_ms",observed);}
+    }
+    /** The Android carrier supplies the already owned root, never a global cache clear. */
+    interface GraphCachePort {
+        long now();int sdk();void requireCurrent()throws Exception;
+        void requireOwnedRoot(MissingGraphChild missing)throws Exception;
+        boolean clearOwnedSubtree();
+    }
+    /** At most one cache invalidation in the ORIGINAL complete-capture budget.
+     * It does not retry a child, retain a partial graph, extend settling, or grant input.
+     * API 33+ retries use public zero-prefetch reads. Older APIs keep original calls.
+     * Android may internally clear more of its service cache for a broken subtree;
+     * this code requests only this owned root and never calls clearCache/setCacheEnabled. */
+    static final class GraphReadRecovery {
+        final long origin,deadline;private long lastClock;
+        private MissingGraphChild first,last;private int missingCount,cacheCalls,completeReads;
+        private boolean considered,noPrefetch,apiSupported;private Boolean cacheReturned;
+        private String apiFailure;
+        GraphReadRecovery(long origin,long deadline){
+            needUnchecked(origin>=0&&deadline>origin,"GENERAL_APP_GRAPH_RECOVERY_BUDGET");
+            this.origin=origin;this.deadline=deadline;lastClock=origin;
+        }
+        boolean noPrefetch(int sdk){return noPrefetch&&sdk>=33;}
+        void completed(){if(completeReads<Integer.MAX_VALUE)completeReads++;}
+        void rejected(Exception failure,GraphCachePort port)throws Exception{
+            if(!(failure instanceof StaleFrame))return;
+            StaleFrame stale=(StaleFrame)failure;
+            if(!stale.finalGraphChildMissing||stale.missingChild==null)return;
+            MissingGraphChild missing=stale.missingChild;
+            if(first==null)first=missing;last=missing;if(missingCount<Integer.MAX_VALUE)missingCount++;
+            if(considered)return;
+            considered=true;port.requireCurrent();
+            long before=port.now();
+            needUnchecked(before>=lastClock&&missing.observed>=origin&&before>=missing.observed,
+                    "GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=before;
+            // The original complete-graph one-second reserve is also kept here.
+            if(before>=deadline-1000)return;
+            apiSupported=port.sdk()>=33;if(!apiSupported)return;
+            port.requireOwnedRoot(missing);port.requireCurrent();
+            long dispatchAt=port.now();
+            needUnchecked(dispatchAt>=before,"GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=dispatchAt;
+            if(dispatchAt>=deadline-1000)return;
+            cacheCalls=1;noPrefetch=true;
+            try{cacheReturned=port.clearOwnedSubtree();}
+            catch(RuntimeException unavailable){apiFailure=unavailable.getClass().getName();}
+            port.requireCurrent();long after=port.now();
+            needUnchecked(after>=dispatchAt,"GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=after;
+            // A false/throwing cache API is never a successful observation. The caller
+            // still throws the original missing-child failure and discards the graph.
+        }
+        JSONObject evidence()throws Exception{return new JSONObject().put("schema","hepta.general-app-null-child-recovery.v1")
+                .put("original_started_elapsed_ms",origin).put("original_deadline_elapsed_ms",deadline)
+                .put("missing_child_reads",missingCount).put("first_missing_child",first==null?JSONObject.NULL:first.evidence())
+                .put("last_missing_child",last==null?JSONObject.NULL:last.evidence()).put("cache_api_supported",apiSupported)
+                .put("cache_invalidation_calls",cacheCalls).put("cache_api_returned",cacheReturned==null?JSONObject.NULL:cacheReturned)
+                .put("cache_api_failure_class",apiFailure==null?JSONObject.NULL:apiFailure).put("subsequent_zero_prefetch",noPrefetch)
+                .put("complete_graph_reads",completeReads).put("partial_graph_used_as_complete",false)
+                .put("additional_retry_budget",0).put("grants_action_authority",false);}
     }
 
     public void close(){if(!closed){closed=true;graph.close();}}
@@ -3020,13 +3104,14 @@ final class GeneralAppObservation implements AutoCloseable {
         boolean same(Window b){return b!=null&&meta.equals(b.meta)&&id==b.id;}
         public void close(){if(root!=null){root.recycle();root=null;}if(info!=null){info.recycle();info=null;}}
         static Window read(GeneralAppSession.Run run)throws Exception{return read(run,null);}
-        private static Window read(GeneralAppSession.Run run,InitialWindowAudit audit)throws Exception{
+        private static Window read(GeneralAppSession.Run run,InitialWindowAudit audit)throws Exception{return read(run,audit,false);}
+        private static Window read(GeneralAppSession.Run run,InitialWindowAudit audit,boolean noPrefetch)throws Exception{
             final WindowReadAudit observed=new WindowReadAudit(run);
-            try{Window result=readCurrent(run,audit,observed);observed.ready=true;return result;}
+            try{Window result=readCurrent(run,audit,observed,noPrefetch);observed.ready=true;return result;}
             catch(Exception failure){observed.failure=failure;throw failure;}
             finally{observed.finish();}
         }
-        private static Window readCurrent(GeneralAppSession.Run run,InitialWindowAudit audit,WindowReadAudit observed)throws Exception{
+        private static Window readCurrent(GeneralAppSession.Run run,InitialWindowAudit audit,WindowReadAudit observed,boolean noPrefetch)throws Exception{
             run.requireCurrent();need(run.resource.display>1,"GENERAL_APP_PHYSICAL_DISPLAY_REFUSED");
             long began=audit==null?0:SystemClock.elapsedRealtime();
             SparseArray<List<AccessibilityWindowInfo>> all;
@@ -3050,7 +3135,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 JSONArray raw=new JSONArray();
                 for(AccessibilityWindowInfo w:rows){
                     need(w!=null&&w.getDisplayId()==run.resource.display&&w.getType()==AccessibilityWindowInfo.TYPE_APPLICATION,"GENERAL_APP_WINDOW_TYPE_UNKNOWN");
-                    AccessibilityNodeInfo root=w.getRoot();
+                    AccessibilityNodeInfo root=noPrefetch&&android.os.Build.VERSION.SDK_INT>=33?w.getRoot(0):w.getRoot();
                     need(!roots.containsKey(w.getId()),"GENERAL_APP_WINDOW_ID_DUPLICATE");if(root!=null)roots.put(w.getId(),root);
                     requireFreshRootOwner(root,w.getId(),run.resource.target().packageName);
                     Rect b=new Rect();w.getBoundsInScreen(b);
@@ -3117,7 +3202,11 @@ final class GeneralAppObservation implements AutoCloseable {
         final Window window;final Map<String,Node> nodes=new LinkedHashMap<>();String sha256;final GeneralAppSession.Run run;boolean closed;
         Graph(GeneralAppSession.Run run,Window window){this.run=run;this.window=window;}
         static Graph read(GeneralAppSession.Run run,long deadline)throws Exception{
-            return read(run,deadline,null);
+            return read(run,deadline,null,null);
+        }
+        static Graph readCapture(GeneralAppSession.Run run,long deadline,GraphReadRecovery recovery)throws Exception{
+            need(recovery!=null&&recovery.deadline==deadline,"GENERAL_APP_GRAPH_RECOVERY_CAPTURE_BOUND");
+            return read(run,deadline,null,recovery);
         }
         /** The private broker preparation carries the authority and fixed clock;
          * ordinary reads retain their existing one-second reserve. */
@@ -3129,11 +3218,12 @@ final class GeneralAppObservation implements AutoCloseable {
             long bounded=Math.min(Math.min(deadline,run.workDeadline()),
                     Math.min(run.resource.expires,prepared.window.expiresElapsedMs));
             need(bounded>SystemClock.elapsedRealtime(),"GENERAL_VISUAL_GRAPH_DEADLINE");
-            return read(run,bounded,prepared);
+            return read(run,bounded,prepared,null);
         }
         private static Graph read(GeneralAppSession.Run run,long deadline,
-                GeneralAppResource.PreparedVisual prepared)throws Exception{
-            Graph g=new Graph(run,Window.read(run));ArrayDeque<Entry> queue=new ArrayDeque<>();
+                GeneralAppResource.PreparedVisual prepared,GraphReadRecovery recovery)throws Exception{
+            final boolean noPrefetch=recovery!=null&&recovery.noPrefetch(android.os.Build.VERSION.SDK_INT);
+            final Graph g=new Graph(run,Window.read(run,null,noPrefetch));ArrayDeque<Entry> queue=new ArrayDeque<>();
             try{queue.add(new Entry(AccessibilityNodeInfo.obtain(g.window.root),"0",""));
                 while(!queue.isEmpty()){
                     run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline-(prepared==null?1000:0)
@@ -3142,14 +3232,31 @@ final class GeneralAppObservation implements AutoCloseable {
                     try{node=new Node("n"+(g.nodes.size()+1),entry.path,entry.parent,raw,run.resource.target().packageName,g.window.id);
                         g.nodes.put(node.id,node);raw=null;
                         for(int n=0;n<node.children;n++){need(queue.size()+g.nodes.size()<MAX_NODES,"GENERAL_APP_COMPLETE_GRAPH_BOUND");
-                            AccessibilityNodeInfo child=requireGraphChild(node.handle,n);queue.add(new Entry(child,entry.path+"/"+n,node.id));}
+                            AccessibilityNodeInfo child=requireGraphChild(node,n,g.window,g.nodes.size(),noPrefetch);queue.add(new Entry(child,entry.path+"/"+n,node.id));}
                     }finally{if(raw!=null)raw.recycle();}
                 }
                 g.sha256=GeneralAppContract.sha((g.window.meta+"\n"+g.json().toString()).getBytes(StandardCharsets.UTF_8));
                 if(prepared!=null){prepared.requireGraphRead(run);
                     need(SystemClock.elapsedRealtime()<deadline,"GENERAL_VISUAL_GRAPH_DEADLINE");}
-                return g;
-            }catch(Exception failure){g.close();throw failure;}finally{while(!queue.isEmpty())queue.remove().node.recycle();}
+                if(recovery!=null)recovery.completed();return g;
+            }catch(Exception failure){
+                try{if(recovery!=null)recovery.rejected(failure,new GraphCachePort(){
+                    public long now(){return SystemClock.elapsedRealtime();}
+                    public int sdk(){return android.os.Build.VERSION.SDK_INT;}
+                    public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();
+                        needUnchecked(run.service==HeptaAccessibilityService.connected(),"GENERAL_APP_SERVICE_CHANGED");}
+                    public void requireOwnedRoot(MissingGraphChild missing)throws Exception{
+                        need(!g.closed&&g.window.root!=null&&g.window.display==run.resource.display&&g.window.display>1
+                                &&g.window.id==missing.window&&g.window.task==missing.task&&g.window.display==missing.display,
+                                "GENERAL_APP_GRAPH_RECOVERY_ROOT_CUSTODY");
+                        need(g.window.root.getWindowId()==g.window.id&&run.resource.target().packageName.contentEquals(
+                                g.window.root.getPackageName()==null?"":g.window.root.getPackageName()),
+                                "GENERAL_APP_GRAPH_RECOVERY_ROOT_OWNER");
+                    }
+                    public boolean clearOwnedSubtree(){return run.service.clearCachedSubtree(g.window.root);}
+                });}finally{g.close();}
+                throw failure;
+            }finally{while(!queue.isEmpty())queue.remove().node.recycle();}
         }
         JSONArray json()throws Exception{JSONArray a=new JSONArray();for(Node n:nodes.values())a.put(n.json());return a;}
         List<GeneralAppAxTargetContinuity.Entry> continuityEntries()throws Exception{

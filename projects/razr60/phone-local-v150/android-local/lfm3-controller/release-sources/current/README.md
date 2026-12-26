@@ -1,27 +1,17 @@
-# Hepta 本地助手 — 632
+# Hepta 640：源码、HOST 资格与隔离 GDN 诊断
 
-**当前已安装632 / 0.632.0-local-bg-litert，普通设置界面已保存并独立读回Qwen3.5 4B Q4_0 / NPU / 8192 / 4。** 升级先保留LFM3-1.7B QAD Q4_0，后来的Qwen切换是独立界面操作，配置会话已正常释放。[当前状态](STATUS.json)
+当前源码版本是 **0.640.0-local-bg-litert**：857 份源码文本、568 份 Java、实际完整 JAR 中 2547 个类。640 在完整 637 源码上合入 Main 启动与诊断展示、最终 AX 输入检查和四个隔离 GDN 诊断入口，保留 637 的只读观察与日历修复。相对本分支先前的 635 源码，更新七份文件，其余 850 份逐字相同。[源码差分](SOURCE-PROJECTION640.json) · [完整清单](PUBLIC-SOURCE-MANIFEST.json)
 
-在手机打开 **“Hepta 本地助手”**，按准备提示启用通用任务，选择目标应用或本机模型自动选择，输入目标，再点击 **“开始任务”**一次。忙或恢复提示出现时，应先完成正常收尾；配置保存和安装成功不代表所有后台空间空闲。[中文使用指南](USER-GUIDE_ZH.md)
+实际原八步构建已通过；四组完整 JAR HOST 资格共 **288 案、711 检查**，原证书签名已完成。**640 普通升级已实际成功**：原安装结果报告 `passed`、`installed`、`model_ready`、`runtime_preserved` 均为 `true`。控制器首次发布尝试因产品消费者残留 633 版本常量而失败，原失败记录保留，正在准备后继适配；该 HOST 尝试没有发送手机命令，四次数值比较和本版应用验收尚未执行。[状态](STATUS.json)
 
-## 当前已核结果
+普通生成与 warm worker 继续使用原 `libhepta_local_runner.so`。原 74 个 native 成员全部保留，另加两个独立名称的诊断 worker，合计 76 个。四个新增按钮只用于固定 Qwen3.5-4B prefill 对照：GDN2 CPU、GDN2 HTP、GDN1 CPU、GDN1 HTP。旧五个入口仍保留，业务默认 GDN 配置没有改变。
 
-| 层次 | 结果 |
-| --- | --- |
-| 完整构建 | 857个公开文本文件、568份生产Java、2538个类，原八命令通过 |
-| HOST资格 | 原有121案另列；实际632完整JAR新跑严格正文97案／586检查及当前完整消费者71案通过 |
-| 签名、安装、配置 | 原证书签名和正常安装通过，Qwen配置已保存并读回 |
-| Notally632手机业务 | 保存、离开、重开与内容核验通过；所属外层释放通过，物理屏输入为零 |
-| 其他本轮业务 | 计算器创建被已有恢复占用拒绝，未创建、未开始、零输入；Moto、商城和携程的新结果尚未闭合 |
+HOST 测试验证请求、worker、环境和结果字段的绑定及拒绝分支，没有运行模型。`operator_triage` 的环境回读不等同于硬件算子执行证据。原 CPU/HTP 数值门保持，编译或签名成功不能证明数值等价。
 
-Notally的native收尾目前仅有App收据内嵌证明，尚未独立读取；不能扩大为全部关闭原件已核或“100% NPU”。业务、App/native/generation与外层释放分别验收。[资格与边界](VALIDATION.md)
+- [构建说明](BUILD.md)与[实际构建摘要](PUBLIC-BUILD-RESULT640.json)
+- [资格范围](VALIDATION.md)与[实际资格摘要](PUBLIC-QUALIFICATION640.json)
+- [签名摘要](PUBLIC-SIGNING640.json)
+- [诊断原生源码与 recipe](native-diagnostics/gdn640/README.md)
+- [公开资产边界](PUBLIC-SOURCE-BOUNDARY.json)
 
-## 使用范围
-
-笔记应要求保存、离开编辑页、按唯一标题重开并逐字核对；计算器应实际输入算式并读回页面结果；商城和携程示例只查询真实商品、航班与价格，不购买、不付款。登录墙或网络错误必须如实报告。
-
-Moto专用笔记、结构化商城与航班查询要求Qwen3.5 4B / NPU / 8192 / 4。本地模型生成受约束提案，再由专用工作流执行核验。一般模型循环与这些流程资格不同，不能概括为全部自然语言和所有App均已通过。[模型范围](MODELS.zh.md)
-
-本目录绑定实际101个非签名载荷成员的包，74个native逐字保留；三个私有资格fixture不在包中，benchmark corpus使用公开合成版本。旧私有内容资格不移算成本版通过。[构建](BUILD.md) · [公开边界](PUBLIC-SOURCE-BOUNDARY.json)
-
-断USB、重启后自举、持续热控、任意主屏并行和全部App覆盖仍需独立实测。旧631-r2／629完整说明保留在[历史检查点](https://github.com/TrillionniumFoundation/trillionnium-os/blob/8fff8a61ddba99e92ae127fb41131a931f4d1a48/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/README.md)，历史业务见[原结果索引](PHONE-RESULTS.md)。
+版本化的 632 及更早业务、模型、关闭证明保留为历史记录，不转记为 640 实测。公开内容不含签名凭据、模型权重、native 二进制、设备身份、私人提示词或原始手机捕获。外部构建依赖必须按清单提供并核验。

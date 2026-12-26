@@ -1,0 +1,26 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80412790,
+    "sha256": "69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed"
+  },
+  "business_phone_success_inferred": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "evidence_source": "Root-confirmed original signing result; no credentials distributed",
+  "installation_evidence_included": true,
+  "installation_evidence_scope": "Root-confirmed result pin and terminal status; raw device evidence not distributed",
+  "installation_summary": "STATUS.json#/installation",
+  "numerical_equivalence_proven": false,
+  "original_result": {
+    "bytes": 5265,
+    "sha256": "f267e37fae0bf8b1e3466aaab2d4184e74ed0aa9851ecd053a191abb3462ec0a"
+  },
+  "passed": true,
+  "schema": "hepta.public640.original-signing-facts.v1",
+  "signed": true,
+  "unsigned_apk": {
+    "bytes": 80397061,
+    "sha256": "4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c"
+  },
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
+}

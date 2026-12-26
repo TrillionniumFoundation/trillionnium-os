@@ -194,6 +194,21 @@ final class GeneralAppCalendarDateTool {
         return GeneralAppCalendarGeometry.inspectDateOnlyV2(nodes,window,width,height,date,boxes);
     }
 
+    /** Keep complete-image toast, ownership and freshness checks for the new date reading. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDateOnlyV3(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspectDateOnlyV3(nodes,window,width,height,date,boxes);
+    }
+
+    /** Current v4 requires both the common-band and bounded-edge proofs.
+     * Toast refusal and the original complete-read budget remain unchanged. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDateOnlyV4(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspectDateOnlyV4(nodes,window,width,height,date,boxes);
+    }
+
     /** New-task protocol. Legacy one-reobservation helpers below remain unchanged. */
     static final String READ_GRANT_V3="hepta.general-calendar-read-grant-evidence.v3";
     static JSONObject sharedReadPolicy()throws Exception {
@@ -426,7 +441,7 @@ final class GeneralAppCalendarDateTool {
                 grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,deadline,true);
                 GeneralAppCalendarGeometry.Reading reading;
                 try {
-                    reading=inspectReadyDateOnlyV2(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
+                    reading=inspectReadyDateOnlyV4(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
                             full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
                 }catch(GeneralAppCalendarGeometry.PriceUpdateToastPresent rejected){
                     grant.readSequence.record(calendar,full,semantics,null);
@@ -434,6 +449,12 @@ final class GeneralAppCalendarDateTool {
                 }catch(GeneralAppCalendarGeometry.OccludedTargetRow rejected){
                     grant.readSequence.record(calendar,full,semantics,null);
                     throw new UnclaimedCalendarOcclusion(grant,calendar,full,semantics,rejected,null);
+                }catch(Exception rejected){
+                    // Retain the complete failed reading for diagnosis before its live view closes.
+                    // The original refusal still ends this attempt and creates no input authority.
+                    try{grant.readSequence.record(calendar,full,semantics,null);}
+                    catch(Exception auditFailure){rejected.addSuppressed(auditFailure);}
+                    throw rejected;
                 }
                 grant.readSequence.record(calendar,full,semantics,reading);
                 Child select=new Child(grant,calendar,null,null,full,semantics,reading);
@@ -737,8 +758,18 @@ final class GeneralAppCalendarDateTool {
                         &&source==view.calendarImage(grant)&&view.id.equals(source.frame.observationId)
                         &&grant.date.equals(reading.date),"POINT_SOURCE_BINDING");
                 grant.requireCalendar(view);source.requireStoredImage();
-                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspectDateOnlyV2(view.evidence.getJSONArray("nodes"),
-                        view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
+                String readingVersion=reading.evidence().getString("schema");
+                need(GeneralAppCalendarGeometry.DATE_ONLY_SCHEMA_V2.equals(readingVersion)
+                        ||GeneralAppCalendarGeometry.DATE_ONLY_SCHEMA_V3.equals(readingVersion)
+                        ||GeneralAppCalendarGeometry.DATE_ONLY_SCHEMA_V4.equals(readingVersion),"ORIGINAL_READING_VERSION");
+                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.DATE_ONLY_SCHEMA_V4.equals(readingVersion)
+                        ?GeneralAppCalendarGeometry.inspectDateOnlyV4(view.evidence.getJSONArray("nodes"),
+                                view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics))
+                        :GeneralAppCalendarGeometry.DATE_ONLY_SCHEMA_V3.equals(readingVersion)
+                        ?GeneralAppCalendarGeometry.inspectDateOnlyV3(view.evidence.getJSONArray("nodes"),
+                                view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics))
+                        :GeneralAppCalendarGeometry.inspectDateOnlyV2(view.evidence.getJSONArray("nodes"),
+                                view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
                 need(actual.sha256.equals(reading.sha256),"ORIGINAL_FULL_OCR_READING_BINDING");
                 boxesSha=hash(boxes(semantics).toString());originalOpenForm=null;
                 GeneralAppCalendarPanel eligible=null;

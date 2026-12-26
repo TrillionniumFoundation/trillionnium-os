@@ -1,27 +1,25 @@
-# 构建632源码
+# 构建 640 源码
 
-本目录对应实际完成的632构建：857个公开文本文件、568份生产Java、2538个类，原八命令通过。[原构建结果](PUBLIC-BUILD-RESULT632.json) · [输出清单](EXPECTED-BUILD-OUTPUTS632.json) · [源码映射](SOURCE-PROJECTION632.json)
-
-按[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json)提供精确离线工具、八个真实编译依赖与runtime，在全新目录使用原入口：
-
-```sh
-python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public632-output
-```
-
-两个build脚本保持原字节。PUBLIC-SOURCE-MANIFEST、EXPECTED-APPLICATION-CLASSES、EXPECTED-PUBLIC-BUILD-IDENTITY与EXTERNAL-INPUTS须共同绑定实际632，源码、依赖、JAR、DEX、资源与native比对门保持开启。
+实际完整构建已完成：857 份源码、568 份 Java、2547 个生产类；原八条命令全部退出 0。[实际摘要](PUBLIC-BUILD-RESULT640.json) · [输出哈希](EXPECTED-BUILD-OUTPUTS640.json)
 
 | 产物 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| 完整JAR | 7,571,116 | `c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c` |
-| 应用DEX | 8,127,064 | `7c1bf89ca0ce1e942c871bc1fb639840462f28dc8d75b9e0f5f903cb2f1ddff4` |
-| 未签APK | 80,268,459 | `1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69` |
-| 实际签名并安装APK | 80,285,636 | `b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4` |
+| 完整 JAR | 7594591 | `ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb` |
+| 应用 DEX | 8153940 | `369bacf6e5a527b9cfe8cbb4b7bbe6b6e7b06ab48979683dbd85950848d0bd82` |
+| 未签 APK | 80397061 | `4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c` |
+| 签名 APK | 80412790 | `69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed` |
 
-构建保留diagnostic/debuggable属性，资源工具使用原 `--debug-mode`。build receipt的未签／未装字段描述构建阶段；后来的原七步骤签名和正常安装是独立事件。[状态](STATUS.json)
+直接源码父版本为 637，历史编译输入沿用 629，分别记录。相对 637 只改 Manifest、MainActivity、GeneralAppObservation、LocalModelEngine；相对本分支 635，还保留 637 的三个只读观察／日历源文件变化。
 
-实际632采用101成员公开形态。相对629／630私有104成员包，97个共同成员相同，Manifest、应用DEX、build identity、benchmark corpus四个共同成员变化，三个 `assets/litert021-qualification/` fixture被排除。74个native全部逐字保留，无新增、替换或重编。公开合成corpus不能继承旧私有内容资格。[资产边界](PUBLIC-SOURCE-BOUNDARY.json)
+按 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json)提供原五个编译工具、八个真实依赖和 98 个 runtime 文件，在新输出目录运行原入口：
 
-相对完整631-r2，仅Manifest和三个Java变化，其余565份Java相同；类清单2535相同、3修改、无新增／删除。历史631-r2私有恢复包不是本次签名输入。[631-r2构建历史](https://github.com/TrillionniumFoundation/trillionnium-os/blob/8fff8a61ddba99e92ae127fb41131a931f4d1a48/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/BUILD.md)
+```sh
+python3 -I -B build/verify_public_source.py --root .
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public640-output
+```
 
-现有实际构建已完成。这次仓库同步只做元数据静态核对，未另跑公开入口并声称一次新的重建。HOST资格不执行模型或Android输入，也不代替正常签装与真实业务验收。[本版资格](PUBLIC-QUALIFICATION632.json)
+源码、完整类清单、DEX、资源、build identity 的比较门保持。公开 builder 仅更新 native 闭包门：严格要求[原 74 成员](NATIVE-RUNTIME637.json)逐一相同，只新增[两件指定 worker](NATIVE-ADDITIONS640.json)，仍保留原两个被动 Mini helper 的固定哈希检查。其余函数及原八条构建命令不变。
+
+目标为 103 个 APK payload 成员、76 个 native；普通／warm runner 未替换，私有资格 fixture 未加入，corpus 仍为公开合成内容，不能继承旧私有资格。
+
+本次从实际完成的构建提取源码和输出约束，**没有另跑公开入口并宣称新的重建通过**。公开脚本只有静态差分核对。APK 保持原 diagnostic/debuggable 属性；签名、安装和业务验收分别记录。640 普通升级已实际成功，原安装结果及终态依据见 [STATUS.json](STATUS.json)。`EXPECTED-BUILD-OUTPUTS640.json` 保留构建完成时的 `signed=false`、`installed=false` 原快照字段；它们不代表当前签名或安装状态。

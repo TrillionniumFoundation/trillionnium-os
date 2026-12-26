@@ -1,0 +1,136 @@
+{
+  "added": [],
+  "branch": "codex/razr-local-background-review-568758292343",
+  "changed": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "51e65bd7b45cdee50aae56a2d2de2fd178e4b9f9a2c14aac4b81d0e87635e3a5"
+      },
+      "after_git_blob_sha1": "86df9dc63bc771742d2b6b49e6bd9fddcdf9730f",
+      "before": {
+        "bytes": 4884,
+        "sha256": "4aaea8f0a6756dbac8dc7a24e6c32d9269ff156ace2d7b940b67b135b42646c1"
+      },
+      "before_git_blob_sha1": "55fcbf54e5b7caf66dad4be2cb41129eef3ec229",
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 30207,
+        "sha256": "177d12c542401030d013569ea177b01ee42f1d8f4723fc4e2a080b85ad54c3f4"
+      },
+      "after_git_blob_sha1": "ef1bb772caee75c8e06f01e087f6aa6b281ed868",
+      "before": {
+        "bytes": 30327,
+        "sha256": "0b2c02ff44bd39e3e80b9f215813f5ab2ca140157e2996c0f18dbbceb0599661"
+      },
+      "before_git_blob_sha1": "1bca0f35f744da2f31c64460721c22281c3117dc",
+      "path": "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 86953,
+        "sha256": "b4c336e8988a92b512090014bc50e972e4d1729884e8c1a176588bd568f46248"
+      },
+      "after_git_blob_sha1": "ae8c46b9e766a7918deb7322b8797593cde5efda",
+      "before": {
+        "bytes": 84416,
+        "sha256": "be8ad9f07fd87eccc9538be98d06e855d6919597f37e346629e35923c5203fa2"
+      },
+      "before_git_blob_sha1": "9b8435c309262188a36126bf40a9ce9c6230f682",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppCalendarDateTool.java"
+    },
+    {
+      "after": {
+        "bytes": 41770,
+        "sha256": "bcaac6dfbee57985a02fbf9c9572081e79c9e1e7c21e0bd30ea28599b6dde941"
+      },
+      "after_git_blob_sha1": "8bcc2aa7989c2dcc05226054af5fa63603af69bf",
+      "before": {
+        "bytes": 39523,
+        "sha256": "a67587a1617ccbfe93474f1004c26af3b01f2dd6c10bedae627f764bedcbd26e"
+      },
+      "before_git_blob_sha1": "fef664d3fdab06d54fe5fe3c9ef50049db202b41",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java"
+    },
+    {
+      "after": {
+        "bytes": 266471,
+        "sha256": "f17c71e28b2ca613ee1d90eb8e3b589d38012763005118bc0b9592fd2d637cc4"
+      },
+      "after_git_blob_sha1": "7d3eadd6302c1eb28afa9a660c06c225520d014d",
+      "before": {
+        "bytes": 258192,
+        "sha256": "45996df3257fc8befeae7ab1f5d336653057f3378d57590f6330d6ac59d53f57"
+      },
+      "before_git_blob_sha1": "e8cb4dadce066c71c25c2ddd9f1ac2eadbdc4eb8",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 149783,
+        "sha256": "28abf86028588371dd3aa3028b65bfbd5776f357e8caf727b8dbdb1f82ee312a"
+      },
+      "after_git_blob_sha1": "0d23ad3f675e59b92c179d8a5bd2f1f87b52d127",
+      "before": {
+        "bytes": 144938,
+        "sha256": "24fae847024851a40389ca02d6527a339577e31dfe5f678bc86e384f344b82c9"
+      },
+      "before_git_blob_sha1": "72ae905ef61aef0c60dd3da1dc755ff44f221e48",
+      "path": "src/org/trillionnium/hepta/local/LocalModelEngine.java"
+    },
+    {
+      "after": {
+        "bytes": 228575,
+        "sha256": "dd05e4b3e0603d811873b4bd5405ef4254abe0d286c324c1baabfa7fc6058035"
+      },
+      "after_git_blob_sha1": "8d89aab5134f571235fee8faeda77e58ade74f48",
+      "before": {
+        "bytes": 220056,
+        "sha256": "b97654c9270887465448e597314db617ca283238db53ce9415bfdf91e7a8067d"
+      },
+      "before_git_blob_sha1": "d180699fe086a79e843ba2beb32283a2dcc7d59b",
+      "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+    }
+  ],
+  "compile_lineage_parent_version": 629,
+  "complete_build": "PUBLIC-BUILD-RESULT640.json",
+  "direct_parent_changed_java": [
+    "MainActivity",
+    "GeneralAppObservation",
+    "LocalModelEngine"
+  ],
+  "direct_source_parent_version": 637,
+  "installation_or_business_success_inferred": false,
+  "java_source_count": 568,
+  "models_or_native_binaries_distributed": false,
+  "native_diagnostic_additions": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    }
+  },
+  "native_original_count": 74,
+  "native_replacements": 0,
+  "preserved_peer637_changes": [
+    "ExplicitReadOnlyObservation",
+    "GeneralAppCalendarDateTool",
+    "GeneralAppCalendarGeometry"
+  ],
+  "public_entry_rebuilt": false,
+  "qualification": "PUBLIC-QUALIFICATION640.json",
+  "raw_device_evidence_distributed": false,
+  "remote_base_commit": "3b3db92330583d6c2ef0570c35c62e3873327846",
+  "removed": [],
+  "schema": "hepta.public640.source-projection.v1",
+  "signing": "PUBLIC-SIGNING640.json",
+  "source_count": 857,
+  "unchanged_count": 850,
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
+}

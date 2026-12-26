@@ -1,0 +1,57 @@
+{
+  "added_native_members": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    }
+  },
+  "all_original_command_exit_codes_zero": true,
+  "application_class_count": 2547,
+  "application_classes": {
+    "bytes": 456020,
+    "sha256": "5b22ecbf3eb5814e20c1debb2c264cc07b8ac0d992c0cb2037bb45eccf705984"
+  },
+  "application_dex": {
+    "bytes": 8153940,
+    "sha256": "369bacf6e5a527b9cfe8cbb4b7bbe6b6e7b06ab48979683dbd85950848d0bd82"
+  },
+  "business_phone_qualified": false,
+  "command_count": 8,
+  "compile_lineage_parent_version": 629,
+  "compiled_app": {
+    "bytes": 7594591,
+    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+  },
+  "inherited_native_members_unchanged": 74,
+  "java_source_count": 568,
+  "native_member_count": 76,
+  "numerical_equivalence_proven": false,
+  "original_output_pins": {
+    "bytes": 17501,
+    "sha256": "cf851275226ade4c68efaab7165ca4bcad8298ec0be75d732ec50f11a2697989"
+  },
+  "original_result": {
+    "bytes": 6227,
+    "sha256": "8211df96f63ad731eb3d1bca4470d4de028e872da9b84e1dcae180e0bd2f4695"
+  },
+  "passed": true,
+  "payload_member_count": 103,
+  "repository_public_entry_reexecuted": false,
+  "schema": "hepta.public640.actual-complete-build.v1",
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+  },
+  "source_parent_version": 637,
+  "unsigned_apk": {
+    "bytes": 80397061,
+    "sha256": "4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c"
+  },
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
+}

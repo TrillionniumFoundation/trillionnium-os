@@ -1,49 +1,34 @@
 {
-  "actual_original_normal_installation_passed": true,
-  "actual_original_signing_passed": true,
-  "actual_signed_apk": {
-    "bytes": 80285636,
-    "sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4"
-  },
-  "benchmark_corpus": "public synthetic source member; differs from historical private629 corpus",
   "complete_jar": {
-    "bytes": 7571116,
-    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+    "bytes": 7594591,
+    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
   },
   "credentials_distributed": false,
   "device_captures_distributed": false,
-  "historical631_private104_packaging": "Preserved in SOURCE-PROJECTION631.json and tests/review-root568-631-r2/VALIDATION.json; not the current installed package",
-  "installed_payload_count": 101,
+  "historical_installed632_evidence": "Versioned632 documents remain historical; they are not640 acceptance.",
+  "installation_evidence_included": true,
+  "installation_evidence_scope": "Root-confirmed result pin and terminal status; raw device evidence not distributed",
+  "installation_summary": "STATUS.json#/installation",
   "java_source_count": 568,
   "model_weights_distributed": false,
   "native_binaries_distributed": false,
-  "native_member_count": 74,
-  "native_members_unchanged_from629": 74,
-  "original_public_source_build_passed": true,
+  "native_member_count": 76,
+  "native_members_added": 2,
+  "native_members_replaced": 0,
+  "numerical_equivalence_proven": false,
+  "original_complete_source_build_passed": true,
+  "original_four_suite_qualification_passed": true,
+  "original_native_members_retained": 74,
+  "original_signing_result_summary_included": true,
   "phone_business_acceptance_inferred": false,
   "private_corpus_distributed": false,
   "private_fixture_contents_distributed": false,
-  "private_fixture_member_names": [
-    "assets/litert021-qualification/case-01-initial.json",
-    "assets/litert021-qualification/case-02-after-clear.json",
-    "assets/litert021-qualification/case-03-rejected-completion.json"
-  ],
   "private_identity_distributed": false,
-  "private_qualification_assets_excluded": 3,
-  "production_classes": 2538,
-  "public_form_signed_and_installed": true,
-  "public_original_build_result": "PUBLIC-BUILD-RESULT632.json",
-  "public_original_unsigned_apk": {
-    "bytes": 80268459,
-    "sha256": "1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69"
-  },
-  "public_payload_count": 101,
+  "production_classes": 2547,
+  "public_payload_count": 103,
   "public_source_count": 857,
-  "public_source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "qualification_using_removed_private_fixtures_inherited": false,
-  "repository_build_entry_reexecuted": false,
-  "schema": "hepta.public632.installed-artifact-boundary.v1",
-  "source_parent_version": 629,
-  "validation": "PUBLIC-QUALIFICATION632.json",
-  "version_code": 632
+  "repository_public_entry_reexecuted": false,
+  "schema": "hepta.public640.source-build-boundary.v1",
+  "source_parent_version": 637,
+  "version_code": 640
 }

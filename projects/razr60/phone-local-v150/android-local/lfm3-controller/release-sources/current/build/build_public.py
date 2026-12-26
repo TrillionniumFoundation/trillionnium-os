@@ -60,6 +60,9 @@ def put(z, name, raw):
     z.writestr(item, raw, compress_type=(zipfile.ZIP_STORED if name == "resources.arsc" else zipfile.ZIP_DEFLATED), compresslevel=9)
 
 
+ADDITIONS640 = {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}}
+
+
 def build(args):
     root = Path(__file__).resolve().parents[1]
     scope = verify(root)
@@ -87,10 +90,16 @@ def build(args):
              and not {"sessions", "fixtures", "provenance", "screenshots"}.intersection(Path(name).parts), "runtime cannot replace production or import private fixtures")
         checked(args.runtime_root / name, row)
     native = {n: row for n, row in runtime.items() if n.endswith(".so")}
-    need(len(native) == 74 and sum(n.startswith("lib/") for n in native) == 70
+    additions = lock["native_addition_members"]
+    need(additions == ADDITIONS640, "exact two isolated GDN diagnostic workers")
+    parent_native = load(root / "NATIVE-RUNTIME637.json")
+    need(parent_native["schema"] == "hepta.public637.retained-native74.v1"
+         and parent_native["version_code"] == 637 and len(parent_native["native_members"]) == 74
+         and native == dict(parent_native["native_members"], **additions), "original74 native bytes plus exact2")
+    need(len(native) == 76 and sum(n.startswith("lib/") for n in native) == 72
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",
-             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete70 lib plus4 LiteRT native cohort")
+             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete72 lib plus4 LiteRT native cohort")
     need({n: native.get(n) for n in (
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so", "lib/arm64-v8a/libhepta_mini47_retire.so")} == {
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {"bytes": 33480, "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"},

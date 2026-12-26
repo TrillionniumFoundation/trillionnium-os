@@ -1,23 +1,22 @@
 {
   "historical_compile_parent_version": 629,
-  "installation_evidence_included": false,
-  "integration_base_version": 632,
-  "native_input_manifest": "NATIVE-RUNTIME629.json",
-  "native_members_retained_from632_and634": 74,
-  "no_private_paths_or_phone_evidence_distributed": true,
+  "installation_evidence_included": true,
+  "installation_evidence_scope": "Root-confirmed result pin and terminal status; raw device evidence not distributed",
+  "installation_summary": "STATUS.json#/installation",
+  "native_additions_manifest": "NATIVE-ADDITIONS640.json",
+  "native_input_manifest": "NATIVE-RUNTIME637.json",
+  "no_private_paths_or_raw_phone_evidence_distributed": true,
   "phone_business_claimed": false,
-  "previous_source_checkpoint": "SOURCE-PROJECTION632.json",
-  "production_source_parent_version": 634,
-  "qualification_summary": "PUBLIC-QUALIFICATION635.json",
+  "production_source_parent_version": 637,
+  "qualification_summary": "PUBLIC-QUALIFICATION640.json",
   "qualified_complete_jar": {
-    "bytes": 7578042,
-    "sha256": "c9c19fb5c9519a3042e477e45b5bdc65c35fe94b49848731ee13f627dacdfe1b"
+    "bytes": 7594591,
+    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
   },
-  "schema": "hepta.public635.provenance.v1",
-  "signing_evidence_included": false,
-  "source_build_only": true,
+  "schema": "hepta.public640.provenance.v1",
+  "signing_summary": "PUBLIC-SIGNING640.json",
   "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_projection": "SOURCE-PROJECTION635.json",
-  "source_version_code": 635,
-  "version_name": "0.635.0-local-bg-litert"
+  "source_projection": "SOURCE-PROJECTION640.json",
+  "source_version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
 }
