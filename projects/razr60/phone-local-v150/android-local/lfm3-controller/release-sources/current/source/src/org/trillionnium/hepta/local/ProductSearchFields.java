@@ -88,6 +88,14 @@ final class ProductSearchFields {
         }catch(Exception rejected){return false;}
     }
 
+    /** Installation/phase gate for the existing exact empty-home classifier.
+     * It only delays the first model observation; it never grants an action. */
+    static boolean initialModelHomeContentPending(String pkg,int user,long version,String baseSha,
+            int actions,boolean attemptsEmpty,JSONArray rows,JSONArray windows,int display,int window,int task){
+        return ProductSearchWorkflow.PACKAGE.equals(pkg)&&user==10&&version==GeneralAppProductResult.VERSION
+                &&GeneralAppProductResult.BASE_APK.equals(baseSha)&&actions==0&&attemptsEmpty
+                &&initialHomeContentPending(rows,windows,display,window,task);
+    }
     static ProductSearchFields inspect(JSONArray rows,int window,boolean displayedSearchCard){
         if(appDataError(rows,window))return new ProductSearchFields(ProductSearchWorkflow.Phase.APP_DATA_ERROR,null,null,null,"");
         GeneralAppProductQuery.Toolbar bar=GeneralAppProductQuery.Toolbar.parse(rows,window);

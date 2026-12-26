@@ -1,0 +1,49 @@
+{
+  "actual_compiled_app": {
+    "bytes": 7645957,
+    "sha256": "f001d2e10d85bef7b316496dd8ba87c765559108e8527ed01206778d3fe901ca"
+  },
+  "actual_signed_apk": {
+    "bytes": 80441462,
+    "sha256": "ab7ea4f2f037cc39354df0461f84d7898a7714fe7467742384ab308f29eece01"
+  },
+  "actual_unsigned_apk": {
+    "bytes": 80425166,
+    "sha256": "ddd0fa01c7df04d717bcbf99dbe9b242594bc2462267750cc58017d1cd9d76b1"
+  },
+  "added_signature_members": [
+    "META-INF/HEPTA-LO.RSA",
+    "META-INF/HEPTA-LO.SF",
+    "META-INF/MANIFEST.MF"
+  ],
+  "all_original_runtime_payload_members_equal": true,
+  "application_classes": 2559,
+  "business_pass_inferred": false,
+  "native_members": 76,
+  "new_builds": 0,
+  "new_compilations": 0,
+  "new_qualification_replays": 0,
+  "new_signer_invocations": 0,
+  "original_build_result": {
+    "bytes": 6451,
+    "sha256": "c431bf5210e7ba4acfa460b8e3cc4f9c38edc78310c41547bf2e08613c4a628d"
+  },
+  "original_build_steps": 8,
+  "original_build_steps_all_zero": true,
+  "passed": true,
+  "phone_operations": 0,
+  "public_metadata_projection": "PUBLIC-RECIPE-COMPARISON990.json",
+  "runtime_members": 98,
+  "schema": "hepta.public990.actual-build-reuse.v1",
+  "scope": "The existing actual990 build and signing events are reused. This publication checks content and archive membership; it does not execute a second build or sign.",
+  "signed_payload_equals_original_unsigned_payload": true,
+  "signed_payload_members": 106,
+  "source_copy_verified": true,
+  "source_manifest": {
+    "bytes": 158108,
+    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
+  },
+  "source_parent_version": 989,
+  "unsigned_payload_members": 103,
+  "version_code": 990
+}

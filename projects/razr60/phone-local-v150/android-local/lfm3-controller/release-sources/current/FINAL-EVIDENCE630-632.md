@@ -72,7 +72,7 @@ The independent630 public build reproduces the production JAR **7,556,905 bytes 
 
 Actual full-JAR tests passed 322 cases /1,834 counted assertions: Fence78/716, Moto186/1,118, paired reader58 without an invented separate assertion count. Optional-login wording has source review only. These tests do not relabel old phone failures. [Validation](../checkpoint630/VALIDATION.md)
 
-Public parser CI [51885887954](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954) separately passed 44 baseline cases/307 checks and 44 candidate cases/335 checks with real immutable production source closure, fixed Android API36 revision2 and JSON. The earlier missing-Android-API failure is retained. No Phone, private original fixture, full APK, native execution or model run is claimed for CI. [Original CI results](../candidates/main-vd-omitted-visible630-r1/CI-RESULTS/51885887954/RESULT.json)
+Public parser CI [51885887954](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954) separately passed 44 baseline cases/307 checks and 44 candidate cases/335 checks with real immutable production source closure, fixed Android API36 revision2 and JSON. The earlier missing-Android-API failure is retained. No Phone, private original fixture, full APK, native execution or model run is claimed for CI. [Original CI run](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954)
 
 ## Application matrix and remaining limits
 

@@ -1,10 +1,12 @@
 # 构建范围：日历源码候选与已安装 586
 
+> 历史快照：586 版本。本页的“当前”等表述只描述该历史版本；外部文件引用固定到原文所在提交，配置和验收结论保持原版本范围。
+
 当前源码比已安装 586 多出 `GeneralAppObservation` 的六跨度修复。其完整 550 Java / 2,471 类 JAR 已在原 HOST 构建中产生并通过 22 cases / 239 checks；当前没有新的 DEX、APK、签名或安装。此次公开提交没有执行新构建或新测试。
 
 `PUBLIC-SOURCE-MANIFEST.json`、`EXPECTED-APPLICATION-CLASSES.json`、`EXPECTED-PUBLIC-BUILD-IDENTITY.json` 对应当前源码候选。全类清单来自已验证的完整候选 JAR；不是从旧 JAR 加入少数覆盖类。`EXTERNAL-INPUTS.json` 的工具、八库顺序、runtime 和资源不变，`complete_owner_build_bound=false` 会让原完整 APK 构建器在构建之前拒绝。保留的旧 DEX pin 只作安装基线记录，不能证明候选 DEX。
 
-要复现当前完整 Java JAR 及三份固定 HOST fixture，使用 [tests/calendar-final-child-read/README.md](tests/calendar-final-child-read/README.md) 中的命令。该命令只编译全部生产 Java、建立完整 JAR，再单独编译 fixture；不调用 D8、签名器、Phone 或安装程序。外部输入仍按原锁定 bytes/SHA 校验，生产类来源和完整类清单必须匹配。
+要复现当前完整 Java JAR 及三份固定 HOST fixture，使用 [tests/calendar-final-child-read/README.md](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/tests/calendar-final-child-read/README.md) 中的命令。该命令只编译全部生产 Java、建立完整 JAR，再单独编译 fixture；不调用 D8、签名器、Phone 或安装程序。外部输入仍按原锁定 bytes/SHA 校验，生产类来源和完整类清单必须匹配。
 
 ## 原完整 APK 配方的历史范围
 
@@ -35,7 +37,7 @@
 
 因此公开 APK 的整包哈希不等于私有 unsigned APK 或签名 APK。PUBLIC-BUILD-COMPARISON.json 记录逐成员差异及所有共用载荷；PUBLIC-BUILD-RESULT.json 保留小型构建事实，原始大日志留在 HOST。
 
-public source 中的 native producer 是已审的配置参数化版本，十个原函数和编译命令不变。App 配方只打包外部锁定的 native 字节；没有声称从 NDK 重建全部 native SDK。[可选 native producer](build/MINI47-PRODUCER.md)
+public source 中的 native producer 是已审的配置参数化版本，十个原函数和编译命令不变。App 配方只打包外部锁定的 native 字节；没有声称从 NDK 重建全部 native SDK。[可选 native producer](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/build/MINI47-PRODUCER.md)
 
 ## HOST 测试与真机
 

@@ -1,0 +1,41 @@
+{
+  "added": [
+    "src/org/trillionnium/hepta/local/GeneralAppFlightQueryTool.java",
+    "src/org/trillionnium/hepta/local/Mini5StagedImportBundle.java",
+    "src/org/trillionnium/hepta/local/ProductSpecificationFields.java"
+  ],
+  "changed": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/ActionDecision.java",
+    "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
+    "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+    "src/org/trillionnium/hepta/local/GeneralAppCalculatorTool.java",
+    "src/org/trillionnium/hepta/local/GeneralAppCtripQueryNavigation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+    "src/org/trillionnium/hepta/local/GeneralAppMotoNotesTool.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java",
+    "src/org/trillionnium/hepta/local/GeneralAppProductResult.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSearchProposal.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
+    "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java",
+    "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java",
+    "src/org/trillionnium/hepta/local/LocalModelImport.java",
+    "src/org/trillionnium/hepta/local/LocalModelImportAsset.java",
+    "src/org/trillionnium/hepta/local/LocalModelImportFile.java",
+    "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
+    "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
+    "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
+    "src/org/trillionnium/hepta/local/ProductRequest.java",
+    "src/org/trillionnium/hepta/local/ProductSearchFields.java",
+    "src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java"
+  ],
+  "from_version": 640,
+  "removed": [],
+  "schema": "hepta.public640-to990.source-delta.v1",
+  "to_version": 990,
+  "unchanged": 830
+}

@@ -102,16 +102,53 @@ final class LiteRtInferenceAdapter implements LocalInference {
                         .put("display_lease_sha256",observation.displayLeaseSha256).put("package",observation.packageName);
                 s.record("request-"+request+".json",body);
                 JSONObject response=s.call(LiteRt021Contract.GENERATE,"generated",request,body,deadline,observation::requireCurrent,false);
-                JSONObject result=response.getJSONObject("body");LiteRt021Contract.successfulInference(result);
-                String raw=result.getString("raw_text");
+                String raw=recordGeneratedReceiptAndRequireInference(response,
+                        value->s.record("result-"+request+".json",value));
                 // Same production parser and completion predicate; execution remains in GeneralAppSession.
                 grammar.requireCompletionStatus(ActionDecision.parse(raw,grammar.schema));
                 s.check(observation::requireCurrent,deadline);
-                s.record("result-"+request+".json",response);
                 callback.onSuccess(raw,request);
             }catch(Throwable failure){s.lease.cancel();callback.onFailure(String.valueOf(failure),false);}
         }});}catch(RuntimeException failure){s.lease.cancel();callback.onFailure(String.valueOf(failure),false);}
         return new Handle(){public void cancel(){s.lease.cancel();}};
+    }
+
+    /** Same prepared service task, with no new model reservation or input authority. */
+    void requireCalculatorTask(CurrentTask original)throws Exception{
+        State s=current();
+        if(original==null||original!=s.owner||!s.ready||s.lease.deathObserved()
+                ||!GeneralAppCalculatorTool.liteRtConfigured(config)||s.noteRequest!=null||s.searchRequest!=null)
+            throw new IllegalStateException("original prepared LiteRT calculator task required");
+        s.check(original::requireCurrent,original.taskDeadlineElapsedMillis);
+    }
+    JSONObject calculatorReceipt(CurrentTask original,String requestId,String raw,String observationId,String observationSha,
+            String prompt,String schema,JSONObject modelRecord)throws Exception{
+        requireCalculatorTask(original);LiteRt021Contract.id(requestId);State s=current();
+        JSONObject scope=new JSONObject().put("task_id",original.taskId).put("owner_sha256",original.ownerSha256)
+                .put("worker_generation",s.worker()).put("request_id",requestId)
+                .put("runtime_generation",runtime.id).put("runtime_config_sha256",runtime.source.sha())
+                .put("model_profile",config.profile.id).put("compute",config.compute)
+                .put("context_tokens",config.contextTokens).put("threads",config.threads)
+                .put("model_sha256",config.profile.sha256).put("model_bytes",config.profile.bytes)
+                .put("module_sha256",LiteRt021Pins.MODULE_SHA256)
+                .put("app_uid",android.os.Process.myUid()).put("worker_pid",s.workerPid)
+                .put("display_id",original.displayId).put("display_lease_sha256",original.displayLeaseSha256)
+                .put("package",original.packageName).put("task_deadline_elapsed_ms",original.taskDeadlineElapsedMillis)
+                .put("observation_id",observationId).put("observation_sha256",observationSha);
+        for(String k:new String[]{"model_request_started_elapsed_ms","original_model_deadline_elapsed_ms","original_round_deadline_elapsed_ms","app_callback_elapsed_ms","app_model_record_elapsed_ms"})
+            scope.put(k,modelRecord.getLong(k));
+        MobiMindPrivateFiles.Read request=MobiMindPrivateFiles.read(new File(s.directory,"request-"+requestId+".json"),LiteRt021Contract.WIRE_LIMIT+1,true);
+        MobiMindPrivateFiles.Read response=MobiMindPrivateFiles.read(new File(s.directory,"result-"+requestId+".json"),LiteRt021Contract.WIRE_LIMIT+1,true);
+        JSONObject proof=GeneralAppCalculatorTool.litertReplyProof(scope,request.bytes,response.bytes,prompt,schema,raw);
+        requireCalculatorTask(original);return proof;
+    }
+    /** Retain the already authenticated reply before applying the unchanged inference gates. */
+    interface GeneratedReceiptRecorder { void record(JSONObject response)throws Exception; }
+    static String recordGeneratedReceiptAndRequireInference(JSONObject response,GeneratedReceiptRecorder recorder)throws Exception{
+        recorder.record(response);
+        JSONObject result=response.getJSONObject("body");
+        LiteRt021Contract.successfulInference(result);
+        return result.getString("raw_text");
     }
     /** A single explicit write_note proposal on the already prepared task. */
     static final String NOTE_SYSTEM="你是运行在手机本地的指令规划器。根据用户指令提出一次 write_note 工具调用。title 和 content 必须原样提取，不能补充、删改或宣称已执行。只输出与提供 JSON Schema 一致的 JSON。后续 App 操作和结果核对由工具完成。";

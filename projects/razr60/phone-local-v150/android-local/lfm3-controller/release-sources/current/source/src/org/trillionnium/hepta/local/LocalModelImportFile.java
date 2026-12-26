@@ -25,6 +25,7 @@ final class LocalModelImportFile {
     private static final String SCHEMA="hepta.local-model-import-pending.v1";
     interface Pins {Pin named(String id);}
     private static final String MOBI_MEMBER_ID="mobi047-bundle/";
+    private static final String MINI5_MEMBER_ID="mini5-bundle/";
     static final class Pin {
         final String id,directory,filename,sha256;final long bytes;
         Pin(String id,String directory,String filename,long bytes,String sha256){
@@ -46,6 +47,15 @@ final class LocalModelImportFile {
             id=model.id+"/model";directory="model";filename=model.fileName;
             bytes=model.bytes;sha256=model.sha256;
         }
+        private Pin(Mini5MoePins.FilePin member){
+            int split=member.path.lastIndexOf('/');
+            String parent=split<0?"":member.path.substring(0,split);
+            if(!("".equals(parent)||"experts-htp-tiled".equals(parent)))
+                throw new IllegalArgumentException("固定 Mini5 模型包目录无效");
+            id=MINI5_MEMBER_ID+member.path;
+            directory=Mini5MoePins.MODEL_DIRECTORY+(parent.isEmpty()?"":"/"+parent);
+            filename=member.path.substring(split+1);bytes=member.bytes;sha256=member.sha256;
+        }
         private Pin(Mobi047Pins.FilePin member){
             int split=member.path.lastIndexOf('/');
             String parent=split<0?"":member.path.substring(0,split);
@@ -63,7 +73,13 @@ final class LocalModelImportFile {
             if(member.path.equals(path))return new Pin(member);
         throw new IllegalArgumentException("模型包成员不在固定清单中");
     }
+    static Pin mini5Member(String path){
+        for(Mini5MoePins.FilePin member:Mini5MoePins.modelFiles())
+            if(member.path.equals(path))return new Pin(member);
+        throw new IllegalArgumentException("Mini5 模型包成员不在固定清单中");
+    }
     static Pin recoveryPin(String id){
+        if(id!=null&&id.startsWith(MINI5_MEMBER_ID))return mini5Member(id.substring(MINI5_MEMBER_ID.length()));
         if(id!=null&&id.startsWith(MOBI_MEMBER_ID))return mobi047Member(id.substring(MOBI_MEMBER_ID.length()));
         LocalModelImportAsset asset=LocalModelImportAsset.named(id);
         if(asset.pin==null)throw new IllegalArgumentException("模型包记录必须绑定具体成员");
@@ -73,15 +89,19 @@ final class LocalModelImportFile {
     static boolean pending(File files)throws Exception{return MobiMindPrivateFiles.exists(new File(files,PENDING));}
     private static File directory(File files,Pin pin)throws Exception{
         if(!files.getAbsoluteFile().equals(files.getCanonicalFile()))throw new IOException("模型目录不可用");
+        String bundleRoot=null;
         if(pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY)
-                ||pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY+"/experts-htp-tiled")){
+                ||pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY+"/experts-htp-tiled"))bundleRoot=Mobi047Pins.MODEL_DIRECTORY;
+        else if(pin.directory.equals(Mini5MoePins.MODEL_DIRECTORY)
+                ||pin.directory.equals(Mini5MoePins.MODEL_DIRECTORY+"/experts-htp-tiled"))bundleRoot=Mini5MoePins.MODEL_DIRECTORY;
+        if(bundleRoot!=null){
             // Match the framework Context root contract; only model subdirectories require 0700.
             StructStat contextRoot=Os.lstat(files.getPath());
             if(!OsConstants.S_ISDIR(contextRoot.st_mode)||contextRoot.st_uid!=android.os.Process.myUid())
                 throw new IOException("应用文件根目录归属不符");
-            File root=new File(files,Mobi047Pins.MODEL_DIRECTORY);privateDirectory(root,true);
+            File root=new File(files,bundleRoot);privateDirectory(root,true);
             if(!root.getCanonicalFile().getParentFile().equals(files))throw new IOException("模型包目录已变化");
-            if(pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY))return root;
+            if(pin.directory.equals(bundleRoot))return root;
             File nested=new File(root,"experts-htp-tiled");privateDirectory(nested,true);
             if(!nested.getCanonicalFile().getParentFile().equals(root))throw new IOException("专家文件目录已变化");
             return nested;

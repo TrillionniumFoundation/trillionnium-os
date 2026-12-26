@@ -42,6 +42,7 @@ final class GeneralAppObservation implements AutoCloseable {
     final GeneralAppPageReadResult.Offer singleReadOffer;
     final FlightFormNavigation flightFormNavigation;
     final GeneralAppActionPolicy.ReadOnlyLogin readOnlyLogin;
+    final GeneralAppActionPolicy.AuthenticationSurface authenticationSurface;
     final JSONObject evidence;
     final Map<String,Node> clicks=new TreeMap<>(),edits=new TreeMap<>(),scrollNodes=new TreeMap<>();
     final Map<String,ObservedScrollActions> scrolls=new TreeMap<>();
@@ -75,6 +76,7 @@ final class GeneralAppObservation implements AutoCloseable {
         readOnlyLogin=GeneralAppActionPolicy.ReadOnlyLogin.inspect(run.readTask.matched(),run.intent.owner,
                 run.intent.ownerSha256,run.resource.target().packageName,graph.window.display,graph.window.id,
                 graph.window.task,graph.window.set.rows,graph.json(),graph.sha256);
+        authenticationSurface=authenticationSurface(graph);
         notes=GeneralAppNotes.inspect(run.resource.target(),run.notes,graph.sha256,graph.window.set,graph.json());
         ctripAdDismiss=GeneralAppCtripAdDismiss.inspect(run.intent.owner,run.resource.target(),run.resource.generation,
                 graph.window.display,graph.window.id,graph.window.task,before,after,
@@ -91,7 +93,7 @@ final class GeneralAppObservation implements AutoCloseable {
         shoppingPreviewPage=run.shoppingPreview.page(graph.json(),graph.window.id);
         productResult=readOnlyProductResult();
         productDetailOffer=run.productDetail.offer(graph.json(),graph.window.id,productResult);
-        systemBack=!readOnlyLogin.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
+        systemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
         for(Node node:graph.nodes.values()){
             if(!node.visible||!node.enabled||node.password)continue;
@@ -125,7 +127,7 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             if(!GeneralAppCalculatorResult.displayField(run.resource.target().packageName,node.resource)
                     &&node.editable&&node.actions.contains(AccessibilityNodeInfo.ACTION_SET_TEXT)&&edit==GeneralAppActionPolicy.Verdict.ALLOW)edits.put(node.id,node);
-            if(!readOnlyLogin.active&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&run.shoppingPreview.offersScroll(shoppingPreviewPage,node.id,directions)&&node.scrollable&&!directions.isEmpty()){scrollNodes.put(node.id,node);scrolls.put(node.id,ObservedScrollActions.observed(directions.keySet()));}
+            if(!readOnlyLogin.active&&!authenticationSurface.active&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&run.shoppingPreview.offersScroll(shoppingPreviewPage,node.id,directions)&&node.scrollable&&!directions.isEmpty()){scrollNodes.put(node.id,node);scrolls.put(node.id,ObservedScrollActions.observed(directions.keySet()));}
             if(clicks.containsKey(node.id)||edits.containsKey(node.id)||scrolls.containsKey(node.id))projected.put(node.id,label);
         }
         // Filter only after the original bounded menu is filled: no replacement
@@ -150,7 +152,7 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
-        back=!readOnlyLogin.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        back=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
         evidence=new JSONObject().put("schema","hepta.general-app-observation.v1").put("observation_id",id)
@@ -166,6 +168,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("package",run.resource.target().packageName);
         run.productDetail.observed(evidence,SystemClock.elapsedRealtime());
         if(readOnlyLogin.readOnly)evidence.put("read_only_authentication_restriction",readOnlyLogin.evidence());
+        evidence.put("ordinary_authentication_surface_restriction",authenticationSurface.evidence());
         if(ctripAdDismiss!=null)evidence.put("ctrip_ad_dismiss",ctripAdDismiss.evidence());
         if(productHomeEntry!=null)evidence.put("product_home_entry",productHomeEntry.homeEvidence());
         calculatorResult=run.calculator.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
@@ -201,6 +204,25 @@ final class GeneralAppObservation implements AutoCloseable {
                 &&graph.window.display==run.resource.display&&graph.window.display>1,
                 "GENERAL_PRODUCT_SEARCH_WORKFLOW_SOURCE");
         run.requireCurrent();run.resource.requireReadActive();
+    }
+
+    static GeneralAppObservation captureFlightQueryTool(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
+        need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline(),
+                "GENERAL_FLIGHT_QUERY_ORIGINAL_READ_DEADLINE");
+        return capture(run,false,false,originalReadDeadline,"GENERAL_FLIGHT_QUERY_TOOL");
+    }
+    void requireFlightQuerySource()throws Exception{
+        need(!closed&&graph!=null&&!graph.closed&&graph.run==run
+                &&GeneralAppCalendarDateTool.supports(run)&&graph.window.display==run.resource.display
+                &&graph.window.display>1,"GENERAL_FLIGHT_QUERY_SOURCE");
+        run.requireCurrent();run.resource.requireReadActive();
+    }
+    boolean originalFlightLoginReturnPending(long elapsed)throws Exception{
+        requireFlightQuerySource();
+        return ctripQueryNavigation!=null&&"login_detour".equals(ctripQueryNavigation.phase)
+                &&flightLoginDetour&&clicks.size()==1&&clicks.containsKey(ctripQueryNavigation.nodeId)
+                &&edits.isEmpty()&&scrolls.isEmpty()&&back==null&&!systemBack
+                &&run.flight.loginReturnAvailable(evidence,ctripQueryNavigation,elapsed);
     }
 
     static GeneralAppObservation captureCalendarTool(GeneralAppCalendarReadGrant grant,long originalDeadline,
@@ -321,6 +343,11 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         return GeneralAppProductResult.inspect(run.intent.owner,pkg,context,rows,run.product,run.productDetail,SystemClock.elapsedRealtime(),run.cancelled());
     }
+    private GeneralAppActionPolicy.AuthenticationSurface authenticationSurface(Graph current)throws Exception{
+        return GeneralAppActionPolicy.AuthenticationSurface.inspect(run.intent.owner,run.intent.ownerSha256,run.task,
+                run.resource.generation,run.authorization.sha256,run.resource.target(),current.window.display,current.window.id,
+                current.window.task,current.window.set.rows,current.json(),current.sha256);
+    }
     /** This exact mapper is AX-only. Visual-point restrictions keep the original policy. */
     private GeneralAppActionPolicy.Verdict axPolicy(Node node,String action){
         GeneralAppActionPolicy.Verdict ordinary=policy(node,action);
@@ -328,13 +355,15 @@ final class GeneralAppObservation implements AutoCloseable {
             // Only a complete, source-bound search card can supply this local
             // navigation role. Consequential/card payloads were excluded by
             // the same original confirmation vocabulary; other controls deny.
-            return readOnlyLogin.policy(node.id,action,ordinary!=GeneralAppActionPolicy.Verdict.DENY&&"click".equals(action)&&productDetailOffer.contains(node.id)
-                    ?GeneralAppActionPolicy.Verdict.ALLOW:GeneralAppActionPolicy.Verdict.DENY);
+            return authenticationSurface.policy(node.id,action,readOnlyLogin.policy(node.id,action,
+                    ordinary!=GeneralAppActionPolicy.Verdict.DENY&&"click".equals(action)&&productDetailOffer.contains(node.id)
+                    ?GeneralAppActionPolicy.Verdict.ALLOW:GeneralAppActionPolicy.Verdict.DENY));
         }
         if(ctripAdDismiss!=null)ordinary=ctripAdDismiss.policy(node.id,action,ordinary);
         ordinary=productHomeEntry==null?ordinary:productHomeEntry.homePolicy(node.id,action,ordinary);
         ordinary=run.shopping.policy(shoppingPage,action,node.id,node.semantic(graph.nodes),node.hint,node.resource,ordinary);
-        return readOnlyLogin.policy(node.id,action,run.shoppingPreview.policy(shoppingPreviewPage,action,node.id,ordinary));
+        return authenticationSurface.policy(node.id,action,readOnlyLogin.policy(node.id,action,
+                run.shoppingPreview.policy(shoppingPreviewPage,action,node.id,ordinary)));
     }
     private GeneralAppActionPolicy.Verdict policy(Node node,String action){
         if(node.password)return GeneralAppActionPolicy.Verdict.DENY;
@@ -350,7 +379,11 @@ final class GeneralAppObservation implements AutoCloseable {
         if(GeneralAppCalculatorKeys.allows(run.resource.target(),action,node))return GeneralAppActionPolicy.Verdict.ALLOW;
         GeneralAppActionPolicy.Verdict original=GeneralAppActionPolicy.classify(run.intent.owner,run.resource.target().packageName,action,node.semantic(graph.nodes),node.hint,node.resource,node.password,
                 "click".equals(action)&&observedEntityRow(node));
-        return flightFormNavigation.policy(node.id,action,original);
+        original=flightFormNavigation.policy(node.id,action,original);
+        // Only the complete pinned SMS layout can identify its otherwise
+        // unlabeled title-bar return. ReadOnlyLogin still applies in axPolicy;
+        // the existing one-use query state and full fresh graph remain required.
+        return ctripQueryNavigation==null?original:ctripQueryNavigation.policy(node.id,action,original);
     }
     /** A closed offer for one pinned, complete, original-owner query form.
      * It does not execute an action, produce a calendar grant, prove a year,
@@ -684,6 +717,9 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("authentication_not_requested",true).put("only_observed_dismiss_clicks_offered",true)
                 .put("without_offered_dismiss_report","blocked by authentication")
                 .put("grants_action_authority",false));
+        if(authenticationSurface.active)prompt.put("ordinary_authentication_surface_restriction",new JSONObject()
+                .put("automatic_authentication_available",false).put("only_observed_dismiss_clicks_offered",true)
+                .put("without_offered_dismiss_report","blocked by authentication").put("grants_action_authority",false));
         if(searchProposal!=null)prompt.put("read_only_search_proposal",searchProposal);
         if(ctripQueryNavigation!=null)prompt.put("flight_navigation",ctripQueryNavigation.prompt(clicks.keySet()));
         // Unsupported note semantics remain in full evidence, not in another App's model prompt.
@@ -937,13 +973,18 @@ final class GeneralAppObservation implements AutoCloseable {
                             &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
                     if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
+                    org.trillionnium.hepta.background.ProfileInstallation initialTarget=run.resource.target();
+                    boolean productModelInitial=modelInput&&!actionPreparation
+                            &&ProductSearchFields.initialModelHomeContentPending(initialTarget.packageName,initialTarget.profile.userId,
+                                    initialTarget.versionCode,initialTarget.apkHashes.get("base"),run.actions,run.consumedAttempts.isEmpty(),
+                                    value.graph.json(),value.graph.window.set.rows,value.graph.window.display,value.graph.window.id,value.graph.window.task);
                     boolean pending=productInitial
                             ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
-                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
+                            :productModelInitial||modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
                                     ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
                     if(pending){
-                        if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
+                        if(productInitial||productModelInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
                         audit.loading(value);
                     }
                     return pending;
@@ -1133,6 +1174,7 @@ final class GeneralAppObservation implements AutoCloseable {
         void failed(Exception failure)throws Exception{
             record();evidence.put("last_failure_code",initialWindowFailureCode(failure))
                     .put("last_failure_window_read",run.lastWindowRead==null?JSONObject.NULL:run.lastWindowRead);
+            recordMissingGraphChild(evidence,failure);
         }
         void finish()throws Exception{
             if(recorded){
@@ -1492,6 +1534,7 @@ final class GeneralAppObservation implements AutoCloseable {
         run.shopping.requireAction(action);
         run.shoppingPreview.requireAction(action);
         need(!readOnlyLogin.active||!action.visualPoint(),"GENERAL_READ_ONLY_LOGIN_AX_DISMISS_ONLY");
+        if(action.visualPoint())authenticationSurface.requireCoordinatesAbsent();
         if(GeneralAppSession.generalGuiOwlAxImageToolsConfiguration(run.runtime.configuration()))requireGuiOwlAxDecision(action);
         GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);
         if(action.calendarPoint()){
@@ -1528,6 +1571,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 ProductHomeControlContinuity.optional(graph.json(),graph.window.id):null;
         GeneralAppActionPolicy.Verdict verdict=axPolicy(proposed,action.action);
         if(calendarNode!=null)verdict=calendarNode.openPolicy(this,proposed,verdict);
+        verdict=authenticationSurface.policy(proposed.id,action.action,verdict);
         need(verdict!=GeneralAppActionPolicy.Verdict.DENY,"GENERAL_APP_ACTION_POLICY_DENIED");
         // Invalid grounding is not an approvable unknown operation. This is
         // before confirmation, fresh input preparation, reservation or dispatch.
@@ -1559,7 +1603,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersQuery(proposed.id)
                 &&run.flight.queryPreparationReady(evidence,proposed.id,SystemClock.elapsedRealtime())
                 ?FlightFormNavigation.queryForm(graph.json(),graph.window.id,proposed.id):null;
-        final boolean targetBound=!readOnlyLogin.active&&loginReturn==null&&(flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
+        final boolean targetBound=!readOnlyLogin.active&&!authenticationSurface.active&&loginReturn==null&&(flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
                 &&!run.calculator.requiresWholeGraphInput()&&!flightFormNavigation.requiresWholeGraph(proposed.id)
                 &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW));
         try{
@@ -1577,6 +1621,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 throw new StaleFrame("GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION");
             }
             freshNeed(!targetBound||!fresh.notes.supported,"GENERAL_APP_ACTION_NOTES_DOMAIN_CHANGED");
+            if(targetBound)authenticationSurface.requireTargetContinuity(fresh.authenticationSurface);
             if(productHomeOpen&&productHomeEntry.existingResults)
                 requireFinalInputGraph(graph,fresh.graph,"GENERAL_PRODUCT_EXISTING_RESULTS_PREPARATION");
             final ProductHomeControlContinuity.Frame freshProductControl=productControl==null?null:
@@ -1616,6 +1661,7 @@ final class GeneralAppObservation implements AutoCloseable {
             if(productHomeOpen)freshNeed(productControl==null?productHomeEntry.sameHome(fresh.productHomeEntry):
                     productControl.sameControl(freshProductControl),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED");
             if(calendarNode!=null)freshVerdict=calendarNode.openPolicy(fresh,selected,freshVerdict);
+            freshVerdict=fresh.authenticationSurface.policy(selected.id,action.action,freshVerdict);
             freshNeed(freshVerdict==verdict,"GENERAL_APP_ACTION_SEMANTICS_CHANGED");
             final GeneralAppCalendarOpenForm preparedFlightQueryForm;
             if(flightQueryForm!=null){
@@ -2185,7 +2231,8 @@ final class GeneralAppObservation implements AutoCloseable {
      * calendar child supplies its separately sealed OCR source, never a model image. */
     private JSONObject dispatchVisualPointBound(ActionDecision action,String modelRunId,GeneralAppVisualCapture visual,
             GeneralAppCalendarDateTool.Child calendar)throws Exception {
-        need(visual!=null&&action.visualPoint(),"GENERAL_VISUAL_SOURCE_MISSING");visual.requireStoredImage();
+        need(visual!=null&&action.visualPoint(),"GENERAL_VISUAL_SOURCE_MISSING");
+        authenticationSurface.requireCoordinatesAbsent();visual.requireStoredImage();
         final GeneralAppVisualSemantics semantics;
         if(calendar==null){
             long semanticsDeadline=Math.min(Math.min(run.workDeadline(),started+90000),SystemClock.elapsedRealtime()+10000);
@@ -2496,6 +2543,11 @@ final class GeneralAppObservation implements AutoCloseable {
                             .put("calendar_open_form_live_identity_verified",true);
                 }
             }
+            GeneralAppActionPolicy.AuthenticationSurface finalAuthentication=authenticationSurface(current);
+            audit.put("ordinary_authentication_surface_restriction",finalAuthentication.evidence());
+            // A complete final graph may add a login form outside an otherwise
+            // unchanged target subtree. Never discard that context at input.
+            if(target!=null)authenticationSurface.requireTargetContinuity(finalAuthentication);
             FinalInputRead result=new FinalInputRead(this,resource,current,began,ended,deadline,code,target,boundNode,productProof);
             result.requireReady();current=null;return result;
         }finally{
@@ -2909,6 +2961,8 @@ final class GeneralAppObservation implements AutoCloseable {
     static final class StaleFrame extends java.io.IOException {
         private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,finalGraphChildMissing;
         private MissingGraphChild missingChild;
+        // Data-only snapshot of a failed complete-graph child read. Never an input or retry grant.
+        private String missingGraphChildDiagnostic;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
@@ -2973,9 +3027,37 @@ final class GeneralAppObservation implements AutoCloseable {
             StaleFrame failure=new StaleFrame("GENERAL_APP_CHILD_UNAVAILABLE",false,false,false,false,true);
             failure.missingChild=new MissingGraphChild(parent.path,index,parent.children,visited,
                     window.id,window.display,window.task,SystemClock.elapsedRealtime());
+            try{
+                failure.missingGraphChildDiagnostic=missingGraphChildDiagnostic(parent.path,index,parent.children,
+                        parent.resource,parent.clazz,new int[]{parent.bounds.left,parent.bounds.top,parent.bounds.right,parent.bounds.bottom},
+                        parent.visible,window.display,parent.window,window.task).toString();
+            }catch(Throwable diagnosticUnavailable){/* Preserve the original failure and its disposal path. */}
             throw failure;
         }
         return child;
+    }
+    /** Values already read from the refreshed parent only. No text, hint, description,
+     * extras, additional AX request, cache invalidation or action is performed. */
+    static JSONObject missingGraphChildDiagnostic(String path,int index,int children,String resource,String clazz,
+            int[] bounds,boolean visible,int display,int window,int task)throws Exception{
+        return new JSONObject().put("schema","hepta.general-app-missing-graph-child.v1")
+                .put("parent_path",path).put("child_index",index).put("reported_child_count",children)
+                .put("parent_resource",resource).put("parent_class",clazz).put("parent_bounds",new JSONArray(bounds))
+                .put("parent_visible",visible).put("display_id",display).put("window_id",window).put("task_id_android",task)
+                .put("node_text_recorded",false).put("complete_graph_returned",false).put("grants_action_authority",false);
+    }
+    /** Bounded first/last diagnostics in the existing capture audit. A repeated
+     * null child remains the same StaleFrame under the original 32-read/deadline limit. */
+    static void recordMissingGraphChild(JSONObject evidence,Throwable failure){
+        try{
+            if(!(failure instanceof StaleFrame))return;
+            StaleFrame stale=(StaleFrame)failure;
+            if(!stale.finalGraphChildMissing||stale.missingGraphChildDiagnostic==null)return;
+            JSONObject detail=new JSONObject(stale.missingGraphChildDiagnostic);
+            if(!evidence.has("first_missing_graph_child"))
+                evidence.put("first_missing_graph_child",new JSONObject(stale.missingGraphChildDiagnostic));
+            evidence.put("last_missing_graph_child",detail);
+        }catch(Throwable diagnosticUnavailable){/* Diagnostics never replace or admit a failed graph. */}
     }
 
     /** Structural failure diagnostics only: no text, action target or partial graph. */

@@ -1,6 +1,6 @@
-# Hepta 624 user guide
+# Hepta 624 historical user guide
 
-Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
+Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文 624 指南](USER-GUIDE624_ZH.md) · [624 checkpoint state](STATUS624-BASE.json) · [624 app scope](APP-COVERAGE624.md)
 
 624 has completed a preservation installation and controller publication. Individual 624 phone business workflows remain separately accepted. A prepared queue, a readable page or a HOST test is not a business pass.
 

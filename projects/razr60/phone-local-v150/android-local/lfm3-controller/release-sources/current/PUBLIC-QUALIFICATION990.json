@@ -1,0 +1,126 @@
+{
+  "actual_compiled_app": {
+    "bytes": 7645957,
+    "sha256": "f001d2e10d85bef7b316496dd8ba87c765559108e8527ed01206778d3fe901ca"
+  },
+  "business_pass_inferred": false,
+  "new_replays": 0,
+  "original_qualification": {
+    "bytes": 8941,
+    "sha256": "3738e502a8c37e3359a1afed9b839e2e089183aa8d3f3898cb396043dd374532"
+  },
+  "phone_operations": 0,
+  "private_original_fixtures_distributed": false,
+  "schema": "hepta.public990.qualification-reuse.v1",
+  "source_manifest": {
+    "bytes": 158108,
+    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
+  },
+  "source_parent_version": 989,
+  "suites": {
+    "flight_java": {
+      "cases": 132,
+      "checks": 161,
+      "original_result": {
+        "bytes": 15170,
+        "sha256": "81ea5d8da9f6ef802b4277f3994705a133e063ac3fb23ee245e761127b507735"
+      }
+    },
+    "flight_paired": {
+      "cases": 75,
+      "checks": 76,
+      "original_result": {
+        "bytes": 8970,
+        "sha256": "d8a5cb3ddee0adf42c94ca29bad0a57f0ad769fe1ca891be1290c9d108f2566e"
+      }
+    },
+    "gemma_calculator": {
+      "cases": 99,
+      "checks": 117,
+      "field": "calculator",
+      "original_result": {
+        "bytes": 50897,
+        "sha256": "4826441485ea969bfd52101eb445fbabe16102d8f8b5844874800bd05ae2e1c6"
+      }
+    },
+    "gemma_calculator_paired": {
+      "cases": 64,
+      "checks": 74,
+      "original_result": {
+        "bytes": 6859,
+        "sha256": "0ff8c4b7f7027536e32f55947cbaee47136f79db9a0524a2e692c0125a47ef23"
+      }
+    },
+    "gemma_receipt": {
+      "cases": 20,
+      "checks": 159,
+      "field": "receipt",
+      "original_result": {
+        "bytes": 50897,
+        "sha256": "4826441485ea969bfd52101eb445fbabe16102d8f8b5844874800bd05ae2e1c6"
+      }
+    },
+    "mini_import": {
+      "cases": 214,
+      "checks": 916,
+      "original_result": {
+        "bytes": 285,
+        "sha256": "197c4f6cbdb784fa2f5d40906e5be8291dffd1d197af1860d70192e0bdb55055"
+      }
+    },
+    "retained989_sms_java": {
+      "cases": 45,
+      "checks": 116,
+      "original_result": {
+        "bytes": 7453,
+        "sha256": "8fcc76544660080af84a2693a35df48dfac864c996fe3efd1a77437a24d544e2"
+      }
+    },
+    "retained989_sms_paired": {
+      "cases": 41,
+      "checks": 42,
+      "original_result": {
+        "bytes": 6352,
+        "sha256": "bb05653138b6deb550d381baa7793a76dc5c7d39bac116042ea4793b625d2ba8"
+      }
+    },
+    "xiaomi_java": {
+      "cases": 91,
+      "checks": 298,
+      "original_result": {
+        "bytes": 305558,
+        "sha256": "92c212e54d3f59d9245d9e03388bbbec51ec582d53e8624dee1575fcd2967dd2"
+      }
+    },
+    "xiaomi_paired": {
+      "cases": 91,
+      "checks": 186,
+      "original_result": {
+        "bytes": 21195,
+        "sha256": "0408d9bc65930ef86881365288c7701b7e9dde5777cd6d7c1b4b21af7846b11e"
+      }
+    }
+  },
+  "summary": {
+    "actual_counted_assertions": 2145,
+    "actual_host_cases": 872,
+    "all_assertions_counted": true,
+    "business_success_claimed": false,
+    "complete_application_classes": 2559,
+    "current_idle_inferred": false,
+    "execution_groups": 4,
+    "java_source_files": 571,
+    "model_executions": 0,
+    "native_members": 76,
+    "phone_operations": 0,
+    "prior_qualification_cases_counted_as_new": false,
+    "production_overlay": false,
+    "production_stubs": false,
+    "runtime_members": 98,
+    "source_files": 860,
+    "source_parent_version": 989,
+    "suite_groups": 10,
+    "version_code": 990
+  },
+  "version_code": 990
+}

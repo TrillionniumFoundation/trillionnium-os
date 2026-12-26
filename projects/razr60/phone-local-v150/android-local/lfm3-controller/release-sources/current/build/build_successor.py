@@ -64,6 +64,65 @@ def put(z, name, raw):
     z.writestr(item, raw, compress_type=(zipfile.ZIP_STORED if name == "resources.arsc" else zipfile.ZIP_DEFLATED), compresslevel=9)
 
 
+def class_source(raw):
+    """Read existing class-file SourceFile and this_class; no code execution."""
+    at = 0
+    def take(count):
+        nonlocal at
+        need(count >= 0 and at + count <= len(raw), "bounded class-file")
+        value = raw[at:at+count]
+        at += count
+        return value
+    def u2(): return int.from_bytes(take(2), "big")
+    def u4(): return int.from_bytes(take(4), "big")
+    need(take(4) == b"\xca\xfe\xba\xbe", "class magic")
+    take(4)
+    count = u2()
+    pool = [None] * count
+    index = 1
+    while index < count:
+        tag = take(1)[0]
+        if tag == 1:
+            pool[index] = take(u2())
+        elif tag in (7, 8, 16, 19, 20):
+            pool[index] = u2()
+        elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
+            take(4)
+        elif tag in (5, 6):
+            take(8)
+            index += 1
+        elif tag == 15:
+            take(3)
+        else:
+            raise ValueError("unknown class constant tag")
+        index += 1
+    def utf(index):
+        need(0 < index < count and isinstance(pool[index], bytes), "class UTF8 index")
+        return pool[index].decode("utf-8", "strict")
+    take(2)
+    this_class = u2()
+    need(0 < this_class < count and type(pool[this_class]) is int, "class index")
+    binary = utf(pool[this_class])
+    take(2)
+    take(u2() * 2)
+    for group in range(2):
+        for item in range(u2()):
+            take(6)
+            for attribute in range(u2()):
+                take(2)
+                take(u4())
+    sources = []
+    for attribute in range(u2()):
+        name = utf(u2())
+        size = u4()
+        value = take(size)
+        if name == "SourceFile":
+            need(size == 2, "SourceFile size")
+            sources.append(utf(int.from_bytes(value, "big")))
+    need(at == len(raw) and len(sources) == 1 and re.fullmatch(r"[A-Za-z0-9_$]+\.java", sources[0]), "closed class source")
+    return binary, sources[0]
+
+
 def build(args):
     root = Path(__file__).resolve().parents[1]
     scope = verify(root)
@@ -74,7 +133,7 @@ def build(args):
     version_code, version_name = manifest["version_code"], manifest["version_name"]
     need(lock["schema"] == "hepta.successor-prebuild-inputs.v1"
          and lock["version_code"] == version_code and lock["version_name"] == version_name, "external manifest version")
-    need(lock["source_parent_version"] == 637 and lock["compile_lineage_parent_version"] == 629 and version_code == 640, "successor direct637 and historical629")
+    need(lock["source_parent_version"] == 989 and lock["compile_lineage_parent_version"] == 629 and version_code == 990, "successor actual989 and historical629 compiler")
     need(pin(root / "PUBLIC-SOURCE-MANIFEST.json") == lock["source_manifest"]
          and scope["source_count"] == lock["expected_source_count"]
          and scope["java_source_count"] == lock["expected_java_source_count"], "frozen successor source inputs")
@@ -86,10 +145,32 @@ def build(args):
     need(all(lock[key] == parent_inputs[key] for key in
              ("tools", "tool_runtime_libraries", "compiler_dependencies", "compiler_order")),
          "inherited tool/runtime inputs changed")
-    checked(root / "parent637/PUBLIC-SOURCE-MANIFEST.json", lock["direct_parent_source_manifest"])
-    checked(root / "parent637/BUILD-RESULT.json", lock["direct_parent_build_result"])
+    checked(root / "parent989/PUBLIC-SOURCE-MANIFEST.json", lock["direct_parent_source_manifest"])
+    direct_build = load(checked(root / "parent989/BUILD-RESULT.json", lock["direct_parent_build_result"]))
+    direct_inputs = load(checked(root / "parent989/EXTERNAL-INPUTS.json", lock["direct_parent_external_inputs"]))
+    direct_outputs = load(checked(root / "parent989/BUILD-OUTPUT-PINS.json", lock["direct_parent_output_pins"]))
+    need(direct_build["passed"] is True and direct_build["version_code"] == 989
+         and direct_build["application_class_count"] == 2548
+         and direct_build["output_pins"] == lock["direct_parent_output_pins"]
+         and direct_outputs["version_code"] == 989
+         and direct_outputs["source_manifest"] == lock["direct_parent_source_manifest"]
+         and direct_build["compiled_app"] == direct_outputs["compiled_app"]
+         and direct_build["unsigned_apk"] == direct_outputs["unsigned_apk"], "actual989 build closure")
+    direct_jar = checked(args.parent_build_root / "compiled-app.jar", direct_outputs["compiled_app"])
+    direct_apk = checked(args.parent_build_root / direct_build["unsigned_apk_name"], direct_outputs["unsigned_apk"])
+    need(zmap(direct_apk) == direct_outputs["unsigned_apk_payload"], "actual989 complete APK payload")
+    need(lock["runtime_members"] == direct_inputs["runtime_members"]
+         and len(lock["runtime_members"]) == 98
+         and all(direct_outputs["unsigned_apk_payload"].get(n) == row for n, row in lock["runtime_members"].items())
+         and lock["native_members_inherited"] == lock["native_members_total"] == 76
+         and lock["native_members_added"] == 0 and lock["native_additions"] == {}, "all actual989 runtime bytes retained")
+    reservation = load(checked(root / "VERSION-RESERVATION.json", lock["version_reservation"]))
+    need(reservation["schema"] == "hepta.version-reservation.v1"
+         and reservation["version_code"] == version_code and reservation["source_parent_version_code"] == 989
+         and reservation["recorded_preparation_time_installed_predecessor_version"] == 989,
+         "actual reservation version and source parent")
     additions=load(checked(root / "NATIVE-ADDITIONS.json",lock["native_additions_manifest"]))
-    need(additions == {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}} and lock["native_additions"] == additions, "fixed diagnostic additions")
+    need(additions == {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}} and lock["historical640_native_additions"] == additions, "fixed historical640 diagnostic additions")
     need(not set(additions).intersection(parent_inputs["runtime_members"]), "no native replacement")
     need(lock["runtime_members"] == {**parent_inputs["runtime_members"],**additions}, "all inherited runtime bytes plus exact additions")
     config = load(args.config)
@@ -122,15 +203,32 @@ def build(args):
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {"bytes": 33480, "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"},
              "lib/arm64-v8a/libhepta_mini47_retire.so": {"bytes": 64656, "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"}},
          "fixed two passive native additions")
-    parent_classes = load(parent / "EXPECTED-APPLICATION-CLASSES.json")
-    need(parent_classes and all(n.endswith(".class") for n in parent_classes), "parent class-only inventory")
+    parent_classes = load(checked(root / "parent989/APPLICATION-CLASSES.json", direct_outputs["application_classes"]))
+    need(len(parent_classes) == 2548 and all(n.endswith(".class") for n in parent_classes)
+         and zmap(direct_jar) == parent_classes, "actual989 complete class-only inventory")
+    approved_delta = load(checked(root / "SOURCE-DELTA.json", lock["approved_source_delta"]))
+    before_manifest = load(root / "parent989/PUBLIC-SOURCE-MANIFEST.json")
+    before_files, after_files = before_manifest["files"], manifest["files"]
+    expected_changed = sorted(n for n in before_files if n in after_files and before_files[n] != after_files[n])
+    expected_added = sorted(set(after_files) - set(before_files))
+    need(set(before_files).issubset(after_files)
+         and approved_delta["schema"] == "hepta.actual989-to990.approved-source-delta.v1"
+         and approved_delta["source_parent_version"] == 989 and approved_delta["version_code"] == 990
+         and approved_delta["parent_source_manifest"] == lock["direct_parent_source_manifest"]
+         and approved_delta["source_manifest"] == lock["source_manifest"]
+         and approved_delta["changed_sources"] == expected_changed
+         and approved_delta["added_sources"] == expected_added, "exact approved complete source delta")
+    allowed_java = {n for n in expected_changed + expected_added if n.startswith("src/") and n.endswith(".java")}
+    need(allowed_java and len(after_files) == scope["source_count"], "reviewed production source families")
     expected_identity = checked(root / "EXPECTED-PUBLIC-BUILD-IDENTITY.json", lock["expected_public_identity"]).read_bytes()
     expected_public = pin(root / "PUBLIC-SOURCE-MANIFEST.json")
     metadata = [args.config.resolve(strict=True), root / "PUBLIC-SOURCE-MANIFEST.json", root / "EXTERNAL-INPUTS.json",
                 parent / "PUBLIC-SOURCE-MANIFEST.json", parent / "EXTERNAL-INPUTS.json",
                 parent / "EXPECTED-APPLICATION-CLASSES.json", root / "EXPECTED-PUBLIC-BUILD-IDENTITY.json", Path(__file__).resolve(),
-                Path(__file__).resolve().parent / "verify_public_source.py", root / "parent637/PUBLIC-SOURCE-MANIFEST.json",
-                root / "parent637/BUILD-RESULT.json", root / "NATIVE-ADDITIONS.json"]
+                Path(__file__).resolve().parent / "verify_public_source.py", root / "parent989/PUBLIC-SOURCE-MANIFEST.json",
+                root / "parent989/BUILD-RESULT.json", root / "parent989/EXTERNAL-INPUTS.json",
+                root / "parent989/BUILD-OUTPUT-PINS.json", root / "parent989/APPLICATION-CLASSES.json",
+                root / "VERSION-RESERVATION.json", root / "NATIVE-ADDITIONS.json", root / "SOURCE-DELTA.json", direct_jar, direct_apk]
     input_refs = {str(p): pin(p) for p in [*metadata, *tools.values(), *tool_runtime.values(), *deps.values(), *(args.runtime_root / n for n in runtime)]}
     out = args.out.absolute()
     need(not out.exists() and root not in out.parents and out not in root.parents, "fresh output outside source required")
@@ -138,7 +236,7 @@ def build(args):
     (out / "tmp").mkdir()
     dump(out / "BUILD-INPUTS.json", input_refs)
     report = {"schema": "hepta.successor-initial-build.v1", "passed": False, "signed": False, "installed": False,
-              "version_code": version_code, "version_name": version_name, "source_parent_version": 637, "compile_lineage_parent_version": 629,
+              "version_code": version_code, "version_name": version_name, "source_parent_version": 989, "compile_lineage_parent_version": 629,
               "prior_qualification_reused_as_new": False, "business_qualified": False,
               "model_executions": 0, "phone_operations": 0, "source_scope": scope, "steps": [],
               "private_qualification_assets_included": False, "owner_apk_reproduced": False}
@@ -178,11 +276,22 @@ def build(args):
              "successor Moto historical reader missing")
         dump(out / "APPLICATION-CLASSES.json", actual_classes)
         class_delta = {
-            "source_parent_version": 629, "version_code": version_code,
+            "source_parent_version": 989, "version_code": version_code,
             "same": sorted(name for name in actual_classes if actual_classes[name] == parent_classes.get(name)),
             "changed": sorted(name for name in actual_classes if name in parent_classes and actual_classes[name] != parent_classes[name]),
             "added": sorted(set(actual_classes) - set(parent_classes)),
             "removed": sorted(set(parent_classes) - set(actual_classes))}
+        need(class_delta["removed"] == [] and len(actual_classes) >= len(parent_classes),
+             "all actual989 class members retained")
+        attributed = {}
+        with zipfile.ZipFile(jar) as archive:
+            for name in class_delta["changed"] + class_delta["added"]:
+                binary_name, source_name = class_source(archive.read(name))
+                need(binary_name + ".class" == name, "class binary name differs")
+                family = "src/" + binary_name.rsplit("/", 1)[0] + "/" + source_name
+                need(family in allowed_java, "class changed outside approved source: " + name)
+                attributed[name] = family
+        dump(out / "CLASS-SOURCE-ATTRIBUTION.json", attributed)
         dump(out / "CLASS-DELTA.json", class_delta)
         dex = out / "dex"
         dex.mkdir()
@@ -250,6 +359,23 @@ def build(args):
             "build_identity": {"bytes": len(identity_raw), "sha256": hashlib.sha256(identity_raw).hexdigest()},
             "signed": False, "installed": False, "business_qualified": False}
         dump(out / "BUILD-OUTPUT-PINS.json", outputs)
+        parent_native = {n: row for n, row in direct_outputs["unsigned_apk_payload"].items() if n.endswith(".so")}
+        actual_native = {n: row for n, row in actual.items() if n.endswith(".so")}
+        need(len(parent_native) == 76 and actual_native == parent_native == all_native,
+             "actual989 all76 native payload equality")
+        closure = {"schema": "hepta.actual989-to" + str(version_code) + ".native-closure.v1",
+                   "passed": True, "source_parent_version": 989, "version_code": version_code,
+                   "source_manifest": expected_public, "parent_source_manifest": lock["direct_parent_source_manifest"],
+                   "parent_unsigned_apk": {"path": str(direct_apk), **pin(direct_apk)},
+                   "unsigned_apk": {"path": str(apk), **pin(apk)},
+                   "parent_compiled_app": {"path": str(direct_jar), **pin(direct_jar)},
+                   "compiled_app": {"path": str(jar), **pin(jar)},
+                   "parent_native_members": parent_native, "native_members": actual_native,
+                   "native_member_count": 76, "runtime_member_count": 98,
+                   "added": {}, "changed": {}, "removed": {}, "native_executed": False,
+                   "model_executions": 0, "phone_operations": 0}
+        closure_path = out / ("NATIVE-RUNTIME-CLOSURE" + str(version_code) + ".json")
+        dump(closure_path, closure)
         report.update(passed=True, production_classes_built=True, application_dex_built=True,
                       compiled_app=pin(jar), unsigned_apk=pin(apk), unsigned_apk_name=apk.name,
                       application_class_count=len(actual_classes),
@@ -257,7 +383,9 @@ def build(args):
                       output_pins=pin(out / "BUILD-OUTPUT-PINS.json"), build_inputs=pin(out / "BUILD-INPUTS.json"),
                       public_identity_sha256=hashlib.sha256(identity_raw).hexdigest(),
                       native_member_count=76, native_lib_member_count=72, native_asset_member_count=4,
-                      inherited_native_members_unchanged=74, added_native_members=additions,
+                      inherited_native_members_unchanged=76, added_native_members={},
+                      historical640_native_additions=additions, native_closure=pin(closure_path),
+                      native_closure_name=closure_path.name,
                       inherited_runtime_members_equal=True, dependency_dex_equal=True)
     except Exception as exc:
         report["error"] = type(exc).__name__ + ": " + str(exc)
@@ -269,6 +397,7 @@ def build(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--parent-build-root", type=Path, required=True)
     parser.add_argument("--runtime-root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

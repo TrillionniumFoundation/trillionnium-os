@@ -1,19 +1,19 @@
 {
   "tools": {
-    "java": "/absolute/path/to/jdk/bin/java",
-    "javac": "/absolute/path/to/jdk/bin/javac",
-    "d8": "/absolute/path/to/r8.jar",
-    "aapt2": "/absolute/path/to/aapt2",
-    "zipalign": "/absolute/path/to/zipalign"
+    "java": "/opt/hepta/jdk-17.0.21+9/bin/java",
+    "javac": "/opt/hepta/jdk-17.0.21+9/bin/javac",
+    "d8": "/opt/hepta/android-tools/d8.jar",
+    "aapt2": "/opt/hepta/android-tools/aapt2",
+    "zipalign": "/opt/hepta/android-tools/zipalign"
   },
   "compiler_dependencies": {
-    "json-20240303.jar": "/absolute/path/to/json-20240303.jar",
-    "android.jar": "/absolute/path/to/android.jar",
-    "kotlin-stdlib-2.1.0.jar": "/absolute/path/to/kotlin-stdlib-2.1.0.jar",
-    "annotations-23.0.0.jar": "/absolute/path/to/annotations-23.0.0.jar",
-    "onnxruntime-android-1.21.1.jar": "/absolute/path/to/onnxruntime-android-1.21.1.jar",
-    "compile-only-window-infos.jar": "/absolute/path/to/compile-only-window-infos.jar",
-    "ocr-dex-derived-host-only.jar": "/absolute/path/to/ocr-dex-derived-host-only.jar",
-    "opencv-dex-derived-host-only.jar": "/absolute/path/to/opencv-dex-derived-host-only.jar"
+    "json-20240303.jar": "/opt/hepta/compiler-dependencies/json-20240303.jar",
+    "android.jar": "/opt/hepta/compiler-dependencies/android.jar",
+    "kotlin-stdlib-2.1.0.jar": "/opt/hepta/compiler-dependencies/kotlin-stdlib-2.1.0.jar",
+    "annotations-23.0.0.jar": "/opt/hepta/compiler-dependencies/annotations-23.0.0.jar",
+    "onnxruntime-android-1.21.1.jar": "/opt/hepta/compiler-dependencies/onnxruntime-android-1.21.1.jar",
+    "compile-only-window-infos.jar": "/opt/hepta/compiler-dependencies/compile-only-window-infos.jar",
+    "ocr-dex-derived-host-only.jar": "/opt/hepta/compiler-dependencies/ocr-dex-derived-host-only.jar",
+    "opencv-dex-derived-host-only.jar": "/opt/hepta/compiler-dependencies/opencv-dex-derived-host-only.jar"
   }
 }

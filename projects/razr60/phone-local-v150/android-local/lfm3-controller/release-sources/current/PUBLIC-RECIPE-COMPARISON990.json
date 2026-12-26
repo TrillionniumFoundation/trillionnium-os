@@ -1,0 +1,64 @@
+{
+  "all_other_external_input_fields_unchanged": true,
+  "builder_bytes_equal": true,
+  "byte_equal_original_external_lock": false,
+  "byte_equal_original_recipe": true,
+  "expected_public_identity": {
+    "bytes": 130581,
+    "sha256": "a0775af8880829f04f7a679957d6c796d25baced0da2aaa2d404607963c8b300"
+  },
+  "external_input_fields_changed": [
+    "version_reservation"
+  ],
+  "original_builder": {
+    "bytes": 27161,
+    "sha256": "3bf84a80298ae65c5ecf22b0e55f48a1b0311b18f3be0c475fb7c7c4e29970a0"
+  },
+  "original_external_inputs": {
+    "bytes": 20733,
+    "sha256": "dd5df53fa63fcea77fc70c8db4a2fa684b0c865aaccc6b460a047269708bee8f"
+  },
+  "original_reservation": {
+    "bytes": 1902,
+    "sha256": "9076bd503f7226b3516d6da524bfa7d696e4722cc256a765c8f81152d1c07cb2"
+  },
+  "parent989_required_inputs": {
+    "compiled_app": {
+      "bytes": 7607322,
+      "sha256": "568278c44842bd1b804e9408875d5fdb37f07a7f93eee92507eb890983338e6b"
+    },
+    "unsigned_apk": {
+      "bytes": 80402987,
+      "sha256": "0327ee5b3347eaedd92e5161ff3fdd2fe7acd2331a1143837c373f716bca5ad5"
+    },
+    "unsigned_apk_name": "hepta-local-0.989.0-local-bg-litert-candidate-unsigned.apk"
+  },
+  "production_sources_changed_by_publication": 0,
+  "public_external_inputs": {
+    "bytes": 20733,
+    "sha256": "36e987a8b093e8e957a9aba5e9b401b87e6f440027a5e1eb1e64ac7febd171a1"
+  },
+  "public_rebuild_executed": false,
+  "public_reservation": {
+    "bytes": 1200,
+    "sha256": "0bf654b24ea54af1d0493bb7b8feb1f950e2093f1943685463d07b62183b52a3"
+  },
+  "published_builder": {
+    "bytes": 27161,
+    "sha256": "3bf84a80298ae65c5ecf22b0e55f48a1b0311b18f3be0c475fb7c7c4e29970a0"
+  },
+  "reason": "Remove private HOST paths and owner only; the original builder and all production/compiler/runtime/parent/archive gates are unchanged.",
+  "removed_private_reservation_fields": [
+    "actual_identity_proof.path",
+    "after_exclusive_create_check.path",
+    "bounded_version_check.path",
+    "source_parent_manifest.path",
+    "owner",
+    "preparation_root",
+    "release_root",
+    "source_parent_root"
+  ],
+  "schema": "hepta.public990.original-recipe-projection.v1",
+  "source_parent_version": 989,
+  "version_code": 990
+}

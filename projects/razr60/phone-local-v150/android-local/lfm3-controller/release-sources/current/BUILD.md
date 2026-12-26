@@ -1,49 +1,67 @@
-# 640 public source and original build recipe
+# Rebuilding the actual 990 source
 
-The current application tree contains the exact **857 production files / 568 Java files** used for version **640**. Four complete changed leaves were recovered from the original 637→640 diff without fuzzy patching; each matches its actual size and SHA-256. The full manifest matches the original 640 manifest, and the other 853 source members are unchanged. [Recovery record](PUBLIC-SOURCE-RECOVERY640.json) · [Complete manifest](PUBLIC-SOURCE-MANIFEST.json)
+This directory publishes all **860 source files / 571 production Java files** used by the completed actual 990 build. The original full build, signing and normal installation have already completed. This publication copies and checks their exact source and outputs; **it does not execute a second build**. The source came from actual 989, retaining 837 files, changing 20 and adding three. [Provenance](SOURCE-PROVENANCE990.json) · [Original build result](ORIGINAL-BUILD-RESULT990.json) · [Build reuse](PUBLIC-BUILD-REUSE990.json)
 
-## Completed original artifacts
+## Inputs required by the original recipe
 
-The published builder, verifier and external-input lock are the **exact original 640 files**. The original eight-step build completed successfully. This publication copies and verifies source and existing evidence; it performs no new compilation, qualification, signing, installation or model inference.
+The repository contains the source and fixed metadata. External executable, SDK, dependency, model and parent-output binaries are not bundled with this source publication. Supply the following authorized inputs with exactly the bytes and SHA-256 in [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json):
 
-| Artifact | Bytes | SHA-256 |
+| Input | Required shape |
+| --- | --- |
+| Full JDK and Android tools | The pinned Java/Javac pair, D8 JAR, AAPT2 and zipalign; preserve the full matching JDK installation |
+| zipalign runtime | `lib64/libc++.so` beside the configured zipalign executable, at the exact pinned content |
+| Compiler classpath | Eight named dependencies in the lock's exact order; no substitute or stub JARs |
+| Runtime root | All 98 pinned relative members, including the same 76 native libraries; model weights are separate |
+| Actual 989 parent build root | `compiled-app.jar` and the original 989 candidate unsigned APK, with the fixed pins below |
+| Configuration | A local JSON file with exactly `tools` and `compiler_dependencies`, using absolute local paths |
+
+[CONFIG.example.json](CONFIG.example.json) is a path template, not a download manifest or evidence that those paths exist. Keep `lib64/libc++.so` under the configured zipalign directory. The recipe clears Java injection variables, uses the recorded compile order and checks every external input before and after the build.
+
+The actual 989 parent outputs are required for the recipe's unchanged class, resource and full APK payload comparisons:
+
+| Parent artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Complete original 640 application JAR | 7,594,591 | `ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb` |
-| Original unsigned APK | 80,397,061 | `4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c` |
-| Actual signed APK | 80,412,790 | `69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed` |
-| Complete source manifest | 157,555 | `0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f` |
-| Original build script | 19,280 | `ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe` |
-| Original external-input lock | 20,145 | `b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4` |
+| `compiled-app.jar` | 7,607,322 | `568278c44842bd1b804e9408875d5fdb37f07a7f93eee92507eb890983338e6b` |
+| `hepta-local-0.989.0-local-bg-litert-candidate-unsigned.apk` | 80,402,987 | `0327ee5b3347eaedd92e5161ff3fdd2fe7acd2331a1143837c373f716bca5ad5` |
 
-The original complete JAR contains 2,547 classes. The direct 637→640 comparison finds 2,489 identical classes, 50 changed classes and eight additions. All 74 previous native members remain byte-identical, and two fixed GDN diagnostic workers raise the native total to 76. The normal and warm model workers remain unchanged. The runtime set has 98 members.
+The five [parent989](parent989) metadata files identify these outputs and all 2,548 original classes. The three [parent629](parent629) metadata files preserve the compiler and original runtime lineage. The historical two GDN diagnostic workers remain the same bytes introduced in 640; no native library was changed or added by 990. Their separate source and recipe remain under [diagnostics/gdn640](diagnostics/gdn640).
 
-[Original build summary](PUBLIC-BUILD-SUMMARY640.json) records the eight original command results and their output pins. [Recipe comparison](PUBLIC-RECIPE-COMPARISON640.json) establishes whole-file equality with the original builder and inputs. [Build reuse](PUBLIC-BUILD-REUSE640.json) explicitly records zero new build or qualification executions. The original 288-case / 711-check qualification remains a separate event, without a new Phone or numerical PASS inferred.
+## Verify and build
 
-## Independent use of the original recipe
-
-Supply the exact tools, ordered compiler dependencies and all 98 runtime members declared by [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). A config contains only `tools` and `compiler_dependencies`, mapping the required inputs to real local paths. Use a new output directory outside this public source root.
+Run these commands from this directory after preparing the exact external inputs. Choose an output directory that does not yet exist and is outside the source tree.
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
 
 python3 -I -B build/build_successor.py \
-  --config /absolute/path/config.json \
-  --runtime-root /absolute/path/runtime98 \
-  --out /absolute/path/fresh-output
+  --config /absolute/path/CONFIG990.local.json \
+  --parent-build-root /absolute/path/actual989-build \
+  --runtime-root /absolute/path/runtime-inputs \
+  --out /absolute/path/fresh990-output
 ```
 
-These commands are usage instructions, not another completed build. The original script checks source membership and hashes, the fixed compiler/input order, both parent domains, before/after input integrity, runtime members and package outputs. It compiles the whole Java source set with release 8 and UTF-8, records the complete resulting class map and checks the unsigned package. Source verification alone proves neither a rebuilt APK nor Phone business acceptance.
+The source verifier checks closed membership, every source hash, the manifest version, text-only public boundaries and absence of the INTERNET permission. The original builder then runs eight recorded stages: Java compilation, D8, AAPT resource compilation/linking, zipalign, alignment inspection, badging and permission inspection. Java compilation uses UTF-8 and `--release 8`; D8 targets the original minimum API 30. The recipe compiles production sources directly, without production overlays or stubs.
 
-The direct source/build parent is **637**. The compiler and historical class-inventory baseline is **629**. The required files under `parent637/` and `parent629/` retain those distinct meanings; the original class-delta report against 629 is not the direct 637 comparison. Older generic class maps remain historical records, not an assertion that 640 has the old class inventory.
+After compilation it parses actual class-file `SourceFile` attributes. A changed or added class must belong to one of the reviewed Java source changes. It retains all 2,548 parent classes, prohibits removals, verifies the entire parent and successor APK payload maps, and requires the exact original embedded public build identity. These gates are part of the unchanged original build script.
 
-The original external-input declaration still carries its prebuild pending fields. Those fields describe the input document and a future invocation; they do not undo the completed original build, signing or installation. The public recipe produces an unsigned artifact. Signing credentials, model weights, compiler/runtime binaries and private Phone fixtures are not distributed.
+## Expected original outputs and evidence
 
-## Added diagnostic native source
+| Actual 990 output | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Complete application JAR | 7,645,957 | `f001d2e10d85bef7b316496dd8ba87c765559108e8527ed01206778d3fe901ca` |
+| Candidate unsigned APK | 80,425,166 | `ddd0fa01c7df04d717bcbf99dbe9b242594bc2462267750cc58017d1cd9d76b1` |
+| Original signed APK | 80,441,462 | `ab7ea4f2f037cc39354df0461f84d7898a7714fe7467742384ab308f29eece01` |
 
-[NATIVE-ADDITIONS.json](NATIVE-ADDITIONS.json) pins the two diagnostic binaries. Their complete 41-file source set, original source manifest, build provenance and original native builder are under [diagnostics/gdn640](diagnostics/gdn640). That historical native builder requires its exact NDK, vendor and input records; it is not represented as a newly portable or newly executed build. The two original six-step native builds do not establish numerical equivalence or business quality.
+The original build's eight commands returned zero. The complete JAR has 2,559 classes: 2,438 equal to the parent, 110 changed and 11 added. All 98 runtime members and all 76 native members remain unchanged. The unsigned archive has 103 payload members; signing retains all of them and adds three META-INF members. [Output pins](ACTUAL-BUILD-OUTPUT-PINS990.json) · [Class inventory](APPLICATION-CLASSES990.json)
 
-## Versioned evidence
+The signed output is an original artifact, not an instruction to reproduce the signing key. No signing credentials or private keys are included. A future build is not evidence of a new installation or business pass. The existing **872 cases / 2,145 checks** were performed against the original complete 990 JAR; no qualification was rerun by this publication. Private original fixtures are not distributed. [Qualification scope](PUBLIC-QUALIFICATION990.json)
 
-Actual installation and the bound controller are recorded in [ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json). [VALIDATION.md](VALIDATION.md) separates source, build, qualification and Phone results.
+## Exact recipe and the public metadata projection
 
-[BUILD637-HISTORICAL.md](BUILD637-HISTORICAL.md) and [PUBLIC-SOURCE-MANIFEST637.json](PUBLIC-SOURCE-MANIFEST637.json) preserve the previous guide and complete manifest byte for byte. All earlier source and metadata remain available at the [fixed 637 public commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/d1d9e6c9a4fba3191a4e94ce349dd7ec03ec15da/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current).
+[build/build_successor.py](build/build_successor.py) is byte-identical to the original 27,161-byte script, SHA-256 `3bf84a80298ae65c5ecf22b0e55f48a1b0311b18f3be0c475fb7c7c4e29970a0`. [build/verify_public_source.py](build/verify_public_source.py) is also unchanged.
+
+The original version reservation contains private HOST paths and an internal owner name. The public [VERSION-RESERVATION.json](VERSION-RESERVATION.json) removes those eight fields while retaining content pins and the original version/source-parent/preparation-predecessor checks. The public external lock changes only `version_reservation` to the projected record's pin. [ORIGINAL-EXTERNAL-INPUTS990.json](ORIGINAL-EXTERNAL-INPUTS990.json) preserves the path-free original lock exactly.
+
+The original builder checks these metadata files before and after execution. Their public hashes therefore differ from the original HOST input manifest; this is recorded explicitly in [PUBLIC-RECIPE-COMPARISON990.json](PUBLIC-RECIPE-COMPARISON990.json). Production source, compiler/runtime inputs, parent-output checks and the exact embedded identity remain unchanged. This publication has not run the projected recipe as a second build.
+
+The `signed:false`, `installed:false` and pending output fields in the original prebuild lock describe that historical preparation step. The current completed installation is recorded separately in [STATUS.json](STATUS.json) and [the 990 installation facts](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json). Older build instructions and results retain their versioned scope, including [640 build reuse](BUILD640-REUSE.md).

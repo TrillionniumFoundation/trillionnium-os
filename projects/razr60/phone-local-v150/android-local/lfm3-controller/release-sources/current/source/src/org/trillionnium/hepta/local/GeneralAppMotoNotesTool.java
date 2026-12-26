@@ -12,8 +12,12 @@ import org.trillionnium.hepta.background.*;
  * authorization, owned leaf and broker. No input or Android launch API here. */
 final class GeneralAppMotoNotesTool {
     static boolean target(ProfileInstallation t){try{ProfileNotesTarget.requireTarget(t);return true;}catch(RuntimeException no){return false;}}
-    static boolean eligible(GeneralAppSession.Run r){return r!=null&&r.resource!=null&&target(r.resource.target())
-            &&GeneralAppQwenNoteProposal.configured(r.runtime.configuration())&&r.notes.exactTask()&&!r.notes.writeForbidden;}
+    /** Catalogue evidence only. Live execution retains the same installation/runtime gate and every Run claim. */
+    static boolean installationSupported(ProfileInstallation t,LocalRuntimeConfig config){
+        return target(t)&&GeneralAppQwenNoteProposal.configured(config);
+    }
+    static boolean eligible(GeneralAppSession.Run r){return r!=null&&r.resource!=null
+            &&installationSupported(r.resource.target(),r.runtime.configuration())&&r.notes.exactTask()&&!r.notes.writeForbidden;}
     static JSONObject execute(GeneralAppSession.Run run,LocalInference.CurrentTask originalTask,
             GeneralAppQwenNoteProposal.Request request,GeneralAppQwenNoteProposal.Proposal proposal,
             GeneralAppObservation original)throws Exception{
