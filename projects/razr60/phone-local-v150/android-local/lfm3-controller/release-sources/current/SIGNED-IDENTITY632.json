@@ -1,0 +1,20 @@
+{
+  "artifact_distributed_in_git": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "credential_values_distributed": false,
+  "original_result": {
+    "bytes": 4726,
+    "sha256": "eb4afa6512a5d0594cd80affa16909b2f38ccae3cd26d25f63c7741fa89b56cc"
+  },
+  "phone_installation_recorded_by_this_summary": false,
+  "schema": "hepta.public632.actual-signed-identity-summary.v1",
+  "signed_apk": {
+    "bytes": 80285636,
+    "name": "hepta-local-0.632.0-local-bg-litert.apk",
+    "sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4"
+  },
+  "signed_artifact_recorded": true,
+  "signer_executed_by_this_git_integration": false,
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
+}

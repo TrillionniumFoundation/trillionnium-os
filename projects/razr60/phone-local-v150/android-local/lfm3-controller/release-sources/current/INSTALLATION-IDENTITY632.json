@@ -1,0 +1,53 @@
+{
+  "active_model_preserved": true,
+  "active_models": [
+    {
+      "bytes": 1049615680,
+      "filename": "LFM3-1.7B-QAD-Q4_0.gguf",
+      "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+    }
+  ],
+  "business_accepted": false,
+  "idle_observed_during_completed_installation": true,
+  "install_outcome": "PACKAGE_IDENTITY_OBSERVED",
+  "installation_observations": {
+    "business_actions": 0,
+    "display_listing_before_after_equal": true,
+    "no_extra_virtual_displays_before_after": true,
+    "phone_cover_inputs": 0,
+    "phone_main_inputs": 0
+  },
+  "installed": true,
+  "installed_apk_sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4",
+  "installer_executed_by_this_git_integration": false,
+  "original_result": {
+    "bytes": 54560644,
+    "sha256": "d1d750cd8b4d0aa2488432541a1a318a526d4bdd0ef2a2a03d14a01cc5a70723"
+  },
+  "passed": true,
+  "preservation": {
+    "accessibility_setting_preserved": true,
+    "complete_archives_preserved": true,
+    "history_preserved": true,
+    "physical_hardware_identity_preserved": true,
+    "preferences_preserved": true
+  },
+  "previous_installed_version_code": 630,
+  "private_device_host_account_fields_distributed": false,
+  "runtime_configuration_at_installation": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "runtime_configuration_preserved": true,
+  "schema": "hepta.public632.actual-installation-summary.v1",
+  "scope": "Completed normal installation event only; no future idle, numerical GPU/NPU execution or App business acceptance is inferred.",
+  "source_summary": {
+    "bytes": 1896,
+    "sha256": "0c7d2a0effccfded57736b03d18aa3b675e6ff2616aa559be16cc7f91d4bbe19"
+  },
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
+}

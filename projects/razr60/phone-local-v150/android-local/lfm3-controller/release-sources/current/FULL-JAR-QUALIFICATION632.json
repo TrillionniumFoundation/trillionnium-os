@@ -1,0 +1,293 @@
+{
+  "build_result": {
+    "bytes": 5776,
+    "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+  },
+  "model_executions": 0,
+  "passed": true,
+  "phone_acceptance_recorded": false,
+  "phone_operations": 0,
+  "prior_qualification_relabelled": false,
+  "private_raw_carriers_distributed": false,
+  "production_jar": {
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+  },
+  "production_overlay": false,
+  "production_stubs": false,
+  "schema": "hepta.public632.complete-jar-qualification-summary.v1",
+  "source_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+  },
+  "suites": {
+    "business_contracts": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+      },
+      "case_count": 41,
+      "cases": {
+        "bytes": 9017,
+        "sha256": "9e0b06c0db1868a1e506a795ebc34b7641ffc038cdbf4de4d1e87a981696b6ce"
+      },
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1852,
+            "sha256": "2af03567cfae81578be4051159953e37254ec37b176ff2b35a2a29e3d469c584"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.6895649159996537,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1397,
+            "sha256": "933cf768881349445a255d13bb943986ec1820960660581eb2c8bd788f81c4c6"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 0.1515218910008116,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 7569,
+            "sha256": "d857c7078096271871dd410acda0b0eaba19deb57f1bc9b3742c0770af90f3fc"
+          }
+        }
+      ],
+      "original_result": {
+        "bytes": 5676,
+        "sha256": "8a4ebfb98b803758f54084e1ff7275df2eae41d4aff254ab69b78eb5859d7438"
+      },
+      "original_schema": "hepta.final632.business-full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7571116,
+        "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+      },
+      "production_overlay": false,
+      "production_stubs": false,
+      "suite_case_counts": {
+        "moto_v3_literal_contract": 9,
+        "product_results_stage": 12,
+        "settings_blocked": 20
+      }
+    },
+    "main_vd_recents": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+      },
+      "case_count": 18,
+      "cases": {
+        "bytes": 3460,
+        "sha256": "71ab9d6272edd9df662232fba27985085cdd5bcd0f771b8583b094205342e640"
+      },
+      "checks": 88,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1479,
+            "sha256": "d89e4a42b028b9be5e3b1a3560642c8886f9c058b10a539b0f4f7d284c538550"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1728,
+            "sha256": "52f784cd1ef487fa86ead805ccb235e3ff8192ded62fa8b6128072010c0ace00"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 2656,
+            "sha256": "0726d0f3937b8fd77761d5d14fa6f1e34f9a5631af4121a88f03522caa1a947a"
+          }
+        }
+      ],
+      "original_result": {
+        "bytes": 1846,
+        "sha256": "cb540872c8b2a5edd02103625e2db717e155bd1f0386bfa351a6fce41612280c"
+      },
+      "original_schema": "hepta632.main-vd-recents.actual-full-jar-test.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7571116,
+        "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+      },
+      "production_overlay": false,
+      "production_stubs": false,
+      "public_synthetic_suite_is_separate": true,
+      "raw_original_phone_carriers_distributed": false
+    },
+    "moto_history": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+      },
+      "case_count": 46,
+      "cases": {
+        "bytes": 5238,
+        "sha256": "c61cacbe554fb958b80557ddcf2b2977fa572d0f924817394a46d137c027cbce"
+      },
+      "check_accounting": {
+        "case_checks": 884,
+        "code_source_checks": 8,
+        "schema_checks": 1,
+        "total": 893
+      },
+      "checks": 893,
+      "commands": [
+        {
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.6075584769996567,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 0.6003669290003018,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 3623,
+            "sha256": "a2555e3b55d4545fb838a40d20b37cbc81730c50b0147bba4baaf49f4d486c45"
+          }
+        }
+      ],
+      "harness": {
+        "bytes": 31182,
+        "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+      },
+      "original_result": {
+        "bytes": 1515,
+        "sha256": "5620fa72ec3d9e69a5960dd5787e249316fec755ae863d6d7944061955d98c1a"
+      },
+      "original_schema": "hepta.moto-history.full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7571116,
+        "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    },
+    "moto_receipt_compat": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+      },
+      "case_count": 16,
+      "cases": {
+        "bytes": 2816,
+        "sha256": "a4f03e2057cb6f1906f3a0ea730987c2b90ef778de630989674963521fbb9c19"
+      },
+      "check_accounting": {
+        "case_checks": 213,
+        "code_source_checks": 4,
+        "schema_checks": 1,
+        "total": 218
+      },
+      "checks": 218,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1635,
+            "sha256": "9709b939d14ab91666de8f588027dcb9743f63ae853646db7cec747567cc6a82"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.7182871550012351,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1403,
+            "sha256": "0e736f1ab08b0ee674f08d7fa8024a4ddcf3e5cde71cfeb796f572c6e44c854b"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 0.23386903299979167,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 2182,
+            "sha256": "86847b5275225f32a32dad13d0a433bf6b4d96436402332d12fb9b7b4a61287d"
+          }
+        }
+      ],
+      "harnesses": {
+        "MotoNoteHistoryHost.java": {
+          "bytes": 31182,
+          "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+        },
+        "MotoReceiptCompatibilityHost.java": {
+          "bytes": 7427,
+          "sha256": "a745152d701bed466e0255941358a25871d01b792adb50f10e77443f8c83c724"
+        }
+      },
+      "original_result": {
+        "bytes": 3190,
+        "sha256": "f40675c596a159118e882a0d0ae3c1c795b01b0e0171e8e60ac71179a4c0e51b"
+      },
+      "original_schema": "hepta632.moto-receipt-compat.full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7571116,
+        "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    }
+  },
+  "unique_original_host_cases": 121,
+  "version_code": 632
+}

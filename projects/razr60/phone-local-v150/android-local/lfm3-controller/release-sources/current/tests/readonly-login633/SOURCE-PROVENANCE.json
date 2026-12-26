@@ -1,0 +1,57 @@
+{
+  "original_baseline_cases": 3,
+  "original_full_jar_cases": 28,
+  "original_test_sources": {
+    "ReadOnlyLoginBaselineHost.java": {
+      "bytes": 4985,
+      "sha256": "238527b0e103c599ff176998317851942f38c064a3b1749957032d2d3dbcfac4"
+    },
+    "ReadOnlyLoginGuardHost.java": {
+      "bytes": 15217,
+      "sha256": "f898273d9985e4ba0d8ad417b342008705af7d36c920b9a1edc7abb7416fb760"
+    }
+  },
+  "private_raw_fixtures_distributed": false,
+  "private_raw_fixtures_required": {
+    "accepted-type.json": {
+      "bytes": 3901,
+      "sha256": "c10437da2431f3e04706b940366ad570fc4acbc897c5bbb479595cb3cd02fe36"
+    },
+    "fresh-ax.json": {
+      "bytes": 21352,
+      "sha256": "b199f0a9acb74ac7a3a1498243d66f89a020a8c1e3d971e53f3c6a466df68280"
+    },
+    "post-ax.json": {
+      "bytes": 21966,
+      "sha256": "e814728c2b733254b3bfbb0e197af870b1073599e436175c6fa76ba4fb3160c9"
+    },
+    "source-ax.json": {
+      "bytes": 21352,
+      "sha256": "c522a2fb2601422ff5acebc5a1a3ea811bc3425073138b52c3656da9e4af8309"
+    },
+    "task-owner.json": {
+      "bytes": 3609,
+      "sha256": "d5bb090f5ee5522a81f4f5899292839f2128d6fe0ba87fe861f788f61ca44c95"
+    },
+    "xiaomi-search-ax.json": {
+      "bytes": 18562,
+      "sha256": "21bea521d6ecec648637ec1daed2d1c1033c75bb3870b34a4beb2d6b165a4193"
+    },
+    "xiaomi-task-owner.json": {
+      "bytes": 3221,
+      "sha256": "9c17948d83f864cdccae7e2cdd16fa4808ae4e7efedb480207098622360487e2"
+    }
+  },
+  "public_reexecution_recorded": false,
+  "public_test_sources": {
+    "ReadOnlyLoginBaselineHost.java": {
+      "bytes": 4985,
+      "sha256": "238527b0e103c599ff176998317851942f38c064a3b1749957032d2d3dbcfac4"
+    },
+    "ReadOnlyLoginGuardHost.java": {
+      "bytes": 15217,
+      "sha256": "f898273d9985e4ba0d8ad417b342008705af7d36c920b9a1edc7abb7416fb760"
+    }
+  },
+  "schema": "hepta633.public-readonly-login-source-provenance.v1"
+}

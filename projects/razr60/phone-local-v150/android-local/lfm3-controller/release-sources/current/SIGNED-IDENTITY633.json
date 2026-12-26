@@ -1,0 +1,41 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80289732,
+    "sha256": "0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b"
+  },
+  "all_seven_sign_commands_exited_zero": true,
+  "build_result": {
+    "bytes": 5776,
+    "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "installation_recorded": false,
+  "native_payload_additions": {},
+  "no_internet_permission": true,
+  "original_product_payload_unchanged": true,
+  "original_sign_result": {
+    "bytes": 4727,
+    "sha256": "b596b4fb9d41bfca27b0fe199f244bb068970dfee4c58cfbe9c550281d647357"
+  },
+  "original_signing_input": {
+    "bytes": 5627,
+    "sha256": "b3997d4d7805610889af680d1a23b5f117d2fb82a405ec6ce3044fdb18402ce6"
+  },
+  "passed": true,
+  "phone_business_acceptance_recorded": false,
+  "phone_operations": 0,
+  "private_paths_and_credentials_distributed": false,
+  "schema": "hepta.public633.signed-artifact-identity.v1",
+  "signed": true,
+  "signer_invocations": 1,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da"
+  },
+  "unsigned_apk": {
+    "bytes": 80273618,
+    "sha256": "2e3429f0fe45c8f2a9b518702c98c0a1bb61119d0242f87e7f65ec6b6c3b16b8"
+  },
+  "version_code": 633,
+  "version_name": "0.633.0-local-bg-litert"
+}

@@ -1,0 +1,68 @@
+{
+  "added": [],
+  "after_manifest": {
+    "bytes": 157555,
+    "sha256": "809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da"
+  },
+  "before_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+  },
+  "changed": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "d34c3aad20e4497ab104863a6ac5e0a4dcc901db79a9e57599489106302d01ff"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "e5fac59758ed5b52f1e5aac41ee292368de0d79ab42dee1b69572c8d456fbad5"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 14817,
+        "sha256": "328eec559d111aac1a001a355f3f053d2bc98508bfa1fd19ebc8aaeda27dbf74"
+      },
+      "before": {
+        "bytes": 6087,
+        "sha256": "611ec508647c1b79df707c082fe512afe3d6ef4b5a2aea40e071169a6974af6e"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java"
+    },
+    {
+      "after": {
+        "bytes": 39523,
+        "sha256": "a67587a1617ccbfe93474f1004c26af3b01f2dd6c10bedae627f764bedcbd26e"
+      },
+      "before": {
+        "bytes": 37268,
+        "sha256": "5ae85536d45b86f11b206ea659bd395d28bd31c7315c196f008498a871801ebd"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java"
+    },
+    {
+      "after": {
+        "bytes": 256716,
+        "sha256": "9192887d0d71d00d479b083e5971b6994dcd91a5d254523ebdbd3add9dc8a06b"
+      },
+      "before": {
+        "bytes": 255468,
+        "sha256": "e819e3ce759ab064b38cbe3f50dce7b46a426d642d9424d335361e74e1583a5d"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    }
+  ],
+  "complete_build_claimed": false,
+  "installed": false,
+  "native_model_permissions_changed": false,
+  "phone_operations": 0,
+  "removed": [],
+  "revision": "r2",
+  "schema": "hepta633.direct632-source-delta.v1",
+  "signed": false,
+  "source_parent_version": 632,
+  "unchanged_count": 853,
+  "version_code": 633
+}

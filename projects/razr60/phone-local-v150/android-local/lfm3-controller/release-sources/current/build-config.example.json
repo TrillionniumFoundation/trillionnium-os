@@ -1,0 +1,19 @@
+{
+  "compiler_dependencies": {
+    "android.jar": "/absolute/path/offline-dependencies/android.jar",
+    "annotations-23.0.0.jar": "/absolute/path/offline-dependencies/annotations-23.0.0.jar",
+    "compile-only-window-infos.jar": "/absolute/path/offline-dependencies/compile-only-window-infos.jar",
+    "json-20240303.jar": "/absolute/path/offline-dependencies/json-20240303.jar",
+    "kotlin-stdlib-2.1.0.jar": "/absolute/path/offline-dependencies/kotlin-stdlib-2.1.0.jar",
+    "ocr-dex-derived-host-only.jar": "/absolute/path/offline-dependencies/ocr-dex-derived-host-only.jar",
+    "onnxruntime-android-1.21.1.jar": "/absolute/path/offline-dependencies/onnxruntime-android-1.21.1.jar",
+    "opencv-dex-derived-host-only.jar": "/absolute/path/offline-dependencies/opencv-dex-derived-host-only.jar"
+  },
+  "tools": {
+    "aapt2": "/absolute/path/android-build/aapt2",
+    "d8": "/absolute/path/android-build/r8.jar",
+    "java": "/absolute/path/jdk17/bin/java",
+    "javac": "/absolute/path/jdk17/bin/javac",
+    "zipalign": "/absolute/path/android-build/zipalign"
+  }
+}

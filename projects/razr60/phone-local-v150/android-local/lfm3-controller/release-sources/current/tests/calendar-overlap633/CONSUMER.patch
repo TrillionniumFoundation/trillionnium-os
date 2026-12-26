@@ -1,0 +1,38 @@
+--- a/ordinary_flight_calendar.py
++++ b/ordinary_flight_calendar.py
+@@ -1277 +1277,3 @@
+-    need(type(reading) is dict and set(reading)=={'actual_literal_days','actual_week_rows','auxiliary_detection_required','auxiliary_geometry','auxiliary_recognition_confidence_used','calendar_price_reported','calendar_price_required_for_date_selection','calendar_price_verified','columns_per_week','date_auxiliary_overlap_accepted','date_confidence_floor','grants_input_authority','height','missing_digits_inferred','month_region','observed_month_title','original_auxiliary_reading','original_target_reading','original_target_reading_index','point_source','reading_purpose','requested_date','row_confidence_floor','schema','score_is_correctness_proof','serialized_record_can_create_live_grant','source_coordinate_space','target_row','target_row_all_seven_dates_directly_read','target_slot','weekday_origin_used','width','x','y'},'DATE_ONLY_READING_KEYS')
++    reading_keys={'actual_literal_days','actual_week_rows','auxiliary_detection_required','auxiliary_geometry','auxiliary_recognition_confidence_used','calendar_price_reported','calendar_price_required_for_date_selection','calendar_price_verified','columns_per_week','date_auxiliary_overlap_accepted','date_confidence_floor','grants_input_authority','height','missing_digits_inferred','month_region','observed_month_title','original_auxiliary_reading','original_target_reading','original_target_reading_index','point_source','reading_purpose','requested_date','row_confidence_floor','schema','score_is_correctness_proof','serialized_record_can_create_live_grant','source_coordinate_space','target_row','target_row_all_seven_dates_directly_read','target_slot','weekday_origin_used','width','x','y'}
++    need(type(reading) is dict and set(reading) in (reading_keys,reading_keys|{'date_auxiliary_overlap_proof'}),
++         'DATE_ONLY_READING_KEYS')
+@@ -1283 +1285 @@
+-        'date_auxiliary_overlap_accepted':False,'date_confidence_floor':0.99,'row_confidence_floor':0.95,
++        'date_confidence_floor':0.99,'row_confidence_floor':0.95,
+@@ -1328,2 +1329,0 @@
+-    if auxiliary_index is not None:
+-        need(boxes[auxiliary_index]['bounds_ltrb'][1]>=db[3],'DATE_AUXILIARY_NO_OVERLAP')
+@@ -1331 +1331,23 @@
+-    exact_fields(reading,{'target_slot':target,'target_row':row_index,'actual_literal_days':days,
++    need(db[0]<=x<db[2] and db[1]<=y<db[3],'POINT_INSIDE_ORIGINAL_DATE_GLYPH')
++    auxiliary_bounds=None if auxiliary_index is None else boxes[auxiliary_index]['bounds_ltrb']
++    overlap=auxiliary_bounds is not None and auxiliary_bounds[1]<db[3]
++    # Recompute from the complete original OCR and all seven literal dates.
++    # The record is data, never a substitute for geometry or input authority.
++    if overlap:
++        need(auxiliary_bounds[1]>=bottom and auxiliary_bounds[1]>y and auxiliary_bounds[3]>db[3],
++             'DATE_AUXILIARY_OVERLAP_OUTSIDE_LOWER_BAND')
++        for i,box in enumerate(boxes):
++            b=box['bounds_ltrb']
++            need(i==index or not(b[0]<=x<b[2] and b[1]<=y<b[3]),'DATE_CENTER_INTERSECTS_OTHER_READING')
++        expected_proof={'schema':'hepta.general-calendar-lower-auxiliary-geometry.v1',
++            'common_date_text_band_top':top,'common_date_text_band_bottom':bottom,
++            'original_seven_date_reading_indices':indices[row_index*7:row_index*7+7],
++            'original_date_reading_index':index,'original_date_reading':date_box,
++            'original_auxiliary_reading_index':auxiliary_index,'original_auxiliary_reading':boxes[auxiliary_index],
++            'target_cell_ltrb':cell,'target_slot':target,'vertical_overlap_pixels':db[3]-auxiliary_bounds[1],
++            'original_center_x':x,'original_center_y':y,'original_center_outside_all_other_readings':True,
++            'auxiliary_outside_common_date_text_band':True,'pixel_colors_inspected':False,
++            'price_verified':False,'grants_input_authority':False}
++        need(same_json(reading.get('date_auxiliary_overlap_proof'),expected_proof),'EXACT_ORIGINAL_LOWER_AUXILIARY_PROOF')
++    else:need('date_auxiliary_overlap_proof' not in reading,'NO_OVERLAP_HAS_NO_NEW_PROOF')
++    exact_fields(reading,{'date_auxiliary_overlap_accepted':overlap,'target_slot':target,'target_row':row_index,'actual_literal_days':days,

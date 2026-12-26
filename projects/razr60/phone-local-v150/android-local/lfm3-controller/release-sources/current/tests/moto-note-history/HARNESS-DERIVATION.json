@@ -1,0 +1,32 @@
+{
+  "adaptation632": {
+    "actual632_harness": {
+      "bytes": 31182,
+      "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+    },
+    "additional_fixture_port": "optional ReceiptEdit, unused by original46; separate16-case suite exercises ordinary AX return and forged boundary variants",
+    "new_execution_pending": true,
+    "original_46_case_assertions_preserved": true,
+    "original_case_count": 46,
+    "prior631_harness": {
+      "bytes": 30708,
+      "sha256": "f613db7de3a40e24511a9edf1bf53c4bd3f5ceb7118292986885e0cb0058ec3c"
+    },
+    "receipt_fixture_correction": "add parent_model_run_id equal to the original model run, required by the exact preserved630 producer"
+  },
+  "additional_negative_cases": [
+    "owner_compute_gpu",
+    "owner_compute_missing"
+  ],
+  "changes": [
+    "All eight specified production class CodeSources now require the same complete successor JAR.",
+    "Remove the production overlay directory argument and report the actual complete-JAR scope.",
+    "Add owner_compute_gpu and owner_compute_missing negative cases for the integrated historical owner.compute check."
+  ],
+  "executed": false,
+  "original_bytes": 30503,
+  "original_cases_preserved": true,
+  "original_sha256": "ed715c3553c68b592f1f739a49f425abf7dbf6a30648fd3a494ab80526e7c7a0",
+  "schema": "hepta.moto-history.full-jar-harness-derivation.v1",
+  "test_cases_modified": true
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "HARNESS-DERIVATION.json": {
+      "bytes": 1184,
+      "sha256": "634f97f24354041b3c6c3c70e95639c64e25937a32c1f84376fceaaa78e1bb47"
+    },
+    "README.zh.md": {
+      "bytes": 1144,
+      "sha256": "c43b042642b2cef48431a70ce1a5210aeaea39567ec2c5b74d84babaf6385312"
+    },
+    "RUN_FULL_JAR.py": {
+      "bytes": 8894,
+      "sha256": "a5f08a7e1c40c3b68a9edefb2754f527e7075955d789fa07114bba30ff1fc679"
+    },
+    "java/org/trillionnium/hepta/local/FullJarBusinessContractsHost.java": {
+      "bytes": 9405,
+      "sha256": "351a9cbc206a1d6d25f64b16cc036502ba7fca93487bc7a98976860e6cb0fa58"
+    },
+    "java/org/trillionnium/hepta/local/GeneralAppSettingsBlockedHost.java": {
+      "bytes": 5846,
+      "sha256": "a4c15ac9d720b2e3018ab8e80be636674c93d0c0b5cab09fe0eeb0f357743ff0"
+    },
+    "java/org/trillionnium/hepta/local/ProductResultsStageHost.java": {
+      "bytes": 17838,
+      "sha256": "dbef7b3bc67633090934c7add4973212d55aae416e03b46af7b2a8a50ad5c813"
+    }
+  },
+  "phone_operations": 0,
+  "production_overlay": false,
+  "schema": "hepta.final632.business-host-capsule.v1",
+  "version_code": 632
+}

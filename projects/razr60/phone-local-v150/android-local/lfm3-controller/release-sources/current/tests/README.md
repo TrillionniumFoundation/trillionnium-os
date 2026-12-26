@@ -1,3 +1,18 @@
+# Public HOST regression sources — 633
+
+The actual complete-JAR qualification totals 208 cases in seven groups. See [the versioned summary](../FULL-JAR-QUALIFICATION633.json), [build entries](../BUILD.md) and [validation boundaries](../VALIDATION.md).
+
+- [Moto history](moto-note-history/README.md): original 46 authored HOST cases.
+- [Business contracts](business-contracts633/README.zh.md): original 41 cases.
+- [Moto receipt compatibility](moto-receipt-compat633/README.md): original 16 cases.
+- [Public Main-VD synthetic suite](main-vd-recents633/README.md): separate from the original private-carrier 18; current public execution unrecorded.
+- [Calendar and paired consumer](calendar-overlap633/README.md): original 23 + 36 qualification provenance, privacy-derived Java review sources and exact consumer patch; private raw fixtures omitted.
+- [Readonly login guard](readonly-login633/README.md): exact original 28-case sources plus separate 632 baseline; private raw fixtures omitted.
+
+This source integration does not run Android, a model or private-carrier tests. Phone results remain separately versioned as 632. The original historical documentation below does not describe current 633 qualification.
+
+## Retained historical documentation
+
 # Public HOST regression sources
 
 Current 589 includes the three unchanged [worker shutdown fixtures](worker-shutdown/README.md) and the three original [calendar fixtures](calendar-final-child-read/README.md). Their complete production class domains are bound to the current full JAR; original executions keep their actual JAR identities. Publication adds no business test execution.

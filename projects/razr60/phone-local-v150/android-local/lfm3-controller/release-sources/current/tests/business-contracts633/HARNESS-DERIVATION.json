@@ -1,0 +1,32 @@
+{
+  "adaptation632": {
+    "case_report_schema": "hepta.final632.business-full-jar-contract.v1",
+    "original_41_cases_preserved": true,
+    "production_source_compiled_by_tests": false,
+    "wrapper_version_bound": 632
+  },
+  "original_derivation_record": {
+    "bytes": 982,
+    "sha256": "a89f99b7c13453032b5daf84d4ead21132434faa26cf5b142b6792b5a8fe2bb3"
+  },
+  "production_overlay": false,
+  "public_documentation_edited": true,
+  "runner_bytes_unchanged": true,
+  "schema": "hepta.fulljar632.harness-derivation.v1",
+  "source_locations_not_distributed": true,
+  "sources": {
+    "java/org/trillionnium/hepta/local/FullJarBusinessContractsHost.java": {
+      "bytes": 9405,
+      "sha256": "69642fec98e7ddbbdc39394cd6037c7d7beccec22b4b9a67c98d192c70676887"
+    },
+    "java/org/trillionnium/hepta/local/GeneralAppSettingsBlockedHost.java": {
+      "bytes": 5846,
+      "sha256": "a4c15ac9d720b2e3018ab8e80be636674c93d0c0b5cab09fe0eeb0f357743ff0"
+    },
+    "java/org/trillionnium/hepta/local/ProductResultsStageHost.java": {
+      "bytes": 17838,
+      "sha256": "dbef7b3bc67633090934c7add4973212d55aae416e03b46af7b2a8a50ad5c813"
+    }
+  },
+  "test_java_bytes_unchanged": true
+}

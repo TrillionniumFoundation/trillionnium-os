@@ -1,48 +1,55 @@
-# Hepta local Android source — 629
+# Hepta local Android source — 633-r2
 
-本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和连接中断与恢复，不新增手机业务通过声明。
+This checkpoint contains the exact **633-r2 production source: 857 text files and 568 compiled Java sources**. The complete Android build and **208 HOST cases** passed against the same new JAR. The actual original-certificate signed artifact is recorded separately. **633 phone business acceptance remains pending.** [Status](STATUS.json) · [Build](BUILD.md) · [Validation](VALIDATION.md)
 
-**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. A later JD task stopped when the verification-code confirmation expired naturally, without approval, rejection or an SMS-send action. The two recorded 629 business tasks both failed; Notally629 had not been created at the JD/outage checkpoint. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
+The complete JAR has 2,539 classes, 7,577,091 bytes, SHA-256 `f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d`. The unsigned APK is 80,273,618 bytes, SHA-256 `2e3429f0fe45c8f2a9b518702c98c0a1bb61119d0242f87e7f65ec6b6c3b16b8`. All 74 native members and the dependency DEX remain unchanged. The App declares no INTERNET permission. [Build result](PUBLIC-BUILD-RESULT633.json) · [Complete outputs](EXPECTED-BUILD-OUTPUTS633.json) · [Signed identity](SIGNED-IDENTITY633.json)
 
-629 retains the complete **626 source** and adds a narrow Moto Notes literal-body repair. It does not import 627's bounded extra-LF acceptance or its rejection of user bodies ending in CR/LF. The actual 627 source review found only those two Notes changes and the Manifest version; all 74 native members remain equal. The original 627 source, installation, publication and qualification remain as history. [Source projection](SOURCE-PROJECTION629.json)
+## Four production changes from 632
 
-After recovery, the coordinator restored local ADB and rechecked the same 629 identity. A new Notally629 scope has started; its original business and resource results are pending and no pass is inferred.
+The Manifest advances to 633. Three existing Java files change; the other 853 source members match the complete 632 manifest. No source file is added or removed. The build lineage remains the original 629 toolchain/runtime; the direct source and installed predecessor is 632. [Manifest](PUBLIC-SOURCE-MANIFEST.json) · [632 delta](DIRECT632-SOURCE-DELTA633.json) · [629 delta](SOURCE-DELTA633.json) · [Integration](SOURCE-INTEGRATION633.json)
 
-## Restore the original Moto body, then prove save and reopen
+- **CalendarGeometry:** the date-only V2 reader recognizes a lower price-label box overlapping the bottom of the date box only when it stays outside the common date-text band and original target centre. It retains the seven actual day readings, original boxes, cell and point, and records their exact geometric proof. It does not verify a price or grant input authority. The old V1 and price readers remain strict.
+- **ActionPolicy and Observation:** the same readonly login guard applies at action offering and fresh dispatch. It derives authentication roles from stable hint/resource fields and the complete owned AX tree. Search text cannot be typed into a phone/login field. Separate login/register links leave an otherwise normal search page usable, and typed query text cannot define a field's role. An authentication page preserves only an observed dismiss control already allowed by the original policy. No authentication, consent or new permission is granted; note-writing scope is preserved.
 
-The original 626 task accepted public text sharing but read the requested body followed by 40 LF characters. It stopped before leaving and reopening, and remains a failed task. The new workflow handles that precise initial-draft condition with one owned, freshly observed accessibility `ACTION_SET_TEXT` carrying the original literal body. It then requires a fresh exact readback, transition to the list, unique-title reopen and two fresh final observations.
+The only added class is `GeneralAppActionPolicy$ReadOnlyLogin`. Relative to the actual 632 JAR: 36 classes change, 2,502 remain identical, one is added and none are removed. [Class delta](CLASS-DELTA632-TO633.json)
 
-The repair is confined to the bound Moto workflow after accepted public sharing. It does not let arbitrary model JSON acquire the private workflow action. Target, window, node, owner, freshness, action-claim and original deadline checks remain. An unrelated mismatch, failed write, repeated repair or incomplete save/list/reopen remains a failure. Leading zeros, decimal formatting, punctuation and user line breaks remain literal content. [Workflow source](source/src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java) · [Validation](VALIDATION.md)
+The calendar change needs its **paired controller consumer**: the old controller rejects the new proof even when Java accepts the geometry. [Calendar regression sources and exact consumer patch](tests/calendar-overlap633/README.md) document that dependency. This source checkpoint does not publish a live controller binding or authorize a task.
 
-Typed Moto, flight and product workflows still require eligible **Qwen3.5 4B / NPU / 8192 / 4**. Other local profiles retain their existing General loop. Independent goal verification, authentication and cleanup remain separate.
+## Actual complete-JAR qualification
 
-## Evidence at this checkpoint
+| Suite | Actual result |
+|---|---:|
+| Moto workflow and history | 46 cases /893 checks |
+| Original Main-VD carrier replay | 18 /88 |
+| Product, settings and literal body | 41 cases |
+| Ordinary-AX receipt boundaries | 16 /218 |
+| Calendar geometry | 23 /421 |
+| Readonly login guard | 28 /85 |
+| Paired calendar consumer | 36 cases;75 consumer +193 producer checks |
 
-| Gate | Actual result |
-| --- | --- |
-| Complete production build | 1,995 files, 567 Java sources, 2,537 classes;2,524 classes unchanged and 13 changed from 626 |
-| New Moto qualification | 97 Java cases/590 assertions plus 31 paired-reader cases on the actual complete 629 JAR; no separate assertion count invented for paired cases |
-| Shared Calculator compatibility | 18 family members byte-identical;3 ActionDecision members assessed through unchanged source and resolved-instruction comparison, not a new Calculator suite |
-| Native payload | All 74 members identical to source 626 and actual 627; zero replacements |
-| Independent public rebuild | Eight commands passed; whole production JAR, DEX, resources and fixed native payload reproduced |
-| Owner signing | Established seven-command chain passed with the original certificate |
-| Normal upgrade and C/U publication | Original 627→629 installation passed; actual C629/U629 published with 31 sources and 23 direct dependencies |
-| 629 phone business | Two terminal cases, zero passes: Moto receipt failure; JD confirmation expired with zero actions. Notally not created at the JD/outage checkpoint |
+The total is **172 Java +36 paired Python-consumer cases =208**. The separate original 632 JD baseline reproduces the wrong-field allowance in 3 cases/14 checks and is not counted as a 633 success. Every new suite binds the same complete 633-r2 JAR without production overlays or stubs. [Original result identities and accounting](FULL-JAR-QUALIFICATION633.json)
 
-The complete production/public JAR is `a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab`, 7,555,907 bytes. The public projection has 856 text files. Its unsigned APK uses public identity and synthetic corpus and excludes 3 private qualification assets; it was neither signed nor installed. [Build](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON629.json)
+The public synthetic Main-VD suite is separate from the private-carrier18. The new public 633 runner binds the exact current manifest; its execution and the privacy-derived calendar harnesses' execution remain unrecorded. Private raw device carriers are not distributed. [Test boundaries](tests/README.md)
 
-## Actual phone and numerical results remain versioned
+## Actual phone outcomes remain versioned as 632
 
-629's first ordinary Main Moto task completed one model round and two action attempts. Public sharing was accepted and the exact initial 40-LF condition was recognized. The workflow then recorded `body_replacement_attempted=true`, `body_replacement_accepted=false` and `No value for replay_allowed`; there was no final body readback, list transition or reopen. Those flags do not establish that the accessibility action had no effect. Model exit was 0 with a valid receipt, and owned outer release succeeded. The case remains **FAIL**. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
+| App | Observed632 outcome | 633 status |
+|---|---|---|
+| Notally | Saved, left the editor, reopened and matched exact title/body in two fresh reads; inner and outer cleanup verified | Fresh633 test pending |
+| Ctrip | Failed at calendar auxiliary-overlap validation; no completed flight search/date readback | Java and paired-consumer fix passed HOST tests; phone retest pending |
+| JD | Search text was accepted into a phone-number field; later confirmation expired; goal unverified | Offer/fresh-dispatch guard passed HOST tests; phone retest pending |
+| Xiaomi | App-reported data error; goal unverified | No App-data availability fix or successful phone result claimed |
 
-JD629 completed two model rounds and zero action attempts. “获取验证码” was not approved or rejected; confirmation expired naturally and no SMS-send action executed. Model cleanup was known. The original outer release body was temporarily unread during an SSH interruption. After recovery, its full 4,962-byte stdout and original state verified owned release, no other-task modification and zero main/cover/business inputs. Release was not replayed. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection boundary](HOST-CONNECTION629-FACTS.json)
+[Sanitized632 phone checkpoint](PHONE-BUSINESS632-SUMMARY.json) retains original audit hashes. Capture success and known cleanup are separate from goal success. Notally's physical-screen projections were unchanged and main/cover input counts were zero, but those screens were off; the event does not prove continuous concurrent human use or frame timing.
 
-The 626 Qwen cohort has **3 completed tasks and 0 business passes**: Ctrip required authentication after a real query; Moto rejected the extra-LF editor body; Xiaomi reported an App data error after real search inputs. All 3 have independent model/inner cleanup and owned outer release. Earlier 623 LFM3 Calculator success and Sico failures retain their original scope. [Phone results](PHONE-RESULTS.md)
+The prior installation is recorded in [INSTALLATION-IDENTITY632.json](INSTALLATION-IDENTITY632.json). The signed633 artifact is a separate event. No completed633 installation or phone business acceptance is recorded here.
 
-The preserved CPU 624/HTP 626 fixed-prompt comparison failed its engineering numerical gate for all 4 HTP settings. All 5 generations also used `total` rather than the requested `value` field. Unchanged native bytes do not establish a new 629 numerical pass or general model-accuracy conclusion. [Original numerical facts](NUMERICAL624-626-FACTS.json)
+## Build and historical boundaries
 
-Open **“Hepta 本地助手”** for ordinary use. The [Chinese guide](USER-GUIDE_ZH.md), [English guide](USER-GUIDE.md) and [App coverage](APP-COVERAGE.md) retain actual controls and work-profile account boundaries. Authentication, exact saved-note readback, product results, HOME, unrestricted main-screen concurrency and physical disconnection/reboot each need separate evidence. There is no all-App pass claim.
+The source and builder inputs match the actual production build. An independent rebuild from this Git location has not run. Supply the exact offline tools, eight compiler dependencies and runtime members from [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json); no binaries are fetched or distributed here.
 
-Source/build/controller parent 626 and actual installation predecessor 627 remain distinct. The factory bound the successful original 629 installation result and issued no Phone commands. No old signature or failed attempt was overwritten. [Controller publication](CONTROLLER629-FACTS.json)
+HOST tests and a signed APK do not establish model quality, hardware NPU residency, sustained performance, authentication, shopping orders, payments, all-App coverage or uninterrupted main-screen use. No model, native runtime, permission or phone data is reset by these source changes.
 
-No APKs, model weights, credentials, private owners, raw phone captures or device identifiers are distributed. Preserve [README627.md](README627.md), [BUILD627.md](BUILD627.md), [VALIDATION627.md](VALIDATION627.md), [STATUS627-BASE.json](STATUS627-BASE.json) and all earlier 626/624 records.
+[README632.md](README632.md), [BUILD632.md](BUILD632.md), [VALIDATION632.md](VALIDATION632.md) and [STATUS632-BASE.json](STATUS632-BASE.json) preserve the prior checkpoint. Earlier and legacy unversioned build/host reports retain their actual historical versions. `parent629/` is the build lineage; `baseline632/` records direct-predecessor inventory identities; exact files remain in the 632 Git parent. Prebuild flags in source deltas and external-input records are preparation-time facts; completed outputs are separate.
+
+This integration adds no APK, weights, signing credentials, raw phone capture, phone serial, boot identity, account or private host location.

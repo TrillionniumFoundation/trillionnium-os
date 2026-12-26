@@ -1,63 +1,54 @@
-# Validation scope — 629
+# 633-r2 validation and evidence boundaries
 
-The production source has 1,995 files, 567 Java sources and 2,537 classes. New Moto qualification loaded the actual complete 629 JAR without production overlays. HOST framework objects/paired readers are fixtures, not Android runtime evidence. [Formal summary](FULL-JAR-QUALIFICATION629.json)
+All 857 source members and 568 compiled Java files match the frozen633-r2 manifest. The Git parent is the complete 632 integration. Exactly four production files change: AndroidManifest, GeneralAppCalendarGeometry, GeneralAppActionPolicy and GeneralAppObservation. The other853 files remain identical.
 
-## New executions and inherited evidence
+## Actual build and signature
 
-| Evidence | Actual result | Boundary |
-| --- | --- | --- |
-| Moto literal restoration | 97 cases/590 assertions | Original focused harness on complete 629 JAR |
-| Paired Moto reader | 31 cases | Actual producer/consumer domain; no separate assertion count invented |
-| New total | 128 cases | 590 is the Java assertion total |
-| Original 626 qualification | 616 cases/1,627 assertions | Historical, not rerun or counted as new |
-| Public rebuild | 8 commands passed | Whole JAR, application/dependency DEX, resources and 74 native members match |
-| New public portable suites | 0 | Private fixtures excluded; whole qualified-JAR equality recorded |
+[PUBLIC-BUILD-RESULT633.json](PUBLIC-BUILD-RESULT633.json) is the unchanged5,776-byte original, SHA `a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47`. All 8 build commands exited0. The complete 2539-class JAR changes 36 classes from 632, preserves 2502 and adds `GeneralAppActionPolicy$ReadOnlyLogin`; none are removed. The 74 native members and dependency DEX remain equal.
 
-Original 626 failure and failed preparation attempts remain intact. The new result does not relabel any task or prove a phone saved-note result. [Public boundary](PUBLIC-QUALIFICATION629.json)
+[SIGNED-IDENTITY633.json](SIGNED-IDENTITY633.json) is a whitelist projection of the actual single successful original-certificate signing event. It records original result and signed APK hashes, omits credentials/private paths, and reports7 commands exiting0. A signature does not establish installation or business acceptance.
 
-## Exact-content repair
+No independent Android rebuild from this Git location has run. Local source hashing, metadata reconstruction and syntax checks are not reported as another build.
 
-Only ActionDecision, GeneralAppMotoNotesTool, GeneralAppNotes, MotoNotesWriteWorkflow and Manifest change. The new repair handles the observed initial editor condition only after public sharing is accepted, the title is exact and the body is the original literal plus exactly the known 40 LF padding. One bound accessibility ACTION_SET_TEXT restores the original body; a fresh exact read must follow.
+## Seven actual complete-JAR groups:208 cases
 
-Leaving the editor, list observation, unique-title reopen and 2 fresh final readbacks remain required. Target/window/node identity, action claims, original deadlines and failed-input refusal remain. The private Moto child action is unavailable to model JSON. Repair cannot repeat or make an unrelated mismatch acceptable. The ordinary final content rule remains unchanged.
+[FULL-JAR-QUALIFICATION633.json](FULL-JAR-QUALIFICATION633.json) preserves original RESULT/CASES hashes, schemas, command-output hashes and accounting. Every new suite binds the same complete 633-r2 JAR; no production overlay or stub is used.
 
-Installed 627's 0–41 LF rendering allowance and rejection of user bodies ending in CR/LF are not imported. Both versions retain their original evidence. The signed 629 bytes are unchanged after this decision.
+| Suite | Cases | Check accounting |
+|---|---:|---|
+| Moto history |46|884 case +8 CodeSource +1 schema =893|
+| Original Main-VD replay |18|88; private original recents|
+| Business contracts |41|12 product +20 settings +9 strict-body; no invented aggregate check count|
+| Moto AX compatibility |16|213 case +4 CodeSource +1 schema =218|
+| Calendar geometry |23|64 case +357 provenance =421|
+| Readonly login guard |28|73 case +12 provenance =85|
+| Paired calendar consumer |36|75 consumer +193 Java-producer|
 
-## Shared classes and native payload
+The original 121 cases were rerun on 633-r2. Calendar tests use the exact failed OCR/AX pair and labelled boundary mutations; an original 632 baseline separately reproduces the refusal. JD tests use original source/fresh/post AX, the accepted type record and Xiaomi search AX. The separate original 632 JD baseline reproduces wrong-field allowance in 3 cases/14 checks and is excluded from 208.
 
-| Comparison from complete 626 | Result |
-| --- | --- |
-| Source | 5 modified;0 added/removed |
-| Classes | 2,524 identical;13 changed;2,537 total |
-| Native | All 74 identical;0 replaced/added/removed |
-| Mini/Xiaomi producer families | 51/27 members byte-identical |
-| Web family | 68 members byte-identical |
-| Math family | 18 byte-identical plus 3 affected ActionDecision members |
+The paired test runs both whole Python consumers against actual final-JAR producer output. Only `verify_date_only_geometry_v2` changes. It independently recomputes OCR projection, band/cell/centre and proof bindings without broad key allowances, price claims or new authority.
 
-The focused Moto harness contains no Calculator case. Math compatibility uses unchanged calculator/parser source blocks and constant-pool-resolved instruction/exception comparisons of relevant methods. Raw recompiled classes are not called identical, and no Calculator suite or phone business run is claimed.
+## Public replay limitations
 
-## Controller and upgrade preparation
+Original fixture hashes are public; raw phone AX/OCR, owner, task and operation records are not. Public calendar sources replace private task/generation literal comparisons by exact SHA-256 comparisons. Original input-byte pins, cross-record joins and geometry checks remain. These privacy-derived sources have different hashes and have not been executed; they are not relabelled as the original qualification harnesses.
 
-C629 derives from published C626:31 sources, 23 dependencies, 20 ordinary loaders plus Mini/Web handling.28 source leaves are unchanged. Moto paired reader, independent Mini native domain and driver metadata change; every driver function remains unchanged. The new reader keeps old receipt interpretation and strictly requires the repair/action chain for its new domain.
+Readonly-login Java retains its original bytes. The consumer source hashes and exact function patch are present, but the operational controller/private deployment inputs are omitted. Missing private originals must not be replaced by mocks and called device replay.
 
-The fixed Mini artifact domain remains 626→629 with 74 native members retained. Actual operational comparison is 627→629, also 74 retained. The one-hop basis consumes 627's original installation and final publication without replaying its failed Web publication or old suites. Source/build/controller ancestor 626 and actual predecessor 627 are separate facts.
+The additional public Main-VD synthetic18-case suite is separate. Its633 runner now binds the actual 633 manifest. This integration records no current execution of that additional suite and does not add it to208.
 
-Ready-r2 HOST preparation first passed with actual identity/publication unset. The subsequent original normal installation succeeded; the same factory then bound and published actual C629/U629. The publication exit code was 0 with complete durable output; stderr contained 579 bytes of two inherited Xiaomi Python invalid-escape warnings. Functional composition and publication functions remain unchanged. [Preparation checkpoint](CONTROLLER629-PREPARATION-FACTS.json) · [Actual publication](CONTROLLER629-FACTS.json)
+## Observed632 phone results
 
-## Phone and numerical boundaries
+[PHONE-BUSINESS632-SUMMARY.json](PHONE-BUSINESS632-SUMMARY.json) derives from existing independent audits and captures, preserving their sizes and hashes. It separates capture/cleanup from goal success:
 
-The latest verified phone is 629 / `0.629.0-local-bg-litert`, installed by the original normal 627→629 transaction. Earlier attempts based on 626 stopped at the canonical lock and then exact APK-path mismatch, without arming or executing installation. Installation and publication do not prove the repaired Moto business or a new numerical result. [Installation facts](INSTALLATION629-FACTS.json)
+- Notally completed5 accepted tool children and two fresh exact reopened-title/body reads. Inner cleanup and outer release were verified. Main/cover inputs were zero and physical-screen projections matched, while those screens were off. No active-human concurrency/frame-timing benchmark is claimed.
+- Ctrip stopped on `GENERAL_CALENDAR_READING_DATE_AUXILIARY_OVERLAP_UNSUPPORTED`; requested date readback, flight search and goal remained incomplete.
+- JD accepted query text into a phone-number field without confirmation for that type action. A later confirmation expired. Cleanup was known; the goal was not verified.
+- Xiaomi stopped on `PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR`. An App-data error is not an empty successful result.
 
-The first actual 629 Moto task failed after recognizing the known 40-LF draft condition. The body-replacement attempt reached receipt processing, which raised `No value for replay_allowed`; attempted=true / accepted=false does not prove no side effect. No final body readback, list transition or reopened saved note was verified. Model exit 0 with a valid receipt and the separate owned outer release succeeded. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
+These observations belong to632. No completed633 installation or phone business retest is recorded. Historical installation, Notally632 success and 208 HOST cases confer no fresh idle, input or cleanup authority.
 
-A one-line producer candidate now explicitly emits `replay_allowed=false` before the original generic action-result write. Its 16-case/161-check HOST regression passed with a production overlay; no complete successor build, signature, installation or Phone acceptance is claimed. The current 629 source and manifest remain unchanged. [Repair record and minimal patch](MOTO-RECEIPT-REPAIR.md)
+## Remaining validation
 
-A separate two-leaf producer/paired-consumer proposal is preserved outside the release tree for review. Its complete source bytes are pinned. Its separate HOST interface run passed 186 Java cases/1,118 checks and 58 paired-reader cases using a candidate production overlay; no complete successor JAR, installation or Phone pass is claimed. It does not replace the one-line candidate or change current629. [Independent candidate directory](../candidates/moto629-receipt-protocol-r1/README.md)
+633 needs live installed identity, actual guarded Android dispatch, final saved/query effects, cleanup and concurrent main-screen evidence. HOST tests do not prove local numerical performance, hardware NPU residency, sustained load, authentication, shopping orders, payment or all-App coverage. The unchanged native runtime is not numerically qualified by Java/consumer tests.
 
-The later actual 629 JD task ended after two model rounds and zero action attempts when its verification-code confirmation expired naturally. The operator neither approved nor rejected it, and no SMS-send action executed. Goal, model completion and tool-workflow completion remain false. Model exit 0/valid receipt and known inner cleanup are recorded separately. The original 4,962-byte release stdout was temporarily unread during the SSH interruption. After recovery, complete readback of it and the original state verified owned release, no other-task modification and zero main/cover/business inputs, without replay. Notally629 had not been created or started at the outage checkpoint; later work requires a separate original result. The two terminal 629 cases have zero business passes. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection checkpoint](HOST-CONNECTION629-FACTS.json)
-
-Actual 626 Ctrip, Moto and Xiaomi retain 3 completed tasks and 0 business passes, with separate cleanup success. Prior 623 LFM3 Calculator success and Sico failures remain in [PHONE-RESULTS.md](PHONE-RESULTS.md).
-
-The CPU 624/HTP 626 fixed-prompt numerical gate remains failed for requested micro-batches 16/31/32/default (actual default 1024), despite equal top-1/full top-10 overlap. All 5 temperature-zero outputs used total rather than the requested value key. This is one prompt and uncalibrated engineering triage, not a general quality guarantee. No new 629 numerical/model run is inferred. [Original numerical facts](NUMERICAL624-626-FACTS.json)
-
-[VALIDATION627.md](VALIDATION627.md) and [VALIDATION626.md](VALIDATION626.md) preserve original histories. Private owners, device identifiers, raw network dumps and phone permission pairs are excluded.
+Earlier build/sign/install/phone results retain their actual versions. No prior phone success is relabelled as 633 acceptance.

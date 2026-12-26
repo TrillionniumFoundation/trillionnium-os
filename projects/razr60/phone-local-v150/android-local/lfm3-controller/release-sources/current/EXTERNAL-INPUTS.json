@@ -1,9 +1,4 @@
 {
-  "bundled_public_text_runtime_member": {
-    "bytes": 1060,
-    "path": "assets/local-tool-benchmark/corpus.json",
-    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
-  },
   "compiler_dependencies": {
     "android.jar": {
       "bytes": 27768026,
@@ -48,20 +43,26 @@
     "ocr-dex-derived-host-only.jar",
     "opencv-dex-derived-host-only.jar"
   ],
-  "complete_owner_build_bound": true,
-  "current_native_added": 0,
-  "current_native_parent_version": 626,
-  "current_native_replaced": 0,
-  "current_native_retained": 74,
-  "expected_application_dex": {
-    "bytes": 8110492,
-    "sha256": "0ad41408159dfc2411337d6384f97348da226f203a26ecafd30146561df3edd0"
-  },
+  "complete_owner_build_bound": false,
+  "expected_java_source_count": 568,
   "expected_public_identity": {
-    "bytes": 129978,
-    "sha256": "948aefd17b21c6c464ae5b7b1cbcef8e4b51ad2757f3bb507439a927ec321ebf"
+    "bytes": 130129,
+    "sha256": "f0a0d2a5d2f595c4704f7703cc605c4621801c2dd6dce09993cadf7b17a234e1"
   },
-  "expected_resources": {
+  "expected_source_count": 857,
+  "installed": false,
+  "native_members_inherited": 74,
+  "output_pins": null,
+  "output_pins_pending_build": true,
+  "parent_application_classes": {
+    "bytes": 454177,
+    "sha256": "86c1b0f48849f6113852e9bb1f4848da5bcea6b36b4ac6873572f98b51a7d5f9"
+  },
+  "parent_external_inputs": {
+    "bytes": 19249,
+    "sha256": "ef34583118f8f47fc85d6b3b1b36b87ed42f56b779f0994dd87ac83cf77f0c00"
+  },
+  "parent_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
       "sha256": "f90dfa6cfbcd73b8d3ca7eb879afb1d5bb1c81bcfc8f3cb9f8d22dc180decf2c"
@@ -75,19 +76,12 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "native_replacement_members": [],
-  "owner_complete_jar": {
-    "bytes": 7555907,
-    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+  "parent_source_manifest": {
+    "bytes": 157368,
+    "sha256": "db03872ca2096420b30ac24bb52f97a2a1be9ea9796e8a181d283c698073e5ca"
   },
-  "owner_complete_unsigned_apk": {
-    "bytes": 80522112,
-    "sha256": "4f2c5f86d36e60e2be9f305e6ab94a5f3734819f4d211f18678fd06a9083044a"
-  },
-  "private_benchmark_corpus_included": false,
-  "public_projection_parent_version": 626,
-  "public_projection_tool_source_version": 621,
-  "public_runtime_member_count": 96,
+  "phone_operations": 0,
+  "private_qualification_assets_included": false,
   "runtime_members": {
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
       "bytes": 1780590,
@@ -474,13 +468,13 @@
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
     }
   },
-  "schema": "hepta.public-successor.external-inputs.v1",
-  "source_parent_native_added": 0,
-  "source_parent_native_replaced": 0,
-  "source_parent_native_retained": 74,
-  "source_parent_revision": 1,
-  "source_parent_version": 626,
-  "source_revision": 1,
+  "schema": "hepta.successor-prebuild-inputs.v1",
+  "signed": false,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da"
+  },
+  "source_parent_version": 629,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -509,6 +503,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 629,
-  "version_name": "0.629.0-local-bg-litert"
+  "version_code": 633,
+  "version_name": "0.633.0-local-bg-litert"
 }

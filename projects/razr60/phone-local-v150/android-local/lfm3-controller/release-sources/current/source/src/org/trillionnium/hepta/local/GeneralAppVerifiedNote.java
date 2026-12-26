@@ -10,6 +10,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 import org.trillionnium.hepta.background.ExplicitProfileTarget;
+import org.trillionnium.hepta.background.ProfileInstallation;
+import org.trillionnium.hepta.background.ProfileTarget;
 import org.trillionnium.hepta.background.GeneralAppContract;
 
 /** Reads an immutable, completed note's original proof. Creates no task or authority. */
@@ -25,12 +27,17 @@ final class GeneralAppVerifiedNote {
         }
     }
     final String task,generation,workflow,title,body,terminalSha,workflowSha,planSha;
-    final ExplicitProfileTarget target;
+    final ProfileInstallation target;
     private GeneralAppVerifiedNote(String task,String generation,String workflow,NotallyWriteWorkflow.Plan plan,
-            ExplicitProfileTarget target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
+            ProfileInstallation target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
         this.task=task;this.generation=generation;this.workflow=workflow;this.title=plan.title;this.body=plan.content;
         this.target=target;terminalSha=sha(terminal);workflowSha=sha(workflowBytes);planSha=sha(planBytes);
     }
+    static GeneralAppVerifiedNote moto(String task,String generation,String workflow,NotallyWriteWorkflow.Plan plan,
+            ProfileTarget target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
+        return new GeneralAppVerifiedNote(task,generation,workflow,plan,target,terminal,workflowBytes,planBytes);
+    }
+    String applicationLabel(){return target instanceof ProfileTarget?"Moto笔记":"Notally";}
     /** Ordinary model rounds stay ordinary; there is no fabricated typed plan or child workflow. */
     static GeneralAppVerifiedNote ordinary(String task,String generation,String title,String body,
             ExplicitProfileTarget target,byte[] terminal){
@@ -51,6 +58,8 @@ final class GeneralAppVerifiedNote {
         need(generation.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"),"GENERATION");
         eq(ownerSha,owner,"owner_sha256");eq(ownerSha,terminal,"owner_sha256");eq(generation,terminal,"generation");
         eq(digest(owner,"intent_sha256"),terminal,"intent_sha256");
+        if(terminal.opt("moto_notes_tool_workflow") instanceof JSONObject)
+            return GeneralAppMotoNoteHistory.read(task,ownerUid,source,ownerBytes,terminalBytes);
         if(GeneralAppMini15NoteHistory.applies(owner)){
             // Choose an immutable proof domain; flags alone never prove a note or grant input.
             Object typed=terminal.get("tool_workflow_complete");

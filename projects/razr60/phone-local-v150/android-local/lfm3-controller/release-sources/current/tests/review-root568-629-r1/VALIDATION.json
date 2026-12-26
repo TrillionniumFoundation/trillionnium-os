@@ -1,0 +1,950 @@
+{
+  "schema": "hepta.review629.nine-source-public-validation.v1",
+  "source_basis": {
+    "git": "18f7edcdbf048087d34fb42cb1f7be23afc8c257",
+    "review_target_head": "eca8436de2575c857ee89ca1f3c94c5cd107ff8b",
+    "review_target_tree": "6de2b4bde04c0defbd842f6132ea16e0f311030c",
+    "modified_original_files": 8,
+    "new_java_files": 1,
+    "expected_source_files": 857,
+    "expected_java_sources": 568,
+    "expected_unchanged_original_files": 848,
+    "candidate_version": null,
+    "manifest_changed": false,
+    "native_changed": false,
+    "patch": {
+      "bytes": 51518,
+      "sha256": "c9959e9f65ff10052306a18bc0a4ba3e408c210cefc06de1417c8a674e63c6c6"
+    },
+    "expected_manifest": {
+      "bytes": 157429,
+      "sha256": "2895aa3ea2268deb3ab60b6ed53dbe2a5ab1324da5fdaf207d4c42cda939703d"
+    },
+    "actual_source_files": 857,
+    "actual_java_sources": 568,
+    "actual_unchanged_original_files": 848
+  },
+  "full_five_source_java": {
+    "passed": true,
+    "original_result": {
+      "bytes": 6915,
+      "sha256": "1780d10db1916a7ff83790072af07e455fb389e9e4569b4fa7090e71f68cf017"
+    },
+    "baseline": {
+      "java": 567,
+      "classes": 2537,
+      "jar_bytes": 7553061,
+      "jar_sha256": "8fa0904b99c2d3be6c37da72b4f6234fe81176fa97c945bd8c8f5a052863cfbb"
+    },
+    "five_source_candidate": {
+      "java": 567,
+      "classes": 2537,
+      "jar_bytes": 7555825,
+      "jar_sha256": "6b39ffe9ebb443c1ab87f48608c586be0663022904f33d4de3e187990f8f2cbe"
+    },
+    "unchanged_classes": 2518,
+    "changed_classes": 19,
+    "added_classes": 0,
+    "removed_classes": 0,
+    "compiler": "Temurin 17.0.7 --release 8",
+    "dependencies": [
+      {
+        "name": "json-20240303.jar",
+        "bytes": 78332,
+        "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+      },
+      {
+        "name": "android.jar",
+        "bytes": 26361808,
+        "sha256": "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad"
+      },
+      {
+        "name": "kotlin-stdlib-2.1.0.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      {
+        "name": "annotations-23.0.0.jar",
+        "bytes": 29371,
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "name": "onnxruntime-android-1.21.1.jar",
+        "bytes": 110888,
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      {
+        "name": "compile-only-window-infos.jar",
+        "bytes": 1477,
+        "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
+      },
+      {
+        "name": "ocr-dex-derived-host-only.jar",
+        "bytes": 9651,
+        "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
+      },
+      {
+        "name": "opencv-dex-derived-host-only.jar",
+        "bytes": 102121,
+        "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
+      }
+    ],
+    "new_production_stubs": false,
+    "production_overlay": false,
+    "android_sdk_differs_from_locked_linux_input": true,
+    "linux_eight_step_reproduction_claimed": false,
+    "warnings": "Existing deprecated API and unchecked-operation notes; both javac exits 0."
+  },
+  "moto_contract_tests": {
+    "passed": true,
+    "cases": 38,
+    "checks": 191,
+    "failures": 0,
+    "original_result": {
+      "bytes": 8213,
+      "sha256": "eb08c3058bcc59e4a81abcde2dcaa6234b9ebdf92d1697d8ea215fe8060ce37e"
+    },
+    "scope": "exact body methods and original common receipt predicate plus parameterized-clock producer JSON expression",
+    "source_excerpts_compiled": true,
+    "android_dispatch_executed": false,
+    "stampInputBinding_tests_counted": false,
+    "case_results": [
+      {
+        "checks": 5,
+        "name": "baseline_missing_replay_is_not_no_effect",
+        "passed": true
+      },
+      {
+        "checks": 2,
+        "name": "baseline_one_lf_tolerance_is_recorded",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "public_producer_adds_boolean_before_result_serialization",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "producer_does_not_invent_effect",
+        "passed": true
+      },
+      {
+        "checks": 2,
+        "name": "actual629_common_contract_does_not_require_top_level_window_key",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "producer_does_not_upgrade_accepted",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "producer_does_not_upgrade_dispatch_attempted",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "producer_does_not_upgrade_physical_input",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_replay_variant_0",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_replay_variant_1",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_replay_variant_2",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_replay_variant_3",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_replay_variant_4",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_task_id",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_generation",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_owner_sha256",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_authorization_sha256",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_target_sha256",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_model_run_id",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_observation_id",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_action",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_display",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "consumer_rejects_changed_android_task",
+        "passed": true
+      },
+      {
+        "checks": 3,
+        "name": "consumer_rejects_missing_model_identity",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_0",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_0",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_1",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_1",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_2",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_2",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_3",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_3",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_4",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_4",
+        "passed": true
+      },
+      {
+        "checks": 5,
+        "name": "literal_owner_5",
+        "passed": true
+      },
+      {
+        "checks": 7,
+        "name": "draft_exact_forty_lf_5",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "null_body_values_refused",
+        "passed": true
+      },
+      {
+        "checks": 4,
+        "name": "owner_cr_lf_never_normalized",
+        "passed": true
+      }
+    ]
+  },
+  "product_full_classpath_tests": {
+    "passed": true,
+    "baseline_cases": 1,
+    "baseline_checks": 48,
+    "candidate_cases": 12,
+    "candidate_checks": 1204,
+    "original_result": {
+      "bytes": 29475,
+      "sha256": "2785c434a38b728227896e67665fd05a71d750595715c7420b4ed6c238230c5b"
+    },
+    "production_classes_checked": 11,
+    "complete_five_source_classpath_used": true,
+    "class_bytes_compared_to_complete_jars": true,
+    "production_overlay_compiled": false,
+    "android_private_writer_executed": false,
+    "network_cause_closed": false
+  },
+  "moto_history_component_tests": {
+    "passed": true,
+    "cases": 44,
+    "checks": 855,
+    "original_result": {
+      "bytes": 6164,
+      "sha256": "e1c6f23e3e7b53c63b57379c39b39f4bb4824cf83c36c250627607095005d2f3"
+    },
+    "original_cases": {
+      "bytes": 5165,
+      "sha256": "2f4cb05f268119cfd59ee7c27ddd06f387f2f618c2c17454e37e4adb5efb510f"
+    },
+    "four_changed_production_sources_compiled_separately": true,
+    "whole_workflow_and_notes_from_complete_five_source_jar": true,
+    "io_and_ax_fixture": "synthetic HOST values",
+    "new_production_stubs": false,
+    "android_ui_executed": false,
+    "case_results": [
+      {
+        "checks": 23,
+        "name": "exact_unmodified_draft_three_real_steps",
+        "passed": true
+      },
+      {
+        "checks": 26,
+        "name": "forty_LF_draft_one_literal_replacement_four_real_steps",
+        "passed": true
+      },
+      {
+        "checks": 23,
+        "name": "original_terminal_CR_LF_preserved_without_replacement",
+        "passed": true
+      },
+      {
+        "checks": 26,
+        "name": "original_terminal_CR_LF_preserved_with_replacement",
+        "passed": true
+      },
+      {
+        "checks": 26,
+        "name": "unicode_spaces_digits_and_interior_newlines_preserved",
+        "passed": true
+      },
+      {
+        "checks": 21,
+        "name": "actual_workflow_rejects_final_extra_1_characters",
+        "passed": true
+      },
+      {
+        "checks": 21,
+        "name": "actual_workflow_rejects_final_extra_40_characters",
+        "passed": true
+      },
+      {
+        "checks": 21,
+        "name": "actual_workflow_rejects_final_extra_2_characters",
+        "passed": true
+      },
+      {
+        "checks": 20,
+        "name": "actual_workflow_rejects_changed_final_title",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "terminal_goal_false",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "terminal_cleanup_unknown",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "model_cleanup_nonzero_exit",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "model_cleanup_boolean_is_not_zero",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "terminal_two_model_rounds",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "legacy_v2_tolerant_workflow_is_not_new_card_success",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "legacy_v1_workflow_is_not_new_card_success",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "workflow_goal_false",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "workflow_automatic_retry_true",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "wrong_owner_original_hash",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "foreign_target_domain",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "missing_original_workflow",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "missing_original_child_receipt",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "accepted_child_false",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "physical_input_child",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "replayable_child",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "model_issued_child",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "foreign_model_child",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "wrong_literal_type_sha",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "typed_text_byte_count_changed",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "child_without_complete_graph_continuity",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "replacement_progress_not_accepted",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_whole_raw_hash_changed",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "duplicated_final_observation",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_raw_body_extra_one_LF",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_raw_body_extra_forty_LF",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_raw_title_mismatch",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_goal_legacy_schema",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_foreign_uid",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_foreign_task_token",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "final_raw_body_node_noneditable",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "missing_original_final_AX",
+        "passed": true
+      },
+      {
+        "checks": 19,
+        "name": "invalid_UTF8_terminal",
+        "passed": true
+      },
+      {
+        "checks": 1,
+        "name": "existing_Notally_value_factory_and_label_preserved",
+        "passed": true
+      },
+      {
+        "checks": 11,
+        "name": "existing_private_store_filename_boundary",
+        "passed": true
+      }
+    ]
+  },
+  "paired_consumer_separate_candidate": {
+    "focused_passed": true,
+    "cases": 55,
+    "checks": 116,
+    "original_result": {
+      "bytes": 6447,
+      "sha256": "7b4d987b58a4ae94be3503d355dbc3b3dba7daf77e60c0613696e179d81a1dad"
+    },
+    "candidate_source": {
+      "bytes": 60004,
+      "sha256": "386d5523c12781283c0f8b8a81f83148559acc34c7f3a2898f2c48ee1219311e"
+    },
+    "included_in_nine_java_patch": false,
+    "whole_configured_reader_executed": false,
+    "release_binding_complete": false
+  },
+  "full_nine_source_java_and_history": {
+    "state": "succeeded",
+    "passed": true,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "logs_synced": true,
+    "original_result": {
+      "bytes": 7947,
+      "sha256": "1745115b87073904caf3d205de449c684158a78a9eb6f2bb2d941cebc2e967e8"
+    },
+    "java_sources": 568,
+    "actual_class_count": 2538,
+    "compiled_app": {
+      "bytes": 7566678,
+      "sha256": "0beb66c52acc5ae4f22dfbbc599fa812a46ff2922c3301582f61bfc4a8efe36c"
+    },
+    "source_manifest": {
+      "bytes": 157429,
+      "sha256": "2895aa3ea2268deb3ab60b6ed53dbe2a5ab1324da5fdaf207d4c42cda939703d"
+    },
+    "source_patch": {
+      "bytes": 51518,
+      "sha256": "c9959e9f65ff10052306a18bc0a4ba3e408c210cefc06de1417c8a674e63c6c6"
+    },
+    "class_delta_original": {
+      "bytes": 22027,
+      "sha256": "00ccbf47c3854971e71cc5a135080f5ff0384125f7d85ee2e2a5063ba6b03f3f"
+    },
+    "versus_five_source_parent": {
+      "same": 2533,
+      "modified": 4,
+      "added": 1,
+      "removed": 0,
+      "modified_classes": [
+        "org/trillionnium/hepta/local/GeneralAppNoteResultStore.class",
+        "org/trillionnium/hepta/local/GeneralAppNoteResultUi.class",
+        "org/trillionnium/hepta/local/GeneralAppVerifiedNote$Source.class",
+        "org/trillionnium/hepta/local/GeneralAppVerifiedNote.class"
+      ],
+      "added_classes": [
+        "org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.class"
+      ]
+    },
+    "versus_baseline629": {
+      "same": 2514,
+      "modified": 23,
+      "added": 1,
+      "removed": 0,
+      "modified_classes": [
+        "org/trillionnium/hepta/local/GeneralAppNoteResultStore.class",
+        "org/trillionnium/hepta/local/GeneralAppNoteResultUi.class",
+        "org/trillionnium/hepta/local/GeneralAppNotes$View.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation.class",
+        "org/trillionnium/hepta/local/GeneralAppProductSearchTool$Child.class",
+        "org/trillionnium/hepta/local/GeneralAppProductSearchTool$RuntimeFrame.class",
+        "org/trillionnium/hepta/local/GeneralAppProductSearchTool$RuntimeIO.class",
+        "org/trillionnium/hepta/local/GeneralAppProductSearchTool$UnclaimedFinalRead.class",
+        "org/trillionnium/hepta/local/GeneralAppProductSearchTool.class",
+        "org/trillionnium/hepta/local/GeneralAppVerifiedNote$Source.class",
+        "org/trillionnium/hepta/local/GeneralAppVerifiedNote.class",
+        "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Binding.class",
+        "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Frame.class",
+        "org/trillionnium/hepta/local/MotoNotesWriteWorkflow$Step.class",
+        "org/trillionnium/hepta/local/MotoNotesWriteWorkflow.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Failure.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$FlatStrings.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$IO.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Returned.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Step.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$UnclaimedHomePreparationChanged.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$UnclaimedNormalSearchPreparationChanged.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow.class"
+      ],
+      "added_classes": [
+        "org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.class"
+      ]
+    },
+    "unchanged_product_stage_classes": 23,
+    "product_stage_reexecuted_for_this_jar": false,
+    "commands": [
+      {
+        "name": "candidate629-javac",
+        "exit_code": 0,
+        "elapsed_seconds": 25.821672
+      },
+      {
+        "name": "history-javac",
+        "exit_code": 0,
+        "elapsed_seconds": 2.118763
+      },
+      {
+        "name": "history-java",
+        "exit_code": 0,
+        "elapsed_seconds": 1.396456
+      }
+    ],
+    "history": {
+      "passed": true,
+      "cases": 44,
+      "checks": 855,
+      "original_cases": {
+        "bytes": 5178,
+        "sha256": "1e7c6559d0d2ac3e62bee11edda8eb8abbc3021037ccdc168298fc59efcf21f3"
+      },
+      "test_classes": 7,
+      "same_complete_jar_for_all_production_classes": true,
+      "fixture_io": "explicit HOST in-memory workflow ports; synthetic AX records",
+      "case_results": [
+        {
+          "checks": 23,
+          "name": "exact_unmodified_draft_three_real_steps",
+          "passed": true
+        },
+        {
+          "checks": 26,
+          "name": "forty_LF_draft_one_literal_replacement_four_real_steps",
+          "passed": true
+        },
+        {
+          "checks": 23,
+          "name": "original_terminal_CR_LF_preserved_without_replacement",
+          "passed": true
+        },
+        {
+          "checks": 26,
+          "name": "original_terminal_CR_LF_preserved_with_replacement",
+          "passed": true
+        },
+        {
+          "checks": 26,
+          "name": "unicode_spaces_digits_and_interior_newlines_preserved",
+          "passed": true
+        },
+        {
+          "checks": 21,
+          "name": "actual_workflow_rejects_final_extra_1_characters",
+          "passed": true
+        },
+        {
+          "checks": 21,
+          "name": "actual_workflow_rejects_final_extra_40_characters",
+          "passed": true
+        },
+        {
+          "checks": 21,
+          "name": "actual_workflow_rejects_final_extra_2_characters",
+          "passed": true
+        },
+        {
+          "checks": 20,
+          "name": "actual_workflow_rejects_changed_final_title",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "terminal_goal_false",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "terminal_cleanup_unknown",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "model_cleanup_nonzero_exit",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "model_cleanup_boolean_is_not_zero",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "terminal_two_model_rounds",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "legacy_v2_tolerant_workflow_is_not_new_card_success",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "legacy_v1_workflow_is_not_new_card_success",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "workflow_goal_false",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "workflow_automatic_retry_true",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "wrong_owner_original_hash",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "foreign_target_domain",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "missing_original_workflow",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "missing_original_child_receipt",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "accepted_child_false",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "physical_input_child",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "replayable_child",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "model_issued_child",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "foreign_model_child",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "wrong_literal_type_sha",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "typed_text_byte_count_changed",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "child_without_complete_graph_continuity",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "replacement_progress_not_accepted",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_whole_raw_hash_changed",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "duplicated_final_observation",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_raw_body_extra_one_LF",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_raw_body_extra_forty_LF",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_raw_title_mismatch",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_goal_legacy_schema",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_foreign_uid",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_foreign_task_token",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "final_raw_body_node_noneditable",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "missing_original_final_AX",
+          "passed": true
+        },
+        {
+          "checks": 19,
+          "name": "invalid_UTF8_terminal",
+          "passed": true
+        },
+        {
+          "checks": 1,
+          "name": "existing_Notally_value_factory_and_label_preserved",
+          "passed": true
+        },
+        {
+          "checks": 11,
+          "name": "existing_private_store_filename_boundary",
+          "passed": true
+        }
+      ]
+    },
+    "new_production_stubs": false,
+    "production_overlay": false,
+    "original_request_identity_reconciled": true,
+    "original_timeout_history_retained": true,
+    "new_release_identity_assigned": false,
+    "compiler": "Temurin17.0.7 --release8",
+    "same_mac_compiler_and_dependencies_as_baseline": true,
+    "android_sdk_differs_from_locked_linux_input": true,
+    "linux_eight_step_reproduction_claimed": false,
+    "apk_built": false,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "warnings": "Existing deprecated-API and unchecked-operation compiler notes; all three commands exited 0."
+  },
+  "retained_failures": {
+    "initial_complete_java_compile": "17 missing OCR-dependency errors; genuine original OCR later resolved complete baseline and five-source builds.",
+    "initial_moto_contract_runner": "Source-span assertion failed before compilation; original failed attempt retained.",
+    "old_stampInputBinding_candidate": "Superseded and excluded from current passed counts.",
+    "tool_timeouts": "Never converted to code failure or build PASS.",
+    "nine_source_initial_tool_response": "Initial request/read tool timeouts retained. Exact original identity subsequently reconciled to a real successful terminal result; no changed-key rerun."
+  },
+  "release_and_device": {
+    "apk_built_for_this_nine_source_candidate": false,
+    "signed": false,
+    "installed": false,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "phone_business_pass_claimed": false,
+    "independent_close_claimed": false
+  },
+  "scope_limits": [
+    "Strict raw body equality applies to typed v3 Moto only; the old non-workflow lineEnd path is unchanged.",
+    "Historical proof is not current input, task or cleanup authority.",
+    "Native close summary validation in the history reader does not substitute for independent App/native/generation close reads.",
+    "The Main VD candidate is not included.",
+    "Complete configured HOST consumer, Android UI/private writer and real save/reopen behavior remain unverified for this combined candidate."
+  ],
+  "publication": {
+    "root_documents_overwritten": false,
+    "existing_other_candidates_overwritten": false,
+    "git_refs_written_by_this_preparation": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "actual_build_result": {
+    "bytes": 5776,
+    "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+  },
+  "actual_class_inventory": {
+    "bytes": 454353,
+    "sha256": "bfc16bacb81b5bb223c4146d2c071fdcf31093a8f8520699d9a70d2305d959bb"
+  },
+  "actual_output_record": {
+    "bytes": 17169,
+    "sha256": "98e995d82e2b53fa13b5a2ec24812b76f30775d0437ff701fac56b543897b70f"
+  },
+  "all_four_632_complete_jar_suites_passed": true,
+  "app_business_acceptance_recorded_by_integration": false,
+  "class_delta_from629": {
+    "added": 1,
+    "changed": 34,
+    "removed": 0,
+    "same": 2503
+  },
+  "complete_source_matches_frozen632": true,
+  "completed_installation_recorded": true,
+  "exact_v3_owner_body_readback": true,
+  "git_base": "5c824b1ffec5d36c619e722d6a4b35b1dbc2e944",
+  "installation_receipt": "INSTALLATION-IDENTITY632.json",
+  "java_source_count": 568,
+  "java_source_count_scope": "Compiled production Java under source/src; five existing auxiliary Java files are separate.",
+  "merge_from630": {
+    "GeneralAppSession_exact_sha256": "8d1a8436629d63ec0ce91b0f7447fa89acbfb5ce6716d9e7e06eb526bfd85a08",
+    "current_input_authority_unchanged": true,
+    "ordinary_ax_child_return_validation_retained": true
+  },
+  "new_git_location_independent_android_rebuild_executed": false,
+  "private_inputs_added": false,
+  "production_files_changed_count": 8,
+  "production_files_changed_from_git_base": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+    "src/org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java",
+    "src/org/trillionnium/hepta/local/MainActivity.java",
+    "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+  ],
+  "production_files_identical_to_git_base": 849,
+  "public_mainvd_synthetic_execution_current632": false,
+  "schema": "hepta.public632.source-integration.v1",
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+  },
+  "source_parent_manifest_at_git_base_matched_all_git_base_source_files": false,
+  "source_parent_manifest_mismatch_context": "The prior Git commit had already integrated nine Java candidates while retaining the old629 manifest; this complete632 manifest binds every final source member.",
+  "unique_original_host_cases": 121,
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
+}

@@ -1,0 +1,49 @@
+{
+  "candidate_consumer": {
+    "bytes": 288171,
+    "sha256": "46b5cdab480714a815963de388808430e4edf4f8a241d27c895340b648a71a49"
+  },
+  "consumer_patch_derivation": "Zero-context unified diff of the exact pinned original/candidate modules; same single function change, no contextual blank-space lines. Use --unidiff-zero when reviewing/applying against the exact original module.",
+  "original_consumer": {
+    "bytes": 286414,
+    "sha256": "478689f62eaa6ef59fa66e4e5b3aac608fe36d7ec8a0deb7184f0dc46356748d"
+  },
+  "original_consumer_patch": {
+    "bytes": 6178,
+    "sha256": "49495462f514c6e7ecb106f7e55f6d797309fd0ad87f99dbe4a491c1364a649e"
+  },
+  "original_geometry_cases": 23,
+  "original_pair_cases": 36,
+  "original_test_sources": {
+    "Calendar633ProducerBridge.java": {
+      "bytes": 7428,
+      "sha256": "f8ed8b27cf360ba0f0302d7284758140239d1c7f8a65a556de8ab931df85c229"
+    },
+    "CalendarAuxiliaryOverlapHost.java": {
+      "bytes": 14452,
+      "sha256": "e8dbe3f08be7b9753aeef49f68422a0cd887de88461c2bba6380e5b333573c60"
+    }
+  },
+  "paired_python_test_source": {
+    "bytes": 9702,
+    "sha256": "7731e1ddadf4c5ef547f11a0bfc8e0701881ec3c99479cff4edab1c84f1c7e68"
+  },
+  "private_raw_fixtures_distributed": false,
+  "public_consumer_patch": {
+    "bytes": 4310,
+    "sha256": "776706f64faf2d946f72168fab599ce8fd5c7a17e91bdceaf762c73e2cb43c20"
+  },
+  "public_derivation": "Replace private task/generation literal comparisons by exact SHA-256 comparisons. Original input-byte pins, cross-record joins, geometry assertions and check counts are retained.",
+  "public_derived_tests_executed": false,
+  "public_test_sources": {
+    "Calendar633ProducerBridge.java": {
+      "bytes": 7564,
+      "sha256": "1560bf06bc579a23c5c354f0f5cb3de5235777c1ad4e6079f818000125d69263"
+    },
+    "CalendarAuxiliaryOverlapHost.java": {
+      "bytes": 14632,
+      "sha256": "1e14de1752a05642cc059d91a37112be698b874224baa5b2a91d1bcb14b531bd"
+    }
+  },
+  "schema": "hepta633.public-calendar-replay-source-provenance.v1"
+}

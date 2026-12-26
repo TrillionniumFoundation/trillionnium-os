@@ -1338,6 +1338,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         value.agentRecoveryAvailable=recoverExplicitAgent!=null&&recoverExplicitAgent.isEnabled();
         value.catalogueLoading=profileCatalogueLoading;value.permissionBusy=backgroundPermission.blocksOtherWork();
         value.settingsBusy=modelSettings.isBusy();value.importBusy=modelImport.isBusy();
+        value.settingsBlocked=engine.settingsBlocked();value.settingsRecoveryAvailable=restoreLocalModel.isEnabled();
         value.diagnosticBusy=qualificationBusy||mobi048Diagnostic.isBusy()||mobi048Diagnostic.isBlocked()
                 ||qwen4Diagnostic.isBusy()||qwen4Diagnostic.isBlocked()||visualDiagnostic.isBusy()||visualDiagnostic.isBlocked()
                 ||uiVenusDiagnostic.isBusy()||uiVenusDiagnostic.isBlocked();
@@ -1354,6 +1355,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             case STOP:generalReadinessTarget=stopTask;break;
             case PERMISSION:generalReadinessTarget=backgroundPermissionState;break;
             case MODEL_SETTINGS:generalReadinessTarget=localModelSettingsState;break;
+            case MODEL_RESTORE:generalReadinessTarget=restoreLocalModel;break;
             case MODEL_IMPORT:generalReadinessTarget=localModelImportState;break;
             case MODEL_STATUS:generalReadinessTarget=modelInfo;break;
             case DIAGNOSTICS:generalReadinessTarget=diagnostics;generalReadinessDiagnostics=true;break;
@@ -1421,8 +1423,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             startReadinessTitle.setText(ready&&!qualificationBusy&&!hasTask?"请输入本次任务":
                     GeneralAppStartAttempt.readinessTitle(generalApp.running(),ready&&!qualificationBusy&&hasTask,currentStartRefusal));
             GeneralAppStartPresentation.Issue idleIssue=!ready||qualificationBusy?generalIdlePresentation(pending,recoveryWait,qualificationBusy):null;
+            boolean settingsRecovery=idleIssue!=null&&idleIssue.target==GeneralAppStartPresentation.Target.MODEL_RESTORE;
             String message=generalApp.running()?generalApp.message():budget==null||generalBudgetWriteFailed?"请重新选择并保存本次任务时限。":!accessibilityReady?"请先启用 Hepta 无障碍服务。":!automatic&&!selected?
-                    "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":!configReady?"本地模型配置需要修正，请查看模型状态。":!cachedModelFilePresent?"当前模型文件尚未准备齐全，请选择或导入本地模型。":!modelReady?
+                    "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":settingsRecovery?idleIssue.message:!configReady?"本地模型配置需要修正，请查看模型状态。":!cachedModelFilePresent?"当前模型文件尚未准备齐全，请选择或导入本地模型。":!modelReady?
                     (automatic?"按指令选择应用需要导入并选择支持的本机文本工具模型，或 LFM3-VL 的 tools 模式；视觉模式需明确应用名称。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):idleIssue!=null?idleIssue.message:!hasTask?GeneralAppStartPresentation.EMPTY_TASK:
                     explicitVisual&&automatic?"请在指令开头明确应用名称，或手动选择应用；视觉模型会在该应用的后台空间读取页面并推理。任务时限："+budget.label()+"。":
                     boundText&&automatic?"请在指令开头明确应用名称，或手动选择应用；专家流式模型将在该应用的后台空间读取页面后推理。任务时限："+budget.label()+"。":
@@ -1433,6 +1436,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 if(budget==null||generalBudgetWriteFailed)generalReadinessTarget=chooseGeneralBudget;
                 else if(!accessibilityReady)generalReadinessTarget=accessibility;
                 else if(!automatic&&!selected)generalReadinessTarget=chooseGeneralApp;
+                else if(settingsRecovery)generalIdleTarget(idleIssue.target);
                 else if(!modelReady)generalReadinessTarget=chooseLocalModel;
                 else if(idleIssue!=null)generalIdleTarget(idleIssue.target);
                 else if(!hasTask)generalReadinessTarget=taskInput;

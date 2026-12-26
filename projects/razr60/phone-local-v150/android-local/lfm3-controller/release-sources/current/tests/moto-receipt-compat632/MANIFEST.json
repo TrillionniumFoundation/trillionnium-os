@@ -1,0 +1,21 @@
+{
+  "files": {
+    "MotoNoteHistoryHost.java": {
+      "bytes": 31182,
+      "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+    },
+    "MotoReceiptCompatibilityHost.java": {
+      "bytes": 7427,
+      "sha256": "a745152d701bed466e0255941358a25871d01b792adb50f10e77443f8c83c724"
+    },
+    "README.md": {
+      "bytes": 932,
+      "sha256": "479d8c15b3c4f1618c56d0d6f3afa632f285661a84aff5bee5b6294441d50554"
+    },
+    "RUN_FULL_JAR.py": {
+      "bytes": 7301,
+      "sha256": "bfb273c0b323f49372cf9d3fe040a825fe482c0d4dc38dc4d05e540ec646f9e0"
+    }
+  },
+  "schema": "hepta632.moto-receipt-host-capsule.v1"
+}

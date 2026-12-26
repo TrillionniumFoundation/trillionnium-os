@@ -1,0 +1,55 @@
+{
+  "actual_build_result": {
+    "bytes": 5776,
+    "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+  },
+  "actual_class_inventory": {
+    "bytes": 454537,
+    "sha256": "c1cc1f196bc71e84cd103b2203ef7b4051d13b038b886522896b276ed93fee2b"
+  },
+  "actual_output_record": {
+    "bytes": 17169,
+    "sha256": "72d75b8ec687e210e96221168087126cb637fb022279c1cc2e92a0ab380a88a4"
+  },
+  "all_seven_633_complete_jar_suites_passed": true,
+  "app_business_acceptance_recorded_for633": false,
+  "class_delta_from632": {
+    "added": 1,
+    "changed": 36,
+    "removed": 0,
+    "same": 2502
+  },
+  "class_inventory_reconstruction": "Exact original632 complete inventory plus36 actual before/after rows and the actual new class member read from the pinned whole633 JAR; resulting complete inventory bytes match the actual build record.",
+  "compiled_jar": {
+    "bytes": 7577091,
+    "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+  },
+  "complete_source_matches_frozen633_r2": true,
+  "completed_installation_recorded_for633": false,
+  "git_base": "5614f26e41d05cc1efdde6f05787a9a61dee1da7",
+  "java_source_count": 568,
+  "new_git_location_independent_android_rebuild_executed": false,
+  "prior632_business_checkpoint_separate": true,
+  "private_inputs_added": false,
+  "production_files_changed_count": 4,
+  "production_files_changed_from_git_base": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
+    "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+  ],
+  "production_files_identical_to_git_base": 853,
+  "public_mainvd_synthetic_execution_current633": false,
+  "public_private_fixture_reexecution_recorded": false,
+  "schema": "hepta.public633.source-integration.v1",
+  "signed_artifact_recorded": true,
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da"
+  },
+  "source_parent_manifest_at_git_base_matched_all_git_base_source_files": true,
+  "unique_original_host_cases": 208,
+  "version_code": 633,
+  "version_name": "0.633.0-local-bg-litert"
+}

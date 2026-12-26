@@ -1,0 +1,22 @@
+{
+  "class_count": 2538,
+  "duplicate_inventory_bytes_added": false,
+  "exact_inventory_files_in_parent_commit": {
+    "EXPECTED-APPLICATION-CLASSES.json": {
+      "bytes": 454353,
+      "sha256": "bfc16bacb81b5bb223c4146d2c071fdcf31093a8f8520699d9a70d2305d959bb"
+    },
+    "EXTERNAL-INPUTS.json": {
+      "bytes": 18933,
+      "sha256": "c5424a29278b145a35678b0ce520e122906e0de31468304f1e60935f585ea729"
+    },
+    "PUBLIC-SOURCE-MANIFEST.json": {
+      "bytes": 157554,
+      "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+    }
+  },
+  "git_commit": "5614f26e41d05cc1efdde6f05787a9a61dee1da7",
+  "java_source_count": 568,
+  "schema": "hepta.public632.predecessor-inventory-identities.v1",
+  "source_count": 857
+}

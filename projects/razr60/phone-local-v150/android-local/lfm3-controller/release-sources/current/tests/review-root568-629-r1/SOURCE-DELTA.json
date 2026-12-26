@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.mac629.nine-source-history-review.v1",
+  "parent_git": "18f7edcdbf048087d34fb42cb1f7be23afc8c257",
+  "candidate_version": null,
+  "source_files": 857,
+  "production_java_count": 568,
+  "modified": [
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java",
+      "before": {
+        "bytes": 12508,
+        "sha256": "cfca39488f15603fb3df79f42d416459dc0e5e5c1d677c59e33022665e79d6ab"
+      },
+      "after": {
+        "bytes": 12523,
+        "sha256": "9d40d38b34874a3f8fcb64fb7323a6b1518d4f6d7311de6ad12e8a0bb1d66c79"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java",
+      "before": {
+        "bytes": 10485,
+        "sha256": "e4d664a687bce641d53914ceb448e68850467cdbe151d29ef66309b169b7695f"
+      },
+      "after": {
+        "bytes": 10627,
+        "sha256": "a94d93ca06838a36a5ed97501c5559634b93ce0dee8ccfa9de11e08ec73f844e"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppNotes.java",
+      "before": {
+        "bytes": 22332,
+        "sha256": "ed64cff362755746f3b7dcba9001bd9502b7663a6747c22cdf30442092cecd84"
+      },
+      "after": {
+        "bytes": 22295,
+        "sha256": "787d7e5f644ca96845846c2b36498655c91d8271491d6351433b20c8e1eb08e2"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "before": {
+        "bytes": 255440,
+        "sha256": "c18f50bf3737f2a117804beef9fef385306bbf533e548f1eee5f36d355c3b018"
+      },
+      "after": {
+        "bytes": 255468,
+        "sha256": "e819e3ce759ab064b38cbe3f50dce7b46a426d642d9424d335361e74e1583a5d"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java",
+      "before": {
+        "bytes": 97575,
+        "sha256": "8e603b2ccd956e1eaa3736d1be25408e1716e0cb9d4376749372c44ac053c0d0"
+      },
+      "after": {
+        "bytes": 102090,
+        "sha256": "7d717e27bfcbffa4b341fc3ee47c2e1b6e6f738984656333446578e6554f7970"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppVerifiedNote.java",
+      "before": {
+        "bytes": 21899,
+        "sha256": "944fcdc5dd7909db76665c1cd9f4245acb0a1b7968a59be61f12116361a626de"
+      },
+      "after": {
+        "bytes": 22606,
+        "sha256": "2fa509feebabc5701b7fd4fc3882fb90ff09339b3232acc3de573d757fe96647"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java",
+      "before": {
+        "bytes": 21796,
+        "sha256": "c40cbb0627a88582c3ff4798cd48e1c0d2f214b263cf0a48c531bdfcbf759227"
+      },
+      "after": {
+        "bytes": 21708,
+        "sha256": "e040b914ecce8c092b23406df989e7b5a24cec7d1806acfbfccad0d77ea651e9"
+      }
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java",
+      "before": {
+        "bytes": 74045,
+        "sha256": "8e30f2a2f6e06220396b2a0cea1ac455186fb625fe25a1ada06c5ed0ae0ddec6"
+      },
+      "after": {
+        "bytes": 76951,
+        "sha256": "ff2ca111071f3cc50fdb589aa4061ddc65e2fd6c0ef10fbd18ec6c29eb9fe6a2"
+      }
+    }
+  ],
+  "added": [
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.java",
+      "after": {
+        "bytes": 25011,
+        "sha256": "d1ea784d04d0ed3c47c250415120bebd1a4788ef3d0f35f2ea6e53016865bb1a"
+      }
+    }
+  ],
+  "removed": [],
+  "unchanged": 848,
+  "manifest_changed": false,
+  "native_changed": false,
+  "full_java_build_passed": true,
+  "actual_classes": 2538,
+  "original_build_result": {
+    "bytes": 7947,
+    "sha256": "1745115b87073904caf3d205de449c684158a78a9eb6f2bb2d941cebc2e967e8"
+  },
+  "history_cases": 44,
+  "history_checks": 855,
+  "whole_configured_paired_consumer_pending": true,
+  "old_stampInputBinding_candidate_superseded": true,
+  "GeneralAppMotoNotesTool_restored_to_baseline": true,
+  "android_ui_business_pending": true,
+  "candidate_installed": false
+}

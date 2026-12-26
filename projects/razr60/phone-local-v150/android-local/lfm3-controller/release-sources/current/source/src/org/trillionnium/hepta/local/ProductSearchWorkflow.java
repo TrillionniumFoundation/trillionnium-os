@@ -142,6 +142,8 @@ final class ProductSearchWorkflow {
         void pause(long millis)throws Exception;
         void publishClaim(Step original,Frame source)throws Exception;
         Returned dispatch(Step original,Frame source)throws Exception;
+        /** Optional diagnostic publication; the original live workflow remains authority. */
+        default JSONObject publishResultsStage(Binding original,Step submitted,JSONObject stage)throws Exception{return null;}
         void publishTerminal(JSONObject result)throws Exception;
     }
     static final class Returned {
@@ -408,6 +410,7 @@ final class ProductSearchWorkflow {
     private Step acceptedNormalSearch;
     private String acceptedNormalSearchReceipt;
     private JSONObject resultsWait;
+    private final JSONArray resultsStagePublications=new JSONArray();
     ProductSearchWorkflow(Binding binding,Plan plan,long now){
         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
         plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
@@ -470,6 +473,7 @@ final class ProductSearchWorkflow {
             }
             requireCurrent();runtime.publishTerminal(result);return result;
         }catch(Exception failure){
+            publishResultsStage("FAILURE_BEFORE_CLEANUP",failure);
             JSONObject result;
             try{result=result(false,code(failure));}catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);result=new JSONObject();}
             try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
@@ -629,6 +633,7 @@ final class ProductSearchWorkflow {
                 .put("task_id_android",submittedStep.source.androidTaskId)
                 .put("pending_observation_ids",pendingIds).put("input_or_model_replayed",false)
                 .put("workflow_or_task_deadline_extended",false).put("grants_action_authority",false);
+        publishResultsStage("RESULTS_WAIT_ENTERED",null);
         JSONObject transition=new JSONObject().put("phase",Phase.RESULTS.name()).put("exact_query_required",false)
                 .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",ordinaryEnd)
                 .put("maximum_captures",MAX_TRANSITION_CAPTURES).put("capture_calls",0)
@@ -682,6 +687,39 @@ final class ProductSearchWorkflow {
         }finally{transition.put("finished_elapsed_ms",io.now());}
     }
 
+    /** Only facts already observed by this workflow. No query, hash, account,
+     * task, window, UID or device identity is copied to the diagnostic payload. */
+    private void publishResultsStage(String event,Exception failure){
+        if(io==null||acceptedNormalSearch==null||resultsWait==null)return;
+        JSONObject receipt=null;
+        try{
+            String phase="UNKNOWN";
+            if(reads.length()>0){
+                String observed=reads.getJSONObject(reads.length()-1).optString("phase");
+                for(Phase candidate:Phase.values())if(candidate.name().equals(observed))phase=observed;
+            }
+            JSONObject stage=new JSONObject().put("schema","hepta.product-results-stage.v1")
+                    .put("event",event).put("observed_elapsed_ms",io.now())
+                    .put("submitted_elapsed_ms",resultsWait.getLong("submitted_elapsed_ms"))
+                    .put("ordinary_deadline_elapsed_ms",resultsWait.getLong("ordinary_deadline_elapsed_ms"))
+                    .put("pending_deadline_elapsed_ms",resultsWait.getLong("pending_deadline_elapsed_ms"))
+                    .put("workflow_deadline_elapsed_ms",deadline).put("task_deadline_elapsed_ms",binding.workDeadline)
+                    .put("accepted_child_inputs",accepted).put("capture_calls",captures)
+                    .put("last_observed_phase",phase).put("normal_search_accepted",true)
+                    .put("failure_kind",failure==null?"NONE":
+                        "PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR".equals(code(failure))?
+                        "APP_REPORTED_DATA_ERROR":"OTHER_WORKFLOW_FAILURE")
+                    .put("diagnostic_only",true).put("network_observed",false)
+                    .put("grants_action_authority",false).put("grants_cleanup_authority",false);
+            receipt=io.publishResultsStage(binding,acceptedNormalSearch,stage);
+        }catch(Exception unavailable){
+            try{receipt=new JSONObject().put("event",event).put("status","UNAVAILABLE")
+                    .put("failure_class",unavailable.getClass().getName()).put("diagnostic_only",true)
+                    .put("network_observed",false).put("grants_action_authority",false);}
+            catch(Exception ignored){/* Preserve the original task result. */}
+        }
+        if(receipt!=null)resultsStagePublications.put(receipt);
+    }
     private Frame await(Phase phase,boolean exactQuery)throws Exception{
         final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
         // Keep the peer's independent twelve-read stage cap and total forty-five.
@@ -887,6 +925,7 @@ final class ProductSearchWorkflow {
                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
         if(resultsWait!=null)value.put("results_wait",resultsWait);
+        if(resultsStagePublications.length()>0)value.put("results_stage_publications",resultsStagePublications);
         if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
                 .put("preclaim_home_reobservations",homeReobservations);
         if(normalSearchChange!=null)value.put("preclaim_normal_search_discard",normalSearchChange.evidence())

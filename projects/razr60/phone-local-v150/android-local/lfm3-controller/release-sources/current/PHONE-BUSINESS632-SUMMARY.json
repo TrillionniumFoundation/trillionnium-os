@@ -1,0 +1,65 @@
+{
+  "all_apps_passed": false,
+  "apps": {
+    "Ctrip": {
+      "cleanup_known": true,
+      "date_selected_and_read_back": false,
+      "error": "GENERAL_CALENDAR_READING_DATE_AUXILIARY_OVERLAP_UNSUPPORTED",
+      "fix_in633": "Date-only V2 lower auxiliary OCR overlap; paired consumer must be installed with it.",
+      "flight_search_completed": false,
+      "goal_verified": false,
+      "live633_retest_recorded": false
+    },
+    "JD": {
+      "cleanup_known": true,
+      "fix_in633": "Shared readonly login-field guard at offer and fresh dispatch.",
+      "goal_verified": false,
+      "later_confirmation_expired": true,
+      "live633_retest_recorded": false,
+      "wrong_phone_field_type_was_accepted": true
+    },
+    "Notally": {
+      "accepted_tool_children": 5,
+      "continuous_human_interaction_or_frame_timing_test_claimed": false,
+      "exact_title_and_body_readback": true,
+      "fresh_reopened_observation_count": 2,
+      "goal_verified": true,
+      "inner_cleanup_known": true,
+      "main_and_cover_inputs": 0,
+      "outer_release_verified": true,
+      "physical_screen_projection_equal": true,
+      "physical_screens_were_off": true
+    },
+    "Xiaomi": {
+      "application_data_error_not_relabelled_as_empty_results": true,
+      "cleanup_known": true,
+      "error": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR",
+      "goal_verified": false,
+      "live633_retest_recorded": false
+    }
+  },
+  "phone_serial_boot_account_and_task_identifiers_distributed": false,
+  "private_raw_carriers_distributed": false,
+  "schema": "hepta.public632.business-checkpoint.v1",
+  "scope": "Observed632 tasks; not acceptance of633 or allApps",
+  "source633_business_acceptance": false,
+  "source_audits": {
+    "ctrip": {
+      "bytes": 13877,
+      "sha256": "e3dd21a1e7d51f7726a061cea4358924f9e6aba046bc19ecea16470be50e8622"
+    },
+    "jd": {
+      "bytes": 5947,
+      "sha256": "98c09de05768893a52d06a1c6339e14d8b5eaf558668a94cd686827a577b6ee1"
+    },
+    "notally": {
+      "bytes": 23580,
+      "sha256": "24921e261d5a1e161fd9063fa3c486d57ec5d8788042d4b5a7003621aa11d94a"
+    },
+    "xiaomi_checkpoint": {
+      "bytes": 71821,
+      "sha256": "da13c57889f37faf01c18d6730c7e4063a0b1dae7de02d40f35aaea2e241ef2a"
+    }
+  },
+  "version_code": 632
+}

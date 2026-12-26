@@ -1,0 +1,632 @@
+{
+  "build_result": {
+    "bytes": 5776,
+    "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+  },
+  "java_cases": 172,
+  "model_executions": 0,
+  "original_aggregate": {
+    "bytes": 9964,
+    "sha256": "8970da63c8d7d6a772b3546d6e84998c750a802ae3a3bb4484557cc40fa72cdd"
+  },
+  "paired_consumer_cases": 36,
+  "passed": true,
+  "phone_acceptance_recorded": false,
+  "phone_operations": 0,
+  "prior_qualification_relabelled": false,
+  "private_raw_carriers_distributed": false,
+  "production_jar": {
+    "bytes": 7577091,
+    "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+  },
+  "production_overlay": false,
+  "production_stubs": false,
+  "public_reexecution_by_git_integration": false,
+  "schema": "hepta.public633.complete-jar-qualification-summary.v1",
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da"
+  },
+  "suites": {
+    "business_contracts": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 41,
+      "cases": {
+        "bytes": 9017,
+        "sha256": "bbebbc53d592a23859188a5ac4d18138868e4b060856d75da63e1d82c24611a9"
+      },
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1861,
+            "sha256": "34e52087915660127bf17875afd1edcf5cee81e32a52bb32106085ffc43d67ed"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.8508759479991568,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1397,
+            "sha256": "3c53b5c2e1a426456564fcd1cb308d65dede156f57d6d341df7e524e08e168b9"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 0.28427499100143905,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 7569,
+            "sha256": "7035548fd10b128f25298cc2359820c08adcc6c1523a601102706e27f1647da7"
+          }
+        }
+      ],
+      "original_result": {
+        "bytes": 5680,
+        "sha256": "9fdbe69c311c358096335e9bf9b679f8b7c822fe217ef05674b8fb3b21319d93"
+      },
+      "original_schema": "hepta.final633.business-full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_classes_verified_from_complete_jar": [
+        "org.trillionnium.hepta.background.GeneralAppContract",
+        "org.trillionnium.hepta.background.ProfileIdentity",
+        "org.trillionnium.hepta.local.GeneralAppNotes",
+        "org.trillionnium.hepta.local.GeneralAppObservation",
+        "org.trillionnium.hepta.local.GeneralAppProductResult",
+        "org.trillionnium.hepta.local.GeneralAppProductSearchTool",
+        "org.trillionnium.hepta.local.GeneralAppSearchProposal",
+        "org.trillionnium.hepta.local.GeneralAppStartPresentation",
+        "org.trillionnium.hepta.local.GeneralAppStartPresentation$Idle",
+        "org.trillionnium.hepta.local.GeneralAppStartPresentation$Issue",
+        "org.trillionnium.hepta.local.GeneralAppStartPresentation$Target",
+        "org.trillionnium.hepta.local.GeneralAppTextContract",
+        "org.trillionnium.hepta.local.MainActivity",
+        "org.trillionnium.hepta.local.MotoNotesWriteWorkflow",
+        "org.trillionnium.hepta.local.NativeAppGoal",
+        "org.trillionnium.hepta.local.ObservedTargetLabels",
+        "org.trillionnium.hepta.local.ProductHomeControlContinuity",
+        "org.trillionnium.hepta.local.ProductRequest",
+        "org.trillionnium.hepta.local.ProductSearchWorkflow",
+        "org.trillionnium.hepta.local.ProductSearchWorkflow$Binding",
+        "org.trillionnium.hepta.local.ProductSearchWorkflow$Frame"
+      ],
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false,
+      "suite_case_counts": {
+        "moto_v3_literal_contract": 9,
+        "product_results_stage": 12,
+        "settings_blocked": 20
+      }
+    },
+    "calendar_geometry": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 23,
+      "cases": {
+        "bytes": 5399,
+        "sha256": "a016bab989056e4ec7bd72fb6e082e6041b8ebc73f0c3bb25598da07985724ba"
+      },
+      "check_accounting": {
+        "case_checks": 64,
+        "provenance_checks": 357,
+        "total": 421
+      },
+      "checks": 421,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1517,
+            "sha256": "ef0f33caab0df4feb41124a1f045407a018118adec3a766e4562f835b35ec95c"
+          },
+          "exit_code": 0,
+          "name": "compile-tests",
+          "seconds": 0.7183430139994016,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1570,
+            "sha256": "58d0f6864e37e75e7509c6f8be9ff946ac836204c876de3fffe736a73014183f"
+          },
+          "exit_code": 0,
+          "name": "integrated",
+          "seconds": 0.2945150109990209,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 4300,
+            "sha256": "6aa51aeb087461ebe2ea66657db429b0c5c40aaa36cfbb18799d211839e4322b"
+          }
+        }
+      ],
+      "mode": "full_successor_jar",
+      "original_result": {
+        "bytes": 3817,
+        "sha256": "0051730904bd94e0f529aaf09316cf7352043b11ca4ad6caf80acdd167f89b7e"
+      },
+      "original_schema": "hepta.calendar633.geometry-regression.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_classes_verified_from_complete_jar": [
+        "org.trillionnium.hepta.background.GeneralAppContract",
+        "org.trillionnium.hepta.local.CtripFlightFields",
+        "org.trillionnium.hepta.local.GeneralAppCalendarDateTool",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Box",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$OccludedTargetRow",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$PriceUpdateToastPresent",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Reading",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Rect"
+      ],
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    },
+    "calendar_pair": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "candidate_consumer": {
+        "bytes": 288171,
+        "sha256": "46b5cdab480714a815963de388808430e4edf4f8a241d27c895340b648a71a49"
+      },
+      "case_count": 36,
+      "cases": {
+        "bytes": 8280,
+        "sha256": "df0e94457b37b6cab3781ded760391ea362742256fe0375618a7334e6ba42a2b"
+      },
+      "changed_consumer_functions": [
+        "verify_date_only_geometry_v2"
+      ],
+      "check_accounting": {
+        "consumer_checks": 75,
+        "producer_checks": 193,
+        "total": 268
+      },
+      "checks": 75,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1551,
+            "sha256": "cc33b365d4bcb55c38994cd5565ae867313187e6f3b596c6040111729473443a"
+          },
+          "exit_code": 0,
+          "name": "compile-tests",
+          "seconds": 0.48797980199924496,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1512,
+            "sha256": "69a2ac2d81984c1658de6b708631a57ee1dcc313bcc7b244d0108b14175ea703"
+          },
+          "exit_code": 0,
+          "name": "producer",
+          "seconds": 0.2028563909989316,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 42,
+            "sha256": "7e03ab56ba6132a2884f17af30afbb92f930f7ae1bed53e6791f6a7d059d6d9f"
+          }
+        }
+      ],
+      "original_consumer": {
+        "bytes": 286414,
+        "sha256": "478689f62eaa6ef59fa66e4e5b3aac608fe36d7ec8a0deb7184f0dc46356748d"
+      },
+      "original_result": {
+        "bytes": 4116,
+        "sha256": "f6754359214ce3c6837288e7089fd7fdb2bf3661d6b380012749362641041077"
+      },
+      "original_schema": "hepta.calendar633.paired-consumer-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "producer_checks": 193,
+      "producer_result": {
+        "bytes": 430681,
+        "sha256": "f4580f638823f383b087bd79b09b79fb34ed8473366411a000564bcf0f996575"
+      },
+      "production_classes_verified_from_complete_jar": [
+        "org.trillionnium.hepta.background.GeneralAppContract",
+        "org.trillionnium.hepta.local.CtripFlightFields",
+        "org.trillionnium.hepta.local.GeneralAppCalendarDateTool",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Box",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$OccludedTargetRow",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$PriceUpdateToastPresent",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Reading",
+        "org.trillionnium.hepta.local.GeneralAppCalendarGeometry$Rect"
+      ],
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    },
+    "main_vd_recents": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 18,
+      "cases": {
+        "bytes": 3460,
+        "sha256": "71ab9d6272edd9df662232fba27985085cdd5bcd0f771b8583b094205342e640"
+      },
+      "checks": 88,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1488,
+            "sha256": "cfb9acccde6cc2cb51b67e5673d84fd0bad29fc4599d89c6948c091202993588"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1734,
+            "sha256": "7cadfe5606137a5ed63eb421d89021b8899ec2486a9ae25ce3a039c67e4dc95c"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 2656,
+            "sha256": "0726d0f3937b8fd77761d5d14fa6f1e34f9a5631af4121a88f03522caa1a947a"
+          }
+        }
+      ],
+      "mode": "candidate",
+      "original_inputs": {
+        "after_recents": {
+          "bytes": 8357,
+          "sha256": "82ec0a632b4614b90f2e32941edc934a0127604ebf0f90406ffb5510bb3a3c38"
+        },
+        "before_recents": {
+          "bytes": 10717,
+          "sha256": "a50bc7f4ac8372a75805bc52ab350ec16b5a088d45ca2e39a2b7b8cac9f0014f"
+        }
+      },
+      "original_result": {
+        "bytes": 1846,
+        "sha256": "f86f55d0f9ed912edeb82f258149f9db84746962ebb1ad78225a32e84c081aa6"
+      },
+      "original_schema": "hepta633.main-vd-recents.actual-full-jar-test.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false,
+      "public_synthetic_suite_is_separate": true,
+      "raw_original_phone_carriers_distributed": false
+    },
+    "moto_history": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 46,
+      "cases": {
+        "bytes": 5238,
+        "sha256": "76f8ebc434f746148569f68d75b64b764bdbc22e92d449daa9ec152615d05df7"
+      },
+      "check_accounting": {
+        "case_checks": 884,
+        "code_source_checks": 8,
+        "schema_checks": 1,
+        "total": 893
+      },
+      "checks": 893,
+      "commands": [
+        {
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.7593767449998268,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 1.283226077001018,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 3623,
+            "sha256": "a596535a4fdbfe51dadab4c1c4fab0e75d50358b6dad21a5bc85b59b1f3a6fe6"
+          }
+        }
+      ],
+      "harness": {
+        "bytes": 31182,
+        "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+      },
+      "original_result": {
+        "bytes": 1514,
+        "sha256": "3aa39d07114658c447b3acd7b24552d4887eb129d2dbebdc1252ba28dda6fe44"
+      },
+      "original_schema": "hepta.moto-history.full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    },
+    "moto_receipt_compat": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 16,
+      "cases": {
+        "bytes": 2816,
+        "sha256": "087be135c760e260d0e69833209762f096064ece8203d3afc5787267ee664866"
+      },
+      "check_accounting": {
+        "case_checks": 213,
+        "code_source_checks": 4,
+        "schema_checks": 1,
+        "total": 218
+      },
+      "checks": 218,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1627,
+            "sha256": "69a57fd2cb79f8bffd5ff8707268d734930648bcc4641b56c641ed6dd43975e7"
+          },
+          "exit_code": 0,
+          "name": "javac",
+          "seconds": 0.9960228760010068,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1403,
+            "sha256": "8c6ed8a414035d0e175f710b0200ee1371bbda6a6806eadf19cd91253168dd2d"
+          },
+          "exit_code": 0,
+          "name": "java",
+          "seconds": 0.3604091180004616,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 2182,
+            "sha256": "5818144e60656c7a4795cc61591b586874c6f4d89a63ba713df1f1b6c6cb39d9"
+          }
+        }
+      ],
+      "harnesses": {
+        "MotoNoteHistoryHost.java": {
+          "bytes": 31182,
+          "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+        },
+        "MotoReceiptCompatibilityHost.java": {
+          "bytes": 7427,
+          "sha256": "bb22c39364354db2d94f22ff34093bfe82c73a997c7fe2530d00442e4bc0efaa"
+        }
+      },
+      "original_result": {
+        "bytes": 3192,
+        "sha256": "c47d3bb026dd50fffaf27a64c7045eae2389198af3d12328a6a4183971ed16e2"
+      },
+      "original_schema": "hepta633.moto-receipt-compat.full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_classes_verified_from_complete_jar": [
+        "org.trillionnium.hepta.local.GeneralAppMotoNoteHistory",
+        "org.trillionnium.hepta.local.GeneralAppNotes",
+        "org.trillionnium.hepta.local.GeneralAppVerifiedNote",
+        "org.trillionnium.hepta.local.MotoNotesWriteWorkflow"
+      ],
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false
+    },
+    "readonly_auth_guard": {
+      "build_result": {
+        "bytes": 5776,
+        "sha256": "a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47"
+      },
+      "case_count": 28,
+      "cases": {
+        "bytes": 5827,
+        "sha256": "a0f183bef61454c5a6dc8fba7aae137567394de6bd8b5c50496305bb8524ff04"
+      },
+      "check_accounting": {
+        "case_checks": 73,
+        "provenance_checks": 12,
+        "total": 85
+      },
+      "checks": 85,
+      "commands": [
+        {
+          "argv": {
+            "bytes": 1543,
+            "sha256": "8d0aa621a9e0d9ddefe1c45f05693aaaf528b9dd13f541da8cfacc7ba5752f9b"
+          },
+          "exit_code": 0,
+          "name": "compile-baseline-test",
+          "seconds": 0.5661675229985121,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1504,
+            "sha256": "911c5d1578da43c565540855a0933a5c49f83ac4ef985b59b105b973c52c566a"
+          },
+          "exit_code": 0,
+          "name": "baseline",
+          "seconds": 0.10977621500023815,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1627,
+            "sha256": "3cd2612cccf3a5705a2b0140bfd7dd85952c85b2190612648f7389917833d355"
+          },
+          "exit_code": 0,
+          "name": "compile-candidate-test",
+          "seconds": 0.6318555299985746,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": {
+            "bytes": 1593,
+            "sha256": "b6269ad1a4e0df58202d09f44d89e4fca9ee92b1ffaba37a323faefa1f48ec6a"
+          },
+          "exit_code": 0,
+          "name": "candidate",
+          "seconds": 0.3184063810003863,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "mode": "full_successor_jar",
+      "original_result": {
+        "bytes": 4945,
+        "sha256": "1a62791409ba0bd4c1996146b4e94d0bbde98c0efdaa4fd5a7af1f83b9408038"
+      },
+      "original_schema": "hepta.read-only-login-guard.full-jar-qualification.v1",
+      "passed": true,
+      "private_input_paths_distributed": false,
+      "production_classes_verified_from_complete_jar": [
+        "org.trillionnium.hepta.background.GeneralAppContract",
+        "org.trillionnium.hepta.background.GeneralAppTarget",
+        "org.trillionnium.hepta.local.GeneralAppActionPolicy",
+        "org.trillionnium.hepta.local.GeneralAppActionPolicy$ReadOnlyLogin",
+        "org.trillionnium.hepta.local.GeneralAppObservation",
+        "org.trillionnium.hepta.local.GeneralAppReadTaskResult",
+        "org.trillionnium.hepta.local.GeneralAppWindowSet",
+        "org.trillionnium.hepta.local.ProductRequest"
+      ],
+      "production_jar": {
+        "bytes": 7577091,
+        "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+      },
+      "production_overlay": false,
+      "production_stubs": false,
+      "separate_original632_baseline": {
+        "android_dispatch_executed": false,
+        "case_count": 3,
+        "checks": 14,
+        "included_in_633_case_total": false,
+        "original_result": {
+          "bytes": 732,
+          "sha256": "62777d81e492c5fa6c85cafd8dcc351a60a92d64248c6c291a99303660ac9d89"
+        }
+      }
+    }
+  },
+  "unique_original_host_cases": 208,
+  "version_code": 633
+}

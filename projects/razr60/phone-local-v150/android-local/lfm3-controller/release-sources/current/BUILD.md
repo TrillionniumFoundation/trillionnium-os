@@ -1,38 +1,38 @@
-# Rebuilding public source 629
+# Rebuilding the exact public 633-r2 source
 
-The public projection includes 856 text files and all 567 production Java sources. The completed independent eight-command build reproduces the entire qualified production JAR:
+The 857 source files and 568 compiled Java files match the actual complete build input. Manifest SHA-256 is `809ce2bc64d841101320912bb634a180e4b7feb3e6dffaf8b5da2ce6b987c7da`; the Android version is633 /`0.633.0-local-bg-litert`. Public identity bytes are exact.
 
-```text
-bytes: 7555907
-sha256: a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab
-classes: 2537
-```
+[EXPECTED-BUILD-OUTPUTS633.json](EXPECTED-BUILD-OUTPUTS633.json) is the original output record pinned by [PUBLIC-BUILD-RESULT633.json](PUBLIC-BUILD-RESULT633.json). `EXPECTED-APPLICATION-CLASSES.json` has 2,539 entries,454,537 bytes, SHA `c1cc1f196bc71e84cd103b2203ef7b4051d13b038b886522896b276ed93fee2b`. Its bytes were recovered from the retained632 map, actual 36 class changes and the actual new class read from the pinned whole633 JAR; the resulting complete map matches the actual output hash.
 
-[PUBLIC-BUILD-RESULT629.json](PUBLIC-BUILD-RESULT629.json) records the execution; [PUBLIC-BUILD-COMPARISON629.json](PUBLIC-BUILD-COMPARISON629.json) records the complete payload comparison. The private source has 1,995 files. Four Moto-related Java files and the Manifest change from complete 626; no source/class is added or removed. The 627 LF-acceptance policy is excluded. [Source projection](SOURCE-PROJECTION629.json)
+## Offline inputs and build
 
-## Exact offline inputs
+Use the frozen Java/Javac17, D8, AAPT2, zipalign and C++ runtime from [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). Keep the eight compiler JARs in their exact hash/order: JSON, Android API, Kotlin, annotations, ONNX Runtime, window-info compile interface, OCR bridge carrier and OpenCV bridge carrier. The last two are authorized existing carriers, with no invented replacement classes. Set local pinned paths using `build-config.example.json`.
 
-Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and 96 runtime members in `EXTERNAL-INPUTS.json`. Every size/SHA must match. The Java installation includes its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
+All 74 native members remain unchanged:70 libraries and 4 LiteRT asset libraries. This build neither rebuilds native engines nor runs a model. Original 629 build lineage and direct632 source comparison remain distinct.
+
+From this `current` directory:
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-output
+python3 -I -B build/prepare_successor.py --root .
+python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-build633
 ```
 
-Use a fresh output outside this source tree. The existing pipeline validates inputs, runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then rechecks inputs. All 8 commands passed. The published verifier's later explicit bare-627 compatibility branch is retained;629 uses its unchanged general version-name rule.
+The output must be new and outside the source tree. `build_public.py` invokes `rebuild633.py`, which runs the actual `build_successor.py` and then `verify_build633.py`. Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks all record argv/stdout/stderr and exit status. Source and external-input pins are checked before and after execution.
 
-## Native and APK boundaries
+The final comparison checks the whole JAR and all 2,539 classes, DEX, resources, public identity, all 101 unsigned APK payload members and 74 native members. Success writes both `RESULT.json` and `PUBLIC-REBUILD-COMPARISON633.json`; a builder result alone is not a reproduction report. No independent Android rebuild from this Git location has run. Historical entry points require their matching historical checkout/metadata.
 
-All 74 native members remain byte-identical to source 626 and actual 627:70 library entries and 4 LiteRT asset libraries. Text runner SHA is `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; VLM runner SHA is `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. This Java/APK build performs no native recompilation or model execution.
+## Public complete-JAR test entries
 
-[NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json) retains history 40 source/recipe. Consuming pinned binaries does not claim a new native rebuild or turn the failed historical CPU/HTP gate into a pass.
+```sh
+python3 -I -B tests/moto-note-history/RUN_FULL_JAR.py --config /absolute/path/build-config.json --build-result /absolute/path/fresh-build633/RESULT.json --out /absolute/path/fresh-moto633
+python3 -I -B tests/business-contracts633/RUN_FULL_JAR.py --candidate-root . --config /absolute/path/build-config.json --build-result /absolute/path/fresh-build633/RESULT.json --out /absolute/path/fresh-business633
+python3 -I -B tests/moto-receipt-compat633/RUN_FULL_JAR.py --candidate-root . --config /absolute/path/build-config.json --build-result /absolute/path/fresh-build633/RESULT.json --out /absolute/path/fresh-moto-compat633
+python3 -I -B tests/main-vd-recents633/RUN_FULL_JAR.py --config /absolute/path/build-config.json --build-result /absolute/path/fresh-build633/RESULT.json --out /absolute/path/fresh-mainvd-synthetic633
+```
 
-The public unsigned APK is 80,261, 315 bytes, SHA `f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14`:99 common payload members are identical, public identity and synthetic corpus deliberately differ, and 3 private qualification assets are excluded. JAR, DEX, Manifest, resources and native contents are compared separately. This APK is unsigned and uninstalled.
+These compile only test classes and load production classes from the complete JAR. The first three preserve Java assertions corresponding to the original 46,41 and 16 cases. Public-only origin descriptions and version-bound entry metadata are separate from original execution hashes. The last entry uses authored synthetic recents, not the original private-carrier18.
 
-## Signature and installation
+[Calendar sources](tests/calendar-overlap633/README.md) and [readonly-login sources](tests/readonly-login633/README.md) describe exact private fixture requirements. Raw AX/OCR, owner and operation records are omitted. The public tree cannot repeat all 208 cases without authorized exact originals. Privacy-derived calendar harnesses have not been executed or substituted for original qualified sources.
 
-[Signing facts](SIGNING629-FACTS.json) record one successful production chain. Source and recorded build-time installed predecessor remain 626. A later original upgrade installed 627, and the successful 629 installation used that actual predecessor. The two earlier 629 attempts against 626 stopped before installation.
-
-The original normal 627→629 installation completed successfully, followed by actual C629/U629 publication. Full current identity, idle state, original data, seven runtime contracts and 74 native members passed the existing gates. The 40,035 files / 4,544 directories matched across before, preinstall and after snapshots. The original 140-byte Qwen NPU configuration and both optional Sico files were preserved. This event does not assert continuous device idleness or later model choices. [Installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
-
-Full-JAR fixtures, public rebuild, signing, installation and business are distinct gates. See [VALIDATION.md](VALIDATION.md),[PHONE-RESULTS.md](PHONE-RESULTS.md) and preserved [BUILD627.md](BUILD627.md)/[BUILD626.md](BUILD626.md).
+No public runner signs, installs, calls a phone, changes a model or grants business authority. The calendar Java change requires the separately bound paired-controller consumer; the included patch is review material, not a deployment script.

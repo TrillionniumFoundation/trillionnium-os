@@ -1,0 +1,197 @@
+{
+  "application_class_count": 2539,
+  "application_dex_built": true,
+  "build_inputs": {
+    "bytes": 24429,
+    "sha256": "651226d2756d0d4d2833f39e3a3e06352f63915f32f221456696d93c170e7b35"
+  },
+  "business_qualified": false,
+  "class_delta_counts": {
+    "added": 2,
+    "changed": 69,
+    "removed": 0,
+    "same": 2468
+  },
+  "compiled_app": {
+    "bytes": 7577091,
+    "sha256": "f19e9b5f1cf9be2af927b17eb428dec970d27b93f4dc667bf678b5c1b0f1898d"
+  },
+  "dependency_dex_equal": true,
+  "inherited_runtime_members_equal": true,
+  "installed": false,
+  "model_executions": 0,
+  "native_asset_member_count": 4,
+  "native_lib_member_count": 70,
+  "native_member_count": 74,
+  "output_pins": {
+    "bytes": 17169,
+    "sha256": "72d75b8ec687e210e96221168087126cb637fb022279c1cc2e92a0ab380a88a4"
+  },
+  "owner_apk_reproduced": false,
+  "passed": true,
+  "phone_operations": 0,
+  "prior_qualification_reused_as_new": false,
+  "private_qualification_assets_included": false,
+  "production_classes_built": true,
+  "public_identity_sha256": "f0a0d2a5d2f595c4704f7703cc605c4621801c2dd6dce09993cadf7b17a234e1",
+  "schema": "hepta.successor-initial-build.v1",
+  "signed": false,
+  "source_parent_version": 629,
+  "source_scope": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 568,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 857,
+    "source_verified": true,
+    "version_code": 633
+  },
+  "steps": [
+    {
+      "argv": {
+        "bytes": 78408,
+        "sha256": "2e9ecf92a696c1eaeb5f64d7c2de4a6f041a1dae03a12c2d05913b1cad236b9b"
+      },
+      "exit_code": 0,
+      "name": "javac",
+      "seconds": 8.224658803999773,
+      "stderr": {
+        "bytes": 336,
+        "sha256": "d19d40903f0a22b8759338327655202727d6309f450923f56dbdc162f4cf0e65"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 1390,
+        "sha256": "267a586807e1e717ce7e3b38b4d4a52902b3cf7b5d0926f8765cb878b75a85d6"
+      },
+      "exit_code": 0,
+      "name": "d8",
+      "seconds": 12.945401169999968,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 271,
+        "sha256": "c37e6fb8df1cdc5b5ba44ac73ce51a27c847b3c343aba3474efdcf81f18d0e1b"
+      },
+      "exit_code": 0,
+      "name": "aapt-compile",
+      "seconds": 0.017593280999790295,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 496,
+        "sha256": "c1bb396c38ab8d035439845143ee2ff67341a13c4791e44c8cf3bb31e519c93c"
+      },
+      "exit_code": 0,
+      "name": "aapt-link",
+      "seconds": 0.10378585900070902,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 301,
+        "sha256": "17b74dec9354c686200b37d6c70c5883145923849591096b958d6f1daecf76fb"
+      },
+      "exit_code": 0,
+      "name": "zipalign",
+      "seconds": 0.03091059899998072,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 233,
+        "sha256": "b692ad8b203dd10bd7ae8314bb41bc91c00f7b11e6112f00d5c801351646b7bd"
+      },
+      "exit_code": 0,
+      "name": "alignment",
+      "seconds": 0.0014311790000647306,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 230,
+        "sha256": "489b60f25581009819476f9c521d053ed45426084892a53b6253ea54dd4499b8"
+      },
+      "exit_code": 0,
+      "name": "badging",
+      "seconds": 0.0027316439991409425,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1858,
+        "sha256": "7c2eccdf4e6e64e451da6a8fc254ce97abc7761b0ab1a8c617c15fd28d6ef377"
+      }
+    },
+    {
+      "argv": {
+        "bytes": 234,
+        "sha256": "53f8e4630ca0b0297b1c0c2cb4bd7610e0dc838be1f3e197471711d23d1707a7"
+      },
+      "exit_code": 0,
+      "name": "permissions",
+      "seconds": 0.0018986200011568144,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 256,
+        "sha256": "4b709877c113415cb562d7ff2aca381c18bd9799160e392793034be1da3db3d0"
+      }
+    }
+  ],
+  "unsigned_apk": {
+    "bytes": 80273618,
+    "sha256": "2e3429f0fe45c8f2a9b518702c98c0a1bb61119d0242f87e7f65ec6b6c3b16b8"
+  },
+  "unsigned_apk_name": "hepta-local-0.633.0-local-bg-litert-candidate-unsigned.apk",
+  "version_code": 633,
+  "version_name": "0.633.0-local-bg-litert"
+}
