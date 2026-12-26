@@ -17,7 +17,8 @@ import org.trillionnium.hepta.background.ProfileNotesTarget;
  * effect and must be followed by the unchanged exact readback contract.
  * No input API here; draft acceptance alone never proves a saved note. */
 final class MotoNotesWriteWorkflow {
-    static final String SCHEMA="hepta.general-moto-notes-workflow.v2-literal-body";
+    static final String SCHEMA="hepta.general-moto-notes-workflow.v3-strict-body";
+    static final String BODY_READBACK_POLICY="exact OWNER title and body including CR/LF; no normalization";
     static final long MAX_WORKFLOW_MS=45000,MAX_FRAME_AGE_MS=5000,READINESS_MS=4000;
     static final int MAX_READINESS_READS=3;
     static final String CREATE="notes.create";
@@ -180,10 +181,8 @@ final class MotoNotesWriteWorkflow {
         step.finished=true;active=null;steps.put(new JSONObject().put("child",step.evidence()).put("return",receipt));
     }
     private boolean exact(Frame f){return plan.title.equals(f.title)&&bodyMatches(plan.content,f.body);}
-    /** Preserve all OWNER characters. Only the renderer's single final LF may
-     * be additional; never trim or normalize the supplied payload itself. */
-    static boolean bodyMatches(String expected,String actual){return expected!=null&&actual!=null
-            &&(expected.equals(actual)||(expected+"\n").equals(actual));}
+    /** Preserve every OWNER character, including terminal CR and LF. */
+    static boolean bodyMatches(String expected,String actual){return expected!=null&&expected.equals(actual);}
     /** This recognizes only the observed mutation and grants no success. It
      * preserves every OWNER character, including its original terminal LF. */
     static boolean originalBodyWithExtraLf(String expected,String actual){
@@ -272,7 +271,7 @@ final class MotoNotesWriteWorkflow {
             .put("fixed_intent_outcome","draft_opened").put("saved_note_proven_by_intent",false)
             .put("body_replacement_source_sha256",replacementSourceBodySha==null?JSONObject.NULL:replacementSourceBodySha)
             .put("body_replacement_extra_lf",bodyReplacementIssued?OBSERVED_EXTRA_LF:0)
-            .put("raw_body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
+            .put("raw_body_normalization",BODY_READBACK_POLICY)
             .put("raw_readback_body_sha256",finalBody==null?JSONObject.NULL:hash(finalBody))
             .put("expected_body_sha256",hash(plan.content)).put("steps",steps).put("reads",reads)
             .put("error",failure==null?JSONObject.NULL:failure).put("physical_input_count",0)

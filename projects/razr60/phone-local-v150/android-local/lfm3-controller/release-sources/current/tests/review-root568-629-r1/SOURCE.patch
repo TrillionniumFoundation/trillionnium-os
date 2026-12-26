@@ -1,0 +1,634 @@
+--- /dev/null
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.java
+@@ -0,0 +1,312 @@
++package org.trillionnium.hepta.local;
++
++import java.nio.charset.StandardCharsets;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.Map;
++import java.util.Set;
++import org.json.JSONArray;
++import org.json.JSONObject;
++import org.trillionnium.hepta.background.ProfileNotesTarget;
++import org.trillionnium.hepta.background.ProfileTarget;
++
++/** Historical display only. Original proof never creates current input/cleanup authority. */
++final class GeneralAppMotoNoteHistory {
++    static final String WORKFLOW="hepta.general-moto-notes-workflow.v3-strict-body";
++    static final String GOAL="hepta.general-moto-notes-saved-reopened-ax.v3-strict-body";
++    static final String BODY_POLICY="exact OWNER title and body including CR/LF; no normalization";
++    private GeneralAppMotoNoteHistory(){}
++    static GeneralAppVerifiedNote read(String task,int uid,GeneralAppVerifiedNote.Source source,
++            byte[] ownerBytes,byte[] terminalBytes)throws Exception {
++        JSONObject owner=json(ownerBytes),terminal=json(terminalBytes);
++        schema(owner,"hepta.general-app-task.v1");schema(terminal,"hepta.general-app-task-terminal.v1");
++        eq(task,owner,"task_id");eq(task,terminal,"task_id");
++        String instruction=text(owner,"owner"),ownerSha=hash(instruction),generation=text(owner,"generation");
++        need(id(task)&&uuid(generation)&&uid>=10000&&uid<90000,"SUBJECT");
++        eq(ownerSha,owner,"owner_sha256");eq(ownerSha,terminal,"owner_sha256");eq(generation,terminal,"generation");
++        eq(digest(owner,"intent_sha256"),terminal,"intent_sha256");
++        ProfileTarget target=ProfileTarget.fromWire(text(owner,"target_wire"));ProfileNotesTarget.requireTarget(target);
++        eq(target.sha256,terminal,"target_sha256");
++        for(String key:new String[]{"goal_verified","tool_workflow_complete","cleanup_known",
++                "cancellation_worker_drained","visual_capture_drained"})yes(terminal,key);
++        for(String key:new String[]{"model_reported_complete","external_model_used","cancellation_worker_failed"})no(terminal,key);
++        nil(terminal,"error");number(terminal,"physical_input_count",0);number(terminal,"model_rounds",1);
++        for(String key:new String[]{"notally_tool_workflow","calculator_tool_workflow",
++                "product_search_tool_workflow","product_detail_tool_workflow","calendar_date_tool"})nil(terminal,key);
++        eq(ModelProfile.QWEN35_4B.id,owner,"model_profile");eq(text(owner,"model_profile"),terminal,"model_profile");
++        JSONObject cleanup=terminal.getJSONObject("model_cleanup");
++        yes(cleanup,"cleanup_known");yes(cleanup,"process_exit_observed");yes(cleanup,"receipt_valid");
++        eq(task,cleanup,"task_id");GeneralAppNoteModelCleanup.verify(task,uid,owner,terminal,source);
++
++        JSONObject embedded=terminal.getJSONObject("moto_notes_tool_workflow");
++        String workflow=text(embedded,"workflow_id");need(id(workflow),"WORKFLOW_ID");
++        byte[] workBytes=source.read("moto-notes-workflow-"+workflow+".json",524288);
++        byte[] planBytes=source.read("moto-notes-plan-"+workflow+".json",32768);
++        JSONObject work=json(workBytes),proposal=json(planBytes);need(same(work,embedded),"ORIGINAL_WORKFLOW");
++        schema(work,WORKFLOW);schema(proposal,"hepta.general-moto-notes-model-binding.v1");
++        eq(workflow,work,"workflow_id");eq(workflow,proposal,"workflow_id");
++        yes(work,"goal_verified");nil(work,"error");number(work,"model_decisions",1);number(work,"physical_input_count",0);
++        for(String key:new String[]{"model_reported_complete","automatic_retry","terminal_record_grants_authority",
++                "saved_note_proven_by_intent","database_byte_equality_claimed","model_done_synthesized"})no(work,key);
++        eq("tool_workflow",work,"actor_kind");eq("draft_opened",work,"fixed_intent_outcome");
++        eq(BODY_POLICY,work,"raw_body_normalization");
++        JSONObject binding=work.getJSONObject("binding");
++        need(same(binding,proposal.getJSONObject("binding")),"PLAN_BINDING");
++        eq(task,binding,"task_id");eq(ownerSha,binding,"owner_sha256");eq(generation,binding,"generation");
++        eq(target.sha256,binding,"target_sha256");eq(target.apkHashes.get("base"),binding,"target_apk_sha256");
++        eq(ProfileNotesTarget.PACKAGE,binding,"target_package");
++        number(binding,"target_user",10);number(binding,"target_uid",target.fullUid);number(binding,"owner_uid",uid);
++        no(binding,"serialized_binding_grants_authority");
++        long display=integer(binding,"display_id");need(display>1,"OWN_DISPLAY");
++        JSONObject authorization=owner.getJSONObject("authorization");
++        eq(ownerSha,authorization,"instruction_sha256");
++        eq(digest(authorization,"authorization_sha256"),binding,"authorization_sha256");
++        String runtime=text(owner,"runtime_generation");need(id(runtime),"RUNTIME_ID");
++        eq(runtime,binding,"runtime_generation");eq(runtime,terminal,"runtime_generation");
++        eq(digest(owner,"runtime_config_sha256"),binding,"runtime_config_sha256");
++        String model=text(binding,"parent_model_run_id"),modelReceipt=digest(binding,"model_receipt_sha256");
++        need(id(model)&&id(text(binding,"request_observation_id")),"MODEL_ID");
++        eq(model,proposal,"model_run_id");eq(modelReceipt,proposal,"model_receipt_sha256");
++        for(String key:new String[]{"external_model_used","context_observation_used_as_model_input",
++                "proposal_is_business_success","serialized_record_grants_authority"})no(proposal,key);
++        number(proposal,"model_decisions",1);number(proposal,"physical_input_count",0);
++        eq("tool_workflow",proposal,"child_actor_kind");
++        NotallyWriteWorkflow.Plan plan=NotallyWriteWorkflow.Plan.parse(text(proposal,"raw_model_output"));
++        plan.requireOwner(instruction);
++        eq(plan.sha,proposal,"raw_model_output_sha256");need(same(plan.evidence(),proposal.getJSONObject("proposal")),"ORIGINAL_PLAN");
++        eq(hash(plan.content),work,"expected_body_sha256");eq(hash(plan.content),work,"raw_readback_body_sha256");
++
++        JSONObject qwen=proposal.getJSONObject("qwen_note_proposal");
++        schema(qwen,GeneralAppQwenNoteProposal.SCHEMA);eq("original_qwen_npu_warm_task",qwen,"provider");
++        eq(task,qwen,"task_id");eq(model,qwen,"model_run_id");eq(runtime,qwen,"runtime_generation");
++        eq(digest(owner,"runtime_config_sha256"),qwen,"runtime_config_sha256");
++        eq(text(owner,"model_profile"),qwen,"model_profile");eq("npu",qwen,"compute");
++        number(qwen,"context_tokens",8192);eq(modelReceipt,qwen,"app_receipt_sha256");
++        yes(qwen,"proposal_only");no(qwen,"grants_input_authority");no(qwen,"business_success_proven");
++        JSONObject progress=work.getJSONObject("progress");
++        schema(progress,"hepta.general-moto-public-draft-progress.v1");eq(workflow,progress,"workflow_id");
++        need(same(binding,progress.getJSONObject("binding")),"PROGRESS_BINDING");
++        for(String key:new String[]{"public_intent_accepted","created_editor_title_body_observed",
++                "leave_editor_accepted","unique_title_reopen_accepted","two_fresh_reopen_reads_verified","retired"})yes(progress,key);
++        for(String key:new String[]{"blank_editor_observed","title_typed_by_ax","replay_allowed"})no(progress,key);
++        boolean replaced=bool(progress,"body_replacement_accepted");
++        need(bool(progress,"body_replacement_attempted")==replaced&&bool(progress,"body_typed_by_ax")==replaced,"REPLACEMENT_COMPLETE");
++        int count=replaced?4:3;number(terminal,"action_attempts",count);
++        number(work,"body_replacement_extra_lf",replaced?40:0);
++        if(replaced)eq(hash(extra(plan.content)),work,"body_replacement_source_sha256");
++        else nil(work,"body_replacement_source_sha256");
++        long began=integer(work,"began_elapsed_ms"),deadline=integer(work,"deadline_elapsed_ms");
++        need(began>=0&&deadline>began&&deadline-began<=MotoNotesWriteWorkflow.MAX_WORKFLOW_MS
++                &&deadline<=integer(binding,"original_work_deadline"),"ORIGINAL_DEADLINE");
++        number(progress,"workflow_deadline_elapsed_ms",deadline);
++        number(progress,"original_run_deadline_elapsed_ms",integer(binding,"original_work_deadline"));
++        JSONArray outer=terminal.getJSONArray("steps");need(outer.length()==1,"ONE_MODEL_STEP");
++        JSONObject originalStep=outer.getJSONObject(0);
++        eq("tool_workflow",originalStep,"actor_kind");no(originalStep,"model_issued");
++        need(same(work,originalStep.getJSONObject("workflow")),"TERMINAL_WORKFLOW_JOIN");
++
++        JSONArray reads=work.getJSONArray("reads");
++        need(reads.length()>=(replaced?6:5)&&reads.length()<=14,"READ_BOUND");
++        Map<String,JSONObject> frames=new HashMap<>();long previous=began;
++        long taskId=-1,parent=-1;String token=null;
++        for(int i=0;i<reads.length();i++){
++            JSONObject frame=reads.getJSONObject(i);String observation=text(frame,"observation_id");
++            need(id(observation)&&frames.put(observation,frame)==null,"UNIQUE_READ");
++            digest(frame,"graph_sha256");digest(frame,"window_set_sha256");
++            digest(frame,"title_sha256");digest(frame,"raw_body_sha256");
++            long start=integer(frame,"capture_started_elapsed_ms"),end=integer(frame,"capture_finished_elapsed_ms");
++            need(start>=previous&&end>=start&&end<deadline,"READ_ORDER");previous=end;
++            number(frame,"display_id",display);number(frame,"target_uid",target.fullUid);
++            long t=integer(frame,"task_id_android"),p=integer(frame,"parent_task_id");
++            String k=text(frame,"task_token_id");need(t>0&&p>0&&!k.isEmpty()&&integer(frame,"window_id")>=0,"OWNED_LEAF");
++            if(taskId<0){taskId=t;parent=p;token=k;}
++            need(t==taskId&&p==parent&&token.equals(k),"SAME_OWNED_LEAF");
++            bool(frame,"home");bool(frame,"editor");
++        }
++        JSONArray steps=work.getJSONArray("steps");need(steps.length()==count,"CHILD_COUNT");
++        String[] actions=replaced?new String[]{"notes.create","type","back","click"}:new String[]{"notes.create","back","click"};
++        Set<String> childIds=new HashSet<>(),attemptIds=new HashSet<>(),usedReads=new HashSet<>();
++        long returnedAt=began;
++        for(int i=0;i<count;i++){
++            JSONObject row=steps.getJSONObject(i),child=row.getJSONObject("child"),receipt=row.getJSONObject("return");
++            schema(child,"hepta.general-moto-notes-child.v1");
++            String childId=text(child,"child_id"),observation=text(child,"observation_id");
++            need(uuid(childId)&&childIds.add(childId)&&usedReads.add(observation)&&frames.containsKey(observation),"CHILD_IDENTITY");
++            JSONObject frame=frames.get(observation);number(child,"ordinal",i+1);
++            eq(actions[i],child,"action");eq(model,child,"parent_model_run_id");
++            eq("tool_workflow",child,"actor_kind");no(child,"model_issued");no(child,"replay_allowed");
++            String attempt=text(receipt,"attempt_id");need(uuid(attempt)&&attemptIds.add(attempt),"ATTEMPT_IDENTITY");
++            byte[] raw=source.read("attempt-"+attempt+".result.json",131072);
++            need(same(json(raw),receipt),"ORIGINAL_CHILD_RECEIPT");
++            schema(receipt,"hepta.general-app-action-attempt.v1");
++            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
++                eq(text(binding,key),receipt,key);
++            eq(model,receipt,"model_run_id");eq(modelReceipt,receipt,"model_receipt_sha256");
++            eq(observation,receipt,"observation_id");eq(actions[i],receipt,"action");
++            eq("tool_workflow",receipt,"actor_kind");no(receipt,"model_issued");
++            yes(receipt,"accepted");yes(receipt,"dispatch_attempted");no(receipt,"physical_input");no(receipt,"replay_allowed");
++            no(receipt,"requires_human_confirmation");nil(receipt,"confirmation_nonce");
++            need(!receipt.has("error")&&same(child,receipt.getJSONObject("tool_workflow")),"ACCEPTED_CHILD");
++            number(receipt,"display_id",display);number(receipt,"task_id_android",taskId);
++            eq(digest(frame,"graph_sha256"),receipt,"graph_sha256");
++            long start=integer(frame,"capture_started_elapsed_ms"),end=integer(frame,"capture_finished_elapsed_ms");
++            long finished=integer(receipt,"finished_elapsed_ms");
++            need(start>=returnedAt&&finished>=end&&finished<deadline,"CHILD_SEQUENCE");returnedAt=finished;
++
++            if(i==0){
++                yes(frame,"home");number(frame,"exact_title_matches",0);
++                JSONObject root=receipt.getJSONObject("root_notes_receipt");yes(root,"validated");no(root,"saved_note_verified");
++            }else if("type".equals(actions[i])){
++                yes(frame,"editor");eq(hash(plan.title),frame,"title_sha256");eq(hash(extra(plan.content)),frame,"raw_body_sha256");
++                eq("original_owner_literal_after_observed_extra_lf",child,"replacement_kind");number(child,"observed_extra_lf",40);
++                eq(hash(extra(plan.content)),child,"source_body_sha256");
++                eq(text(child,"node_id"),receipt,"node_id");
++                eq(hash(plan.content),child,"text_sha256");eq(hash(plan.content),receipt,"text_sha256");
++                number(child,"text_utf8_bytes",plan.content.getBytes(StandardCharsets.UTF_8).length);
++                number(receipt,"text_utf8_bytes",plan.content.getBytes(StandardCharsets.UTF_8).length);
++                eq("unchanged_complete_graph",receipt,"target_continuity");
++            }else if("back".equals(actions[i])){
++                yes(frame,"editor");eq(hash(plan.title),frame,"title_sha256");eq(hash(plan.content),frame,"raw_body_sha256");
++            }else {
++                yes(frame,"home");number(frame,"exact_title_matches",1);
++                eq(text(child,"node_id"),receipt,"node_id");
++                eq(ObservedTargetLabels.project(plan.title),child,"node_label");
++            }
++        }
++        JSONObject firstFrame=reads.getJSONObject(reads.length()-2),secondFrame=reads.getJSONObject(reads.length()-1);
++        String firstId=text(firstFrame,"observation_id"),secondId=text(secondFrame,"observation_id");
++        String lastId=text(terminal,"last_observation_id");
++        need(id(lastId)&&!lastId.equals(firstId)&&!lastId.equals(secondId)&&!firstId.equals(secondId)
++                &&!usedReads.contains(firstId)&&!usedReads.contains(secondId),"INDEPENDENT_FINAL_READS");
++        byte[] firstBytes=source.read("observation-"+firstId+".json",524288);
++        byte[] secondBytes=source.read("observation-"+secondId+".json",524288);
++        byte[] lastBytes=source.read("observation-"+lastId+".json",524288);
++        eq(sha(lastBytes),terminal,"last_observation_sha256");
++        JSONObject[] originals={json(firstBytes),json(secondBytes),json(lastBytes)};
++        String[] ids={firstId,secondId,lastId};JSONObject[] expectedFrames={firstFrame,secondFrame,null};
++        long end=returnedAt;
++        for(int i=0;i<originals.length;i++){
++            JSONObject original=originals[i];
++            verifyRead(original,ids[i],expectedFrames[i],binding,target,plan,work,replaced,i==2);
++            need(integer(original,"started_elapsed_ms")>=end
++                    &&integer(original,"finished_elapsed_ms")<=integer(binding,"original_work_deadline"),"FINAL_READ_ORDER");
++            end=integer(original,"finished_elapsed_ms");
++            number(original,"task_id_android",taskId);
++            for(String key:new String[]{"window_before","window_after"}){
++                JSONObject own=original.getJSONObject(key);
++                number(own,"parent_task_id",parent);eq(token,own,"task_token_id");
++            }
++            if(i>0){
++                for(String key:new String[]{"graph_sha256","window_set_sha256"})eq(text(originals[0],key),original,key);
++                number(original,"window_id",integer(originals[0],"window_id"));
++                need(same(originals[0].getJSONArray("nodes"),original.getJSONArray("nodes"))
++                        &&same(originals[0].getJSONArray("window_set"),original.getJSONArray("window_set")),"STABLE_RAW_EDITOR");
++            }
++        }
++        need(same(terminal.getJSONObject("result_proof"),originals[2].getJSONObject("goal_proof")),"FINAL_PROOF_JOIN");
++        return GeneralAppVerifiedNote.moto(task,generation,workflow,plan,target,terminalBytes,workBytes,planBytes);
++    }
++
++    private static void verifyRead(JSONObject value,String id,JSONObject frame,JSONObject binding,
++            ProfileTarget target,NotallyWriteWorkflow.Plan plan,JSONObject work,boolean replaced,boolean terminal)throws Exception {
++        schema(value,"hepta.general-app-observation.v1");eq(id,value,"observation_id");
++        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
++            eq(text(binding,key),value,key);
++        eq(target.packageName,value,"package");number(value,"display_id",integer(binding,"display_id"));
++        yes(value,"complete");number(value,"physical_input_count",0);no(value,"observation_alone_grants_input");
++        long start=integer(value,"started_elapsed_ms"),end=integer(value,"finished_elapsed_ms");
++        need(start>=0&&end>=start,"CAPTURE_CLOCK");
++        digest(value,"graph_sha256");digest(value,"window_set_sha256");
++        if(frame!=null){
++            yes(frame,"editor");no(frame,"home");
++            eq(hash(plan.title),frame,"title_sha256");eq(hash(plan.content),frame,"raw_body_sha256");
++            for(String key:new String[]{"graph_sha256","window_set_sha256"})eq(text(frame,key),value,key);
++            for(String key:new String[]{"window_id","task_id_android"})number(value,key,integer(frame,key));
++            number(value,"started_elapsed_ms",integer(frame,"capture_started_elapsed_ms"));
++            number(value,"finished_elapsed_ms",integer(frame,"capture_finished_elapsed_ms"));
++        }
++        JSONArray windows=value.getJSONArray("window_set");need(windows.length()==1,"ONE_EDITOR_WINDOW");
++        JSONObject window=windows.getJSONObject(0);
++        number(window,"id",integer(value,"window_id"));number(window,"task",integer(value,"task_id_android"));
++        number(window,"display",integer(binding,"display_id"));number(window,"type",1);
++        eq(target.packageName,window,"package");yes(window,"root_refreshed");
++        JSONObject before=value.getJSONObject("window_before"),after=value.getJSONObject("window_after");
++        for(JSONObject own:new JSONObject[]{before,after}){
++            schema(own,"hepta.profile-window-ownership.v1");eq(target.sha256,own,"target_identity_sha256");
++            eq(text(binding,"generation"),own,"generation");
++            number(own,"user_id",10);number(own,"user_serial",target.profile.serial);number(own,"full_uid",target.fullUid);
++            number(own,"display_id",integer(binding,"display_id"));number(own,"window_id",integer(value,"window_id"));
++            number(own,"task_id",integer(value,"task_id_android"));
++            need(integer(own,"parent_task_id")>0&&!text(own,"task_token_id").isEmpty(),"OWNED_TASK_TOKEN");
++            need(integer(own,"observed_elapsed_ms")>=start&&integer(own,"observed_elapsed_ms")<=end
++                    &&integer(own,"expires_elapsed_ms")>=end,"OWNED_CAPTURE_INTERVAL");
++            no(own,"serialized_token_is_authority");no(own,"grants_action_authority");
++        }
++        number(after,"parent_task_id",integer(before,"parent_task_id"));eq(text(before,"task_token_id"),after,"task_token_id");
++        JSONObject proof=value.getJSONObject("goal_proof");
++        schema(proof,GOAL);
++        for(String key:new String[]{"owner_sha256","target_sha256","graph_sha256","window_set_sha256"})
++            eq(text(value,key),proof,key);
++        eq(plan.title,proof,"raw_title");eq(plan.content,proof,"raw_body");eq(hash(plan.content),proof,"raw_body_sha256");
++        eq(BODY_POLICY,proof,"body_normalization");no(proof,"model_report_is_proof");no(proof,"database_byte_equality_claimed");
++        if(terminal){
++            yes(value,"goal_verified");yes(proof,"verified");no(proof,"title_typed_by_ax");
++            need(bool(proof,"body_typed_by_ax")==replaced&&same(work,proof.getJSONObject("workflow")),"FINAL_WORKFLOW_PROOF");
++        }else {
++            // These captures precede workflow retirement. Raw readback is proof;
++            // an earlier false goal flag must not be rewritten to a success.
++            bool(value,"goal_verified");bool(proof,"verified");
++        }
++        JSONArray nodes=value.getJSONArray("nodes");need(nodes.length()>0&&nodes.length()<=2048,"NODE_BOUND");
++        Map<String,JSONObject> byId=new HashMap<>();Set<String> paths=new HashSet<>();
++        JSONObject web=null,body=null;int webs=0,bodies=0;
++        for(int i=0;i<nodes.length();i++){
++            JSONObject node=nodes.getJSONObject(i);String nodeId=text(node,"id");
++            need(nodeId.matches("n[0-9]{1,5}")&&byId.put(nodeId,node)==null&&paths.add(text(node,"path")),"UNIQUE_RAW_NODE");
++            number(node,"window",integer(value,"window_id"));
++            if(safe(node)&&text(node,"class").endsWith("WebView")&&"NoteEditor".equals(text(node,"text"))){web=node;webs++;}
++            if(safe(node)&&bool(node,"editable")&&text(node,"class").endsWith("EditText")&&action(node,2097152)){body=node;bodies++;}
++        }
++        JSONObject title=byId.get(text(proof,"title_node"));
++        need(title!=null&&safe(title)&&"com.motorola.stylus:id/title".equals(text(title,"resource"))
++                &&plan.title.equals(text(title,"text")),"RAW_TITLE");
++        need(webs==1&&bodies==1&&body!=null&&text(proof,"body_node").equals(text(body,"id"))
++                &&plan.content.equals(text(body,"text")),"RAW_LITERAL_BODY");
++        String parent=text(body,"parent"),webId=text(web,"id");boolean descendant=false;
++        for(int i=0;i<32&&!parent.isEmpty();i++){
++            if(webId.equals(parent)){descendant=true;break;}
++            JSONObject node=byId.get(parent);if(node==null)break;parent=text(node,"parent");
++        }
++        need(descendant,"BODY_IN_ORIGINAL_WEBVIEW");
++    }
++
++    private static boolean safe(JSONObject node)throws Exception{return bool(node,"visible")&&bool(node,"enabled")&&!bool(node,"password");}
++    private static boolean action(JSONObject node,int expected)throws Exception{
++        JSONArray actions=node.getJSONArray("actions");for(int i=0;i<actions.length();i++){
++            Object value=actions.get(i);need(value instanceof Integer||value instanceof Long,"INTEGER_ACTION");
++            if(((Number)value).longValue()==expected)return true;
++        }return false;
++    }
++    private static JSONObject json(byte[] value)throws Exception{return GeneralAppVerifiedNote.json(value);}
++    private static String sha(byte[] value){return GeneralAppVerifiedNote.sha(value);}
++    private static String hash(String value){return sha(value.getBytes(StandardCharsets.UTF_8));}
++    private static String text(JSONObject value,String key)throws Exception{return GeneralAppVerifiedNote.string(value,key);}
++    private static long integer(JSONObject value,String key)throws Exception{return GeneralAppVerifiedNote.integer(value,key);}
++    private static boolean same(Object first,Object second)throws Exception{return GeneralAppVerifiedNote.same(first,second);}
++    private static boolean bool(JSONObject value,String key)throws Exception{
++        Object found=value.get(key);need(found instanceof Boolean,"BOOLEAN_"+key);return Boolean.TRUE.equals(found);
++    }
++    private static String digest(JSONObject value,String key)throws Exception{
++        String found=text(value,key);need(found.matches("[0-9a-f]{64}"),"DIGEST_"+key);return found;
++    }
++    private static boolean id(String value){return value!=null&&value.matches("[0-9a-f]{32}");}
++    private static boolean uuid(String value){return value!=null&&value.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}");}
++    private static void schema(JSONObject value,String expected)throws Exception{eq(expected,value,"schema");}
++    private static void eq(String expected,JSONObject value,String key)throws Exception{need(expected.equals(text(value,key)),"MATCH_"+key);}
++    private static void number(JSONObject value,String key,long expected)throws Exception{need(integer(value,key)==expected,"NUMBER_"+key);}
++    private static void yes(JSONObject value,String key)throws Exception{need(bool(value,key),"TRUE_"+key);}
++    private static void no(JSONObject value,String key)throws Exception{need(!bool(value,key),"FALSE_"+key);}
++    private static void nil(JSONObject value,String key)throws Exception{need(value.has(key)&&value.get(key)==JSONObject.NULL,"NULL_"+key);}
++    private static String extra(String original){StringBuilder value=new StringBuilder(original);for(int i=0;i<40;i++)value.append('\n');return value.toString();}
++    private static void need(boolean ok,String code){if(!ok)throw new IllegalArgumentException("VERIFIED_MOTO_NOTE_"+code);}
++}
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java
+@@ -165,7 +165,7 @@
+             ||name.matches("requests/[0-9a-f]{32}/(?:app-receipt\\.json|app-delivery\\.json|app-pending\\.json|app-run\\.json|receipt\\.json|raw\\.txt|formatted-prompt\\.txt|input-ids\\.json|prompt\\.txt|system\\.txt|grammar\\.gbnf|observation\\.json|owner\\.txt|display-lease\\.txt)"));}
+     static boolean allowedLiteRtTerminalName(String name){return name!=null&&name.matches("terminal-[0-9a-f]{32}\\.json");}
+     static boolean allowedName(String name){return "task-owner.json".equals(name)||"RESULT.json".equals(name)
+-            ||name!=null&&(name.matches("notally-(?:plan|workflow)-[0-9a-f]{32}\\.json")
++            ||name!=null&&(name.matches("(?:notally|moto-notes)-(?:plan|workflow)-[0-9a-f]{32}\\.json")
+             ||name.matches("observation-[0-9a-f]{32}\\.json")
+             ||name.matches("attempt-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.result\\.json"));}
+ }
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java
+@@ -59,7 +59,7 @@
+                 if(failure!=null){preview.setText(failure);return;}
+                 if(result.entries.isEmpty()){preview.setText(result.limited?"本次读取范围内还没有已确认保存的历史笔记。部分记录尚未检查。":"还没有已确认保存的历史笔记。");return;}
+                 GeneralAppVerifiedNote latest=result.entries.get(0).note;
+-                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 Notally\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n本次显示已核验的部分历史记录。":""));
++                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 "+latest.applicationLabel()+"\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n本次显示已核验的部分历史记录。":""));
+             });
+         },"hepta-note-result-reader").start();
+     }
+@@ -68,7 +68,7 @@
+         final GeneralAppNoteResultStore.Listing expected=listing;
+         if(expected.entries.size()==1){show(expected.entries.get(0).note);return;}
+         String[] labels=new String[expected.entries.size()];for(int i=0;i<labels.length;i++){
+-            GeneralAppNoteResultStore.Entry entry=expected.entries.get(i);labels[i]=entry.note.title+"\n"+android.text.format.DateFormat.format("yyyy-MM-dd HH:mm",entry.recordedWallMillis)+" · 工作资料中的 Notally";
++            GeneralAppNoteResultStore.Entry entry=expected.entries.get(i);labels[i]=entry.note.title+"\n"+android.text.format.DateFormat.format("yyyy-MM-dd HH:mm",entry.recordedWallMillis)+" · 工作资料中的 "+entry.note.applicationLabel();
+         }
+         dialog=new AlertDialog.Builder(activity).setTitle("选择历史已保存的笔记").setItems(labels,(d,index)->{
+             if(alive()&&listing==expected&&index>=0&&index<expected.entries.size())show(expected.entries.get(index).note);
+@@ -77,9 +77,9 @@
+     private void show(final GeneralAppVerifiedNote note){
+         if(!alive())return;if(dialog!=null)dialog.dismiss();
+         LinearLayout content=new LinearLayout(activity);content.setOrientation(LinearLayout.VERTICAL);int pad=dp(16);content.setPadding(pad,pad,pad,pad);
+-        content.addView(text("这是以往任务保存在工作资料 Notally 中的历史结果。\n这里展示当时保存的内容；不代表当前输入或当前任务已经完成。后续修改请在 Notally 中查看。",13));
++        content.addView(text("这是以往任务保存在工作资料 "+note.applicationLabel()+" 中的历史结果。\n这里展示当时保存的内容；不代表当前输入或当前任务已经完成。后续修改请在 "+note.applicationLabel()+" 中查看。",13));
+         TextView title=text(note.title,19),body=text(note.body,16);title.setTextIsSelectable(true);body.setTextIsSelectable(true);content.addView(title);content.addView(body);
+-        TextView explanation=text("可以复制文字，或打开 Notally 后按标题查找。",12);content.addView(explanation);
++        TextView explanation=text("可以复制文字，或打开 "+note.applicationLabel()+" 后按标题查找。",12);content.addView(explanation);
+         Button copy=button("复制标题和正文");content.addView(copy);
+         copy.setOnClickListener(v->{if(!gesture(v))return;
+             ClipboardManager clipboard=activity.getSystemService(ClipboardManager.class);
+@@ -89,14 +89,14 @@
+                 explanation.setText("已复制标题和正文。");
+             }catch(RuntimeException unavailable){explanation.setText("暂时无法复制，仍可在此查看。");}
+         });
+-        Button launch=button("打开工作资料中的 Notally");content.addView(launch);
++        Button launch=button("打开工作资料中的 "+note.applicationLabel());content.addView(launch);
+         // Only a normal foreground user gesture can leave Hepta. A background control display never launches on the physical display.
+         launch.setEnabled(normalForeground()&&ordinaryIdle.getAsBoolean());
+         if(!launch.isEnabled())content.addView(text("后台控制页不能打开主屏应用。请在手机主屏打开 Hepta，并先结束当前任务和后台空间清理。",12));
+         launch.setOnClickListener(v->{
+             if(!gesture(v)||!normalForeground()||!ordinaryIdle.getAsBoolean())return;
+             try{openProfileApplication(note);}
+-            catch(Exception unavailable){explanation.setText("暂时无法打开 Notally。请从手机的工作资料应用列表打开；笔记文字仍可在此查看。");}
++            catch(Exception unavailable){explanation.setText("暂时无法打开 "+note.applicationLabel()+"。请从手机的工作资料应用列表打开；笔记文字仍可在此查看。");}
+         });
+         ScrollView scroll=new ScrollView(activity);scroll.addView(content);
+         dialog=new AlertDialog.Builder(activity).setTitle("历史已保存的笔记").setView(scroll).setNegativeButton("关闭",null).show();
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppNotes.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppNotes.java
+@@ -138,15 +138,15 @@
+         }
+         JSONObject result()throws Exception{
+             if(!notally&&progress.motoWorkflow!=null)return new JSONObject()
+-                    .put("schema","hepta.general-moto-notes-saved-reopened-ax.v1").put("verified",verified())
++                    .put("schema","hepta.general-moto-notes-saved-reopened-ax.v3-strict-body").put("verified",verified())
+                     .put("verification_scope","original public SEND draft; actual leave, unique-title reopen and two fresh owned editor reads")
+                     .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
+                     .put("window_set_sha256",windowSet).put("title_node",nil(titleNode)).put("body_node",nil(bodyNode))
+                     .put("raw_title",titleText).put("raw_body",bodyText)
+-                    .put("body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
++                    .put("body_normalization",MotoNotesWriteWorkflow.BODY_READBACK_POLICY)
+                     .put("raw_body_sha256",GeneralAppContract.sha(bodyText.getBytes(StandardCharsets.UTF_8)))
+                     .put("model_report_is_proof",false).put("database_byte_equality_claimed",false)
+-                    .put("title_typed_by_ax",false).put("body_typed_by_ax",progress.motoWorkflow.bodyWasReplaced())
++                    .put("title_typed_by_ax",false).put("body_typed_by_ax",progress.bodyTyped)
+                     .put("progress",progress.evidence()).put("workflow",progress.motoWorkflow.result());
+             JSONObject result=new JSONObject().put("schema","hepta.general-notes-saved-reopened-ax.v1").put("verified",verified())
+                     .put("verification_scope","accepted authorized local tool edits, leave-editor, exact unique title reopen, fresh owned AX title/body readback")
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
+@@ -1737,7 +1737,7 @@
+             }catch(Exception refused){dispatchFailure=refused;failure=HeptaAccessibilityService.message(refused);receipt.put("error",failure);}
+             if(claim!=null){receipt.put("dispatch_attempted",claim.dispatchAttempted);
+                 receipt.put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);}
+-            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
++            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("replay_allowed",false);
+             final byte[] writtenResult=receipt.toString().getBytes(StandardCharsets.UTF_8);
+             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),writtenResult);
+             run.shopping.returned(shoppingInput,receipt);
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java
+@@ -219,6 +219,7 @@
+ 
+     private static final class RuntimeIO implements ProductSearchWorkflow.IO {
+         final Grant grant;private boolean diagnosticStarted;
++        private final Set<String> resultsStageAttempts=new HashSet<>();
+         RuntimeIO(Grant grant){this.grant=grant;}
+         public long now(){return SystemClock.elapsedRealtime();}
+         public void pause(long millis)throws Exception{grant.requireCurrent();Thread.sleep(millis);grant.requireCurrent();}
+@@ -268,6 +269,59 @@
+             recordAccepted(grant.run.actionHistory,grant.run.product,step.ordinal,frame.view.evidence,
+                     action,grant.proposal.modelRunId,receipt);
+             return new ProductSearchWorkflow.Returned(step,receipt);
++        }
++        public JSONObject publishResultsStage(ProductSearchWorkflow.Binding original,
++                ProductSearchWorkflow.Step submitted,JSONObject stage)throws Exception{
++            need(original==grant.binding&&original.authority==grant&&submitted!=null
++                    &&submitted.binding()==original&&Thread.currentThread()==grant.thread
++                    &&"normal_search".equals(submitted.role)&&"click".equals(submitted.action),
++                    "RESULTS_STAGE_ORIGINAL_CALLBACK");
++            String[] fields={"schema","event","observed_elapsed_ms",
++                    "submitted_elapsed_ms","ordinary_deadline_elapsed_ms","pending_deadline_elapsed_ms",
++                    "workflow_deadline_elapsed_ms","task_deadline_elapsed_ms","accepted_child_inputs",
++                    "capture_calls","last_observed_phase","normal_search_accepted","failure_kind",
++                    "diagnostic_only","network_observed","grants_action_authority","grants_cleanup_authority"};
++            need(stage!=null&&"hepta.product-results-stage.v1".equals(stage.getString("schema")),
++                    "RESULTS_STAGE_FIXED_FIELDS");
++            GeneralAppContract.keys(stage,fields);
++            String event=stage.getString("event");
++            need(("RESULTS_WAIT_ENTERED".equals(event)||"FAILURE_BEFORE_CLEANUP".equals(event))
++                    &&resultsStageAttempts.add(event),"RESULTS_STAGE_ONCE");
++            if("RESULTS_WAIT_ENTERED".equals(event))requireCurrent(original);
++            // A failure record remains writable after action authority has retired,
++            // exactly like the existing terminal. It grants no further read/input.
++            long submittedAt=stage.getLong("submitted_elapsed_ms");
++            need(submittedAt>=submitted.source.completed
++                    &&submittedAt<=Long.MAX_VALUE-ProductSearchWorkflow.RESULTS_WAIT_MS
++                    &&stage.getLong("observed_elapsed_ms")>=submittedAt
++                    &&stage.getLong("workflow_deadline_elapsed_ms")==grant.workflow.deadline
++                    &&stage.getLong("task_deadline_elapsed_ms")==original.workDeadline
++                    &&stage.getLong("ordinary_deadline_elapsed_ms")==Math.min(grant.workflow.deadline,submittedAt+ProductSearchWorkflow.TRANSITION_MS)
++                    &&stage.getLong("pending_deadline_elapsed_ms")==Math.min(grant.workflow.deadline,submittedAt+ProductSearchWorkflow.RESULTS_WAIT_MS)
++                    &&Boolean.TRUE.equals(stage.get("normal_search_accepted"))
++                    &&Boolean.TRUE.equals(stage.get("diagnostic_only"))
++                    &&Boolean.FALSE.equals(stage.get("network_observed"))
++                    &&Boolean.FALSE.equals(stage.get("grants_action_authority"))
++                    &&Boolean.FALSE.equals(stage.get("grants_cleanup_authority")),
++                    "RESULTS_STAGE_ORIGINAL_FACTS");
++            String failure=stage.getString("failure_kind"),phase=stage.getString("last_observed_phase");
++            need(("RESULTS_WAIT_ENTERED".equals(event)?"NONE".equals(failure):
++                    "APP_REPORTED_DATA_ERROR".equals(failure)||"OTHER_WORKFLOW_FAILURE".equals(failure))
++                    &&Arrays.asList("UNKNOWN","HOME","EDITOR","RESULTS","UNAVAILABLE","HOME_PENDING",
++                        "RESULTS_ENTRY","RESULTS_PENDING","APP_DATA_ERROR").contains(phase),
++                    "RESULTS_STAGE_ENUMS");
++            int accepted=stage.getInt("accepted_child_inputs"),captures=stage.getInt("capture_calls");
++            need(accepted>=2&&accepted<=original.maximumInputs&&captures>=1&&captures<=ProductSearchWorkflow.MAX_CAPTURES,
++                    "RESULTS_STAGE_COUNTS");
++            byte[] bytes=stage.toString().getBytes(StandardCharsets.UTF_8);
++            need(bytes.length<=4096,"RESULTS_STAGE_SIZE");
++            String basename="RESULTS_WAIT_ENTERED".equals(event)?
++                    "product-search-stage-entered.json":"product-search-stage-failed.json";
++            MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,basename),bytes);
++            return new JSONObject().put("event",event).put("status","PUBLISHED")
++                    .put("file",basename).put("bytes",bytes.length).put("sha256",GeneralAppContract.sha(bytes))
++                    .put("diagnostic_only",true).put("network_observed",false).put("grants_action_authority",false)
++                    .put("facts",new JSONObject(stage.toString()));
+         }
+         public void publishTerminal(JSONObject value)throws Exception{
+             // Stop/failure must remain recordable after action authority retires.
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppVerifiedNote.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppVerifiedNote.java
+@@ -10,6 +10,8 @@
+ import org.json.JSONObject;
+ import org.json.JSONTokener;
+ import org.trillionnium.hepta.background.ExplicitProfileTarget;
++import org.trillionnium.hepta.background.ProfileInstallation;
++import org.trillionnium.hepta.background.ProfileTarget;
+ import org.trillionnium.hepta.background.GeneralAppContract;
+ 
+ /** Reads an immutable, completed note's original proof. Creates no task or authority. */
+@@ -25,12 +27,17 @@
+         }
+     }
+     final String task,generation,workflow,title,body,terminalSha,workflowSha,planSha;
+-    final ExplicitProfileTarget target;
++    final ProfileInstallation target;
+     private GeneralAppVerifiedNote(String task,String generation,String workflow,NotallyWriteWorkflow.Plan plan,
+-            ExplicitProfileTarget target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
++            ProfileInstallation target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
+         this.task=task;this.generation=generation;this.workflow=workflow;this.title=plan.title;this.body=plan.content;
+         this.target=target;terminalSha=sha(terminal);workflowSha=sha(workflowBytes);planSha=sha(planBytes);
+     }
++    static GeneralAppVerifiedNote moto(String task,String generation,String workflow,NotallyWriteWorkflow.Plan plan,
++            ProfileTarget target,byte[] terminal,byte[] workflowBytes,byte[] planBytes){
++        return new GeneralAppVerifiedNote(task,generation,workflow,plan,target,terminal,workflowBytes,planBytes);
++    }
++    String applicationLabel(){return target instanceof ProfileTarget?"Moto笔记":"Notally";}
+     /** Ordinary model rounds stay ordinary; there is no fabricated typed plan or child workflow. */
+     static GeneralAppVerifiedNote ordinary(String task,String generation,String title,String body,
+             ExplicitProfileTarget target,byte[] terminal){
+@@ -51,6 +58,8 @@
+         need(generation.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"),"GENERATION");
+         eq(ownerSha,owner,"owner_sha256");eq(ownerSha,terminal,"owner_sha256");eq(generation,terminal,"generation");
+         eq(digest(owner,"intent_sha256"),terminal,"intent_sha256");
++        if(terminal.opt("moto_notes_tool_workflow") instanceof JSONObject)
++            return GeneralAppMotoNoteHistory.read(task,ownerUid,source,ownerBytes,terminalBytes);
+         if(GeneralAppMini15NoteHistory.applies(owner)){
+             // Choose an immutable proof domain; flags alone never prove a note or grant input.
+             Object typed=terminal.get("tool_workflow_complete");
+--- a/source/src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java
++++ b/source/src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java
+@@ -17,7 +17,8 @@
+  * effect and must be followed by the unchanged exact readback contract.
+  * No input API here; draft acceptance alone never proves a saved note. */
+ final class MotoNotesWriteWorkflow {
+-    static final String SCHEMA="hepta.general-moto-notes-workflow.v2-literal-body";
++    static final String SCHEMA="hepta.general-moto-notes-workflow.v3-strict-body";
++    static final String BODY_READBACK_POLICY="exact OWNER title and body including CR/LF; no normalization";
+     static final long MAX_WORKFLOW_MS=45000,MAX_FRAME_AGE_MS=5000,READINESS_MS=4000;
+     static final int MAX_READINESS_READS=3;
+     static final String CREATE="notes.create";
+@@ -180,10 +181,8 @@
+         step.finished=true;active=null;steps.put(new JSONObject().put("child",step.evidence()).put("return",receipt));
+     }
+     private boolean exact(Frame f){return plan.title.equals(f.title)&&bodyMatches(plan.content,f.body);}
+-    /** Preserve all OWNER characters. Only the renderer's single final LF may
+-     * be additional; never trim or normalize the supplied payload itself. */
+-    static boolean bodyMatches(String expected,String actual){return expected!=null&&actual!=null
+-            &&(expected.equals(actual)||(expected+"\n").equals(actual));}
++    /** Preserve every OWNER character, including terminal CR and LF. */
++    static boolean bodyMatches(String expected,String actual){return expected!=null&&expected.equals(actual);}
+     /** This recognizes only the observed mutation and grants no success. It
+      * preserves every OWNER character, including its original terminal LF. */
+     static boolean originalBodyWithExtraLf(String expected,String actual){
+@@ -272,7 +271,7 @@
+             .put("fixed_intent_outcome","draft_opened").put("saved_note_proven_by_intent",false)
+             .put("body_replacement_source_sha256",replacementSourceBodySha==null?JSONObject.NULL:replacementSourceBodySha)
+             .put("body_replacement_extra_lf",bodyReplacementIssued?OBSERVED_EXTRA_LF:0)
+-            .put("raw_body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
++            .put("raw_body_normalization",BODY_READBACK_POLICY)
+             .put("raw_readback_body_sha256",finalBody==null?JSONObject.NULL:hash(finalBody))
+             .put("expected_body_sha256",hash(plan.content)).put("steps",steps).put("reads",reads)
+             .put("error",failure==null?JSONObject.NULL:failure).put("physical_input_count",0)
+--- a/source/src/org/trillionnium/hepta/local/ProductSearchWorkflow.java
++++ b/source/src/org/trillionnium/hepta/local/ProductSearchWorkflow.java
+@@ -142,6 +142,8 @@
+         void pause(long millis)throws Exception;
+         void publishClaim(Step original,Frame source)throws Exception;
+         Returned dispatch(Step original,Frame source)throws Exception;
++        /** Optional diagnostic publication; the original live workflow remains authority. */
++        default JSONObject publishResultsStage(Binding original,Step submitted,JSONObject stage)throws Exception{return null;}
+         void publishTerminal(JSONObject result)throws Exception;
+     }
+     static final class Returned {
+@@ -408,6 +410,7 @@
+     private Step acceptedNormalSearch;
+     private String acceptedNormalSearchReceipt;
+     private JSONObject resultsWait;
++    private final JSONArray resultsStagePublications=new JSONArray();
+     ProductSearchWorkflow(Binding binding,Plan plan,long now){
+         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
+         plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
+@@ -470,6 +473,7 @@
+             }
+             requireCurrent();runtime.publishTerminal(result);return result;
+         }catch(Exception failure){
++            publishResultsStage("FAILURE_BEFORE_CLEANUP",failure);
+             JSONObject result;
+             try{result=result(false,code(failure));}catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);result=new JSONObject();}
+             try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
+@@ -629,6 +633,7 @@
+                 .put("task_id_android",submittedStep.source.androidTaskId)
+                 .put("pending_observation_ids",pendingIds).put("input_or_model_replayed",false)
+                 .put("workflow_or_task_deadline_extended",false).put("grants_action_authority",false);
++        publishResultsStage("RESULTS_WAIT_ENTERED",null);
+         JSONObject transition=new JSONObject().put("phase",Phase.RESULTS.name()).put("exact_query_required",false)
+                 .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",ordinaryEnd)
+                 .put("maximum_captures",MAX_TRANSITION_CAPTURES).put("capture_calls",0)
+@@ -682,6 +687,39 @@
+         }finally{transition.put("finished_elapsed_ms",io.now());}
+     }
+ 
++    /** Only facts already observed by this workflow. No query, hash, account,
++     * task, window, UID or device identity is copied to the diagnostic payload. */
++    private void publishResultsStage(String event,Exception failure){
++        if(io==null||acceptedNormalSearch==null||resultsWait==null)return;
++        JSONObject receipt=null;
++        try{
++            String phase="UNKNOWN";
++            if(reads.length()>0){
++                String observed=reads.getJSONObject(reads.length()-1).optString("phase");
++                for(Phase candidate:Phase.values())if(candidate.name().equals(observed))phase=observed;
++            }
++            JSONObject stage=new JSONObject().put("schema","hepta.product-results-stage.v1")
++                    .put("event",event).put("observed_elapsed_ms",io.now())
++                    .put("submitted_elapsed_ms",resultsWait.getLong("submitted_elapsed_ms"))
++                    .put("ordinary_deadline_elapsed_ms",resultsWait.getLong("ordinary_deadline_elapsed_ms"))
++                    .put("pending_deadline_elapsed_ms",resultsWait.getLong("pending_deadline_elapsed_ms"))
++                    .put("workflow_deadline_elapsed_ms",deadline).put("task_deadline_elapsed_ms",binding.workDeadline)
++                    .put("accepted_child_inputs",accepted).put("capture_calls",captures)
++                    .put("last_observed_phase",phase).put("normal_search_accepted",true)
++                    .put("failure_kind",failure==null?"NONE":
++                        "PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR".equals(code(failure))?
++                        "APP_REPORTED_DATA_ERROR":"OTHER_WORKFLOW_FAILURE")
++                    .put("diagnostic_only",true).put("network_observed",false)
++                    .put("grants_action_authority",false).put("grants_cleanup_authority",false);
++            receipt=io.publishResultsStage(binding,acceptedNormalSearch,stage);
++        }catch(Exception unavailable){
++            try{receipt=new JSONObject().put("event",event).put("status","UNAVAILABLE")
++                    .put("failure_class",unavailable.getClass().getName()).put("diagnostic_only",true)
++                    .put("network_observed",false).put("grants_action_authority",false);}
++            catch(Exception ignored){/* Preserve the original task result. */}
++        }
++        if(receipt!=null)resultsStagePublications.put(receipt);
++    }
+     private Frame await(Phase phase,boolean exactQuery)throws Exception{
+         final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
+         // Keep the peer's independent twelve-read stage cap and total forty-five.
+@@ -887,6 +925,7 @@
+                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
+                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
+         if(resultsWait!=null)value.put("results_wait",resultsWait);
++        if(resultsStagePublications.length()>0)value.put("results_stage_publications",resultsStagePublications);
+         if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
+                 .put("preclaim_home_reobservations",homeReobservations);
+         if(normalSearchChange!=null)value.put("preclaim_normal_search_discard",normalSearchChange.evidence())

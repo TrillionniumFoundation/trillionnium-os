@@ -59,7 +59,7 @@ final class GeneralAppNoteResultUi {
                 if(failure!=null){preview.setText(failure);return;}
                 if(result.entries.isEmpty()){preview.setText(result.limited?"本次读取范围内还没有已确认保存的历史笔记。部分记录尚未检查。":"还没有已确认保存的历史笔记。");return;}
                 GeneralAppVerifiedNote latest=result.entries.get(0).note;
-                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 Notally\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n本次显示已核验的部分历史记录。":""));
+                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 "+latest.applicationLabel()+"\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n本次显示已核验的部分历史记录。":""));
             });
         },"hepta-note-result-reader").start();
     }
@@ -68,7 +68,7 @@ final class GeneralAppNoteResultUi {
         final GeneralAppNoteResultStore.Listing expected=listing;
         if(expected.entries.size()==1){show(expected.entries.get(0).note);return;}
         String[] labels=new String[expected.entries.size()];for(int i=0;i<labels.length;i++){
-            GeneralAppNoteResultStore.Entry entry=expected.entries.get(i);labels[i]=entry.note.title+"\n"+android.text.format.DateFormat.format("yyyy-MM-dd HH:mm",entry.recordedWallMillis)+" · 工作资料中的 Notally";
+            GeneralAppNoteResultStore.Entry entry=expected.entries.get(i);labels[i]=entry.note.title+"\n"+android.text.format.DateFormat.format("yyyy-MM-dd HH:mm",entry.recordedWallMillis)+" · 工作资料中的 "+entry.note.applicationLabel();
         }
         dialog=new AlertDialog.Builder(activity).setTitle("选择历史已保存的笔记").setItems(labels,(d,index)->{
             if(alive()&&listing==expected&&index>=0&&index<expected.entries.size())show(expected.entries.get(index).note);
@@ -77,9 +77,9 @@ final class GeneralAppNoteResultUi {
     private void show(final GeneralAppVerifiedNote note){
         if(!alive())return;if(dialog!=null)dialog.dismiss();
         LinearLayout content=new LinearLayout(activity);content.setOrientation(LinearLayout.VERTICAL);int pad=dp(16);content.setPadding(pad,pad,pad,pad);
-        content.addView(text("这是以往任务保存在工作资料 Notally 中的历史结果。\n这里展示当时保存的内容；不代表当前输入或当前任务已经完成。后续修改请在 Notally 中查看。",13));
+        content.addView(text("这是以往任务保存在工作资料 "+note.applicationLabel()+" 中的历史结果。\n这里展示当时保存的内容；不代表当前输入或当前任务已经完成。后续修改请在 "+note.applicationLabel()+" 中查看。",13));
         TextView title=text(note.title,19),body=text(note.body,16);title.setTextIsSelectable(true);body.setTextIsSelectable(true);content.addView(title);content.addView(body);
-        TextView explanation=text("可以复制文字，或打开 Notally 后按标题查找。",12);content.addView(explanation);
+        TextView explanation=text("可以复制文字，或打开 "+note.applicationLabel()+" 后按标题查找。",12);content.addView(explanation);
         Button copy=button("复制标题和正文");content.addView(copy);
         copy.setOnClickListener(v->{if(!gesture(v))return;
             ClipboardManager clipboard=activity.getSystemService(ClipboardManager.class);
@@ -89,14 +89,14 @@ final class GeneralAppNoteResultUi {
                 explanation.setText("已复制标题和正文。");
             }catch(RuntimeException unavailable){explanation.setText("暂时无法复制，仍可在此查看。");}
         });
-        Button launch=button("打开工作资料中的 Notally");content.addView(launch);
+        Button launch=button("打开工作资料中的 "+note.applicationLabel());content.addView(launch);
         // Only a normal foreground user gesture can leave Hepta. A background control display never launches on the physical display.
         launch.setEnabled(normalForeground()&&ordinaryIdle.getAsBoolean());
         if(!launch.isEnabled())content.addView(text("后台控制页不能打开主屏应用。请在手机主屏打开 Hepta，并先结束当前任务和后台空间清理。",12));
         launch.setOnClickListener(v->{
             if(!gesture(v)||!normalForeground()||!ordinaryIdle.getAsBoolean())return;
             try{openProfileApplication(note);}
-            catch(Exception unavailable){explanation.setText("暂时无法打开 Notally。请从手机的工作资料应用列表打开；笔记文字仍可在此查看。");}
+            catch(Exception unavailable){explanation.setText("暂时无法打开 "+note.applicationLabel()+"。请从手机的工作资料应用列表打开；笔记文字仍可在此查看。");}
         });
         ScrollView scroll=new ScrollView(activity);scroll.addView(content);
         dialog=new AlertDialog.Builder(activity).setTitle("历史已保存的笔记").setView(scroll).setNegativeButton("关闭",null).show();
