@@ -12,6 +12,7 @@
     "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
   },
   "independent_public_rebuild": false,
+  "installation_facts": "ACTUAL993-CANDIDATE994-FACTS.json",
   "native_added": 0,
   "native_members": 77,
   "native_removed": 0,
@@ -67,7 +68,7 @@
       "name": "permissions"
     }
   ],
-  "phone_installation_verified_for994": false,
+  "phone_installation_verified_for994": true,
   "phone_operations": 0,
   "production_java_sources": 571,
   "runtime_members": 99,

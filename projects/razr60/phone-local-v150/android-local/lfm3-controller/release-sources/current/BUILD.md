@@ -1,8 +1,8 @@
-# Building the signed 994 source candidate
+# Building the exact 994 source
 
-The public tree is the exact **860-file / 571-Java** source for the signed 994 candidate. Its actual production parent is993. Relative to that parent, only the Manifest and `LocalModelImport.java` change; all three earlier 993 Java changes are retained. [Provenance](SOURCE-PROVENANCE994.json) · [Approved actual-parent delta](SOURCE-DELTA.json)
+The public tree is the exact **860-file / 571-Java** source for the signed and normally installed 994 package. Its actual production parent is993. Relative to that parent, only the Manifest and `LocalModelImport.java` change; all three earlier 993 Java changes are retained. [Provenance](SOURCE-PROVENANCE994.json) · [Approved actual-parent delta](SOURCE-DELTA.json)
 
-The original build and standard signature are completed events. This publication performs **no second build, signing, installation, model execution or qualification replay**. The last authenticated Phone version in this checkpoint is993; installation and controller publication for994 are pending.
+The original build and standard signature are completed events. This publication performs **no second build, signing, installation, model execution or qualification replay**. The original normal 993→994 installation has since passed, and 994 is the last authenticated Phone version. Controller publication and Phone business acceptance remain pending. [Original installation facts](ACTUAL993-CANDIDATE994-FACTS.json)
 
 ## Required exact inputs
 
@@ -66,7 +66,7 @@ The seven-step standard signature is an existing artifact. Reproducing it requir
 
 Four metadata records are projected: the reservation loses private HOST/internal task locators; the source-parent rebind retains the original 991 reservation domain and actual 993 parent; the parent external-input record and current lock use the same relative diagnostic locator. Pins for those projected records are updated consistently. All source, compiler, runtime and original output content pins remain unchanged. [Complete recipe comparison](PUBLIC-RECIPE-COMPARISON994.json)
 
-The prebuild `signed:false`, `installed:false` and pending-output fields remain preparation-time facts. Completed build/signature and still-pending Phone steps are recorded separately in [layered facts](ACTUAL993-CANDIDATE994-FACTS.json) and [Recorded project state](STATUS.json).
+The prebuild `signed:false`, `installed:false` and pending-output fields remain preparation-time facts. Completed build/signature/normal installation and the remaining controller, import and business steps are recorded separately in [layered facts](ACTUAL993-CANDIDATE994-FACTS.json) and [Recorded project state](STATUS.json).
 
 ## Diagnostic and historical source
 

@@ -1,6 +1,6 @@
-# Hepta user guide — signed 994 source candidate
+# Hepta user guide — installed 994
 
-**The published source is the signed 994 candidate; the last authenticated Phone version in this checkpoint is993. Candidate installation, its controller binding and Phone acceptance are pending. The994 source preserves the 993 changes and repairs bounded sampling in ordinary Mini5 import.** [Recorded project state](STATUS.json) · [Layered facts](ACTUAL993-CANDIDATE994-FACTS.json) · [Build instructions](BUILD.md)
+**The published source matches the signed 994 package, and the original normal 993→994 installation has passed. Controller publication, corrected Mini5 UI import, private29 verification and Phone business acceptance remain pending. The994 source preserves the 993 changes and repairs bounded sampling in ordinary Mini5 import.** [Recorded project state](STATUS.json) · [Layered facts](ACTUAL993-CANDIDATE994-FACTS.json) · [Build instructions](BUILD.md)
 
 ## Start from the ordinary Phone page
 
@@ -10,7 +10,7 @@ Initial permission or owner preselection still needs a visible page. After hando
 
 ## Check the actual saved model
 
-The last authenticated stream used a **Qwen3.5-4B / GPU / 8192 / 4 threads** configuration. This records preserved state, not a recommendation or a new numerical pass. Settings may change later; use the Phone UI's actual saved value.
+The successful 994 normal installation preserved **Qwen3.5-4B / GPU / 8192 / 4 threads**. This records preserved state, not a recommendation or a new numerical pass. Settings may change later; use the Phone UI's actual saved value.
 
 | Route | Next use | Limit |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Include the App, exact content or query fields, required readback and operation 
 
 - Notes: use a unique title and full body; require save, leave, reopen and literal readback.
 - Calculator: explicitly select Calculator, provide a complete expression such as `137 × 24`, and require readback. Gemma's new typed route is for that manual selection; automatic App selection retains its separate generic route.
-- Flights: specify date, departure/arrival, passengers and cabin; request query and real results only. The continuation preserves guest-return checks; a successful Phone query on the new candidate is still pending.
+- Flights: specify date, departure/arrival, passengers and cabin; request query and real results only. The continuation preserves guest-return checks; a successful Phone query on994 is still pending.
 - Products: preserve the full query and request actual name, price and visible labeled specifications, with browsing-only limits. A search card, model number or marketing phrase is not a specification result.
 
 Specialized routes differ by model. Selecting Mini5, LFM3 or Gemma does not grant all Qwen-only tools. The new frozen note target-set automatic selection remains Qwen-only. Generic actions keep their actual observation, ownership and action gates.

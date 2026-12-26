@@ -16,14 +16,15 @@
     "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
   },
   "exact_original_source_bytes": true,
+  "installation_facts": "ACTUAL993-CANDIDATE994-FACTS.json",
   "java_source_count": 571,
-  "latest_verified_phone_version": 993,
+  "latest_verified_phone_version": 994,
   "new_builds": 0,
   "new_qualification_replays": 0,
   "new_signatures": 0,
   "original_build_result": "ORIGINAL-BUILD-RESULT994.json",
   "original_build_reuse": "PUBLIC-BUILD-REUSE994.json",
-  "phone994_installation_pending": true,
+  "phone994_installation_pending": false,
   "phone_operations": 0,
   "public991_to994_source_changes": [
     {

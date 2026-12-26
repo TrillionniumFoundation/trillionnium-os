@@ -1,6 +1,6 @@
-# Validation scope — signed 994 candidate / verified993 Phone
+# Validation scope — exact 994 source / successful normal installation
 
-[Recorded project state](STATUS.json) separates the public994 source and signed candidate from the last authenticated993 Phone installation. No994 Phone import or business result is included.
+[Recorded project state](STATUS.json) records exact public994 source and the successful original normal 993→994 installation as separate events. Controller publication, corrected Mini5 UI import, private29 verification and business acceptance remain pending.
 
 ## Complete source and original build
 
@@ -16,7 +16,7 @@ The repair keeps the original3-sample minimum,8-sample maximum and1,500 ms quiet
 
 ## Phone state and remaining work
 
-The original993 installation result records42,788 preserved files,4,756 directories and7 roots. Its current GPU configuration is a preservation fact, not a model recommendation. The planned normal upgrade preserves the original eight contracts plus the exact independent GPU ninth contract. Candidate994 is signed; its actual install and C/U binding remain pending. [Original evidence pins](ACTUAL993-CANDIDATE994-FACTS.json)
+The original993 installation history retains42,788 files,4,756 directories and7 roots in its own evidence domain. The new original normal 993→994 installation passed: job `1a2b2fd937f-d253-30ac1` returned zero with complete durable output and confirmed terminal publication; its 57,469,089-byte RESULT has SHA-256 `7ee67447123a5b9e41547a020e5ade637ae36fd53f105aa06288fc26c7a4ed6a`. The original result reports passed, installed, model-ready and runtime-preserved true. It preserves Qwen GPU /8192/4 under the original eight contracts plus the exact independent GPU ninth contract. These are installation and preservation facts; model readiness is not business acceptance. C/U994 binding remains pending. [Original evidence pins](ACTUAL993-CANDIDATE994-FACTS.json)
 
 All 29 Mini5 staging receipts have closed in their original990/991 domains. The ordinary 991 UI import stopped with “incomplete quiet interval.” Full private29 verification and subsequent model/business acceptance are still pending. No earlier Note success is promoted to993/994.
 

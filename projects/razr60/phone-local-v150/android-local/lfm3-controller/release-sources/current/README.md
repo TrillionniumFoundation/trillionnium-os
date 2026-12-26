@@ -1,6 +1,6 @@
-# Hepta Android — signed 994 source candidate
+# Hepta Android — exact 994 source and normal installation
 
-**This directory publishes the exact 994 production source and original build recipe. The candidate has been built, narrowly qualified and signed. The last authenticated Phone installation in this checkpoint is 993; 994 installation, its controller binding and Phone acceptance remain pending.** [Recorded project state](STATUS.json) · [993 installation / 994 candidate facts](ACTUAL993-CANDIDATE994-FACTS.json) · [Source provenance](SOURCE-PROVENANCE994.json)
+**This directory publishes the exact 994 production source and original build recipe. The original build, narrow qualification, standard signature and normal 993→994 installation have passed. The last authenticated Phone version is 994; controller publication, Mini5 UI/private-file verification and Phone business acceptance remain pending.** [Recorded project state](STATUS.json) · [Original 993→994 installation facts](ACTUAL993-CANDIDATE994-FACTS.json) · [Source provenance](SOURCE-PROVENANCE994.json)
 
 ## What this checkpoint contains
 
@@ -12,7 +12,7 @@
 | Native/runtime | All 77 native and 99 runtime members unchanged | No replacement of the ordinary worker and no new diagnostic binary |
 | Narrow HOST qualification | 42 cases / 1,387 checks against the complete 994 JAR | No production overlay; historical broad suites are not reported as new tests |
 | Standard signature | Seven original signing steps succeeded | Signed APK: 80,503,000 B / `933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef` |
-| Phone | Actual993 identity and original installation verified | No994 install or business pass in this checkpoint |
+| Phone | Original normal 993→994 installation passed; preserved Qwen GPU /8192/4 | Controller publication, corrected Mini5 import and business acceptance remain pending |
 
 [Original build reuse](PUBLIC-BUILD-REUSE994.json) · [Qualification scope](PUBLIC-QUALIFICATION994.json) · [Public 991→994 delta](PUBLIC991-994-SOURCE-DELTA.json) · [Actual 993→994 delta](SOURCE-DELTA.json) · [Build instructions](BUILD.md)
 
@@ -20,7 +20,7 @@
 
 The ordinary Mini5 import previously stopped with **“incomplete quiet interval”**. Its repeated member guards grew the sample list beyond the original eight-sample limit. The repair validates the old list before removing an interior sample, retains the original time anchor and recent observations, validates each new sample, and commits the new list only after validation succeeds. It preserves the minimum three samples, 1,500 ms interval, maximum eight retained samples, UID/PID/start-ticks checks and rejection of other workers. This is bounded sampled observation, not continuous process monitoring.
 
-The 29 original staging receipts are complete across their original 990/991 domains. Staging is separate from private import. The last ordinary UI import failed under 991, and a complete private29 verification and new Phone business run are still required after the actual upgrade. The repair's HOST qualification does not establish that the Phone import has succeeded.
+The 29 original staging receipts are complete across their original 990/991 domains. Staging is separate from private import. The last ordinary UI import failed under 991, and a complete private29 verification and new Phone business run are still required after the successful upgrade. The repair's HOST qualification does not establish that the Phone import has succeeded.
 
 Actual993's immutable AX comparison, offered authentication-return wording and truthful no-input result presentation remain intact. All earlier Mini5 Receiver/import routing, Gemma receipt and typed Calculator, Flight continuation, Product detail/specification and strict input/ownership checks remain in their original source domains.
 

@@ -21,12 +21,13 @@
     "bytes": 80503000,
     "sha256": "933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef"
   },
-  "candidate_state": "BUILT_NARROW_QUALIFIED_AND_SIGNED; PHONE_INSTALLATION_PENDING",
+  "candidate_state": "NORMAL993_TO994_INSTALLATION_PASSED; CONTROLLER_AND_PHONE_ACCEPTANCE_PENDING",
   "current_live_idle_claimed": false,
   "historical_controller_version": 991,
-  "latest_verified_phone_apk_sha256": "f77c56735e2c16379e77094b7febf12c0af3028664111b55c3c568769e23036a",
-  "latest_verified_phone_version": 993,
-  "latest_verified_phone_version_name": "0.993.0-local-bg-litert",
+  "installation_is_business_pass": false,
+  "latest_verified_phone_apk_sha256": "933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef",
+  "latest_verified_phone_version": 994,
+  "latest_verified_phone_version_name": "0.994.0-local-bg-litert",
   "mini5": {
     "bundle_members": 29,
     "full_private29_postimport_verification_completed": false,
@@ -47,7 +48,7 @@
     "actual_predecessor": 993,
     "additional_exact_GPU_contracts": 1,
     "historical_runtime_contracts": 8,
-    "installation_completed": false,
+    "installation_completed": true,
     "original_historical_contracts_rewritten": false,
     "target": 994
   },
@@ -72,6 +73,37 @@
       "bytes": 57375815,
       "sha256": "d944fcf5908088b106e22a6c0e0b4f1d7cb3a2aaf5e3d11ff2f9a3bb5e2d468f"
     }
+  },
+  "original994_normal_install": {
+    "actual_predecessor": 993,
+    "current_live_idle_claimed": false,
+    "error": null,
+    "exit_code": 0,
+    "installed": true,
+    "installed_apk_sha256": "933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef",
+    "job_id": "1a2b2fd937f-d253-30ac1",
+    "model_readiness_is_business_acceptance": false,
+    "model_ready": true,
+    "output_complete": true,
+    "output_durable": true,
+    "passed": true,
+    "result": {
+      "bytes": 57469089,
+      "record": "normal-from993-preparation-r1/deploy-ready-r1/install-r1/RESULT.json",
+      "sha256": "7ee67447123a5b9e41547a020e5ade637ae36fd53f105aa06288fc26c7a4ed6a"
+    },
+    "runtime_preserved": true,
+    "selected_runtime": {
+      "compute": "gpu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "threads": 4
+    },
+    "stderr_bytes": 0,
+    "target": 994,
+    "terminal_publication_confirmed": true,
+    "uid": 10481,
+    "version_name": "0.994.0-local-bg-litert"
   },
   "original_failures_relabelled": false,
   "phone_operations_for_publication": 0,
@@ -100,6 +132,6 @@
     "schema": "hepta.local-runtime.v2",
     "threads": 4
   },
-  "schema": "hepta.actual993-candidate994.public-facts.v1",
+  "schema": "hepta.actual993-to994.installed-public-facts.v1",
   "source_version": 994
 }
