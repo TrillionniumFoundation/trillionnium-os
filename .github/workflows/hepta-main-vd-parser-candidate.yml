@@ -1,6 +1,13 @@
 name: Hepta Main VD omitted Visible parser candidate
 
 on:
+  push:
+    branches:
+      - 'codex/hepta-227-ime-guard'
+    paths:
+      - '.github/workflows/hepta-main-vd-parser-candidate.yml'
+      - 'projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/candidates/main-vd-omitted-visible630-r1/ci/**'
+      - 'projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/candidates/main-vd-omitted-visible630-r1/producer/PublicOwnGroupPhysicalFence.java'
   workflow_dispatch:
 
 permissions:
