@@ -1,0 +1,21 @@
+{
+  "apk_built": false,
+  "complete_original_source_audit": {
+    "original_job": "1a2b4071659-d253-33d12",
+    "result": {
+      "bytes": 13106,
+      "sha256": "82912381003debc3b459098ad82decd42394add8615438b329c7125e89660b09"
+    }
+  },
+  "exact_original_source_content": true,
+  "installed": false,
+  "java_source_count": 571,
+  "model_executions": 0,
+  "phone_operations": 0,
+  "schema": "hepta.public-source-verification.v1",
+  "scope": "Original source verification reused; these false flags describe this publication operation, not the already completed original build/install.",
+  "signed": false,
+  "source_count": 860,
+  "source_verified": true,
+  "version_code": 997
+}
