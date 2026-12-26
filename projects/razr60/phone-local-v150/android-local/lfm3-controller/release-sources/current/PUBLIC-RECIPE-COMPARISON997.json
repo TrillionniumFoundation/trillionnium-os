@@ -1,0 +1,99 @@
+{
+  "builder_byte_identical": true,
+  "compiler_lineage_parent_version": 629,
+  "diagnostic_relative_path": "runtime-inputs/lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so",
+  "expected_public_identity": {
+    "bytes": 130581,
+    "sha256": "135336bf8a3078afa422f09d6de2b41c7c9e5b81c4f5e60b3d0f349e09e7d406"
+  },
+  "independent_reproducibility_proven": false,
+  "installed_by_publication": false,
+  "metadata_projections": [
+    {
+      "changes": [
+        "Remove only the private HOST source-parent manifest locator. Preserve the original reservation owner, preparation-time state and exact content pins."
+      ],
+      "original": {
+        "bytes": 532,
+        "sha256": "9e77f726a766c525bbcd76ebc2da81cac6692d2d4133e34d67a1530a638fe855"
+      },
+      "public": {
+        "bytes": 428,
+        "sha256": "adef25d0d3529825215bfea4b2173b430570ae090f4db24cfec087d9192e2ad6"
+      },
+      "record": "VERSION-RESERVATION.json"
+    },
+    {
+      "changes": [
+        "Bind the projected reservation. Preserve the actual996 source parent and no-live-identity claim."
+      ],
+      "original": {
+        "bytes": 428,
+        "sha256": "2fb138a3621ca0b6cf85503a599663b201dff35215ec1bf6d712df614ec5fdb4"
+      },
+      "public": {
+        "bytes": 428,
+        "sha256": "ec48ff06ec6b8a8ef9e3c6b2422794bb82ecedf87a5c88856d5beb264e7588cd"
+      },
+      "record": "SOURCE-PARENT-BINDING.json"
+    },
+    {
+      "changes": [
+        "Reuse the exact already-published996 metadata projection with its fixed relative diagnostic locator."
+      ],
+      "original": {
+        "bytes": 21620,
+        "sha256": "adb22982828425afc375ab66ceb9cba28420a132aecfcd87ad945e27a395c7d9"
+      },
+      "public": {
+        "bytes": 21554,
+        "sha256": "b37117594711ff78cce16df5ad65a8112b74a57ad591589e325e01791c7ca431"
+      },
+      "record": "parent996/EXTERNAL-INPUTS.json"
+    },
+    {
+      "changes": [
+        "Bind projected reservation, parent binding and parent external metadata.",
+        "Use the inherited fixed relative diagnostic locator. Production source, compiler, runtime and original output content pins are unchanged."
+      ],
+      "original": {
+        "bytes": 21619,
+        "sha256": "089e5ee82a452f6c15090c0c094c0025bc448d9a8a2f72e3080a979268c707bc"
+      },
+      "public": {
+        "bytes": 21553,
+        "sha256": "e1606daf5a556c09e03b22e2519c38f20f568c751059131465d3506771e5165d"
+      },
+      "record": "EXTERNAL-INPUTS.json"
+    }
+  ],
+  "new_builds": 0,
+  "new_qualification_replays": 0,
+  "original_build_reused": true,
+  "original_builder": {
+    "bytes": 31218,
+    "sha256": "d98a9b5f9eb9c0481e318f529759996da3305ff22708dafbab71f67bc3a6d1c5"
+  },
+  "original_external_inputs": {
+    "bytes": 21619,
+    "sha256": "089e5ee82a452f6c15090c0c094c0025bc448d9a8a2f72e3080a979268c707bc"
+  },
+  "phone_operations": 0,
+  "production_source_bytes_changed": false,
+  "public_builder": {
+    "bytes": 31218,
+    "sha256": "d98a9b5f9eb9c0481e318f529759996da3305ff22708dafbab71f67bc3a6d1c5"
+  },
+  "public_external_inputs": {
+    "bytes": 21553,
+    "sha256": "e1606daf5a556c09e03b22e2519c38f20f568c751059131465d3506771e5165d"
+  },
+  "schema": "hepta.public-recipe-projection997.v1",
+  "source_parent_version": 996,
+  "source_verifier": {
+    "bytes": 4656,
+    "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
+  },
+  "source_verifier_unchanged": true,
+  "version_code": 997
+}
