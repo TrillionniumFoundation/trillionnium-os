@@ -1,0 +1,35 @@
+{
+  "actual_complete_JAR_CodeSource": true,
+  "actual_parent_version": 993,
+  "business_pass": false,
+  "case_row_checks": 1386,
+  "cases": 42,
+  "checks": 1387,
+  "complete_jar": {
+    "bytes": 7653335,
+    "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+  },
+  "formal_seal_job": "1a2b2f0a5ae-d253-308f9",
+  "harness_argument_precheck": 1,
+  "historical_wide_counts_added_to_new_qualification": false,
+  "historical_wide_suites_reexecuted": false,
+  "model_executions": 0,
+  "new_replays_for_publication": 0,
+  "original_qualification_job": "1a2b2e9e800-d253-3081e",
+  "passed": true,
+  "phone_import_success_proven": false,
+  "phone_operations": 0,
+  "private_fixtures_distributed": false,
+  "production_overlay": false,
+  "qualification": {
+    "bytes": 8771,
+    "sha256": "5841b22512bb9ec547ab45cf4e674487e830cf77810c799eaaa6940157abd510"
+  },
+  "schema": "hepta.public-qualification994.scope.v1",
+  "scope": [
+    "Bounded import sampling through the 29-member flow.",
+    "Original 1500ms/3-sample quiet requirements and maximum eight retained samples.",
+    "Old and new invalid samples, worker identity changes, incomplete intervals and rollback boundaries."
+  ],
+  "version_code": 994
+}

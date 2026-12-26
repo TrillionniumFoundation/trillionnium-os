@@ -106,10 +106,20 @@ final class LocalModelImport implements AutoCloseable {
             app.requireModelImportIdle(request.service);request.lease.requireOwned();return null;
         });
     }
+    static void appendQuietSample(List<RecoveryQuiescence.Sample> samples,
+            RecoveryQuiescence.Sample next,int uid,int pid){
+        RecoveryQuiescence.confirm(samples,uid,pid);
+        List<RecoveryQuiescence.Sample> candidate=new ArrayList<RecoveryQuiescence.Sample>(samples);
+        if(candidate.size()==RecoveryQuiescence.MAX_SAMPLES)candidate.remove(1);
+        candidate.add(next);
+        RecoveryQuiescence.confirm(candidate,uid,pid);
+        samples.clear();
+        samples.addAll(candidate);
+    }
     private void quiet(List<RecoveryQuiescence.Sample> samples)throws Exception{
         app.taskSession().requireModelSettingsJournalIdle();
         if(samples.isEmpty())samples.addAll(RecoveryProcessInventory.awaitInitial(app));
-        else{samples.add(RecoveryProcessInventory.capture(app));RecoveryQuiescence.confirm(samples,android.os.Process.myUid(),android.os.Process.myPid());}
+        else appendQuietSample(samples,RecoveryProcessInventory.capture(app),android.os.Process.myUid(),android.os.Process.myPid());
         app.taskSession().requireModelSettingsJournalIdle();
     }
     private void perform(Request request){

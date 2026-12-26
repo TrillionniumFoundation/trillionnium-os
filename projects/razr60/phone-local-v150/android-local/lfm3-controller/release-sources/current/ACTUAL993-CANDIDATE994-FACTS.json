@@ -1,0 +1,105 @@
+{
+  "actual993_controller_publication_proven": false,
+  "actual994_controller_publication_completed": false,
+  "all_app_business_pass": false,
+  "any_993_or994_business_pass_claimed": false,
+  "candidate_build": "PUBLIC-BUILD-REUSE994.json",
+  "candidate_qualification": "PUBLIC-QUALIFICATION994.json",
+  "candidate_signature": {
+    "command_steps": 7,
+    "exit_code": 0,
+    "job_id": "1a2b2f61d6d-d253-309cf",
+    "output_complete": true,
+    "output_durable": true,
+    "result": {
+      "bytes": 4971,
+      "sha256": "3d75822878c3397cd88e0b18a8430a7ae7dcf170f1bf6f0a4057153a6ccefce9"
+    },
+    "signer_invocations": 1
+  },
+  "candidate_signed_apk": {
+    "bytes": 80503000,
+    "sha256": "933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef"
+  },
+  "candidate_state": "BUILT_NARROW_QUALIFIED_AND_SIGNED; PHONE_INSTALLATION_PENDING",
+  "current_live_idle_claimed": false,
+  "historical_controller_version": 991,
+  "latest_verified_phone_apk_sha256": "f77c56735e2c16379e77094b7febf12c0af3028664111b55c3c568769e23036a",
+  "latest_verified_phone_version": 993,
+  "latest_verified_phone_version_name": "0.993.0-local-bg-litert",
+  "mini5": {
+    "bundle_members": 29,
+    "full_private29_postimport_verification_completed": false,
+    "last_normal_UI_import_attempt_version": 991,
+    "last_normal_UI_import_outcome": "FAILED_INCOMPLETE_QUIET_INTERVAL",
+    "model_business_pass": false,
+    "new994_UI_import_tested": false,
+    "original_staging_receipts_completed": 29,
+    "staging_is_private_import": false,
+    "staging_receipt_version_scopes": {
+      "990": 4,
+      "991": 25
+    }
+  },
+  "new_builds_for_publication": 0,
+  "new_qualification_replays": 0,
+  "normal_upgrade_preparation": {
+    "actual_predecessor": 993,
+    "additional_exact_GPU_contracts": 1,
+    "historical_runtime_contracts": 8,
+    "installation_completed": false,
+    "original_historical_contracts_rewritten": false,
+    "target": 994
+  },
+  "original993_identity_observation": {
+    "exit_code": 0,
+    "job_id": "1a2b2ddfbb4-d253-306b5",
+    "output_complete": true,
+    "output_durable": true,
+    "phone_inputs": 0,
+    "result": {
+      "bytes": 4817,
+      "sha256": "e7564dce584638195365d7d6bb17de3270608abe0fced1c988c5e64aa602c8ab"
+    }
+  },
+  "original993_normal_install": {
+    "archive_roots": 7,
+    "directories_preserved": 4756,
+    "files_preserved": 42788,
+    "job_id": "1a2b2d6e22b-d253-305de",
+    "passed": true,
+    "result": {
+      "bytes": 57375815,
+      "sha256": "d944fcf5908088b106e22a6c0e0b4f1d7cb3a2aaf5e3d11ff2f9a3bb5e2d468f"
+    }
+  },
+  "original_failures_relabelled": false,
+  "phone_operations_for_publication": 0,
+  "quiet_fix": {
+    "UID_PID_start_ticks_and_no_other_workers_checks_retained": true,
+    "anchor_and_previous_latest_retained": true,
+    "bytes": 13075,
+    "continuous_monitoring_claimed": false,
+    "maximum_retained_samples": 8,
+    "minimum_interval_ms": 1500,
+    "minimum_samples": 3,
+    "new_sample_validated_before_commit": true,
+    "old_samples_validated_before_eviction": true,
+    "sha256": "301068fd5d27c4ffe95855a7a33a4c75e5e9b71b655e63e2c73bd0dfca65371e",
+    "source": "source/src/org/trillionnium/hepta/local/LocalModelImport.java"
+  },
+  "recorded_runtime": {
+    "compute": "gpu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "preservation_is_recommendation": false,
+    "raw_configuration": {
+      "bytes": 140,
+      "sha256": "3183745bb5fa44037951053be782a4f6384a7942f9a7fb5bb66d45bfba1d33b1"
+    },
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "schema": "hepta.actual993-candidate994.public-facts.v1",
+  "source_version": 994
+}

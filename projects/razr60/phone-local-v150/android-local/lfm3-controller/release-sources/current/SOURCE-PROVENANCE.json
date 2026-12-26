@@ -1,55 +1,105 @@
 {
-  "Mini5_Calculator_LiteRT_Product_Flight_functional_leaves_preserved": true,
-  "actual_parent_delta": {
-    "added": [],
-    "changed": [
-      "AndroidManifest.xml",
-      "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java",
-      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-      "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-      "src/org/trillionnium/hepta/local/LocalModelEngine.java"
-    ],
-    "removed": [],
-    "unchanged": 854
-  },
-  "actual_parent_manifest": {
-    "bytes": 158108,
-    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
-  },
-  "actual_signed_apk": {
-    "bytes": 80503000,
-    "sha256": "342f5cf6bcf6e8d86d971b5a72d2fb028c8816876e8bf45ae1e36247b6866ad1"
-  },
-  "build_recipe": "build/build_successor.py",
+  "actual993_source_changes_retained": [
+    "GeneralAppAxTargetContinuity.java",
+    "GeneralAppObservation.java",
+    "GeneralAppReadTaskResult.java"
+  ],
+  "actual993_to994_source_changes": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/LocalModelImport.java"
+  ],
+  "actual993_to994_source_same": 858,
+  "actual994_controller_publication_pending": true,
+  "business_qualified": false,
   "compiled_app": {
-    "bytes": 7650898,
-    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+    "bytes": 7653335,
+    "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
   },
-  "credentials_distributed": false,
-  "diagnostic_worker_is_not_default_inference_worker": true,
-  "independent_rebuild_proven": false,
+  "exact_original_source_bytes": true,
   "java_source_count": 571,
-  "native_source_provenance": "diagnostics/gdn991-oplower0/BUILD-PROVENANCE.json",
-  "new_build_or_model_execution": false,
-  "original_build_reused": "PUBLIC-BUILD-REUSE991.json",
-  "previous_public_source_version": 990,
-  "private_phone_records_distributed": false,
-  "public_qualification": "PUBLIC-QUALIFICATION991.json",
-  "public_recipe_projection": "PUBLIC-RECIPE-COMPARISON991.json",
-  "public_source_base_commit": "73dbf62b04738c5f551fccf06863622ea0503d2c",
-  "publication_parent_commit": "2dc3c8f27a66b93171a9e84c6f5f9bce064bbef8",
-  "retained_854_git_blobs_unchanged": true,
-  "schema": "hepta.public-source-provenance.v1",
-  "six_whole_leaf_sha_checks": true,
-  "source_bytes_equal_actual991_build_inputs": true,
-  "source_copies_transformed": false,
+  "latest_verified_phone_version": 993,
+  "new_builds": 0,
+  "new_qualification_replays": 0,
+  "new_signatures": 0,
+  "original_build_result": "ORIGINAL-BUILD-RESULT994.json",
+  "original_build_reuse": "PUBLIC-BUILD-REUSE994.json",
+  "phone994_installation_pending": true,
+  "phone_operations": 0,
+  "public991_to994_source_changes": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "e11236031ee8d7ad4419aa481910d121569860f193df676eaf4713e237f94a39"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "c7dd58b28ba4dde3af569e9e0e6483a2efca2d3c6322177f0233f003cfbae1a0"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 12588,
+        "sha256": "65daf8c03a16dfe4545b81192daafcce5a110bb5723170b3b6afdb59ea86960f"
+      },
+      "before": {
+        "bytes": 11053,
+        "sha256": "19cb676958bdc9e79189285b0edfe5809cc8645fdf4da0a99632d50585ae809b"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java"
+    },
+    {
+      "after": {
+        "bytes": 276508,
+        "sha256": "4a65053d02d9fde90486fcb28af31c130b601a29678115abac86c764ddb04597"
+      },
+      "before": {
+        "bytes": 274738,
+        "sha256": "a5c5b1708fdc65184249f5042e7b5e9f9b84e41bc2857a51f77b8d9e331a62f7"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 31163,
+        "sha256": "bdf0cb69bfe061f19b6bcba9dfb7093e3a5eda0f642fa1a46103ea956b53cc3f"
+      },
+      "before": {
+        "bytes": 30749,
+        "sha256": "faca07b9df3c9ca0723161da9afc950e237753077121f2c0271019e6bd693829"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java"
+    },
+    {
+      "after": {
+        "bytes": 13075,
+        "sha256": "301068fd5d27c4ffe95855a7a33a4c75e5e9b71b655e63e2c73bd0dfca65371e"
+      },
+      "before": {
+        "bytes": 12577,
+        "sha256": "c65cb7fdf223ebc503eac40f79c1d46ddde10942897e087f1cb203078cc54707"
+      },
+      "path": "src/org/trillionnium/hepta/local/LocalModelImport.java"
+    }
+  ],
+  "public991_to994_source_same": 855,
+  "public_predecessor_version": 991,
+  "qualification": "PUBLIC-QUALIFICATION994.json",
+  "recipe_projection": "PUBLIC-RECIPE-COMPARISON994.json",
+  "schema": "hepta.actual994.public-source-provenance.v1",
+  "signed_apk": {
+    "bytes": 80503000,
+    "sha256": "933c0098511e21bd95ab1aa91822fa6e17faabf52df568b3bcea149d0ad3abef"
+  },
+  "source_added": [],
+  "source_assembly": "Original candidate994-r2, rebased on the verified actual993 source; earlier 991-based r1 artifacts remain historical.",
   "source_count": 860,
   "source_manifest": {
     "bytes": 158109,
-    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
   },
-  "source_parent_version": 990,
-  "version_code": 991,
-  "version_name": "0.991.0-local-bg-litert"
+  "source_parent_version": 993,
+  "source_removed": [],
+  "version_code": 994,
+  "version_name": "0.994.0-local-bg-litert"
 }

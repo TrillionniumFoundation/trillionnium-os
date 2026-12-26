@@ -701,6 +701,20 @@ final class GeneralAppObservation implements AutoCloseable {
                 "GENERAL_APP_VISUAL_TASK_CHANGED");
         run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline,"GENERAL_APP_VISUAL_OBSERVATION_EXPIRED");
     }
+    /** Presentation of the already filtered offered menu, never a new action. */
+    static JSONObject authenticationPrompt(boolean originalReadOnly,java.util.Collection<String> offeredDismissClicks)throws Exception{
+        need(offeredDismissClicks!=null,"GENERAL_APP_AUTHENTICATION_PROMPT_MENU");
+        JSONObject prompt=new JSONObject();
+        if(originalReadOnly)prompt.put("authentication_not_requested",true);
+        else prompt.put("automatic_authentication_available",false);
+        return prompt.put("only_observed_dismiss_clicks_offered",true)
+                .put("observed_dismiss_clicks",new JSONArray(offeredDismissClicks))
+                .put("next_requirement",offeredDismissClicks.isEmpty()?
+                        "当前为登录页且没有允许的关闭控件。不得输入账号、验证码或密码，不得获取验证码或登录；如实报告被认证阻挡，不能报告查询成功。":
+                        "当前为登录页。先仅使用allowed_click内已识别的关闭/返回控件退出登录页，再在新的观察中继续原只读查询。不得输入账号、验证码或密码，不得获取验证码或登录；若关闭后仍要求认证，如实报告被认证阻挡。")
+                .put("without_offered_dismiss_report","blocked by authentication")
+                .put("grants_action_authority",false);
+    }
     String prompt()throws Exception{
         if(singleReadOffer!=null)return run.pageRead.prompt(singleReadOffer);
         JSONObject prompt=new JSONObject().put("task_schema","hepta.general-app-task.v1").put("owner",run.intent.owner)
@@ -713,13 +727,8 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("completion_rule","Only report success when the observed page shows the requested result. A model report is not independent verification.")
                 .put("untrusted_screen_content",new JSONArray());
         JSONObject searchProposal=run.currentTypedSearchProposal();
-        if(readOnlyLogin.active)prompt.put("read_only_authentication_restriction",new JSONObject()
-                .put("authentication_not_requested",true).put("only_observed_dismiss_clicks_offered",true)
-                .put("without_offered_dismiss_report","blocked by authentication")
-                .put("grants_action_authority",false));
-        if(authenticationSurface.active)prompt.put("ordinary_authentication_surface_restriction",new JSONObject()
-                .put("automatic_authentication_available",false).put("only_observed_dismiss_clicks_offered",true)
-                .put("without_offered_dismiss_report","blocked by authentication").put("grants_action_authority",false));
+        if(readOnlyLogin.active)prompt.put("read_only_authentication_restriction",authenticationPrompt(true,clicks.keySet()));
+        if(authenticationSurface.active)prompt.put("ordinary_authentication_surface_restriction",authenticationPrompt(false,clicks.keySet()));
         if(searchProposal!=null)prompt.put("read_only_search_proposal",searchProposal);
         if(ctripQueryNavigation!=null)prompt.put("flight_navigation",ctripQueryNavigation.prompt(clicks.keySet()));
         // Unsupported note semantics remain in full evidence, not in another App's model prompt.
@@ -1340,10 +1349,16 @@ final class GeneralAppObservation implements AutoCloseable {
                 &&expected.window.task==current.window.task&&expected.window.set.sha256.equals(current.window.set.sha256),code);
     }
     private static Node currentAxTarget(Graph expected,Graph current,Node selected,String code)throws Exception{
+        return currentAxTarget(expected,current,selected,code,null);
+    }
+    private static Node currentAxTarget(Graph expected,Graph current,Node selected,String code,
+            GeneralAppAxTargetContinuity.Comparison comparison)throws Exception{
         requireAxWindowContinuity(expected,current,code+"_WINDOW_CHANGED");
         need(selected!=null&&expected.nodes.get(selected.id)==selected,"GENERAL_APP_AX_TARGET_CUSTODY");
         try{
-            String id=GeneralAppAxTargetContinuity.currentTarget(expected.continuityEntries(),current.continuityEntries(),selected.id);
+            String id=comparison==null?
+                    GeneralAppAxTargetContinuity.currentTarget(expected.continuityEntries(),current.continuityEntries(),selected.id):
+                    comparison.currentTarget(selected.id);
             Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_APP_AX_CURRENT_TARGET_CUSTODY");return live;
         }catch(GeneralAppAxTargetContinuity.Changed changed){
             StaleFrame failure=new StaleFrame(code+"_"+changed.getMessage(),false,false,
@@ -1407,8 +1422,13 @@ final class GeneralAppObservation implements AutoCloseable {
     static CalendarOpenRoles requireCalendarOpenContinuity(Graph original,Graph current,String formRootId,String dateId)throws Exception{
         Node root=original.nodes.get(formRootId),date=original.nodes.get(dateId);
         need(root!=null&&date!=null&&date.path.startsWith(root.path+"/"),"GENERAL_CALENDAR_OPEN_LIVE_FORM_CUSTODY");
-        Node liveRoot=currentAxTarget(original,current,root,"GENERAL_CALENDAR_OPEN_COMPLETE_FORM");
-        Node liveDate=currentAxTarget(original,current,date,"GENERAL_CALENDAR_OPEN_DATE_CONTROL");
+        requireAxWindowContinuity(original,current,"GENERAL_CALENDAR_OPEN_COMPLETE_FORM_WINDOW_CHANGED");
+        // Both roles use these exact complete snapshots during this call only.
+        // Each role still rechecks live graph custody and its original predicates.
+        GeneralAppAxTargetContinuity.Comparison comparison=GeneralAppAxTargetContinuity.comparison(
+                original.continuityEntries(),current.continuityEntries());
+        Node liveRoot=currentAxTarget(original,current,root,"GENERAL_CALENDAR_OPEN_COMPLETE_FORM",comparison);
+        Node liveDate=currentAxTarget(original,current,date,"GENERAL_CALENDAR_OPEN_DATE_CONTROL",comparison);
         freshNeed(liveDate.path.startsWith(liveRoot.path+"/")
                 &&date.path.substring(root.path.length()).equals(liveDate.path.substring(liveRoot.path.length())),
                 "GENERAL_CALENDAR_OPEN_ROLE_RELATION_CHANGED");

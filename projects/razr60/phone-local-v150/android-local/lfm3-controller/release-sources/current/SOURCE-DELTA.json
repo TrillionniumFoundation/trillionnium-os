@@ -2,22 +2,18 @@
   "added_sources": [],
   "changed_sources": [
     "AndroidManifest.xml",
-    "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java",
-    "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-    "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
-    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-    "src/org/trillionnium/hepta/local/LocalModelEngine.java"
+    "src/org/trillionnium/hepta/local/LocalModelImport.java"
   ],
   "parent_source_manifest": {
-    "bytes": 158108,
-    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
+    "bytes": 158109,
+    "sha256": "04348696f5ade76390977432d1fac9953d93f5b937d9c78db9decd22226a8996"
   },
   "removed_sources": [],
-  "schema": "hepta.actual990-to991.approved-source-delta.v1",
+  "schema": "hepta.actual993-to994.approved-source-delta.v1",
   "source_manifest": {
     "bytes": 158109,
-    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
   },
-  "source_parent_version": 990,
-  "version_code": 991
+  "source_parent_version": 993,
+  "version_code": 994
 }

@@ -365,8 +365,12 @@ final class GeneralAppReadTaskResult {
                 .put("scope","Use only currently offered tools. Preserve the original literal. History, suggestions and model reports do not prove results. If reason is empty_result_stability_pending, use an offered wait for another independent observation; do not introduce extra input.");
         // Presentation only. This does not add an offered node, accept an input,
         // retry a stopped task, or change the independent completion proof.
+        boolean noAcceptedInput="no_current_observation_after_accepted_input".equals(s(proof,"reason"))
+                &&proof.has("accepted_attempt_ids")&&proof.getJSONArray("accepted_attempt_ids").length()==0
+                &&proof.has("query_attempt_id")&&proof.get("query_attempt_id")==JSONObject.NULL
+                &&proof.has("last_effect")&&proof.get("last_effect")==JSONObject.NULL;
         if("search".equals(s(intent,"kind"))&&!yes(proof,"verified")
-                &&"no_accepted_literal_query_edit".equals(s(proof,"reason")))
+                &&("no_accepted_literal_query_edit".equals(s(proof,"reason"))||noAcceptedInput))
             presented.put("next_requirement","本次原词尚未输入。先用当前允许的搜索入口进入编辑页，在新AX允许后原样输入literal，再用当前允许的提交控件查询并读回。滚动首页或推荐不算搜索；无可用入口则如实partial/failure。");
         return presented;
     }

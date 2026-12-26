@@ -1,0 +1,27 @@
+{
+  "current_live_identity_claimed": false,
+  "original_reservation": {
+    "bytes": 1184,
+    "sha256": "c87cdd260a078d99f76e05b5797cc8572b7ceb0d4572cf3480b9d8b528fef350"
+  },
+  "original_reservation_modified": false,
+  "original_source_parent_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "recorded_installed_discovery": {
+    "bytes": 4817,
+    "sha256": "e7564dce584638195365d7d6bb17de3270608abe0fced1c988c5e64aa602c8ab"
+  },
+  "reviewed_source_bridge": {
+    "bytes": 4395,
+    "sha256": "010011b0b1a022a71fb8b0e560e4ba959e90e1864082430826e877e455f89ed6"
+  },
+  "schema": "hepta.reserved994.actual993-source-parent.v1",
+  "source_parent_manifest": {
+    "bytes": 158109,
+    "sha256": "04348696f5ade76390977432d1fac9953d93f5b937d9c78db9decd22226a8996"
+  },
+  "source_parent_version": 993,
+  "version_code": 994
+}

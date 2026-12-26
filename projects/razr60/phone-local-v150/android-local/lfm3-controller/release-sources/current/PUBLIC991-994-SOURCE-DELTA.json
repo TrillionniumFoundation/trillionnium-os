@@ -1,0 +1,80 @@
+{
+  "actual993_to994_changed_sources": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/LocalModelImport.java"
+  ],
+  "actual_production_parent_version": 993,
+  "added": [],
+  "after_manifest": {
+    "bytes": 158109,
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
+  },
+  "after_version": 994,
+  "before_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "before_version": 991,
+  "changed": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "e11236031ee8d7ad4419aa481910d121569860f193df676eaf4713e237f94a39"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "c7dd58b28ba4dde3af569e9e0e6483a2efca2d3c6322177f0233f003cfbae1a0"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 12588,
+        "sha256": "65daf8c03a16dfe4545b81192daafcce5a110bb5723170b3b6afdb59ea86960f"
+      },
+      "before": {
+        "bytes": 11053,
+        "sha256": "19cb676958bdc9e79189285b0edfe5809cc8645fdf4da0a99632d50585ae809b"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java"
+    },
+    {
+      "after": {
+        "bytes": 276508,
+        "sha256": "4a65053d02d9fde90486fcb28af31c130b601a29678115abac86c764ddb04597"
+      },
+      "before": {
+        "bytes": 274738,
+        "sha256": "a5c5b1708fdc65184249f5042e7b5e9f9b84e41bc2857a51f77b8d9e331a62f7"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 31163,
+        "sha256": "bdf0cb69bfe061f19b6bcba9dfb7093e3a5eda0f642fa1a46103ea956b53cc3f"
+      },
+      "before": {
+        "bytes": 30749,
+        "sha256": "faca07b9df3c9ca0723161da9afc950e237753077121f2c0271019e6bd693829"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java"
+    },
+    {
+      "after": {
+        "bytes": 13075,
+        "sha256": "301068fd5d27c4ffe95855a7a33a4c75e5e9b71b655e63e2c73bd0dfca65371e"
+      },
+      "before": {
+        "bytes": 12577,
+        "sha256": "c65cb7fdf223ebc503eac40f79c1d46ddde10942897e087f1cb203078cc54707"
+      },
+      "path": "src/org/trillionnium/hepta/local/LocalModelImport.java"
+    }
+  ],
+  "phone_operations": 0,
+  "removed": [],
+  "same": 855,
+  "schema": "hepta.public991-to-candidate994.source-delta.v1",
+  "source_count": 860
+}

@@ -14,6 +14,7 @@ import java.util.Map;
  * original run, selected UID/task, live window proof and dispatch deadline. */
 final class GeneralAppAxTargetContinuity {
     private GeneralAppAxTargetContinuity(){}
+    private static final java.util.regex.Pattern CHILD_INDEX = java.util.regex.Pattern.compile("0|[1-9][0-9]{0,2}");
 
     static final class Entry {
         final String id,parent,path,state,ancestorState;
@@ -76,6 +77,32 @@ final class GeneralAppAxTargetContinuity {
     static String currentTarget(Collection<Entry> before,Collection<Entry> current,
             String originalId)throws Changed{
         Inventory old=Inventory.checked(before),now=Inventory.checked(current);
+        return currentTarget(old,now,originalId);
+    }
+
+    /** One synchronous comparison of the same two complete immutable inventories.
+     * Only derived indexes are reused; every target still runs the original
+     * identity, state, ancestor and full-subtree predicates. No live read,
+     * deadline, permission or input claim is cached here. */
+    static final class Comparison {
+        private final Collection<Entry> before,current;
+        private Inventory old,now;
+        private Comparison(Collection<Entry> before,Collection<Entry> current){
+            this.before=before==null?null:java.util.Collections.unmodifiableList(new java.util.ArrayList<>(before));
+            this.current=current==null?null:java.util.Collections.unmodifiableList(new java.util.ArrayList<>(current));
+        }
+        String currentTarget(String originalId)throws Changed{
+            if(old==null){
+                Inventory checkedBefore=Inventory.checked(before),checkedCurrent=Inventory.checked(current);
+                old=checkedBefore;now=checkedCurrent;
+            }
+            return GeneralAppAxTargetContinuity.currentTarget(old,now,originalId);
+        }
+    }
+    static Comparison comparison(Collection<Entry> before,Collection<Entry> current){
+        return new Comparison(before,current);
+    }
+    private static String currentTarget(Inventory old,Inventory now,String originalId)throws Changed{
         Entry selected=old.ids.get(originalId);
         require(selected!=null,"SOURCE_TARGET_MISSING");
         Entry live=now.identities.get(selected.identity);
@@ -164,7 +191,7 @@ final class GeneralAppAxTargetContinuity {
                     Entry parent=value.ids.get(entry.parent);
                     require(parent!=null&&entry.path.startsWith(parent.path+"/"),"PARENT_CHAIN");
                     String index=entry.path.substring(parent.path.length()+1);
-                    require(index.matches("0|[1-9][0-9]{0,2}"),"CHILD_PATH");
+                    require(CHILD_INDEX.matcher(index).matches(),"CHILD_PATH");
                     require(Integer.parseInt(index)<parent.children,"CHILD_INDEX");
                     Integer count=counts.get(parent.id);counts.put(parent.id,count==null?1:count+1);
                 }

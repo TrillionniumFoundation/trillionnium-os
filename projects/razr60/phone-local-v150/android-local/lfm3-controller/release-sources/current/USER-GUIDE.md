@@ -1,22 +1,22 @@
-# Hepta user guide — actual 991 source and continuation
+# Hepta user guide — signed 994 source candidate
 
-**The latest verified Phone binary is 991, and its C991/U991 binding is complete. The source in this directory is the exact 991 snapshot; its six-leaf change from 990 preserves the Mini5, Calculator, Flight and Product additions. Publishing the source has not rebuilt or rerun them. This record contains no completed 991 business task or complete Mini5 import.** [Recorded 991 project status](STATUS.json) · [991 continuation facts](ACTUAL991-CONTINUATION-FACTS.json) · [Original 990 evidence](FINAL-EVIDENCE990.md)
+**The published source is the signed 994 candidate; the last authenticated Phone version in this checkpoint is993. Candidate installation, its controller binding and Phone acceptance are pending. The994 source preserves the 993 changes and repairs bounded sampling in ordinary Mini5 import.** [Recorded project state](STATUS.json) · [Layered facts](ACTUAL993-CANDIDATE994-FACTS.json) · [Build instructions](BUILD.md)
 
 ## Start from the ordinary Phone page
 
 Open Hepta, check accessibility and required permissions, select an App, enter a specific task and press Start. The product creates its local session, target background display and worker on the Phone. The HOST-created outer control display used by the test harness is not a production prerequisite.
 
-Initial permission or owner preselection still needs a visible page. After handoff, the Application holds the session; Main's onStop/onDestroy removes preview and UI listeners, and session currentness does not require Main focus. This is source-supported behavior, not a completed 990/991 concurrent-main, USB-disconnection or wireless-reconnection test. [Source evidence](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json)
+Initial permission or owner preselection still needs a visible page. After handoff, the Application holds the session; Main's onStop/onDestroy removes preview and UI listeners, and session currentness does not require Main focus. This is source-supported behavior, not a completed993/994 concurrent-main, USB-disconnection or wireless-reconnection test. [Source evidence](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json)
 
 ## Check the actual saved model
 
-The installation preserved **Qwen3.5-4B / NPU / 8192 / 4 threads**. Preservation is not a recommendation or a new numerical pass. Later settings may change it; use the Phone UI's saved value.
+The last authenticated stream used a **Qwen3.5-4B / GPU / 8192 / 4 threads** configuration. This records preserved state, not a recommendation or a new numerical pass. Settings may change later; use the Phone UI's actual saved value.
 
 | Route | Next use | Limit |
 | --- | --- | --- |
-| LFM3 / NPU / 8192 / 4 | First business candidate | One full Notally task passed on 637; no 990/991 or all-App pass follows |
+| LFM3 / NPU / 8192 / 4 | First business candidate | One full Notally task passed on 637; no993/994 or all-App pass follows |
 | Gemma4 E2B / GPU / 4096 / 4 | Alternative, checked per workflow | 637 Note passed; 640 generic Calculator failed. The new 990 typed calculator route requires explicitly selecting Calculator |
-| Mini5 15B MoE | Receive, import and verify before selection | No complete private-29-file or 991 business acceptance is recorded here |
+| Mini5 15B MoE | Receive, import and verify before selection | No complete private-29-file or993/994 business acceptance is recorded here |
 | Qwen3.5-4B / NPU | Preserved experimental route | Original CPU/HTP cross-backend gates and strict generated-object checks failed |
 
 [637 Note comparison](NOTALLY637-MODEL-COMPARISON.md) · [Original Qwen metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
@@ -27,7 +27,7 @@ MTP is off in the audited Gemma route. Model size, MoE architecture and valid JS
 
 Keep the existing usable runtime selected while the normal Receiver flow transfers all **29 fixed members** and saves each completion receipt. Then use **“导入已传入模型”** (import transferred model), complete the read-only full-content check of all private members, and select Mini5 through ordinary settings.
 
-Four original READY receipts under 990 precede the later upgrade; use their separate 991 preservation/identity reconciliation and the original once-only transfer rules when continuing. Do not reinterpret those four receipts as a complete import.
+All 29 original staging receipts have closed: four under 990 and25 under 991. The ordinary 991 UI import then stopped with “incomplete quiet interval.” The994 source repairs that sampling limit, but the corrected normal import and complete private29 check remain pending. Preserve the original receipts and use the matching actual installation binding; staging completion is not private import.
 
 This is the pinned 15B MoE bundle, separate from the 35B ZIP. Transfer and import retain their original content and space checks. The receiver flow cleans staging after import and verification have closed. A prepared source route does not mean the Phone files are already imported.
 
@@ -37,7 +37,7 @@ Include the App, exact content or query fields, required readback and operation 
 
 - Notes: use a unique title and full body; require save, leave, reopen and literal readback.
 - Calculator: explicitly select Calculator, provide a complete expression such as `137 × 24`, and require readback. Gemma's new typed route is for that manual selection; automatic App selection retains its separate generic route.
-- Flights: specify date, departure/arrival, passengers and cabin; request query and real results only. The continuation preserves guest-return checks; a successful Phone query on the later 991 installation is still pending.
+- Flights: specify date, departure/arrival, passengers and cabin; request query and real results only. The continuation preserves guest-return checks; a successful Phone query on the new candidate is still pending.
 - Products: preserve the full query and request actual name, price and visible labeled specifications, with browsing-only limits. A search card, model number or marketing phrase is not a specification result.
 
 Specialized routes differ by model. Selecting Mini5, LFM3 or Gemma does not grant all Qwen-only tools. The new frozen note target-set automatic selection remains Qwen-only. Generic actions keep their actual observation, ownership and action gates.
