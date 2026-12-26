@@ -6,10 +6,16 @@
   "version_name": "0.630.0-local-bg-litert",
   "source_parent_version": 629,
   "recorded_build_time_installed_predecessor_version": 629,
-  "status": "COMPLETE_BUILD_FULL_JAR_QUALIFICATION_AND_SIGNING_PASSED; ACTUAL_INSTALLATION_AND_PUBLICATION_PENDING",
-  "last_verified_installed_version": 629,
-  "actual630_installation": null,
-  "actual630_controller_publication": null,
+  "status": "COMPLETE_BUILD_FULL_JAR_QUALIFICATION_SIGNING_NORMAL_INSTALLATION_AND_CONTROLLER_PUBLICATION_PASSED; BUSINESS_PENDING",
+  "last_verified_installed_version": 630,
+  "actual630_installation": {
+    "bytes": 54561367,
+    "sha256": "22a455ece50fdb5d3d97efea335149e1a339702affa509bce59add496dfa9f72"
+  },
+  "actual630_controller_publication": {
+    "bytes": 2971,
+    "sha256": "f5b8e621c666d8163a12340b02661e2335e8771420cde6d4087f32b11d2a8171"
+  },
   "phone_success_claimed": false,
   "source_scope": {
     "source_files": 1995,
@@ -152,7 +158,8 @@
       "changed_member": "GeneralAppSession$Run",
       "effect_qualification": "JD paragraph source scope only"
     },
-    "final_factory_status": "PENDING_NORMAL_EIGHT_CONTRACT_INPUTS"
+    "final_factory_status": "ACTUAL630_BOUND_AND_PUBLISHED",
+    "actual_identity_remained_null_during_functional_preparation": true
   },
   "native": {
     "from_source629": {
@@ -181,7 +188,15 @@
     "context_tokens": 8192,
     "threads": 4,
     "selected_configuration_requires_fresh_locked_before_after_verification": true,
-    "no_default_profile_overwrite": true
+    "no_default_profile_overwrite": true,
+    "normal630_contracts_verified": 8,
+    "actual_selected_configuration_preserved": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "lfm2.5-8b-a1b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    }
   },
   "public_boundaries": {
     "current629_source_unchanged": true,

@@ -7,8 +7,8 @@
   "source_parent_version": 626,
   "recorded_build_time_installed_predecessor_version": 626,
   "source_parent_was_installed_at_build": true,
-  "last_verified_phone_version": 629,
-  "last_verified_phone_version_name": "0.629.0-local-bg-litert",
+  "last_verified_phone_version": 630,
+  "last_verified_phone_version_name": "0.630.0-local-bg-litert",
   "source_parent_is_not_runtime_parent": true,
   "source_public_rebuild": "PASSED",
   "owner_apk_signing": "PASSED",
@@ -172,5 +172,19 @@
     "facts": "../candidates/production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json",
     "current629_source_unchanged": true,
     "phone_improvement_not_inferred": true
-  }
+  },
+  "public_source_snapshot_version": 629,
+  "public_source630_projection": "PENDING_INDEPENDENT_PUBLIC_REBUILD",
+  "latest_installation_facts": "INSTALLATION630-FACTS.json",
+  "latest_controller_publication_facts": "CONTROLLER630-FACTS.json",
+  "latest630_business_acceptance": "PENDING_ACTUAL_TASKS",
+  "latest630_phone_passes_inferred_from_installation": 0,
+  "latest_verified_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm2.5-8b-a1b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "latest_runtime_sha256": "529aeed7a2799fa86663bec7a07cf3a80cfef36e2af0f30d6334999c32d452ff"
 }

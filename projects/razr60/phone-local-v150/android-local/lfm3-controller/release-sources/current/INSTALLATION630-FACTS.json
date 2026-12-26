@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.public630.normal-installation-facts.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 630,
+  "version_name": "0.630.0-local-bg-litert",
+  "source_parent_version": 629,
+  "actual_installation_predecessor": 629,
+  "passed": true,
+  "installed": true,
+  "original_job": "1a2b04156ff-d253-2b741",
+  "original_job_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_stderr_bytes": 0,
+  "original_install_result": {
+    "bytes": 54561367,
+    "sha256": "22a455ece50fdb5d3d97efea335149e1a339702affa509bce59add496dfa9f72"
+  },
+  "normal_mode": "--install-once",
+  "automatic_retry": false,
+  "installed_apk": {
+    "bytes": 80539895,
+    "sha256": "e00f117beaae33dcac2a35b5c47867ddd379d53b195426bd369cc7e21a17d290"
+  },
+  "same_certificate_preserved": true,
+  "full_original_identity_verified": true,
+  "private_device_identity_omitted": true,
+  "selected_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm2.5-8b-a1b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "selected_runtime_bytes": 143,
+  "selected_runtime_sha256": "529aeed7a2799fa86663bec7a07cf3a80cfef36e2af0f30d6334999c32d452ff",
+  "selected_runtime_before_after_identical": true,
+  "selected_model": {
+    "bytes": 4844678368,
+    "sha256": "48ed1465d761311b2fd57b7fb46cf969a20b3a8281945b04e10f52bd1609e715",
+    "full_hash_and_owned_file_stat_before_after_verified": true
+  },
+  "normal_supported_runtime_contracts": 8,
+  "original_seven_contracts_unchanged": true,
+  "optional_sico_pair": {
+    "complete_pair_present_at_install": true,
+    "full_hash_and_stat_preserved": true,
+    "runtime_selection_changed": false,
+    "files": [
+      {
+        "bytes": 2634336864,
+        "sha256": "5038943f1ac81f928b3a99428bff791c9549200ff920a20d4bd98b93cb67cdc4"
+      },
+      {
+        "bytes": 672423552,
+        "sha256": "94a13556cfb9079d96a6e04787e587a18829cbb6b04f42e4831999e72b9777e3"
+      }
+    ]
+  },
+  "complete_protected_archives": {
+    "roots": 7,
+    "files": 40433,
+    "directories": 4582,
+    "before_preinstall_after_identical": true,
+    "historical_basis_files": 40035,
+    "historical_basis_directories": 4544,
+    "historical_baseline_not_used_as_current_file_count": true
+  },
+  "protected_history_and_preferences_preserved": true,
+  "accessibility_setting_preserved": true,
+  "ten_domain_idle_verified_for_install": true,
+  "current_idle_inferred": false,
+  "native_members_retained": 74,
+  "native_members_replaced": 0,
+  "native_members_added": 0,
+  "main_screen_inputs": 0,
+  "cover_screen_inputs": 0,
+  "business_actions": 0,
+  "private_writes": 0,
+  "app_business_passes_claimed": 0,
+  "model_or_numerical_pass_inferred": false,
+  "actual_install_join": {
+    "bytes": 145700,
+    "sha256": "656931c6f331729e4a0b2fb459a4b1a5c1ca996cfa22cd110047949760f3bf15"
+  },
+  "historical_failures_relabelled": false,
+  "raw_phone_records_distributed": false
+}
