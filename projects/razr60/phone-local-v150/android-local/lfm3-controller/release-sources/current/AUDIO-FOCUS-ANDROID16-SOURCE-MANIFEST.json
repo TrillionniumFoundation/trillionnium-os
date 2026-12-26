@@ -52,5 +52,83 @@
       "sha256": "bac21f143f9618263bab68f6876d17f26bf9b6aa903b260f728c8965fd0980cf",
       "git_blob": "0a1bfd55e77fd2af91dd73050bd3197f9ac23b77"
     }
-  ]
+  ],
+  "native_play_audio_review": {
+    "schema": "hepta.public.android16.native-play-audio-source-review.v1",
+    "repository": "platform/frameworks/av",
+    "fixed_tag": "android-16.0.0_r1",
+    "relationship_to_original_focus_review": "Separate fixed upstream source domains; not a claim that both revisions form the device vendor build.",
+    "pin_origin": "Complete-file bytes and SHA-256 recorded by the original read-only HTTP jobs; this amendment reviewed their returned function blocks.",
+    "sources": [
+      {
+        "path": "services/audioflinger/Tracks.cpp",
+        "url": "https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/Tracks.cpp",
+        "bytes": 150631,
+        "sha256": "b77d03f98d215a2ce3db9ec92d2988c2df45aeae4e18e46dc16fe26510ea7327",
+        "reviewed_blocks": [
+          "OpPlayAudioMonitor::createIfNeeded",
+          "OpPlayAudioMonitor::onFirstRef",
+          "OpPlayAudioMonitor::checkPlayAudioForUsage",
+          "PlayAudioOpCallback::opChanged"
+        ]
+      },
+      {
+        "path": "services/audioflinger/PlaybackTracks.h",
+        "url": "https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/PlaybackTracks.h",
+        "bytes": 24630,
+        "sha256": "9d01f168560cb70a58725486146c5d7f5dba2cd70324e256704123d5bc72d9dc",
+        "reviewed_blocks": [
+          "isPlaybackRestrictedOp",
+          "isPlaybackRestricted"
+        ]
+      },
+      {
+        "path": "services/audioflinger/Threads.cpp",
+        "url": "https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/Threads.cpp",
+        "bytes": 478411,
+        "sha256": "7f238a6b5a37419f2b6ef7c408f3ff74489764780682938ecd1de9323c845be7",
+        "reviewed_blocks": [
+          "fast track volume restriction",
+          "ordinary mixer volume restriction",
+          "direct left/right gain restriction"
+        ]
+      }
+    ],
+    "original_read_receipts": [
+      {
+        "job_id": "1a2b2ad9c64-d253-2ff89",
+        "bytes": 6303,
+        "sha256": "c1c622888226af7f9ccca354f2673d7a0ca4d152695bdf761c68f1cb81d58457",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "stderr_bytes": 0
+      },
+      {
+        "job_id": "1a2b2ae8251-d253-2ffa0",
+        "bytes": 11558,
+        "sha256": "7bed122618d0cf21ec539cdaf3195dc8b9d4cc885c49ad6251bd2077799401ae",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "stderr_bytes": 0
+      }
+    ],
+    "monitor_exemptions": [
+      "isServiceUid(uid)",
+      "AUDIO_STREAM_ENFORCED_AUDIBLE",
+      "AUDIO_FLAG_BYPASS_INTERRUPTION_POLICY"
+    ],
+    "playback_identity": [
+      "complete_uid",
+      "package_name",
+      "usage"
+    ],
+    "display_id_routing_proven": false,
+    "oem_equivalence_proven": false,
+    "phone_playback_or_focus_test_performed": false,
+    "appops_changes": 0,
+    "global_volume_changes": 0,
+    "phone_operations": 0
+  }
 }

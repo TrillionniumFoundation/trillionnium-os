@@ -1,6 +1,6 @@
 # Hepta user guide — actual 991 source and continuation
 
-**The latest verified Phone binary is 991, and its C991/U991 binding is complete. The source in this directory is the exact 991 snapshot; its six-leaf change from 990 preserves the Mini5, Calculator, Flight and Product additions. Publishing the source has not rebuilt or rerun them. This record contains no completed 991 business task or complete Mini5 import.** [Current status](STATUS.json) · [991 continuation facts](ACTUAL991-CONTINUATION-FACTS.json) · [Original 990 evidence](FINAL-EVIDENCE990.md)
+**The latest verified Phone binary is 991, and its C991/U991 binding is complete. The source in this directory is the exact 991 snapshot; its six-leaf change from 990 preserves the Mini5, Calculator, Flight and Product additions. Publishing the source has not rebuilt or rerun them. This record contains no completed 991 business task or complete Mini5 import.** [Recorded 991 project status](STATUS.json) · [991 continuation facts](ACTUAL991-CONTINUATION-FACTS.json) · [Original 990 evidence](FINAL-EVIDENCE990.md)
 
 ## Start from the ordinary Phone page
 

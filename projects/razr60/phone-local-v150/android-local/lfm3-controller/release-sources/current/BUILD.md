@@ -66,7 +66,7 @@ The signed output is an existing artifact. Reproducing its signature requires th
 
 The public [VERSION-RESERVATION.json](VERSION-RESERVATION.json) removes the original HOST path fields. The original producer namespace tag remains because the original builder checks it; it is historical build provenance and confers no current device ownership. The external lock updates only that projected record's pin and the one diagnostic input locator described above. Every binary content pin remains unchanged. [Exact projection record](PUBLIC-RECIPE-COMPARISON991.json)
 
-The original prebuild `signed:false`, `installed:false` and pending-output fields retain their preparation-time meaning. The completed installation and C991/U991 publication are recorded separately in [991 continuation facts](ACTUAL991-CONTINUATION-FACTS.json) and [current status](STATUS.json).
+The original prebuild `signed:false`, `installed:false` and pending-output fields retain their preparation-time meaning. The completed installation and C991/U991 publication are recorded separately in [991 continuation facts](ACTUAL991-CONTINUATION-FACTS.json) and [Recorded 991 project status](STATUS.json).
 
 ## Diagnostic source boundary and history
 

@@ -1,4 +1,4 @@
-# Android 16 TAKE_AUDIO_FOCUS 源码核查
+# Android 16 音频焦点与原生播放限制源码核查
 
 本次固定 AOSP frameworks/base 提交 `99b01a65cc4c104933788b3143285ab6bae65827`（读取时的 android16-release）。六份完整官方源码及 SHA-256/Git blob 见 AUDIO-FOCUS-ANDROID16-SOURCE-MANIFEST.json。没有 Phone 操作、设置修改或音频测试；未证明 Motorola 系统与该提交相同。
 
@@ -29,9 +29,27 @@ notifyTopOfAudioFocusStack 可让原栈内请求恢复 gain，不重新调用 Ha
 
 正常 abandon、Binder death、应用 suspension、特权/注册策略的 focus-loss 是另外的移除流程，不能等同于修改 AppOps。本次未调用这些接口。
 
+## 原生 PLAY_AUDIO 路径补查
+
+此补查另固定到 **AOSP frameworks/av 的 android-16.0.0_r1 标签**，不把它与上述 frameworks/base 提交混为同一次系统构建。两份原始 HOST 读取记录都完整结束、退出码为 0；它们记录了三份官方文件的完整大小、SHA-256 和下面的函数片段。来源与读取记录的内容 pin 已补入 [同一来源清单](AUDIO-FOCUS-ANDROID16-SOURCE-MANIFEST.json)。
+
+[Tracks.cpp](https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/Tracks.cpp) 的 OpPlayAudioMonitor 确实检查并监听 OP_PLAY_AUDIO。建立适用的 track monitor 时会先按播放 usage、完整 UID 和包名查询模式；有包名时注册模式监听。收到对应模式变更后会再次查询，并更新该 track 的原子允许状态；offload 线程还会被唤醒，以免模式更新等待数秒。这条接线因此也可影响已存在、且装有该 monitor 的 track，不限于下一次创建播放器。
+
+[PlaybackTracks.h](https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/PlaybackTracks.h) 把 monitor 的不允许结果纳入 isPlaybackRestrictedOp，再与独立的播放控制限制合成 isPlaybackRestricted。[Threads.cpp](https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-16.0.0_r1/services/audioflinger/Threads.cpp) 的已审 fast、普通混音和 direct 路径据此将音量或左右声道增益置零。**因此，不能因为 Java PlayerBase 中没有旧检查，就推断 Android 16 没有 PLAY_AUDIO 的播放静音执行路径。**
+
+createIfNeeded 同时明确保留三个不创建此 monitor 的分支：
+
+- isServiceUid 判定的服务 UID；
+- 经音频策略过滤为 ENFORCED_AUDIBLE 的流；
+- 带 BYPASS_INTERRUPTION_POLICY 标志的音频属性。
+
+该 monitor 使用播放归属 UID、包名和 usage，未按虚拟屏 ID 分流。它能提供的是适用 track 的播放限制，不能由此推导独立音频设备、虚拟屏音频路由或“只静音这个窗口”。共享 UID、目标 user 的完整 UID、原模式记录与恢复仍是另外的前提。
+
 ## 项目边界
 
-这是新请求准入限制的源码依据；不证明播放停止、静音、音频路由隔离或主屏音频完全不受影响。PLAY_AUDIO 应单独审阅。没有修改640生产源码或写Phone执行器。实际目标/系统的焦点状态及新请求结果仍未测试。
+焦点准入与原生播放静音是两条不同的调用链。PLAY_AUDIO 的原生监听存在，并不补上 TAKE_AUDIO_FOCUS 对旧 target SDK、特权调用者及已有/排队焦点的上述限制；修改播放模式也不是撤销焦点的证明。此次没有改变 AppOps、全局音量、生产源码或 Phone 执行器。
+
+这些是固定 AOSP 来源的源码结论。未核 Motorola 固件与这两组来源完全一致，未在设备上验证既有播放、新播放、焦点恢复或主屏并发体验；因此不能据此将 18 个媒体目标整体视为已隔离或已验收。
 
 ## 官方固定来源
 

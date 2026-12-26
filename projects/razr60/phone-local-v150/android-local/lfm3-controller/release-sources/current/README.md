@@ -2,7 +2,7 @@
 
 **The latest verified Phone installation is 991 / `0.991.0-local-bg-litert`, and C991/U991 are bound to its original successful upgrade. This directory now publishes the exact 991 production source: 860 files, including 571 production Java files.** Relative to the original 990 source, 854 files are unchanged and six change. The publication reuses the original build/sign/installation evidence and does not independently rebuild or execute a new task. [991 source provenance](SOURCE-PROVENANCE991.json) · [991 installation and continuation facts](ACTUAL991-CONTINUATION-FACTS.json). No completed 991 business task or full Mini5 import is included.
 
-[Current status](STATUS.json) · [Original 990 installation facts](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json) · [990 evidence and limits](FINAL-EVIDENCE990.md) · [Build instructions](BUILD.md) · [中文使用指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
+[Recorded 991 project status](STATUS.json) · [Original 990 installation facts](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json) · [990 evidence and limits](FINAL-EVIDENCE990.md) · [Build instructions](BUILD.md) · [中文使用指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
 
 ## Current 991 source checkpoint
 
