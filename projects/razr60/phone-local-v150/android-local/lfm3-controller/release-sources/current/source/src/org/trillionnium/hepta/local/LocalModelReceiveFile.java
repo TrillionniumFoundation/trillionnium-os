@@ -41,7 +41,7 @@ final class LocalModelReceiveFile implements AutoCloseable {
         if(ASSET.bundle||ASSET.pin==null||ASSET.pin.bytes!=BYTES||!SHA256.equals(ASSET.pin.sha256)
                 ||!FILENAME.equals(ASSET.pin.filename))throw new IllegalStateException("fixed receiver asset differs");
     }
-    /** Ten exact staged assets; callers supply no paths, sizes, digests or profile overrides. */
+    /** Eleven exact staged assets; callers supply no paths, sizes, digests or profile overrides. */
     static LocalModelImportAsset fixedAsset(String id){
         ModelProfile profile;boolean projector=false;
         if((ModelProfile.LFM3.id+"/model").equals(id))profile=ModelProfile.LFM3;
@@ -54,7 +54,8 @@ final class LocalModelReceiveFile implements AutoCloseable {
         else if((ModelProfile.LFM3_VL_2B.id+"/projector").equals(id)){profile=ModelProfile.LFM3_VL_2B;projector=true;}
         else if((ModelProfile.SICO_GUI_4B.id+"/model").equals(id))profile=ModelProfile.SICO_GUI_4B;
         else if((ModelProfile.SICO_GUI_4B.id+"/projector").equals(id)){profile=ModelProfile.SICO_GUI_4B;projector=true;}
-        else throw new IllegalArgumentException("receiver asset is not one of the ten fixed files");
+        else if((ModelProfile.GEMMA4_E2B_LITERT021.id+"/model").equals(id))profile=ModelProfile.GEMMA4_E2B_LITERT021;
+        else throw new IllegalArgumentException("receiver asset is not one of the eleven fixed files");
         LocalModelImportAsset value=LocalModelStagedSource.named(id);
         VlmResultContract.Profile visual=projector?VlmResultContract.named(profile.id):null;
         long bytes=projector?visual.projectorBytes:profile.bytes;

@@ -60,7 +60,8 @@ final class ContactsModelReadResource implements ContactsModelObservation.Source
         if(app==null||selected==null||owner==null||!ContactsReadOnlyPlan.applies(selected.target))
             throw new IllegalArgumentException("CONTACTS_MODEL_EXACT_TARGET");
         owner.requireCurrent();GeneralAppPageReadResult.requireOwner(owner.owner(),selected.choice.label,owner.authorization());
-        if(!GeneralAppNativeSearchProposal.configured(owner.runtime().configuration()))
+        if(owner.runtime().configuration().profile!=ModelProfile.QWEN35_4B
+                ||!GeneralAppNativeSearchProposal.configured(owner.runtime().configuration()))
             throw new IllegalStateException("CONTACTS_MODEL_QWEN_CONFIGURATION");
         this.app=app;this.owner=owner;this.selected=selected;this.task=task;LocalInference.TaskCleanup.requireTaskId(task);
         files=new QualificationScopeConfig.FilesRoot(app);journal=new File(files.path,ContactsModelReadContract.JOURNAL);

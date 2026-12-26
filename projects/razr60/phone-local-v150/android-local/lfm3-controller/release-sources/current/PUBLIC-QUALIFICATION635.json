@@ -1,0 +1,305 @@
+{
+  "actual_case_invocations": 485,
+  "actual_counted_checks": 3938,
+  "android_provider_or_binder_executed": false,
+  "checks_complete": false,
+  "complete": true,
+  "complete_private_test_inputs_distributed": false,
+  "contacts_android_lifecycle_executed": false,
+  "corrected_test_boundary": "Two negative cases now catch their exact production IOException codes; production and all existing assertions are unchanged. Two exact-code assertions were added.",
+  "corrected_test_role": "readonly_auth_guard",
+  "counting_boundary": "Case invocations overlap across suites. Legacy consumer cases and fixture variants remain separately identified; this is not a unique-behavior count.",
+  "full_flight_product_controller_validation_executed": false,
+  "historical_other_version_scores_counted_as_new": false,
+  "initial_attempt_passed": false,
+  "initial_same_release_attempt": {
+    "bytes": 12458,
+    "sha256": "e5649cfe68dbf150d68c2d6af7d6da2d136ffc9593b94b19c63e8297fe6fbbf8"
+  },
+  "model_executions": 0,
+  "native_executions": 0,
+  "network_calls": 0,
+  "original_aggregate": {
+    "bytes": 14715,
+    "sha256": "ef8f7c97440fb4dcc9c5ea6a51bee9166ce5ea6e35d103fc1d02bf1066884303"
+  },
+  "original_build": {
+    "bytes": 5778,
+    "sha256": "cc2a1027b219cf5eedec69a587f7dda4e91ffd9adf2dad377af066b6f19487e8"
+  },
+  "passed": true,
+  "phone_business_claimed": false,
+  "phone_operations": 0,
+  "private_fixture_contents_distributed": false,
+  "production_jar": {
+    "bytes": 7578042,
+    "sha256": "c9c19fb5c9519a3042e477e45b5bdc65c35fe94b49848731ee13f627dacdfe1b"
+  },
+  "production_overlay": false,
+  "production_sources_recompiled_by_tests": false,
+  "roles": [
+    "moto_history",
+    "main_vd_recents",
+    "business_contracts",
+    "moto_receipt_compat",
+    "calendar_geometry",
+    "calendar_pair",
+    "readonly_auth_guard",
+    "readonly_auth_final_read",
+    "explicit_readonly_same_root_wait",
+    "moto_literal_body_97",
+    "moto_strict_consumer_pair",
+    "fixed_model_receiver",
+    "native_search_contracts",
+    "native_search_receipt_pair"
+  ],
+  "same_release_successes_retained_without_rerun": [
+    "moto_history",
+    "main_vd_recents",
+    "business_contracts",
+    "moto_receipt_compat",
+    "calendar_geometry",
+    "calendar_pair",
+    "readonly_auth_final_read",
+    "explicit_readonly_same_root_wait",
+    "moto_literal_body_97",
+    "moto_strict_consumer_pair",
+    "fixed_model_receiver",
+    "native_search_contracts",
+    "native_search_receipt_pair"
+  ],
+  "schema": "hepta.public635.full-jar-qualification-summary.v1",
+  "separate_calendar_producer_checks": 193,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "04aba5767eab1385cda3a63c74c6dfa5219428e5173f251d6d6c583dac1149d7"
+  },
+  "suites": [
+    {
+      "case_count": 46,
+      "checks": 893,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 5238,
+        "sha256": "0f288110f4cfd81d2ff5a494b5ee0ebf6415b7555b78265aa9970aa9e38cc356"
+      },
+      "original_result": {
+        "bytes": 6120,
+        "sha256": "3eec02499fbe4671620a40ca55aeb8cbae7da9a0ed2476d2e2e7dd5b079e1cce"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "moto_history"
+    },
+    {
+      "case_count": 18,
+      "checks": 88,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 3460,
+        "sha256": "71ab9d6272edd9df662232fba27985085cdd5bcd0f771b8583b094205342e640"
+      },
+      "original_result": {
+        "bytes": 4042,
+        "sha256": "9e734baf5c271d488100a8e263386408cfbe2cbbf84b02902e0e3418fb7fb6b2"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "main_vd_recents"
+    },
+    {
+      "case_count": 41,
+      "checks": 1255,
+      "checks_complete": false,
+      "original_cases": {
+        "bytes": 9017,
+        "sha256": "e729a6e5628eb1a531fc0bf80fc95f632cb42383c4648f5fda6f955136f2eca7"
+      },
+      "original_result": {
+        "bytes": 9730,
+        "sha256": "0266324833c1841611fa1c96aecb4e410f9e9a3e0a8171d9154809c25b8a6961"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "business_contracts"
+    },
+    {
+      "case_count": 16,
+      "checks": 218,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 2816,
+        "sha256": "3276b52c3ea218074b9f689f71ecc0e1cab9ad07cb5fe914499c54d176984f1d"
+      },
+      "original_result": {
+        "bytes": 7704,
+        "sha256": "b6d71b2a46924c7119f923452092f215b1a75a483de07ad1f34404f852e9d44c"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "moto_receipt_compat"
+    },
+    {
+      "case_count": 23,
+      "checks": 421,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 5399,
+        "sha256": "1f986613b7f5556e7ab7b1239aa4e7f0de39a704a8ee57da186ba234f3a92458"
+      },
+      "original_result": {
+        "bytes": 6035,
+        "sha256": "8c617b092aa3236126edf4150669f66489085709fb9694e1eab9d1b2b5d8e416"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "calendar_geometry"
+    },
+    {
+      "case_count": 36,
+      "checks": 75,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 8317,
+        "sha256": "cb77fa9768b403097ce00f1f5df8b6a4e93f57f98215bf8517af0d9d12af58e2"
+      },
+      "original_result": {
+        "bytes": 6291,
+        "sha256": "1d6b153eeba4284175302b1d7020fcdb444741cbb8c7c4c72fd8b495f0b170ea"
+      },
+      "passed": true,
+      "producer_checks": 193,
+      "role": "calendar_pair"
+    },
+    {
+      "case_count": 28,
+      "checks": 79,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 5827,
+        "sha256": "fe0dd8b83cb4115ef31c02be5abe71e11d1d81d29f3ea5abc72cb2d6eb1a9377"
+      },
+      "original_result": {
+        "bytes": 6813,
+        "sha256": "64ae31926e653d2eda4d9f68ba6cf4c4b1e5c290a657dfd9a7680da773983059"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "readonly_auth_guard"
+    },
+    {
+      "case_count": 9,
+      "checks": 29,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 3084,
+        "sha256": "110cc475cea4e596a7f79591618c30051b79ceb8d33f4706bbd662d917f6405e"
+      },
+      "original_result": {
+        "bytes": 7441,
+        "sha256": "df42dd78651b04a902c5cc8d86ed9b9ca376d28848b9b56614fb83ec7bf5558b"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "readonly_auth_final_read"
+    },
+    {
+      "case_count": 28,
+      "checks": 77,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 4172,
+        "sha256": "188b88c7a0b7da423c2706a6c6bcf5a87ca7fe178a132a31289eefbf61e5e7dc"
+      },
+      "original_result": {
+        "bytes": 5415,
+        "sha256": "55068d9e415410b5d8cc11452cf4b5d4de61795e21e6e1e417488e72fc4964c6"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "explicit_readonly_same_root_wait"
+    },
+    {
+      "case_count": 97,
+      "checks": 586,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 10881,
+        "sha256": "808d0c53f232d5c61fca34bd464dff9e60dbfb09453cae69226d3ba0581636c2"
+      },
+      "original_result": {
+        "bytes": 12356,
+        "sha256": "2b6e84f139e424f7925960d4796c82027aec59ee5440ba753d0f2448bfcb16ac"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "moto_literal_body_97"
+    },
+    {
+      "case_count": 71,
+      "checks": null,
+      "checks_complete": false,
+      "original_cases": {
+        "bytes": 48468,
+        "sha256": "b043a76dc9d84f10a1953c402b0370e0aa34e782828355657c1c076c0effbddb"
+      },
+      "original_result": {
+        "bytes": 5921,
+        "sha256": "72efdde738b37e4fcabb6a911f14677fa64e36d80aad428db183b30391fbdf13"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "moto_strict_consumer_pair"
+    },
+    {
+      "case_count": 36,
+      "checks": 137,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 10059,
+        "sha256": "0d74599fb2ae34fff4e1eed6aea15f4d07017ae5ce7f2d7b9334826cfed6c422"
+      },
+      "original_result": {
+        "bytes": 6238,
+        "sha256": "6dde919990a141b542ec13302bf793cd68f7a5df322f890619c9e17df868f6b4"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "fixed_model_receiver"
+    },
+    {
+      "case_count": null,
+      "checks": 44,
+      "checks_complete": true,
+      "original_cases": {
+        "bytes": 281,
+        "sha256": "7a6e748fc46debe4ca11950270bf5da1ef428b4a5684b88dd3bbfd8acfb3fa88"
+      },
+      "original_result": {
+        "bytes": 4667,
+        "sha256": "3b31dbbef9d8279ba1a81114b536f66eb9e7486a1689001e1bcd7981bb59dd22"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "native_search_contracts"
+    },
+    {
+      "case_count": 36,
+      "checks": 36,
+      "checks_complete": false,
+      "original_cases": {
+        "bytes": 5067,
+        "sha256": "059205e682745c3332137eaf3740d13972277ee00eceb343cd3e4e1a8a4f596f"
+      },
+      "original_result": {
+        "bytes": 4193,
+        "sha256": "10caf00735ff4eaf0b6883273270f1087ca83dd9e4f04e72c14db1659927a072"
+      },
+      "passed": true,
+      "producer_checks": null,
+      "role": "native_search_receipt_pair"
+    }
+  ],
+  "version_code": 635,
+  "version_name": "0.635.0-local-bg-litert"
+}

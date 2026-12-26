@@ -1,21 +1,23 @@
 {
+  "historical_compile_parent_version": 629,
+  "installation_evidence_included": false,
+  "integration_base_version": 632,
   "native_input_manifest": "NATIVE-RUNTIME629.json",
-  "native_members_retained_from629": 74,
+  "native_members_retained_from632_and634": 74,
   "no_private_paths_or_phone_evidence_distributed": true,
   "phone_business_claimed": false,
-  "previous_source_checkpoint": "SOURCE-PROJECTION631.json",
-  "production_source_parent_version": 629,
-  "public_projection_parent_version": 629,
-  "qualification_summary": "PUBLIC-QUALIFICATION632.json",
+  "previous_source_checkpoint": "SOURCE-PROJECTION632.json",
+  "production_source_parent_version": 634,
+  "qualification_summary": "PUBLIC-QUALIFICATION635.json",
   "qualified_complete_jar": {
-    "bytes": 7571116,
-    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+    "bytes": 7578042,
+    "sha256": "c9c19fb5c9519a3042e477e45b5bdc65c35fe94b49848731ee13f627dacdfe1b"
   },
-  "schema": "hepta.public632.provenance.v1",
-  "signed_and_installed_artifact_verified": true,
-  "source_build_only": false,
+  "schema": "hepta.public635.provenance.v1",
+  "signing_evidence_included": false,
+  "source_build_only": true,
   "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_projection": "SOURCE-PROJECTION632.json",
-  "source_version_code": 632,
-  "version_name": "0.632.0-local-bg-litert"
+  "source_projection": "SOURCE-PROJECTION635.json",
+  "source_version_code": 635,
+  "version_name": "0.635.0-local-bg-litert"
 }

@@ -1,0 +1,121 @@
+{
+  "files": [
+    {
+      "bytes": 9405,
+      "classification": "synthetic",
+      "notes": "Compile with the next two test classes; real full production JAR and authentic dependencies remain necessary.",
+      "path": "business_contracts/FullJarBusinessContractsHost.java",
+      "role": "business_contracts",
+      "sha256": "351a9cbc206a1d6d25f64b16cc036502ba7fca93487bc7a98976860e6cb0fa58"
+    },
+    {
+      "bytes": 17838,
+      "classification": "synthetic",
+      "notes": "PUBLIC_STAGE_CANARY_7 and private.invalid are deliberate redaction canaries, not private requests or network calls.",
+      "path": "business_contracts/ProductResultsStageHost.java",
+      "role": "business_contracts/product",
+      "sha256": "dbef7b3bc67633090934c7add4973212d55aae416e03b46af7b2a8a50ad5c813"
+    },
+    {
+      "bytes": 5846,
+      "classification": "synthetic",
+      "notes": "Pure authored presentation-state inputs; no Android UI execution.",
+      "path": "business_contracts/GeneralAppSettingsBlockedHost.java",
+      "role": "business_contracts/settings",
+      "sha256": "a4c15ac9d720b2e3018ab8e80be636674c93d0c0b5cab09fe0eeb0f357743ff0"
+    },
+    {
+      "bytes": 12148,
+      "classification": "synthetic",
+      "notes": "Use candidate <same final JAR> <same final JAR> <output>; synthetic window/ownership values.",
+      "path": "explicit_readonly_same_root_wait/ReadonlySameRootWaitHost.java",
+      "role": "explicit_readonly_same_root_wait",
+      "sha256": "cf5f86a7e53afaf9ffcb872fdbdb7de50c52e9704ee78a9dd78356768a66cde2"
+    },
+    {
+      "bytes": 31182,
+      "classification": "synthetic",
+      "notes": "46 cases; authored HOST AX and receipt values. Do not also publish the identical duplicate under moto_receipt_compat.",
+      "path": "moto_history/MotoNoteHistoryHost.java",
+      "role": "moto_history",
+      "sha256": "c97a992d3371575bf2808c901f7a21b2f5cf54f07317162b4c6a1c3c2ec8808e"
+    },
+    {
+      "bytes": 7427,
+      "classification": "synthetic",
+      "notes": "Compile with MotoNoteHistoryHost; no private fixture input.",
+      "path": "moto_receipt_compat/MotoReceiptCompatibilityHost.java",
+      "role": "moto_receipt_compat",
+      "sha256": "bb22c39364354db2d94f22ff34093bfe82c73a997c7fe2530d00442e4bc0efaa"
+    },
+    {
+      "bytes": 8169,
+      "classification": "synthetic",
+      "notes": "Contract reflection only; no Binder, transfer, model loading, or account input.",
+      "path": "fixed_model_receiver/GemmaFixedReceiverFullJarHost.java",
+      "role": "fixed_model_receiver",
+      "sha256": "9764e2299b8f0a53d16418f929608f5e5ab1bc1b560aed7164851c3efac01fd8"
+    },
+    {
+      "bytes": 5044,
+      "classification": "synthetic",
+      "notes": "Authored example query specifications; actual result has 44 checks and no separate case_count.",
+      "path": "native_search_contracts/NativeSearchHostQualification.java",
+      "role": "native_search_contracts",
+      "sha256": "deab8f2d0eea97885df93b7f8f6944bc8af8a45e237076f03ca2fca299ea90a5"
+    },
+    {
+      "bytes": 12041,
+      "classification": "synthetic_with_external_consumer",
+      "notes": "All JSON fixtures constructed in code with placeholder IDs; needs exact historical and candidate Python consumer modules. Android paths are synthetic contract strings, not HOST file locators.",
+      "path": "native_search_pair/test_native_receipt_contracts.py",
+      "role": "native_search_receipt_pair",
+      "sha256": "4ed4f90ad5d6f927d604847675d20dc0e8b586d8671a19aeb75b47e89a5a125c"
+    },
+    {
+      "bytes": 15146,
+      "classification": "source_only_incomplete_public_support",
+      "notes": "No raw phone AX is embedded; requires separately reviewed authored helper classes and legacy fixtures. This source alone cannot reproduce 71 cases.",
+      "path": "moto_literal/MotoLiteralConsumerProducerExport.java",
+      "role": "moto_strict_consumer_pair/producer",
+      "sha256": "5479a7bc9eb86adb25e9c5493a5327dedc6f9cdd195f3a9c00cbe260893a37de"
+    },
+    {
+      "bytes": 13004,
+      "classification": "source_only_incomplete_public_support",
+      "notes": "No owner or AX payload is embedded. Needs configured published driver/consumer modules, legacy synthetic fixtures and full-JAR producer exports. Do not publish current private INPUTS/EXTERNAL files.",
+      "path": "moto_pair/RUN_PAIRED.py",
+      "role": "moto_strict_consumer_pair/consumer",
+      "sha256": "ccb155aef88dcf611013e932f36e0e9275e814575295660101f0a2affaf3dad0"
+    },
+    {
+      "bytes": 11405,
+      "classification": "source_only_private_fixture_required",
+      "notes": "Source contains only generic checks and pins. Requires private C03 AX/OCR and real Java producer output; those fixtures and outputs are not offered for publication. Cannot claim public full reproduction.",
+      "path": "calendar_pair/TEST_PAIR.py",
+      "role": "calendar_pair/consumer",
+      "sha256": "797d5fe0f671a890cf02a439ee0e7effab761618d70b6fc48eabdcabd466c203"
+    }
+  ],
+  "full_fourteen_role_capsule_distributed": false,
+  "full_private_qualification_reproducible_from_this_subset_alone": false,
+  "original_full_qualification": {
+    "bytes": 14715,
+    "sha256": "ef8f7c97440fb4dcc9c5ea6a51bee9166ce5ea6e35d103fc1d02bf1066884303"
+  },
+  "original_full_qualification_summary": "../../PUBLIC-QUALIFICATION635.json",
+  "phone_business_claimed": false,
+  "private_fixtures_distributed": false,
+  "production_jar": {
+    "bytes": 7578042,
+    "sha256": "c9c19fb5c9519a3042e477e45b5bdc65c35fe94b49848731ee13f627dacdfe1b"
+  },
+  "public_subset_independently_reexecuted": false,
+  "schema": "hepta635.public-host-test-source-subset.v1",
+  "source_files": 12,
+  "source_only_with_missing_support_or_private_fixtures": 3,
+  "synthetic_or_authored_fixture_source_files": 9,
+  "test_source_bytes_modified": false,
+  "tests_executed_for_this_packaging": 0,
+  "version_code": 635
+}

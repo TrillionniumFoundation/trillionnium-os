@@ -205,7 +205,7 @@ final class GeneralAppProductSearchTool {
                         .put("proposal_is_business_success",false).put("serialized_record_grants_authority",false)
                         .put("model_decisions",1).put("child_actor_kind","tool_workflow")
                         .put("external_model_used",false).put("physical_input_count",0);
-                if(proposal.nativeProposal!=null)proof.put("provider","original_qwen_npu_warm_task")
+                if(proposal.nativeProposal!=null)proof.put("provider",proposal.nativeProposal.provider())
                         .put("native_search_proposal",proposal.nativeProposal.evidence());
                 MobiMindPrivateFiles.writeNew(planFile,proof.toString().getBytes(StandardCharsets.UTF_8));
                 JSONObject result=workflow.execute(new RuntimeIO(this));
