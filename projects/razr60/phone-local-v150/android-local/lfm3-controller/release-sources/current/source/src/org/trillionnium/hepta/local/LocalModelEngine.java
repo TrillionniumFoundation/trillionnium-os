@@ -76,14 +76,16 @@ public final class LocalModelEngine implements AutoCloseable {
         HTP31("htp31","HTP 31",31), HTP32("htp32","HTP 32",32),
         HTP_DEFAULT("htp-default","HTP 默认",0),
         GDN2_CPU("cpu","GDN2 · CPU 参考",0,2), GDN2_HTP("htp-default","GDN2 · HTP 默认",0,2),
-        GDN1_CPU("cpu","GDN1 · CPU 参考",0,1), GDN1_HTP("htp-default","GDN1 · HTP 默认",0,1);
-        final String id,label;final int requestedUbatch,gdnSelect;
+        GDN1_CPU("cpu","GDN1 · CPU 参考",0,1), GDN1_HTP("htp-default","GDN1 · HTP 默认",0,1),
+        GDN1_OPLOWER0_HTP("htp-default","GDN1 · HTP · OPLOWER=0",0,1,0);
+        final String id,label;final int requestedUbatch,gdnSelect,opLowerSelect;
         PrefillCase(String id,String label,int requestedUbatch){this(id,label,requestedUbatch,0);}
-        PrefillCase(String id,String label,int requestedUbatch,int gdnSelect){
-            this.id=id;this.label=label;this.requestedUbatch=requestedUbatch;this.gdnSelect=gdnSelect;
+        PrefillCase(String id,String label,int requestedUbatch,int gdnSelect){this(id,label,requestedUbatch,gdnSelect,-1);}
+        PrefillCase(String id,String label,int requestedUbatch,int gdnSelect,int opLowerSelect){
+            this.id=id;this.label=label;this.requestedUbatch=requestedUbatch;this.gdnSelect=gdnSelect;this.opLowerSelect=opLowerSelect;
         }
         String compute(){return "cpu".equals(id)?"cpu":"npu";}
-        String controlId(){return gdnSelect==0?id:"gdn"+gdnSelect+"-"+id;}
+        String controlId(){return opLowerSelect==0?"gdn1-oplower0-"+id:gdnSelect==0?id:"gdn"+gdnSelect+"-"+id;}
     }
     private static final String PREFILL_SYSTEM="你正在执行手机本地数值诊断。只输出一个 JSON 对象，不调用工具，不修改任何应用，不解释推理过程。";
     private static final String PREFILL_PROMPT="这是固定的多词元预填充输入。请依次阅读这些事实：甲盒有十七颗蓝色珠子，乙盒有二十五颗蓝色珠子，两盒互不重叠，也没有移入或移出珠子。不要读取设备信息，不要搜索网络，不要执行任何工具。请把两盒珠子的总数放在 JSON 的 value 字段中，只输出这个对象。";
@@ -1530,6 +1532,7 @@ public final class LocalModelEngine implements AutoCloseable {
                 put(receipt,"prefill_runner_file",prefillRunnerName(r.prefillCase));
                 put(receipt,"prefill_control_id",r.prefillCase.controlId());
                 if(r.prefillCase.gdnSelect!=0)put(receipt,"prefill_gdn_select",r.prefillCase.gdnSelect);
+                if(r.prefillCase.opLowerSelect==0)put(receipt,"prefill_oplower_select",0);
             }
             put(receipt, "model_directory", model.getPath());
             put(receipt, "model_path", selectedModel.getPath());
@@ -1890,24 +1893,27 @@ public final class LocalModelEngine implements AutoCloseable {
         h.child.set(null);active.compareAndSet(h,null);PROCESS_ACTIVE.compareAndSet(h,null);
     }
 
-    /** These four explicit diagnostics never replace the ordinary or warm worker. */
+    /** Explicit diagnostics never replace the ordinary or warm worker. */
     private static String prefillRunnerName(PrefillCase selected){
+        if(selected==PrefillCase.GDN1_OPLOWER0_HTP)return "libhepta_diag_prefill_gdn1_oplower0.so";
         if(selected!=null&&selected.gdnSelect==1)return "libhepta_diag_prefill_gdn1.so";
         if(selected!=null&&selected.gdnSelect==2)return "libhepta_diag_prefill_gdn2.so";
         return "libhepta_local_runner.so";
     }
     private static String prefillRunnerSha(PrefillCase selected){
+        if(selected==PrefillCase.GDN1_OPLOWER0_HTP)return "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651";
         if(selected!=null&&selected.gdnSelect==1)return "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3";
         if(selected!=null&&selected.gdnSelect==2)return "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b";
         return PREFILL_RUNNER_SHA256;
     }
     private static void requirePrefillRunnerIdentity(PrefillCase selected,byte[] bytes)throws IOException{
-        if(selected==null||bytes==null||bytes.length!=(selected.gdnSelect==0?134616:136776)
+        if(selected==null||bytes==null||bytes.length!=(selected==PrefillCase.GDN1_OPLOWER0_HTP?137848:selected.gdnSelect==0?134616:136776)
                 ||!prefillRunnerSha(selected).equals(sha256(bytes)))
             throw new IOException("installed diagnostic runner identity differs");
     }
     /** Exact readback of the selected compile-time experiment, not hardware proof. */
     private static boolean prefillOperatorMatches(PrefillCase selected,JSONObject value){
+        if(selected==PrefillCase.GDN1_OPLOWER0_HTP)return prefillOpLowerZeroMatches(value);
         if(selected==null||selected.gdnSelect==0)return true;
         if(value==null||!"hepta.prefill-gdn-environment.v1".equals(value.optString("schema"))
                 ||!Integer.valueOf(selected.gdnSelect).equals(value.opt("build_gdn_select"))
@@ -1923,6 +1929,28 @@ public final class LocalModelEngine implements AutoCloseable {
                     &&value.has("gdn_select_readback")&&value.isNull("gdn_select_readback");
         return Boolean.TRUE.equals(value.opt("applied_before_plugin"))
                 &&Integer.valueOf(selected.gdnSelect).equals(value.opt("gdn_select_readback"));
+    }
+
+    /** Environment-only evidence; it neither asserts all-F32 math nor hardware execution. */
+    private static boolean prefillOpLowerZeroMatches(JSONObject value){
+        return value!=null&&"hepta.prefill-gdn-oplower-environment.v1".equals(value.optString("schema"))
+                &&Integer.valueOf(1).equals(value.opt("build_gdn_select"))
+                &&Boolean.TRUE.equals(value.opt("checked"))
+                &&Boolean.TRUE.equals(value.opt("applied_before_plugin"))
+                &&Integer.valueOf(1).equals(value.opt("gdn_select_readback"))
+                &&value.has("previous_gdn_select")&&value.isNull("previous_gdn_select")
+                &&value.has("unchanged_ssm_environment")&&value.isNull("unchanged_ssm_environment")
+                &&Integer.valueOf(2).equals(value.opt("ssm_source_default_when_unset"))
+                &&Boolean.FALSE.equals(value.opt("ssm_environment_modified"))
+                &&Boolean.FALSE.equals(value.opt("mm_fwht_fa_modified_by_this_patch"))
+                &&Boolean.FALSE.equals(value.opt("device_execution_proven"))
+                &&Integer.valueOf(0).equals(value.opt("build_oplower_select"))
+                &&value.has("previous_oplower")&&value.isNull("previous_oplower")
+                &&Integer.valueOf(0).equals(value.opt("oplower_set_rc"))
+                &&Integer.valueOf(0).equals(value.opt("oplower_readback_before_plugin"))
+                &&Integer.valueOf(0).equals(value.opt("oplower_readback_at_metadata"))
+                &&Integer.valueOf(1).equals(value.opt("oplower_source_default_when_unset"))
+                &&Boolean.TRUE.equals(value.opt("inherited_engine_overrides_rejected"));
     }
 
     /** Diagnostic-only preflight: reject inherited engine overrides, do not clear them. */

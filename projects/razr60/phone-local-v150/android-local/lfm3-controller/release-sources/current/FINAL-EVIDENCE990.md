@@ -2,7 +2,7 @@
 
 **990 已完成从实际 989 的普通保留数据升级，C990/U990 也已按本次原安装结果完成绑定和发表。** 这份记录截止于原安装 `2f10d`、原件证明 `2f2ed` 和控制器发表 `2f384`；尚未计入任何 990 真机业务成功。完整的脱敏字段和原件大小、SHA-256 见 [990 安装与控制器事实](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json)。
 
-> 后续状态：另一工作流随后完成实际 990 → 991 普通升级，本组已独立核对原件并发表 C991/U991。本文保持原 990 历史范围；公开源码仍是精确 990，不冒充 991。当前接续与未完成项见 [991 安装与接续事实](ACTUAL991-CONTINUATION-FACTS.json)。
+> 后续状态：另一工作流随后完成实际 990 → 991 普通升级，本组已独立核对原件并发表 C991/U991。本文保持原 990 历史范围；当前目录已另行公开精确 991 六叶增量，[原 990 完整快照](https://github.com/TrillionniumFoundation/trillionnium-os/tree/73dbf62b04738c5f551fccf06863622ea0503d2c/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current)仍可查看，原 990 结果没有改记为 991。当前接续与未完成项见 [991 安装与接续事实](ACTUAL991-CONTINUATION-FACTS.json)。
 
 ## 已完成与尚未完成
 
@@ -21,7 +21,7 @@
 
 完整公开源码含 571 份生产 Java，与实际 989 父源相比保留 837 份、修改 20 份、新增 3 份，无删除。相对此前公开 640 树，830 份源文件逐字不变，27 份修改、3 份新增。原 27,161 B 构建脚本完整保留；版本预约的七个私有路径及 owner 仅从公开元数据副本中移除，对应外部输入清单只更新该文件的内容 pin。原无私有路径的外部输入清单另逐字存档，所有生产、工具、native、父版本和 APK payload 校验保持。
 
-本次公开投影核对完整原 JAR、未签包和签包的 SHA-256 及逐成员对应关系：2,559 个 class、98 个 runtime 成员、76 个 native 成员；签包保留全部 103 个未签 payload 成员并增加 3 个签名元数据成员。它没有执行第二次构建。重建需要清单指定的工具、8 份编译依赖、98 个 runtime 输入和实际 989 的固定 JAR/未签 APK；这些外部二进制与模型权重不随源码分发。[重建说明](BUILD.md) · [精确源码来源](SOURCE-PROVENANCE990.json) · [原配方投影差异](PUBLIC-RECIPE-COMPARISON990.json) · [原构建复用](PUBLIC-BUILD-REUSE990.json)
+本次公开投影核对完整原 JAR、未签包和签包的 SHA-256 及逐成员对应关系：2,559 个 class、98 个 runtime 成员、76 个 native 成员；签包保留全部 103 个未签 payload 成员并增加 3 个签名元数据成员。它没有执行第二次构建。重建需要清单指定的工具、8 份编译依赖、98 个 runtime 输入和实际 989 的固定 JAR/未签 APK；这些外部二进制与模型权重不随源码分发。[原 990 重建说明](https://github.com/TrillionniumFoundation/trillionnium-os/blob/73dbf62b04738c5f551fccf06863622ea0503d2c/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/BUILD.md) · [精确源码来源](SOURCE-PROVENANCE990.json) · [原配方投影差异](PUBLIC-RECIPE-COMPARISON990.json) · [原构建复用](PUBLIC-BUILD-REUSE990.json)
 
 ## 原安装与保留
 

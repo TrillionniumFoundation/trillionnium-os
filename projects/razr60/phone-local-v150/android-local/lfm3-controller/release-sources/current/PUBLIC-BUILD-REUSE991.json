@@ -1,0 +1,56 @@
+{
+  "actual_compiled_app": {
+    "bytes": 7650898,
+    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+  },
+  "actual_signed_apk": {
+    "bytes": 80503000,
+    "sha256": "342f5cf6bcf6e8d86d971b5a72d2fb028c8816876e8bf45ae1e36247b6866ad1"
+  },
+  "actual_unsigned_apk": {
+    "bytes": 80484511,
+    "sha256": "ad3c4714a0b9e9f511c6d0c1b1b50be838f4a69408f71662b3b816e1c055432f"
+  },
+  "all_original_parent_runtime_members_retained": true,
+  "application_classes": 2560,
+  "business_pass_inferred": false,
+  "class_delta": {
+    "added": 1,
+    "changed": 73,
+    "removed": 0,
+    "unchanged": 2486
+  },
+  "independent_public_rebuild_executed": false,
+  "native_added": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
+    }
+  },
+  "native_members": 77,
+  "new_builds": 0,
+  "new_compilations": 0,
+  "new_qualification_replays": 0,
+  "new_signer_invocations": 0,
+  "original_build_result": {
+    "bytes": 7807,
+    "sha256": "e16a605dbfa22f8cbd759429a3143d1970e053d2321a18aca2805fe95a27072c"
+  },
+  "original_build_steps": 8,
+  "original_build_steps_all_zero": true,
+  "passed": true,
+  "phone_operations": 0,
+  "retained_native_members": 76,
+  "runtime_members": 99,
+  "schema": "hepta.public991.actual-build-reuse.v1",
+  "scope": "Reuse the original actual991 eight-step build and sign events. Six exact production leaves and fixed metadata are projected from the original inputs; no build, native execution, signing, installation, or business test is performed by this publication.",
+  "signed_payload_preserved": true,
+  "source_copy_verified": true,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "source_parent_version": 990,
+  "unsigned_payload_members": 104,
+  "version_code": 991
+}

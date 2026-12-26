@@ -1,0 +1,80 @@
+{
+  "added": [],
+  "changed": {
+    "AndroidManifest.xml": {
+      "after": {
+        "bytes": 4884,
+        "sha256": "c7dd58b28ba4dde3af569e9e0e6483a2efca2d3c6322177f0233f003cfbae1a0"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "e69a4b5d077cdfea36451a82ace28072158e3a0e025a063494751345896b2cb0"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java": {
+      "after": {
+        "bytes": 11053,
+        "sha256": "19cb676958bdc9e79189285b0edfe5809cc8645fdf4da0a99632d50585ae809b"
+      },
+      "before": {
+        "bytes": 7715,
+        "sha256": "a059e49fed714fe3f11a8c942ecdc35a1e650c0d187474a38a474bd7a40a8630"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+      "after": {
+        "bytes": 274738,
+        "sha256": "a5c5b1708fdc65184249f5042e7b5e9f9b84e41bc2857a51f77b8d9e331a62f7"
+      },
+      "before": {
+        "bytes": 273427,
+        "sha256": "8c7ccb549922182a648a49361ae2880138f487ffbc48df1362f6331af54332f0"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java": {
+      "after": {
+        "bytes": 30749,
+        "sha256": "faca07b9df3c9ca0723161da9afc950e237753077121f2c0271019e6bd693829"
+      },
+      "before": {
+        "bytes": 30107,
+        "sha256": "240bdf46f8c159888d766dce764ebc0a274405f76d7b141a229d8cbb87049930"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "after": {
+        "bytes": 210278,
+        "sha256": "5d8ac26ab31b3af13e07de08913f857a06b5cf37815a4c8a056b9be748385348"
+      },
+      "before": {
+        "bytes": 207557,
+        "sha256": "5012fcd1e153b0351b65cf687b8c5dde42e618b4fed4d905813d1f7063240c2f"
+      }
+    },
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
+      "after": {
+        "bytes": 152203,
+        "sha256": "262442c3af187c800bbb89ef3422da442861caea0bbdcd034a8ef25e9dd805ed"
+      },
+      "before": {
+        "bytes": 149783,
+        "sha256": "28abf86028588371dd3aa3028b65bfbd5776f357e8caf727b8dbdb1f82ee312a"
+      }
+    }
+  },
+  "parent_source_manifest": {
+    "bytes": 158108,
+    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
+  },
+  "production_java": 571,
+  "production_source_modified_during_projection": false,
+  "removed": [],
+  "same": 854,
+  "schema": "hepta.public990-to991.source-delta.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "source_parent_version": 990,
+  "version_code": 991
+}

@@ -1,5 +1,7 @@
 package org.trillionnium.hepta.local;
 
+import org.trillionnium.hepta.background.GeneralAppContract;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -25,7 +27,42 @@ final class GeneralAppAxTargetContinuity {
     }
 
     static final class Changed extends Exception {
-        Changed(String code){super(code);}
+        private final String comparison,sourceId,currentId,sourcePath,currentPath,sourceState,currentState;
+        private final Boolean identityEqual;
+        Changed(String code){this(code,null,null,null,false,null);}
+        private Changed(String code,String comparison,Entry source,Entry current,boolean ancestor,Boolean identityEqual){
+            super(code);this.comparison=comparison;this.identityEqual=identityEqual;
+            sourceId=source==null?null:source.id;currentId=current==null?null:current.id;
+            sourcePath=source==null?null:source.path;currentPath=current==null?null:current.path;
+            sourceState=source==null?null:ancestor?source.ancestorState:source.state;
+            currentState=current==null?null:ancestor?current.ancestorState:current.state;
+        }
+        /** Data only. No handle, text, resource value, permission or retry is exported. */
+        org.json.JSONObject diagnostic()throws Exception{
+            org.json.JSONObject out=new org.json.JSONObject().put("schema","hepta.ax-target-mismatch-diagnostic.v1")
+                    .put("failure_code",getMessage()).put("comparison",nil(comparison))
+                    .put("source_node_id",nil(sourceId)).put("current_node_id",nil(currentId))
+                    .put("source_node_path",nil(sourcePath)).put("current_node_path",nil(currentPath))
+                    .put("identity_equal",nil(identityEqual)).put("source_state_sha256",fingerprint(sourceState))
+                    .put("current_state_sha256",fingerprint(currentState))
+                    .put("grants_action_authority",false).put("grants_retry_authority",false);
+            org.json.JSONArray fields=new org.json.JSONArray();boolean available=false;
+            if(sourceState!=null&&currentState!=null)try{
+                org.json.JSONObject a=new org.json.JSONObject(sourceState),b=new org.json.JSONObject(currentState);
+                java.util.TreeSet<String> keys=new java.util.TreeSet<>();
+                java.util.Iterator<String> ak=a.keys(),bk=b.keys();while(ak.hasNext())keys.add(ak.next());while(bk.hasNext())keys.add(bk.next());
+                for(String key:keys)if(a.has(key)!=b.has(key)||!String.valueOf(a.opt(key)).equals(String.valueOf(b.opt(key))))fields.put(key);
+                available=true;
+            }catch(org.json.JSONException unavailable){/* Exact non-JSON comparison still fails under the original predicate. */}
+            return out.put("changed_state_fields",fields).put("changed_state_fields_available",available);
+        }
+        private static Object fingerprint(String value){return value==null?org.json.JSONObject.NULL:
+                GeneralAppContract.sha(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+        private static Object nil(Object value){return value==null?org.json.JSONObject.NULL:value;}
+    }
+    private static void requireDiagnostic(boolean condition,String code,String comparison,Entry source,Entry current,
+            boolean ancestor,Boolean identityEqual)throws Changed{
+        if(!condition)throw new Changed("GENERAL_APP_AX_CONTINUITY_"+code,comparison,source,current,ancestor,identityEqual);
     }
     private static void require(boolean condition,String code)throws Changed{
         if(!condition)throw new Changed("GENERAL_APP_AX_CONTINUITY_"+code);
@@ -48,7 +85,7 @@ final class GeneralAppAxTargetContinuity {
         while(a!=null||b!=null){
             require(a!=null&&b!=null,"ANCESTOR_DEPTH_CHANGED");
             require(a.identity.equals(b.identity),"ANCESTOR_IDENTITY_CHANGED");
-            require(a.ancestorState.equals(b.ancestorState),"ANCESTOR_STATE_CHANGED");
+            requireDiagnostic(a.ancestorState.equals(b.ancestorState),"ANCESTOR_STATE_CHANGED","ancestor_state",a,b,true,true);
             a=old.parent(a);b=now.parent(b);
         }
 
@@ -57,9 +94,9 @@ final class GeneralAppAxTargetContinuity {
             beforeCount++;
             String relative=entry.path.substring(selected.path.length());
             Entry counterpart=now.paths.get(live.path+relative);
-            require(counterpart!=null&&entry.identity.equals(counterpart.identity),
-                    "TARGET_SUBTREE_IDENTITY_CHANGED");
-            require(entry.state.equals(counterpart.state),"TARGET_STATE_CHANGED");
+            requireDiagnostic(counterpart!=null&&entry.identity.equals(counterpart.identity),
+                    "TARGET_SUBTREE_IDENTITY_CHANGED","target_subtree_identity",entry,counterpart,false,false);
+            requireDiagnostic(entry.state.equals(counterpart.state),"TARGET_STATE_CHANGED","target_state",entry,counterpart,false,true);
         }
         for(Entry entry:now.ids.values())if(within(live,entry))currentCount++;
         require(beforeCount==currentCount,"TARGET_SUBTREE_SIZE_CHANGED");

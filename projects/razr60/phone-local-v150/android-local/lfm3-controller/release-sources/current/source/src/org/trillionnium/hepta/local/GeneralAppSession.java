@@ -1291,6 +1291,8 @@ final class GeneralAppSession {
                     requireCurrent();if(SystemClock.elapsedRealtime()>workDeadline())throw new IllegalStateException("原任务预算不足以继续本机推理和已知退出");
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
                     boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
+                    JSONObject staleSource=null;ActionDecision staleAction=null;
+                    String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
                         view.requireFlightAuthentication();
@@ -1330,9 +1332,11 @@ final class GeneralAppSession {
                             }
                             break;
                         }
-                        DecisionGrammar grammar=view.grammar();Round reply=generate(view,grammar);modelRounds++;
+                        DecisionGrammar grammar=view.grammar();staleSource=view.evidence;staleGrammarSha=grammar.sha256;
+                        Round reply=generate(view,grammar);modelRounds++;staleModelRunId=reply.modelRunId;
                         ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:reply.sicoCall!=null?reply.sicoCall.normalized:
                                  reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
+                        staleAction=action;
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
@@ -1390,8 +1394,7 @@ final class GeneralAppSession {
                     }catch(Exception changed){
                         // A partially executed finite date tool is never retried as a discarded model round.
                         if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
-                        stepEvidence.put(new JSONObject().put("step",step+1).put("stale_action_discarded",true)
-                                .put("phone_input",false).put("error",HeptaAccessibilityService.message(changed)));
+                        stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
                         session.state(this,"后台页面已变化，已丢弃旧动作，正在重新观察……");
                     }
                 }
@@ -2320,6 +2323,39 @@ final class GeneralAppSession {
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
         }
     }
+    /** Data-only supplement to the existing discarded-round record. Failure cannot grant or retry input. */
+    static JSONObject staleActionEvidence(int step,JSONObject source,ActionDecision action,String modelRunId,
+            String grammarSha,Throwable changed)throws Exception{
+        JSONObject row=new JSONObject().put("step",step).put("stale_action_discarded",true)
+                .put("phone_input",false).put("error",HeptaAccessibilityService.message(changed));
+        try{
+            JSONObject context=new JSONObject().put("schema","hepta.stale-action-context.v1")
+                    .put("action_parsed",action!=null).put("model_response_returned",modelRunId!=null)
+                    .put("grants_action_authority",false).put("grants_retry_authority",false);
+            if(source!=null){
+                for(String key:new String[]{"task_id","generation","owner_sha256","observation_id","graph_sha256",
+                        "window_set_sha256","window_id","task_id_android","display_id","started_elapsed_ms","finished_elapsed_ms"})
+                    if(source.has(key))context.put(key,source.get(key));
+                if(source.has("observation_id"))row.put("observation_id",source.get("observation_id"));
+            }
+            if(modelRunId!=null){row.put("model_run_id",modelRunId);context.put("model_response_file","model-"+modelRunId+".json");}
+            if(grammarSha!=null)row.put("grammar_sha256",grammarSha);
+            if(action!=null){
+                row.put("action",action.action).put("node_id",action.nodeId==null?JSONObject.NULL:action.nodeId);
+                context.put("action_schema",action.actionSchema).put("action_observation_id",action.observationId);
+                if(action.direction!=null)row.put("direction",action.direction);
+                if(action.text!=null)context.put("text_utf8_bytes",action.text.getBytes(StandardCharsets.UTF_8).length)
+                        .put("text_sha256",GeneralAppContract.sha(action.text.getBytes(StandardCharsets.UTF_8)));
+            }
+            JSONObject mismatch=GeneralAppObservation.staleTargetDiagnostic(changed);
+            if(mismatch!=null)context.put("target_mismatch",mismatch);
+            row.put("stale_action_context",context).put("stale_diagnostic_available",true);
+        }catch(Exception diagnosticFailure){
+            row.put("stale_diagnostic_available",false).put("stale_diagnostic_error_class",diagnosticFailure.getClass().getName());
+        }
+        return row;
+    }
+
     /** Serial preparation callback; no action may be produced by this gate. */
     static final class ModelPreparation {
         final String task;final long began,deadline;final CountDownLatch done=new CountDownLatch(1);

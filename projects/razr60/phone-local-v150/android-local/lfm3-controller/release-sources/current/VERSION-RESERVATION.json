@@ -1,35 +1,20 @@
 {
-  "actual_identity_proof": {
-    "bytes": 6444,
-    "sha256": "e57862e0b2d8af126c3af39cc0827a4a6723043edc2fd9137362fbf52a92043c"
-  },
-  "after_exclusive_create_check": {
-    "bytes": 1084,
-    "sha256": "393d9d091e99b2e591474836b580b4153986c05536f4d094cc4fe04a99e3b63f"
-  },
-  "bounded_version_check": {
-    "bytes": 785,
-    "sha256": "4cbb856d53de110d67f39a5afcf461aba3ab8df37e4ff8ebbf642c63cd87fbb4"
-  },
   "build_started": false,
-  "created_unix_ns": 1798281494450290512,
-  "current_idle_inferred": false,
-  "foreign_same_version_observed": false,
-  "global_lock_claimed": false,
-  "installation_admitted": false,
-  "own_preparation_directory_exclusive_create": true,
-  "own_release_directory_exclusive_create": true,
+  "installed": false,
+  "native_additions": 1,
+  "native_inherited": 76,
+  "native_total": 77,
+  "owner": "568758292343",
   "phone_operations": 0,
-  "recorded_preparation_time_installed_predecessor_version": 989,
-  "reservation_usable": true,
-  "schema": "hepta.version-reservation.v1",
-  "signing_performed": false,
-  "source_assembly_performed": false,
+  "reserved_unix_ns": 1798283778391293000,
+  "schema": "hepta.exclusive-successor-version-reservation.v1",
+  "signed": false,
+  "source_assembly_started": false,
   "source_parent_manifest": {
-    "bytes": 157555,
-    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
+    "bytes": 158108,
+    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
   },
-  "source_parent_version_code": 989,
-  "version_code": 990,
-  "version_name": "0.990.0-local-bg-litert"
+  "source_parent_version": 990,
+  "version_code": 991,
+  "version_name": "0.991.0-local-bg-litert"
 }

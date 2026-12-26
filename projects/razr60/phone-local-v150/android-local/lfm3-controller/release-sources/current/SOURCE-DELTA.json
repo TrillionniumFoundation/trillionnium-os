@@ -1,41 +1,23 @@
 {
-  "added_sources": [
-    "src/org/trillionnium/hepta/local/GeneralAppFlightQueryTool.java",
-    "src/org/trillionnium/hepta/local/Mini5StagedImportBundle.java",
-    "src/org/trillionnium/hepta/local/ProductSpecificationFields.java"
-  ],
+  "added_sources": [],
   "changed_sources": [
     "AndroidManifest.xml",
-    "src/org/trillionnium/hepta/local/ActionDecision.java",
-    "src/org/trillionnium/hepta/local/GeneralAppCalculatorTool.java",
+    "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java",
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-    "src/org/trillionnium/hepta/local/GeneralAppProductResult.java",
-    "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
-    "src/org/trillionnium/hepta/local/GeneralAppSearchProposal.java",
+    "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
     "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-    "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
-    "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java",
-    "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java",
-    "src/org/trillionnium/hepta/local/LocalModelImport.java",
-    "src/org/trillionnium/hepta/local/LocalModelImportAsset.java",
-    "src/org/trillionnium/hepta/local/LocalModelImportFile.java",
-    "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
-    "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
-    "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
-    "src/org/trillionnium/hepta/local/ProductRequest.java",
-    "src/org/trillionnium/hepta/local/ProductSearchFields.java",
-    "src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java"
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java"
   ],
   "parent_source_manifest": {
-    "bytes": 157555,
-    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
-  },
-  "removed_sources": [],
-  "schema": "hepta.actual989-to990.approved-source-delta.v1",
-  "source_manifest": {
     "bytes": 158108,
     "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
   },
-  "source_parent_version": 989,
-  "version_code": 990
+  "removed_sources": [],
+  "schema": "hepta.actual990-to991.approved-source-delta.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "source_parent_version": 990,
+  "version_code": 991
 }

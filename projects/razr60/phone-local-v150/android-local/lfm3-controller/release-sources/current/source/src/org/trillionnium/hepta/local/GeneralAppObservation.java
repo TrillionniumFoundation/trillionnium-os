@@ -1346,9 +1346,19 @@ final class GeneralAppObservation implements AutoCloseable {
             String id=GeneralAppAxTargetContinuity.currentTarget(expected.continuityEntries(),current.continuityEntries(),selected.id);
             Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_APP_AX_CURRENT_TARGET_CUSTODY");return live;
         }catch(GeneralAppAxTargetContinuity.Changed changed){
-            throw new StaleFrame(code+"_"+changed.getMessage(),false,false,
+            StaleFrame failure=new StaleFrame(code+"_"+changed.getMessage(),false,false,
                     "GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(changed.getMessage()),
                     "GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED".equals(changed.getMessage()));
+            try{
+                failure.targetMismatchDiagnostic=changed.diagnostic().put("comparison_stage",code)
+                        .put("selected_node_id",selected.id).put("selected_node_path",selected.path)
+                        .put("source_graph_sha256",expected.sha256).put("current_graph_sha256",current.sha256)
+                        .put("source_window_set_sha256",expected.window.set.sha256).put("current_window_set_sha256",current.window.set.sha256)
+                        .put("source_window_id",expected.window.id).put("current_window_id",current.window.id)
+                        .put("source_task_id_android",expected.window.task).put("current_task_id_android",current.window.task)
+                        .put("source_display_id",expected.window.display).put("current_display_id",current.window.display).toString();
+            }catch(Exception diagnosticFailure){/* The original stale refusal and flags remain authoritative. */}
+            throw failure;
         }
     }
 
@@ -2963,6 +2973,7 @@ final class GeneralAppObservation implements AutoCloseable {
         private MissingGraphChild missingChild;
         // Data-only snapshot of a failed complete-graph child read. Never an input or retry grant.
         private String missingGraphChildDiagnostic;
+        private String targetMismatchDiagnostic;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
@@ -3001,6 +3012,11 @@ final class GeneralAppObservation implements AutoCloseable {
     }
     String windowBinding(){return graph.window.meta;}
     static boolean stale(Throwable failure){return failure instanceof StaleFrame;}
+    static JSONObject staleTargetDiagnostic(Throwable failure)throws Exception{
+        if(!(failure instanceof StaleFrame))return null;
+        String data=((StaleFrame)failure).targetMismatchDiagnostic;
+        return data==null?null:new JSONObject(data);
+    }
     private static void freshNeed(boolean condition,String code)throws StaleFrame{if(!condition)throw new StaleFrame(code);}
     /** A detached AX snapshot is discarded by the existing bounded session loop.
      * A refreshed root belonging to another window or package remains a hard

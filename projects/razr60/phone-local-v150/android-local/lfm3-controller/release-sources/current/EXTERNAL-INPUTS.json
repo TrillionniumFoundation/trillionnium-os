@@ -1,7 +1,7 @@
 {
   "approved_source_delta": {
-    "bytes": 1974,
-    "sha256": "3b11baf84bac2adde81c81480356c4ac45839ef52d4ebdc82996686fb6dfcfe9"
+    "bytes": 825,
+    "sha256": "185a701282043efaa2aab86452afa9e3ef33c302143ef0feb209adb512e80176"
   },
   "compile_lineage_parent_version": 629,
   "compiler_dependencies": {
@@ -51,24 +51,24 @@
   "complete_owner_build_bound": false,
   "direct_parent_build_result": {
     "bytes": 6451,
-    "sha256": "3be438cb7b47f034cec9655003fac84860bb2093ded6d618833e88b5d966e1ee"
+    "sha256": "c431bf5210e7ba4acfa460b8e3cc4f9c38edc78310c41547bf2e08613c4a628d"
   },
   "direct_parent_external_inputs": {
-    "bytes": 20599,
-    "sha256": "7f4a48cd0a2cf40aab015963b92aeaea402286f7d5dcf4163cfafe2feaacbf41"
+    "bytes": 20733,
+    "sha256": "dd5df53fa63fcea77fc70c8db4a2fa684b0c865aaccc6b460a047269708bee8f"
   },
   "direct_parent_output_pins": {
     "bytes": 17501,
-    "sha256": "f1193418484e0bd1b8b5b5540621944350da6326f31d69f8dbfe34b3fd68fd7a"
+    "sha256": "2250676405be3784c9ded9c67f02a3665111eea915e9032e1ea5016e95d23310"
   },
   "direct_parent_source_manifest": {
-    "bytes": 157555,
-    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
+    "bytes": 158108,
+    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
   },
   "expected_java_source_count": 571,
   "expected_public_identity": {
     "bytes": 130581,
-    "sha256": "a0775af8880829f04f7a679957d6c796d25baced0da2aaa2d404607963c8b300"
+    "sha256": "61c5c9335088d595e35b5b5b3565489ce4876aa3a48c766704cd0d2da9fb1171"
   },
   "expected_source_count": 860,
   "historical640_native_additions": {
@@ -82,14 +82,26 @@
     }
   },
   "installed": false,
-  "native_additions": {},
+  "native_addition_sources": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "path": "runtime-inputs/lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so",
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
+    }
+  },
+  "native_additions": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
+    }
+  },
   "native_additions_manifest": {
     "bytes": 319,
     "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726"
   },
-  "native_members_added": 0,
+  "native_members_added": 1,
   "native_members_inherited": 76,
-  "native_members_total": 76,
+  "native_members_total": 77,
   "output_pins": null,
   "output_pins_pending_build": true,
   "parent_application_classes": {
@@ -103,7 +115,7 @@
   "parent_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "f66a8cb5a6d7a31e7fca9c6e9ba697a9a2326b8710367f9b4338955c2e320d6d"
+      "sha256": "08231b8996bdc9b8faf84c74c19506ebb24009b21eeb77b189379a6c3e830c63"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -268,6 +280,10 @@
     "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
       "bytes": 136776,
       "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
     },
     "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
       "bytes": 136776,
@@ -517,10 +533,10 @@
   "schema": "hepta.successor-prebuild-inputs.v1",
   "signed": false,
   "source_manifest": {
-    "bytes": 158108,
-    "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
   },
-  "source_parent_version": 989,
+  "source_parent_version": 990,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -549,10 +565,10 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 990,
-  "version_name": "0.990.0-local-bg-litert",
+  "version_code": 991,
+  "version_name": "0.991.0-local-bg-litert",
   "version_reservation": {
-    "bytes": 1200,
-    "sha256": "0bf654b24ea54af1d0493bb7b8feb1f950e2093f1943685463d07b62183b52a3"
+    "bytes": 575,
+    "sha256": "fd9f759be98ddeca39d3f38ce8ffc328dad19c23b12c1422cb3dc982ba09a0c9"
   }
 }

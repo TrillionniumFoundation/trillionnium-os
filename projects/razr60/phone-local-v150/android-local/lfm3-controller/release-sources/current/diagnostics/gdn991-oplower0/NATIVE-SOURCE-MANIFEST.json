@@ -1,0 +1,170 @@
+{
+  "native/first-token-checkpoint.h": {
+    "bytes": 2019,
+    "sha256": "89922ad7ee4a4a38605133e2c65cd7565963403cd2081a129fa002a951f66e1f"
+  },
+  "native/generate_adapter.py": {
+    "bytes": 17006,
+    "sha256": "273ef27d4404d562d68860a01f9a320d139f61e7cc15acda9da5eb954864e9ce"
+  },
+  "native/geniex012_abi.py": {
+    "bytes": 1000,
+    "sha256": "e0559fac85deb6863cade35cc879a8197fd9e5d1525d53f3fce881b2b0b6a6bc"
+  },
+  "native/geniex013-bootstrap.h": {
+    "bytes": 3151,
+    "sha256": "6ea25c0761e7c6bcc94e560fd75b6a2591167651d405b16b50c631a60adaeb94"
+  },
+  "native/geniex013-selected.h": {
+    "bytes": 292,
+    "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+  },
+  "native/geniex013_abi.py": {
+    "bytes": 957,
+    "sha256": "d0ada77a1ae85b19c07836a74f5f08719a05e362271ada87525ebe0e45c7d797"
+  },
+  "native/lfm3-tools.inc": {
+    "bytes": 15029,
+    "sha256": "0a6d8b8d6f3154ebb5a9bcad504138fcc4021a2f093541fafd75ad4193e55d0d"
+  },
+  "native/lfm_tools_adapter.py": {
+    "bytes": 2653,
+    "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42"
+  },
+  "native/model-profile.h": {
+    "bytes": 3241,
+    "sha256": "b351582ed3ac014b76ac78210c28ab2f0dbeee4401e1462517dbfe0b78557725"
+  },
+  "native/model-runtime.inc": {
+    "bytes": 6354,
+    "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
+  },
+  "native/owned-generation.inc": {
+    "bytes": 36777,
+    "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+  },
+  "native/owned-once-arguments.inc": {
+    "bytes": 5302,
+    "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7"
+  },
+  "native/parent-death-guard.h": {
+    "bytes": 2096,
+    "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+  },
+  "native/phase-timing.h": {
+    "bytes": 2899,
+    "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
+  },
+  "native/prefill-gdn-triage.h": {
+    "bytes": 4190,
+    "sha256": "6429de5f86233c33e95cbb559f0600755c7ab5c69383a90bd369355e53587875"
+  },
+  "native/probe-worker.c": {
+    "bytes": 14115,
+    "sha256": "02b7f1c505b6511c271a8018dcd09f3b12ea6ebd866d3274ffd76f8846813f2f"
+  },
+  "native/prompt-budget.h": {
+    "bytes": 4700,
+    "sha256": "4ccfef4e4fbe6214db5a5ca3da89da12aab2e255d24da9476ca7f4b7c715c6b9"
+  },
+  "native/prompt-evidence.inc": {
+    "bytes": 6092,
+    "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd"
+  },
+  "native/prompt_evidence_adapter.py": {
+    "bytes": 1105,
+    "sha256": "deb988a8d3fd2299cb9441cbb2df7bff120d842ebc323971bf119962cf62a509"
+  },
+  "native/publish-appuid.inc": {
+    "bytes": 1147,
+    "sha256": "e6551438e8190ac56026a072bc06af7f2db4297bdcbecff1eca7e7363a322835"
+  },
+  "native/sampler-profile.inc": {
+    "bytes": 2293,
+    "sha256": "7ee715fa0e0e1cd3490b64dc521c7718a4318f85aaf492e120664327b6ae85e4"
+  },
+  "native/sdk-exception-boundary.cpp": {
+    "bytes": 2084,
+    "sha256": "58c3238de13cd4873b37b4ec344f57e77fb285898315c71dfd79efb4e79b40cb"
+  },
+  "native/sdk-exception-boundary.h": {
+    "bytes": 1425,
+    "sha256": "1d01129aefbf2ec4f10afe7ec78a1efddc389afc952b4e50eda6b4742de769c4"
+  },
+  "native/sdk-exception-metadata.inc": {
+    "bytes": 913,
+    "sha256": "7bb6b853f4aff7e0c5082d0f4c0e6f874d358d34a1531006dc3b220aead43db8"
+  },
+  "native/sdk_exception_adapter.py": {
+    "bytes": 1897,
+    "sha256": "7e6838b1bf0770d053bda728a576196481a6e5231ccef63fb13a0105c7889a1e"
+  },
+  "native/sha256-dispatch.h": {
+    "bytes": 7208,
+    "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+  },
+  "native/vendor/geniex.h": {
+    "bytes": 50035,
+    "sha256": "f5329c5c2f0cfb8f7dfccd3c421998f1869fc0aabb11ae40d196b61354e23223"
+  },
+  "native/vendor/llama/LICENSE": {
+    "bytes": 1078,
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "native/vendor/llama/PIN.json": {
+    "bytes": 3362,
+    "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff"
+  },
+  "native/vendor/llama/ggml-alloc.h": {
+    "bytes": 3689,
+    "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+  },
+  "native/vendor/llama/ggml-backend.h": {
+    "bytes": 29832,
+    "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+  },
+  "native/vendor/llama/ggml-cpu.h": {
+    "bytes": 7753,
+    "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+  },
+  "native/vendor/llama/ggml-opt.h": {
+    "bytes": 14040,
+    "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+  },
+  "native/vendor/llama/ggml.h": {
+    "bytes": 114152,
+    "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+  },
+  "native/vendor/llama/gguf.h": {
+    "bytes": 11428,
+    "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+  },
+  "native/vendor/llama/llama.h": {
+    "bytes": 91980,
+    "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+  },
+  "native/vlm-worker/native/private-io.inc": {
+    "bytes": 8085,
+    "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+  },
+  "native/warm-protocol.inc": {
+    "bytes": 11287,
+    "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
+  },
+  "native/warm-state.inc": {
+    "bytes": 1194,
+    "sha256": "dca5621913e137364d041df497683b220ddd6a36a53a8a456521be4335ce2b10"
+  },
+  "native/warm_runtime_adapter.py": {
+    "bytes": 5107,
+    "sha256": "804f891e470313e670cf0b3b45d7c340e8828ab8471de762d98c9a737ff656ad"
+  },
+  "native/worker-upstream.c": {
+    "bytes": 30066,
+    "sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e"
+  },
+  "native/prefill-oplower0-triage.h": {
+    "bytes": 5338,
+    "sha256": "1e300b4b6f3ce0c7233ce39245e65e636eac86581191d2e9417ebe622cae07a2"
+  }
+}

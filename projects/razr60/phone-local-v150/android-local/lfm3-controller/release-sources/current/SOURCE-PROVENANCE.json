@@ -1,103 +1,55 @@
 {
+  "Mini5_Calculator_LiteRT_Product_Flight_functional_leaves_preserved": true,
   "actual_parent_delta": {
-    "added": [
-      "src/org/trillionnium/hepta/local/GeneralAppFlightQueryTool.java",
-      "src/org/trillionnium/hepta/local/Mini5StagedImportBundle.java",
-      "src/org/trillionnium/hepta/local/ProductSpecificationFields.java"
-    ],
+    "added": [],
     "changed": [
       "AndroidManifest.xml",
-      "src/org/trillionnium/hepta/local/ActionDecision.java",
-      "src/org/trillionnium/hepta/local/GeneralAppCalculatorTool.java",
+      "src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java",
       "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-      "src/org/trillionnium/hepta/local/GeneralAppProductResult.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSearchProposal.java",
+      "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-      "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
-      "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java",
-      "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java",
-      "src/org/trillionnium/hepta/local/LocalModelImport.java",
-      "src/org/trillionnium/hepta/local/LocalModelImportAsset.java",
-      "src/org/trillionnium/hepta/local/LocalModelImportFile.java",
-      "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
-      "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
-      "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
-      "src/org/trillionnium/hepta/local/ProductRequest.java",
-      "src/org/trillionnium/hepta/local/ProductSearchFields.java",
-      "src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java"
+      "src/org/trillionnium/hepta/local/LocalModelEngine.java"
     ],
     "removed": [],
-    "unchanged": 837
+    "unchanged": 854
   },
   "actual_parent_manifest": {
-    "bytes": 157555,
-    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
-  },
-  "actual_signed_apk": {
-    "bytes": 80441462,
-    "sha256": "ab7ea4f2f037cc39354df0461f84d7898a7714fe7467742384ab308f29eece01"
-  },
-  "build_recipe": "build/build_successor.py",
-  "compiled_app": {
-    "bytes": 7645957,
-    "sha256": "f001d2e10d85bef7b316496dd8ba87c765559108e8527ed01206778d3fe901ca"
-  },
-  "credentials_distributed": false,
-  "java_source_count": 571,
-  "new_build_or_model_execution": false,
-  "original_build_reused": "PUBLIC-BUILD-REUSE990.json",
-  "previous_public_source_version": 640,
-  "private_phone_records_distributed": false,
-  "public640_delta": {
-    "added": [
-      "src/org/trillionnium/hepta/local/GeneralAppFlightQueryTool.java",
-      "src/org/trillionnium/hepta/local/Mini5StagedImportBundle.java",
-      "src/org/trillionnium/hepta/local/ProductSpecificationFields.java"
-    ],
-    "changed": [
-      "AndroidManifest.xml",
-      "src/org/trillionnium/hepta/local/ActionDecision.java",
-      "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
-      "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
-      "src/org/trillionnium/hepta/local/GeneralAppCalculatorTool.java",
-      "src/org/trillionnium/hepta/local/GeneralAppCtripQueryNavigation.java",
-      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
-      "src/org/trillionnium/hepta/local/GeneralAppMotoNotesTool.java",
-      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-      "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java",
-      "src/org/trillionnium/hepta/local/GeneralAppProductResult.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSearchProposal.java",
-      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
-      "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java",
-      "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
-      "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java",
-      "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java",
-      "src/org/trillionnium/hepta/local/LocalModelImport.java",
-      "src/org/trillionnium/hepta/local/LocalModelImportAsset.java",
-      "src/org/trillionnium/hepta/local/LocalModelImportFile.java",
-      "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
-      "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
-      "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
-      "src/org/trillionnium/hepta/local/ProductRequest.java",
-      "src/org/trillionnium/hepta/local/ProductSearchFields.java",
-      "src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java"
-    ],
-    "removed": [],
-    "unchanged": 830
-  },
-  "public_qualification": "PUBLIC-QUALIFICATION990.json",
-  "public_recipe_projection": "PUBLIC-RECIPE-COMPARISON990.json",
-  "schema": "hepta.public-source-provenance.v1",
-  "source_bytes_equal_actual990_build_inputs": true,
-  "source_copies_transformed": false,
-  "source_count": 860,
-  "source_manifest": {
     "bytes": 158108,
     "sha256": "de8d5ab4b388ae5439a68d15321bc638bff8e4e175eaa17bdfe8a8e0fb9b015e"
   },
-  "source_parent_version": 989,
-  "version_code": 990,
-  "version_name": "0.990.0-local-bg-litert"
+  "actual_signed_apk": {
+    "bytes": 80503000,
+    "sha256": "342f5cf6bcf6e8d86d971b5a72d2fb028c8816876e8bf45ae1e36247b6866ad1"
+  },
+  "build_recipe": "build/build_successor.py",
+  "compiled_app": {
+    "bytes": 7650898,
+    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+  },
+  "credentials_distributed": false,
+  "diagnostic_worker_is_not_default_inference_worker": true,
+  "independent_rebuild_proven": false,
+  "java_source_count": 571,
+  "native_source_provenance": "diagnostics/gdn991-oplower0/BUILD-PROVENANCE.json",
+  "new_build_or_model_execution": false,
+  "original_build_reused": "PUBLIC-BUILD-REUSE991.json",
+  "previous_public_source_version": 990,
+  "private_phone_records_distributed": false,
+  "public_qualification": "PUBLIC-QUALIFICATION991.json",
+  "public_recipe_projection": "PUBLIC-RECIPE-COMPARISON991.json",
+  "public_source_base_commit": "73dbf62b04738c5f551fccf06863622ea0503d2c",
+  "publication_parent_commit": "2dc3c8f27a66b93171a9e84c6f5f9bce064bbef8",
+  "retained_854_git_blobs_unchanged": true,
+  "schema": "hepta.public-source-provenance.v1",
+  "six_whole_leaf_sha_checks": true,
+  "source_bytes_equal_actual991_build_inputs": true,
+  "source_copies_transformed": false,
+  "source_count": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "source_parent_version": 990,
+  "version_code": 991,
+  "version_name": "0.991.0-local-bg-litert"
 }

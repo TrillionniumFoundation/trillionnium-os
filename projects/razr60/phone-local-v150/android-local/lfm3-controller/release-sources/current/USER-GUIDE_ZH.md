@@ -1,6 +1,6 @@
-# Hepta 使用指南：991 接续与公开 990 源码
+# Hepta 使用指南：991 接续与实际源码
 
-**最新核实的手机版本为 991，配套 C991/U991 已完成绑定；本目录公开源码仍为精确 990。完整 990→991 差分已核对，Mini5、Calculator、Flight、Product 修复均保留。本记录尚无 991 手机业务成功或完整 Mini5 导入结果。** [当前状态](STATUS.json) · [991 接续事实](ACTUAL991-CONTINUATION-FACTS.json) · [990 历史证据](FINAL-EVIDENCE990.md)
+**最新核实的手机版本为 991，配套 C991/U991 已完成绑定；本目录现公开精确 991 源码。990→991 的六叶差分已核对，Mini5、Calculator、Flight、Product 修复均保留；此次发布没有重新构建或执行业务。本记录尚无 991 手机业务成功或完整 Mini5 导入结果。** [当前状态](STATUS.json) · [991 接续事实](ACTUAL991-CONTINUATION-FACTS.json) · [990 历史证据](FINAL-EVIDENCE990.md)
 
 ## 普通手机入口
 

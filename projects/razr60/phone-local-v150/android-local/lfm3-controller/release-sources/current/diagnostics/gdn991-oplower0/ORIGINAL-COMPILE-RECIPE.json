@@ -1,0 +1,184 @@
+{
+  "non_path_arguments_preserved": true,
+  "original_result": {
+    "bytes": 24474,
+    "sha256": "89ed01d6437a28a0f108602395abd22352b6c0535b7146433b7487ad2aa435f8"
+  },
+  "path_aliases": {
+    "{NDK_R28C}": "Original external Android NDK r28c input root",
+    "{ORIGINAL_OUTPUT}": "Original fresh native build output root",
+    "{PINNED_LINK_DEPENDENCIES}": "Original fixed libgeniex/libllama/libggml-base link inputs"
+  },
+  "path_values_redacted": true,
+  "private_keys_or_phone_data_included": false,
+  "rebuild_executed": false,
+  "schema": "hepta.public991.native-original-command-projection.v1",
+  "standalone_rebuild_claimed": false,
+  "steps": [
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot={NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-std=c++11",
+        "-O2",
+        "-fPIC",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-I{ORIGINAL_OUTPUT}/source/native",
+        "-c",
+        "{ORIGINAL_OUTPUT}/source/native/sdk-exception-boundary.cpp",
+        "-o",
+        "{ORIGINAL_OUTPUT}/native/sdk-exception.o"
+      ],
+      "exit_code": 0,
+      "label": "compile-boundary",
+      "seconds": 0.07500482300383737,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot={NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "-std=c11",
+        "-O2",
+        "-fPIE",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-DHEPTA_PREFILL_GDN_SELECT=1",
+        "-DHEPTA_PREFILL_OPLOWER_SELECT=0",
+        "-I{ORIGINAL_OUTPUT}/generated",
+        "-I{ORIGINAL_OUTPUT}/source/native/vendor",
+        "-I{ORIGINAL_OUTPUT}/source/native",
+        "-c",
+        "{ORIGINAL_OUTPUT}/source/native/probe-worker.c",
+        "-o",
+        "{ORIGINAL_OUTPUT}/native/worker-text.o"
+      ],
+      "exit_code": 0,
+      "label": "compile-text",
+      "seconds": 0.5845253989973571,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot={NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-fPIE",
+        "-pie",
+        "-nostdlib++",
+        "{ORIGINAL_OUTPUT}/native/worker-text.o",
+        "{ORIGINAL_OUTPUT}/native/sdk-exception.o",
+        "-L{PINNED_LINK_DEPENDENCIES}",
+        "-lgeniex",
+        "-lllama",
+        "{PINNED_LINK_DEPENDENCIES}/libggml-base.so",
+        "-ldl",
+        "-lm",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,-rpath-link,{PINNED_LINK_DEPENDENCIES}",
+        "-Wl,-z,max-page-size=16384",
+        "-o",
+        "{ORIGINAL_OUTPUT}/native/libhepta_diag_prefill_gdn1_oplower0.so"
+      ],
+      "exit_code": 0,
+      "label": "link-text",
+      "seconds": 0.1292301290013711,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "-Ws",
+        "{ORIGINAL_OUTPUT}/native/libhepta_diag_prefill_gdn1_oplower0.so"
+      ],
+      "exit_code": 0,
+      "label": "elf",
+      "seconds": 0.00308283900085371,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39750,
+        "sha256": "d76a05d09883b5599d542c97a915db9c742d4dd7550a18a52d175f60352b0336"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objcopy",
+        "{ORIGINAL_OUTPUT}/native/payload/libhepta_diag_prefill_gdn1_oplower0.so"
+      ],
+      "exit_code": 0,
+      "label": "strip",
+      "seconds": 0.0035989700045320205,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "{NDK_R28C}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readobj",
+        "-h",
+        "-l",
+        "-d",
+        "-Ws",
+        "{ORIGINAL_OUTPUT}/native/payload/libhepta_diag_prefill_gdn1_oplower0.so"
+      ],
+      "exit_code": 0,
+      "label": "payload-elf",
+      "seconds": 0.002866645998437889,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 63570,
+        "sha256": "f062132b347bde80e9ebf5187757cdd2987131e47ac4674bc1523123076f57a8"
+      },
+      "timed_out": false
+    }
+  ]
+}

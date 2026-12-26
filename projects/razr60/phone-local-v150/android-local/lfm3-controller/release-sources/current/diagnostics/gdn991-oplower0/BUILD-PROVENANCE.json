@@ -1,0 +1,120 @@
+{
+  "added_member": "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so",
+  "all_f32_or_all_hmx_disabled_claimed": false,
+  "binary": {
+    "bytes": 137848,
+    "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
+  },
+  "compile_arguments": "ORIGINAL-COMPILE-RECIPE.json",
+  "controls": {
+    "fa_select": 2,
+    "gdn_select": 1,
+    "mm_fwht": 0,
+    "mm_select": 2,
+    "oplower": 0
+  },
+  "default_normal_worker_replaced": false,
+  "external_binary_required_by_APK_recipe": true,
+  "generated_worker": {
+    "bytes": 37838,
+    "sha256": "6e48532716948f4953f6760addb841e1729b57e7b3535fc4f85fbb48e55269a8"
+  },
+  "independent_rebuild_proven": false,
+  "needed": [
+    "libgeniex.so",
+    "libllama.so",
+    "libggml-base.so",
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "new_model_executions": 0,
+  "new_native_builds": 0,
+  "numerical_equivalence_proven": false,
+  "original_gdn_build": {
+    "bytes": 40485,
+    "sha256": "505f6d0bd58be5ecd6f11c74179750e2402525bd89e0cac9ef0672f0e6a385dc"
+  },
+  "original_native_build_result": {
+    "bytes": 24474,
+    "sha256": "89ed01d6437a28a0f108602395abd22352b6c0535b7146433b7487ad2aa435f8"
+  },
+  "original_native_builder": {
+    "bytes": 9576,
+    "sha256": "73b27009a88d36de700b29985d0d80cb4d486d0acacfbc1ca77edd4646822d97"
+  },
+  "original_native_inputs": {
+    "bytes": 1327,
+    "sha256": "9b9ca5830c7c0b7f4fb4529dcfdae0890d307b80fe658424bcda2684202f1102"
+  },
+  "original_parent_build": {
+    "bytes": 30511,
+    "sha256": "5e158a16b040c8a48494f4d843b53806a095a9984d016dcf711e20140817e19c"
+  },
+  "original_steps": [
+    {
+      "exit_code": 0,
+      "label": "compile-boundary"
+    },
+    {
+      "exit_code": 0,
+      "label": "compile-text"
+    },
+    {
+      "exit_code": 0,
+      "label": "link-text"
+    },
+    {
+      "exit_code": 0,
+      "label": "elf"
+    },
+    {
+      "exit_code": 0,
+      "label": "strip"
+    },
+    {
+      "exit_code": 0,
+      "label": "payload-elf"
+    }
+  ],
+  "phone_operations": 0,
+  "preserved_original_workers": [
+    {
+      "bytes": 134616,
+      "sha256": "d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3"
+    },
+    {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    }
+  ],
+  "runpath": "$ORIGIN",
+  "schema": "hepta.public991.oplower0-diagnostic-native-provenance.v1",
+  "scope": "Source and original build provenance only. The APK recipe consumes the exact pinned prebuilt diagnostic executable. No native build, model execution or new diagnostic authority is supplied by publication.",
+  "source_delta_from_public_gdn640": {
+    "added": [
+      "native/prefill-oplower0-triage.h"
+    ],
+    "changed": [
+      "native/probe-worker.c"
+    ],
+    "removed": [],
+    "same": 40
+  },
+  "source_manifest": {
+    "bytes": 5901,
+    "sha256": "92724ba14843d755d148af888b0d31bd56233f99f6f3c39c4374ad8d5e81137b"
+  },
+  "source_members": 42,
+  "source_only": true,
+  "source_reuse": "Forty immutable Git blobs are reused from the public gdn640 source tree; the two changed/new leaves match the original991 input pins.",
+  "unstripped_binary": {
+    "bytes": 138032,
+    "sha256": "3b196671784e7ec8a9358c4fbf2b0e8b2cd6417d141b8278ab9ff7f2653a9468"
+  },
+  "version_code": 991
+}

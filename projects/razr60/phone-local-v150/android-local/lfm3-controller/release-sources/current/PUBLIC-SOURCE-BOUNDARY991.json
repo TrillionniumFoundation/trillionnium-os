@@ -1,0 +1,21 @@
+{
+  "external_inputs_required": true,
+  "independent_reproducibility_proven": false,
+  "java_source_count": 571,
+  "model_weights_distributed": false,
+  "new_builds": 0,
+  "new_qualification_replays": 0,
+  "original_build_reuse": "PUBLIC-BUILD-REUSE991.json",
+  "phone_operations": 0,
+  "private_phone_records_distributed": false,
+  "production_binary_artifacts_distributed": false,
+  "public_recipe": "build/build_successor.py",
+  "public_recipe_projection": "PUBLIC-RECIPE-COMPARISON991.json",
+  "schema": "hepta.public-source-boundary.v1",
+  "signing_credentials_distributed": false,
+  "source_bytes_equal_actual_build": true,
+  "source_count": 860,
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_verification": "PUBLIC-SOURCE-VERIFICATION991.json",
+  "version_code": 991
+}

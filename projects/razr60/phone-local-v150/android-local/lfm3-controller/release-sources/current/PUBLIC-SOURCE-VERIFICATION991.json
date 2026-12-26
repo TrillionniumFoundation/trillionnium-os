@@ -1,0 +1,59 @@
+{
+  "apk_built": false,
+  "changed_files": [
+    {
+      "bytes": 4884,
+      "exact_patch_application": true,
+      "path": "source/AndroidManifest.xml",
+      "sha256": "c7dd58b28ba4dde3af569e9e0e6483a2efca2d3c6322177f0233f003cfbae1a0"
+    },
+    {
+      "bytes": 11053,
+      "exact_patch_application": true,
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppAxTargetContinuity.java",
+      "sha256": "19cb676958bdc9e79189285b0edfe5809cc8645fdf4da0a99632d50585ae809b"
+    },
+    {
+      "bytes": 274738,
+      "exact_patch_application": true,
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "sha256": "a5c5b1708fdc65184249f5042e7b5e9f9b84e41bc2857a51f77b8d9e331a62f7"
+    },
+    {
+      "bytes": 30749,
+      "exact_patch_application": true,
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
+      "sha256": "faca07b9df3c9ca0723161da9afc950e237753077121f2c0271019e6bd693829"
+    },
+    {
+      "bytes": 210278,
+      "exact_patch_application": true,
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "5d8ac26ab31b3af13e07de08913f857a06b5cf37815a4c8a056b9be748385348"
+    },
+    {
+      "bytes": 152203,
+      "exact_patch_application": true,
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "sha256": "262442c3af187c800bbb89ef3422da442861caea0bbdcd034a8ef25e9dd805ed"
+    }
+  ],
+  "changed_source_count": 6,
+  "independent_rebuild_executed": false,
+  "installed": false,
+  "java_source_count": 571,
+  "method": "Six exact unified-diff applications with full before/after SHA-256; target manifest exact SHA-256; 854 immutable source Git blobs retained from the already verified full990 source tree.",
+  "model_executions": 0,
+  "phone_operations": 0,
+  "retained_source_count": 854,
+  "schema": "hepta.public991.source-projection-verification.v1",
+  "signed": false,
+  "source_base_commit": "73dbf62b04738c5f551fccf06863622ea0503d2c",
+  "source_count": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "source_verified": true,
+  "version_code": 991
+}
