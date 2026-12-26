@@ -187,6 +187,45 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     synchronized CalculatorModelBinding bindCalculatorModel(String taskId,LocalRuntimeConfig config){
         return new CalculatorModelBinding(requireCalculatorTask(taskId,config));
     }
+
+    /** Read-only continuity of one original prepared LiteRT calculator delegate. */
+    final class LiteRtCalculatorModelBinding {
+        private final Binding original;
+        private final CurrentTask task;
+        private LiteRtCalculatorModelBinding(Binding original,CurrentTask task){this.original=original;this.task=task;}
+        void requireCurrent(CurrentTask same,LocalRuntimeConfig config)throws Exception{
+            synchronized(RuntimeInferenceAdapter.this){
+                if(same!=task||requireLiteRtCalculatorTask(same,config)!=original)
+                    throw new IllegalStateException("LiteRT calculator runtime task binding changed");
+            }
+            original.runtime.source.unchanged();
+            synchronized(RuntimeInferenceAdapter.this){
+                if(same!=task||requireLiteRtCalculatorTask(same,config)!=original)
+                    throw new IllegalStateException("LiteRT calculator runtime changed during source verification");
+            }
+        }
+        org.json.JSONObject receipt(CurrentTask same,LocalRuntimeConfig config,String request,String raw,
+                String observation,String observationSha,String prompt,String schema,org.json.JSONObject model)throws Exception{
+            requireCurrent(same,config);
+            org.json.JSONObject proof=((LiteRtInferenceAdapter)original.delegate).calculatorReceipt(same,request,raw,
+                    observation,observationSha,prompt,schema,model);
+            requireCurrent(same,config);return proof;
+        }
+    }
+    private Binding requireLiteRtCalculatorTask(CurrentTask task,LocalRuntimeConfig config)throws Exception{
+        Binding value=current();
+        if(task==null||!value.taskId.equals(task.taskId)||value.runtime.configuration()!=config
+                ||!GeneralAppCalculatorTool.liteRtConfigured(config)||value.runtime.source==null
+                ||!(value.delegate instanceof LiteRtInferenceAdapter)||value.delegate.configuration()!=config
+                ||!value.delegate.requiresObservedBinding()||value.delegate.acceptsObservedImage()
+                ||!value.delegate.modelOutputDispatchAllowed())
+            throw new IllegalStateException("same reserved prepared LiteRT calculator task required");
+        ((LiteRtInferenceAdapter)value.delegate).requireCalculatorTask(task);return value;
+    }
+    synchronized LiteRtCalculatorModelBinding bindLiteRtCalculatorModel(CurrentTask task,LocalRuntimeConfig config)throws Exception{
+        return new LiteRtCalculatorModelBinding(requireLiteRtCalculatorTask(task,config),task);
+    }
+
     /** Uses only the already reserved LiteRT delegate; it creates no second model slot. */
     private synchronized LiteRtInferenceAdapter requireLiteRtTypedProposal(String taskId){
         Binding value=current();LocalRuntimeConfig config=value.runtime.configuration();

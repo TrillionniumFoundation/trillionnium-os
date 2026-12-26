@@ -1,42 +1,38 @@
-# Rebuilding exact public 989 source
+# Rebuilding exact public 992 source
 
-Android version: 989 / `0.989.0-local-bg-litert`. The 857 source members /568 Java files match the actual157,555-byte source manifest, SHA256 `78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e`.
+Android version: 992 / `0.992.0-local-bg-litert`. The source manifest covers 860 source members and 571 compiled Java files; its 158,109 bytes have SHA256 `cddd36c4bde9a14d9417861f3715288160c348d2e19d9f2cdebd5b774184c632`.
 
-## Offline inputs and execution
+## Pinned local inputs
 
-Use the exact Java/Javac17, D8, AAPT2, zipalign, C++ runtime and eight compiler JARs pinned by [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). Supply actual 640's 98 runtime payload members, including 76 native members, and its original complete JAR/unsigned APK from authorized retained copies. Their identities are pinned in `parent 640/BUILD-OUTPUT-PINS.json`. No binary or signing material is included.
+Use the Java/Javac 17, D8, AAPT2, zipalign, C++ runtime and eight compiler JARs pinned in [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). The direct source/runtime parent is 991; compiler implementation/dependency lineage remains 629. Their minimal metadata lives in `parent991/` and `parent629/`.
 
-The direct source/runtime parent is 640; the compiler implementation and dependencies retain 629 lineage. The minimal `parent 629/` and `parent 640/` metadata keep those domains separate. The 2,547-member 640 class inventory was reconstructed from the actual 989 inventory and actual 640→989 delta, then matched to the original 640 whole-file hash.
+Supply the retained runtime payload and the complete original 991 JAR/unsigned APK using authorized local copies. This exact build also resolves the inherited `libhepta_diag_prefill_gdn1_oplower0.so` at the fixed source locator in `EXTERNAL-INPUTS.json` and verifies its 137,848-byte identity. The recorded runtime root alone does not provide that additional file. Moving that locator requires a separate reviewed metadata adaptation and reproduction check; this checkpoint records the actual tested build.
 
-Configure tool/dependency paths with `build-config.example.json`. From this `current` directory:
+From this directory:
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
 python3 -I -B build/build_public.py \
   --config /absolute/offline/build-config.json \
-  --runtime-root /absolute/offline/runtime 640 \
-  --parent-build-root /absolute/offline/build 640 \
-  --out /absolute/new/rebuild 989
+  --runtime-root /absolute/offline/runtime \
+  --parent-build-root /absolute/offline/build991 \
+  --out /absolute/new/rebuild992
 ```
 
-The output directory must be new and outside the source tree. The current entry runs `rebuild 989.py`, which invokes the unchanged production builder once and then `verify_build 989.py`. It does not invoke the historical source preparation entry. All eight actual steps must pass: javac, D8, AAPT compile,AAPT link,zipalign,alignment,badging,permissions.
+The output directory must be new and outside the source tree. `build_public.py` runs `rebuild992.py`, which invokes `build_successor.py` once and then `verify_build992.py`. The eight required steps are javac, D8, AAPT compile, AAPT link, zipalign, alignment check, badging and permission inspection. No signing material or model weight is included in this source publication.
 
-## Complete artifact comparison
+## Complete output comparison
 
-The comparator checks source/embedded identity, 2,548 classes, the complete JAR, application DEX, compiled resources, all 103 unsigned APK payload members and 98 runtime members. It requires exact equality with [EXPECTED-BUILD-OUTPUTS 989.json](EXPECTED-BUILD-OUTPUTS 989.json), whose original bytes match [PUBLIC-BUILD-RESULT 989.json](PUBLIC-BUILD-RESULT 989.json). Native membership remains 76 with zero additions/replacements.
+The comparator requires exact source and embedded identity, 2,560 class members, the complete JAR, application DEX, compiled resources, all 104 unsigned APK payload members and all 99 runtime members. All 77 native payload members retain the direct 991 source parent's bytes. [Expected outputs](EXPECTED-BUILD-OUTPUTS992.json) · [Original build result](PUBLIC-BUILD-RESULT992.json)
 
-Success writes `PUBLIC-REBUILD-COMPARISON 989.json`. Artifact bytes must match exactly; new path-bound input/argv logs, timing and build-result records are separate execution evidence. A source hash or compiler exit alone does not establish reproduction.
+A successful check writes `PUBLIC-REBUILD-COMPARISON992.json`. Build timing and path-bound execution logs describe the new execution; artifact bytes must match the recorded outputs exactly.
 
-`VERSION-RESERVATION.json` is a public projection containing version 989,parent 640 and the original private record's bytes/hash. Only its pin changes in public EXTERNAL inputs. [Projection record](PUBLIC-INPUT-PROJECTION 989.json) Production bytes, runtime pins, embedded expected identity and all expected outputs stay unchanged.
+`VERSION-RESERVATION.json` identifies version 992, source parent 991 and the private original reservation's bytes/hash. It is a source-only namespace record and reserves no device. Only that EXTERNAL metadata pin and its corresponding builder check differ for this public snapshot. [Exact public adaptation](PUBLIC-INPUT-PROJECTION992.json) · [Builder patch](build/PUBLIC-BUILDER-RESERVATION992.patch)
 
-## Recorded public reproduction
+## Actual reproduction
 
-The independent public-snapshot build completed all eight steps and the complete comparator passed. [PUBLIC-REBUILD-COMPARISON 989.json](PUBLIC-REBUILD-COMPARISON 989.json) is the unchanged original comparison: 1,387 bytes, SHA256 `7f9cf42ac45969214eb50ae3ac71e5f3e335c0ff0e74f6ae2188bf92f92c17ca`. The new17501-byte output inventory exactly matches the original 989 output inventory. The JAR, 2,548 classes, application DEX, compiled resources and 103 APK payload members are identical; all 76 native members are unchanged. This build did not sign, install or execute any model.
+The separate public-snapshot rebuild completed all eight steps. Its complete 17,676-byte output inventory exactly equals the original output inventory, SHA256 `3b0a1c9da3c9223cf5619586a80bf9d040ad6160fa8018d20677c602c172a1ca`. The JAR, APK, DEX, classes, resources and payload members are identical. The original comparison is 1,387 bytes, SHA256 `277d40bba036a31dd79e54f6b26dfd42638ef7fb87b906cf977f0f8d334f5682`. [Comparison](PUBLIC-REBUILD-COMPARISON992.json) · [Rebuild execution result](PUBLIC-REBUILD-RESULT992.json)
 
-## Qualification and release
+The source-only projection record retains its preparation-time `rebuild_executed: false`; the later original reproduction records establish the actual completed build. No historical record is rewritten to imply an execution happened earlier.
 
-[FULL-JAR-QUALIFICATION 989.json](FULL-JAR-QUALIFICATION 989.json) summarizes 965 actual HOST cases with original result/case identities. It does not distribute private replay carriers. Historical 633 producer 193 checks remain excluded and settings assertions remain explicitly uncounted. Existing versioned public test entries have not been relabelled.
-
-This public build never signs, installs, runs a model, calls Phone or creates task/controller authority. Signing, installation and actual 989 App outcomes are separate evidence in [STATUS.json](STATUS.json).
-
-The separate original-certificate 989 signature and both normal/wrapper HOST checks have completed. [Release checkpoint](RELEASE-CHECKPOINT 989.json) records their original evidence hashes; no 989 installation or device business pass is inferred from them. The original prebuild snapshots retain their recorded false execution flags.
+Signing, installation, local model execution and App acceptance are outside this public build entry and appear in [STATUS.json](STATUS.json).

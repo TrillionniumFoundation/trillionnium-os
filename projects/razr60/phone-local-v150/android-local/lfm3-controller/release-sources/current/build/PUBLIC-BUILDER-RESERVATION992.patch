@@ -1,0 +1,22 @@
+--- actual992/build_successor.py
++++ public992/build_successor.py
+@@ -185,14 +185,11 @@
+     def runtime_path(name):
+         return Path(inherited_sources[name]["path"]) if name in inherited_sources else args.runtime_root / relative(name)
+     reservation = load(checked(root / "VERSION-RESERVATION.json", lock["version_reservation"]))
+-    need(reservation["schema"] == "hepta.razr.source-version-reservation.v1"
+-         and reservation["version_code"] == version_code and reservation["source_parent_version"] == 991
+-         and reservation["owner_workspace"] == "d21bdfe49964"
+-         and reservation["final_root"] == str(root.parent)
+-         and reservation["preparation_root"] == "/home/qq/hepta-razr-d21bdfe49964-final992-preparation-r1"
+-         and reservation["phone_operations"] == 0 and reservation["device_reserved"] is False
+-         and reservation["global_allocator_claimed"] is False,
+-         "exact source reservation; no installed-version or device reservation inference")
++    need(reservation == {"schema": "hepta.public-source-version-reservation.v1",
++         "version_code": 992, "source_parent_version": 991, "source_only": True,
++         "device_reserved": False, "original_private_record": {
++             "bytes": 1296, "sha256": "04f0d77672d0d049343b07aa6581efd6e695ac50d52c39429546b7d11d5e690d"}},
++         "exact public source-only reservation; original private record separately pinned")
+     additions=load(checked(root / "NATIVE-ADDITIONS.json",lock["native_additions_manifest"]))
+     need(additions == {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}} and lock["historical640_native_additions"] == additions, "fixed historical640 diagnostic additions")
+     need(not set(additions).intersection(parent_inputs["runtime_members"]), "no native replacement")

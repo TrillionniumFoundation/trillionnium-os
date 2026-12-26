@@ -1,0 +1,19 @@
+{
+  "added_sources": [],
+  "changed_sources": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/NotesOwnerIntent.java"
+  ],
+  "parent_source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "removed_sources": [],
+  "schema": "hepta.actual991-to992.approved-source-delta.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "cddd36c4bde9a14d9417861f3715288160c348d2e19d9f2cdebd5b774184c632"
+  },
+  "source_parent_version": 991,
+  "version_code": 992
+}

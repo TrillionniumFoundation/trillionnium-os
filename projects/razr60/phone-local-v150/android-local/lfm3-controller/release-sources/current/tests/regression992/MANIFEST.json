@@ -1,0 +1,31 @@
+{
+  "schema": "hepta992.public-regression-handoff.v1",
+  "contains_private_device_records": false,
+  "original_moto_runner_and_harness_byte_identical": true,
+  "files": {
+    "REGRESSION992.zh.md": {
+      "bytes": 3677,
+      "sha256": "835b55c50a55eb766aaa116fdbcf818331e905111eb01ce8cd313299f4bc7f71"
+    },
+    "moto-owner-prefix/OWNER.actual989M01.txt": {
+      "bytes": 231,
+      "sha256": "83bee0e8ecdddccc4a7dcc2f3c36bdcf14f7d292d98d3d376f1dae8bd3d56d77"
+    },
+    "moto-owner-prefix/README.zh.md": {
+      "bytes": 1809,
+      "sha256": "87ce390d2e52aa753c7f6d9cb39fb1558f1eb03f5ebf62cd01af39bb9733c383"
+    },
+    "moto-owner-prefix/RESULT-SUMMARY.json": {
+      "bytes": 3580,
+      "sha256": "c45d466cedb58419fb90da86974ace0b2e58b7c4cc8f3ad5b3b1cfa7ef6a48e2"
+    },
+    "moto-owner-prefix/RUN_HOST.py": {
+      "bytes": 9972,
+      "sha256": "92de9c6fb5c4b0e3158aa8d3c85f046b37e296836ac880a3aa8fc592ace4741d"
+    },
+    "moto-owner-prefix/tests/org/trillionnium/hepta/local/MotoExplicitOwnerHost.java": {
+      "bytes": 9138,
+      "sha256": "433b7bccccd374c026b13a8cdcac856445cf997f00c734a0ca9e7389384c6352"
+    }
+  }
+}

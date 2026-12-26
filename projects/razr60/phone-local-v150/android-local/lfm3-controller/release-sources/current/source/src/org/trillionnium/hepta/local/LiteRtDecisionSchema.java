@@ -51,8 +51,26 @@ final class LiteRtDecisionSchema {
             }
         }
     }
+
+    /** The existing calculate-only GBNF domain, mapped without an answer or input key. */
+    private static String calculate(DecisionGrammar g,Domain domain)throws JSONException{
+        LiteRt021Contract.require(domain==null&&ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(g.schema)
+                &&g.authorization!=null&&g.authorization.allows("click")&&g.lfm3Tools==null
+                &&GeneralAppCalculatorResult.PACKAGE.equals(g.currentPackage)
+                &&g.targets.labels.isEmpty()&&g.scrollDirections.isEmpty()&&g.submitNodes.isEmpty()
+                &&g.fixedIntentTargets.isEmpty()&&g.doneStatuses.isEmpty()&&!g.successAllowed
+                &&g.text.equals(DecisionGrammar.calculatorPlanningRules(g.observationId,g.currentPackage)),
+                "original calculate-only planning domain required");
+        JSONObject p=common(g,"calculate").put("expression",string().put("minLength",1).put("maxLength",160));
+        // Original ActionDecision and ToolPlan validate lexical form and owner AST after the callback.
+        JSONArray branches=new JSONArray().put(branch(p,"expression"));
+        String wire=new JSONObject().put("$schema","https://json-schema.org/draft/2020-12/schema").put("anyOf",branches).toString();
+        LiteRt021Contract.bytes(wire,65536);return wire;
+    }
+
     static String create(DecisionGrammar g,Domain domain){
         try{
+            if(g!=null&&g.actions.equals(Collections.singletonList("calculate")))return calculate(g,domain);
             LiteRt021Contract.require(g!=null&&domain!=null&&ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(g.schema)
                     &&g.authorization!=null&&g.lfm3Tools==null,"actual General AX action domain required");
             JSONArray branches=new JSONArray();

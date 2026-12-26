@@ -266,8 +266,13 @@ public final class NotesOwnerIntent {
             return null;
         if (!validGeneralOwner(owner)) return refused(owner, false, "unsupported_explicit_save_title_body_owner");
         boolean named = GENERAL_NOTALLY_PREFIX.matcher(owner).find();
+        // An explicit Moto qualifier is literal OWNER syntax only. Keep the
+        // same full-string save/list/reopen form and original title/body spans;
+        // actual App selection, installation and tool authority remain separate.
+        String ordinaryPrefix = "(?:在" + SPACE + "(?i:Moto)" + SPACE
+                + "笔记(?:里|中)" + SPACE + ")?";
         String head = SPACE + POLITE + (named ? "在" + SPACE + GENERAL_NOTALLY_NAME
-                + SPACE + "(?:里|中)?" + SPACE : "") + GENERAL_SAVE_CREATE;
+                + SPACE + "(?:里|中)?" + SPACE : ordinaryPrefix) + GENERAL_SAVE_CREATE;
         for (int ti = -1; ti < QUOTES.length; ti++) {
             for (int bi = -1; bi < QUOTES.length; bi++) {
                 String title = ti < 0 ? GENERAL_PLAIN_TITLE : quotedSpan(QUOTES[ti]);

@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** App-owned staging directory and eleven fixed read-only sources; no caller chooses a path. */
+/** App-owned staging: eleven retained single sources plus one closed 29-member Mini5 bundle. */
 final class LocalModelStagedSource {
     private static final List<LocalModelImportAsset> ASSETS=Collections.unmodifiableList(Arrays.asList(
             LocalModelImportAsset.named(ModelProfile.LFM3.id+"/model"),
@@ -30,12 +30,18 @@ final class LocalModelStagedSource {
             LocalModelImportAsset.named(ModelProfile.LFM3_VL_2B.id+"/projector"),
             LocalModelImportAsset.named(ModelProfile.SICO_GUI_4B.id+"/model"),
             LocalModelImportAsset.named(ModelProfile.SICO_GUI_4B.id+"/projector"),
-            LocalModelImportAsset.named(ModelProfile.GEMMA4_E2B_LITERT021.id+"/model")));
+            LocalModelImportAsset.named(ModelProfile.GEMMA4_E2B_LITERT021.id+"/model"),
+            LocalModelImportAsset.named(LocalModelImportAsset.MINI5_STAGED_BUNDLE)));
     private LocalModelStagedSource(){}
     static List<LocalModelImportAsset> assets(){return ASSETS;}
     static LocalModelImportAsset named(String id){
         for(LocalModelImportAsset asset:ASSETS)if(asset.id.equals(id))return asset;
-        throw new IllegalArgumentException("请选择已传入的 LFM3、LFM2.5-8B-A1B、Sico-GUI 2B、GUI-Owl 2B Q8、LFM3-VL 2B、Sico-GUI 4B 或 Gemma 4 E2B LiteRT 固定模型文件");
+        throw new IllegalArgumentException("请选择已传入的固定模型文件或 MiniCPM5 15B-A2.5B 完整模型包");
+    }
+    private static boolean singleSource(LocalModelImportAsset asset){
+        if(asset==null||asset.bundle||asset.pin==null)return false;
+        for(LocalModelImportAsset visible:ASSETS)if(visible==asset)return true;
+        return Mini5StagedImportBundle.containsMember(asset);
     }
     /** Normal App lifecycle/button preparation; never repairs or adopts a foreign directory. */
     static void prepare(LocalProbeApplication app)throws IOException{
@@ -76,7 +82,7 @@ final class LocalModelStagedSource {
         }
     }
     static InputStream open(LocalProbeApplication app,LocalModelImportAsset selected)throws Exception{
-        if(selected==null||named(selected.id)!=selected||selected.bundle||selected.pin==null)
+        if(!singleSource(selected))
             throw new IOException("已传入模型身份不符");
         File external=app.getExternalFilesDir(null);
         if(external==null)throw new IOException("模型传入目录尚不可用，请稍后重试");

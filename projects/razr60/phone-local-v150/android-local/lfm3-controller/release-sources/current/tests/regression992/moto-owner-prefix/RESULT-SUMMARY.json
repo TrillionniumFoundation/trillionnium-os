@@ -1,0 +1,168 @@
+{
+  "schema": "hepta992.public-moto-owner-prefix-result-summary.v1",
+  "scope": "Public projection of recorded actual full-JAR HOST run; no execution performed while creating this projection",
+  "passed": true,
+  "version_code": 992,
+  "case_count": 23,
+  "case_checks": 102,
+  "provenance_checks": 10,
+  "counted_checks": 112,
+  "production_code_source_classes": 4,
+  "production_overlay": false,
+  "production_stubs": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "business_success_claimed": false,
+  "application_jar": {
+    "bytes": 7650915,
+    "sha256": "264fdcae359bd0daf1f5245ddd1529e1da6d77d75030f2e08e3aef6a68ff0f18"
+  },
+  "recorded_result": {
+    "bytes": 3705,
+    "sha256": "9f0fcc2b8ff0c0a4157371e006c4732fb2dd396596daeef42b54aedcba67d82d"
+  },
+  "recorded_cases": {
+    "bytes": 5445,
+    "sha256": "efce4a8ff0bbe25ed90a7b66fbce081ce86473fed411e96367fc431dced8c93c"
+  },
+  "cases": [
+    {
+      "id": "actual989M01",
+      "kind": "new_explicit_moto",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "moto_in_zhong",
+      "kind": "new_explicit_moto",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "polite_case_horizontal_space",
+      "kind": "new_explicit_moto",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "no_app_prefix_unchanged",
+      "kind": "existing_compatible",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "notally_prefix_unchanged",
+      "kind": "existing_compatible",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "notallyx_prefix_unchanged",
+      "kind": "existing_compatible",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "quoted_payload_is_data",
+      "kind": "new_explicit_moto",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "existing_native_length_boundary",
+      "kind": "existing_compatible",
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "id": "conditional_prefix",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "how_to_prefix",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "negative_prefix",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "unknown_app",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "two_apps",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "missing_moto_location_word",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "additional_payment_suffix",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "additional_existing_note_mutation",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "missing_reopen",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "duplicate_title",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "empty_title",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "empty_body",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "title_over_bound",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "body_over_bound",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "id": "unclosed_body_quote",
+      "kind": "reject",
+      "passed": true,
+      "checks": 2
+    }
+  ]
+}

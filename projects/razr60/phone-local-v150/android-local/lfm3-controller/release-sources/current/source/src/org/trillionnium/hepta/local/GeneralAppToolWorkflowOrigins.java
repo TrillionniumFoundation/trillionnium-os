@@ -21,6 +21,9 @@ final class GeneralAppToolWorkflowOrigins {
         if(action.toolChildOrigin instanceof GeneralAppCalculatorTool.Child){
             GeneralAppCalculatorTool.requireDispatch(source,action,modelRun);return;
         }
+        if(action.toolChildOrigin instanceof GeneralAppFlightQueryTool.Child){
+            GeneralAppFlightQueryTool.requireDispatch(source,action,modelRun);return;
+        }
         throw new IllegalStateException("GENERAL_UNKNOWN_TOOL_CHILD");
     }
     static void stampClaim(JSONObject receipt,GeneralAppObservation source,ActionDecision action,String modelRun)throws Exception{
@@ -39,6 +42,9 @@ final class GeneralAppToolWorkflowOrigins {
         }
         if(action.toolChildOrigin instanceof GeneralAppCalculatorTool.Child){
             GeneralAppCalculatorTool.stampClaim(receipt,source,action,modelRun);return;
+        }
+        if(action.toolChildOrigin instanceof GeneralAppFlightQueryTool.Child){
+            GeneralAppFlightQueryTool.stampClaim(receipt,source,action,modelRun);return;
         }
         throw new IllegalStateException("GENERAL_UNKNOWN_TOOL_CHILD");
     }

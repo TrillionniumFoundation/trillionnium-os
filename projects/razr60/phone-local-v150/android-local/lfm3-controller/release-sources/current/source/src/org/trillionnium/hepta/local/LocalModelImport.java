@@ -63,6 +63,7 @@ final class LocalModelImport implements AutoCloseable {
         if(closed||active!=null)throw new IllegalStateException("已有模型文件正在导入");
         if(uri==null||!"content".equals(uri.getScheme()))throw new IllegalArgumentException("请选择手机文件管理器中的文件");
         LocalModelImportAsset asset=LocalModelImportAsset.named(assetId);
+        if(Mini5StagedImportBundle.isBundle(asset))throw new IllegalArgumentException("MiniCPM5 完整模型包请使用“导入已传入模型”");
         startSelected(asset,()->source.open(uri));
     }
     void startStaged(String assetId)throws Exception{
@@ -120,7 +121,22 @@ final class LocalModelImport implements AutoCloseable {
             LocalModelImportFile.recover(files,LocalModelImportFile::recoveryPin);
             requireOwner(request);
             ModelImportStream.Cancellation cancelled=()->closed||request.cancelled.get();
-            if(request.asset.bundle){
+            if(Mini5StagedImportBundle.isBundle(request.asset)){
+                final long[] lastUpdate={0};
+                Mini5StagedImportBundle.copy(app,files,cancelled,(copied,total)->{
+                    long now=SystemClock.elapsedRealtime();
+                    if(now-lastUpdate[0]<500&&copied!=total)return;
+                    lastUpdate[0]=now;
+                    final long percent=copied*100/total;
+                    main.post(()->{if(active==request&&!request.cancelled.get()){
+                        state="正在导入 "+request.asset.label+" · "+percent+"%";publish();
+                    }});
+                },()->{
+                    requireOwner(request);quiet(samples);request.lease.previous.source.unchanged();
+                });
+                requireOwner(request);quiet(samples);request.lease.previous.source.unchanged();
+                message=request.asset.label+" 已就绪。模型选择保持不变；可在“本地模型设置”中手动选择使用。";
+            }else if(request.asset.bundle){
                 final long[] lastUpdate={0};
                 // The provider is closed before the reservation can be released.
                 try(InputStream input=request.input.open()){

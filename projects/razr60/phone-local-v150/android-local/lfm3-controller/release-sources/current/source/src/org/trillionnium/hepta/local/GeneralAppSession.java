@@ -1121,7 +1121,7 @@ final class GeneralAppSession {
 
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
-            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null;
+            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
@@ -1290,7 +1290,9 @@ final class GeneralAppSession {
                 }else for(int step=0;step<intent.budget.maxRounds&&modelRounds<intent.budget.maxRounds;step++){
                     requireCurrent();if(SystemClock.elapsedRealtime()>workDeadline())throw new IllegalStateException("原任务预算不足以继续本机推理和已知退出");
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
-                    boolean calendarToolAttempted=false;
+                    boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
+                    JSONObject staleSource=null;ActionDecision staleAction=null;
+                    String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
                         view.requireFlightAuthentication();
@@ -1308,9 +1310,33 @@ final class GeneralAppSession {
                             // The two actual children already occupied these original history slots.
                             step++;continue;
                         }
-                        DecisionGrammar grammar=view.grammar();Round reply=generate(view,grammar);modelRounds++;
+                        if(GeneralAppFlightQueryTool.ready(this,view)){
+                            flightQueryToolAttempted=true;
+                            session.state(this,"正在按原始航班参数查询并独立读取当前结果……");
+                            try{
+                                GeneralAppFlightQueryTool.Outcome outcome=GeneralAppFlightQueryTool.execute(this,searchOrigin,view,step+1);
+                                flightQueryWorkflowResult=outcome.terminal;
+                                toolWorkflowComplete=flightQueryWorkflowResult.getBoolean("independent_result_verified");
+                                // Preserve the original fresh model-selected one-use login
+                                // return. The query origin is already spent and cannot replay.
+                                if(outcome.originalLoginReturnPending)continue;
+                                if(!toolWorkflowComplete)failure="航班查询未通过独立结果读回："+flightQueryWorkflowResult.optString("error");
+                            }catch(GeneralAppFlightQueryTool.Failure stopped){
+                                flightQueryWorkflowResult=stopped.terminal;throw stopped;
+                            }finally{
+                                stepEvidence.put(new JSONObject().put("step",step+1).put("actor_kind","tool_workflow")
+                                        .put("model_issued",false).put("model_run_id",searchOrigin.modelRunId)
+                                        .put("observation_id",view.id)
+                                        .put("effect",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult.opt("query_effect"))
+                                        .put("flight_query_tool",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult));
+                            }
+                            break;
+                        }
+                        DecisionGrammar grammar=view.grammar();staleSource=view.evidence;staleGrammarSha=grammar.sha256;
+                        Round reply=generate(view,grammar);modelRounds++;staleModelRunId=reply.modelRunId;
                         ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:reply.sicoCall!=null?reply.sicoCall.normalized:
                                  reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
+                        staleAction=action;
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
@@ -1367,9 +1393,8 @@ final class GeneralAppSession {
                         }
                     }catch(Exception changed){
                         // A partially executed finite date tool is never retried as a discarded model round.
-                        if(calendarToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
-                        stepEvidence.put(new JSONObject().put("step",step+1).put("stale_action_discarded",true)
-                                .put("phone_input",false).put("error",HeptaAccessibilityService.message(changed)));
+                        if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
+                        stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
                         session.state(this,"后台页面已变化，已丢弃旧动作，正在重新观察……");
                     }
                 }
@@ -1391,6 +1416,8 @@ final class GeneralAppSession {
                         failure="模型报告完成，但当前携程查询条件、实际查询动作和原始结果卡片尚未通过独立核验："+finalView.flightResult.optString("reason");
                     if(GeneralAppCalculatorResult.PACKAGE.equals(resource.target().packageName)&&reportedComplete&&!goal)
                         failure="模型报告完成，但当前计算器操作链和原始页面结果尚未通过独立核验："+finalView.calculatorResult.optString("reason");}
+                if(flightQueryWorkflowResult!=null&&toolWorkflowComplete&&!goal)
+                    failure="航班查询已返回，但最后一份新鲜结果未通过独立核验。";
                 if(notes.exactTask()&&(reportedComplete||toolWorkflowComplete)&&!goal)failure="尚无保存后重开笔记并读回标题和正文的当前完整证据。";
                 if(productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure=productDetail.required()?"商品详情读取尚未通过最后一份新鲜同商品名称、独立价格和详情文字核验。":"商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
                 if(!reportedComplete&&!toolWorkflowComplete&&!pageRead.accepted()&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
@@ -1471,6 +1498,7 @@ final class GeneralAppSession {
                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
                             .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
                             .put("calendar_date_tool",calendarDateWorkflowResult==null?JSONObject.NULL:calendarDateWorkflowResult)
+                            .put("flight_query_tool_workflow",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult)
                             .put("calendar_read_grant",calendarReadGrant==null?JSONObject.NULL:calendarReadGrant.evidence())
                             .put("model_summary",modelSummary==null?JSONObject.NULL:modelSummary)
                             .put("max_model_rounds",intent.budget.maxRounds).put("lease_ttl_ms",intent.budget.ttlMs)
@@ -2295,6 +2323,39 @@ final class GeneralAppSession {
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
         }
     }
+    /** Data-only supplement to the existing discarded-round record. Failure cannot grant or retry input. */
+    static JSONObject staleActionEvidence(int step,JSONObject source,ActionDecision action,String modelRunId,
+            String grammarSha,Throwable changed)throws Exception{
+        JSONObject row=new JSONObject().put("step",step).put("stale_action_discarded",true)
+                .put("phone_input",false).put("error",HeptaAccessibilityService.message(changed));
+        try{
+            JSONObject context=new JSONObject().put("schema","hepta.stale-action-context.v1")
+                    .put("action_parsed",action!=null).put("model_response_returned",modelRunId!=null)
+                    .put("grants_action_authority",false).put("grants_retry_authority",false);
+            if(source!=null){
+                for(String key:new String[]{"task_id","generation","owner_sha256","observation_id","graph_sha256",
+                        "window_set_sha256","window_id","task_id_android","display_id","started_elapsed_ms","finished_elapsed_ms"})
+                    if(source.has(key))context.put(key,source.get(key));
+                if(source.has("observation_id"))row.put("observation_id",source.get("observation_id"));
+            }
+            if(modelRunId!=null){row.put("model_run_id",modelRunId);context.put("model_response_file","model-"+modelRunId+".json");}
+            if(grammarSha!=null)row.put("grammar_sha256",grammarSha);
+            if(action!=null){
+                row.put("action",action.action).put("node_id",action.nodeId==null?JSONObject.NULL:action.nodeId);
+                context.put("action_schema",action.actionSchema).put("action_observation_id",action.observationId);
+                if(action.direction!=null)row.put("direction",action.direction);
+                if(action.text!=null)context.put("text_utf8_bytes",action.text.getBytes(StandardCharsets.UTF_8).length)
+                        .put("text_sha256",GeneralAppContract.sha(action.text.getBytes(StandardCharsets.UTF_8)));
+            }
+            JSONObject mismatch=GeneralAppObservation.staleTargetDiagnostic(changed);
+            if(mismatch!=null)context.put("target_mismatch",mismatch);
+            row.put("stale_action_context",context).put("stale_diagnostic_available",true);
+        }catch(Exception diagnosticFailure){
+            row.put("stale_diagnostic_available",false).put("stale_diagnostic_error_class",diagnosticFailure.getClass().getName());
+        }
+        return row;
+    }
+
     /** Serial preparation callback; no action may be produced by this gate. */
     static final class ModelPreparation {
         final String task;final long began,deadline;final CountDownLatch done=new CountDownLatch(1);

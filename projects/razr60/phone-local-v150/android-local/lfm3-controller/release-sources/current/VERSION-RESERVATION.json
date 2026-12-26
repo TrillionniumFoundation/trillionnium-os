@@ -1,9 +1,11 @@
 {
+  "device_reserved": false,
   "original_private_record": {
-    "bytes": 2522,
-    "sha256": "c849255356e6e3641b4f2d3b13436550f18cb1803ef12594c7488792ac6bd3c5"
+    "bytes": 1296,
+    "sha256": "04f0d77672d0d049343b07aa6581efd6e695ac50d52c39429546b7d11d5e690d"
   },
-  "schema": "hepta.public-source-version-reservation-projection.v1",
-  "source_parent_version": 640,
-  "version_code": 989
+  "schema": "hepta.public-source-version-reservation.v1",
+  "source_only": true,
+  "source_parent_version": 991,
+  "version_code": 992
 }

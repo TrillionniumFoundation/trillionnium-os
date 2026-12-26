@@ -1,0 +1,37 @@
+{
+  "builder_inverse_byte_equal": true,
+  "changed_external_fields": [
+    "version_reservation"
+  ],
+  "native_or_model_bytes_distributed": false,
+  "only_builder_change": "source-only reservation metadata check",
+  "original_builder": {
+    "bytes": 30426,
+    "sha256": "6214e8608d05f869c5adb85b4df4628435031dbfc0a522e6a86cbd95baddc4cc"
+  },
+  "original_external_inputs": {
+    "bytes": 21520,
+    "sha256": "639765027c2289e89066de634c05a323d1aaa1d9742a72aff660ba90f5d60134"
+  },
+  "original_reservation": {
+    "bytes": 1296,
+    "sha256": "04f0d77672d0d049343b07aa6581efd6e695ac50d52c39429546b7d11d5e690d"
+  },
+  "phone_operations": 0,
+  "production_source_bytes_changed": false,
+  "public_builder": {
+    "bytes": 30194,
+    "sha256": "d7ea2bb5499b74c623394ef1a36212fbbeed302b64279ecfc46453022687dd44"
+  },
+  "public_external_inputs": {
+    "bytes": 21519,
+    "sha256": "193c1a7cecee3f6e4fb88c392fb6ab35b6797a82aa8dab8e2b35e52bbe46e8a9"
+  },
+  "public_reservation": {
+    "bytes": 303,
+    "sha256": "c5dfd0cc4f938979b76d4adfacafb8f259e71a882983e00d3eb1b7886555d0be"
+  },
+  "rebuild_executed": false,
+  "schema": "hepta992.public-input-projection.v1",
+  "version_code": 992
+}
