@@ -1,0 +1,555 @@
+{
+  "actual997_business_pass": false,
+  "all_app_business_pass": false,
+  "business997": {
+    "admission_history": [
+      {
+        "business_failure": false,
+        "business_pass": false,
+        "business_started": false,
+        "foreign_scope_modified": false,
+        "inputs": 0,
+        "installed_version_observed": 997,
+        "original_job": "1a2b41a1e78-d253-3412e",
+        "own_helper_created": false,
+        "own_virtual_display_created": false,
+        "reason": "The original guard refused before creating this workflow's helper or display because another active helper remained.",
+        "start_attempted": false,
+        "status": "PRECREATE_REFUSED_FOREIGN_ACTIVE_HELPER"
+      },
+      {
+        "business_failure": false,
+        "business_pass": false,
+        "business_started": false,
+        "foreign_scope_modified": false,
+        "inputs": 0,
+        "operation_lock_timeout_seconds": 5,
+        "original_job_suffix": "34285",
+        "own_helper_created": false,
+        "own_virtual_display_created": false,
+        "phone_commands": 0,
+        "reason": "The original five-second operation-lock attempt refused before any Phone command.",
+        "start_attempted": false,
+        "status": "PRE_PHONE_REFUSED_OPERATION_LOCK_TIMEOUT"
+      }
+    ],
+    "business_pass": false,
+    "calculator_lfm3_npu": {
+      "passed": null,
+      "status": "PENDING"
+    },
+    "ctrip_lfm3_npu": {
+      "passed": null,
+      "status": "PENDING"
+    },
+    "latest_admission": {
+      "business_failure": false,
+      "business_pass": false,
+      "business_started": false,
+      "foreign_scope_modified": false,
+      "inputs": 0,
+      "operation_lock_timeout_seconds": 5,
+      "original_job_suffix": "34285",
+      "own_helper_created": false,
+      "own_virtual_display_created": false,
+      "phone_commands": 0,
+      "reason": "The original five-second operation-lock attempt refused before any Phone command.",
+      "start_attempted": false,
+      "status": "PRE_PHONE_REFUSED_OPERATION_LOCK_TIMEOUT"
+    },
+    "lfm3_npu_configuration": {
+      "business_failure": false,
+      "business_pass": false,
+      "configuration_observed": true,
+      "configuration_written_by_this_create": false,
+      "original_job": "1a2b41a1e78-d253-3412e",
+      "passed": null,
+      "raw_configuration": {
+        "bytes": 143,
+        "sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961"
+      },
+      "status": "SAVED_LFM3_NPU_OBSERVED_BEFORE_CREATE"
+    },
+    "notally_lfm3_npu": {
+      "passed": null,
+      "status": "PENDING_ORIGINAL_BUSINESS_RESULT"
+    },
+    "qwen_gpu_notally": {
+      "latest_verified_attempt_version": 996,
+      "latest_verified_outcome": "FAILED_NATIVE_WORKER_DEADLINE",
+      "passed": null,
+      "status": "NOT_SELECTED_FOR_CURRENT_SUITE"
+    },
+    "status": "PENDING_ORIGINAL_BUSINESS_RESULTS",
+    "xiaomi_lfm3_npu": {
+      "passed": null,
+      "status": "PENDING"
+    }
+  },
+  "compiled_app": {
+    "bytes": 7686234,
+    "sha256": "3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741"
+  },
+  "controller": {
+    "actual_delivery": {
+      "bytes": 4240,
+      "sha256": "3a87f93b5bf2d3407633bc0d94f7e4bb1504e0050fe88b8f9c1d50f1e805a00e"
+    },
+    "binding": {
+      "bytes": 62407,
+      "sha256": "176c2ce7b6cc5e788627ea221d057bb58921a3c73723bb86485eeb8fc11a389f"
+    },
+    "business_pass_claimed": false,
+    "current_live_idle_claimed": false,
+    "dependency_closure": {
+      "bytes": 20031,
+      "sha256": "80aadba2a949911edc841eb212c1445c4505626d90c917455e488627d3baee4a"
+    },
+    "exit_code": 0,
+    "freeze_files": 34,
+    "original_job": "1a2b4189615-d253-340d5",
+    "output_complete": true,
+    "output_durable": true,
+    "phone_operations": 0,
+    "publication": {
+      "bytes": 36517,
+      "sha256": "bad6967750479299da1712e24f47c358766bb95232defeb3969d67beb6adf6fb"
+    },
+    "published": true,
+    "runtime_dependencies": 23,
+    "source_files": 31,
+    "status": "PUBLISHED997",
+    "terminal_publication_confirmed": true
+  },
+  "current_live_idle_claimed": false,
+  "current_phone_identity": {
+    "apk_sha256": "107a8b54c11672181898143d6fd04932fa272e21811f728e04f1545b8e67e885",
+    "controller997_publication_verified": true,
+    "current_live_idle_claimed": false,
+    "evidence_scope": "Authenticated original997 installation, matching Root installed-APK observations and separate actualC/U997 publication. These establish neither future stability, fresh idle nor App business success.",
+    "exact_seven_identity_fields_verified": true,
+    "identity_fields": [
+      "serial",
+      "phone_boot",
+      "uid",
+      "version_code",
+      "version_name",
+      "apk_path",
+      "apk_sha256"
+    ],
+    "original_install_summary": {
+      "bytes": 40413,
+      "sha256": "f77634baadeaf50dd206f5f381ca052a3cd19d4ec8add8d9e9b99dda9dc56997"
+    },
+    "private_identity_values_distributed": false,
+    "status": "ACTUAL997_INSTALLATION_AND_MATCHING_ROOT_OBSERVATION_VERIFIED",
+    "version_code": 997,
+    "version_name": "0.997.0-local-bg-litert"
+  },
+  "historical994": {
+    "calculator_lfm3": {
+      "passed": false,
+      "reason": "Original window bounds changed while other recorded identity fields remained equal; subsequent separate candidate qualification does not change this failure.",
+      "terminal": {
+        "bytes": 20851,
+        "sha256": "6985a053d7a6ddbc1bbe728abbf01b74fa8115b64ae6c65794edeb52f1065c9b"
+      }
+    },
+    "calculator_mini5": {
+      "accepted_clicks": 7,
+      "capture": {
+        "bytes": 2318707,
+        "sha256": "1da27e5760586a69ec43ee50a405828989acffa33fd52dfd7e72d0da61b5e0ba"
+      },
+      "cleanup": true,
+      "clear_clicks": 6,
+      "digit_clicks": 1,
+      "error": "REQUESTED_EXPRESSION_NOT_OBSERVED",
+      "model_rounds": 8,
+      "native_exit": 0,
+      "passed": false
+    },
+    "ctrip_lfm3": {
+      "accepted_app_actions": 5,
+      "error": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED",
+      "final_unlabelled_click_rejected_by_owner": true,
+      "model_rounds": 7,
+      "passed": false,
+      "terminal": {
+        "bytes": 74587,
+        "sha256": "67c85fb78ac94547a374aac7b632aed80fd9d5929171ed8f0e7f67de49a8d151"
+      }
+    },
+    "notally_lfm3": {
+      "accepted_background_children": 5,
+      "cleanup": true,
+      "independent_leave_reopen_exact_title_body": true,
+      "model_calls": 1,
+      "original_release_job_suffix": "31b94",
+      "passed": true,
+      "raw_source_reviewed_by": "Root"
+    },
+    "notally_mini5": {
+      "accepted_background_children": 5,
+      "benchmark_limit": "One original task; not a controlled cross-model benchmark, process RSS, memory peak or proof that every operation ran on HTP.",
+      "capture": {
+        "bytes": 2314373,
+        "sha256": "c2ea05803d47be27ccb6e49c61b92f22751c24f2a287f57ebe03fed2c0f0774a"
+      },
+      "cleanup": true,
+      "external_model_used": false,
+      "independent_leave_reopen_exact_title_body": true,
+      "native_exit": 0,
+      "passed": true,
+      "proposal_count": 1,
+      "timing": {
+        "decode_seconds": 2.642164,
+        "generated_tokens": 40,
+        "prefill_seconds": 3.258229,
+        "prepare_seconds": 11.911,
+        "prompt_tokens": 234,
+        "time_to_first_token_seconds": 3.265,
+        "workflow_seconds": 10.297
+      }
+    },
+    "notally_qwen_gpu": {
+      "cleanup_known": true,
+      "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+      "fix_in995_not_phone_verified": true,
+      "native_exit": 0,
+      "passed": false,
+      "terminal": {
+        "bytes": 41131,
+        "sha256": "ec7c72945dafd0cbf8217771b2159c56bb49d309f7dc8fe14a1d591569e75d47"
+      }
+    },
+    "scope": "Root-verified original994 cases, retained as historical outcomes; not promoted to995.",
+    "xiaomi_lfm3": {
+      "error": "GRAPH_BOUND",
+      "model_rounds": 0,
+      "passed": false,
+      "phone_inputs": 0,
+      "reason": "Initial complete empty-home observation exhausted the original read budget; not a successful search.",
+      "terminal": {
+        "bytes": 16659,
+        "sha256": "fe22003dda572c813702158f0be17ed06fe8e90c9de30dd13dcbba24d08ab8ef"
+      }
+    }
+  },
+  "historical996_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "historical996_gpu_notally": {
+    "action_attempts": 5,
+    "cleanup_known": true,
+    "evidence": {
+      "bytes": 20916,
+      "sha256": "44e08ad5a0512ee5f1adb84be78802a22e89cd0557ac3d014b70ae13be1431a1"
+    },
+    "goal_verified": false,
+    "model_rounds": 6,
+    "native_exit_code": 124,
+    "status": "FAILED_NATIVE_WORKER_DEADLINE"
+  },
+  "host_cleanup996": {
+    "all_redundancy_removed": false,
+    "already_absent_not_counted_as_deleted": [
+      "own996/build-r1/dex",
+      "own996/build-r1/unaligned.apk"
+    ],
+    "automatic_retry": false,
+    "canonical_lock_operations": 0,
+    "df_available_after_bytes": 29879078912,
+    "df_available_before_bytes": 29708849152,
+    "directories_removed": 38,
+    "exit_code": 0,
+    "fd_close_errors": [],
+    "files_removed": 7730,
+    "foreign_mutations": 0,
+    "groups": 7,
+    "groups_relative": [
+      {
+        "allocated_bytes": 23678976,
+        "build": "995-r1/build-r1/classes",
+        "directories": 12,
+        "files": 2572,
+        "logical_bytes": 17172328
+      },
+      {
+        "allocated_bytes": 8257536,
+        "build": "995-r1/build-r1/dex",
+        "directories": 1,
+        "files": 1,
+        "logical_bytes": 8247340
+      },
+      {
+        "allocated_bytes": 80506880,
+        "build": "995-r1/build-r1/unaligned.apk",
+        "directories": 0,
+        "files": 1,
+        "logical_bytes": 80497824
+      },
+      {
+        "allocated_bytes": 23707648,
+        "build": "996-r1/build-r1/classes",
+        "directories": 12,
+        "files": 2577,
+        "logical_bytes": 17193708
+      },
+      {
+        "allocated_bytes": 23711744,
+        "build": "996-r1/build-r2/classes",
+        "directories": 12,
+        "files": 2577,
+        "logical_bytes": 17193708
+      },
+      {
+        "allocated_bytes": 8273920,
+        "build": "996-r1/build-r2/dex",
+        "directories": 1,
+        "files": 1,
+        "logical_bytes": 8262064
+      },
+      {
+        "allocated_bytes": 80506880,
+        "build": "996-r1/build-r2/unaligned.apk",
+        "directories": 0,
+        "files": 1,
+        "logical_bytes": 80501921
+      }
+    ],
+    "lease_close_errors": [],
+    "lease_signals": 0,
+    "ledger": {
+      "bytes": 4268206,
+      "records": 15552,
+      "sha256": "912cf83df1fcdec2468753e28e57382beeaf41c42c824744a4527ad14adb3535"
+    },
+    "logical_or_allocated_equated_with_net_free": false,
+    "models_opened": 0,
+    "observed_free_delta_bytes": 170229760,
+    "original_job": "1a2b400ca6b-d253-33bbe",
+    "other_concurrent_disk_changes_excluded": false,
+    "output_complete": true,
+    "output_durable": true,
+    "passed": true,
+    "phone_operations": 0,
+    "removed_allocated_bytes": 248643584,
+    "removed_logical_bytes": 229068893,
+    "result": {
+      "bytes": 7779,
+      "sha256": "b1bac1118cbf64e80afe2f35a7fc83b652bc024e4b6302ce0ed224d24a2b5b64"
+    },
+    "scope": "Seven exact own 995/996 loose classes/dex/unaligned build intermediate groups; complete JARs, signed APKs, source, current controller dependencies, models and foreign roots retained.",
+    "stderr_bytes": 0,
+    "terminal_publication_confirmed": true,
+    "unknown_operations": false
+  },
+  "host_helpers": {
+    "delivery": {
+      "bytes": 4492,
+      "sha256": "3ddc89cce4068c2e26f2f66247c65744bdddca18c6da3913c91708b1cb7282a0"
+    },
+    "exit_code": 0,
+    "helper_execution": false,
+    "old_suites_reexecuted": 0,
+    "original_job": "1a2b41b1c33-d253-34163",
+    "output_complete": true,
+    "output_durable": true,
+    "phone_operations": 0,
+    "source_functions_unchanged": true,
+    "status": "ACTUAL997_BOUND_NOT_PHONE_EXECUTED"
+  },
+  "independent_public_rebuild_proven": false,
+  "latest_runtime_observation": {
+    "compute": "npu",
+    "configuration_saved_by_this_create": false,
+    "context_tokens": 8192,
+    "current_UI_remains_authority": true,
+    "evidence_scope": "Latest Root-reviewed before-create record on installed997. It supersedes the installation-time selection without rewriting that original preservation record.",
+    "model_label": "LFM3",
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "original_job": "1a2b41a1e78-d253-3412e",
+    "original_leaf": "before-create-runtime-config.json",
+    "raw_configuration": {
+      "bytes": 143,
+      "sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961"
+    },
+    "schema": "hepta.local-runtime.v2",
+    "selection_is_business_pass": false,
+    "source_reviewed_by": "Root",
+    "threads": 4
+  },
+  "mini5_import_history": {
+    "is996_business_acceptance": false,
+    "latest_private29_postcleanup_result": {
+      "bytes": 113234,
+      "sha256": "dc1533446acb380f3a8bf1f6ce1f5a0fc1f90646bde973e03af652512f5bb10e"
+    },
+    "latest_private29_verification_version": 995,
+    "ordinary_UI_import_completed": true,
+    "private29_count": 29,
+    "private29_verification_completed": true,
+    "private_import_version": 994,
+    "root_verified_original_private29_job_suffix": "314dc",
+    "staging_original_receipts_complete": true,
+    "staging_versions": [
+      990,
+      991
+    ]
+  },
+  "mini5_staging_cleanup995": {
+    "business_pass": false,
+    "current_external_absence": "UNKNOWN",
+    "exit_code": 0,
+    "independent_journal_and_terminal_proof": "PASS",
+    "independent_postcleanup_private29_verification": "PASS",
+    "journal_deleted_logical_bytes": 6825993673,
+    "journal_deleted_members": 29,
+    "net_disk_free_delta": "UNKNOWN",
+    "original_job": "1a2b3b052ec-d253-32cdb",
+    "output_complete": true,
+    "output_durable": true,
+    "preferences_and_runtime_preserved": true,
+    "private_full_sha256_preserved": true,
+    "private_members": 29,
+    "private_total_bytes": 6825993673,
+    "raw_source_reviewed_by": "Root",
+    "result": {
+      "bytes": 113234,
+      "sha256": "dc1533446acb380f3a8bf1f6ce1f5a0fc1f90646bde973e03af652512f5bb10e"
+    },
+    "scope": "Original995 ordinary UI cleanup and subsequent independent readonly postcheck; not a new996 cleanup or business test.",
+    "stderr_bytes": 0,
+    "terminal_publication_confirmed": true,
+    "ui_already_absent_members": 0,
+    "ui_deleted_members": 29,
+    "ui_reported_complete": true
+  },
+  "new_builds_for_this_publication": 0,
+  "new_qualification_replays": 0,
+  "new_signatures_for_this_publication": 0,
+  "normal_install": {
+    "archives": {
+      "all_three_objects_equal": true,
+      "directories": 4821,
+      "files": 43626,
+      "roots": 7
+    },
+    "business_actions": 0,
+    "business_qualification_claimed": false,
+    "current_live_idle_claimed": false,
+    "data_clear_requested": false,
+    "error": null,
+    "exit_code": 0,
+    "history": {
+      "digest_only": 8,
+      "records": 749
+    },
+    "installed": true,
+    "model_imported": false,
+    "model_ready": true,
+    "native_preserved": 77,
+    "operational_predecessor_version": 996,
+    "original_commands": {
+      "all_stderr_empty": true,
+      "count": 3264,
+      "nonzero40_meaning": "135 original explicit absent-file branches; not install-command failures.",
+      "returncodes": {
+        "0": 3129,
+        "40": 135
+      }
+    },
+    "original_compact_review": {
+      "all_passed": true,
+      "checks": 38,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 797,
+        "sha256": "f159c1f0149af4a58a38d19de267808a985879626bc3018dc10989e56db88ff4"
+      },
+      "summary": {
+        "bytes": 40413,
+        "sha256": "f77634baadeaf50dd206f5f381ca052a3cd19d4ec8add8d9e9b99dda9dc56997"
+      }
+    },
+    "original_job": "1a2b3f5e77c-d253-33983",
+    "original_result": {
+      "bytes": 58544239,
+      "sha256": "a5dc9c1c7fb0fdd0e24dc5acca6a27be5c06573c5a231adc0e2ac11ca60d25ab"
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "passed": true,
+    "phone_cover_inputs": 0,
+    "phone_main_inputs": 0,
+    "private_writes": 0,
+    "runtime": {
+      "compute": "gpu",
+      "context_tokens": 8192,
+      "evidence_scope": "Original successful996-to997 installation preserved these bytes; current normal UI remains the authority before a new task.",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "preservation_is_recommendation": false,
+      "raw_configuration": {
+        "bytes": 140,
+        "sha256": "3183745bb5fa44037951053be782a4f6384a7942f9a7fb5bb66d45bfba1d33b1"
+      },
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "runtime_preservation_contracts": 9,
+    "runtime_preserved": true,
+    "seven_identity_fields_verified": true,
+    "source_parent_version": 996,
+    "status": "PASSED_ORIGINAL996_TO997",
+    "terminal_publication_confirmed": true
+  },
+  "phone_operations_for_this_publication": 0,
+  "private_phone_records_distributed": false,
+  "qualification": {
+    "cases": 1460,
+    "checks": 6151,
+    "formal": {
+      "bytes": 36386,
+      "sha256": "151410b11d3c54befaa427ef634ad4c715dee4e4c6c47f9dbc4939b969743c6a"
+    },
+    "is_business_pass": false,
+    "overlapping_authored_roles": true,
+    "record": "PUBLIC-QUALIFICATION997.json",
+    "roles": 15
+  },
+  "recorded_runtime": {
+    "compute": "npu",
+    "configuration_saved_by_this_create": false,
+    "context_tokens": 8192,
+    "current_UI_remains_authority": true,
+    "evidence_scope": "Latest Root-reviewed before-create record on installed997. It supersedes the installation-time selection without rewriting that original preservation record.",
+    "model_label": "LFM3",
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "original_job": "1a2b41a1e78-d253-3412e",
+    "original_leaf": "before-create-runtime-config.json",
+    "raw_configuration": {
+      "bytes": 143,
+      "sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961"
+    },
+    "schema": "hepta.local-runtime.v2",
+    "selection_is_business_pass": false,
+    "source_reviewed_by": "Root",
+    "threads": 4
+  },
+  "remaining": [
+    "997 LFM3 NPU Notally, Calculator, Ctrip and Xiaomi original business results after fresh normal-UI admission; the latest create stopped before Phone commands at the operation lock",
+    "Simultaneous human main-screen use, USB disconnection, audio/focus isolation and all-App acceptance"
+  ],
+  "schema": "hepta.actual997.installation-controller-business-facts.v1",
+  "signed_apk": {
+    "bytes": 80519384,
+    "sha256": "107a8b54c11672181898143d6fd04932fa272e21811f728e04f1545b8e67e885"
+  },
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+  },
+  "source_parent_version": 996,
+  "task_identifiers_and_App_content_omitted": true,
+  "version_code": 997,
+  "version_name": "0.997.0-local-bg-litert"
+}
