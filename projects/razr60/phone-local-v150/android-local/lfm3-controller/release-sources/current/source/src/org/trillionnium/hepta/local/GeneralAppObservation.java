@@ -785,6 +785,22 @@ final class GeneralAppObservation implements AutoCloseable {
                     "先点击当前页面的清除按钮，再以新观察确认已清除，然后输入 requested_expression。";
         if("WAITING_FOR_KEY_READBACK".equals(reason))
             return "上一按键尚未读回。先重新观察当前输入区，不重复该按键，不宣布完成。";
+        // A newly confirmed clear is a completed prerequisite, not a reason to
+        // clear again because the empty page has the same graph. This is only
+        // model presentation; the existing grammar and result verifier still apply.
+        if("REQUESTED_EXPRESSION_NOT_OBSERVED".equals(reason)
+                &&Boolean.TRUE.equals(proof.opt("supported"))&&Boolean.FALSE.equals(proof.opt("verified"))
+                &&Boolean.TRUE.equals(proof.opt("clear_observed"))
+                &&Integer.valueOf(0).equals(proof.opt("accepted_key_count"))
+                &&Boolean.FALSE.equals(proof.opt("expression_observed"))
+                &&Boolean.FALSE.equals(proof.opt("equals_accepted"))
+                &&Boolean.FALSE.equals(proof.opt("pending_key_readback"))
+                &&proof.opt("clear_receipt_sha256") instanceof String
+                &&proof.optString("clear_receipt_sha256").matches("[0-9a-f]{64}")
+                &&proof.opt("observation_id") instanceof String
+                &&proof.optString("observation_id").matches("[0-9a-f]{32}")
+                &&proof.optString("observation_id").equals(proof.opt("clear_observation_id")))
+            return "本次清除已在当前这一帧读回确认，输入区为空或0，尚未输入数字。清除后页面不变是正常现象，不要为此再次清除。现在从 requested_expression 的第一个字符开始，按原顺序选择当前允许的数字和运算按钮，每次按键后读回；不要直接输入文本，完整表达式未被独立观察到前不要按等于。仍须以当前页面的真实结果验收，无法继续则如实选择 partial 或 failure。";
         if("REQUESTED_EXPRESSION_NOT_OBSERVED".equals(reason))
             return "尚未独立观察到本次完整表达式。先核对当前输入区、已接受按键和操作历史；仅沿仍有效的操作链补齐 requested_expression。若最后一次已确认清除后发生过早等于、错误按键或操作链失效，先用当前允许的清除按钮并重新观察，再开始输入；每次按键后重新观察，不重复已确认的按键，不用历史记录或心算代替。无法恢复则选择 partial 或 failure。";
         if("CURRENT_COMPUTED_RESULT_REQUIRED".equals(reason))
