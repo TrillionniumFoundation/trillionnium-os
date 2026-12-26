@@ -1,10 +1,10 @@
-# Hepta Android — actual 990 source and installation
+# Hepta Android — public 990 source; verified 991 installation
 
-**990 / `0.990.0-local-bg-litert` is installed, and C990/U990 are bound to its original successful installation. This directory now contains the exact 990 production source: 860 files, including 571 production Java files.** The complete original JAR has 2,559 classes. Publication reuses the completed original build, qualification and signing events; it does not build, sign, install or run a model again.
+**The latest verified Phone installation is 991 / `0.991.0-local-bg-litert`, and C991/U991 are bound to its original successful upgrade. This directory retains the exact published 990 production source: 860 files, including 571 production Java files.** The 990 snapshot is historical relative to that Phone binary; it is not relabeled as a 991 source export. [991 installation and continuation facts](ACTUAL991-CONTINUATION-FACTS.json) records the complete six-leaf source bridge, retained 76 native members plus one diagnostic, and the actual controller binding. No completed 991 business task or full Mini5 import is included.
 
-[Current status](STATUS.json) · [Installation and controller facts](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json) · [990 evidence and limits](FINAL-EVIDENCE990.md) · [Build instructions](BUILD.md) · [中文使用指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
+[Current status](STATUS.json) · [Original 990 installation facts](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json) · [990 evidence and limits](FINAL-EVIDENCE990.md) · [Build instructions](BUILD.md) · [中文使用指南](USER-GUIDE_ZH.md) · [English guide](USER-GUIDE.md)
 
-## What is complete
+## Completed original 990 checkpoint
 
 | Area | Recorded result | Scope |
 | --- | --- | --- |
@@ -21,11 +21,11 @@ The build script is the original 27,161-byte recipe. Its production-source and b
 
 ## What remains to be verified
 
-This checkpoint includes **no completed 990 Phone business task**. Mini5's 29-file Receiver staging, ordinary UI import, private-file verification and subsequent business execution remain separate steps. A successful build, installation, HOME inventory or model JSON output is not a completed business task.
+This record includes **no completed 990 or 991 Phone business task**. Four original Mini5 members reached READY under 990 before the later 991 upgrade; this does not establish completion of the 29-file transfer or private import. Resume only through the separately reconciled 991 binding. Ordinary UI import, private-file verification and subsequent business execution remain separate steps. A successful build, installation, HOME inventory or model JSON output is not a completed business task.
 
 The original installation preserved **Qwen3.5-4B / NPU / 8192 / 4**. That is a historical preservation fact, not a current model recommendation. The original 632 CPU/HTP four-run comparison still fails all four cross-backend engineering gates and all four strict generated-object format checks. Each backend repeats exactly; top1/top10 agreement does not override the failed gates. [Original numerical metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
 
-LFM3 NPU is the first candidate for the next ordinary business checks; Gemma GPU is an alternative. Earlier **637** Gemma and LFM3 Notally tasks both passed save, leave, reopen and exact title/body readback. They are two historical cases in one App, not 990 passes or a controlled performance ranking. Gemma's later 640 calculator failure and 640 Ctrip's incomplete query remain recorded. [637 comparison](NOTALLY637-MODEL-COMPARISON.md) · [640 evidence](FINAL-EVIDENCE640.md)
+LFM3 NPU is the first candidate for the next ordinary business checks; Gemma GPU is an alternative. Earlier **637** Gemma and LFM3 Notally tasks both passed save, leave, reopen and exact title/body readback. They are two historical cases in one App, not 990/991 passes or a controlled performance ranking. Gemma's later 640 calculator failure and 640 Ctrip's incomplete query remain recorded. [637 comparison](NOTALLY637-MODEL-COMPARISON.md) · [640 evidence](FINAL-EVIDENCE640.md)
 
 ## Changes integrated into 990
 

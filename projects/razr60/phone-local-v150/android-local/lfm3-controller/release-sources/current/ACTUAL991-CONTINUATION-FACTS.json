@@ -1,0 +1,276 @@
+{
+  "schema": "hepta.actual991.installation-controller.continuation.public-facts.v1",
+  "scope": "Original normal990-to991 installation by another workflow, independently read original source/build/installation evidence, and this workflow's actual C991/U991 HOST publication. No new build, signing, install, model run, or business acceptance is claimed.",
+  "version_code": 991,
+  "version_name": "0.991.0-local-bg-litert",
+  "source_parent_version": 990,
+  "actual_installation_predecessor_version": 990,
+  "host_controller_template_version": 990,
+  "signed_apk": {
+    "record": "hepta-local-0.991.0-local-bg-litert.apk",
+    "bytes": 80503000,
+    "sha256": "342f5cf6bcf6e8d86d971b5a72d2fb028c8816876e8bf45ae1e36247b6866ad1"
+  },
+  "compiled_app": {
+    "record": "compiled-app.jar",
+    "bytes": 7650898,
+    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+  },
+  "public_source": {
+    "published_snapshot_version": 990,
+    "published_source_files": 860,
+    "published_production_java_sources": 571,
+    "exact990_source_and_recipe_retained": true,
+    "actual991_source_projection_published": false,
+    "source_snapshot_is_not_current_phone_binary": true,
+    "provenance": "SOURCE-PROVENANCE990.json",
+    "original_publication_commit": "73dbf62b04738c5f551fccf06863622ea0503d2c"
+  },
+  "installation": {
+    "original_job_suffix": "2f5c0",
+    "passed": true,
+    "installed": true,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stderr_bytes": 0,
+    "result": {
+      "record": "normal-install991/deploy-ready-r1/install-r1/RESULT.json",
+      "bytes": 56955788,
+      "sha256": "f657a7317d3c566d594f06d93c515b44d41fcb4260efd83aa8a3ab67ee9e9386"
+    },
+    "model_ready": true,
+    "runtime_preserved": true,
+    "selected_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "selected_runtime_is_recommendation": false,
+    "archive_files": 42496,
+    "archive_directories": 4733,
+    "archive_roots": 7,
+    "complete_archive_objects_equal": true,
+    "main_display_inputs": 0,
+    "cover_display_inputs": 0,
+    "business_actions": 0,
+    "private_writes": 0,
+    "model_imported": false,
+    "seven_field_identity_verified": true,
+    "private_device_identity_distributed": false,
+    "no_global_device_reservation_claimed": true
+  },
+  "original_install_proof": {
+    "original_job_suffix": "2f7de",
+    "passed": true,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "checks": 30,
+    "commands": 3264,
+    "returncode_counts": {
+      "0": 3129,
+      "40": 135
+    },
+    "returncode40_scope": "Only the original fixed absence branches; all original command stderr streams are empty.",
+    "summary": {
+      "record": "install-closed-stream-review-r2/SUMMARY.json",
+      "bytes": 39847,
+      "sha256": "7b09d27f726767e7a803b18b4fdd91533f53e474d1ec9c783d83c36c0eaa67f4"
+    },
+    "result": {
+      "record": "install-closed-stream-review-r2/RESULT.json",
+      "bytes": 751,
+      "sha256": "145c52592a3ba5698841406c4310b37eef122ea5ad8b8e9f73f3d1fe83854755"
+    },
+    "actual_install_join": {
+      "record": "ACTUAL-INSTALL-JOIN.json",
+      "bytes": 22016,
+      "sha256": "282cc0791c3a09b30a2442a006bf499a493ffa50a9392831edd66b15d7af2d06"
+    },
+    "fresh_live_idle_claimed": false,
+    "phone_operations": 0,
+    "new_qualification_runs": 0,
+    "original_installation_reexecuted": false
+  },
+  "complete_static_bridge": {
+    "original_job_suffix": "2f845",
+    "passed": true,
+    "source_files_before": 860,
+    "source_files_after": 860,
+    "source_same": 854,
+    "source_changed": 6,
+    "source_added": 0,
+    "source_removed": 0,
+    "production_java_sources": 571,
+    "classes_before": 2559,
+    "classes_after": 2560,
+    "classes_same": 2486,
+    "classes_changed": 73,
+    "classes_added": 1,
+    "classes_removed": 0,
+    "retained_native_members": 76,
+    "added_native_members": 1,
+    "replaced_native_members": 0,
+    "total_native_members": 77,
+    "runtime_members": 99,
+    "source_patch": {
+      "record": "actual990-source-bridge-r1/SOURCE.patch",
+      "bytes": 23898,
+      "sha256": "bcfebf994abe44fc432cd464d5eb7636cecc82565ddec65d797d0aef7555c39c"
+    },
+    "result": {
+      "record": "actual990-source-bridge-r1/RESULT.json",
+      "bytes": 2301,
+      "sha256": "584a3c0e0621f24119e65feb6827c7f1bf5962a1b9fa1f7864c8c260103f419b"
+    },
+    "preserved_whole_leaf_features": [
+      "Mini5 29-member Receiver and import",
+      "typed Calculator and authenticated failed-response receipt",
+      "Product literal-query and visible labeled-specification proof",
+      "typed Flight query tool"
+    ],
+    "changed_scope": [
+      "AndroidManifest version",
+      "AX continuity, Observation and Session append data to existing stale refusals",
+      "ReadTaskResult supplies a literal-query-not-input prompt",
+      "LocalModelEngine adds explicit GDN1 OPLOWER0 diagnostic selection"
+    ],
+    "normal_warm_runner_replaced": false,
+    "new_native_execution_authorized_by_controller": false,
+    "new_builds": 0,
+    "new_suite_runs": 0,
+    "phone_operations": 0
+  },
+  "native_addition": {
+    "member": "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so",
+    "bytes": 137848,
+    "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651",
+    "scope": "Fixed artifact membership only. This controller publication does not authorize or execute the diagnostic."
+  },
+  "original991_qualification_reference": {
+    "qualification": {
+      "record": "QUALIFICATION991.json",
+      "bytes": 64381,
+      "sha256": "55449ec2a81d45b950dfc43bc9e938fc548a5ec8dd41a983c58d2504dfd479f1"
+    },
+    "case_invocations": 1188,
+    "checks": 2906,
+    "complete_JAR": true,
+    "production_overlay": false,
+    "count_scope": "Original producer's invocation total includes overlapping retained suites; it is not a count of independent new business cases.",
+    "reexecuted": false,
+    "is_phone_business_pass": false
+  },
+  "controller": {
+    "original_job_suffix": "2fa4f",
+    "passed": true,
+    "published": true,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stderr_bytes": 662,
+    "stderr_scope": "Inherited Xiaomi invalid-escape SyntaxWarning only.",
+    "delivery": {
+      "record": "ACTUAL-DELIVERY.json",
+      "bytes": 4226,
+      "sha256": "0760374f24b1d3cc1cf32e437f92654ea428415b96f13674d223d8eae94f7581"
+    },
+    "publication": {
+      "record": "PUBLISH-RESULT.json",
+      "bytes": 35608,
+      "sha256": "46a3fd91ecb798edd3b347e9d2c945d89bb9b5279d87d5165fedb07ae37bf2c1"
+    },
+    "binding": {
+      "record": "BINDING.json",
+      "bytes": 61329,
+      "sha256": "fdbaf13a9c13e2a254048da5b50356be59d999121f0a8c1303bdce3aa94a65db"
+    },
+    "source_freeze": {
+      "record": "CONTROLLER-FREEZE.json",
+      "bytes": 9039,
+      "sha256": "c370d0eb6f5a97024ec3953ff59600441bae78668d47e32e3d92d5bcf95e4589"
+    },
+    "driver": {
+      "record": "source/ordinary_task_driver.py",
+      "bytes": 359016,
+      "sha256": "b725cb84a588f87eb3e7c43eb6842c3a558d3448f08d4c212a5cb598b7ca3f06"
+    },
+    "supervisor_entry": {
+      "record": "supervisor/CREATE_SUPERVISED.py",
+      "bytes": 14875,
+      "sha256": "9c99c50c3bc2a1753b4690a89aba47145870b651f01e55f76a04de6681504f89"
+    },
+    "exact_identity": {
+      "record": "EXACT-INSTALL-IDENTITY.json",
+      "bytes": 1575,
+      "sha256": "eab693175d1f6a4afe217dfa707890fe0976d121571682cc405fd159d7652159"
+    },
+    "dependency_closure": {
+      "record": "DEPENDENCY-CLOSURE.json",
+      "bytes": 20015,
+      "sha256": "dcb6c36ca3a101311cd12bcfbb464bfed68fde81d45a22c172b6d2121dab2294"
+    },
+    "loader_result": {
+      "record": "HOST-LOADERS.json",
+      "bytes": 69388,
+      "sha256": "b429551350ea5b9a32168f3ada8492db9d83f51b616918d8cf14300d881f0baa"
+    },
+    "sources": 31,
+    "top_level_dependencies": 23,
+    "local_top_level_dependencies": 22,
+    "nested_dependencies": 9,
+    "freeze_entries": 34,
+    "shared_complete_JDK_count": 1,
+    "actual_bound_loaders": 22,
+    "old_product_rejected": true,
+    "undeclared_project_reads": 0,
+    "forbidden_dispatches": 0,
+    "supervisor_validate_only_passed": true,
+    "all_old_controller_sessions_copied": false,
+    "new_phone_session_created": false,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "business_qualified": false,
+    "current_idle_inferred": false
+  },
+  "mini5": {
+    "first_four_original990_READY_events_observed": true,
+    "first_four_events_relabelled991": false,
+    "subsequent_old990_attempt_stopped_before_BEGIN_on_identity_change": true,
+    "complete29_staging_included": false,
+    "ordinary_UI_import_included": false,
+    "private29_full_verification_included": false,
+    "business_pass": false,
+    "continuation": "Separate actual991 identity and preservation reconciliation is required; this record does not replace old once tokens or infer that all private model files exist."
+  },
+  "business": {
+    "completed991_cases_in_this_record": 0,
+    "passes991_in_this_record": 0,
+    "previous637_passes_relabelled": false,
+    "all_app_business_pass": false,
+    "HOME_is_business_pass": false,
+    "main_concurrency_tested": false,
+    "USB_disconnection_tested": false
+  },
+  "numerical": {
+    "preserved_Qwen_is_not_recommendation": true,
+    "historical_inference_version": 632,
+    "cross_backend_gates": "FAIL_ALL_FOUR_PAIRS",
+    "generation_format": "FAIL_ALL_FOUR_RUNS",
+    "historical_five_case_gate": "NOT_REPRODUCED",
+    "reference": "QWEN632-FOUR-CONTEXT-METRICS.json",
+    "new_model_runs": 0
+  },
+  "privacy": {
+    "device_serial": false,
+    "boot_id": false,
+    "absolute_HOST_paths": false,
+    "private_phone_records": false
+  },
+  "historical990_facts": "ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json",
+  "no_991_production_source_changes_by_this_documentation": true
+}

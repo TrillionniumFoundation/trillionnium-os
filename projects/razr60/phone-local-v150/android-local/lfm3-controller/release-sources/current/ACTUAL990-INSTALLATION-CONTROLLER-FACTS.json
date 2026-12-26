@@ -290,5 +290,12 @@
         "sha256": "8055bd1d8cf97d707d98c312d6e49d05b6483fab5396afe0b092a73a772ba02b"
       }
     }
+  },
+  "later_installed_successor": {
+    "version_code": 991,
+    "facts": "ACTUAL991-CONTINUATION-FACTS.json",
+    "original990_events_unchanged": true,
+    "source_snapshot_is_not_current_phone_binary": true,
+    "scope": "The source/publication-match fields above describe the original 990 checkpoint, not the later 991 installation."
   }
 }
