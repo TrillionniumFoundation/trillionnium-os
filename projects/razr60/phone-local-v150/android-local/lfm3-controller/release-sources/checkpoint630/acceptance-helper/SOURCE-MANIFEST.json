@@ -1,0 +1,26 @@
+{
+  "CensusConsistencyMerge.java": {
+    "bytes": 13880,
+    "sha256": "443fe7a2d6750317d481fbfd23b28738d078cc5c023741309634d48fe138e1d8"
+  },
+  "InsertActivation.java": {
+    "bytes": 11898,
+    "sha256": "b442d8d8a989e3c4772727176d19db6ab7fd51882b9fd57046c0962a636646f8"
+  },
+  "org/trillionnium/hepta/displayprobe/CensusSnapshotChanged.java": {
+    "bytes": 270,
+    "sha256": "0fc07d553290bb94764994eb520a8253c85fbb1031b418f7b2c66b745564e0a1"
+  },
+  "org/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease.java": {
+    "bytes": 196,
+    "sha256": "178a9ae6e516631fc38be5b8bcd71f33a1fda233ed4f9a3ae41002fbd2a6feee"
+  },
+  "org/trillionnium/hepta/displayprobe/PolicyObservationExchange.java": {
+    "bytes": 3914,
+    "sha256": "4d7d3ba9aca53bf81f0ad23c02d5b2cfaab57f3c9f312cbab87a03749fdde1ba"
+  },
+  "org/trillionnium/hepta/displayprobe/VirtualDisplayProbe.java": {
+    "bytes": 3666,
+    "sha256": "232835114cc710a3243298d525cdf2450dedf358e64a125517f7c57531f7519d"
+  }
+}

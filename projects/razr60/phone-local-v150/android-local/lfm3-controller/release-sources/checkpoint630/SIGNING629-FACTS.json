@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.public629.production-signing-facts.v1",
+  "passed": true,
+  "signed": true,
+  "original_result": {
+    "bytes": 4688,
+    "sha256": "d95e39c5ab2f52a5e1e2ac3be7fb2036e7b65ae56527bee054778fb7abf7c3f6"
+  },
+  "signing_input": {
+    "bytes": 31789,
+    "sha256": "6cee87bc81167a453d5dcece57d1ba42388a251caf88fb7b4d39bc2458fb5900"
+  },
+  "host_release_check": {
+    "bytes": 15940,
+    "sha256": "88294c962d3bb6027695254e28f314370faec056c4a505fe437b369f365a0b4b"
+  },
+  "signed_apk": {
+    "bytes": 80539895,
+    "sha256": "60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc"
+  },
+  "version_code": 629,
+  "version_name": "0.629.0-local-bg-litert",
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "commands": 7,
+  "all_command_returncodes_zero": true,
+  "signer_invocations": 1,
+  "source_parent_version": 626,
+  "recorded_build_time_installed_predecessor_version": 626,
+  "source_parent_was_installed_at_build": true,
+  "native_retained": 74,
+  "native_replaced": 0,
+  "android_internet_permission": false,
+  "phone_operations": 0,
+  "signing_material_distributed": false,
+  "apk_distributed": false,
+  "installed_claimed_by_signing_result": false,
+  "later_actual_installation": "INSTALLATION629-FACTS.json"
+}

@@ -1,0 +1,48 @@
+{
+  "actual_predecessor_version": 623,
+  "archive_entries_after": {
+    "directories": 4512,
+    "files": 39620
+  },
+  "current_idle_inferred": false,
+  "final_saved_model_configuration": "NOT_ASSERTED_AS_CONTINUOUSLY_CURRENT",
+  "installed": true,
+  "native": {
+    "added": 0,
+    "replaced": 1,
+    "retained": 73
+  },
+  "original_installer_phone_effects_not_repeated": true,
+  "original_join": {
+    "bytes": 148497,
+    "sha256": "52fd2f885322a8b814e0e1ba10f1420b52c49918ffdd261e9f2d01bc90b16481"
+  },
+  "original_join_result": {
+    "bytes": 2279,
+    "sha256": "2cfdfb46103f1f59873b32c62d71bc178c07676c88b31cb0b72e4f07ff08c316"
+  },
+  "original_result": {
+    "bytes": 53622024,
+    "sha256": "eaec58b5258177a07b503240b9ade0b4eec4d7d5c54b9194cb57e797f60c09d6"
+  },
+  "passed": true,
+  "phone_business_success_claimed": false,
+  "preserved_evidence_counts": {
+    "archive_streams": 6,
+    "census_commands": 156,
+    "history_commands": 3028,
+    "identity_streams": 9,
+    "optional_streams": 6,
+    "runtime_contracts": 7
+  },
+  "raw_phone_identity_distributed": false,
+  "recorded_build_time_installed_predecessor_version": 623,
+  "schema": "hepta.public624.completed-installation-facts.v1",
+  "signed_apk": {
+    "bytes": 80531703,
+    "sha256": "12eaa847c3d4d9df2d556da65ef2bfd799431658757f8273d17ea8b19d3ba3a2"
+  },
+  "source_parent_version": 621,
+  "version_code": 624,
+  "version_name": "0.624.0"
+}

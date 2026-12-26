@@ -1,0 +1,55 @@
+{
+  "android_operations": 0,
+  "byte_reproduction_passed": true,
+  "calendar_source_changed": false,
+  "candidate": {
+    "bytes": 2733668,
+    "sha256": "1f87970b9094980b6111cbc4482f093ed76adacc3280fd9d954c1db798ff98f6"
+  },
+  "changed_classes": [
+    "com/paddle/ocr/preprocess/RecPreprocessor.smali"
+  ],
+  "changed_methods": [
+    "public final preprocessBatch(Ljava/util/List;)Lcom/paddle/ocr/preprocess/RecPreprocessResult;"
+  ],
+  "class_count": 1235,
+  "donor": {
+    "bytes": 2743172,
+    "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+  },
+  "independent_public_recipe_runs": 1,
+  "installed": false,
+  "model_assets_changed": false,
+  "model_executions": 0,
+  "native_members_unchanged": 56,
+  "new_minimum_canvas_width": 320,
+  "original_single_thread_runs": 3,
+  "passed": true,
+  "patched_source_matches_reassembled_target_after_label_normalization": true,
+  "phone_acceptance": false,
+  "phone_operations": 0,
+  "pixels_resized_width_unchanged": true,
+  "rec_max_width_3200_unchanged": true,
+  "reproducer": {
+    "bytes": 7522,
+    "sha256": "1e1d57ed548a1dc4670f138980311a39b6e5fbe3aaf440ca036782afd695de96"
+  },
+  "right_padding_value_after_normalization": 0,
+  "runtime_member_changed": "classes2.dex",
+  "runtime_members_changed": 1,
+  "runtime_members_unchanged": 80,
+  "schema": "hepta.ocr523.public-runtime-result.v1",
+  "scope": "Offline pinned DEX rebuild and exact canonical class/method change verification; phone OCR and business acceptance remain separate.",
+  "signed": false,
+  "source_patch": {
+    "bytes": 425,
+    "sha256": "f2c0dd6a6107196caf5dcebd48d17b0e13d399b913500e7a683eaa437b2ecf93"
+  },
+  "target_class_other_methods_unchanged": true,
+  "thresholds_changed": false,
+  "tool_lock": {
+    "bytes": 3433,
+    "sha256": "dfdf94aeaf7f63f44af6b46d25463a058993fe4d357134cfbb82f04613876dc9"
+  },
+  "unchanged_other_classes": 1234
+}

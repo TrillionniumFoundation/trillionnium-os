@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.public589.product-data-error-case.v1",
+  "version_code": 589,
+  "signed_apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
+  "application": "Xiaomi Store",
+  "case": "Typed product search; app-reported data-error termination",
+  "passed": false,
+  "complete_business_cases": 0,
+  "business": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "model_rounds": 1,
+    "action_attempts": 3,
+    "goal_verified": false,
+    "tool_workflow_complete": false,
+    "product_detail_workflow_complete": false,
+    "error": "APP_REPORTED_DATA_ERROR",
+    "network_root_cause_established": false,
+    "physical_input_count": 0,
+    "external_model_used": false
+  },
+  "cleanup": {
+    "model_process_exit_observed": true,
+    "model_exit_code": 0,
+    "model_receipt_valid": true,
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "owned_live_tasks_and_recents_absent": true,
+    "outer_owned_release_verified": true,
+    "other_tasks_modified": false
+  },
+  "diagnostic_status": {
+    "existing_business_originals_contain_network_policy_or_connectivity_capture": false,
+    "read_only_network_diagnostic_prepared": true,
+    "actual_read_only_diagnostic_result": {
+      "bytes": 83844,
+      "sha256": "2d4b708f7bde44189227935b2fdf0d88c4f2586e08cde0d856500889af86b38d"
+    },
+    "no_permission_vpn_account_or_network_change_authorized_by_this_record": true,
+    "app_error_text_does_not_prove_transport_root_cause": true
+  },
+  "evidence_commitments": {
+    "root_original_observation_projection": {
+      "bytes": 53311,
+      "sha256": "c99a786e24f3d8971175ea0405008d1a94525b561eba7925633d04d81d9e5cf2"
+    },
+    "general_terminal": {
+      "bytes": 186912,
+      "sha256": "e8f071d659a1408d179a14503114f61671d81d2606080c7ca29300b728426047"
+    },
+    "resource": {
+      "bytes": 6158,
+      "sha256": "58ec91f163cc6d86e07fc4a211a39fbcce1ba79245419ed946d396830c42f223"
+    },
+    "outer_release": {
+      "bytes": 5276,
+      "sha256": "19921fa1efb4020879068ac1cfd28a4888e4f2578d3b96bcc19bbaea457f12f1"
+    }
+  },
+  "raw_phone_logs_published": false,
+  "private_device_or_task_identity_published": false,
+  "post_task_readonly_network": {
+    "sample_after_task_ended": true,
+    "internet_permission_granted": true,
+    "target_enabled": true,
+    "target_suspended": false,
+    "data_saver_enabled": false,
+    "default_wifi_validated": true,
+    "always_on_vpn_setting": null,
+    "vpn_lockdown_setting": null,
+    "sampled_process_state": "CEM",
+    "effective_blocked_reason": "APP_BACKGROUND",
+    "standby_bucket": 40,
+    "task_time_cause_established": false,
+    "apk_origin_established": false,
+    "network_settings_changed": false,
+    "new_active_sample_executed": false,
+    "original_result": {
+      "bytes": 83844,
+      "sha256": "2d4b708f7bde44189227935b2fdf0d88c4f2586e08cde0d856500889af86b38d"
+    }
+  }
+}

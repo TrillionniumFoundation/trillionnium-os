@@ -1,0 +1,63 @@
+{
+  "cleanup_proven_by_signal_receipt": false,
+  "contract": {
+    "bytes": 2391,
+    "path": "provenance/owned-force/CONTRACT.json",
+    "sha256": "a296b48d5b17b84e63b1a02beca0fa9efe33d21bd2f5fc72d44a54e15a1a8743"
+  },
+  "host_qualification": {
+    "bytes": 37202,
+    "path": "provenance/owned-force/HOST-QUALIFICATION.json",
+    "sha256": "990dc0226039e6c7e13ee733bb4eb07cd08adc28c22367c7cf246591be7254b3"
+  },
+  "native_build_receipt": {
+    "bytes": 3092,
+    "path": "provenance/owned-force/NATIVE-BUILD.json",
+    "sha256": "8e31b9f2af064837acc452ae41ccb96ec9900e1dc6046800ee644e53fc9ec73e"
+  },
+  "needed": [
+    "libdl.so",
+    "libc.so"
+  ],
+  "phone_operations": 0,
+  "same_parent_app_only": true,
+  "schema": "hepta.owned-native-force.packaging.v1",
+  "source_files": [
+    {
+      "bytes": 2832,
+      "path": "native/runtime-candidates/owned-force/source/exact/identity-hash.inc",
+      "sha256": "b7625c66267dea46d68b622c796dc4ad548f6c1426b798c108ff19c14d5021b4"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/runtime-candidates/owned-force/source/exact/owned-generation.inc",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/runtime-candidates/owned-force/source/exact/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 8085,
+      "path": "native/runtime-candidates/owned-force/source/exact/private-io.inc",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "bytes": 860,
+      "path": "native/runtime-candidates/owned-force/source/owned-force.c",
+      "sha256": "c7e023154d4ecd3c155810e5299dceca9a4929511973cb098696f86fd1396213"
+    },
+    {
+      "bytes": 10145,
+      "path": "native/runtime-candidates/owned-force/source/owned-force.inc",
+      "sha256": "8f38664467784cad154af7dca714a987825a99b17341ab15a015ea8861829f3a"
+    }
+  ],
+  "unconditional_process_kill": false,
+  "worker": {
+    "apk_name": "libhepta_owned_force.so",
+    "bytes": 31568,
+    "sha256": "253a420c58781a064e384f574ede68c7c1aaa2a423d2a52294fe72bbd6257e9a"
+  }
+}

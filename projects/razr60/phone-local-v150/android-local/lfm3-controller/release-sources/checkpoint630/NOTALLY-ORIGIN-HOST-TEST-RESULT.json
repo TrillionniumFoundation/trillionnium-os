@@ -1,0 +1,29 @@
+{
+  "android_operations": 0,
+  "checks": 33,
+  "compiled_app": {
+    "bytes": 6636519,
+    "sha256": "7448932d8abd256411da09927b9f450b38ecfd4c1a2bb3c9feb303fc7a0c9780"
+  },
+  "failures": 0,
+  "installed": false,
+  "model_operations": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_stubs": false,
+  "schema": "hepta.notally-origin525.host-test.v1",
+  "scope": "Real requireEdit with synthetic identity evidence; strict integral comparisons, rejection of truncation, non-integral identity values and changed ownership.",
+  "signed": false,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2713,
+    "sha256": "834f8eb8e10bab8f035b6016af2071a0b48edd8b080861f026ae20d86a7c8e74"
+  },
+  "test_source": {
+    "bytes": 8700,
+    "sha256": "57a7918739a5174c9e193868604473ebdaa4e06161dc59ae5be0c78bba9dec29"
+  }
+}

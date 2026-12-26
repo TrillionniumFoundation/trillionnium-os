@@ -1,0 +1,52 @@
+{
+  "AndroidManifest.xml": {
+    "after": {
+      "bytes": 4884,
+      "sha256": "ff1f36fa7c750e009115484ad297d8c5a841435cd9f5410568487dd3789083fc"
+    },
+    "before": {
+      "bytes": 4884,
+      "sha256": "35cd6a76de343279ad91b44612be3c0cf53dc5427d11babecafd04f8e99df1c5"
+    }
+  },
+  "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java": {
+    "after": {
+      "bytes": 24832,
+      "sha256": "c38eddf50820931569b6431660d9ded6e449ea4e4fefaf402fb3ba3040708d2e"
+    },
+    "before": {
+      "bytes": 18131,
+      "sha256": "7f3948b29f7589ad10fda98a9a38a1a818f5aee96e0172d42da260035f0b2741"
+    }
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+    "after": {
+      "bytes": 191947,
+      "sha256": "3d5fbd57f80ba069efcbb12c475ac206c5638570047fc8f7b8b3c6ffa9a198ee"
+    },
+    "before": {
+      "bytes": 191927,
+      "sha256": "fc1556131add4c802fd7339a0e5666f55dbccff5dc90e890339c080de2bfc6f0"
+    }
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java": {
+    "after": {
+      "bytes": 16269,
+      "sha256": "107162733b8357f5ef33aef608d68f012ec102c1f59c90493ef440dcda8aaad2"
+    },
+    "before": {
+      "bytes": 15616,
+      "sha256": "6e7b92aff47e991a50d55f6ae90e5a001d61972eb07ec59246cf0fa346d6d0ac"
+    }
+  },
+  "src/org/trillionnium/hepta/local/XiaomiHomeReadOnlyContract.java": {
+    "after": {
+      "bytes": 30519,
+      "sha256": "daa0ae69c4d9287752d2583e0380855373e5fb48c2dbbcf233e2a337e1a09ed6"
+    },
+    "before": {
+      "bytes": 20384,
+      "sha256": "a3633195e0de704facf48601526f5c3c7bb9a03472b3235b69446be144d97366"
+    }
+  }
+}

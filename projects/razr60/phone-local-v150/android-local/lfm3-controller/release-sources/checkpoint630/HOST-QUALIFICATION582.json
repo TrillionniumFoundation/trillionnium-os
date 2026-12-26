@@ -1,0 +1,150 @@
+{
+  "actual582_groups": {
+    "contacts_codec_cases": 47,
+    "contacts_codec_checks": 59,
+    "contacts_group_cases": 21,
+    "contacts_group_checks": 9102,
+    "contacts_java_producer_scenarios": 3,
+    "contacts_python_cases": 77,
+    "contacts_python_checks": 77,
+    "history_combined_cases": 30,
+    "history_combined_checks": 271,
+    "history_raw_cases": 16,
+    "history_raw_checks": 184,
+    "history_structured_checks": 96,
+    "xiaomi_cases": 44,
+    "xiaomi_checks": 55
+  },
+  "actual582_regression_production_overlay_used": false,
+  "actual_jar": {
+    "bytes": 7237585,
+    "sha256": "d8e5486482092701e5f12f960044368fcd5c91d3e8e3ef3a1e19ffcb83fd180a"
+  },
+  "business_success_claimed": false,
+  "candidate_byte_inheritance": {
+    "ctrip_class_members": 8,
+    "no_child_class_members": 2,
+    "no_child_python_definitions": 9
+  },
+  "complete_source_count": 1884,
+  "current_predecessor_class_delta": {
+    "added": 11,
+    "changed": 120,
+    "removed": 0,
+    "unchanged": 2314
+  },
+  "current_predecessor_source_delta": {
+    "added": 9,
+    "changed": 30,
+    "removed": 0
+  },
+  "direct_parent_class_delta": {
+    "added": 7,
+    "changed": 65,
+    "removed": 0,
+    "unchanged": 2373
+  },
+  "direct_source_delta": {
+    "added": 0,
+    "changed": 21,
+    "removed": 0
+  },
+  "direct_source_parent_version": 580,
+  "direct_source_parent_was_installed": false,
+  "functional_loaders": 18,
+  "functional_source_delta_from579": {
+    "changed": 7,
+    "unchanged": 21
+  },
+  "functional_source_delta_from580": {
+    "changed": 5,
+    "unchanged": 23
+  },
+  "functional_sources": 28,
+  "global_unique_case_total_claimed": false,
+  "history_and_phone_raw_data_distributed": false,
+  "inherited_groups": {
+    "ctrip_cases": 57,
+    "ctrip_checks": 140,
+    "no_child_java_cases": 22,
+    "no_child_python_cases": 31,
+    "notes": {
+      "notes_blank_payload_rejections": 3,
+      "notes_overlap_owners": 2,
+      "notes_own_java_checks": 385,
+      "notes_own_named_owners": 46,
+      "notes_own_python_checks": 114,
+      "notes_peer_complete_owners": 238,
+      "notes_peer_python_checks": 874,
+      "notes_production_entry_checks": 725,
+      "notes_unique_owners": 282
+    },
+    "product_java_cases": 71,
+    "product_java_checks": 12247,
+    "product_legacy_timed_cases": 16,
+    "product_legacy_timed_checks": 4617,
+    "product_python_cases": 164,
+    "product_python_checks": 7546,
+    "singleax_java_cases": 44,
+    "singleax_java_checks": 375,
+    "singleax_python_cases": 79,
+    "singleax_python_checks": 202
+  },
+  "inherited_tests_counted_as_new": false,
+  "java_classes": 2445,
+  "java_sources": 543,
+  "mini47_android_lease_qualified": false,
+  "mini47_retirement_execution_eligible": false,
+  "model_executions": 0,
+  "native": {
+    "added": 2,
+    "assets": 4,
+    "byte_source_parent_version": 570,
+    "direct580_members_preserved": 73,
+    "historical_packaging_carrier_version": 535,
+    "lib": 69,
+    "preserved_from_actual579": 71,
+    "removed": 0,
+    "replaced": 0,
+    "total": 73
+  },
+  "original_installed_predecessor_version": 579,
+  "original_qualification": {
+    "bytes": 277670,
+    "sha256": "20e5d36ef41fc8ad500657ecc9457b64b6b0e73275c628fb6eae5bdedaf39b8b"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "preserved_failures": {
+    "original_metadata_consumption_failures_retained": true,
+    "product_original_budget36": {
+      "failed_old_reason_expectation": 1,
+      "passed": 35,
+      "rewritten": false
+    },
+    "public_preparation_failures_retained": true
+  },
+  "producer_families": {
+    "math": {
+      "all_byte_equal": true,
+      "members": 21,
+      "reexecuted": false
+    },
+    "mini": {
+      "all_byte_equal": true,
+      "members": 51,
+      "reexecuted": false
+    },
+    "xiaomi": {
+      "cases": 44,
+      "changed": 14,
+      "checks": 55,
+      "members": 26,
+      "reexecuted": true,
+      "unchanged": 12
+    }
+  },
+  "public_source_count": 743,
+  "schema": "hepta.public582.host-qualification-summary.v1",
+  "version_code": 582
+}

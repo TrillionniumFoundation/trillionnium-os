@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.public618.checkpoint.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 618,
+  "version_name": "0.618.0-local-bg-litert",
+  "source_parent_version": 616,
+  "actual_installation_predecessor_version": 616,
+  "recorded_build_time_installed_predecessor_version": 615,
+  "installation": "PASSED",
+  "controller_and_ui": "PUBLISHED_BOUND_TO_ACTUAL_INSTALLATION",
+  "separate_web_entry": "PUBLISHED_BOUND_TO_ACTUAL_INSTALLATION",
+  "owner_apk_signing": "PASSED",
+  "source_public_rebuild": "PASSED",
+  "host_complete_jar_qualification": "PASSED_WITH_DECLARED_INHERITANCE",
+  "public_apk_signed": false,
+  "public_apk_installed": false,
+  "private_raw_device_identity_distributed": false,
+  "runtime_at_installation": {
+    "profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "format_version": 2,
+    "continuous_current_state_claimed": false
+  },
+  "final_saved_model_configuration": "OBSERVED_AT_LATEST_BUSINESS_START_NOT_GLOBAL_CURRENT_CLAIM",
+  "sico_fixed_files_at_installation": {
+    "count": 2,
+    "both_present": true,
+    "full_sha_size_stat_preserved": true,
+    "import_event_reexecuted": false,
+    "business_pass_claimed": false
+  },
+  "current_version_business_cases_in_this_publication": 1,
+  "current_version_business_passes_in_this_publication": 0,
+  "current_version_HOME_initial_observations_in_this_publication": 2,
+  "home47_fixed_plan_binding": "HOST_ONLY_PASSED",
+  "business_passes_inferred_from_host": 0,
+  "arbitrary_app_business_coverage": "NOT_ESTABLISHED",
+  "no_global_device_reservation_claimed": true,
+  "generic_done": {
+    "model_summary_displayed": true,
+    "normal_terminal_supported": true,
+    "independent_goal_verification_required_for_verified_success": true
+  },
+  "evidence_scope": {
+    "owner_helper_baseline": {
+      "cases": 24,
+      "checks": 66,
+      "benign_refusals_reproduced": 3
+    },
+    "owner_helper_candidate": {
+      "cases": 24,
+      "checks": 66
+    },
+    "public_helper_candidate": {
+      "cases": 24,
+      "checks": 66,
+      "android_execution": false
+    },
+    "inherited616": {
+      "cases": 331,
+      "checks": 1587,
+      "reexecuted": false
+    },
+    "public_build_steps": 8,
+    "public_build_steps_passed": 8,
+    "public_complete_jar_matches_owner": true,
+    "public_classes": 2502,
+    "production_java_sources": 558,
+    "public_text_sources": 804
+  },
+  "native_from_actual616": {
+    "members": 74,
+    "retained": 73,
+    "replaced": 1,
+    "added": 0
+  },
+  "historical_fixed_artifact_mini_basis": {
+    "parent": 615,
+    "target": 618,
+    "retained": 72,
+    "replaced": 2,
+    "separate_from_actual_predecessor": true
+  },
+  "historical_phone_versions_preserved": [
+    589,
+    592,
+    600,
+    605,
+    609,
+    611,
+    612,
+    615,
+    616
+  ],
+  "historical_complete_cases": {
+    "version605": {
+      "cases": 3,
+      "apps": 2
+    },
+    "version609": {
+      "cases": 1,
+      "apps": 1
+    }
+  },
+  "historical615_sico_calculator": {
+    "business_passed": false,
+    "first_native_request_passed": true,
+    "accepted_app_clicks": 1,
+    "second_request_native_started": false,
+    "worker_exit_code": 78,
+    "old_failure_reclassified": false
+  },
+  "missing_acceptance": [
+    "618 complete Calculator, Notes and Flight goals; independent native request performance evidence",
+    "complete HOME20 and additional27 observations",
+    "single-field19 and arbitrary-app business coverage",
+    "live Web guest flight results",
+    "physical USB disconnection and lock-screen/reboot continuation",
+    "unrestricted human main-screen concurrency",
+    "matched GPU comparison and sustained power/temperature",
+    "real orders"
+  ],
+  "artifacts": {
+    "source": "PUBLIC-SOURCE-MANIFEST.json",
+    "source_projection": "SOURCE-PROJECTION618.json",
+    "build": "PUBLIC-BUILD-RESULT618.json",
+    "comparison": "PUBLIC-BUILD-COMPARISON618.json",
+    "qualification": "PUBLIC-QUALIFICATION618.json",
+    "installation": "INSTALLATION618-FACTS.json",
+    "device_results": "PHONE-RESULTS.md",
+    "sico615_failure": "PHONE-MODEL-CALCULATOR615-SICO-FAILED.json",
+    "portable_directory_test": "tests/native-directory-identity/RESULT.json",
+    "sico618_calculator": "PHONE-CALCULATOR618-SICO-FACTS.json",
+    "home618_pilots": "PHONE-HOME618-FACTS.json"
+  },
+  "host_cleanup_completed": {
+    "historical69": {
+      "leaves": 33557,
+      "logical_bytes": 4545312639,
+      "counted_once": true
+    },
+    "old9": {
+      "leaves": 7469,
+      "logical_bytes": 314690603,
+      "allocated_bytes": 332967936,
+      "df_net_available_increase_bytes": 193835008
+    },
+    "old6": {
+      "leaves": 5004,
+      "logical_bytes": 209857866,
+      "allocated_bytes": 222101504,
+      "df_net_available_increase_bytes": 214245376
+    },
+    "new_candidates_counted_as_deleted": false
+  },
+  "current_version_business_failures_in_this_publication": 1,
+  "runtime_at_latest_collected_business": {
+    "profile": "sico-gui-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "visual_mode": "tools",
+    "format_version": 3,
+    "continuous_current_state_claimed": false
+  },
+  "current_version_sico_calculator": {
+    "business_passed": false,
+    "model_rounds": 2,
+    "accepted_clear_clicks": 1,
+    "accepted_arithmetic_digit_keys": 0,
+    "expression_observed": false,
+    "equals_accepted": false,
+    "model_reported_complete": false,
+    "model_exit_code_reported": 0,
+    "model_receipt_valid_reported": true,
+    "owned_cleanup_known": true,
+    "outer_released": true,
+    "independent_native_timing_collected_for_publication": false
+  },
+  "home47_execution": "TWO_INITIAL_OBSERVATIONS_VERIFIED_ORIGINAL_BATCH_FAILURE_RETAINED",
+  "home47_result": {
+    "candidate_count": 47,
+    "initial_observations": 2,
+    "remaining_unexecuted": 45,
+    "business_passes": 0,
+    "model_inference_calls": 0,
+    "target_app_inputs": 0,
+    "physical_inputs": 0,
+    "original_batch_exit_code": 2,
+    "original_batch_completed_readonly_count": 1,
+    "original_batch_modified": false,
+    "filemanager_same_once_request_reconciled": true,
+    "input_replays": 0,
+    "inner_and_outer_cleanup_verified": true,
+    "buttons_restored": true,
+    "remaining18_started": false,
+    "additional27_started": false
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.public624.main-entry-source-facts.v1",
+  "version_code": 624,
+  "review_type": "HOST source and existing evidence; no new phone execution",
+  "review_bytes": 28473,
+  "review_sha256": "8e7cf5cc0133fcf7cd4ad1492984ad2d22ae67075c69a6f6d3be7f0b5fadc4ec",
+  "ordinary_launcher": "Hepta 本地助手",
+  "ordinary_component": "org.trillionnium.hepta.local.MainActivity",
+  "special_host_extras_required": false,
+  "whole_class_families": {
+    "BackgroundControlActivity": {
+      "members": 1,
+      "all_bytes_same": true,
+      "changed": []
+    },
+    "BackgroundControlEntry": {
+      "members": 1,
+      "all_bytes_same": true,
+      "changed": []
+    },
+    "MainActivity": {
+      "members": 10,
+      "all_bytes_same": true,
+      "changed": []
+    },
+    "PublicPermissionControllerUi": {
+      "members": 11,
+      "all_bytes_same": true,
+      "changed": []
+    }
+  },
+  "total_unchanged_entry_class_members": 23,
+  "comparison_parent_version": 623,
+  "whole_business_pipeline_unchanged": false,
+  "shared_changed_sources": [
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "parent_sha256": "c9496e91370fc56d8f4157d6b8c0cb009e020309dbd06ec6bcedafda5f4b17c6",
+      "current_sha256": "e731d2299acc4bed42fbd41df205b75a6f3163c7a68f217eea0c2d1f239c5160"
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "parent_sha256": "1bea2592669146aa60c45a99752e12a43e68d309edf6be216005f477e8016696",
+      "current_sha256": "fc1a0ad4331e9452d02fdef757729b550510a0bca9b05a7c3c01567e52b7529e"
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "parent_sha256": "d2c572a177312aba791ed5365299ac64516e7ef08bec5809139eb6ad793eb08a",
+      "current_sha256": "24fae847024851a40389ca02d6527a339577e31dfe5f678bc86e384f344b82c9"
+    }
+  ],
+  "user_visible_labels": [
+    {
+      "purpose": "桌面入口",
+      "label": "Hepta 本地助手",
+      "source": "AndroidManifest application label; Main launcher"
+    },
+    {
+      "purpose": "任务输入",
+      "label": "指令输入（点击开始后执行）",
+      "source": "MainActivity.onCreate"
+    },
+    {
+      "purpose": "普通自动任务提示",
+      "label": "你想让手机完成什么？\n例如：记一下，明天下午3点看牙，带上检查资料。",
+      "source": "GeneralAppStartPresentation.TASK_HINT"
+    },
+    {
+      "purpose": "通用后台模式",
+      "label": "通用任务 · 本机模型操作所选工作资料应用",
+      "source": "MainActivity.onCreate; preference general-app-ui-v1.enabled"
+    },
+    {
+      "purpose": "自动选择状态",
+      "label": "本次应用：按指令选择（更改）",
+      "source": "MainActivity.refreshGeneralApp"
+    },
+    {
+      "purpose": "应用选择弹窗",
+      "label": "选择工作资料应用的方式",
+      "source": "MainActivity.chooseGeneralInstalledApp"
+    },
+    {
+      "purpose": "Qwen 自动路由选项",
+      "label": "由本机模型根据指令自动选择",
+      "source": "MainActivity.chooseGeneralInstalledApp; bound text/visual modes use the distinct exact-name option"
+    },
+    {
+      "purpose": "其他明确应用模式的选项",
+      "label": "按指令开头的应用名称选择（需唯一匹配）",
+      "source": "MainActivity.chooseGeneralInstalledApp"
+    },
+    {
+      "purpose": "手选条目",
+      "label": "<应用名> · 工作资料 10 · <package>",
+      "source": "GeneralAppPreferences.Candidate.label"
+    },
+    {
+      "purpose": "模型选择",
+      "label": "选择本地模型",
+      "source": "MainActivity.chooseLocalModelFromOwnerButton/showLocalModelChoices"
+    },
+    {
+      "purpose": "Qwen NPU 完整条目前缀",
+      "label": "Qwen3.5 4B · Hexagon NPU（实验）",
+      "source": "MainActivity model array index6; following source text Q4_0/5GiB is a threshold, not measured peak"
+    },
+    {
+      "purpose": "Mini5 完整条目前缀",
+      "label": "MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）",
+      "source": "MainActivity model array index20"
+    },
+    {
+      "purpose": "高级模型菜单",
+      "label": "选择本地模型 · 高级",
+      "source": "MainActivity.showLocalModelChoices"
+    },
+    {
+      "purpose": "保存模型选择",
+      "label": "保存",
+      "source": "MainActivity.showLocalModelChoices; actual LocalModelSettings transaction"
+    },
+    {
+      "purpose": "当前已保存模型",
+      "label": "当前配置",
+      "source": "MainActivity adds suffix only after matching actual engine.configuration profile/compute/mode"
+    },
+    {
+      "purpose": "任务预算",
+      "label": "任务时限：5分钟 · 最多20轮 / 任务时限：10分钟 · 最多40轮",
+      "source": "GeneralAppBudget.label; MainActivity.chooseGeneralTaskBudget"
+    },
+    {
+      "purpose": "开始",
+      "label": "开始任务",
+      "source": "MainActivity.onCreate Start listener"
+    },
+    {
+      "purpose": "停止",
+      "label": "停止",
+      "source": "MainActivity.onCreate Stop listener uses current owned session"
+    },
+    {
+      "purpose": "无障碍",
+      "label": "启用无障碍",
+      "source": "MainActivity.onCreate -> Settings.ACTION_ACCESSIBILITY_SETTINGS"
+    },
+    {
+      "purpose": "不能开始的指引",
+      "label": "查看下一步",
+      "source": "MainActivity.revealStartReadiness"
+    },
+    {
+      "purpose": "root 准备",
+      "label": "打开 Magisk 管理器 / 核验后台执行权限",
+      "source": "MainActivity.onCreate"
+    },
+    {
+      "purpose": "工作资料携程登录",
+      "label": "打开携程后台手动登录",
+      "source": "MainActivity.onCreate -> ManualCtripLoginUi"
+    },
+    {
+      "purpose": "结果与历史",
+      "label": "查看原始任务详情 / 任务与清理记录（展开）",
+      "source": "MainActivity.onCreate/refreshGeneralApp"
+    },
+    {
+      "purpose": "原任务未收尾",
+      "label": "清理上一次通用任务",
+      "source": "MainActivity recovery listener, only current original recovery admission"
+    }
+  ],
+  "manual_ctrip_login": {
+    "label": "打开携程后台手动登录",
+    "dialog_title": "携程后台工作资料 · 本人登录",
+    "target_user": 10,
+    "no_personal_profile_fallback": true,
+    "controls": [
+      "刷新后台画面",
+      "关闭后台窗口",
+      "点按此控件",
+      "向后滚动",
+      "向前滚动",
+      "输入到后台"
+    ],
+    "source": "source/src/org/trillionnium/hepta/local/ManualCtripLoginUi.java",
+    "source_bytes": 12337,
+    "source_sha256": "deabd16a82fe7be613832228f09f6b3a457c4319b4589f0bfffd1f1e744349fb",
+    "phone_login_test_performed": false,
+    "account_logged_in_proved": false,
+    "all_apps_visible_login_entry_proved": false
+  },
+  "account_boundary": {
+    "controller_and_model": "personal profile user0",
+    "business_targets": "work profile user10",
+    "personal_login_is_not_work_profile_login": true,
+    "login_database_copied": false,
+    "account_sharing_verified": false
+  },
+  "permission_entry": {
+    "ordinary_main_physical_displays": [
+      0,
+      1
+    ],
+    "owned_virtual_display_role": "BackgroundControl with original full identity",
+    "ordinary_main_virtual_display_native_ctrip_supported": false
+  },
+  "historical_phone_evidence": {
+    "version": 623,
+    "task_kind": "ordinary Main on owned VD / LFM3 Calculator",
+    "result": "437",
+    "promoted_to624": false
+  },
+  "additional_unchanged_entry_regression_proposed": false,
+  "new_phone_pass_claimed": false,
+  "usb_disconnected_new_task_proved": false,
+  "wifi_debug_disconnected_new_task_proved": false,
+  "reboot_new_task_proved": false,
+  "unrestricted_human_main_concurrency_proved": false,
+  "source_files": [
+    "source/AndroidManifest.xml",
+    "source/src/org/trillionnium/hepta/local/MainActivity.java",
+    "source/src/org/trillionnium/hepta/local/BackgroundControlActivity.java",
+    "source/src/org/trillionnium/hepta/local/LocalProbeApplication.java",
+    "source/src/org/trillionnium/hepta/local/LocalModelSettings.java",
+    "source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+    "source/src/org/trillionnium/hepta/local/GeneralAppOwnerPreselection.java",
+    "source/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+    "source/src/org/trillionnium/hepta/background/PublicPermissionControllerUi.java",
+    "source/src/org/trillionnium/hepta/local/ManualCtripLoginUi.java"
+  ]
+}

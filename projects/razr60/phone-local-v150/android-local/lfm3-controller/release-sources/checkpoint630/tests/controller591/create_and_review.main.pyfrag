@@ -1,0 +1,56 @@
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--session',type=Path,required=True)
+    ap.add_argument('--instruction',required=True)
+    ap.add_argument('--target-package',required=True)
+    ap.add_argument('--expected-profile',required=True)
+    ap.add_argument('--expected-compute',choices=('npu','gpu'),default='npu')
+    ap.add_argument('--business-seconds',type=int,choices=(300,600),default=300)
+    a = ap.parse_args()
+    need(sys.flags.isolated == 1 and sys.dont_write_bytecode and not sys.flags.optimize,'use python3 -I -B')
+    need(Path(__file__).resolve().parent == ROOT,'fixed final300 wrapper path required')
+    need(a.session.is_absolute() and a.session.resolve() == a.session
+         and a.session.parent == ROOT/'source/sessions' and not a.session.exists()
+         and re.fullmatch('[A-Za-z0-9._-]+',a.session.name),'new uncreated session required; no create retry')
+    need(a.business_seconds in (300,600),'exact App initial task budget required')
+    binding_raw = regular(ROOT/'BINDING.json',maximum=2097152)
+    binding = json.loads(binding_raw)
+    need(binding['root'] == str(ROOT) and binding['product']['version_code'] == 589
+         and binding['product']['version_name'] == '0.589.0-local-bg-litert',
+         'actual completed300 controller binding required')
+    for name,pin in binding['sources'].items():
+        raw = regular(ROOT/name)
+        need(len(raw) == pin['bytes'] and hashlib.sha256(raw).hexdigest() == pin['sha256'],
+             'bound controller source differs')
+    delivery = json.loads(regular(ROOT/'DELIVERY.json'))
+    need(delivery['passed'] is True and delivery['binding']['sha256'] == hashlib.sha256(binding_raw).hexdigest(),
+         'complete HOST publication required')
+    review_pin = delivery['review_helper']
+    review_raw = regular(REVIEW)
+    need(review_pin['path'] == str(REVIEW) and review_pin['bytes'] == len(review_raw)
+         and review_pin['sha256'] == hashlib.sha256(review_raw).hexdigest(),'saved review helper differs')
+    product,helper = binding['product'],binding['helper']
+    argv = ['/usr/bin/python3','-I','-B',str(DRIVER),'create','--session',str(a.session),
+        '--dex',helper['path'],'--instruction',a.instruction,'--target-package',a.target_package,
+        '--target-user','10','--selection-mode','general','--expected-profile',a.expected_profile,
+        '--expected-compute',a.expected_compute,'--apk-sha256',product['apk_sha256'],
+        '--version-code',str(product['version_code']),'--version-name',product['version_name']]
+    # One invocation only. The durable job and created session retain the original
+    # result if the caller's transport becomes uncertain. Never recreate or Start.
+    created = subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True)
+    result = dict(schema='hepta300.create-then-review.v1',create=summarize(created),
+        automatic_retry=False,start_dispatched=False,create_must_not_be_retried=True,
+        session=str(a.session),review=None)
+    if created.returncode == 0:
+        review = subprocess.run(['/usr/bin/python3','-I','-B',str(REVIEW),
+            '--session',str(a.session),'--business-seconds',str(a.business_seconds)],
+            stdin=subprocess.DEVNULL,capture_output=True)
+        result['review'] = summarize(review)
+        result['image_review_still_required'] = True
+        result['review_does_not_dispatch_start'] = True
+        preview = subprocess.run(['/usr/bin/python3','-I','-B',str(ROOT/'OBSERVE.py'),
+            '--session',str(a.session)],stdin=subprocess.DEVNULL,capture_output=True)
+        result['preview'] = summarize(preview)
+    print(json.dumps(result,ensure_ascii=False),flush=True)
+    return 0 if created.returncode == 0 and result['review']['returncode'] == 0 else 2
+

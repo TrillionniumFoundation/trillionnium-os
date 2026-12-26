@@ -1,0 +1,112 @@
+{
+  "actual_full_jar_results": {
+    "automatic_start": {
+      "bytes": 4670,
+      "sha256": "f66f6574ba3aafd07d3a5d27bf5c92f2612c06deeaa1c0cab2b7edab99632d49"
+    }
+  },
+  "complete_production_jar": {
+    "bytes": 7438619,
+    "sha256": "0b6aa6c0772b069252302a95878edc485271a1ecb39ef6b35b47791febaa1c71"
+  },
+  "inheritance_boundary": "Only unchanged complete producer families retain original results. Main is not inherited from the old UI610 group. Main35/95 executed once on actual615 complete JAR. Sico41/117 remains original612 qualification with all nine complete producer families identical. Historical qualifications and Phone outcomes are not relabelled.",
+  "original_qualification": {
+    "bytes": 12724,
+    "sha256": "d1c96265d0094c132d7d6e1a3bc44bc1fafa039f1f27636ca0e01f10ed4ef7eb"
+  },
+  "passed": true,
+  "phone_business_success_claimed": false,
+  "post_sign_host_note_reader": {
+    "bridge": {
+      "bytes": 4436,
+      "sha256": "3991457f15476f6b7b1f510e99bccc79566e3315886e3aa2c1293b9b854d31aa"
+    },
+    "counted_as_new_execution": false,
+    "qualification_cases": 93,
+    "qualification_checks": 922
+  },
+  "private_fixture_contents_published": false,
+  "schema": "hepta.public615.original-qualification-summary.v1",
+  "sico612_inheritance": {
+    "byte_bridge": {
+      "bytes": 6994,
+      "sha256": "383270e7621489bf3b75d9955cb3a63941bb46c3868d864e06ab01a0f403c15a"
+    },
+    "complete_producer_families": 9,
+    "complete_producer_members": 29,
+    "new_test_executions": 0,
+    "original_assertions": 117,
+    "original_cases": 41
+  },
+  "summary": {
+    "actual_Android_UI_success_claimed": false,
+    "actual_automatic_start_assertions": 95,
+    "actual_automatic_start_cases": 35,
+    "actual_note_entry_cases": 0,
+    "actual_note_parser_cases": 0,
+    "actual_note_suffix_cases": 0,
+    "actual_owner_button_capture_executed": false,
+    "actual_terminal_bound_cases": 0,
+    "baseline_reexecuted": false,
+    "business_success_claimed": false,
+    "current612_class_modified": 1,
+    "current612_class_unchanged": 2500,
+    "current_idle_inferred": false,
+    "current_model_files_complete": null,
+    "current_owner_eligibility_claimed": false,
+    "harnesses_recompiled": false,
+    "inherited_budget_cases": 41,
+    "inherited_budget_checks": 6121,
+    "inherited_budget_current_contract_suite_passed": true,
+    "inherited_lf_cases": 19,
+    "inherited_lf_checks": 66,
+    "inherited_menu_assertions": 12504,
+    "inherited_menu_scenarios": 88,
+    "inherited_note_entry_assertions": 124,
+    "inherited_note_entry_cases": 71,
+    "inherited_note_parser_assertions": 826,
+    "inherited_note_parser_cases": 93,
+    "inherited_note_suffix_assertions": 118,
+    "inherited_note_suffix_cases": 35,
+    "inherited_policy_assertions": 80,
+    "inherited_policy_cases": 9,
+    "inherited_sico612_assertions": 117,
+    "inherited_sico612_cases": 41,
+    "inherited_sico612_producer_classes": 29,
+    "inherited_sico612_producer_families": 9,
+    "inherited_terminal_bound_cases": 31,
+    "inherited_tests_counted_as_new": false,
+    "inherited_ui610_configuration_cases": 10,
+    "inherited_ui610_configuration_checks": 31,
+    "installed": false,
+    "java_classes": 2501,
+    "java_sources": 558,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_count": 74,
+    "native_replaced": 0,
+    "native_retained": 74,
+    "old_failures_preserved": true,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed": 35,
+    "original_budget36_passed": false,
+    "passed": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "recorded_build_time_installed_predecessor_version": 612,
+    "revision": 1,
+    "schema": "hepta.final615.qualification-summary.v1",
+    "sico612_tests_reexecuted": false,
+    "source_count": 1942,
+    "source_parent_version": 611,
+    "source_parent_was_installed_at_build": false,
+    "target_controller_publication_claimed": false,
+    "ui610_main_family_inherited_wholesale": false,
+    "version_code": 615,
+    "whole_class_added": 0,
+    "whole_class_modified": 9,
+    "whole_class_removed": 0,
+    "whole_class_unchanged": 2492
+  },
+  "version_code": 615
+}

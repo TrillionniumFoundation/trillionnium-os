@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.public620.lfm3.two-request-measurements.v1",
+  "actual_version": 620,
+  "used_as623_retest": false,
+  "runtime": {
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "cases": [
+    {
+      "application": "Moto Calculator",
+      "business_verified": true,
+      "prompt_tokens": 835,
+      "generated_tokens": 96,
+      "sdk_ttft_us": 754270,
+      "decode_tokens_per_second": 37.03846599,
+      "app_ms": 7419,
+      "native_ms": 7386.79,
+      "original_app_receipt": {
+        "bytes": 18016,
+        "sha256": "c8657b4e12139e5a8f45682d55c669572555cd010d388b808f1caf1862d40677"
+      }
+    },
+    {
+      "application": "Notally",
+      "business_verified": true,
+      "prompt_tokens": 215,
+      "generated_tokens": 49,
+      "sdk_ttft_us": 198828,
+      "decode_tokens_per_second": 42.202015,
+      "app_ms": 5414,
+      "native_ms": 5392.914,
+      "original_app_receipt": {
+        "bytes": 14180,
+        "sha256": "f0f6b7daa28460224d4546b3a32b49426be41850cfa6beff870a23b82b00cff0"
+      }
+    }
+  ],
+  "first_request_in_new_worker": true,
+  "hash_and_create_included_in_app_native_intervals": true,
+  "ttft_is_sdk_generation_profile_not_end_to_end": true,
+  "engine_readback": "HTP0",
+  "automatic_cpu_fallback": false,
+  "independent_per_operator_hardware_trace": false,
+  "native_receipt_embedded_in_original_app_receipt": true,
+  "separate_final_worker_exit_receipt_claimed": false,
+  "fair_model_ranking": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

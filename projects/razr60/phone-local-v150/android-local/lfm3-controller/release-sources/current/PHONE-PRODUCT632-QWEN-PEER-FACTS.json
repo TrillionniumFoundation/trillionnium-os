@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.phone632.product-peer-observed-facts.v1",
+  "record_date": "2026-12-22",
+  "version_code": 632,
+  "actor": "peer original execution; independently audited HOST records",
+  "new_root_run_claimed": false,
+  "entry": "BackgroundControlActivity owned virtual display",
+  "target_package": "com.xiaomi.shop",
+  "target_profile_user": 10,
+  "runtime": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "model_rounds": 1,
+  "tool": "search_products",
+  "accepted_child_actions": 3,
+  "child_sequence": [
+    "open_search",
+    "type_literal_query",
+    "normal_search"
+  ],
+  "exact_query_read_back": true,
+  "normal_search_accepted": true,
+  "confirmation_by_root": false,
+  "host_chose_business_inputs": false,
+  "results_pending_observations": 16,
+  "submit_to_app_error_readback_ms": 13386,
+  "model_or_task_timeout": false,
+  "error": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR",
+  "observed_app_error_text": "数据错误，请检查网络是否正常",
+  "error_observation_nodes": 2,
+  "image_captured": false,
+  "http_tls_dns_error_evidence": false,
+  "network_root_cause_determined": false,
+  "goal_verified": false,
+  "model_reported_complete": false,
+  "tool_workflow_complete": false,
+  "displayed_price_verified": false,
+  "detail_verified": false,
+  "order_or_payment_verified": false,
+  "physical_input_count": 0,
+  "external_model_used": false,
+  "model_exit_code": 0,
+  "model_exit_receipt_valid": true,
+  "inner_cleanup_verified": true,
+  "owned_outer_release_verified": true,
+  "other_tasks_modified": false,
+  "outer_release_main_cover_business_inputs": 0,
+  "input_or_model_replayed": false,
+  "workflow_or_task_deadline_extended": false,
+  "original_records": {
+    "terminal": {
+      "bytes": 189587,
+      "sha256": "3c9a40386699fe93f159c65277b4ff450a92be3d339f609be46b823148306159"
+    },
+    "resource": {
+      "bytes": 6157,
+      "sha256": "966c9ef869f11dcea052df54a0b063db9abad924adc06bebf9ec35269159137f"
+    },
+    "error_ax": {
+      "bytes": 12547,
+      "sha256": "0d408177c1b9968a355b5c2b29674d581bee2250015709128061a41b245dbdff"
+    },
+    "outer_release": {
+      "bytes": 5616,
+      "sha256": "fc854cb251674583af91beb23595e2d1c119a5517371240eeec15aeb823d0db0"
+    }
+  },
+  "original_private_identity_and_captures_distributed": false
+}

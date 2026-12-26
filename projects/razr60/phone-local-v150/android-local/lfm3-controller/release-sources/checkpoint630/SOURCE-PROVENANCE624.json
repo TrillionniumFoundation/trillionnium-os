@@ -1,0 +1,16 @@
+{
+  "base_public_commit": "16e2e0c2bd425328bc6bb5805cd88f9fe232afb5",
+  "native_input_manifest": "NATIVE-RUNTIME624.json",
+  "no_private_paths_or_phone_evidence_distributed": true,
+  "private_benchmark_corpus_included": false,
+  "qualified_complete_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
+  },
+  "recorded_build_time_installed_predecessor_version": 623,
+  "schema": "hepta.public624.provenance.v1",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_parent_version_code": 621,
+  "source_projection": "SOURCE-PROJECTION624.json",
+  "source_version_code": 624
+}

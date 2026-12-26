@@ -1,5 +1,33 @@
 # Phone results by actual installed version
 
+## Latest installed identity: 632
+
+After the completed 630 Note case and release, a C630 HOME pilot encountered a different installed APK at its first identity check. It created no virtual display, dispatched no Start and issued no input. The replacement was then reconciled to actual 632 / `0.632.0-local-bg-litert`, APK SHA-256 `b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4`. The original normal installation preserved LFM3/NPU/8192/4 and the active model. C632/U632 are separately bound. This is no HOME or business pass. [632 installation/controller facts](INSTALLATION632-CONTROLLER-FACTS.json)
+
+## Actual 632: three audited peer business cases
+
+The complete public source is now the installed 632 tree. Three original peer tasks were independently audited without a new Root run: Notally passed save/leave/reopen/literal readback; Ctrip stopped on its second calendar read before query; Xiaomi accepted three search children but returned an App data-error page. All three proved inner cleanup and a separate owned outer release. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
+
+The Notally task used Qwen NPU / 8192 / 4, one local proposal and five automatic children, with no human confirmation. Its request reported 218 prompt / 49 generated tokens, 16.8911 decode tokens/s, 380.089 ms SDK TTFT and 14,371 ms App time. Ctrip used two model rounds and Xiaomi one. Those counts do not make their failed business results passes.
+
+Ctrip began two complete reads and consumed one shared reobservation. Read 0 was refused because of a price-update toast. Read 1 threw `DATE_AUXILIARY_OVERLAP_UNSUPPORTED` before `ReadSequence.record`; only read 0 was exported. This publication has no raw read-1 image and does not reconstruct overlap from read-0 coordinates. No date input, query or flight/fare result is proved.
+
+Xiaomi read back the exact query, accepted normal search and observed 16 `RESULTS_PENDING` samples, then `APP_DATA_ERROR` about 13.386 s after submission. The error AX contains only a FrameLayout and “数据错误，请检查网络是否正常”; it has no HTTP/TLS/DNS cause. No model/task timeout, model/input replay, deadline extension or price/detail proof is inferred.
+
+## 630 LFM3 Notally: actual save, leave, reopen and exact readback PASS
+
+One ordinary Main virtual-display task produced one local `write_note` proposal and five accepted children: create editor, type title, type body, leave editor, reopen the unique title. Fresh AX observations verified the complete requested title/body, including leading zeros, decimal formatting and punctuation. No normalization or raw-node rewrite was used, and no database-byte equality is claimed. Goal, runtime, target, tool workflow and cleanup all passed; model-reported completion remained false.
+
+The first-worker request used 219 prompt tokens and generated 53 tokens. App/native intervals were 5,159 / 5,135.468 ms, SDK TTFT 115,690 µs, SDK decode 42.902821 tokens/s and SDK prefill 1,909.428566 tokens/s. The tool workflow took 7,799 ms from its own begin to the final fresh AX observation. These intervals are not interchangeable. HTP0/no automatic CPU fallback was reported, with no independent hardware trace. GenieX reported v0.13.0 and source commit `4049bea75d67e4e4c5b376baba7da3c4f5990c53`.
+
+Model exit 0 with valid receipt, broker exit 0/EOF, owned business task/recents absence and display cleanup passed. The outer display was released separately with no other-task modification or main/cover/business input. The cleanup-only release summary does not repeat the earlier goal/runtime validation; its false summary fields do not revoke the complete successful terminal. [Complete case facts and original pins](PHONE-NOTALLY630-LFM3-FACTS.json)
+
+## Historical 629 LFM2.5 Notally: confirmation expired, goal false
+
+The later read-only export under C630 retrieved the original 629 session. It completed 18 model requests and 17 clicks, with zero typing actions. Confirmation expired; goal and tool workflow remained false. All 18 requests completed, and the App observed normal worker exit 0 with valid binding, without cancel, TERM, force kill or restart.
+
+The aggregate contains no per-request token/timing fields, so no tokens/s is reported. This route exposed generic click/type and lacked the separate LFM3 typed `write_note` workflow. It cannot support a fair model ranking against the successful 630 LFM3 case. [Historical session facts](PHONE-NOTALLY629-LFM25-FACTS.json)
+
 ## 629 actual installation and controller publication
 
 The original normal 627→629 installation completed successfully. Its complete 53,970,797-byte result has SHA-256 `b465630a80040e3f66a3b3bc7584ea0d62524cfddc666be30446c87714a2c947`, and the signed installed APK is version 629 / `0.629.0-local-bg-litert`, SHA-256 `60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc`. The 40,035 original files / 4,544 directories matched before, immediately before installation and after. The 140-byte Qwen NPU / 8192 / 4 configuration and both optional Sico files were preserved. [Installation facts](INSTALLATION629-FACTS.json)
@@ -130,14 +158,14 @@ The105-byte terminal does not identify a precise throw site. This is a preselect
 
 One task returned done/partial after one model round, with zero business actions. Independent Calculator proof remained `CLEAR_AND_READBACK_REQUIRED`. The app had previously displayed the same arithmetic task; a correct answer string therefore did not show newly performed key presses. The original normal outer release passed, with other scopes unchanged and zero main/cover input.
 
-A second task used a fresh expression. It completed13 model rounds and accepted13 actual clicks. After the final clear, only three expression keys were observed; equals was not accepted and the requested full expression/result was not proved. The task ended with a resident-request deadline error. Process exit and cleanup were known, but the model cleanup reported exit137 with an invalid receipt. Exit137 alone does not establish an NPU crash or a successful native close. Subsequent normal outer release passed.
+A second task used a fresh expression. It completed 13 model rounds and accepted13 actual clicks. After the final clear, only three expression keys were observed; equals was not accepted and the requested full expression/result was not proved. The task ended with a resident-request deadline error. Process exit and cleanup were known, but the model cleanup reported exit137 with an invalid receipt. Exit137 alone does not establish an NPU crash or a successful native close. Subsequent normal outer release passed.
 
 | Actual623 Sico attempt | Business evidence | Outcome |
 | --- | --- | --- |
 | Previously displayed expression | One done/partial reply; zero actions | FAIL: clear/readback required |
 | Fresh expression | 13 rounds /13 accepted clicks; incomplete expression; no equals | FAIL: requested expression not observed and request deadline |
 
-No raw-output reconstruction, uncollected token timing or hardware attribution is added here. These two failures remain separate from the earlier618 consecutive-call evidence and from the626 HOST fixes. [Sanitized Calculator facts](PHONE-CALCULATOR623-SICO-FACTS.json)
+No raw-output reconstruction, uncollected token timing or hardware attribution is added here. These two failures remain separate from the earlier618 consecutive-call evidence and from the 626 HOST fixes. [Sanitized Calculator facts](PHONE-CALCULATOR623-SICO-FACTS.json)
 
 ## 620 LFM3 historical Calculator and Notally passes
 
@@ -237,7 +265,7 @@ The signed 609 package completed a normal upgrade from actual 606. The original 
 
 **609 has one complete case in one app.** An instruction without an app name caused a real local Qwen routing request to select NotallyX. One separate writing proposal produced five accepted tool actions: create, title, body, leave editor and reopen the unique exact title from the list. The complete equivalent save/leave/list-reopen/verify suffix was actually executed. Two distinct fresh complete AX observations verified the title and body without normalization, including numeric literals. Inner task/recents absence, broker exit0/EOF and normal outer owned release were verified; no physical-screen input or external model was used. [Sanitized609 receipt](PHONE-MODEL-NOTES609-QWEN-AUTO.json)
 
-The write request was warm sequence2:205 prompt tokens,42 generated, SDK TTFT340.335ms, decode16.7467 tokens/s, App2.819s and native2.807603s; the App call-to-callback interval was2.823s. This request did not repeat worker hash/create. The routing App/native request receipt was not captured, so its latency is unknown. The final task/resource/journal report worker exit0 with a valid receipt; separate final App-session/native-exit files were not captured among the29 originals. HTP0 is software evidence, not independent PMU measurement. MemAvailable snapshots of5,202,477,056 and5,247,733,760 bytes are not a memory peak.
+The write request was warm sequence2:205 prompt tokens,42 generated, SDK TTFT340.335ms, decode16.7467 tokens/s, App2.819s and native2.807603s; the App call-to-callback interval was2.823s. This request did not repeat worker hash/create. The routing App/native request receipt was not captured, so its latency is unknown. The final task/resource/journal report worker exit0 with a valid receipt; separate final App-session/native-exit files were not captured among the 29 originals. HTP0 is software evidence, not independent PMU measurement. MemAvailable snapshots of5,202,477,056 and 5,247,733,760 bytes are not a memory peak.
 
 The outer release was cleanup-only and deliberately did not reevaluate business goal, runtime or target. Its false evaluation fields do not overwrite the preceding complete business proof. This remains one case, not a general routing accuracy estimate or all-app acceptance.
 

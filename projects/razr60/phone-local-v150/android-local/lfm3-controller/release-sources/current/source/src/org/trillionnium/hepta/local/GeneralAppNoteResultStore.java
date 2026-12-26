@@ -165,7 +165,7 @@ final class GeneralAppNoteResultStore {
             ||name.matches("requests/[0-9a-f]{32}/(?:app-receipt\\.json|app-delivery\\.json|app-pending\\.json|app-run\\.json|receipt\\.json|raw\\.txt|formatted-prompt\\.txt|input-ids\\.json|prompt\\.txt|system\\.txt|grammar\\.gbnf|observation\\.json|owner\\.txt|display-lease\\.txt)"));}
     static boolean allowedLiteRtTerminalName(String name){return name!=null&&name.matches("terminal-[0-9a-f]{32}\\.json");}
     static boolean allowedName(String name){return "task-owner.json".equals(name)||"RESULT.json".equals(name)
-            ||name!=null&&(name.matches("notally-(?:plan|workflow)-[0-9a-f]{32}\\.json")
+            ||name!=null&&(name.matches("(?:notally|moto-notes)-(?:plan|workflow)-[0-9a-f]{32}\\.json")
             ||name.matches("observation-[0-9a-f]{32}\\.json")
             ||name.matches("attempt-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.result\\.json"));}
 }

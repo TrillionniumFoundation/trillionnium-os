@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.public629.checkpoint.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 629,
+  "version_name": "0.629.0-local-bg-litert",
+  "source_parent_version": 626,
+  "recorded_build_time_installed_predecessor_version": 626,
+  "source_parent_was_installed_at_build": true,
+  "last_verified_phone_version": 630,
+  "last_verified_phone_version_name": "0.630.0-local-bg-litert",
+  "source_parent_is_not_runtime_parent": true,
+  "source_public_rebuild": "PASSED",
+  "owner_apk_signing": "PASSED",
+  "signing_facts": "SIGNING629-FACTS.json",
+  "installation": "PASSED_NORMAL627_TO629; TWO_OLD626_ATTEMPTS_REFUSED_BEFORE_INSTALL",
+  "installation_facts": "INSTALLATION629-FACTS.json",
+  "controller_and_supervisor": "ACTUAL629_BOUND_AND_PUBLISHED",
+  "controller_preparation_facts": "CONTROLLER629-PREPARATION-FACTS.json",
+  "actual629_identity": {
+    "version_code": 629,
+    "version_name": "0.629.0-local-bg-litert",
+    "apk_sha256": "60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc"
+  },
+  "actual629_installation_join": {
+    "bytes": 145719,
+    "sha256": "d0b78edcb193dac4b829116f67eed9b72e79934d2521dee2aa98255b79aa3494"
+  },
+  "actual629_publication": {
+    "bytes": 2971,
+    "sha256": "3bbc53222e979d8c5dc955e0c4a1e97bfc1c8e824c2865447dae7ed6effd89ad"
+  },
+  "actual627_identity": {
+    "apk_sha256": "15a5bbbddea822b5e7b7edc3f06ae7d04adb18bfb6047e163556b48935332d1e",
+    "version_code": 627,
+    "version_name": "0.627.0"
+  },
+  "actual627_install_result": {
+    "bytes": 53954902,
+    "sha256": "20b6235337c991a042db9ac8de9d6e1d013459164b540f204ac607a749468a0e"
+  },
+  "actual627_publication": {
+    "bytes": 4791,
+    "sha256": "be4181a805a7b6be2785fe66a04dfd7887815dbd9cd51a2f0b537132d225e2cd"
+  },
+  "current_version_business_passes_in_this_publication": 0,
+  "phone_business_acceptance": "MOTO_RECEIPT_FIELD_FAILURE; JD_CONFIRMATION_EXPIRED_ZERO_ACTIONS; NOTALLY_PRELAUNCH_SOCKET_FAILURE_RECOVERED_WITH_FALSE_GOAL",
+  "historical_failures_relabelled": false,
+  "evidence_scope": {
+    "production_source_files": 1995,
+    "production_java_sources": 567,
+    "production_classes": 2537,
+    "actual_complete_jar_cases": 128,
+    "focused_java_cases": 97,
+    "focused_java_assertions": 590,
+    "paired_consumer_cases": 31,
+    "paired_consumer_assertions": null,
+    "production_overlay": false,
+    "inherited626_cases": 616,
+    "inherited626_assertions": 1627,
+    "inherited_cases_counted_as_new": false,
+    "public_build_steps": 8,
+    "public_text_sources": 856,
+    "public_complete_jar_matches_owner": true,
+    "new_public_portable_replays": 0,
+    "phone_passes_inferred_from_host": 0
+  },
+  "native_from_source626": {
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "native_from_actual627": {
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "runtime_preservation_alternatives": 7,
+  "moto_body_policy": {
+    "initial_known40LF_draft_requires_real_original_literal_restoration": true,
+    "restore_maximum": 1,
+    "arbitrary_suffix_acceptance": false,
+    "owner_trailing_linebreaks_not_rejected_by627_policy": true,
+    "save_list_unique_reopen_two_fresh_reads_required": true,
+    "phone_success_claimed": false
+  },
+  "historical626_business_cases": 3,
+  "historical626_business_passes": 0,
+  "historical_fixed_prompt_numerical": {
+    "facts": "NUMERICAL624-626-FACTS.json",
+    "cpu_version": 624,
+    "htp_version": 626,
+    "collection_and_comparison_completed": true,
+    "fixed_prompt_engineering_gate_passed": false,
+    "numerical_equivalence": false,
+    "new627_model_execution": false,
+    "all_five_strict_requested_output_objects_passed": false,
+    "performance_benchmark": false
+  },
+  "previous_public_checkpoint": "STATUS627-BASE.json",
+  "source_publication_base_commit": "0c9df9b684a5c4909dc9c19d0f68c427a6663421",
+  "prior_guides_inventory_and_failures_preserved": true,
+  "source_projection": "SOURCE-PROJECTION629.json",
+  "public_qualification": "PUBLIC-QUALIFICATION629.json",
+  "no_global_device_reservation_claimed": true,
+  "private_raw_device_identity_distributed": false,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "actual_installation_predecessor_version": 627,
+  "controller_facts": "CONTROLLER629-FACTS.json",
+  "runtime_at_installation": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "original_bytes": 140,
+    "original_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "before_after_equal": true
+  },
+  "actual629_installation_receipt": {
+    "bytes": 53970797,
+    "sha256": "b465630a80040e3f66a3b3bc7584ea0d62524cfddc666be30446c87714a2c947"
+  },
+  "latest_phone_business_result_not_inferred_from_installation": true,
+  "current_version_completed_business_cases_in_this_publication": 2,
+  "phone_case_facts": "PHONE-MOTO629-QWEN-FACTS.json",
+  "current_version_terminal_business_cases_in_this_publication": 2,
+  "phone_case_fact_files": [
+    "PHONE-MOTO629-QWEN-FACTS.json",
+    "PHONE-JD629-QWEN-FACTS.json",
+    "PHONE-NOTALLY629-RECOVERY-FACTS.json"
+  ],
+  "notally629": {
+    "scope_created_at_jd_outage_checkpoint": false,
+    "start_dispatched_at_jd_outage_checkpoint": false,
+    "subsequent_work": "ORIGINAL_START_FAILED_BEFORE_BUSINESS_LAUNCH; NORMAL_APP_RECOVERY_VERIFIED; NEW_OWNED_OUTER_RELEASE_VERIFIED",
+    "business_cases_in_this_publication": 0,
+    "result_inferred_from_start": false,
+    "facts": "PHONE-NOTALLY629-RECOVERY-FACTS.json",
+    "start_observed": true,
+    "business_started": false,
+    "goal_verified": false,
+    "cleanup_known": true,
+    "recovered_current_absence": true,
+    "original_error_retained": true,
+    "new_outer_release_verified": true
+  },
+  "host_connection": {
+    "facts": "HOST-CONNECTION629-FACTS.json",
+    "status": "RECOVERED_AFTER_SSH_BANNER_INTERRUPTION",
+    "phone_work_paused_due_to_this_outage": false,
+    "original_jobs_replayed": false,
+    "local_adb_recovered_by_coordinator": true
+  },
+  "jd_release_body_read_back": true,
+  "latest_fact_update_base_commit": "a3dd4fcaef84d583e7287d660e052977d98bfbaf",
+  "current_version_started_general_tasks_in_this_publication": 3,
+  "current_version_recovered_prelaunch_failures_in_this_publication": 1,
+  "host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
+  "final_all_redundancy_removed": false,
+  "successor_preparation": {
+    "version": 630,
+    "build": "PASSED",
+    "qualification": "ACTUAL_FULL_JAR_322_CASES_1834_COUNTED_ASSERTIONS",
+    "signing": "PASSED",
+    "controller_functional": "HOST_31_SOURCES_23_DEPENDENCIES_PASSED",
+    "installation": "PENDING",
+    "actual_controller_publication": "PENDING",
+    "facts": "../candidates/production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json",
+    "current629_source_unchanged": true,
+    "phone_improvement_not_inferred": true
+  },
+  "public_source_snapshot_version": 629,
+  "public_source630_projection": "PENDING_INDEPENDENT_PUBLIC_REBUILD",
+  "latest_installation_facts": "INSTALLATION630-FACTS.json",
+  "latest_controller_publication_facts": "CONTROLLER630-FACTS.json",
+  "latest630_business_acceptance": "PENDING_ACTUAL_TASKS",
+  "latest630_phone_passes_inferred_from_installation": 0,
+  "latest_verified_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm2.5-8b-a1b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "latest_runtime_sha256": "529aeed7a2799fa86663bec7a07cf3a80cfef36e2af0f30d6334999c32d452ff"
+}

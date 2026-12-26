@@ -1,0 +1,10 @@
+{
+  "historical586_validation": "history/published588/HOST-VALIDATION.json",
+  "passed": true,
+  "phone_operations": 0,
+  "publication_runs_new_host_tests": false,
+  "qualification_file": "HOST-QUALIFICATION589.json",
+  "schema": "hepta.public589.host-validation-index.v1",
+  "validation_file": "VALIDATION.md",
+  "version_code": 589
+}

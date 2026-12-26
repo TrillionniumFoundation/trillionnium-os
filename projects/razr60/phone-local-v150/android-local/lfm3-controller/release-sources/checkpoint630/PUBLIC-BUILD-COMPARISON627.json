@@ -1,0 +1,57 @@
+{
+  "added": [],
+  "all_application_classes_equal": true,
+  "application_dex_equal": true,
+  "dependency_dex_equal": true,
+  "excluded_private_qualification_assets": [
+    "assets/litert021-qualification/case-01-initial.json",
+    "assets/litert021-qualification/case-02-after-clear.json",
+    "assets/litert021-qualification/case-03-rejected-completion.json"
+  ],
+  "identical_member_count": 99,
+  "manifest_and_resources_equal": true,
+  "modified": {
+    "assets/hepta-build-identity.json": {
+      "owner": {
+        "bytes": 236131,
+        "sha256": "146c17cd3aab3f78db11a16a042baf90804e1b541d6af167fe07a55a962af62a"
+      },
+      "public": {
+        "bytes": 129978,
+        "sha256": "df6ec70271c6d896e92a19a143c47ceb331b33cd38ead3b376b5c68298d211d3"
+      }
+    },
+    "assets/local-tool-benchmark/corpus.json": {
+      "owner": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "native_members_identical": 74,
+  "owner_apk_reproduced": false,
+  "owner_member_count": 104,
+  "owner_unsigned_apk": {
+    "bytes": 80522112,
+    "sha256": "37c7a7cc25d17e2597cbcc893410cb3e92591594f843979f9b4d25159d4e04eb"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "private_asset_contents_distributed": false,
+  "production_jar": {
+    "bytes": 7554367,
+    "sha256": "eaddae0398e425fed19b1c0f2c2af1e32c7e0e8c7f6d11af17a22e7f43ff53e9"
+  },
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "public_member_count": 101,
+  "public_unsigned_apk": {
+    "bytes": 80260314,
+    "sha256": "d1bca40223912e99fb2bf5813cdb081e79702aa8894fe5e596fab7dcc1a74d15"
+  },
+  "schema": "hepta.public627.complete-payload-comparison.v1"
+}

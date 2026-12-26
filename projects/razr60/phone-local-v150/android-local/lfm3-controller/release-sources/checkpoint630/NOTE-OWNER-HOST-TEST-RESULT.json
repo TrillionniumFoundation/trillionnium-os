@@ -1,0 +1,34 @@
+{
+  "android_operations": 0,
+  "assertions": 1283,
+  "business_acceptance": false,
+  "cases": 48,
+  "compiled_app": {
+    "bytes": 6636519,
+    "sha256": "7448932d8abd256411da09927b9f450b38ecfd4c1a2bb3c9feb303fc7a0c9780"
+  },
+  "groups": [
+    {
+      "assertions": 1118,
+      "cases": 44,
+      "negative_cases": 29,
+      "positive_cases": 15
+    },
+    {
+      "assertions": 165,
+      "cases": 4,
+      "negative_cases": 2,
+      "positive_cases": 2
+    }
+  ],
+  "model_executions": 0,
+  "negative_cases": 31,
+  "passed": true,
+  "phone_operations": 0,
+  "positive_cases": 17,
+  "private_fixtures_distributed": false,
+  "production_overlay": false,
+  "production_stubs": false,
+  "schema": "hepta.notally525.public-owner-grammar-qualification.v1",
+  "scope": "Original full-JAR named-owner grammar and a four-case supplement for the new benci restriction; exact UTF-16 spans and rejection scope. Parsing does not grant tool authority."
+}

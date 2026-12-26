@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.public626.checkpoint.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "source_parent_version": 624,
+  "recorded_build_time_installed_predecessor_version": 623,
+  "source_parent_installation_at_build": "NOT_ESTABLISHED_BY_THE_BUILD_RECEIPT",
+  "last_verified_phone_version": 626,
+  "last_verified_phone_version_name": "0.626.0-local-bg-litert",
+  "planned_normal_upgrade_predecessor_version": 624,
+  "source_public_rebuild": "PASSED",
+  "owner_apk_signing": "PASSED",
+  "signing_facts": "SIGNING626-FACTS.json",
+  "installation": "PASSED_NORMAL624_TO626_R3",
+  "installation_facts": "INSTALLATION626-FACTS.json",
+  "controller_and_supervisor": "PUBLISHED_BOUND_TO_ACTUAL626_INSTALLATION",
+  "controller_facts": "CONTROLLER626-FACTS.json",
+  "actual626_identity": {
+    "version_code": 626,
+    "version_name": "0.626.0-local-bg-litert",
+    "apk_sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "actual626_installation_join": {
+    "bytes": 145862,
+    "sha256": "ce32c6feb986c28c383e719b172c38a2bac1da7ba1c5dcbc76f58915b39e3256"
+  },
+  "actual626_publication": {
+    "bytes": 2971,
+    "sha256": "cb01cfad2ee93ffa3f42fb0425dd30105815e62cf02def1044ba5bac4ecdf844"
+  },
+  "current_version_business_cases_in_this_publication": 3,
+  "current_version_business_passes_in_this_publication": 0,
+  "phone_business_acceptance": "THREE_COMPLETED_TASKS_ZERO_BUSINESS_PASSES",
+  "historical_failures_relabelled": false,
+  "final_saved_model_configuration": "QWEN_NPU_8192_4_PRESERVED_AT_INSTALL_EVENT; NOT_ASSERTED_CONTINUOUSLY_CURRENT",
+  "runtime_preservation_alternatives": 7,
+  "optional_sico_pair_preservation_policy": "BOTH_FILES_PRESENT_AND_PRESERVED_IN_ORIGINAL626_INSTALLATION; NO_BUSINESS_PASS_INFERRED",
+  "evidence_scope": {
+    "actual_complete_jar_cases": 616,
+    "actual_counted_assertions": 1627,
+    "protocol_cases_without_assertion_counter": 8,
+    "includes_paired_host_reader_checks": true,
+    "inherited624_cases": 964,
+    "inherited624_counted_assertions": 2970,
+    "inherited_cases_counted_as_new": false,
+    "production_source_files": 1995,
+    "production_java_sources": 567,
+    "production_classes": 2537,
+    "production_overlay": false,
+    "phone_passes_inferred_from_host": 0,
+    "public_build_steps": 8,
+    "public_complete_jar_matches_owner": true,
+    "public_text_sources": 856,
+    "public_build_steps_passed": 8,
+    "public_build_result": {
+      "bytes": 4026,
+      "sha256": "2c8a08db780a439ea10a83ccf0716036643a687cd866575a78ff65201c084ea5"
+    },
+    "new_public_portable_replays": 0
+  },
+  "native_from_source624": {
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "native_from_recorded623": {
+    "retained": 73,
+    "replaced": 1,
+    "added": 0,
+    "removed": 0
+  },
+  "ordinary_main_vd_native_ctrip_role": "ACTUAL_ENTRY_DATE_FORM_AND_QUERY_OBSERVED; FLIGHT_GOAL_AUTHENTICATION_REQUIRED",
+  "historical623_case_facts": [
+    "PHONE-CALCULATOR623-LFM3-FACTS.json",
+    "PHONE-FLIGHT623-LFM3-FACTS.json",
+    "PHONE-FLIGHT623-SICO-PRESELECTION-FACTS.json",
+    "PHONE-CALCULATOR623-SICO-FACTS.json"
+  ],
+  "missing_acceptance": [
+    "authenticated Ctrip query with independently verified flight cards and fares; actual ordinary Main query entry is already observed",
+    "626 Moto exact saved title/body and list/reopen; separate Notally workflow",
+    "626 Xiaomi real product results and details; original App data-error cause remains unestablished",
+    "626 local-model Calculator, Sico visual business and other App workflows",
+    "626 HOME and local-model single-field matrices",
+    "arbitrary-App business coverage",
+    "physical USB disconnection and lock-screen/reboot continuation",
+    "unrestricted human main-screen concurrency",
+    "CPU/HTP numerical comparison and sustained power/temperature",
+    "real orders"
+  ],
+  "no_global_device_reservation_claimed": true,
+  "private_raw_device_identity_distributed": false,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "previous_public_checkpoint": "STATUS624-BASE.json",
+  "source_publication_base_commit": "8fcc970f28f7e5b49c4a635e928cad025dd62f5d",
+  "prior623_source_checkpoint_preserved": true,
+  "prior624_guides_and_inventory_preserved": true,
+  "public_qualification": "PUBLIC-QUALIFICATION626.json",
+  "actual626_runtime_preservation": {
+    "event": "normal624_to626_install_r3",
+    "before": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "after": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "value": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "bytes_identical": true,
+    "continuous_current_state_claimed": false
+  },
+  "facts_update_parent_commit": "d4e231a88a80d46c0973da66a61a18c5e9336612",
+  "current_version_business_case_facts": [
+    {
+      "file": "PHONE-FLIGHT626-QWEN-FACTS.json",
+      "outcome": "BLOCKED_AUTHENTICATION_REQUIRED",
+      "business_pass": false
+    },
+    {
+      "file": "PHONE-MOTO626-QWEN-FACTS.json",
+      "outcome": "FAILED_EXACT_EDITOR_READBACK",
+      "business_pass": false
+    },
+    {
+      "file": "PHONE-PRODUCT626-QWEN-FACTS.json",
+      "outcome": "FAILED_APP_REPORTED_DATA_ERROR",
+      "business_pass": false
+    }
+  ],
+  "business_cases_configuration": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "runtime_config_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "each_original_request_bound": true
+  },
+  "business_cases_cleanup": {
+    "model_and_inner_cleanup_verified": 3,
+    "owned_outer_releases_verified": 3,
+    "physical_main_or_cover_inputs": 0,
+    "cleanup_does_not_change_business_verdict": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "inherited_tests_counted_as_new": false,
+  "model_executions": 0,
+  "native_executions": 0,
+  "new_portable_replays": 0,
+  "original_device_logs_distributed": false,
+  "original_phone_pair_distributed": false,
+  "original_production_counts": {
+    "cases": 616,
+    "checks": 1627,
+    "classes": 2537,
+    "java_sources": 567,
+    "native": 74
+  },
+  "original_production_domains": {
+    "apk_comparison": {
+      "bytes": 1707,
+      "sha256": "54a9aef0937b1bb14e332f54203c960a05ddea5f088bd093ed7ac4154a6f3a57"
+    },
+    "ax_node_fulljar": {
+      "bytes": 6470,
+      "sha256": "c5a8b25e8c4de4f15095af87502173c7a162647948ec99f3500c81e3de0779e7"
+    },
+    "boot_reader_fulljar": {
+      "bytes": 6586,
+      "sha256": "6b4ba575e4e3b9ecbc173d3bec252b573183359ffcc374ac63a3585b9bbd3d8b"
+    },
+    "class_delta": {
+      "bytes": 31717,
+      "sha256": "12b5c46653b0e31cdd47644dbf8e93c857c422f4a4a5afbb1e8533f892dc777b"
+    },
+    "current_apk_comparison": {
+      "bytes": 2055,
+      "sha256": "a103de790916f6299fb4af034f2f3788396bcaab73c6eecf4da42ddb1eb4253b"
+    },
+    "current_class_delta": {
+      "bytes": 52692,
+      "sha256": "751b6a704ade46df3ecc20d5b4a46916ee775e2e82a5fa1a1e3f30b99a9e0f6b"
+    },
+    "flight_fulljar": {
+      "bytes": 2866,
+      "sha256": "a99d39fe616905e1999a7893998f7074d18ad4665c9a98c5570288d15229a5f2"
+    },
+    "main_protocol_fulljar": {
+      "bytes": 3771,
+      "sha256": "cfc37544f4749ccfe8a6baad358a5f2f7ee9b759256c7ade087acfb6c34c150c"
+    },
+    "main_role_fulljar": {
+      "bytes": 15625,
+      "sha256": "6228e24920c4af39cb93bec4cb9b84e4951dcc69d8e6590bf6ea02a1cde64e76"
+    },
+    "moto_dispatch_fulljar": {
+      "bytes": 4389,
+      "sha256": "4e6eb84ecd945575477a508bdc8837183f6092297b1719f14061d8d75a70d923"
+    },
+    "native_closure": {
+      "bytes": 38857,
+      "sha256": "108db1840f1f1edf492836c066e9d46cf2051504633188eaea6e7f05a7db5aa1"
+    },
+    "source_assembly": {
+      "bytes": 14609,
+      "sha256": "0a96f6443d2fc093178f4f83dc18a047338df4eb44cdf9d9d2e469eea49738a2"
+    }
+  },
+  "original_production_qualification": {
+    "bytes": 10404,
+    "sha256": "1aecb26433177aeb50876b0be7c1612d1b7a642760ef55ddceb472eaf4a2789e"
+  },
+  "original_user_owner_distributed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_fixture_inputs_distributed": false,
+  "production_overlay": false,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "public_complete_jar": {
+    "bytes": 7553995,
+    "sha256": "e73b9bbe48dee2095f564239dd96cbeeee9411610e0ef126e7f21fdf1e980615"
+  },
+  "qualified_jar": {
+    "bytes": 7553995,
+    "sha256": "e73b9bbe48dee2095f564239dd96cbeeee9411610e0ef126e7f21fdf1e980615"
+  },
+  "recorded_build_time_installed_predecessor_version": 623,
+  "schema": "hepta.public626.qualified-production-byte-equivalence.v1",
+  "scope": "The public complete JAR is byte-for-byte the production626 JAR qualified by the original HOST-only results. This publication does not rerun or redistribute private fixtures and makes no Phone or model-business claim.",
+  "source_parent_version": 624,
+  "version_code": 626,
+  "whole_jar_byte_identical": true
+}

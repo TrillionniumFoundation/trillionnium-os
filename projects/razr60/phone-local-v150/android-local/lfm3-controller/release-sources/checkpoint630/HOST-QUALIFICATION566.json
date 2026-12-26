@@ -1,0 +1,236 @@
+{
+  "current_result_originals": {
+    "contacts_actual": {
+      "bytes": 68387,
+      "sha256": "d09e3e23450caa05a4da96e0ff5d6c5af4d1edc31bc5a9d5fa78eeaed1bddf8a"
+    },
+    "functional_composition": {
+      "bytes": 32463,
+      "sha256": "3c38cb931efc9da9dd8ef221cd3a9dbfd63de753ac01190a146f525368907079"
+    },
+    "functional_loaders": {
+      "bytes": 10730,
+      "sha256": "06186e1d2a074913b2c6abe04d4a5b365f067f3e63731c3b1d85c9e0e9d828aa"
+    },
+    "functional_result": {
+      "bytes": 9442,
+      "sha256": "f01333f7e2f6854d19f965b274a3d9a6001248b766218925454f9be102d403f0"
+    },
+    "product_actual": {
+      "bytes": 28549,
+      "sha256": "96855b36fca290ebd7355b9c2d1b9c465c966241792d61d15865db2db3d51772"
+    },
+    "resource_boundary": {
+      "bytes": 7276,
+      "sha256": "f3123e83be5cf1a777ec1ea08119cc2581de4e6f31f0fc0400ce46b9b5091b38"
+    },
+    "xiaomi_actual": {
+      "bytes": 8305,
+      "sha256": "9724a81a79559de974c324269fe6660616c8d3398f7ad6a9950358429ae36708"
+    }
+  },
+  "current_status_reference": "STATUS.json",
+  "formal_release_qualification": {
+    "original": {
+      "bytes": 195285,
+      "sha256": "e5da8ae00f03a701709d5d8bad31a853499c17e23b47f851be02d6ed784f3597"
+    },
+    "status": "passed"
+  },
+  "inherited_tests_counted_as_new": false,
+  "phone_operations_by_exporter": 0,
+  "producer_byte_bridges": {
+    "math": {
+      "actual_jar": {
+        "bytes": 7171626,
+        "sha256": "9cc30e56e025e841e49f1e731e959762785c6474d8b51e577af0add668f0355f"
+      },
+      "actual_result": null,
+      "added": [],
+      "all_byte_identical": true,
+      "changed": [],
+      "member_count": 21,
+      "qualified_jar": {
+        "bytes": 7080849,
+        "sha256": "374f16294d4c9fc9b4f099c6ec844ed1d71fcfc1ed4878319ad58b77a56b62f1"
+      },
+      "removed": [],
+      "tests_rerun_by_qualification": false
+    },
+    "mini": {
+      "actual_jar": {
+        "bytes": 7171626,
+        "sha256": "9cc30e56e025e841e49f1e731e959762785c6474d8b51e577af0add668f0355f"
+      },
+      "actual_result": null,
+      "added": [],
+      "all_byte_identical": true,
+      "changed": [],
+      "member_count": 51,
+      "qualified_jar": {
+        "bytes": 7080849,
+        "sha256": "374f16294d4c9fc9b4f099c6ec844ed1d71fcfc1ed4878319ad58b77a56b62f1"
+      },
+      "removed": [],
+      "tests_rerun_by_qualification": false
+    },
+    "xiaomi": {
+      "actual_jar": {
+        "bytes": 7171626,
+        "sha256": "9cc30e56e025e841e49f1e731e959762785c6474d8b51e577af0add668f0355f"
+      },
+      "actual_result": {
+        "bytes": 8305,
+        "sha256": "9724a81a79559de974c324269fe6660616c8d3398f7ad6a9950358429ae36708"
+      },
+      "added": [],
+      "all_byte_identical": false,
+      "changed": [
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Binding.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Choice.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Failure.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$FlatStrings.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Frame.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$IO.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Phase.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Plan.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Returned.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Role.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$Step.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow$UnclaimedHomePreparationChanged.class",
+        "org/trillionnium/hepta/local/ProductSearchWorkflow.class"
+      ],
+      "member_count": 26,
+      "qualified_jar": {
+        "bytes": 7080849,
+        "sha256": "374f16294d4c9fc9b4f099c6ec844ed1d71fcfc1ed4878319ad58b77a56b62f1"
+      },
+      "removed": [],
+      "tests_rerun_by_qualification": false
+    }
+  },
+  "qualification_reexecuted_by_exporter": false,
+  "schema": "hepta.public566.host-qualification-snapshot.v1",
+  "summary": {
+    "Contacts_host_reader_is_separate_pending_layer": true,
+    "actual_complete_jar": {
+      "bytes": 7171626,
+      "sha256": "9cc30e56e025e841e49f1e731e959762785c6474d8b51e577af0add668f0355f"
+    },
+    "actual_preinstall_version_expected": 558,
+    "added_classes": 30,
+    "added_native_count": 0,
+    "business_success_claimed": false,
+    "changed_classes": 134,
+    "contacts_host_reader_pending": true,
+    "current_artifact_bytes_verified": true,
+    "current_event_join_reproduced_exactly": true,
+    "current_groups": {
+      "contacts": [
+        129,
+        757
+      ],
+      "noncontacts_boundary_per_jar": [
+        3,
+        8
+      ],
+      "product_budget": [
+        36,
+        5871
+      ],
+      "product_reader": [
+        104,
+        225
+      ],
+      "product_sampling": [
+        16,
+        4701
+      ],
+      "xiaomi": [
+        44,
+        55
+      ]
+    },
+    "current_idle_inferred": false,
+    "current_install_event_records_verified": true,
+    "functional_actual_loader_count": 17,
+    "functional_changed_count": 3,
+    "functional_loader_qualification_version": 566,
+    "functional_loaders_reexecuted": true,
+    "functional_source_count": 27,
+    "functional_unchanged_count": 24,
+    "historical_gap_preserved": true,
+    "historical_native_lineage": {
+      "added": 11,
+      "domain": "original535 build lineage only",
+      "replaced": 2,
+      "retained": 58
+    },
+    "historical_recursive_chain_replayed": false,
+    "inherited_qualified564_groups": {
+      "deviceshield": [
+        50,
+        27
+      ],
+      "deviceshield_expected_rejections": 49,
+      "flight_pixels": [
+        23,
+        210
+      ],
+      "flight_protocol_checks": 162,
+      "flight_reader": [
+        46,
+        48
+      ]
+    },
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "installed": false,
+    "java_classes": 2432,
+    "java_sources": 542,
+    "model_executions": 0,
+    "native_count": 71,
+    "noncontacts_boundary_is_live_resource_or_Binder_proof": false,
+    "packaged_jar_matches_tested_or_inherited_production_bytes": true,
+    "parent558_qualification_record_verified": true,
+    "parent558_qualification_reexecuted": false,
+    "passed": true,
+    "peer_reference_added_classes": 1,
+    "peer_reference_changed_classes": 68,
+    "peer_reference_unchanged_classes": 2363,
+    "peer_reference_version": 561,
+    "peer_reference_was_installed": false,
+    "peer_source_commit": "ac209b9c67072b580b035ba3a5f352e52d732516",
+    "phone_operations": 0,
+    "predecessor_historical_apk_bytes_reopened": false,
+    "product_capture_budget": {
+      "input_retries_added": 0,
+      "source558_total": 12,
+      "total": 45,
+      "transition_each": 12,
+      "transition_ms": 10000,
+      "workflow_ms": 120000
+    },
+    "qualified_reference_added_classes": 29,
+    "qualified_reference_changed_classes": 76,
+    "qualified_reference_unchanged_classes": 2327,
+    "qualified_reference_version": 564,
+    "qualified_reference_was_installed": false,
+    "removed_classes": 0,
+    "replaced_native_count": 0,
+    "retained_native_count": 71,
+    "schema": "hepta.final566.actual-full-host-summary.v1",
+    "signed": false,
+    "source_additions": 10,
+    "source_changes": 14,
+    "source_count": 1875,
+    "source_parent_is_not_runtime_parent": false,
+    "source_parent_version_code": 558,
+    "source_parent_was_installed": true,
+    "source_removals": 0,
+    "unchanged_classes_inherited": 2268,
+    "version_code": 566,
+    "version_name": "0.566.0-local-bg-litert"
+  },
+  "version_code": 566
+}

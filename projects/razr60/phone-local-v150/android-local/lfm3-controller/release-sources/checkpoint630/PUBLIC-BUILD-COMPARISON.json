@@ -1,0 +1,46 @@
+{
+  "application_classes": 2534,
+  "application_dex_identical": true,
+  "complete_jar_byte_identical": true,
+  "dependency_dex_identical": true,
+  "every_production_class_identical": true,
+  "expected_public_differences": [
+    "public synthetic benchmark corpus",
+    "public build identity",
+    "private qualification assets excluded"
+  ],
+  "external_runtime_inputs": 96,
+  "installed": false,
+  "java_source_files": 565,
+  "manifest_and_resources_identical": true,
+  "model_executions": 0,
+  "native_members_identical": 74,
+  "owner_apk_reproduced": false,
+  "owner_complete_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
+  },
+  "owner_unsigned_apk": {
+    "bytes": 80513920,
+    "sha256": "ccc62d58e4346c418ad701f7e23979186974dae891f46e839b0ab9b204f034e5"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "public_apk": {
+    "bytes": 80252023,
+    "sha256": "c7cded98d01c65d748b56f6671297d66fd6f31fcb27bcb7ca2af32497ae8ef5f"
+  },
+  "public_complete_jar": {
+    "bytes": 7538596,
+    "sha256": "b1c319a2f5cc59c4947c3f3f24606a5ce64abaaeff8d1d81e2f23bb6aa2dee5d"
+  },
+  "public_result": {
+    "bytes": 4026,
+    "sha256": "940e9aa078fc4f651aaad747553569418e41964f6ac8e568fbc103d893f85bf6"
+  },
+  "public_source_files": 854,
+  "schema": "hepta.public624.complete-rebuild-comparison.v1",
+  "signed": false,
+  "version_code": 624,
+  "version_name": "0.624.0"
+}

@@ -1,0 +1,49 @@
+{
+  "files": {
+    "libhepta_minicpm5_moe15b_runner.so": {
+      "bytes": 1543824,
+      "sha256": "dc115da6112a1bed57e092ddd741d819cde95deb29686e4e22a970eea289f1b9"
+    },
+    "libm511-base.so": {
+      "bytes": 1161064,
+      "sha256": "71a94e00336a3a70fc210c7cc4636b16952e3251a5e3b5d12d25cb25c3a111a8"
+    },
+    "libm511-cpu.so": {
+      "bytes": 1450832,
+      "sha256": "ee591c96e151a00a3424598c40fb5df4003daa13f2f9fa8fd974c0c690920db0"
+    },
+    "libm511-hexagon.so": {
+      "bytes": 1505672,
+      "sha256": "9faf0e2f55a9aceb52cfe330de4e5811f54aad233fb2ffc24b16afe86b7f3a0c"
+    },
+    "libm511-htp-v79.so": {
+      "bytes": 1504328,
+      "sha256": "e605f3a8284940357256c216aafe4c4dff974ac7dec296b25deed2ec271d5316"
+    },
+    "libm511.so": {
+      "bytes": 58344,
+      "sha256": "e83721e8808baa6a332ad64c1bf0089591b49c7c652b8be14e3bd01d9f5f936e"
+    },
+    "libm511a-common.so": {
+      "bytes": 3967264,
+      "sha256": "bb973d9fc7478c2b4bab754a02c60a986b4ed67477ed898c5ab1db59b0e03f37"
+    },
+    "libm511a.so": {
+      "bytes": 5135512,
+      "sha256": "cb904fd44d75882c80bd9ca251f6b3bb2d129221fa614e45b48057863aa49472"
+    },
+    "libm511o.so": {
+      "bytes": 1168928,
+      "sha256": "d556525f6d2a160a62adbe313a7fedf8ae742299d1b988faf6f5bf318bd036d5"
+    },
+    "libm511t.so": {
+      "bytes": 972760,
+      "sha256": "7ff890ef32239404933a6a888a097f1583d340393b649b93257368ef740d367c"
+    },
+    "libm55.so": {
+      "bytes": 1233712,
+      "sha256": "9593d3bb70ebbd3560b7d0950e5f15118529a55e13a3e60e46d12ec1a36a3466"
+    }
+  },
+  "schema": "hepta.mini5.public-native-output-pins.v1"
+}

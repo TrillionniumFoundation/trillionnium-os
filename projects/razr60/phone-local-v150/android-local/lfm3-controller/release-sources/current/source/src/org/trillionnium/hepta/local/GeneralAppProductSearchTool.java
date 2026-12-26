@@ -219,6 +219,7 @@ final class GeneralAppProductSearchTool {
 
     private static final class RuntimeIO implements ProductSearchWorkflow.IO {
         final Grant grant;private boolean diagnosticStarted;
+        private final Set<String> resultsStageAttempts=new HashSet<>();
         RuntimeIO(Grant grant){this.grant=grant;}
         public long now(){return SystemClock.elapsedRealtime();}
         public void pause(long millis)throws Exception{grant.requireCurrent();Thread.sleep(millis);grant.requireCurrent();}
@@ -268,6 +269,59 @@ final class GeneralAppProductSearchTool {
             recordAccepted(grant.run.actionHistory,grant.run.product,step.ordinal,frame.view.evidence,
                     action,grant.proposal.modelRunId,receipt);
             return new ProductSearchWorkflow.Returned(step,receipt);
+        }
+        public JSONObject publishResultsStage(ProductSearchWorkflow.Binding original,
+                ProductSearchWorkflow.Step submitted,JSONObject stage)throws Exception{
+            need(original==grant.binding&&original.authority==grant&&submitted!=null
+                    &&submitted.binding()==original&&Thread.currentThread()==grant.thread
+                    &&"normal_search".equals(submitted.role)&&"click".equals(submitted.action),
+                    "RESULTS_STAGE_ORIGINAL_CALLBACK");
+            String[] fields={"schema","event","observed_elapsed_ms",
+                    "submitted_elapsed_ms","ordinary_deadline_elapsed_ms","pending_deadline_elapsed_ms",
+                    "workflow_deadline_elapsed_ms","task_deadline_elapsed_ms","accepted_child_inputs",
+                    "capture_calls","last_observed_phase","normal_search_accepted","failure_kind",
+                    "diagnostic_only","network_observed","grants_action_authority","grants_cleanup_authority"};
+            need(stage!=null&&"hepta.product-results-stage.v1".equals(stage.getString("schema")),
+                    "RESULTS_STAGE_FIXED_FIELDS");
+            GeneralAppContract.keys(stage,fields);
+            String event=stage.getString("event");
+            need(("RESULTS_WAIT_ENTERED".equals(event)||"FAILURE_BEFORE_CLEANUP".equals(event))
+                    &&resultsStageAttempts.add(event),"RESULTS_STAGE_ONCE");
+            if("RESULTS_WAIT_ENTERED".equals(event))requireCurrent(original);
+            // A failure record remains writable after action authority has retired,
+            // exactly like the existing terminal. It grants no further read/input.
+            long submittedAt=stage.getLong("submitted_elapsed_ms");
+            need(submittedAt>=submitted.source.completed
+                    &&submittedAt<=Long.MAX_VALUE-ProductSearchWorkflow.RESULTS_WAIT_MS
+                    &&stage.getLong("observed_elapsed_ms")>=submittedAt
+                    &&stage.getLong("workflow_deadline_elapsed_ms")==grant.workflow.deadline
+                    &&stage.getLong("task_deadline_elapsed_ms")==original.workDeadline
+                    &&stage.getLong("ordinary_deadline_elapsed_ms")==Math.min(grant.workflow.deadline,submittedAt+ProductSearchWorkflow.TRANSITION_MS)
+                    &&stage.getLong("pending_deadline_elapsed_ms")==Math.min(grant.workflow.deadline,submittedAt+ProductSearchWorkflow.RESULTS_WAIT_MS)
+                    &&Boolean.TRUE.equals(stage.get("normal_search_accepted"))
+                    &&Boolean.TRUE.equals(stage.get("diagnostic_only"))
+                    &&Boolean.FALSE.equals(stage.get("network_observed"))
+                    &&Boolean.FALSE.equals(stage.get("grants_action_authority"))
+                    &&Boolean.FALSE.equals(stage.get("grants_cleanup_authority")),
+                    "RESULTS_STAGE_ORIGINAL_FACTS");
+            String failure=stage.getString("failure_kind"),phase=stage.getString("last_observed_phase");
+            need(("RESULTS_WAIT_ENTERED".equals(event)?"NONE".equals(failure):
+                    "APP_REPORTED_DATA_ERROR".equals(failure)||"OTHER_WORKFLOW_FAILURE".equals(failure))
+                    &&Arrays.asList("UNKNOWN","HOME","EDITOR","RESULTS","UNAVAILABLE","HOME_PENDING",
+                        "RESULTS_ENTRY","RESULTS_PENDING","APP_DATA_ERROR").contains(phase),
+                    "RESULTS_STAGE_ENUMS");
+            int accepted=stage.getInt("accepted_child_inputs"),captures=stage.getInt("capture_calls");
+            need(accepted>=2&&accepted<=original.maximumInputs&&captures>=1&&captures<=ProductSearchWorkflow.MAX_CAPTURES,
+                    "RESULTS_STAGE_COUNTS");
+            byte[] bytes=stage.toString().getBytes(StandardCharsets.UTF_8);
+            need(bytes.length<=4096,"RESULTS_STAGE_SIZE");
+            String basename="RESULTS_WAIT_ENTERED".equals(event)?
+                    "product-search-stage-entered.json":"product-search-stage-failed.json";
+            MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,basename),bytes);
+            return new JSONObject().put("event",event).put("status","PUBLISHED")
+                    .put("file",basename).put("bytes",bytes.length).put("sha256",GeneralAppContract.sha(bytes))
+                    .put("diagnostic_only",true).put("network_observed",false).put("grants_action_authority",false)
+                    .put("facts",new JSONObject(stage.toString()));
         }
         public void publishTerminal(JSONObject value)throws Exception{
             // Stop/failure must remain recordable after action authority retires.

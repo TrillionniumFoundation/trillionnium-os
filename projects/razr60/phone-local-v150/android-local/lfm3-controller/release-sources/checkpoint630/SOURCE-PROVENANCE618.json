@@ -1,0 +1,39 @@
+{
+  "all_production_java_exact": true,
+  "complete_private_source_files": 1942,
+  "credentials_included": false,
+  "native_members": 74,
+  "native_parent616_replaced": 1,
+  "native_parent616_retained": 73,
+  "native_public615_replaced": 2,
+  "native_public615_retained": 72,
+  "native_source_parent_version": 616,
+  "native_worker_rebuilt_here": false,
+  "owner_complete_jar": {
+    "bytes": 7444885,
+    "sha256": "adb2e57cc8da4266b465b5e27cda8a6d6680afa0c840248c5b9b80b1fd5bd9d6"
+  },
+  "portable_result": "tests/native-directory-identity/RESULT.json",
+  "preparation_stage_metadata_preserved": true,
+  "private_corpus_included": false,
+  "private_qualification_assets_included": false,
+  "production_class_members": 2502,
+  "production_java_files": 558,
+  "production_parent_version": 616,
+  "public_base_validation": "Exact retained public615 manifest; no Git or network operation by this preparation.",
+  "public_build_result": "PUBLIC-BUILD-RESULT618.json",
+  "public_delta": {
+    "added": 0,
+    "modified": 12,
+    "removed": 0
+  },
+  "public_projection_parent_version": 615,
+  "public_text_source_files": 804,
+  "reported_commit_is_preparation_snapshot_not_latest_git_claim": true,
+  "reported_parent_public_commit": "54a5a02c965c03fde4acb9fbad827dda964999c5",
+  "schema": "hepta.public618.source-provenance.v1",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_projection": "SOURCE-PROJECTION618.json",
+  "uninstalled614_start_contract_included": false,
+  "version_code": 618
+}

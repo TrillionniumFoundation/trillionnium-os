@@ -1,0 +1,6 @@
+{
+  "candidate_root": "/absolute/path/retained-grammar-candidate",
+  "original_native_root": "/absolute/path/original-native-r3",
+  "original_application_root": "/absolute/path/original-application538",
+  "replacement_ndk_root": "/absolute/path/android-ndk-r28c"
+}

@@ -1,0 +1,79 @@
+{
+  "added": [],
+  "all_java_whole_bytes_equal": true,
+  "changed_from_public629": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "70d40c7d7e47ac2f693736ec78df1c587e8e2fa8fe75c619e90ecc2a16988b9a"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "136520c2851a81ac5c8f48ee311c8d3d5217e0557743cae17bc82c65a2f03b3a"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 164396,
+        "sha256": "8976c3e96027b383718aab8648ed351953c9c188ae136cd42f3e7653808641b1"
+      },
+      "before": {
+        "bytes": 163765,
+        "sha256": "e7b9674f11fe46e4c874820000bb0fc393cb2f80601e1c3efdfabcb6cfa64080"
+      },
+      "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java"
+    },
+    {
+      "after": {
+        "bytes": 205186,
+        "sha256": "8d1a8436629d63ec0ce91b0f7447fa89acbfb5ce6716d9e7e06eb526bfd85a08"
+      },
+      "before": {
+        "bytes": 204412,
+        "sha256": "212bb3ff3457ef9cf7daf675339f1f8bac282602051f6f9d97f69efea4acdf86"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    },
+    {
+      "after": {
+        "bytes": 23639,
+        "sha256": "18d0f499e0ee5c9e1a3741e670917af64d309b7b84b0cb8edb804c8c33ab66b1"
+      },
+      "before": {
+        "bytes": 21796,
+        "sha256": "c40cbb0627a88582c3ff4798cd48e1c0d2f214b263cf0a48c531bdfcbf759227"
+      },
+      "path": "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+    }
+  ],
+  "full_java_source_count": 567,
+  "full_source_count": 1995,
+  "native_inputs": "NATIVE-RUNTIME630.json",
+  "native_rebuilt": false,
+  "phone_operations": 0,
+  "private_corpus_distributed": false,
+  "private_request_owner_logs_distributed": false,
+  "production_complete_jar": {
+    "bytes": 7556905,
+    "sha256": "8559f8e8c6fc1fbeb5a87d5fbfc2feb01ea80b463cacc2b15fdd01c92839c9f1"
+  },
+  "production_source_manifest": {
+    "bytes": 369862,
+    "sha256": "9b892ebbe52114c19739a570bcbb85d0dd201a96d200760251939812cc45718a"
+  },
+  "production_source_parent_version": 629,
+  "public_java_source_count": 567,
+  "public_projection_parent_version": 629,
+  "public_source_count": 856,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "path": "assets/local-tool-benchmark/corpus.json",
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "recorded_build_time_installed_predecessor_version": 629,
+  "removed": [],
+  "sanitized_nonproduction_sources_retained": true,
+  "schema": "hepta.public630.source-projection.v1",
+  "version_code": 630
+}

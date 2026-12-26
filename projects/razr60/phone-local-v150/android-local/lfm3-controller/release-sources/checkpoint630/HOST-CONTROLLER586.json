@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.public586.host-controller-publication.v1",
+  "published": true,
+  "version_code": 586,
+  "source_count": 28,
+  "runtime_dependencies": 22,
+  "original_loader_count": 18,
+  "mini_installed_native_binding_verified": true,
+  "live_marker_count": 10,
+  "binding": {
+    "bytes": 863325,
+    "sha256": "aa88c1e735d826137e6623805b2da8dc2b693c525454a8b1398b6643c1b1b939"
+  },
+  "freeze": {
+    "bytes": 8839,
+    "sha256": "c089d0f7b5864311daf1481ef7a57c560964328f11bf09ec3c4fce253c74841c"
+  },
+  "delivery": {
+    "bytes": 10218,
+    "sha256": "3cf1122bd8d9e76692574df7f7eda2de5ecb2ff1bc5c218934c9b8e9e8fba8db"
+  },
+  "publication": {
+    "bytes": 1626,
+    "sha256": "12c6c9ae0f2e958bb3e928d326a7ff7bcb55a76615793b81f1a21c02a88aad49"
+  },
+  "source_proof": {
+    "bytes": 32683,
+    "sha256": "d7ab7bb975d92045cbe052523efe691dc6faf9e50b3eb4ec9df7cf4c89f770ed"
+  },
+  "emitter": {
+    "bytes": 27846,
+    "sha256": "3631fe73c96a11a68b2b47d6a58c132150d0a26706acc91663a7fa4795cba18c"
+  },
+  "fixed_binding_maximum": 2097152,
+  "other_file_limits_unchanged": true,
+  "supervisor_validate_only_passed": true,
+  "original_ui_helper_load_passed": true,
+  "settings_helper_stale_pin_fixed": true,
+  "settings_helper": {
+    "bytes": 2414,
+    "sha256": "03e7c0e55070e9b291916da54e8978e23f7dd8748c679045a28bbaca8a64bc92"
+  },
+  "settings_function_body_changed": false,
+  "preserved_prepare_failure": "AST count originally treated 22 functions plus 2 exception classes as 24 functions",
+  "apk_builds": 0,
+  "signatures": 0,
+  "phone_operations": 0,
+  "model_requests": 0,
+  "business_success_claimed": false,
+  "fresh_global_idle_claimed": false
+}

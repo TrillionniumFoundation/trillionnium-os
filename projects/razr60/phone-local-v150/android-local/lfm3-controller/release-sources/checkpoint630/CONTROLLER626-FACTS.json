@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.public626.controller-publication.v1",
+  "version_code": 626,
+  "host_prepared": true,
+  "actual_installation_bound": true,
+  "published": true,
+  "source_files": 31,
+  "direct_dependencies": 23,
+  "ordinary_loaders": 20,
+  "separate_loaders": [
+    "Mini",
+    "Web"
+  ],
+  "functional": {
+    "bytes": 30558,
+    "sha256": "f4b338fa3023158b0f33d644977eef70363987f498f4b1cd773a026383822814"
+  },
+  "supplemental_metadata": {
+    "bytes": 4904,
+    "sha256": "89f6c6c93afdc882adc389dc8fe721f9193a717ffc2b203c6a42c36b95e42902"
+  },
+  "ready": {
+    "bytes": 2201,
+    "sha256": "93620cdb153af03fa19ea40b43053974438fb7a9151cd113206d7bbb587da4e7"
+  },
+  "prepare": {
+    "bytes": 1860,
+    "sha256": "6b338af6f74ef000b09a5022abbfebe5390b85c02a31d5b9bbd14e16c7eb39bf"
+  },
+  "actual_identity": {
+    "version_code": 626,
+    "version_name": "0.626.0-local-bg-litert",
+    "apk_sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "actual_installation_join": {
+    "bytes": 145862,
+    "sha256": "ce32c6feb986c28c383e719b172c38a2bac1da7ba1c5dcbc76f58915b39e3256"
+  },
+  "phone_operations": 0,
+  "code_ancestor_version": 623,
+  "qualified_functional_parent": 624,
+  "normal_actual_predecessor": 624,
+  "producer_families": {
+    "math": 21,
+    "mini": 51,
+    "xiaomi": 27,
+    "all_members_byte_identical_to624": true
+  },
+  "web_family": {
+    "byte_identical": 68,
+    "modified": 0
+  },
+  "preselection_family": {
+    "byte_identical": 76,
+    "modified": 46,
+    "total": 122,
+    "whole_family_byte_identical": false
+  },
+  "mini_historical_fixed_artifact": {
+    "from": 623,
+    "to": 626,
+    "retained": 73,
+    "replaced": 1
+  },
+  "normal_operational_native": {
+    "from": 624,
+    "to": 626,
+    "retained": 74,
+    "replaced": 0,
+    "verified_by": "normal comparison and runtime join, not by Mini operational-label parsing"
+  },
+  "paired_readers": [
+    "ordinary_controller_handoff.py",
+    "ordinary_start_refusal.py",
+    "ordinary_flight_calendar.py",
+    "ordinary_moto_notes.py"
+  ],
+  "all_app_pass": false,
+  "final_compact_mini_size_binding_required": true,
+  "final_compact_mini_bytes": 170036,
+  "original_unbound_preparation": "CONTROLLER626-PREPARATION-FACTS.json",
+  "original_install_result": {
+    "bytes": 53694022,
+    "sha256": "e80f32beff6e51bebd25259626966e69521977ff36e4943d2174b1a163bf191f"
+  },
+  "publication": {
+    "bytes": 2971,
+    "sha256": "cb01cfad2ee93ffa3f42fb0425dd30105815e62cf02def1044ba5bac4ecdf844"
+  },
+  "publication_result": {
+    "bytes": 1578,
+    "sha256": "b1b0efec6dd99ecced64ccd7791affc671cf4dce55ef59e161f5af170f8a7142"
+  },
+  "controller_binding": {
+    "bytes": 210792,
+    "sha256": "4332a58438cb97a6dab12b37e78da4cc38d43dee9e604e5da446e38f669c8312"
+  },
+  "controller_delivery": {
+    "bytes": 14021,
+    "sha256": "d2f63295c6ddf6d9e72c33532c6be4ca807af97a75d1b644cb0ef2de3ff7842f"
+  },
+  "freeze": {
+    "bytes": 9041,
+    "sha256": "a640219ed53e0b0cc9e11a06c12fa7063a2c0ad52f80be0371fef53291f185bc"
+  },
+  "freeze_entries": 34,
+  "all_frozen_entries_and_direct_dependencies_read_back": true,
+  "supervisor_create": {
+    "bytes": 15190,
+    "sha256": "1a34b647fae6527e855ee241c31dbe9a2fd55823ce52bcbb3bdc2aa328484db6"
+  },
+  "supervisor_exact_identity": {
+    "bytes": 3446,
+    "sha256": "3900133b3d3b25a391418c06900b77ff2332cb430d71a690842d75c11efae519"
+  },
+  "driver": {
+    "bytes": 338503,
+    "sha256": "06b7b699489179ca7d14d7acf8479c4ba28aa5d56b2431334ba6dda020e43feb"
+  },
+  "bound_loaders": {
+    "bytes": 10599,
+    "sha256": "5ab411808856a67851d85fc3dc584ccd3a32c0391389c958be88c428955e6d08"
+  },
+  "final_compact_mini_descriptor": {
+    "bytes": 170036,
+    "sha256": "b26ce196b73aa9ba0f70113960b171462b3dcfcba1edfe3c3ba493fb214cb780"
+  },
+  "both_driver_limits_match_final_compact_mini": true,
+  "publication_executions": 1,
+  "publish_job_exit_code": 0,
+  "publish_job_logs": "full",
+  "publish_job_log_durability": "durable",
+  "publish_job_stderr": {
+    "bytes": 579,
+    "classification": "inherited Xiaomi Python invalid-escape SyntaxWarning; no failed loader"
+  },
+  "new_business_executions": 0,
+  "business_success_claimed": false
+}

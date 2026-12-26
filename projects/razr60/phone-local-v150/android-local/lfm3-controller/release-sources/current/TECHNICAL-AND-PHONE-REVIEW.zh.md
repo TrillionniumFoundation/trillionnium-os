@@ -2,7 +2,35 @@
 
 本文汇总本轮已核验的安装、生产源码、原始手机结果和公开技术资料。公开技术发布日期以 2026-12-22 为核对基准。版本、模型生成、工具执行、业务完成、资源退出分别记录；下文不是“全量 App 已通过”的声明。
 
-## 1. 当前结论与交付状态
+## 0. 最新事实：实际 632，保留 630 完整笔记通过
+
+手机已从实际 630 正常升级到 **632 / 0.632.0-local-bg-litert**，LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 与完整模型、用户资料保留。C632/U632 的 31 源、23 依赖已逐文件核验；普通 Main、General、Notally 的传输、锁、单次动作、期限和释放算法保持。Moto 配对的是严格正文 v3。当前已独立核验三个 peer 原始 632 任务：Qwen Notally 保存退出重开逐字读回 PASS；携程第二次日历读取拒绝；小米在真实搜索后显示数据错误。后两者目标未完成，三个任务都正常清理并释放自有外层。它们不是 Root 新执行的任务，安装、HOME 和 HOST 资格也不能代替业务结果。[实际 632](INSTALLATION632-CONTROLLER-FACTS.json)
+
+630 的一项普通 Main Notally 任务已经真实通过：1 个本机 `write_note` 提案，5 个接受的子动作，保存、退出编辑、按唯一标题重开，标题正文在新 AX 观察中逐字一致。独立 goal/runtime/target/tool/cleanup 均为真，模型与内层、外层分别正常退出。该成功不会因后来升级到 632 而丢失。[630 原事实](PHONE-NOTALLY630-LFM3-FACTS.json)
+
+| 630 原请求指标 | 实际值与范围 |
+| --- | --- |
+| prompt / generated | 219 / 53 tokens，首次 worker 的一次请求 |
+| SDK decode | 42.902821 tokens/s |
+| SDK TTFT | 115,690 µs，仅 SDK 生成阶段 |
+| App / native | 5,159 / 5,135.468 ms，含各自准备时间 |
+| 工具工作流 | 7,799 ms，从工作流 begin 到最终 fresh AX |
+| RAM | 总量 15,913,943,040 B；系统 MemAvailable 约 8.49→6.91 GB，不是进程峰值 |
+| SDK / 后端 | GenieX v0.13.0，HTP0，无自动 CPU fallback；没有独立硬件 trace |
+
+历史 629 LFM2.5 任务则完成 18 轮、17 次 click、0 次 type，具体操作确认到期，goal=false。App 确认 worker 正常退出0。汇总收据没有逐请求 token/time，不能给出吞吐数；该路线没有接入 LFM3 的 typed `write_note`，所以不能作为公平模型排名。[LFM2.5 原汇总](PHONE-NOTALLY629-LFM25-FACTS.json)
+
+公开 current 现为完整 632：857 源、568 Java、2,538 类，复用其真实完成的八步原构建，并核全部 101 个 unsigned/signed payload 成员相同。不是又运行一次构建。完整 630 历史仍保存在 [checkpoint630](../checkpoint630/README.md)。公开 parser CI 使用真实固定 Android API 后通过，与私有 full-JAR 资格分开。[最终索引](FINAL-EVIDENCE630-632.md)
+
+### 当前 632 的自动完成与失败边界
+
+632 Qwen Notally 的 1 个本地提案自动驱动 5 个子动作，没有 HOST 替模型选择业务输入或代确认；原请求 218/49 tokens，decode 16.8911 tokens/s，SDK TTFT 380,089 µs，App 14,371 ms。这与上面的 630 LFM3 是不同短请求，不是公平排名。[632 原收据](PHONE-NOTALLY632-QWEN-PEER-FACTS.json)
+
+632 携程的读取序列只保存 read0；第二读在记录前拒绝。read0 的日期与价格框不能重构成不存在的 read1 重叠证据。632 小米的 3 次搜索动作均接受，约 13.386 秒后显示数据错误，没有网络层原因原件，不能据页面文案指定 DNS/TLS/服务器故障。[携程](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [小米](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
+
+一般导航、搜索与 typed 笔记可以在一次 Start 后自动进行；未知或有后果的点击按普通界面要求具体确认。人工确认不计模型自主性。现有购物交易代码能受约束地提交一次明确订单，但地址不是 owner 合同中的结构化绑定字段，支付也未取得成功验收；不能宣称已经完成“按指定商品、价格、地址自主购物付款”。[完整范围与生产源码](AUTONOMY-AND-SHOPPING632.md)
+
+## 1. 629 检查点的结论与交付状态（历史）
 
 **日常默认选择为 Qwen3.5-4B Q4_0，经手机 Hexagon NPU 执行，8192 上下文、4 个主机线程。最后实际核验的安装是 629 / 0.629.0-local-bg-litert。完整无外部模型后台操作的目标尚未闭合。**
 

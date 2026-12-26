@@ -1,0 +1,167 @@
+{
+  "all_production_java_equal": true,
+  "credentials_included": false,
+  "java_source_count": 558,
+  "native_member_count": 74,
+  "native_recompiled": false,
+  "native_replaced_from615": 2,
+  "native_replaced_from616": 1,
+  "native_retained_from615": 72,
+  "native_retained_from616": 73,
+  "owner_source_count": 1942,
+  "private_corpus_included": false,
+  "private_phone_logs_included": false,
+  "public_baseline_reported_git_commit": "54a5a02c965c03fde4acb9fbad827dda964999c5",
+  "public_projection_parent_version": 615,
+  "public_source_count": 804,
+  "removed_source_members": [],
+  "schema": "hepta.public618.source-projection.v1",
+  "source_changes_from_public615": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "1cbb0dabc9d4870a2308ab93c1c47e7b002ee19ed5dd8d089d4aa35748a34ceb"
+      },
+      "before": {
+        "bytes": 4868,
+        "sha256": "6e174759a9ac861d11d0e7320cc306f1f1d514c773e9bc9ebb8bc3fe6d765fa5"
+      },
+      "git_blob_sha": "1a2e7d724663c2da07aa56203f174389ef3e512b",
+      "path": "source/AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 17006,
+        "sha256": "273ef27d4404d562d68860a01f9a320d139f61e7cc15acda9da5eb954864e9ce"
+      },
+      "before": {
+        "bytes": 16232,
+        "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864"
+      },
+      "git_blob_sha": "156366aa192d19c0b786a960e99419d6698b3b86",
+      "path": "source/native/generate_adapter.py"
+    },
+    {
+      "after": {
+        "bytes": 13829,
+        "sha256": "9dbcb81be98f5e9a6d2d894bce33cbc9cd0434f03057ecf7a5a1be26fc43c0b5"
+      },
+      "before": {
+        "bytes": 4891,
+        "sha256": "fd01a3f6764c6cbec8decf0465731afda19a2a4c77644f7956fc356df2accb68"
+      },
+      "git_blob_sha": "9dc9f77cbf1d288437f259928e01d91869a8c911",
+      "path": "source/native/probe-worker.c"
+    },
+    {
+      "after": {
+        "bytes": 11228,
+        "sha256": "40a920dfc4456c072e0587236eb5efb9cc51d5f6062530682cc3cc5a0213ae3d"
+      },
+      "before": {
+        "bytes": 10930,
+        "sha256": "a107f0897e0f38517f4cf29bb7cfafd0413dbe4bd81ce05f4d51fea93645263e"
+      },
+      "git_blob_sha": "d799d167fda777c8839f6264a1dfba17c6eabb80",
+      "path": "source/native/runtime-candidates/vlm-terminal-exit/BUILD_ANDROID.py"
+    },
+    {
+      "after": {
+        "bytes": 15105,
+        "sha256": "19681fedb6bf69706e5829a834a11a0782df24fa878248bee6e584e29abae1b7"
+      },
+      "before": {
+        "bytes": 15245,
+        "sha256": "8b1618e76ea085ae5de4ef0a369b94676c64ced7e185d256ff6fef30131d67d4"
+      },
+      "git_blob_sha": "052baf54425882f7e863acd95c00c13a3bbb71aa",
+      "path": "source/native/runtime-candidates/vlm-terminal-exit/REBUILD-RECIPE.json"
+    },
+    {
+      "after": {
+        "bytes": 10381,
+        "sha256": "accc2b38769ebc93b1a02889608f31ca65bb8275b303d622c9cce1ec1963d321"
+      },
+      "before": {
+        "bytes": 9583,
+        "sha256": "9a9027c6dfe84eba04147ed899694a09e34144ecf0a3f76967b08f15baae8c41"
+      },
+      "git_blob_sha": "8af3f9bdd8e05869941fc6f8e623d39bbb8f250c",
+      "path": "source/native/vlm-worker/SOURCE.json"
+    },
+    {
+      "after": {
+        "bytes": 8658,
+        "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
+      },
+      "before": {
+        "bytes": 8085,
+        "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+      },
+      "git_blob_sha": "904dbac760f54e59a67402ac2ab6f2e705873ff0",
+      "path": "source/native/vlm-worker/native/private-io.inc"
+    },
+    {
+      "after": {
+        "bytes": 196235,
+        "sha256": "54b792989545ae7e7566427005eb5fccb438b49248e7f80c3acc9d4c6d00aa98"
+      },
+      "before": {
+        "bytes": 195848,
+        "sha256": "f3cb4d4ab004696b78822de8ea25ea6bb576403786ea2fb6b6f2ae1a2c425ada"
+      },
+      "git_blob_sha": "e7f64c0a745adc09d69580b8c0024b885c92e30b",
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    },
+    {
+      "after": {
+        "bytes": 18180,
+        "sha256": "b2f68026530e5c496fb00112b81304be49b48835594b0019df4021ed95b22ba3"
+      },
+      "before": {
+        "bytes": 15307,
+        "sha256": "cab34341a7269a81a5faa8f5cb415136b3b6dc6a2c565833dcaa2bf4f3be7b37"
+      },
+      "git_blob_sha": "a10f949aac448ee295e4324ec8c248df396fddfd",
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppStartAttempt.java"
+    },
+    {
+      "after": {
+        "bytes": 144938,
+        "sha256": "d2c572a177312aba791ed5365299ac64516e7ef08bec5809139eb6ad793eb08a"
+      },
+      "before": {
+        "bytes": 136656,
+        "sha256": "a54078216641d965342882b33bf6256367a8e9e8743fe8d9f7ab21b1c822c7ee"
+      },
+      "git_blob_sha": "ab55da3462619d1c6df8c6562f22b73e38fd8902",
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelEngine.java"
+    },
+    {
+      "after": {
+        "bytes": 211177,
+        "sha256": "ddd9ded6239ae2851cfd3963d4c0f5753c1bab4b30ff9b30d3d65092e42478f8"
+      },
+      "before": {
+        "bytes": 209454,
+        "sha256": "743218c54c80139f7a5e55241521499d5d5ad3b19bf58b7a3af0c4a2d9fea8dd"
+      },
+      "git_blob_sha": "cef1c80a59fd5a9bed76869bae03eb3a21a000f3",
+      "path": "source/src/org/trillionnium/hepta/local/MainActivity.java"
+    },
+    {
+      "after": {
+        "bytes": 1243,
+        "sha256": "dbbeb17081d4e591353b033c4881b8f94410ef159739240a5ad673e863091440"
+      },
+      "before": {
+        "bytes": 1243,
+        "sha256": "5f32d52b7218765f84aed0c11b170cd0f8b5dd28aac84fe015d0ca88e385397b"
+      },
+      "git_blob_sha": "1deec6ef317ac96b8dd81e6df37579dc8e90e718",
+      "path": "source/src/org/trillionnium/hepta/local/VlmPins.java"
+    }
+  ],
+  "source_parent_version": 616,
+  "version_code": 618
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.public626.moto-notes-phone-case.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "target_package": "com.motorola.stylus",
+  "controller_entry": "ordinary_main_vd_v1",
+  "business_started": true,
+  "business_pass": false,
+  "outcome": "FAILED_EXACT_EDITOR_READBACK",
+  "goal_verified": false,
+  "error": "MOTO_NOTES_EXPECTED_PAGE_NOT_READ_BACK",
+  "runtime_verified_at_business_capture": true,
+  "target_verified_at_business_capture": true,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "runtime_config_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+  "model_rounds": 1,
+  "model_decisions": 1,
+  "action_attempts": 1,
+  "routing_model_requests": 0,
+  "app_selection_source": "deterministic_explicit_target",
+  "typed_workflow": {
+    "action": "notes.create",
+    "accepted": true,
+    "input_route": "general_app_notes_create_v10",
+    "actor_kind": "tool_workflow",
+    "model_issued_child": false,
+    "public_intent_accepted": true,
+    "fixed_intent_outcome": "draft_opened",
+    "saved_note_proven_by_intent": false,
+    "title_typed_by_ax": false,
+    "body_typed_by_ax": false,
+    "leave_editor_accepted": false,
+    "unique_title_reopen_accepted": false,
+    "two_fresh_reopen_reads_verified": false,
+    "automatic_retry": false
+  },
+  "exact_readback": {
+    "title_matches_requested_hash": true,
+    "expected_body_utf16_units": 29,
+    "observed_body_utf16_units": 69,
+    "extra_trailing_lf_count": 40,
+    "observed_prefix_matches_original_payload_hash": true,
+    "body_utf8_bytes_in_original_accepted_input": 53,
+    "normalization_rule_in_original": "exact or one additional WebView document terminal LF; OWNER unchanged",
+    "existing_exact_or_one_lf_rule_passed": false,
+    "diagnostic_prefix_check_did_not_change_original_payload_or_goal": true,
+    "database_byte_equality_claimed": false,
+    "specific_app_internal_cause_proven_by_this_record": false
+  },
+  "model_cleanup_record": {
+    "source": "original App terminal",
+    "cleanup_known": true,
+    "process_started": true,
+    "process_exit_observed": true,
+    "exit_code": 0,
+    "receipt_valid": true
+  },
+  "inner_cleanup_known": true,
+  "outer_owned_release_verified": true,
+  "other_tasks_modified": false,
+  "physical_inputs": 0,
+  "release_main_inputs": 0,
+  "release_cover_inputs": 0,
+  "original_terminal": {
+    "bytes": 76132,
+    "sha256": "5ad3e8696a2d0f7f747e548970d144459351d1b849815688c7fcbcad1b67cf6a"
+  },
+  "original_business_capture_state": {
+    "bytes": 24802,
+    "sha256": "19203eb9d15d9909c9f1691f1e30e44a89f3b9019730a9d4c9839a6c0afcf011"
+  },
+  "original_release": {
+    "bytes": 5637,
+    "sha256": "40f625d6a77d23392ea014969293451203f677c07eadc2a32adc326ed41bbb65"
+  },
+  "original_release_state": {
+    "bytes": 24871,
+    "sha256": "329beacb104d8e75e63136e6ea281d3d9d8c81113ae4a898f4d130f78c3d9869"
+  },
+  "native_metrics_included": false,
+  "private_note_text_or_device_identity_distributed": false,
+  "old_failures_relabelled": false,
+  "success_claimed_by_relaxing_exact_text": false
+}

@@ -1,6 +1,17 @@
-# 本地模型：623配置、实际结果与比较口径
+# 本地模型：实际632配置与版本化证据
 
-## 当前可确认的状态
+632安装时保留LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4；peer随后开启Qwen设置会话，因此最新运行配置必须读当次原流，不能永远沿用安装配置。630的LFM3 Notally已真实PASS，首次worker请求219 prompt/53 generated，SDK decode42.902821 tokens/s、TTFT115690µs、App5159ms。一个短提案样本不证明整体吞吐、续航或全部App。
+
+629的LFM2.5已实际执行18轮，17click、0type，确认到期goal=false，worker正常退出0；没有逐请求tokens/timing，不报tps。其generic click/type路径与LFM3 typed write_note不同，不能据此公平排名。[630原事实](PHONE-NOTALLY630-LFM3-FACTS.json) · [LFM2.5原汇总](PHONE-NOTALLY629-LFM25-FACTS.json) · [632安装保全](INSTALLATION632-CONTROLLER-FACTS.json)
+
+632 peer 的 Qwen Notally 也已真实完成保存退出重开逐字核验：1 提案/5 自动动作，218 prompt/49 generated，SDK decode 16.8911 tokens/s、TTFT 380.089 ms、App 14.371 s。没有人工作业务确认。同版携程和小米仍失败；不能由笔记成功推断全部 App，也不把两个不同短请求当模型排名。[632 原事实](PHONE-NOTALLY632-QWEN-PEER-FACTS.json)
+
+634 正准备把固定 Gemma 接收入口与经独审的 LFM3 航班/商品搜索接到同一后继版本；当前 632 代码仍保留 Qwen 专用搜索门。Gemma 接收路径、文件就绪和真正推理/业务通过是三个不同事实，未安装的候选不写成已运行。
+
+## 旧版本记录
+
+
+## 623检查点的原状态
 
 623已从实际621完成正常升级，安装时保留Qwen3.5 4B Q4_0 / NPU /8192 /4和两个完整Sico文件。随后普通界面保存LFM3 / NPU /8192 /4，并完成一项普通Main虚拟屏Calculator业务。配置随普通界面保存而变化，不把安装时模型写成永久当前模型。[安装事实](INSTALLATION623-FACTS.json) · [623案例](PHONE-CALCULATOR623-LFM3-FACTS.json)
 

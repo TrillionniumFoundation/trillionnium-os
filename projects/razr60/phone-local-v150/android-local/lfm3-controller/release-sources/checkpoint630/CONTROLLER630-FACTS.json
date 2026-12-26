@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.public630.controller-publication-facts.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "passed": true,
+  "published": true,
+  "version_code": 630,
+  "version_name": "0.630.0-local-bg-litert",
+  "apk_sha256": "e00f117beaae33dcac2a35b5c47867ddd379d53b195426bd369cc7e21a17d290",
+  "original_install_result": {
+    "bytes": 54561367,
+    "sha256": "22a455ece50fdb5d3d97efea335149e1a339702affa509bce59add496dfa9f72"
+  },
+  "actual_install_join": {
+    "bytes": 145700,
+    "sha256": "656931c6f331729e4a0b2fb459a4b1a5c1ca996cfa22cd110047949760f3bf15"
+  },
+  "original_factory_job": "1a2b046a04d-d253-2b7ef",
+  "original_factory_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "stderr_bytes": 579,
+  "stderr_scope": "Two inherited Xiaomi invalid-escape SyntaxWarnings; no error.",
+  "factory_source": {
+    "bytes": 125066,
+    "sha256": "629e76f4970368aeb3871baa787866a6552902921c8dd38b995531f494be0fd4"
+  },
+  "publication": {
+    "bytes": 2971,
+    "sha256": "f5b8e621c666d8163a12340b02661e2335e8771420cde6d4087f32b11d2a8171"
+  },
+  "binding": {
+    "bytes": 216393,
+    "sha256": "23c30fcd3385a83a6f244f54215c6fdf9e5a07da7a368b112f10a04b9ddad548"
+  },
+  "controller_delivery": {
+    "bytes": 14569,
+    "sha256": "864748c1521a929ed8d2c6e988b91f9182c8d9d4cd3e81016965253b6e022490"
+  },
+  "controller_freeze": {
+    "bytes": 9041,
+    "sha256": "da287c1e2556b94bf717f8d561e12fd7daec3c5bd02312c382269a9c36b2f48f"
+  },
+  "supervisor_entry": {
+    "bytes": 15206,
+    "sha256": "5d347b852af42ea2e8e46fa835a74c574ca137ea71dea3beac379d6cab3b359a"
+  },
+  "supervisor_exact_identity": {
+    "bytes": 3462,
+    "sha256": "ba7ee2dca4f8de4fb710472ce2d4946fe48db5fb52f78d6e7377ef8c485900f3"
+  },
+  "driver": {
+    "bytes": 338519,
+    "sha256": "004869994f5360b9a8b6b5080538ab2a249811657a13a94891f1b7b70c23894e"
+  },
+  "source_count": 31,
+  "runtime_dependency_count": 23,
+  "frozen_files": 34,
+  "ordinary_loaders": 20,
+  "web_loader": 1,
+  "mini_actual_binding_verified": true,
+  "installed_identity_bound_from_original_result": true,
+  "existing_sessions_copied": false,
+  "phone_operations": 0,
+  "current_idle_inferred": false,
+  "business_success_claimed": false,
+  "new_controller_qualification_suite_reexecuted": false
+}

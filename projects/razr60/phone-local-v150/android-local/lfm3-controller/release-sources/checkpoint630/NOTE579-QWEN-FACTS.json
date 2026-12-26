@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.actual579.qwen-notally-business-facts.v1",
+  "scope": "One named Notally create-save-list-reopen task on the actually installed original-certificate signed 579 APK; original task and receipts retained",
+  "version_code": 579,
+  "version_name": "0.579.0-local-bg-litert",
+  "owner_signed_apk": {
+    "bytes": 80261024,
+    "sha256": "6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128"
+  },
+  "selected_model": {
+    "profile": "qwen3.5-4b-q4_0",
+    "bytes": 2583221408,
+    "sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+    "compute": "npu",
+    "device_resolved": "HTP0",
+    "context_tokens": 8192,
+    "cpu_side_threads": 4,
+    "automatic_cpu_fallback": false,
+    "external_model_used": false
+  },
+  "business": {
+    "package": "com.philkes.notallyx",
+    "work_profile_user": 10,
+    "goal_verified": true,
+    "workflow_complete": true,
+    "local_model_decisions": 1,
+    "accepted_tool_children": 5,
+    "title_body_exact_readback": true,
+    "saved_left_editor_uniquely_reopened": true,
+    "model_reported_complete": false,
+    "model_cleanup_verified": true,
+    "model_worker_exit_code": 0,
+    "owned_app_cleanup_verified": true,
+    "outer_release_verified": true,
+    "physical_screen_inputs": 0
+  },
+  "timing_single_sample": {
+    "resource_creation_to_final_goal_ax_ms": 29711,
+    "workflow_start_to_final_workflow_ax_ms": 8116,
+    "app_model_request_ms": 18764,
+    "native_elapsed_ms": 15281.923,
+    "model_hash_ms": 3660.767,
+    "model_create_ms": 9029.075,
+    "generate_ms": 2010.905,
+    "first_token_after_generation_start_us": 504358,
+    "sdk_decode_tokens_per_second": 16.3543407,
+    "sdk_prefill_tokens_per_second": 447.6958,
+    "input_tokens": 188,
+    "generated_tokens": 26
+  },
+  "proofs": {
+    "same_task_completion": {
+      "bytes": 36786,
+      "sha256": "d807465482cf0d0ca034db8f374e1e06c71747353f1a4d5849bdd76349582b58"
+    },
+    "original_owner_snapshot": {
+      "bytes": 3856,
+      "sha256": "5fa37868795366a55e2be9308b785c4fbf2b70bac2fe6ca797b8796c8012295f"
+    },
+    "original_native_app_receipt": {
+      "bytes": 14207,
+      "sha256": "af1227e63f863f8540e2a61da340a014bef50707c7bfd717c7ed3aa0b3ed6ee1"
+    },
+    "final_ax_observations": [
+      {
+        "bytes": 16872,
+        "sha256": "a03974408a9943a60e6261bfd64ff46bd957c3fe38415ef6330ca9afd2bd6453"
+      },
+      {
+        "bytes": 16872,
+        "sha256": "64131feb067f69ce7908b2c0d5bbd24993a578f932ee2824cd3458e4dca672cf"
+      }
+    ],
+    "outer_release": {
+      "bytes": 5321,
+      "sha256": "8439a191c704dcb58c24063f2f55cf6fa4866bd9701e44b6a1d1181ae8bbd59e"
+    }
+  },
+  "consumer_supplement": {
+    "kind": "HOST-only exact-literal reader aligned to installed 579; same original task, no replayed phone actions",
+    "source_bytes": 171259,
+    "source_sha256": "ce071f4a9245716887fce181b878826834137192ef2ba0077815fc345b4a912d",
+    "original_files_preserved": 29,
+    "phone_actions": 0,
+    "original_failed_result_preserved": true,
+    "historical_test_title_does_not_determine_installed_version": true
+  },
+  "limits": {
+    "all_app_success_claimed": false,
+    "all_core_business_success_claimed": false,
+    "arbitrary_prompt_variants_device_tested": false,
+    "independent_hardware_pmu_or_per_operator_verification": false,
+    "independent_native_result_file_read": false,
+    "controlled_cold_cache_benchmark": false,
+    "host_disconnect_tested": false,
+    "main_screen_frame_or_jank_tested": false,
+    "zero_cpu_work_claimed": false
+  }
+}

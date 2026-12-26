@@ -1,0 +1,47 @@
+{
+  "accessibility_setting_preserved": true,
+  "active_model_preserved": true,
+  "actual_installed_predecessor_version": 584,
+  "archive_root_count": 7,
+  "business_actions": 0,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "complete_archives_preserved": true,
+  "fresh_global_idle_claimed": false,
+  "global_idle_recorded_at_install": true,
+  "historical_archive_marker_qualification_count": 8,
+  "history_preserved": true,
+  "installation_result": {
+    "bytes": 45255057,
+    "sha256": "0a1e6c80bb44f99bfc503ac9725e5adda53533b332ef35216408dce1f51e8eca"
+  },
+  "installed": true,
+  "live_idle_marker_count": 9,
+  "model_ready": true,
+  "native_added": 0,
+  "native_replaced": 0,
+  "native_retained": 73,
+  "native_total": 73,
+  "new585_business_acceptance": "pending",
+  "ordinary_upgrade": true,
+  "passed": true,
+  "phone_cover_inputs": 0,
+  "phone_main_inputs": 0,
+  "physical_hardware_identity_preserved": true,
+  "preferences_preserved": true,
+  "private_phone_identity_distributed": false,
+  "public_unsigned_apk_is_installed_apk": false,
+  "raw_phone_evidence_distributed": false,
+  "runtime_preserved": true,
+  "schema": "hepta.public585.ordinary-installation-summary.v1",
+  "signature_result": {
+    "bytes": 4905,
+    "sha256": "2a38afc655e15e45393a3be73fea49603c2a09b7fd6007320551938eddb42ff1"
+  },
+  "signed_apk": {
+    "bytes": 80359588,
+    "sha256": "8d093c322a248c41fcb40dac196b1c4c1a1bd5d7c3422437d2ff28059907bd64"
+  },
+  "source_parent_version": 584,
+  "version_code": 585,
+  "version_name": "0.585.0-local-bg-litert"
+}

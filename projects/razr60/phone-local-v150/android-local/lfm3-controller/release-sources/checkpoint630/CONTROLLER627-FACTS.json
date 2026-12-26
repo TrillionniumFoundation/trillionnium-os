@@ -1,0 +1,53 @@
+{
+  "actual_installation_join": {
+    "bytes": 150696,
+    "sha256": "f484e16470ac622cfbfee2d0ac794d29c40b27cb182240c45ecfc854b2618a03"
+  },
+  "all_frozen_files_and_dependencies_read_back": true,
+  "binding": {
+    "bytes": 218126,
+    "sha256": "5d65bfde3db3471f1c93a62d5e0cacaeb460fe81e3d046455648f17439e6ae10"
+  },
+  "delivery": {
+    "bytes": 14377,
+    "sha256": "a8e30e81c2dd1558a256744b9315ce29f6bf3f0d8a8247dbe58008b089f725fe"
+  },
+  "failed_original_metadata_publications_preserved": true,
+  "freeze": {
+    "bytes": 9619,
+    "sha256": "66b739c851dbdf0486afb04957256de4daa26bb3814cfbed3d019c01d419b772"
+  },
+  "freeze_count": 34,
+  "mini_exact_bound_occurrences": 2,
+  "mini_final_descriptor_bytes": 206992,
+  "mini_installed_binding_verified": true,
+  "old_g_unchanged": true,
+  "ordinary_loader_count": 20,
+  "original_installation_algorithm_reexecuted": false,
+  "passed": true,
+  "phone_business_passes_inferred": 0,
+  "phone_current_idle_claimed": false,
+  "phone_operations": 0,
+  "production_source_or_apk_changed": false,
+  "publication": {
+    "bytes": 4791,
+    "sha256": "be4181a805a7b6be2785fe66a04dfd7887815dbd9cd51a2f0b537132d225e2cd"
+  },
+  "publication_revision": 2,
+  "published": true,
+  "runtime_dependency_count": 23,
+  "schema": "hepta.public627.actual-controller-facts.v1",
+  "source_count": 31,
+  "supervisor": {
+    "bytes": 15271,
+    "sha256": "fd49e085192623fdb266d6a1fc2ad768014f6bebb1a8864ae9d2bfbebcdf437b"
+  },
+  "version_code": 627,
+  "web_correction_receipt": {
+    "bytes": 2029,
+    "sha256": "4613e28b78041dc67c9ba57ac3cae308e0fcd30dee76d38f0922a3a8e7eb65d9"
+  },
+  "web_loader_count": 1,
+  "web_ready_host_verified": true,
+  "web_static_consumer_scalar_corrections": 2
+}

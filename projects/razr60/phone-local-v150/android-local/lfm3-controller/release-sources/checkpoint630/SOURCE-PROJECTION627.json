@@ -1,0 +1,61 @@
+{
+  "added": [],
+  "all_java_whole_bytes_equal": true,
+  "changed_from_actual_public626": [
+    {
+      "after": {
+        "bytes": 4868,
+        "sha256": "faf250efc7d68f809764c512f749f691a15adcac5ba104f357c04464796bab07"
+      },
+      "before_git_blob": "61e1c0a50ab07dfc3ba5bab26023d74c6cda6bf2",
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 21865,
+        "sha256": "9c85d415b21c3799fe8a85f876c38a47189172dd31d3b9e663cbb1e52b1aa439"
+      },
+      "before_git_blob": "83ec9b68a29cdb8ea3dfdd793ace267a4993b0b3",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppNotes.java"
+    },
+    {
+      "after": {
+        "bytes": 18269,
+        "sha256": "a6b6d110c594b994e1fb3763217a9bf9190266913b3e92eafff1402933670ef3"
+      },
+      "before_git_blob": "045b480ae1c5e7f4617e45801e27ad5b6197fa76",
+      "path": "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+    }
+  ],
+  "current_native_inputs": "NATIVE-RUNTIME627.json",
+  "full_java_source_count": 567,
+  "full_source_file_count": 1995,
+  "git_base_commit": "9a8297abf0b6a830b8e77f77049308fb625ae791",
+  "metadata_projection_paths": [
+    "native/local-text-runtime-pins.json",
+    "native/runtime-candidates/nonwarm-owned-cancel/REBUILD-RECIPE.json",
+    "native/build-receipts/text-history40-build.json",
+    "native/runtime-candidates/nonwarm-owned-cancel/UPGRADE-MANIFEST.json"
+  ],
+  "native_rebuilt_by_public_builder": false,
+  "original_failures_rewritten": false,
+  "owner_build": {
+    "bytes": 5013,
+    "sha256": "25dd90801ab3e019eb8385c2ab121bba93caa2a33794274444525d02d4cf6d4c"
+  },
+  "owner_source_manifest": {
+    "bytes": 369862,
+    "sha256": "ad3c2445cc7fedf2e6e598e78623767dec1fb65e9b0fd7c85e3b5fa0869f32a8"
+  },
+  "phone_operations": 0,
+  "private_benchmark_corpus_distributed": false,
+  "public_java_source_count": 567,
+  "public_nonproduction_sanitized_sources_retained": true,
+  "public_projection_parent_version": 626,
+  "public_projection_seed_version": 624,
+  "public_source_file_count": 856,
+  "removed": [],
+  "schema": "hepta.public627.source-projection.v1",
+  "source_parent_version": 626,
+  "version_code": 627
+}

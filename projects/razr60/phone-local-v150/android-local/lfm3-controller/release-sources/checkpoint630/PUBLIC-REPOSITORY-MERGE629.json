@@ -1,0 +1,38 @@
+{
+  "actual_installation_predecessor_version": 627,
+  "all_other_verifier_bytes_unchanged": true,
+  "base_commit": "0c9df9b684a5c4909dc9c19d0f68c427a6663421",
+  "new_complete_build_executions": 0,
+  "new_portable_suite_executions": 0,
+  "new_verifier_used_for_original_public_build": false,
+  "old627_records_and_numerical_failures_preserved": true,
+  "only_verifier_change": "ADDITIONAL_EXACT_BARE627_COMPATIBILITY_BRANCH",
+  "original629_build_verifier": {
+    "bytes": 4606,
+    "sha256": "f166ba12468cbd71f0d0f03c4140d51b640dcb169469a2f8fcee558d0c921581"
+  },
+  "passed": true,
+  "private_material_distributed": false,
+  "readonly_source_verification": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 567,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 856,
+    "source_verified": true,
+    "version_code": 629
+  },
+  "retained_peer_verifier": {
+    "bytes": 4656,
+    "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
+  },
+  "retained_peer_verifier_git_blob": "645d90dcdc7f3b8be1ce80a6f8a426e86947a545",
+  "schema": "hepta.public629.repository-merge.v1",
+  "source_members_changed_by_this_join": 0,
+  "source_parent_version": 626,
+  "source_projection": "SOURCE-PROJECTION629.json",
+  "source_version": 629
+}

@@ -1,0 +1,452 @@
+{
+  "schema": "hepta.public588.business-cases.v1",
+  "version_code": 588,
+  "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+  "record_scope": "Four completed observations on installed588; later cases are not inferred.",
+  "counting": {
+    "started_cases": 4,
+    "complete_business_passes": 3,
+    "completed_distinct_apps": 2,
+    "notes_complete_cases": 2,
+    "ctrip_authentication_blocked_cases": 1,
+    "ctrip_complete_passes": 0,
+    "historical_results_promoted_to588": false,
+    "host_qualifications_counted_as_phone_cases": false,
+    "calculator_complete_cases": 1
+  },
+  "cases": {
+    "qwen_notes": {
+      "schema": "hepta.public588.notes-qwen-completed-case.v1",
+      "version_code": 588,
+      "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+      "application": "Notes (NotallyX)",
+      "case": "Create, save, return to list, reopen and verify exact requested contents",
+      "passed": true,
+      "pass_cases_in_this_record": 1,
+      "distinct_apps_in_this_record": 1,
+      "business": {
+        "goal_verified": true,
+        "tool_workflow_complete": true,
+        "model_rounds": 1,
+        "routing_model_requests": 0,
+        "action_attempts": 5,
+        "physical_input_count": 0,
+        "external_model_used": false
+      },
+      "cleanup": {
+        "task_cleanup_known": true,
+        "model_process_exit_observed": true,
+        "model_exit_code": 0,
+        "model_receipt_valid": true,
+        "outer_owned_release_verified": true,
+        "other_tasks_modified": false
+      },
+      "model_request": {
+        "model_id": "unsloth/Qwen3.5-4B-GGUF",
+        "model_profile": "qwen3.5-4b-q4_0",
+        "compute_requested": "npu",
+        "device_resolved": "HTP0",
+        "sdk_version": "v0.13.0",
+        "context_tokens": 8192,
+        "threads": 4,
+        "prompt_tokens": 188,
+        "generated_tokens": 26,
+        "ttft_us": 335833,
+        "decode_tokens_per_second": 16.252508981073955,
+        "native_request_elapsed_ms": 12565.213,
+        "app_request_elapsed_ms": 15285,
+        "automatic_cpu_fallback": false,
+        "hardware_execution_independently_verified": false,
+        "native_result_binding_valid": true,
+        "grammar_binding_valid": true,
+        "runtime_device_selection_valid": true
+      },
+      "interpretation": {
+        "app_request_ms_is_end_to_end_business": false,
+        "request_receipt_worker_retained_is_final_task_cleanup": false,
+        "release_goal_fields_are_cleanup_only": true,
+        "controlled_cross_model_benchmark": false,
+        "phone_physical_concurrency_tested": false,
+        "usb_disconnect_tested": false,
+        "power_temperature_fps_measured": false,
+        "represents_all_apps_passed": false
+      },
+      "evidence_commitments": {
+        "terminal": {
+          "bytes": 215160,
+          "sha256": "d6198e5942c88a228ac467b73e44c9d52e709a438d292e14aa93e3435dd031f8"
+        },
+        "app_model_request": {
+          "bytes": 14201,
+          "sha256": "bef371dfac91927535e9fa51119ef0605aa9d02747bd686832669a40e1dbc175"
+        },
+        "outer_release": {
+          "bytes": 5283,
+          "sha256": "565f036f346abe1d3eeb74f4965f9f46a76ba05559bba12f616f1dedf4b2162a"
+        }
+      }
+    },
+    "mini5_notes": {
+      "schema": "hepta.public588.notes-mini5-completed-case.v1",
+      "version_code": 588,
+      "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+      "application": "Notes (NotallyX)",
+      "case": "Create, save, return to list, reopen and verify exact requested contents",
+      "passed": true,
+      "pass_cases_in_this_record": 1,
+      "distinct_apps_in_this_record": 1,
+      "business": {
+        "goal_verified": true,
+        "tool_workflow_complete": true,
+        "model_rounds": 1,
+        "action_attempts": 5,
+        "accepted_tool_inputs": 5,
+        "save_list_unique_reopen_exact_title_body_verified": true,
+        "model_report_used_as_business_proof": false,
+        "database_byte_equality_claimed": false,
+        "physical_input_count": 0,
+        "external_model_used": false
+      },
+      "cleanup": {
+        "task_cleanup_known": true,
+        "model_process_exit_observed": true,
+        "model_exit_code": 0,
+        "native_status": "closed",
+        "native_requests_completed": 1,
+        "native_request_in_flight": false,
+        "native_runtime_joined": true,
+        "generation_cleanup_known": true,
+        "complete_generation_scans": 3,
+        "empty_generation_readbacks": 3,
+        "remaining_owned_processes": 0,
+        "unknown_processes": 0,
+        "term_attempts": 0,
+        "kill_attempts": 0,
+        "numeric_pid_signals": false,
+        "group_signals": false,
+        "read_only_group_presence_signal0_probe": true,
+        "broker_exit_code": 0,
+        "broker_output_eof": true,
+        "owned_live_tasks_and_recents_absent": true,
+        "outer_owned_release_verified": true,
+        "other_tasks_modified": false
+      },
+      "model_request": {
+        "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+        "context_tokens": 8192,
+        "max_tokens": 256,
+        "prompt_tokens": 205,
+        "generated_tokens": 27,
+        "prompt_ms": 3104.914,
+        "decode_ms": 1854.654,
+        "ttft_ms": 3111,
+        "derived_decode_tokens_per_second": 14.55797145990573,
+        "separate_preparation_ms": 12291,
+        "preparation_included_in_decode_ms": false,
+        "app_request_elapsed_ms": null,
+        "end_to_end_business_elapsed_ms": null,
+        "prompt_cache_reused": false,
+        "prompt_truncated": false,
+        "inference_complete": true,
+        "request_committed": true
+      },
+      "backend": {
+        "runtime_manifest_sha256": "780c6ee847caaed0981488aab9bbaa90c5d4012c98917f941b35cb3782d91c9b",
+        "model_manifest_sha256": "eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839",
+        "memory_plan_sha256": "f532bbb8620c71181de965950e6065c638921f9c5795e1f8f658efc6ae85e154",
+        "source_commit": "750fcc23fda34a689eb69e36a123370c0b17b5d2",
+        "model_source_commit": "002278bc16840280ee9771cb790879dc72adbcff",
+        "production_source_pins_and_ready_request_terminal_hashes_match": true,
+        "raw_runtime_and_model_manifest_files_reread_in_this_review": false,
+        "raw_manifest_absence_in_saved_capture_is_not_runtime_manifest_absence": true,
+        "ready_memory_plan": {
+          "target_arch": 79,
+          "htp_sessions": 2,
+          "trained_top_k": 16,
+          "runtime_geometry_probed_on_phone": true
+        },
+        "mapped_library_basenames": [
+          "libcdsprpc.so",
+          "libhepta_minicpm5_moe15b_runner.so",
+          "libm511-base.so",
+          "libm511-cpu.so",
+          "libm511-hexagon.so",
+          "libm511.so",
+          "libm511a-common.so",
+          "libm511a.so",
+          "libm511o.so",
+          "libm511t.so"
+        ],
+        "hexagon_backend_and_rpc_library_mapped": true,
+        "cpu_library_also_mapped": true,
+        "source_runtime_manifest_member_includes_htp_v79": true,
+        "all_model_operators_executed_on_npu_claimed": false,
+        "pmu_measured": false,
+        "gpu_comparison_performed": false
+      },
+      "memory": {
+        "sample_count": 56,
+        "minimum_system_mem_available_bytes": 3126857728,
+        "system_metric_is_model_peak": false,
+        "complete_model_ram_peak_measured": false,
+        "dsp_attributed_bytes_measured": false
+      },
+      "interpretation": {
+        "native_business_completion_verified": false,
+        "native_business_completion_flag_scope": "Runtime receipts do not assert completion of the app workflow; the independent General exact-readback proof establishes the business result.",
+        "app_request_ms_is_end_to_end_business": false,
+        "release_goal_fields_are_cleanup_only": true,
+        "controlled_cross_model_benchmark": false,
+        "short_decode_sample_not_model_ranking": true,
+        "phone_physical_concurrency_tested": false,
+        "usb_disconnect_tested": false,
+        "host_disconnect_tested": false,
+        "lock_screen_execution_tested": false,
+        "power_temperature_fps_measured": false,
+        "represents_all_apps_passed": false
+      },
+      "evidence_commitments": {
+        "capture": {
+          "bytes": 2211688,
+          "sha256": "866a31e62af639aafd014ca39375f1fc3dd4c7a0fa433cf43af06aa079a5025e"
+        },
+        "terminal": {
+          "bytes": 214236,
+          "sha256": "39dad937791b18d594c17407886521adc584d7645b5f49b212218d19aa9750c7"
+        },
+        "resource": {
+          "bytes": 6923,
+          "sha256": "6101bc385894bc4812a02585afd35227e4292d39700fbb804253dd8f1eba5807"
+        },
+        "outer_release": {
+          "bytes": 6463,
+          "sha256": "28fc099cd8f85d443deb8e31667ecc92b1962a4ac5b05c0071b5991f86462b8d"
+        },
+        "app_task_terminal": {
+          "bytes": 6140,
+          "sha256": "891499dba43b4ff6dbf584d89c2a42673f8b9415c35a702b55afdfc93f6a40eb"
+        },
+        "app_worker_terminal": {
+          "bytes": 4761,
+          "sha256": "a471a487f96e2082a155ef38df1330bbc622448411c5a2e4d9a0a9ebd97b6b19"
+        },
+        "native_terminal": {
+          "bytes": 1199,
+          "sha256": "511da38d68ada9a9b655b3e512f86bca42a39a50c3315feb0b57f111d3e17155"
+        },
+        "generation_cleanup": {
+          "bytes": 1394,
+          "sha256": "13dc0cc063222527ad5fb3b030bbbf21accbe5572aff9c579be8b1dbcb5ac36b"
+        },
+        "native_request": {
+          "bytes": 1791,
+          "sha256": "54cd501f73a0107adcf09ad791bb35059662b03d56b7d4b385e92c2adbdf2436"
+        },
+        "native_ready": {
+          "bytes": 2518,
+          "sha256": "7e73027da6ec49b3d2c566c05088abeaaaf2608aa38101a95457f85b65a1684b"
+        },
+        "runtime_map": {
+          "bytes": 64918,
+          "sha256": "465a656668fef7e05b4eae903656d11abe3645220d5c4809325df55e64e6a468"
+        },
+        "app_prepared": {
+          "bytes": 1798,
+          "sha256": "53bd4f80b04d777520be2e94931dd2589babde8de9f2862d5dbf83a45db60713"
+        },
+        "app_request": {
+          "bytes": 4115,
+          "sha256": "8f71f08d75682a223bde734ad06c212f19e4b442eb58f071dcfc6aac00158814"
+        },
+        "preparation_pending": {
+          "bytes": 1452,
+          "sha256": "a2fe893e9b43b1518c8aba2e398a7057443433e6203e67cfd3b2ea72a05c7d56"
+        },
+        "memory_samples": {
+          "bytes": 11474,
+          "sha256": "45ec40b49d62775e26afb18b3fc9562b00b95e3129f5b7fd016419e8b566539a"
+        },
+        "production_runtime_pins": {
+          "bytes": 6796,
+          "sha256": "8a66e4e2b9ff4dcbde5e661554a04836cf87287617a28189719743ed9b9f5417"
+        },
+        "production_model_descriptor": {
+          "bytes": 2096,
+          "sha256": "8264971821fc2d9a196b0c83e6bf187a97aaafa4aca666107b9dc90aa87ddb09"
+        }
+      }
+    },
+    "ctrip_qwen": {
+      "schema": "hepta.public588.ctrip-authentication-blocked-case.v1",
+      "version_code": 588,
+      "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+      "application": "Ctrip",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "complete_business_pass": false,
+      "status": "AUTHENTICATION_REQUIRED",
+      "business": {
+        "goal_verified": false,
+        "tool_workflow_complete": false,
+        "model_rounds": 4,
+        "action_attempts": 4,
+        "physical_input_count": 0,
+        "external_model_used": false
+      },
+      "query": {
+        "origin": "北京",
+        "destination": "上海",
+        "departure_date": "2027-01-20",
+        "trip": "one_way",
+        "cabin": "economy",
+        "adults": 1,
+        "children": 0,
+        "infants": 0,
+        "calendar_date_selected_and_returned_form_readback_verified": true,
+        "calendar_year_source": "actual calendar header, selected literal day and returned form",
+        "form_fields_verified": 8,
+        "actual_query_accepted": true,
+        "actual_query_input_route": "actual_AX_click",
+        "flight_results_verified": false,
+        "flight_prices_verified": false,
+        "calendar_auxiliary_prices_used_as_flight_fares": false
+      },
+      "authentication_boundary": {
+        "one_tap_login_page_observed": true,
+        "unregistered_number_automatic_registration_notice_observed": true,
+        "login_consent_registration_not_performed": true,
+        "requires_user_decision_and_account_access": true,
+        "all_anonymous_ctrip_queries_require_login_claimed": false
+      },
+      "cleanup": {
+        "task_cleanup_known": true,
+        "model_process_exit_observed": true,
+        "model_exit_code": 0,
+        "model_receipt_valid": true,
+        "broker_exit_code": 0,
+        "broker_output_eof": true,
+        "owned_live_tasks_and_recents_absent": true,
+        "outer_owned_release_verified": true,
+        "other_tasks_modified": false
+      },
+      "interpretation": {
+        "calendar_obstruction_crossed_in_this_case": true,
+        "all_calendar_layouts_verified": false,
+        "flight_complete_passes": 0,
+        "release_goal_fields_are_cleanup_only": true,
+        "previous586_failure_preserved": true
+      },
+      "evidence_commitments": {
+        "terminal": {
+          "bytes": 94244,
+          "sha256": "5abad451ae9d786b42d848948df6401be7247c9392cc6d0f37b1224ab817ac9b"
+        },
+        "resource": {
+          "bytes": 6181,
+          "sha256": "61e598b2cfbe9ca77672aa236a9559691e5d8bb87c860de981e3d79c8a702994"
+        },
+        "authentication_page": {
+          "bytes": 43954,
+          "sha256": "bc110e9ad2d9bdcfd41b66720ccaab63ea6345a08e6ad818bf99a8cbe7f379fc"
+        },
+        "outer_release": {
+          "bytes": 5440,
+          "sha256": "adf538ab08a00789fd67996e9d7af3296b9de15a3ccef8bc19edbdecec666608"
+        }
+      }
+    },
+    "qwen_calculator": {
+      "schema": "hepta.public588.calculator-qwen-completed-case.v1",
+      "version_code": 588,
+      "signed_apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+      "application": "Calculator",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "case": "Clear, enter731*29, evaluate and verify the current calculator display",
+      "passed": true,
+      "pass_cases_in_this_record": 1,
+      "distinct_apps_in_this_record": 1,
+      "business": {
+        "goal_verified": true,
+        "tool_workflow_complete": true,
+        "model_rounds": 1,
+        "action_attempts": 8,
+        "clear_actions": 1,
+        "accepted_expression_keys": 6,
+        "equals_actions": 1,
+        "requested_expression": "731*29",
+        "observed_result": "21,199",
+        "exact_numeric_match": true,
+        "result_from_fresh_current_ax": true,
+        "result_directly_typed": false,
+        "model_report_used_as_business_proof": false,
+        "physical_input_count": 0,
+        "external_model_used": false
+      },
+      "cleanup": {
+        "task_cleanup_known": true,
+        "model_process_exit_observed": true,
+        "model_exit_code": 0,
+        "model_receipt_valid": true,
+        "broker_exit_observed": true,
+        "broker_exit_code": 0,
+        "broker_output_eof": true,
+        "broker_output_overflow": false,
+        "broker_output_read_failed": false,
+        "owned_live_tasks_and_recents_absent": true,
+        "outer_owned_release_verified": true,
+        "other_tasks_modified": false
+      },
+      "interpretation": {
+        "release_goal_fields_are_cleanup_only": true,
+        "early_host_lock_refusal_not_counted_as_app_failure": true,
+        "represents_all_calculator_prompts_passed": false,
+        "emergency_force_phone_qualification_claimed": false
+      },
+      "evidence_commitments": {
+        "capture": {
+          "bytes": 2911754,
+          "sha256": "7354877b23d160d388697aebf99786d757d75173938c120c07c09cff1eecb5c8"
+        },
+        "terminal": {
+          "bytes": 70064,
+          "sha256": "a55c1d3520f8c782a040d0e3e58b8dbaf0b56d9b1519ee3eb15b0e8e01aca7ab"
+        },
+        "resource": {
+          "bytes": 5403,
+          "sha256": "2562583dc531b0cfe4cd9c9417e10a25be3a8709361d8a224786a4cf55f2c095"
+        },
+        "outer_release": {
+          "bytes": 5255,
+          "sha256": "787635e6c1d218db9251f97035b3859765601e5da8566d38cf362aa15b1b8850"
+        }
+      }
+    }
+  },
+  "unverified": [
+    "Later Xiaomi shopping and HOME matrix outcomes",
+    "Fixed32-request matched benchmark",
+    "GPU comparison and PMU/operator-utilization measurement",
+    "Power, temperature and FPS",
+    "USB or HOST disconnection execution",
+    "Concurrent human use of the physical screen",
+    "Lock-screen execution"
+  ],
+  "raw_phone_logs_published": false,
+  "device_identity_or_task_identity_published": false,
+  "source_runtime_changes_by_this_documentation": 0,
+  "settings_restoration": {
+    "schema": "hepta.public588.qwen-restore-fact.v1",
+    "verified_by_root_from_original_result": true,
+    "passed": true,
+    "profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "own_settings_scope_released": true,
+    "not_business_pass": true,
+    "future_global_idle_inferred": false,
+    "original_result": {
+      "bytes": 57025,
+      "sha256": "1e8cbc0f9f3e0ceafb42bda280d49d0c1b08d85a22f18e709ab28a353e60d1b9"
+    }
+  }
+}

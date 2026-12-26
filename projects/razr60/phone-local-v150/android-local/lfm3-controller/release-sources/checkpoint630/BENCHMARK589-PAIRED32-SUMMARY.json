@@ -1,0 +1,782 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "cleanup": 8,
+      "format": 8,
+      "model": "qwen3.5-4b-q4_0",
+      "order": "forward",
+      "requests": 8,
+      "semantic": 6
+    },
+    {
+      "batch": 2,
+      "cleanup": 8,
+      "format": 8,
+      "model": "minicpm5-moe15b-q3k-compact-r1",
+      "order": "forward",
+      "requests": 8,
+      "semantic": 7
+    },
+    {
+      "batch": 3,
+      "cleanup": 8,
+      "format": 8,
+      "model": "minicpm5-moe15b-q3k-compact-r1",
+      "order": "reverse",
+      "requests": 8,
+      "semantic": 7
+    },
+    {
+      "batch": 4,
+      "cleanup": 8,
+      "format": 8,
+      "model": "qwen3.5-4b-q4_0",
+      "order": "reverse",
+      "requests": 8,
+      "semantic": 6
+    }
+  ],
+  "candidate592": {
+    "build_passed": true,
+    "installed": false,
+    "phone_business_pass_claimed": false,
+    "public_rebuild_passed": true,
+    "signing_passed": true
+  },
+  "cleanup_status": {
+    "final_qwen_and_mini5": "retain",
+    "old10_delete_r2": "not independently recorded as complete by this source set"
+  },
+  "collection_scope": {
+    "new_inferences_by_this_report": 0,
+    "original_phone_inferences": 32,
+    "owner_graphs_included": false,
+    "phone_operations_by_this_report": 0,
+    "private_paths_included": false,
+    "raw_outputs_included": false,
+    "worker_ids_included": false
+  },
+  "design": {
+    "cold": "new original worker and first model instance load; OS page cache uncontrolled",
+    "conditions": [
+      "cold",
+      "warm"
+    ],
+    "device_restart": false,
+    "independent_business_cases_claimed": false,
+    "models": 2,
+    "order": "Qwen forward, Mini5 forward, Mini5 reverse, Qwen reverse",
+    "original_batches": 4,
+    "page_cache_flush": false,
+    "real_requests": 32,
+    "repeats_per_model_case_condition": 2,
+    "shared_app_force_stop": false,
+    "unique_archived_cases": 4,
+    "unique_original_workers": 16,
+    "warm": "second identical input in that same original instance"
+  },
+  "limits": {
+    "business_actions_dispatched_from_benchmark": false,
+    "different_tokenizers_directly_comparable": false,
+    "equal_thermal_state_claimed": false,
+    "hardware_counters_measured": false,
+    "score_or_gold_modified": false,
+    "semantic_quality_inferred_from_tokens_per_second": false,
+    "system_available_is_model_peak": false,
+    "temperature_control_claimed": false,
+    "universal_best_model_claimed": false
+  },
+  "metric_definitions": {
+    "app_callback_wall_ms": "Original callback_elapsed_ms minus submitted_elapsed_ms; includes preparation/wait inside that request path, excludes full business workflow and full worker cleanup.",
+    "decode_tokens_per_second": "Native tokenizer-dependent decode rate, not directly comparable cross-model text throughput or business success.",
+    "maximum_child_pss_bytes": "Recorded child-process sample only; Qwen unavailable in this batch; not full DSP or total model peak.",
+    "mem_available_after_bytes": "Whole-device MemAvailable at App callback; not model or DSP peak.",
+    "mem_available_before_bytes": "Whole-device MemAvailable at App request submission; not per-model memory.",
+    "ttft_ms": "Backend-native request clock, distinct from first instance loading and App callback clock."
+  },
+  "models": [
+    {
+      "cleanup_verified": 16,
+      "cleanup_verified_scope": "requests whose original worker has a verified normal-close result; each cold/warm pair shares one close",
+      "conditions": {
+        "cold": {
+          "app_callback_wall_ms": {
+            "maximum": 15049,
+            "median": 13102.5,
+            "minimum": 10513,
+            "recorded_count": 8
+          },
+          "decode_tokens_per_second": {
+            "maximum": 17.29596896688064,
+            "median": 16.555131402563326,
+            "minimum": 15.6387026613463,
+            "recorded_count": 8
+          },
+          "mem_available_after_bytes": {
+            "maximum": 5413019648,
+            "median": 5301551104,
+            "minimum": 5093117952,
+            "recorded_count": 8
+          },
+          "mem_available_before_bytes": {
+            "maximum": 9266966528,
+            "median": 9079648256,
+            "minimum": 8895848448,
+            "recorded_count": 8
+          },
+          "prefill_ms": {
+            "maximum": 2119.091,
+            "median": 425.3835,
+            "minimum": 395.589,
+            "recorded_count": 8
+          },
+          "ttft_ms": {
+            "maximum": 2120.666,
+            "median": 427.01649999999995,
+            "minimum": 397.243,
+            "recorded_count": 8
+          }
+        },
+        "warm": {
+          "app_callback_wall_ms": {
+            "maximum": 3878,
+            "median": 2810,
+            "minimum": 1216,
+            "recorded_count": 8
+          },
+          "decode_tokens_per_second": {
+            "maximum": 17.394880562401337,
+            "median": 16.790433480102816,
+            "minimum": 15.592787667441481,
+            "recorded_count": 8
+          },
+          "mem_available_after_bytes": {
+            "maximum": 5404704768,
+            "median": 5297481728,
+            "minimum": 5164466176,
+            "recorded_count": 8
+          },
+          "mem_available_before_bytes": {
+            "maximum": 5413056512,
+            "median": 5301315584,
+            "minimum": 5087428608,
+            "recorded_count": 8
+          },
+          "prefill_ms": {
+            "maximum": 2120.82,
+            "median": 425.94899999999996,
+            "minimum": 393.507,
+            "recorded_count": 8
+          },
+          "ttft_ms": {
+            "maximum": 2122.379,
+            "median": 428,
+            "minimum": 395.079,
+            "recorded_count": 8
+          }
+        }
+      },
+      "counts_by_case": [
+        {
+          "case": "Notes",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        },
+        {
+          "case": "Flight",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 0
+        },
+        {
+          "case": "Product",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        },
+        {
+          "case": "Read-only",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        }
+      ],
+      "counts_by_condition": {
+        "cold": {
+          "cleanup": 8,
+          "format": 8,
+          "requests": 8,
+          "semantic": 6
+        },
+        "warm": {
+          "cleanup": 8,
+          "format": 8,
+          "requests": 8,
+          "semantic": 6
+        }
+      },
+      "detailed_native_metrics": [
+        {
+          "condition": "cold",
+          "metrics": {
+            "app_callback_wall_ms": {
+              "maximum": 15049,
+              "median": 13102.5,
+              "minimum": 10513,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "decode_ms": {
+              "maximum": 2955.775,
+              "median": 1691.5315,
+              "minimum": 797.832,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "generated_tokens": {
+              "maximum": 50,
+              "median": 28,
+              "minimum": 13,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "hash_ms": {
+              "maximum": 4061.706,
+              "median": 3538.6045000000004,
+              "minimum": 3176.597,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "maximum_child_pss_bytes": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "model_create_ms": {
+              "maximum": 7127.379,
+              "median": 6230.255,
+              "minimum": 4535.162,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "prefill_ms": {
+              "maximum": 2119.091,
+              "median": 425.3835,
+              "minimum": 395.589,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "ttft_ms": {
+              "maximum": 2120.666,
+              "median": 427.01649999999995,
+              "minimum": 397.243,
+              "missing_count": 0,
+              "recorded_count": 8
+            }
+          }
+        },
+        {
+          "condition": "warm",
+          "metrics": {
+            "app_callback_wall_ms": {
+              "maximum": 3878,
+              "median": 2810,
+              "minimum": 1216,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "decode_ms": {
+              "maximum": 2959.954,
+              "median": 1687.201,
+              "minimum": 775.2,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "generated_tokens": {
+              "maximum": 50,
+              "median": 28,
+              "minimum": 13,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "hash_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "maximum_child_pss_bytes": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "model_create_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "prefill_ms": {
+              "maximum": 2120.82,
+              "median": 425.94899999999996,
+              "minimum": 393.507,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "ttft_ms": {
+              "maximum": 2122.379,
+              "median": 428,
+              "minimum": 395.079,
+              "missing_count": 0,
+              "recorded_count": 8
+            }
+          }
+        }
+      ],
+      "format_correct": 16,
+      "profile": "qwen3.5-4b-q4_0",
+      "requests": 16,
+      "semantic_correct": 12,
+      "unique_cases": 4,
+      "unique_original_tasks": 8,
+      "unique_original_workers": 8
+    },
+    {
+      "cleanup_verified": 16,
+      "cleanup_verified_scope": "requests whose original worker has a verified normal-close result; each cold/warm pair shares one close",
+      "conditions": {
+        "cold": {
+          "app_callback_wall_ms": {
+            "maximum": 27940,
+            "median": 19491.5,
+            "minimum": 17719,
+            "recorded_count": 8
+          },
+          "decode_tokens_per_second": {
+            "maximum": 18.10657384512651,
+            "median": 15.059128616421752,
+            "minimum": 14.368618936243244,
+            "recorded_count": 8
+          },
+          "mem_available_after_bytes": {
+            "maximum": 3030953984,
+            "median": 2932848640,
+            "minimum": 2821132288,
+            "recorded_count": 8
+          },
+          "mem_available_before_bytes": {
+            "maximum": 9420349440,
+            "median": 9114218496,
+            "minimum": 8763826176,
+            "recorded_count": 8
+          },
+          "prefill_ms": {
+            "maximum": 13185.89,
+            "median": 3848.9155,
+            "minimum": 3537.678,
+            "recorded_count": 8
+          },
+          "ttft_ms": {
+            "maximum": 13209,
+            "median": 3857,
+            "minimum": 3547,
+            "recorded_count": 8
+          }
+        },
+        "warm": {
+          "app_callback_wall_ms": {
+            "maximum": 11441,
+            "median": 3745,
+            "minimum": 2399,
+            "recorded_count": 8
+          },
+          "decode_tokens_per_second": {
+            "maximum": 24.636761744036363,
+            "median": 22.325490858753938,
+            "minimum": 18.372801786130296,
+            "recorded_count": 8
+          },
+          "mem_available_after_bytes": {
+            "maximum": 3027468288,
+            "median": 2930096128,
+            "minimum": 2816798720,
+            "recorded_count": 8
+          },
+          "mem_available_before_bytes": {
+            "maximum": 3030978560,
+            "median": 2932645888,
+            "minimum": 2820657152,
+            "recorded_count": 8
+          },
+          "prefill_ms": {
+            "maximum": 10034.092,
+            "median": 1994.2175,
+            "minimum": 1601.248,
+            "recorded_count": 8
+          },
+          "ttft_ms": {
+            "maximum": 10051,
+            "median": 1999.5,
+            "minimum": 1606,
+            "recorded_count": 8
+          }
+        }
+      },
+      "counts_by_case": [
+        {
+          "case": "Notes",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        },
+        {
+          "case": "Flight",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 2
+        },
+        {
+          "case": "Product",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        },
+        {
+          "case": "Read-only",
+          "cleanup": 4,
+          "format": 4,
+          "requests": 4,
+          "semantic": 4
+        }
+      ],
+      "counts_by_condition": {
+        "cold": {
+          "cleanup": 8,
+          "format": 8,
+          "requests": 8,
+          "semantic": 8
+        },
+        "warm": {
+          "cleanup": 8,
+          "format": 8,
+          "requests": 8,
+          "semantic": 6
+        }
+      },
+      "detailed_native_metrics": [
+        {
+          "condition": "cold",
+          "metrics": {
+            "app_callback_wall_ms": {
+              "maximum": 27940,
+              "median": 19491.5,
+              "minimum": 17719,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "decode_ms": {
+              "maximum": 2894.864,
+              "median": 1726.6045,
+              "minimum": 1104.516,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "generated_tokens": {
+              "maximum": 50,
+              "median": 26,
+              "minimum": 16,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "hash_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "maximum_child_pss_bytes": {
+              "maximum": 229707776,
+              "median": 94593536,
+              "minimum": 91549696,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "model_create_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "prefill_ms": {
+              "maximum": 13185.89,
+              "median": 3848.9155,
+              "minimum": 3537.678,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "ttft_ms": {
+              "maximum": 13209,
+              "median": 3857,
+              "minimum": 3547,
+              "missing_count": 0,
+              "recorded_count": 8
+            }
+          }
+        },
+        {
+          "condition": "warm",
+          "metrics": {
+            "app_callback_wall_ms": {
+              "maximum": 11441,
+              "median": 3745,
+              "minimum": 2399,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "decode_ms": {
+              "maximum": 2379.803,
+              "median": 1205.6779999999999,
+              "minimum": 649.436,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "generated_tokens": {
+              "maximum": 48,
+              "median": 26,
+              "minimum": 16,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "hash_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "maximum_child_pss_bytes": {
+              "maximum": 229707776,
+              "median": 94593536,
+              "minimum": 91549696,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "model_create_ms": {
+              "maximum": null,
+              "median": null,
+              "minimum": null,
+              "missing_count": 8,
+              "recorded_count": 0
+            },
+            "prefill_ms": {
+              "maximum": 10034.092,
+              "median": 1994.2175,
+              "minimum": 1601.248,
+              "missing_count": 0,
+              "recorded_count": 8
+            },
+            "ttft_ms": {
+              "maximum": 10051,
+              "median": 1999.5,
+              "minimum": 1606,
+              "missing_count": 0,
+              "recorded_count": 8
+            }
+          }
+        }
+      ],
+      "format_correct": 16,
+      "profile": "minicpm5-moe15b-q3k-compact-r1",
+      "requests": 16,
+      "semantic_correct": 14,
+      "unique_cases": 4,
+      "unique_original_tasks": 8,
+      "unique_original_workers": 8
+    }
+  ],
+  "original_sources": [
+    {
+      "bytes": 5577,
+      "name": "SUMMARY.json",
+      "sha256": "89705568cd428cc9db725a68a6920929b6ae8292ba7c379aba7f7a31ff31babf"
+    },
+    {
+      "bytes": 58459,
+      "name": "PAIRED-COMPARISON.json",
+      "sha256": "4be07524b83279c9958db513698946871c82bdac28ac54c4c58dce34f7ce1789"
+    },
+    {
+      "bytes": 803,
+      "name": "RESULT.json",
+      "sha256": "ca816f22e1cb410c465b453f1749c901477bbf0cb58bcf2eb4f508968990f1e3"
+    }
+  ],
+  "production_flight": {
+    "automatic_enum_feedback_and_regeneration_implemented": false,
+    "benchmark_shape": {
+      "arguments": [
+        "from_city",
+        "to_city",
+        "departure_date",
+        "adults",
+        "trip_type",
+        "cabin"
+      ],
+      "exact_semantics_scored_after_original_request": true,
+      "root": [
+        "tool",
+        "arguments"
+      ],
+      "string_grammar_permits_wrong_enum": true
+    },
+    "mini5_typed_search_flights_supported": false,
+    "native_typed_path_profile": "qwen3.5-4b-q4_0 / npu / 8192 / 4",
+    "other_specialized_path": "LiteRtInferenceAdapter",
+    "production_shape": {
+      "constants": {
+        "adults": 1,
+        "cabin": "economy",
+        "tool": "search_flights",
+        "trip": "one_way"
+      },
+      "root": [
+        "tool",
+        "from",
+        "to",
+        "departure_date",
+        "adults",
+        "trip",
+        "cabin"
+      ]
+    },
+    "sources": [
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 8066,
+        "name": "GeneralAppSearchProposal.java",
+        "sha256": "8d4357d12af3b3e7afa884984140ff5405bbaffb6c25809dcc949efb2eb41922"
+      },
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 24597,
+        "name": "GeneralAppNativeSearchProposal.java",
+        "sha256": "98ba1a1ed0b225772dafb31c5711396c9c865eaaa81c09854287dde8f727397a"
+      },
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 4911,
+        "name": "LocalToolBenchmarkContract.java",
+        "sha256": "fdc95a3457688720be27c03c0cac16cade2e4969177c16bf0075052d6cc554d7"
+      },
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 42467,
+        "name": "LocalToolBenchmarkSession.java",
+        "sha256": "c730443b99696f62a03098bc474c4527e56f795402c21ce7e421c13cc82ea08f"
+      },
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 84416,
+        "name": "GeneralAppCalendarDateTool.java",
+        "sha256": "be8ad9f07fd87eccc9538be98d06e855d6919597f37e346629e35923c5203fa2"
+      },
+      {
+        "actual589_candidate592_exact_match": true,
+        "bytes": 49382,
+        "name": "LiteRtInferenceAdapter.java",
+        "sha256": "9ca99f0489becdf1d83c4764b8136d6db8fad0ad376d3ad01d332e0a5259850a"
+      }
+    ],
+    "verified_same_code_versions": [
+      589,
+      592
+    ],
+    "wrong_structure_or_exact_enum_rejected": true
+  },
+  "recommendation": {
+    "default": "qwen3.5-4b-q4_0 / npu / 8192 / 4",
+    "retained_option": "minicpm5-moe15b-q3k-compact-r1 / npu / 8192 / 4",
+    "scope": "Deployment choice combining measured local latency, whole-device available memory, and separately verified App tasks; not universal model ranking."
+  },
+  "schema": "hepta.public589.paired32-research-summary.v1",
+  "score_interpretation": {
+    "benchmark_contract": {
+      "actual_input_audit_scope": "Original Qwen reverse prompt.txt, system.txt and grammar.gbnf from this 589 benchmark; the shared LocalToolBenchmarkContract declares only string types for these fields.",
+      "audit": {
+        "bytes": 1371,
+        "file": "BENCHMARK589-CONTRACT-INTERPRETATION.json",
+        "sha256": "23977c312681fcb9bbc3751cc1fde09fb6c10cc5b72ec4d6ace12bcf43005686"
+      },
+      "audited_inputs_contain_economy": false,
+      "audited_inputs_contain_one_way": false,
+      "canonical_enum_values_declared": false,
+      "canonical_normalization_mapping_declared": false,
+      "contract_source": {
+        "bytes": 4911,
+        "file": "source/src/org/trillionnium/hepta/local/LocalToolBenchmarkContract.java",
+        "sha256": "fdc95a3457688720be27c03c0cac16cade2e4969177c16bf0075052d6cc554d7"
+      },
+      "declared_cabin": "string",
+      "declared_trip_type": "string",
+      "gold_cabin": "economy",
+      "gold_trip_type": "one_way"
+    },
+    "default_recommendation_based_on_literal_agreement_difference": false,
+    "default_recommendation_basis": [
+      "Separately verified local App business tasks.",
+      "Measured App callback latency.",
+      "Whole-device MemAvailable snapshots, not model or DSP peak."
+    ],
+    "gold_changed": false,
+    "interpretation_limits": [
+      "single or 单程 versus one_way, and 经济舱 versus economy, do not by themselves establish a conceptual misunderstanding when the canonical strings were not declared.",
+      "The 12/16 and 14/16 counts must not rank these models' semantic understanding or estimate production App completion rates.",
+      "The original six score failures are retained; this explanation does not rescore them as passes.",
+      "Production typed flight uses a separate explicit schema/grammar; current Mini5 typed search_flights support remains false."
+    ],
+    "meaning": "Original GOLD all-field literal agreement rate, not a measure of conceptual or semantic comprehension.",
+    "new_inferences": 0,
+    "original_field_name_definitions": {
+      "batches[].semantic": "Original scorer's all-field literal agreement count.",
+      "models[].counts_by_case[].semantic": "Original scorer's all-field literal agreement count.",
+      "models[].counts_by_condition.*.semantic": "Original scorer's all-field literal agreement count.",
+      "models[].semantic_correct": "Original scorer's all-field literal agreement count.",
+      "production_flight.benchmark_shape.exact_semantics_scored_after_original_request": "Historical wording: the original post-request check compared literal values against GOLD; it did not independently establish conceptual understanding.",
+      "production_flight.benchmark_shape.string_grammar_permits_wrong_enum": "Historical wording: strings differing from GOLD are allowed; the benchmark did not declare a canonical enum that these strings violated."
+    },
+    "original_outputs_changed": false,
+    "original_score_counts_and_failures_preserved": true,
+    "original_score_field_names_preserved": true,
+    "original_scores": {
+      "mini5": {
+        "literal_agreement": 14,
+        "requests": 16
+      },
+      "qwen": {
+        "literal_agreement": 12,
+        "requests": 16
+      }
+    },
+    "phone_operations": 0,
+    "scorer_changed": false
+  },
+  "source_observation_version": 589,
+  "version_scope": "All benchmark requests and cited completed business cases are version589; this report does not infer the current installation from later in-flight upgrades."
+}

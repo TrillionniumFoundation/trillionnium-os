@@ -1,0 +1,21 @@
+{
+  "android_resolver_executed": false,
+  "business_acceptance": false,
+  "cases": 29,
+  "checks": 146,
+  "compiled_app": {
+    "bytes": 6640523,
+    "sha256": "78bd2f438483757e8f11114795f46272dcdab2603a2d754b2bc6831086cd08a6"
+  },
+  "fixture_scope": "HOST immutable catalogue and adapter-configuration metadata; production session eligibility, explicit target consumption, authorization, target predicate and note fields execute.",
+  "fresh_installation_read_executed": false,
+  "model_generations": 0,
+  "parent_Java_suites_reexecuted_on527": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_fixtures_distributed": false,
+  "production_overlay": false,
+  "reported_production_class_origins": 9,
+  "schema": "hepta.notally-routing527.public-host-summary.v1",
+  "scope": "Package-bound leading Notally/NotallyX/package aliases, original owner spans, ambiguity, identity and authority refusals. This HOST result does not establish Android or model behavior."
+}

@@ -1,8 +1,17 @@
-# Hepta user guide — 629 source checkpoint
+# Hepta phone guide — latest installed 632
+
+Actual 632 and its controller bindings are verified. Ordinary Main/General/Notally retains the reviewed locking, single-action, deadline and release rules. The successful 630 LFM3 saved-note case remains versioned. An independently audited peer Qwen Notally task on 632 also passed; the peer Ctrip and Xiaomi tasks failed. Those original peer runs are not new Root runs. A settings session can change the model, so read the current card before use. [632 facts](INSTALLATION632-CONTROLLER-FACTS.json) · [630 Note](PHONE-NOTALLY630-LFM3-FACTS.json)
+
+Review a specific-operation confirmation in the same owned task window. The original 90-second deadline remains; there is no automatic approval, Start replay or lease extension. Wait for another owner's configuration/business window to be released normally.
+
+The current source is the exact 632 public tree. In this version, typed flight/product/Moto routes still require the eligible Qwen configuration. The prepared 634 LFM3 search extension has not been installed. Review the [autonomy and shopping limits](AUTONOMY-AND-SHOPPING632.md) before relying on an unattended transaction.
+
+## Preserved version-specific controls and examples
+
 
 Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-The last verified phone installation is 629 / `0.629.0-local-bg-litert`. Its normal 627→629 upgrade and C/U publication completed, preserving Qwen NPU / 8192 / 4 at installation time. The controls below are unchanged. The first repaired Moto task failed with `No value for replay_allowed`; a saved-and-reopened exact note is not yet proved. The versioned 626 cohort retains three Qwen tasks and zero business passes. [Current status](STATUS.json) · [629 installation](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
+At the preserved 629 checkpoint, the verified phone installation was 629 / `0.629.0-local-bg-litert`. Its normal 627→629 upgrade and C/U publication completed, preserving Qwen NPU / 8192 / 4 at installation time. The controls below are unchanged. The first repaired Moto task failed with `No value for replay_allowed`; a saved-and-reopened exact note is not yet proved. The versioned 626 cohort retains three Qwen tasks and zero business passes. [Current status](STATUS.json) · [629 installation](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
 
 The later JD629 task reached a verification-code confirmation and expired naturally with neither approval nor rejection. No SMS-send action executed; zero action attempts and false business completion remain. Notally629 had not been created at that checkpoint. The build-host SSH connection then stopped returning a banner and later recovered. The original JD release body and state were read after recovery and verify owned release; no task was replayed. Subsequent Phone work requires its own original result. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection facts](HOST-CONNECTION629-FACTS.json)
 

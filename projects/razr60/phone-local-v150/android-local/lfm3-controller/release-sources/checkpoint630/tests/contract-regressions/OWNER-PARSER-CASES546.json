@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "body": "手机本地模型后台操作测试546-Qwen。",
+        "title": "Hepta546本地验收Qwen50d"
+      },
+      "id": "qwen_notally",
+      "owner": "在 Notally 新建一条备忘录，标题为“Hepta546本地验收Qwen50d”，正文为“手机本地模型后台操作测试546-Qwen。”。保存后从列表重新打开，核对标题和正文。",
+      "owner_sha256": "7b77e36718395b650af3c83c520adcb687bce5bf541e4b4de0fe8bc26d55736e",
+      "owner_utf8_bytes": 203,
+      "package": "com.philkes.notallyx",
+      "selection_mode": "general"
+    },
+    {
+      "expected": {
+        "body": "手机本地模型后台操作测试546-Mini。",
+        "title": "Hepta546本地验收Mini50d"
+      },
+      "id": "mini_notally",
+      "owner": "在 Notally 新建一条备忘录，标题为“Hepta546本地验收Mini50d”，正文为“手机本地模型后台操作测试546-Mini。”。保存后从列表重新打开，核对标题和正文。",
+      "owner_sha256": "f75a98b46a2b61bd9bfe45873d8e0878d070908560d27def11e4abefc143b80c",
+      "owner_utf8_bytes": 203,
+      "package": "com.philkes.notallyx",
+      "selection_mode": "general"
+    },
+    {
+      "expected": {},
+      "id": "qwen_calculator5232",
+      "owner": "在计算器中计算1234+3998，读取页面上实际显示的计算结果。",
+      "owner_sha256": "2277d0402276958864a35d53f12c3b7a6563c487bc23b2dff0b2eca7d2bedb16",
+      "owner_utf8_bytes": 78,
+      "package": "com.motorola.cn.calculator",
+      "selection_mode": "general"
+    },
+    {
+      "expected": {},
+      "id": "qwen_flight",
+      "owner": "在携程查询2027年1月20日北京到上海的单程机票，1名成人，查看真实航班和票价。不提交订单，不支付。",
+      "owner_sha256": "210b1f11607326c2a794ec09c9ddb866d4660d07000d1b48e77df940992213b3",
+      "owner_utf8_bytes": 137,
+      "package": "ctrip.android.view",
+      "selection_mode": "general"
+    },
+    {
+      "expected": {},
+      "id": "qwen_xiaomi_search_preview",
+      "owner": "在小米商城搜索“小米手环”，查看搜索结果和商品信息。只做搜索与预览，不加购物车、不下单、不支付。",
+      "owner_sha256": "7e2b5cdd828669128c58319bdc258a39e2d7b08178fdf620095ef14b7a32715b",
+      "owner_utf8_bytes": 144,
+      "package": "com.xiaomi.shop",
+      "selection_mode": "general"
+    },
+    {
+      "expected": {
+        "body": "Hepta546-Moto-50d-r1：手机本地NPU后台备忘录测试。",
+        "title": null
+      },
+      "id": "qwen_moto_body_only",
+      "owner": "在工作资料10的 Moto 笔记里新建并保存一条笔记，正文为“Hepta546-Moto-50d-r1：手机本地NPU后台备忘录测试。”，然后从笔记列表重新打开并核对正文。",
+      "owner_sha256": "66b0c5834dd31245da55d17fa5bc0c23e755c27662f60c206735d5bcc1a0c5b2",
+      "owner_utf8_bytes": 196,
+      "package": "com.motorola.stylus",
+      "selection_mode": "manual"
+    }
+  ],
+  "schema": "hepta.public546.authored-owner-parser-cases.v1",
+  "scope": "authored instructions for HOST parser tests; no captured phone data"
+}

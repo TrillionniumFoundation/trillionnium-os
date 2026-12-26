@@ -1,0 +1,157 @@
+{
+  "binding": {
+    "bytes": 216380,
+    "sha256": "e85583df5946b344f77839be7eedb19b2068ac0a3749390387587b72415094c0"
+  },
+  "current_idle_inferred": false,
+  "freeze": {
+    "bytes": 9619,
+    "sha256": "a836627221463cf7378938b96abd41fc98adc6bedd55a28701c2152eeb0c7906"
+  },
+  "frozen_files": 34,
+  "installation_facts": "INSTALLATION624-FACTS.json",
+  "mini_signed_and_installed_configuration_bound": true,
+  "moto_reader": "PUBLIC-QUALIFICATION624.json",
+  "ordinary_loaders": 20,
+  "original_publication": {
+    "bytes": 3353,
+    "sha256": "a1cea02e68f8742d746f563bf22cf504d5fadd3814b750c114c02440c5eebfb7"
+  },
+  "passed": true,
+  "phone_business_success_claimed": false,
+  "published": true,
+  "runtime_dependencies": 23,
+  "schema": "hepta.public624.controller-facts.v1",
+  "separate_mini_loaders": 1,
+  "separate_web_loaders": 1,
+  "source_count": 31,
+  "source_phone_operations": 0,
+  "source_pins": {
+    "CREATE_AND_REVIEW.py": {
+      "bytes": 5418,
+      "sha256": "1600ad5bfc9339cba346f6e69fb1a734c5f4304c9112f7df5348fde032ce807e"
+    },
+    "OBSERVE.py": {
+      "bytes": 5065,
+      "sha256": "d1268c8259116797ccf5ccdb8e6fa4bee15759432b920eb46e6b81f761754b88"
+    },
+    "REVIEW_START.py": {
+      "bytes": 13731,
+      "sha256": "be342a1d5ebdfb758ab9994615af04a77b4cc9386ec29309a136baeb8d2f796b"
+    },
+    "source/main_scroll_predicate.py": {
+      "bytes": 9847,
+      "sha256": "33fbb0d8be844cec9625b63384e6526be33e156a6efe9f4c5a756dfe7462fd5a"
+    },
+    "source/ordinary_activation_consumer.py": {
+      "bytes": 33862,
+      "sha256": "d45b9cd59f15444939bf07ee78eca1c687aa474aa63458748fafe46c041f61e7"
+    },
+    "source/ordinary_calculator_workflow.py": {
+      "bytes": 22574,
+      "sha256": "67587f662384cc7f5da0214c38c563b44994cc0cc96a7a69ccd4153d92604379"
+    },
+    "source/ordinary_contacts_model_read.py": {
+      "bytes": 74581,
+      "sha256": "524d80be936fa116c9e474c1523e4eb054db57607b3bd67f296f95dd7631ee08"
+    },
+    "source/ordinary_controller_handoff.py": {
+      "bytes": 21384,
+      "sha256": "929dd5f058dce28e9e16f989c6ac28b41c45387be3b5abbcd319fa6f7838ea63"
+    },
+    "source/ordinary_explicit_readonly.py": {
+      "bytes": 98293,
+      "sha256": "0372346dcae938940c3fc1a146074f75d62a25a738a7e7feccc0eb824ecb1fc3"
+    },
+    "source/ordinary_flight_calendar.py": {
+      "bytes": 286399,
+      "sha256": "d1aa229c1ae97f29ed0df4abcf1390c424cc32ef860d00101c7ab32e0b2bc84a"
+    },
+    "source/ordinary_general_read.py": {
+      "bytes": 77069,
+      "sha256": "aec3c0f6fc7ef635b6ac3bb68518d94966b21cdad4c3e87e1027896e4d0c8231"
+    },
+    "source/ordinary_litert_cleanup.py": {
+      "bytes": 17752,
+      "sha256": "bb3d5f5e5e61694a5f6c9a117120454ff9eb9e13ebb52fa255a4b33806d4073d"
+    },
+    "source/ordinary_mini5_cleanup.py": {
+      "bytes": 92006,
+      "sha256": "760a0168d8293d8d53f5536bfcd74a5bee38c684454d8454c4b98354fda92d1f"
+    },
+    "source/ordinary_moto_notes.py": {
+      "bytes": 56138,
+      "sha256": "e62d2a7a99f5f3967e1ea4d29027c13f00ebe7606ae6f964456ff00cedf21ed9"
+    },
+    "source/ordinary_native_tool_receipts.py": {
+      "bytes": 55056,
+      "sha256": "a089e4f4149513f59f84673505d2077875ec4d090e7789e62cf16e1184caf630"
+    },
+    "source/ordinary_notally_workflow.py": {
+      "bytes": 172190,
+      "sha256": "b3f6b95269a8eee7c3fb6a42054fac64b3836d02a8ec90b9a37958e29cba7393"
+    },
+    "source/ordinary_owner_preselection.py": {
+      "bytes": 32585,
+      "sha256": "5518dece50308f719b5fe0bb0998766895d53241f45ed7f93d0ea83b924af97d"
+    },
+    "source/ordinary_product_workflow.py": {
+      "bytes": 276322,
+      "sha256": "1a3140e3bb555f2f0e2823cac72c68fbdd6da453261e1ee01562a94099bad3fb"
+    },
+    "source/ordinary_shopping_preview.py": {
+      "bytes": 79031,
+      "sha256": "53004712c2ea0cbc2ec47b8e0644e58932fb93749cb348643c422a262030a8d9"
+    },
+    "source/ordinary_shopping_transaction.py": {
+      "bytes": 40325,
+      "sha256": "d2e7ccafa1170b43e1bd6db536223b410abc85a6da8c371a031b16a0b7a2537a"
+    },
+    "source/ordinary_single_ax_mini.py": {
+      "bytes": 43220,
+      "sha256": "0afec2a192503579914b96d0f98db39bb29a7249ee99e0ff430cb8a4824f9c56"
+    },
+    "source/ordinary_single_ax_read.py": {
+      "bytes": 41918,
+      "sha256": "3fd7eae999af8ff66786a637766eae8cfd31df77aa4ce698c9cf59e325f193ff"
+    },
+    "source/ordinary_start_refusal.py": {
+      "bytes": 82264,
+      "sha256": "cddcb1a2b73132ed10fd2689834c05b4e08c5420391c42d75b0aea4ca2a12768"
+    },
+    "source/ordinary_task_driver.py": {
+      "bytes": 338513,
+      "sha256": "2b4666f71fd4c3d97d299c4fc92cee54dd179cf40e7be5478c5269867d9aa50f"
+    },
+    "source/ordinary_webflight.py": {
+      "bytes": 52431,
+      "sha256": "170b6060573f2c00f3e473039c94f9f2797fee7838cb4c771adbd7ea18a5acf1"
+    },
+    "source/ordinary_xiaomi_home_readonly.py": {
+      "bytes": 20697,
+      "sha256": "f18e5bef36af24ea06835816a4740f10d88e94ae54b2d8eda5085c48d78bba25"
+    },
+    "source/protocol/fresh_observation.py": {
+      "bytes": 27846,
+      "sha256": "3631fe73c96a11a68b2b47d6a58c132150d0a26706acc91663a7fa4795cba18c"
+    },
+    "source/protocol/owned_session.py": {
+      "bytes": 24251,
+      "sha256": "f066455de2ee7e235971733e8b70cf50ffe142e1c26a45a2cde7949945bc3aca"
+    },
+    "source/protocol/physical_power.py": {
+      "bytes": 11169,
+      "sha256": "6455eb0e6c0d93d2d3902a30de1643eb21e12faaae84619c236a050f9890f872"
+    },
+    "source/protocol/policy_transport.py": {
+      "bytes": 19963,
+      "sha256": "af2f0cf5ce6355be085459f4f5bb8a72d5ca341899f7ce7b4ba83632d1a45d1f"
+    },
+    "source/protocol/ui_common.py": {
+      "bytes": 419,
+      "sha256": "06ce5cec1572437883d064c6e07cae69e92f53785339ddebf18d28285cd6901e"
+    }
+  },
+  "version_code": 624,
+  "version_name": "0.624.0"
+}

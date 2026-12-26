@@ -1,0 +1,25 @@
+{
+  "benchmark_32_request_phone_result": null,
+  "case_count": 4,
+  "case_ids": [
+    "notes579",
+    "flight579",
+    "product579",
+    "readonly557"
+  ],
+  "corpus": {
+    "bytes": 1060,
+    "path": "source/assets/local-tool-benchmark/corpus.json",
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "kind": "public_synthetic",
+  "phone_benchmark_requests_executed_by_public_projection": 0,
+  "private_corpus_included": false,
+  "private_corpus_or_gold_used_by_public_build": false,
+  "private_gold_included": false,
+  "private_public_scores_comparable": false,
+  "production_java_changed_for_publication": false,
+  "production_parser_supports_public_synthetic": true,
+  "schema": "hepta.public586.benchmark-publication.v1",
+  "version_code": 586
+}

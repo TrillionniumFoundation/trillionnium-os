@@ -1,16 +1,21 @@
 {
-  "native_input_manifest": "NATIVE-RUNTIME629.json",
-  "no_private_paths_or_phone_evidence_distributed": true,
-  "phone_business_claimed": false,
-  "production_source_parent_version": 626,
-  "public_projection_parent_version": 626,
-  "qualified_complete_jar": {
-    "bytes": 7555907,
-    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+  "schema": "hepta.public632.source-provenance.v1",
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert",
+  "source_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
   },
-  "schema": "hepta.public629.provenance.v1",
-  "source_build_only": true,
-  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_projection": "SOURCE-PROJECTION629.json",
-  "source_version_code": 629
+  "original_public_distribution_base_version": 629,
+  "source_merge": "complete631 public source with preserved630 Fence/Session and exact ordinary AX returned-child route",
+  "moto_schema": "v3-strict-body",
+  "raw_body_cr_lf_exact": true,
+  "native_members_unchanged_from630": 74,
+  "compiled_app": {
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+  },
+  "build_reuse_evidence": "PUBLIC-BUILD-REUSE632.json",
+  "phone_results_are_separate_evidence": true,
+  "current_source_not_630": true
 }

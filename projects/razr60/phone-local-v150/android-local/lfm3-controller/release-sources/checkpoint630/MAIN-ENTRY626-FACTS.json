@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.public626.ordinary-main-virtual-role.v1",
+  "version_code": 626,
+  "source_changed": [
+    "source/src/org/trillionnium/hepta/local/MainActivity.java",
+    "source/src/org/trillionnium/hepta/background/PublicPermissionControllerUi.java",
+    "source/src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java"
+  ],
+  "source_added": "source/src/org/trillionnium/hepta/local/OrdinaryMainVirtualEntry.java",
+  "new_role": "ordinary_main_vd_user_button",
+  "locator_schema": "hepta.ordinary-main-vd-start-locator.v1",
+  "wire_fields": 11,
+  "manifest_launch_mode": 2,
+  "old_physical_main_eight_fields_preserved": true,
+  "old_background_control_eleven_fields_preserved": true,
+  "real_task_token_display_owner_checks_retained": true,
+  "original_deadlines_retained": true,
+  "full_jar_role": {
+    "bytes": 15625,
+    "sha256": "6228e24920c4af39cb93bec4cb9b84e4951dcc69d8e6590bf6ea02a1cde64e76"
+  },
+  "binary_protocol": {
+    "bytes": 3771,
+    "sha256": "cfc37544f4749ccfe8a6baad358a5f2f7ee9b759256c7ade087acfb6c34c150c"
+  },
+  "paired_host_readers": [
+    "ordinary_controller_handoff.py",
+    "ordinary_start_refusal.py"
+  ],
+  "owner_preselection_algorithm_unchanged": true,
+  "phone_executed": true,
+  "phone_ctrip_success": false,
+  "previous623_main_calculator_success_not_relabelled": true,
+  "private_fixtures_distributed": false,
+  "phone_ctrip_observed": {
+    "fact": "PHONE-FLIGHT626-QWEN-FACTS.json",
+    "business_started": true,
+    "actual_date_and_query_observed": true,
+    "flight_result_verified": false,
+    "terminal_reason": "AUTHENTICATION_REQUIRED",
+    "inner_cleanup_known": true,
+    "outer_owned_release_verified": true
+  },
+  "phone_business_passes_inferred_from_entry": 0
+}

@@ -1,0 +1,32 @@
+{
+  "android_operations": 0,
+  "checks": 54,
+  "compiled_app": {
+    "bytes": 6629285,
+    "sha256": "c5c97918fecb385e55a91149c7dc575f2f345172d3c2ef03e9ab1bdafd066028"
+  },
+  "failures": 0,
+  "installed": false,
+  "logical_bytes_created": 56976327528,
+  "model_weight_bytes_read": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_stubs": false,
+  "schema": "hepta.final524.host-filesystem-test.v1",
+  "scope": "Menu asset availability on the real production classes; no model execution or Android task acceptance.",
+  "signed": false,
+  "sparse_files": 94,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 186,
+    "sha256": "8724bc5a5c39df733db7dbebefc4781c112f0e0510a9ce9bc5c7598aab5713e5"
+  },
+  "temporary_files_removed": true,
+  "test_source": {
+    "bytes": 10927,
+    "sha256": "0d98f2280ed80236386610cdce1131a8d1b722f7f105c0ccab4a3cdb48c01032"
+  }
+}

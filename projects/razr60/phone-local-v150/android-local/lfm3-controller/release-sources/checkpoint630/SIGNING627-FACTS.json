@@ -1,0 +1,27 @@
+{
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "credentials_or_private_paths_distributed": false,
+  "installation_claimed": false,
+  "no_internet_permission": true,
+  "original_command_count": 7,
+  "original_product_payload_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "receipt": {
+    "bytes": 4672,
+    "sha256": "235adc79729d2ad5f83bdf941525402038ecb002a7fc2dbc6b139624c5c60f1e"
+  },
+  "schema": "hepta.public627.signing-facts.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80539895,
+    "sha256": "15a5bbbddea822b5e7b7edc3f06ae7d04adb18bfb6047e163556b48935332d1e"
+  },
+  "signer_invocations": 1,
+  "unsigned_apk": {
+    "bytes": 80522112,
+    "sha256": "37c7a7cc25d17e2597cbcc893410cb3e92591594f843979f9b4d25159d4e04eb"
+  },
+  "version_code": 627,
+  "version_name": "0.627.0"
+}

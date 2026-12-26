@@ -1,0 +1,316 @@
+{
+  "actions_dispatched": false,
+  "files": [
+    {
+      "bytes": 669,
+      "path": "native/admission.h",
+      "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
+    },
+    {
+      "bytes": 5150,
+      "path": "native/generation-bridge.c",
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "bytes": 1688,
+      "path": "native/geniex013-engine.h",
+      "sha256": "0c094d13b96a52ccdd6c69e5a5f897a7b116c15e3d1b231e8e3e17d2bcfbefd3"
+    },
+    {
+      "bytes": 292,
+      "path": "native/geniex013-selected.h",
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    {
+      "bytes": 983,
+      "path": "native/guard-io.h",
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "bytes": 2496,
+      "path": "native/link-probe.cpp",
+      "sha256": "71fb7ced9634d7f869cc5fed3c69b32bbdc96e844df9bf01b39f6bac3bd52c4a"
+    },
+    {
+      "bytes": 1826,
+      "path": "native/linked-backends.h",
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/owned-generation.inc",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 8658,
+      "path": "native/private-io.inc",
+      "sha256": "6e147aa013a50eefe39e6cb7fd2f09451254d02083f6dd12979a9c179857555f"
+    },
+    {
+      "bytes": 7208,
+      "path": "native/sha256-dispatch.h",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "bytes": 1641,
+      "path": "native/stage-clock.h",
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    {
+      "bytes": 101411,
+      "path": "native/vlm-worker.cpp",
+      "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+    },
+    {
+      "bytes": 1078,
+      "path": "vendor/llama/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 10446,
+      "path": "vendor/llama/PIN.json",
+      "sha256": "074774e2f7034b38a2ea20d09d1b928db838275a378eb4683a2c6d8622752be2"
+    },
+    {
+      "bytes": 23635,
+      "path": "vendor/llama/common/chat.h",
+      "sha256": "03ed13cee4fe7e69fd6e4a8c878ab9ebc8a4b2e7a4957084d8974a9e29a3d531"
+    },
+    {
+      "bytes": 61010,
+      "path": "vendor/llama/common/common.h",
+      "sha256": "810c6c6ca4af978994205c0621a63a75439e5dad5c9779154c20e302f23b9d5f"
+    },
+    {
+      "bytes": 1297,
+      "path": "vendor/llama/common/jinja/caps.h",
+      "sha256": "937984a046e38c303aa1bc0077d9b29a825211859c06c92d595e629628dfb94c"
+    },
+    {
+      "bytes": 5445,
+      "path": "vendor/llama/common/jinja/lexer.h",
+      "sha256": "c6eac8d9adbcdf0b3bdecc4789a1eadd1c66ec1832fa77e87d430cb45f0d65f5"
+    },
+    {
+      "bytes": 533,
+      "path": "vendor/llama/common/jinja/parser.h",
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "bytes": 28289,
+      "path": "vendor/llama/common/jinja/runtime.h",
+      "sha256": "3bbcbd506c9b6efc373ded10942cfce538df25f9d02fb91a8acc952b8f63cf65"
+    },
+    {
+      "bytes": 2294,
+      "path": "vendor/llama/common/jinja/string.h",
+      "sha256": "9d2cd7d287fdb0246d4762c82a0ae7fe348d22de931ba0946cc6a3e0f0c060a3"
+    },
+    {
+      "bytes": 5189,
+      "path": "vendor/llama/common/jinja/utils.h",
+      "sha256": "a2172202e7378487c6b7eb44700cbcf0cb2e8bdf84f621f364a5272a0238a98d"
+    },
+    {
+      "bytes": 33570,
+      "path": "vendor/llama/common/jinja/value.h",
+      "sha256": "272067856d0d4a651c7c17d586783fcf89cfd2172a44e2740fc2f157109214a9"
+    },
+    {
+      "bytes": 6871,
+      "path": "vendor/llama/common/json-schema.h",
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
+    },
+    {
+      "bytes": 13476,
+      "path": "vendor/llama/common/json.h",
+      "sha256": "a352f31307f1be2bdb34c027b876f42a1c5d1ea775cc8e4f11d703b16c40d22f"
+    },
+    {
+      "bytes": 25053,
+      "path": "vendor/llama/common/peg-parser.h",
+      "sha256": "707fac64d1766d21e9bea3a2e53931335505b71a2b18e2f4ad0c8b63c881bd09"
+    },
+    {
+      "bytes": 6443,
+      "path": "vendor/llama/common/sampling.h",
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29"
+    },
+    {
+      "bytes": 4002,
+      "path": "vendor/llama/common/trie.h",
+      "sha256": "4e17236571ca5b6e617e63519c502d6f0003a76fc5876cc182633f63cb701aa1"
+    },
+    {
+      "bytes": 1139,
+      "path": "vendor/llama/common/unicode.h",
+      "sha256": "219b9257ac567a3e6bcf0f552c9a9ddc01d46a15eb4d2829ae5e069e643f0ec5"
+    },
+    {
+      "bytes": 3689,
+      "path": "vendor/llama/ggml-alloc.h",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "bytes": 29832,
+      "path": "vendor/llama/ggml-backend.h",
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    {
+      "bytes": 7753,
+      "path": "vendor/llama/ggml-cpu.h",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "bytes": 14040,
+      "path": "vendor/llama/ggml-opt.h",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "bytes": 114152,
+      "path": "vendor/llama/ggml.h",
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    {
+      "bytes": 11428,
+      "path": "vendor/llama/gguf.h",
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    {
+      "bytes": 1102,
+      "path": "vendor/llama/llama-cpp.h",
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "bytes": 91980,
+      "path": "vendor/llama/llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    {
+      "bytes": 26453,
+      "path": "vendor/llama/mtmd-helper.h",
+      "sha256": "be910287889be06749c4b836acdac369473661421a15c0120d3cb018197c3d10"
+    },
+    {
+      "bytes": 33458,
+      "path": "vendor/llama/mtmd.h",
+      "sha256": "1dc938cd32f21e38c7c3f0b51ab7a70e5c6e0054590c814eb508bad4c5cc6da8"
+    }
+  ],
+  "geniex_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+  "phone_contacted": false,
+  "public_projection": {
+    "historical_tests_rerun": false,
+    "manifest_scope": "Complete native translation units, headers and pinned vendor headers for the production VLM builder. Historical private test fixtures are excluded; the public directory regression is separate.",
+    "qualified_owner_manifest_sha256": "b50f1c03075435411b945157602ba6380fe8b9eab43a1ec0f4102662e4e9fec1"
+  },
+  "reconstruction": {
+    "baseline_source_manifest_sha256": "cad6df11370e5bb497a8ed3e79a50a5993d9e8acfa290fe716ac498a9367399a",
+    "diagnostics_channel": "existing_stderr",
+    "identity": "new-reconstruction-from-actual-283-not-original-lost-candidate",
+    "no_result_schema_change": true,
+    "production_changes": [
+      "native/vlm-worker.cpp"
+    ]
+  },
+  "resident_directory_identity_revision": {
+    "android_business_verified": false,
+    "file_identity_policy_unchanged": true,
+    "host_qualification": {
+      "bytes": 14343,
+      "local_audit_path_omitted": true,
+      "sha256": "1a3f448c6247224dfb23882e1f66e4ff982cf20a97137cb4e9a0c67337c5aa5e"
+    },
+    "production_changed_files": [
+      "native/private-io.inc"
+    ],
+    "resident_and_java_ownership_gates_unchanged": true,
+    "source_parent_manifest": {
+      "bytes": 13128,
+      "local_audit_path_omitted": true,
+      "sha256": "37668e551601befb2724c0e9fd17fa7f604ff0e60115a9292fc929efe844697a"
+    },
+    "source_patch": {
+      "bytes": 1669,
+      "local_audit_path_omitted": true,
+      "sha256": "54ff8a344d7f7a1767d25d72b3251b68d1473ec28131d90a1c01686929852b83"
+    }
+  },
+  "runtime": [
+    {
+      "bytes": 4452696,
+      "name": "libllama.so",
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+    },
+    {
+      "bytes": 2080200,
+      "name": "libmtmd.so",
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+    },
+    {
+      "bytes": 4347192,
+      "name": "libllama-common.so",
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+    },
+    {
+      "bytes": 30480,
+      "name": "libggml.so",
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    {
+      "bytes": 1064976,
+      "name": "libggml-base.so",
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+    },
+    {
+      "bytes": 898688,
+      "name": "libggml-cpu.so",
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+    },
+    {
+      "bytes": 1177864,
+      "name": "libggml-hexagon.so",
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+    },
+    {
+      "bytes": 1856564,
+      "name": "libggml-htp-v79.so",
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+    },
+    {
+      "bytes": 4829432,
+      "name": "libggml-opencl.so",
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+    }
+  ],
+  "schema": "hepta.vlm.source.v1",
+  "terminal_exit_revision": {
+    "candidate": {
+      "bytes": 101411,
+      "local_audit_path_omitted": true,
+      "sha256": "9aa44f582fcb3f733a07bbcd0f286c2c2eac366252efc4270aeca62fff3c8a74"
+    },
+    "operations": {
+      "bytes": 2966,
+      "local_audit_path_omitted": true,
+      "sha256": "152c1c7120852b0c83340d1c16de066a036db05ab792ec78f2b62fcbb18ad96c"
+    },
+    "parent": {
+      "bytes": 12077,
+      "local_audit_path_omitted": true,
+      "sha256": "c76789682f1181ab8868f854e777f87cb2085047c3043ff5998db32dfe0d7faa"
+    },
+    "phone_operations": 0,
+    "qualification": {
+      "bytes": 8682,
+      "local_audit_path_omitted": true,
+      "sha256": "d2502438abf62067120ba689ba10dfbfa33b9923c352b1b1722477cba92cee0d"
+    }
+  }
+}

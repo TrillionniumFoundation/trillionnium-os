@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.actual632.installation-and-controller-review.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert",
+  "apk_sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4",
+  "actual_install_predecessor": 630,
+  "build_source_parent": 629,
+  "installed": true,
+  "installation_event_scope": "completed installation event; not proof of future idle or business success",
+  "installation_summary": {
+    "bytes": 1896,
+    "sha256": "0c7d2a0effccfded57736b03d18aa3b675e6ff2616aa559be16cc7f91d4bbe19"
+  },
+  "original_install_result": {
+    "bytes": 54560644,
+    "sha256": "d1d750cd8b4d0aa2488432541a1a318a526d4bdd0ef2a2a03d14a01cc5a70723"
+  },
+  "preservation": {
+    "runtime": true,
+    "active_model": true,
+    "complete_archives": true,
+    "history": true,
+    "preferences": true,
+    "accessibility": true,
+    "physical_hardware": true
+  },
+  "retained_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "retained_active_models": [
+    {
+      "bytes": 1049615680,
+      "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+    }
+  ],
+  "installation_inputs": {
+    "main": 0,
+    "cover": 0,
+    "business": 0
+  },
+  "controller": {
+    "source_count": 31,
+    "additional_dependencies": 23,
+    "full_hashed_against_binding": true,
+    "compared_to630": {
+      "whole_source_files_identical": 22,
+      "changed_source_files": 9,
+      "dependency_payloads_identical": 17,
+      "dependencies_rebound": 6
+    },
+    "unchanged_algorithms": [
+      "Phone transport",
+      "canonical locking",
+      "owned create",
+      "Start once",
+      "capture",
+      "tap confirmation",
+      "lease",
+      "release",
+      "supervision core"
+    ],
+    "unchanged_readers": [
+      "General",
+      "native tool receipts",
+      "Notally",
+      "Product",
+      "Flight",
+      "Main handoff",
+      "owner preselection"
+    ],
+    "main_virtual_display_supported": true,
+    "default_entry": "BackgroundControlActivity",
+    "old_sessions_copied": false,
+    "review_tests_or_loaders": 0,
+    "review_phone_operations": 0
+  },
+  "moto": {
+    "schema": "hepta.general-moto-notes-workflow.v3-strict-body",
+    "producer": {
+      "bytes": 23551,
+      "sha256": "5425a0e9429c7e4f20be9ef1ab9eb5cdf646f539e5f88ac25094cde51da85e19"
+    },
+    "reader": {
+      "bytes": 60791,
+      "sha256": "5dd26a4d1cd42913710a32ead2b1d8771e999f493c160a64fc568c98122d5986"
+    },
+    "owner_body_policy": "exact including CR/LF; no normalization",
+    "ordinary_ax_missing_top_level_replay_allowed_supported_in_v3": true,
+    "child_claim_parent_receipt_and_complete_source_graph_required": true,
+    "legacy_v2_not_relabelled_as_v3": true,
+    "business_success_claimed": false
+  },
+  "mini": {
+    "fixed_artifact_domain": "626-to632; all 74 native members exact",
+    "actual_install_predecessor": 630,
+    "artifact_parent_is_not_operational_predecessor": true
+  },
+  "original_review": {
+    "result": {
+      "bytes": 34115,
+      "sha256": "8aa622c5d5432277b89be6d0a623107d0c6267d063fc5ca25e8c8a5d99f19d50"
+    },
+    "patch": {
+      "bytes": 56291,
+      "sha256": "dcddd4e7bc241cf591a25012ebb32d5a3e6558462a9f7eee133758cb341759fe"
+    }
+  },
+  "controller_binding": {
+    "bytes": 30302,
+    "sha256": "c91b75e7ccfe36648ae4898c9a3a198083fd058dd9ae8fbf6d5cdf714937ad49"
+  },
+  "supervisor": {
+    "bytes": 15109,
+    "sha256": "8565a5be9eb45c527dee1bb05c55f9edb92278cb621b0fdafaad67ec94b1588d"
+  },
+  "current_business_acceptance": "PENDING_NEW_ACTUAL632_TASK",
+  "source632_public_projection": "NOT_YET_JOINED_BY_THIS_PUBLICATION",
+  "historical630_note_pass_retained": true,
+  "physical_phone_operations_by_this_review": 0,
+  "private_device_identifiers_distributed": false,
+  "new_notally_admission": {
+    "status": "REFUSED_PREEXISTING_RECOVERY_CONTROLLER",
+    "new_virtual_display": false,
+    "start_dispatched": false,
+    "inputs": 0,
+    "business_failure_inferred": false,
+    "result": {
+      "bytes": 2593,
+      "sha256": "658b4b205b088fe6854b1deccfa81b8c111fbdab07e4b7033684041edf8fac1f"
+    },
+    "state": {
+      "bytes": 1511,
+      "sha256": "8038a99d4dff9e103170a4ff83c5ea59667adc5d52f8cd02a8d190b29c9911a1"
+    },
+    "foreign_scope_kind": "peer model configuration; original Start=false; release not inferred from completed HOST supervision"
+  },
+  "retained_runtime_scope": "Original completed632 installation. A later peer settings session may change the selection; current runtime requires its own readback.",
+  "source630_to632": {
+    "changed_java": 10,
+    "added_java": 1,
+    "manifest_changed": true,
+    "classes_same": 2505,
+    "classes_changed": 32,
+    "classes_added": 1,
+    "classes_total": 2538,
+    "native_same": 74,
+    "native_changed": 0,
+    "fence_source_byte_identical": true,
+    "session_optional_login_source_byte_identical": true,
+    "moto_missing_top_replay_fix_preserved_in_v3": true,
+    "report": {
+      "bytes": 2688,
+      "sha256": "c6a133b1c6110b0e54a84bac0bfb07fd56b2b304c7ac90d6afe243ac003906a3"
+    },
+    "source_patch": {
+      "bytes": 59711,
+      "sha256": "f0f18f7836ebdadde3b6eb33a2a485433a942c48268f4c55d3cf430ec56b3d5f"
+    },
+    "compiled_jar": {
+      "bytes": 7571116,
+      "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+    },
+    "new_tests_by_source_audit": 0
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.public589.mini5-notes-completed-case.v1",
+  "version_code": 589,
+  "signed_apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
+  "application": "Notes (NotallyX)",
+  "case": "Create, save, return to list, reopen and verify exact requested title and body",
+  "passed": true,
+  "complete_cases_in_this_record": 1,
+  "complete_distinct_apps_in_this_record": 1,
+  "business": {
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_rounds": 1,
+    "routing_model_requests": 0,
+    "action_attempts": 5,
+    "save_list_reopen_exact_contents_verified": true,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "model_report_used_as_business_proof": false
+  },
+  "cleanup": {
+    "model_process_exit_observed": true,
+    "model_exit_code": 0,
+    "model_receipt_valid": true,
+    "native_status": "closed",
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "owned_live_tasks_and_recents_absent": true,
+    "outer_owned_release_verified": true,
+    "other_tasks_modified": false,
+    "whole_generation_empty_readbacks": 3,
+    "term_attempts": 0,
+    "kill_attempts": 0,
+    "signal_zero_presence_queries": 3,
+    "signal_zero_is_not_a_termination_signal": true
+  },
+  "runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "model_request": {
+    "tokens": {
+      "generated": 29,
+      "prompt_cache_reused": false,
+      "prompt_evaluated": 209,
+      "prompt_truncated": false,
+      "total_prompt": 209
+    },
+    "timing_ms": {
+      "app_prepare": 12400.30661,
+      "app_prepare_plus_request_intervals": 17323.859421,
+      "app_prepare_start_to_request_accept": 17777.105827,
+      "app_request_submit_to_accept": 4923.552811,
+      "between_prepared_and_request_submit": 453.246406,
+      "native_decode": 1811.272,
+      "native_prompt": 2993.423,
+      "native_ttft": 3000
+    },
+    "derived_decode_tokens_per_second": 16.010847625315247,
+    "backend_evidence": {
+      "all_operators_on_npu_proved": false,
+      "mapped_libraries": [
+        "libm511-hexagon.so",
+        "libm511-cpu.so",
+        "libhepta_minicpm5_moe15b_runner.so",
+        "libcdsprpc.so"
+      ],
+      "model_manifest_sha256": "eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839",
+      "ready_htp_sessions": 2,
+      "ready_target_arch": 79,
+      "runtime_geometry_probed_on_phone": true,
+      "runtime_manifest_sha256": "780c6ee847caaed0981488aab9bbaa90c5d4012c98917f941b35cb3782d91c9b",
+      "selected_compute": "npu",
+      "whole_model_sha256_verified": true
+    },
+    "memory": {
+      "app_separate_sample_count": 4,
+      "dsp_attributed_bytes_measured": false,
+      "full_ram_peak_measured": false,
+      "maximum_sampled_worker_PSS_bytes": 275403776,
+      "minimum_system_MemAvailable_bytes": 2608390144,
+      "native_samples": 56,
+      "sample_interval_seconds": 28.45324077
+    }
+  },
+  "interpretation": {
+    "normal_task_exit_observed": true,
+    "force_path_phone_qualification_claimed": false,
+    "all_shutdown_paths_verified": false,
+    "release_goal_fields_are_cleanup_only": true,
+    "native_business_claim_is_not_general_workflow_authority": true,
+    "request_receipt_retained_worker_is_intermediate_not_final_cleanup": true,
+    "short_sample_is_model_ranking": false,
+    "same_prompt_as_qwen": false,
+    "matched32_request_benchmark": false,
+    "app_prepare_start_to_accept_is_full_workflow_duration": false,
+    "phone_physical_concurrency_tested": false,
+    "usb_or_host_disconnect_tested": false,
+    "lock_screen_execution_tested": false,
+    "power_temperature_fps_measured": false
+  },
+  "evidence_commitments": {
+    "capture": {
+      "bytes": 2220628,
+      "sha256": "52dda324edee016b6430fffec1c936afd54aa459d765e113569046ace5d05f25"
+    },
+    "general_terminal": {
+      "bytes": 211306,
+      "sha256": "3653e8c22ad0e145d359156e3165a52fba5a24f98b8a45dcf7838fa359f4f065"
+    },
+    "resource": {
+      "bytes": 6923,
+      "sha256": "3af703e2cd929d7f7e1a17de0853c798ae81b621d04c47998883fabf0f55dd11"
+    },
+    "root_original_observation_projection": {
+      "bytes": 50661,
+      "sha256": "e50c0910b07590559ea20d9a4606eb47322f8c0f6066002d45937417ea7ee5dc"
+    },
+    "outer_release": {
+      "bytes": 6468,
+      "sha256": "e9249b359e56275ca1d2cf40beb1a61032ee3bd26d8f3ee08930cb636589a994"
+    },
+    "measurement_evidence_join": {
+      "bytes": 11379,
+      "sha256": "46c3904a9b296b8a35648f3f6585fa3de67a4d677232d7ad1e711bd3370f6c2b"
+    }
+  },
+  "evidence_review": {
+    "root_read_original_business_and_outer_release": true,
+    "original_completed_durable": true,
+    "host_only_original_evidence_join": true
+  },
+  "raw_phone_logs_published": false,
+  "private_device_or_task_identity_published": false
+}

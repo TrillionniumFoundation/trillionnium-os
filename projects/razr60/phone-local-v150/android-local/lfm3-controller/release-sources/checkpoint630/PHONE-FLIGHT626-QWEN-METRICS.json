@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.public626.qwen-flight-request-observations.v1",
+  "version_code": 626,
+  "task_scope": "first actual626 ordinary-Main Ctrip query; authentication blocked, goal false",
+  "model_profile": "qwen3.5-4b-q4_0",
+  "compute_requested": "npu",
+  "context_tokens": 8192,
+  "same_original_worker": true,
+  "observed_request_sequences": [
+    1,
+    3
+  ],
+  "request2_receipt_included": false,
+  "total_task_performance_computed": false,
+  "matched_model_benchmark": false,
+  "native_source": "embedded original native receipts in two original App receipts",
+  "independent_native_file_read_claimed": false,
+  "hardware_execution_independently_verified": false,
+  "sdk_ttft_scope": "SDK generation profile; excludes whole cold-loading and UI Start latency",
+  "application_elapsed_scope": "original request call, not complete UI task duration",
+  "engine_receipt_grants_phone_authority": false,
+  "business_goal_verified": false,
+  "observations": [
+    {
+      "request_sequence": 1,
+      "worker_started_this_request": true,
+      "app_elapsed_ms": 20406,
+      "native_elapsed_ms": 16377.312,
+      "prompt_tokens": 235,
+      "generated_tokens": 75,
+      "sdk_ttft_us": 634863,
+      "sdk_prompt_time_us": 547937,
+      "sdk_decode_time_us": 4463372,
+      "sdk_prefill_tokens_per_second": 428.88142249930195,
+      "sdk_decode_tokens_per_second": 16.803439193506616,
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "request_status": 0,
+      "source_receipt": {
+        "bytes": 14211,
+        "sha256": "9923a567b6dceba96cffc240983b01713d0f3b269bf8805223c9fc5c435771d3"
+      },
+      "production_agent_ready": false,
+      "phone_actions_supported_by_engine": false,
+      "native_action_authorized": false
+    },
+    {
+      "request_sequence": 3,
+      "worker_started_this_request": false,
+      "app_elapsed_ms": 12557,
+      "native_elapsed_ms": 12522.204,
+      "prompt_tokens": 4295,
+      "generated_tokens": 47,
+      "sdk_ttft_us": 9144342,
+      "sdk_prompt_time_us": 9142620,
+      "sdk_decode_time_us": 3308064,
+      "sdk_prefill_tokens_per_second": 469.77780986194335,
+      "sdk_decode_tokens_per_second": 14.207705775946295,
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "request_status": 0,
+      "source_receipt": {
+        "bytes": 16893,
+        "sha256": "a85cf5b3f689a9d1e58ea9bf80c81dcf815fee1f968aab75fc20d0e9fb57d5e3"
+      },
+      "production_agent_ready": false,
+      "phone_actions_supported_by_engine": false,
+      "native_action_authorized": false
+    }
+  ],
+  "private_raw_prompt_output_or_device_identity_distributed": false
+}

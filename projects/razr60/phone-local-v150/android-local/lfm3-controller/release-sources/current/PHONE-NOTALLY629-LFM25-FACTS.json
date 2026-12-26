@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.historical629.lfm25-notally-session-facts.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "execution_version": 629,
+  "later_readonly_export_version": 630,
+  "model_profile": "lfm2.5-8b-a1b-q4_0",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "threads": 4,
+  "status": "FAIL_CONFIRMATION_EXPIRED",
+  "business": {
+    "model_rounds": 18,
+    "accepted_clicks": 17,
+    "type_actions": 0,
+    "goal_verified": false,
+    "model_reported_complete": false,
+    "tool_workflow_complete": false,
+    "cleanup_known": true,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "error": "操作确认已到期，本次任务停止。",
+    "typed_notally_workflow": null
+  },
+  "session": {
+    "requests_sent": 18,
+    "requests_accepted": 18,
+    "requests_received": 18,
+    "requests_completed": 18,
+    "done_messages": 18,
+    "hash_count": 1,
+    "create_count": 1,
+    "sdk_init_count": 1,
+    "reset_count": 18,
+    "close_requested": true,
+    "native_status": 0,
+    "native_signal": 0,
+    "destroy_rc": 0,
+    "deinit_rc": 0,
+    "app_observed_process_exit": true,
+    "app_exit_code": 0,
+    "native_result_binding_verified": true,
+    "cancel_sent": false,
+    "term_sent": false,
+    "force_kill_sent": false,
+    "restart": false
+  },
+  "performance": {
+    "per_request_tokens_available": false,
+    "per_request_timing_available": false,
+    "tokens_per_second": null,
+    "fair_model_ranking_claimed": false,
+    "reason": "This integration used generic click/type and did not expose the separate LFM3 typed write_note route. The aggregate receipt has no per-request performance fields."
+  },
+  "original_records": {
+    "terminal": {
+      "bytes": 151196,
+      "sha256": "8de2beacdda3d6c77ab228bdca9357a5ad0b71b8d733177807f2904218b164c6"
+    },
+    "readonly_export": {
+      "bytes": 10252,
+      "sha256": "e09e90c5bf074db5ce82347e687fab1c56f4dd034a60ccf98dd393393a76f038"
+    },
+    "app_session_receipt": {
+      "bytes": 6541,
+      "sha256": "e19dd36a43b8e8d81c76bb9ab8879236ec9ac6bb680194ae1485fc9bb328eaae"
+    },
+    "native_session_result": {
+      "bytes": 859,
+      "sha256": "ecbe13245e31648d01589f24910f4426635f4d6120a78a1f0d4911c63cadd461"
+    },
+    "outer_release_state": {
+      "bytes": 22502,
+      "sha256": "c6ea0a7dec59843c02eacbb873254f1aabb3c85be7fa0a63e7dbf23c561223b6"
+    }
+  },
+  "outer_release_verified": true,
+  "original_failed_goal_retained": true,
+  "private_raw_phone_records_distributed": false,
+  "new630_model_execution_claimed": false
+}

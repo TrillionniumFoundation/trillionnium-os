@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.phone630.notally-lfm3.independent-business-facts.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 630,
+  "version_name": "0.630.0-local-bg-litert",
+  "apk_sha256": "e00f117beaae33dcac2a35b5c47867ddd379d53b195426bd369cc7e21a17d290",
+  "status": "PASS_SAVED_LEFT_REOPENED_EXACT_AX_READBACK_AND_CLEANUP",
+  "target_package": "com.philkes.notallyx",
+  "model_profile": "lfm3-1.7b-qad-q4_0",
+  "compute": "npu",
+  "context_tokens": 8192,
+  "threads": 4,
+  "business": {
+    "model_rounds": 1,
+    "action_attempts": 5,
+    "local_model_proposals": 1,
+    "proposal_tool": "write_note",
+    "goal_verified": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "tool_workflow_complete": true,
+    "model_reported_complete": false,
+    "cleanup_known": true,
+    "external_model_used": false,
+    "physical_input_count": 0,
+    "error": null
+  },
+  "accepted_workflow_children": [
+    {
+      "order": 1,
+      "stage": "create_note",
+      "action": "click",
+      "accepted": true
+    },
+    {
+      "order": 2,
+      "stage": "title_value",
+      "action": "type",
+      "accepted": true
+    },
+    {
+      "order": 3,
+      "stage": "body_value",
+      "action": "type",
+      "accepted": true
+    },
+    {
+      "order": 4,
+      "stage": "leave_created_editor",
+      "action": "back",
+      "accepted": true
+    },
+    {
+      "order": 5,
+      "stage": "reopen_exact_title",
+      "action": "click",
+      "accepted": true
+    }
+  ],
+  "original_records_fully_hash_checked": true,
+  "historical_failures_relabelled": false,
+  "phone_pass_inferred_from_host_qualification": false,
+  "all_app_acceptance": false,
+  "model_accuracy_benchmark": false,
+  "private_raw_records_distributed": false,
+  "device_identifiers_distributed": false,
+  "runtime_source": {
+    "bytes": 143,
+    "sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961"
+  },
+  "readback": {
+    "proof_schema": "hepta.general-notes-saved-reopened-ax.v1",
+    "title_exact": true,
+    "body_exact": true,
+    "title_utf8_bytes": 22,
+    "body_utf8_bytes": 57,
+    "title_sha256": "cf557df8dfba272e9ec549f627eed6e2c3ad69bbf137c1ffeee6c4f673e0895f",
+    "body_sha256": "140eb1b960ba628dd1af66537acb0c75b574583f9bac1f798d526c68147ce4f4",
+    "leading_zeros_decimal_format_and_punctuation_preserved": true,
+    "normalization": "none; exact title and body",
+    "raw_node_text_modified": false,
+    "database_byte_equality_claimed": false,
+    "original_title_and_body_distributed": false
+  },
+  "native_request": {
+    "worker_started_this_request": true,
+    "request_sequence": 1,
+    "prompt_tokens": 219,
+    "generated_tokens": 53,
+    "generate_calls": 1,
+    "stop_reason": "eos",
+    "device_resolved": "HTP0",
+    "automatic_cpu_fallback": false,
+    "independent_hardware_trace": false,
+    "app_elapsed_ms": 5159,
+    "native_elapsed_ms": 5135.468,
+    "sdk_ttft_us": 115690,
+    "sdk_decode_tokens_per_second": 42.90282106285668,
+    "sdk_prefill_tokens_per_second": 1909.4285664463705,
+    "hash_ms": 865.212,
+    "vocab_ms": 238.437,
+    "create_ms": 2658.855,
+    "template_ms": 16.406,
+    "generate_ms": 1350.16,
+    "all_sdk_return_codes_zero": true,
+    "production_agent_ready": false,
+    "phone_actions_supported_by_engine": false,
+    "native_action_authorized": false,
+    "metrics_scope": "One first-worker request. App/native intervals include preparation. SDK TTFT is generation profiling, not UI Start-to-first-token latency. Embedded native receipt is software backend evidence, not PMU or per-operator hardware placement.",
+    "sdk_version": "v0.13.0",
+    "sdk_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+    "engine_readback": {
+      "mm_select": 2,
+      "mm_fwht": 0,
+      "fa_select": 2,
+      "set_rc": 0,
+      "get_rc": 0,
+      "device_execution_proven_by_readback": false
+    }
+  },
+  "workflow_timing": {
+    "workflow_begin_to_final_fresh_ax_completed_ms": 7799,
+    "ui_start_to_first_token_ms": null
+  },
+  "memory": {
+    "kind": "kernel_system_MemAvailable",
+    "total_ram_bytes": 15913943040,
+    "before_bytes": 8494424064,
+    "after_bytes": 6911352832,
+    "low_memory": false,
+    "process_allocation_or_peak_claimed": false
+  },
+  "cleanup": {
+    "model_exit_code": 0,
+    "model_exit_receipt_valid": true,
+    "broker_exit_code": 0,
+    "broker_eof": true,
+    "broker_output_overflow": false,
+    "owned_business_task_and_recents_absent": true,
+    "owned_display_cleanup_known": true,
+    "foreign_history_preserved": true,
+    "outer_release_verified": true,
+    "other_tasks_modified": false,
+    "outer_release_main_screen_inputs": 0,
+    "outer_release_cover_screen_inputs": 0,
+    "outer_release_business_inputs": 0
+  },
+  "release_observation_boundary": "Cleanup-only release does not rerun runtime/goal/tool validation and emits false summary flags. It references the unchanged successful terminal; it is not a later business failure.",
+  "original_records": {
+    "start_stdout": {
+      "bytes": 3244590,
+      "sha256": "df2dcd15d8d410b02c7def03f3092b93837343b484ab979bc8297fd8aa8437d3"
+    },
+    "terminal": {
+      "bytes": 216101,
+      "sha256": "e23e7533d7d46e4df3c6ea54ab9ebcc4428605329d249c711b22797e4de7fe8b"
+    },
+    "outer_release_result": {
+      "bytes": 5644,
+      "sha256": "8744be72887a23f082a3f7ea0371fd50df358da9868506adbdac94ac1e375a80"
+    },
+    "outer_release_state": {
+      "bytes": 25177,
+      "sha256": "1af876828248acc0865f455a3b50b1c68742e2dce4ee3ad3df1ca624df23d15c"
+    },
+    "resource": {
+      "bytes": 6155,
+      "sha256": "f2f615fbb0400a2bc2b90926e09fef6fcdf9682ce6354b0cc9c56fd553196452"
+    },
+    "app_and_embedded_native_receipt": {
+      "bytes": 14176,
+      "sha256": "3db857b5ca251d3320ba9ba84fb2b320fcbd41a5629c4e31acf64470f679ef3b"
+    },
+    "proposal": {
+      "bytes": 3357,
+      "sha256": "9eb7e6fbd97bbf24255a7fa45464f22672da5c39231f9494659d1c8522fd00da"
+    },
+    "model_response": {
+      "bytes": 2149,
+      "sha256": "dea769eee7a40cc40a74525d6f7317954e75a5cc17c289b68c404d5bbb77a50e"
+    }
+  },
+  "inspected_production_workflow": {
+    "path": "source/src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java",
+    "bytes": 25364,
+    "sha256": "388c209dc97bfe2d9563f29976f49e6244f087ad3fef6341abdf53ad2b03dec3"
+  },
+  "paired_host_consumer": {
+    "bytes": 172190,
+    "sha256": "b3f6b95269a8eee7c3fb6a42054fac64b3836d02a8ec90b9a37958e29cba7393"
+  }
+}

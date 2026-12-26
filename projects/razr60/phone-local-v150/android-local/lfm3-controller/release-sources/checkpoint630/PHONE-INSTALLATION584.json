@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.public584.phone-installation-summary.v1",
+  "version_code": 584,
+  "version_name": "0.584.0-local-bg-litert",
+  "passed": true,
+  "installed": true,
+  "signed_apk": {
+    "bytes": 80375972,
+    "sha256": "7a91674c679a23e31a61896ac37c26276d67836da290037ae03cadb6bc428fbd"
+  },
+  "original_result": {
+    "bytes": 45083912,
+    "sha256": "2f3870ed91844105034e3ce1f61a80fe86058ff3c763802c42e2af8b734483b9"
+  },
+  "install_attempts_with_pm": 1,
+  "prior_attempt": {
+    "installed": false,
+    "phone_private_writes": 0,
+    "reason": "preinstall_existing_foreign_virtual_display"
+  },
+  "configuration": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "model_weight": {
+    "bytes": 2583221408,
+    "sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb"
+  },
+  "preserved": {
+    "model": true,
+    "runtime": true,
+    "preferences": true,
+    "accessibility": true,
+    "history": true,
+    "complete_archives": true
+  },
+  "physical_inputs": {
+    "main": 0,
+    "cover": 0
+  },
+  "business_actions": 0,
+  "same_version_model_requests_by_installation": 0,
+  "same_version_business_pass_claimed": false,
+  "phone_identity_and_private_originals_distributed": false
+}

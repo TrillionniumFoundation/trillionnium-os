@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.public626.installation-checkpoint.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 626,
+  "version_name": "0.626.0-local-bg-litert",
+  "signed_apk": {
+    "bytes": 80539895,
+    "sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "last_verified_installed_version": 626,
+  "last_verified_installed_name": "0.626.0-local-bg-litert",
+  "installed626": true,
+  "actual626_identity": {
+    "version_code": 626,
+    "version_name": "0.626.0-local-bg-litert",
+    "apk_sha256": "5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6"
+  },
+  "actual626_installation_join": {
+    "bytes": 145862,
+    "sha256": "ce32c6feb986c28c383e719b172c38a2bac1da7ba1c5dcbc76f58915b39e3256"
+  },
+  "automatic_retry": false,
+  "foreign_scope_modified": false,
+  "global_device_idle_claimed": false,
+  "normal_predecessor_version": 624,
+  "normal_host_check_passed": true,
+  "normal_runtime_alternatives": 7,
+  "current_native_comparison": {
+    "from": 624,
+    "to": 626,
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "recorded_build_time_predecessor": 623,
+  "historical_artifact_comparison": {
+    "from": 623,
+    "to": 626,
+    "retained": 73,
+    "replaced": 1
+  },
+  "source_parent_version": 624,
+  "source_parent_installation_at_build": "NOT_ESTABLISHED_BY_THE_BUILD_RECEIPT",
+  "actual626_runtime_configuration": {
+    "event": "normal624_to626_install_r3",
+    "before": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "after": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "value": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "bytes_identical": true,
+    "continuous_current_state_claimed": false
+  },
+  "current_configuration_inferred_from_old_setting": false,
+  "raw_device_identity_distributed": false,
+  "phone_business_cases626": 3,
+  "phone_business_passes626": 0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "PREINSTALL_REFUSAL",
+      "error": "nonphysical display exists",
+      "installed": false,
+      "installation_armed": false,
+      "install_command_issued": false,
+      "private_writes": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_actions": 0,
+      "original_result": {
+        "bytes": 383240,
+        "sha256": "de6c2a72c190976464720cf4eefbb869b587c42847164ea739f57fd3858f756d"
+      }
+    },
+    {
+      "attempt": 2,
+      "outcome": "PREINSTALL_REFUSAL",
+      "error": "nonphysical display exists",
+      "installed": false,
+      "installation_armed": false,
+      "install_command_issued": false,
+      "private_writes": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_actions": 0,
+      "original_result": {
+        "bytes": 383241,
+        "sha256": "5798171ff642bb61fe68797dbd8b7a07d5e3e5e8ffea2526784ca7cd5af99fdc"
+      }
+    },
+    {
+      "attempt": 3,
+      "outcome": "PASSED_NORMAL_INSTALLATION",
+      "error": null,
+      "passed": true,
+      "installed": true,
+      "install_command_issued": true,
+      "private_writes": 0,
+      "main_inputs": 0,
+      "cover_inputs": 0,
+      "business_actions": 0,
+      "original_result": {
+        "bytes": 53694022,
+        "sha256": "e80f32beff6e51bebd25259626966e69521977ff36e4943d2174b1a163bf191f"
+      },
+      "original_job_exit_code": 0,
+      "original_job_logs": "full",
+      "original_job_log_durability": "durable",
+      "original_job_stderr_bytes": 0,
+      "bounded_readonly_candidate_wait": true,
+      "one_original_installer_invocation": true,
+      "same_process_same_lock_descriptor_handoff": true,
+      "kernel_exclusive_lock_verified": true,
+      "foreign_scope_modified": false
+    }
+  ],
+  "original_successful_install_result": {
+    "bytes": 53694022,
+    "sha256": "e80f32beff6e51bebd25259626966e69521977ff36e4943d2174b1a163bf191f"
+  },
+  "actual_publication": {
+    "bytes": 2971,
+    "sha256": "cb01cfad2ee93ffa3f42fb0425dd30105815e62cf02def1044ba5bac4ecdf844"
+  },
+  "preservation_flags": {
+    "accessibility_setting_preserved": true,
+    "active_model_preserved": true,
+    "complete_archives_preserved": true,
+    "global_idle": true,
+    "history_preserved": true,
+    "model_ready_for_qualification": true,
+    "no_extra_virtual_displays_before_after": true,
+    "operation_lock_acquired": true,
+    "optional_fixed_model_files_preserved": true,
+    "physical_hardware_identity_preserved": true,
+    "preferences_preserved": true,
+    "runtime_preserved": true
+  },
+  "optional_sico_pair_present": true,
+  "optional_sico_pair_preserved": true,
+  "preservation_scope": "original installation before/after observations only",
+  "continuous_current_idle_claimed": false,
+  "subsequent_business_case_facts": [
+    "PHONE-FLIGHT626-QWEN-FACTS.json",
+    "PHONE-MOTO626-QWEN-FACTS.json",
+    "PHONE-PRODUCT626-QWEN-FACTS.json"
+  ],
+  "installation_event_business_actions_unchanged": 0
+}

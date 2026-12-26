@@ -1,0 +1,10 @@
+--- upstream/ggml/src/ggml-backend-reg.cpp
++++ candidate/ggml/src/ggml-backend-reg.cpp
+@@ -184,6 +184,7 @@
+         if (!reg) {
+             return;
+         }
++        GGML_ASSERT(reg->api_version == GGML_BACKEND_API_VERSION);
+ 
+         for (auto & entry : backends) {
+             if (entry.reg == reg) {

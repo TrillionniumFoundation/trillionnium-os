@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.public623.calculator-business-facts.v1",
+  "version_code": 623,
+  "target_app": "Moto Calculator",
+  "entry": "ordinary MainActivity on an owned virtual display",
+  "runtime": {
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "model_rounds": 1,
+  "model_routing_requests": 0,
+  "model_proposals": 1,
+  "total_accepted_button_children": 10,
+  "accepted_expression_keys": 8,
+  "clear_and_equals_separate_from_expression_key_count": true,
+  "equals_accepted": true,
+  "result": "437",
+  "result_directly_typed": false,
+  "goal_verified": true,
+  "runtime_verified": true,
+  "target_verified": true,
+  "tool_workflow_verified": true,
+  "terminal_inner_cleanup_known": true,
+  "ordinary_outer_release_verified": true,
+  "other_scopes_modified": false,
+  "physical_main_or_cover_inputs": 0,
+  "cleanup_only_release_reassessed_business": false,
+  "release_summary_does_not_replace_business_terminal": true,
+  "original_business_terminal": {
+    "bytes": 81158,
+    "sha256": "bb70521201abad1fa94391268a6e263e27535e9a79e41e9f038c20976aa763d8"
+  },
+  "original_outer_release": {
+    "bytes": 5625,
+    "sha256": "c1e198d92f0fa4193ca3926d24b8e216e24b54dab3965de225f9fa24815cb965"
+  },
+  "original_release_state": {
+    "bytes": 24692,
+    "sha256": "64e4376d81e3dff1186c5b257d47e34f2170394ad06a13a2fc3e9fbfc4ea3cb1"
+  },
+  "request_performance_included": false,
+  "universal_main_app_support_inferred": false,
+  "native_ctrip_main_vd_role_supported": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

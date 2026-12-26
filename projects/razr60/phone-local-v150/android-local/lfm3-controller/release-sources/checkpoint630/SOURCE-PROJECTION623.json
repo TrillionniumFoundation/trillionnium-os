@@ -1,0 +1,88 @@
+{
+  "added": [],
+  "all_java_whole_bytes_equal": true,
+  "changed_from_public621": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "5cc61d16c06aad3b4cfd9785e9ff0dbde19ecbbd1d201c5e1143b61a8a404ac3"
+      },
+      "before": {
+        "bytes": 4868,
+        "sha256": "a02ed1f4a5bc16b799753c05e0b787ae385848961913fc43c653e626036cd0ff"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 388535,
+        "sha256": "11fa9d693b051a580906d4aa5ca1821bc95d9924827cba3bb84bd27c7ee9f517"
+      },
+      "before": {
+        "bytes": 386261,
+        "sha256": "6d8004ca0d3ee98166e9abeb3e0bb07cc10bbb87a304c6e2ad143dad2a7b2764"
+      },
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+    },
+    {
+      "after": {
+        "bytes": 276009,
+        "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+      },
+      "before": {
+        "bytes": 275254,
+        "sha256": "2bbc46624f84a7f8f283ca2d20d63adf7456c75300c4973d3a36a108f5fa15a5"
+      },
+      "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java"
+    },
+    {
+      "after": {
+        "bytes": 40210,
+        "sha256": "a50ff6588faede83f30bfa3d7271bcd189e27d5d37b1bb8d9b689e9927ea7572"
+      },
+      "before": {
+        "bytes": 39263,
+        "sha256": "e050d58800d6ca6d75f832e81c65276e27a57e253ab143e1792a14651a4b9e94"
+      },
+      "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java"
+    },
+    {
+      "after": {
+        "bytes": 27535,
+        "sha256": "3f332998de02c8ab83ea73a8ea35b9a2b16577e1075738230410f7ea5e11216f"
+      },
+      "before": {
+        "bytes": 27437,
+        "sha256": "fd65337e72682eef2ea969c935bf77d3f293d36eb99ec436e5db46991c4b6fc5"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java"
+    }
+  ],
+  "full_java_source_count": 561,
+  "full_source_count": 1945,
+  "native_inputs": "NATIVE-RUNTIME623.json",
+  "native_rebuilt": false,
+  "phone_operations": 0,
+  "private_corpus_distributed": false,
+  "private_request_owner_logs_distributed": false,
+  "production_complete_jar": {
+    "bytes": 7492029,
+    "sha256": "8987a0ed1857f3dcea98fef6c09505319f19fe9dc9624fd6e782fd349e8d225d"
+  },
+  "production_source_manifest": {
+    "bytes": 360105,
+    "sha256": "8a1c976b9d7eae06cd93a98ea4b8dbf34d7c4b5e39dd28e3e80d37ee997303b4"
+  },
+  "production_source_parent_version": 621,
+  "public_java_source_count": 561,
+  "public_projection_parent_version": 621,
+  "public_source_count": 807,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "removed": [],
+  "sanitized_nonproduction_sources_retained": true,
+  "schema": "hepta.public623.source-projection.v1",
+  "version_code": 623
+}

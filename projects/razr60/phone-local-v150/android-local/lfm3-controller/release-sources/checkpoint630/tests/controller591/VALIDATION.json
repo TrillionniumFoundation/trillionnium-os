@@ -1,0 +1,108 @@
+{
+  "final_ax": {
+    "changed_top_level_definitions": [
+      "final_ax_batch_script"
+    ],
+    "original_deadlines_unchanged": true,
+    "original_normal_shell_cases": 8,
+    "original_rejections": 2,
+    "parser_and_524288_cap_unchanged": true,
+    "r2_result": {
+      "bytes": 3784,
+      "sha256": "64d5bb9022fd2e6865b5d5f51234d284f40dbe3bcdf53409f788f1437059f5b4"
+    },
+    "source_after": {
+      "bytes": 27846,
+      "sha256": "3631fe73c96a11a68b2b47d6a58c132150d0a26706acc91663a7fa4795cba18c"
+    },
+    "source_before": {
+      "bytes": 27677,
+      "sha256": "cb4b8d8fc3925819b357b0723c815c6206b6ab3298d1adfcd5eb32c1e3bc7cd7"
+    },
+    "subsequent_failure_exit_checks": 2,
+    "unchanged_top_level_definitions": 23
+  },
+  "fixed_binding_cap": {
+    "all_other_limits_and_exact_file_hash_checks_unchanged": true,
+    "bytes_limit": 2097152,
+    "read_scope": "Fixed BINDING.json call only",
+    "source": {
+      "bytes": 5288,
+      "sha256": "b89e1b84cc66e787e15310a201aff13e464f09a57d827d36968fdd994669283b"
+    }
+  },
+  "functions": {
+    "complete_process_census": {
+      "after": {
+        "bytes": 14336,
+        "sha256": "9c36803f40213a34cc4100634d6bcf41ae43df63f589e8a2ba2bdea06508c961"
+      },
+      "before": {
+        "bytes": 13726,
+        "sha256": "eb1b21316d0b7e0bf116151addd24ab998bc3baf9057290276bf19f002015692"
+      }
+    },
+    "final_ax_batch_script": {
+      "after": {
+        "bytes": 2063,
+        "sha256": "5720e30ea4b57f85aa2f83ce376cdb4d9b69a9520d8329199d80a9134f024793"
+      },
+      "before": {
+        "bytes": 1894,
+        "sha256": "2c891dfe7d8c0f9ee08c0717c9709a501bfe08090927b83c88705d74d87f1268"
+      }
+    }
+  },
+  "historical425": {
+    "benchmark_start_inputs": 0,
+    "model_samples": 0,
+    "stage": "supervisor create succeeded; outer stdout wrapper rejected schema ABI",
+    "wrapper_contract": "hepta300.create-then-review.v1 has no top-level passed; verify original three stages and exact record, while ordinary outputs still require passed=true."
+  },
+  "historical426": {
+    "benchmark_start_inputs": 0,
+    "model_samples": 0,
+    "room_budget_exhaustion": false,
+    "stage": "final AX emitter external printf exceeded argv size before tap input"
+  },
+  "network12": {
+    "actual_version": 584,
+    "commands": 12,
+    "exit_zero_commands": 12,
+    "network_requests": 0,
+    "result": {
+      "bytes": 10429,
+      "sha256": "b9fa209014806e0b40b09fdc0b14836532078eb2f005f8d3b9cd330a82ed5e34"
+    },
+    "runtime_network_root_cause_proved": false,
+    "scope": "Read-only historical idle snapshot; anonymous capability lines and uid state=null do not prove target UID connectivity during its query.",
+    "settings_changes": 0
+  },
+  "new_tests_executed_for_publication": 0,
+  "notification_argv0": {
+    "changed_top_level_definitions": [
+      "complete_process_census"
+    ],
+    "kernel_executable_identity_claimed": false,
+    "original_host_checks": 11,
+    "original_raw_retained": true,
+    "result": {
+      "bytes": 6482,
+      "sha256": "0e7db6207e28e651a7315fb11400836978e4e1103ccfa8b541ab2f6d11565056"
+    },
+    "scope": "Exact three system app_process spellings only; all other argv, UID/PPID/start/boot, typed extras and tail checks retained.",
+    "source_after": {
+      "bytes": 306995,
+      "sha256": "a22578fe97c75afbb1bb2548c8c86dc6720430909fb53317ae35e34f46433f2a"
+    },
+    "source_before": {
+      "bytes": 306385,
+      "sha256": "904249b20eddc85092dbe63acbcd8cb46f636717d44b083d2c6570355b255f62"
+    },
+    "unchanged_top_level_definitions": 128
+  },
+  "phone_execution_by_publication": false,
+  "private_raw_frames_distributed": false,
+  "schema": "hepta.public591.controller-source-deltas.v1",
+  "signed_apk_changed": false
+}

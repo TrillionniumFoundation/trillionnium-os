@@ -1,0 +1,87 @@
+{
+  "all_550_java_sources_byte_identical": true,
+  "application_class_count": 2472,
+  "application_dex_byte_identical": true,
+  "business_suites_reexecuted": false,
+  "changed_members": {
+    "assets/hepta-build-identity.json": {
+      "owner": {
+        "bytes": 224630,
+        "sha256": "f092e52ad319a04604ccabd86f67955e82656071f2092e99501475febb6887ee"
+      },
+      "public": {
+        "bytes": 114569,
+        "sha256": "1b7ccaa4d4700deefe29b520b1a9f5113424700e630130bd4c6041e000e0ddf5"
+      }
+    },
+    "assets/local-tool-benchmark/corpus.json": {
+      "owner": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "common_identical_member_count": 98,
+  "complete_jar": {
+    "bytes": 7334771,
+    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+  },
+  "complete_jar_byte_identical": true,
+  "current_native_change_from586": {
+    "added": {},
+    "removed": [],
+    "replaced": {
+      "lib/arm64-v8a/libhepta_local_runner.so": {
+        "after": {
+          "bytes": 118472,
+          "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f"
+        },
+        "before": {
+          "bytes": 111912,
+          "sha256": "2138ac2dfc4005a39fe544f5bff2d0a3472c1d2a8230e09a7cf7c61deba17bb9"
+        }
+      }
+    },
+    "retained": 72
+  },
+  "dependency_dex_byte_identical": true,
+  "git_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "manifest_and_resources_byte_identical": true,
+  "model_requests": 0,
+  "native_all_byte_identical_to_owner": true,
+  "native_asset_members": 4,
+  "native_cross_build_executed": false,
+  "native_lib_members": 69,
+  "native_members": 73,
+  "owner_apk_members": 103,
+  "owner_unsigned_apk": {
+    "bytes": 80374088,
+    "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "private_corpus_distributed": false,
+  "private_gold_distributed": false,
+  "private_qualification_assets_omitted": {
+    "count": 3,
+    "prefix": "assets/litert021-qualification/"
+  },
+  "public_apk_installed": false,
+  "public_apk_members": 100,
+  "public_apk_signed": false,
+  "public_only_members": [],
+  "public_synthetic_runtime_members": 1,
+  "public_unsigned_apk": {
+    "bytes": 80128185,
+    "sha256": "d56f1bc70118833c655b967c0e0d056c24253b11facc965cd1b8b5df0f2a444e"
+  },
+  "runtime_members": 95,
+  "schema": "hepta.public588.owner-public-comparison.v1",
+  "shared_owner_runtime_members": 94,
+  "version_code": 588,
+  "whole_owner_apk_reproduced": false
+}

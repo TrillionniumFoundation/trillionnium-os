@@ -1,0 +1,382 @@
+{
+  "schema": "hepta.public557.host-qualification.v1",
+  "version_code": 557,
+  "qualification_phase": "frozen before signing and installation; phase flags below are historical",
+  "original_qualification": {
+    "bytes": 29213,
+    "sha256": "f8f5476e70d789f1c529b0da06852cf96ce96ed19fb4ab475c204e89285a520d"
+  },
+  "original_verification": {
+    "bytes": 17732,
+    "sha256": "0a6eb13e35cff2fe760a8a20a38876853b01ce5519b426ae09a6a0926ec925eb"
+  },
+  "summary": {
+    "Contacts_explicit_home_read_is_not_model_execution": true,
+    "actual_compatibility_groups": 6,
+    "actual_complete_jar": {
+      "bytes": 7035085,
+      "sha256": "0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57"
+    },
+    "actual_preinstall_version_expected": 556,
+    "actual_repair_groups": 3,
+    "actual_result_groups": 9,
+    "actual_results": {
+      "auth": {
+        "captured_login_only": true,
+        "java_cases": 39,
+        "java_checks": 44,
+        "python_cases": 0,
+        "result": {
+          "bytes": 7963,
+          "sha256": "0c8e6e8cb084ed2951dcb1c4140149f23e69572d7c90e8fc4f0f2b42181dc274"
+        }
+      },
+      "calculator": {
+        "comparison_baseline_java_cases": 11,
+        "comparison_baseline_java_checks": 55,
+        "data_result": {
+          "bytes": 39530,
+          "sha256": "cff99325389f1e01e9c0c09b3a5f82f10a980eb3408b05c321f404b430cd9dc1"
+        },
+        "java_cases": 11,
+        "java_checks": 55,
+        "model_or_Grant_executed": false,
+        "original_data_replays": 1,
+        "original_phone_fixture_version": 549,
+        "python_cases": 0,
+        "route_result": {
+          "bytes": 57991,
+          "sha256": "237499c67eaa934986fab226e8b8e50c83913acc7d673c99408ea50d5aca3580"
+        }
+      },
+      "flight_original": {
+        "actual_empty_shell": true,
+        "java_cases": 77,
+        "java_checks": 365,
+        "original70_result": {
+          "bytes": 16101,
+          "sha256": "e2f5de1516424f14e06608bce2af172586a2753d2831fb3c7cbaff8c1417fd51"
+        },
+        "python_cases": 0,
+        "result": {
+          "bytes": 8972,
+          "sha256": "dde373b46ff64070d4dc179566e66becf9f1652d392aaa720f21bad5fc30b735"
+        },
+        "synthetic_calendar_and_ready_card": true,
+        "target_gate_cases": 7,
+        "target_gate_checks": 32
+      },
+      "mini15": {
+        "historical_fixture_version": 547,
+        "java_cases": 61,
+        "java_checks": 138,
+        "new_phone_business_claimed": false,
+        "production_codesource_classes": 83,
+        "python_cases": 42,
+        "python_checks": 35,
+        "result": {
+          "bytes": 14551,
+          "sha256": "afaa8418ffcc65f60e7ab7b4a6ebaa9a85c9c82d6c12457f8c45d12241864ac8"
+        }
+      },
+      "natural_owner": {
+        "eligibility_only": true,
+        "java_cases": 281,
+        "java_checks": 3267,
+        "native_entry_cases": 33,
+        "native_entry_checks": 55,
+        "owner_cases": 248,
+        "owner_checks": 3212,
+        "phone_operations": 0,
+        "production_codesource_classes": 103,
+        "python_cases": 248,
+        "python_checks": 1008,
+        "result": {
+          "bytes": 34142,
+          "sha256": "73814d4e23b0de16eef526c5fc9a16dbb39522798f478271b6b020aadd02b319"
+        }
+      },
+      "product_detail": {
+        "complete_sdk_transport": "HOST authored",
+        "gpu_cases": 82,
+        "gpu_negative": 79,
+        "gpu_positive": 3,
+        "java_cases": 136,
+        "java_checks": 126,
+        "java_owner_cases_without_check_counter": 44,
+        "model_execution": false,
+        "native_cases": 26,
+        "native_negative": 25,
+        "native_positive": 1,
+        "phone_operations": 0,
+        "python_cases": 108,
+        "result": {
+          "bytes": 34973,
+          "sha256": "84401a982fd01fef0738678c017181c1618baf5c7758218083bc0f61b2feb649"
+        }
+      },
+      "product_original": {
+        "all_behavior_uses_actual557_reader": true,
+        "focused_python_checks": 62,
+        "focused_result": {
+          "bytes": 11913,
+          "sha256": "c54852cf03abfe80bc0a4772e138092e822d8d65f8a5fc0ad492491061e1d0dd"
+        },
+        "java_cases": 336,
+        "java_checks": 1797,
+        "legacy_result": {
+          "bytes": 14835,
+          "sha256": "6846b989b6d093ae29f013df37b2470ddef6c8b618886f42595f57d1aa21e092"
+        },
+        "original_failure_preserved": {
+          "bytes": 8537,
+          "sha256": "61c74b9cc75092ce126b8d8d0ecb8f6e8df10676287858dab6d70395101c2d99"
+        },
+        "python_cases": 183,
+        "reader38_checks": 42,
+        "reader83_negative": 81,
+        "reused_same557_java_cases": 54,
+        "structural_projection_only": true
+      },
+      "query_original": {
+        "java_cases": 41,
+        "java_checks": 517,
+        "production_codesource_classes": 40,
+        "python_cases": 0,
+        "result": {
+          "bytes": 25886,
+          "sha256": "5154f3aefe2f702ba2153582f0887d983e82144d5620ba2c24421d39c76f8824"
+        },
+        "unchanged_original_assertions": true
+      },
+      "shared_single_ax": {
+        "Action38_not_counted": true,
+        "java_cases": 131,
+        "java_checks": 211,
+        "original_assertions_unchanged": true,
+        "python_cases": 0,
+        "result": {
+          "bytes": 76006,
+          "sha256": "ca151cab72f4d696d1a85cda8a064da938eaba1e6e77e332cf28ac8d32cb9c47"
+        },
+        "reused_same557_java_cases": 126,
+        "wrapper_failure_preserved": {
+          "bytes": 11277,
+          "sha256": "13e548d7f2e019f99538a68d52954b57d7cf9ea0d12a11aea520031855fd9f04"
+        }
+      }
+    },
+    "added_classes": 8,
+    "added_native_count": 0,
+    "ancestor_qualifiers_executed": false,
+    "background_inheritance": {
+      "all_byte_identical": true,
+      "family_count": 14,
+      "historical_class_count": 87,
+      "historical_executed_version": 550,
+      "historical_java_cases": 200,
+      "historical_java_checks": 972,
+      "historical_qualification": {
+        "bytes": 47693,
+        "sha256": "b3b9cd0a2681f573876f05cc822c986f4602a32143836c2ec1c88d3d255738f7"
+      },
+      "member_count": 114,
+      "source_result": {
+        "bytes": 27873,
+        "sha256": "f39f0e6cfb0c9144037e3d2e51608410d847d1eec803e078e6799309dfe2922d"
+      },
+      "tests_rerun": false
+    },
+    "business_success_claimed": false,
+    "case_count_scope": "saved test executions; 44 Java owner cases have no independent check counter; baseline55611 and original549 one-data replay listed separately",
+    "changed_existing_classes": 67,
+    "comparison_baseline_java_cases": 11,
+    "comparison_baseline_java_checks": 55,
+    "current_idle_inferred": false,
+    "functional_composition": {
+      "bytes": 47958,
+      "sha256": "42048959015047cc2134d0dbb230a9b6941076fa739e5239750ba454555a2d92"
+    },
+    "functional_identity_is_historical": true,
+    "functional_identity_version": 556,
+    "functional_loader": {
+      "bytes": 1656,
+      "sha256": "dded6379ddc8c3cdfa43ffb83765c6c192766dafab8dc85cb00efc3546a46abe"
+    },
+    "functional_source_count": 27,
+    "historical_qualification_leaf_results_rechecked": false,
+    "historical_qualification_receipts_rechecked": true,
+    "inherited_results": {
+      "ancestor_qualifiers_executed": false,
+      "background_inheritance": {
+        "all_byte_identical": true,
+        "family_count": 14,
+        "historical_class_count": 87,
+        "historical_executed_version": 550,
+        "historical_java_cases": 200,
+        "historical_java_checks": 972,
+        "historical_qualification": {
+          "bytes": 47693,
+          "sha256": "b3b9cd0a2681f573876f05cc822c986f4602a32143836c2ec1c88d3d255738f7"
+        },
+        "member_count": 114,
+        "source_result": {
+          "bytes": 27873,
+          "sha256": "f39f0e6cfb0c9144037e3d2e51608410d847d1eec803e078e6799309dfe2922d"
+        },
+        "tests_rerun": false
+      },
+      "historical_552_binary_current_verification": false,
+      "no_all_legacy_groups_new_execution_claim": true,
+      "original547_groups_historical_only": 37,
+      "original_qualifier": {
+        "bytes": 37906,
+        "sha256": "df791df54978e97f0fb31d2f66e6ca8f6fea3774928376d698fe8e262b82d842"
+      },
+      "original_result_leaf_validation": false,
+      "phone_operations": 0,
+      "preserved_historical_dependency_failure": {
+        "bytes": 2063,
+        "sha256": "e6deb8bd59962e4fed54d6df695c05c99143cd2117cf976fbed6d97e0b7efb1d"
+      },
+      "producer_inheritance": {
+        "math": {
+          "all_byte_identical": true,
+          "member_count": 21,
+          "original_qualified_version": 552,
+          "source_result": {
+            "bytes": 14515,
+            "sha256": "3454a8766c1975b11e6561d4701152484a7639dbb5666e977172c0cd3f5e3445"
+          },
+          "tests_rerun": false,
+          "via_version": 556
+        },
+        "mini": {
+          "all_byte_identical": true,
+          "member_count": 51,
+          "original_qualified_version": 549,
+          "source_result": {
+            "bytes": 31348,
+            "sha256": "9a66ba72762cac4ecc8131ca2f1d9d8784d09f4d47307038d8fa9dc000c0e6e9"
+          },
+          "tests_rerun": false,
+          "via_version": 556
+        },
+        "xiaomi": {
+          "all_byte_identical": true,
+          "member_count": 26,
+          "original_qualified_version": 552,
+          "source_result": {
+            "bytes": 17223,
+            "sha256": "441a0245d23a04eded487e56b0fc27c74a5ffb180dc2e2d60d290337fccb76ef"
+          },
+          "tests_rerun": false,
+          "via_version": 556
+        }
+      },
+      "qualification": {
+        "bytes": 20213,
+        "sha256": "6eb3ddbeacc0c34702221d0b360812cb1e096292c9dc18cf44f94fd47649eb76"
+      },
+      "unreplayed_action": {
+        "attempt": {
+          "bytes": 9341,
+          "sha256": "fc1cda5c96393c3cb860c142e634de3381c91663e6079e4750ece9455436eaa8"
+        },
+        "cases_not_rerun": 38,
+        "checks_not_rerun": 91,
+        "counted_as_pass": false,
+        "reason": "original530 owner fixture missing; no reconstruction; no product regression inferred"
+      },
+      "verification": {
+        "bytes": 13019,
+        "sha256": "14da55d528e58215bee4e97ec7c4d8b218ef80c8a6c3096996bc298c1082fbd3"
+      }
+    },
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "installed": false,
+    "java_cases": 1113,
+    "java_checks": 6520,
+    "java_classes": 2388,
+    "java_sources": 532,
+    "model_executions": 0,
+    "native_count": 71,
+    "no_all_App_success_claim": true,
+    "old37_suites_rerun": false,
+    "original_calculator_data_replays": 1,
+    "passed": true,
+    "phone_operations": 0,
+    "post_sign_controller_identity_pending": true,
+    "producer_inheritance": {
+      "math": {
+        "all_byte_identical": true,
+        "member_count": 21,
+        "original_qualified_version": 552,
+        "source_result": {
+          "bytes": 14515,
+          "sha256": "3454a8766c1975b11e6561d4701152484a7639dbb5666e977172c0cd3f5e3445"
+        },
+        "tests_rerun": false,
+        "via_version": 556
+      },
+      "mini": {
+        "all_byte_identical": true,
+        "member_count": 51,
+        "original_qualified_version": 549,
+        "source_result": {
+          "bytes": 31348,
+          "sha256": "9a66ba72762cac4ecc8131ca2f1d9d8784d09f4d47307038d8fa9dc000c0e6e9"
+        },
+        "tests_rerun": false,
+        "via_version": 556
+      },
+      "xiaomi": {
+        "all_byte_identical": true,
+        "member_count": 26,
+        "original_qualified_version": 552,
+        "source_result": {
+          "bytes": 17223,
+          "sha256": "441a0245d23a04eded487e56b0fc27c74a5ffb180dc2e2d60d290337fccb76ef"
+        },
+        "tests_rerun": false,
+        "via_version": 556
+      }
+    },
+    "production_overlay": false,
+    "python_cases": 581,
+    "python_checks_counted": 1147,
+    "python_checks_not_reported_for_all_case_groups": true,
+    "removed_classes": 0,
+    "replaced_native_count": 0,
+    "retained_native_count": 71,
+    "runtime_bytes": 181802395,
+    "runtime_members": 92,
+    "schema": "hepta.final557.affected-full-host-summary.v1",
+    "signed": false,
+    "source_additions": 2,
+    "source_changes": 9,
+    "source_count": 1865,
+    "source_deletions": 0,
+    "source_files": 1865,
+    "source_parent_version_code": 556,
+    "source_parent_was_installed": true,
+    "unchanged_classes": 2313,
+    "unreplayed_groups": [
+      {
+        "attempt": {
+          "bytes": 9341,
+          "sha256": "fc1cda5c96393c3cb860c142e634de3381c91663e6079e4750ece9455436eaa8"
+        },
+        "cases_not_rerun": 38,
+        "checks_not_rerun": 91,
+        "counted_as_pass": false,
+        "reason": "original530 owner fixture missing; no reconstruction; no product regression inferred"
+      }
+    ],
+    "version_code": 557,
+    "version_name": "0.557.0-local-bg-litert"
+  },
+  "private_phone_payloads_included": false,
+  "current_stage_reference": "STATUS.json"
+}

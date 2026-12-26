@@ -1,0 +1,27 @@
+{
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "credentials_distributed": false,
+  "installation_claimed_by_signing": false,
+  "no_internet_permission": true,
+  "original_result": {
+    "bytes": 4677,
+    "sha256": "6cbeb6a0e0ed7345467f50b8888ef8360cc6b953e806d9c58001413af967022c"
+  },
+  "owner_signed_apk": {
+    "bytes": 80482551,
+    "sha256": "c491a6001a4c28aa5043ce9fe980ae308c97480925e61183fa9a88c0b72da57d"
+  },
+  "owner_unsigned_apk": {
+    "bytes": 80464768,
+    "sha256": "4271f9e65b3c8995c0aaa8f731b2605f84338c661c36f50d2619ade0968fcce8"
+  },
+  "payload_unchanged": true,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "schema": "hepta.public615.owner-signing-facts.v1",
+  "signature_verified": true,
+  "signed": true,
+  "signer_invocations": 1,
+  "version_code": 615,
+  "version_name": "0.615.0"
+}

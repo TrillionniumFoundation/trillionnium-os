@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.public629.nine-build-group-retirement-facts.v1",
+  "status": "EXACT_OLD_BINARIES_RETIRED",
+  "passed": true,
+  "deleted_groups": 9,
+  "files_deleted": 7617,
+  "directories_deleted": 0,
+  "deleted_logical_bytes": 316072924,
+  "deleted_allocated_bytes_at_admission": 334688256,
+  "df_available_change_bytes": 213241856,
+  "net_space_not_equated_with_logical_deletion": true,
+  "all_deleted_original_names_absent": true,
+  "retained_conflict_or_drift_files": 0,
+  "postrun_reappeared_count": 0,
+  "other_files_deleted": 0,
+  "current_sources_runtime_dependencies_preserved": true,
+  "retained_complete_artifacts": 14,
+  "current629_process_groups_held": 3,
+  "current629_process_group_types_held": [
+    "unpacked classes",
+    "DEX directory",
+    "unaligned APK"
+  ],
+  "current629_process_files_held": 2539,
+  "current629_process_logical_bytes_held": 105535133,
+  "phone_operations": 0,
+  "canonical_phone_lock_operations": 0,
+  "automatic_retry": false,
+  "foreign_roots_deleted": false,
+  "original_result": {
+    "bytes": 1446,
+    "sha256": "b653ed2d82134391a68b1dc2397234a88a815e2fe818f580055bb91b351b2b0f"
+  },
+  "original_approved_delivery": {
+    "bytes": 3186,
+    "sha256": "56035b1d712116dc9e7536bca137ae1b730bb789a771f2acff1ed7e9967727d0"
+  },
+  "original_manifest": {
+    "bytes": 15026377,
+    "sha256": "625388be23e0d22445441bda6947791ca168f17515023eb98b23d8662bcd3388"
+  },
+  "original_ledger": {
+    "bytes": 3018687,
+    "sha256": "b8cd3a7c80aafad7bcfeb971660ee995bd43b932d52171c31cb74d78fdfc6835"
+  },
+  "historical_cleanup_totals_recalculated": false,
+  "phone_model_retirement_performed": false,
+  "final_all_redundancy_removed": false,
+  "scope": "Nine approved old HOST build-output groups only. Current629 process outputs, complete products, source, native inputs, qualification evidence and the active runtime dependencies remain protected. This completed batch is not a claim that all historical references are live dependencies or that the final phone/host retention plan is complete.",
+  "private_host_paths_or_raw_manifest_distributed": false
+}

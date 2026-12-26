@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.public618.explicit-calculator-followup.v1",
+  "actual_version": 618,
+  "model_profile": "sico-gui-4b-q4_0",
+  "model_rounds": 1,
+  "action_attempts": 0,
+  "clear_observed": false,
+  "accepted_expression_keys": 0,
+  "goal_verified": false,
+  "result_proof_reason": "CLEAR_AND_READBACK_REQUIRED",
+  "model_close_exit_code": 0,
+  "raw_output_cause_established": false,
+  "relabels_prior_two_round_case": false,
+  "original_business_terminal": {
+    "bytes": 17426,
+    "sha256": "341db814b734508dc5a3b074e624779bc0bf8293ff07cb0b6d82408d3a8ab248"
+  },
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

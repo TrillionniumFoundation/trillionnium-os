@@ -1,0 +1,52 @@
+{
+  "base_git_commit": "38ea721f38927a463e244eddd310bf684089fa25",
+  "installed_or_phone_test_claimed": false,
+  "native_members_added": 0,
+  "native_members_replaced": 0,
+  "native_members_retained": 74,
+  "native_source_rebuild_performed": false,
+  "native_source_recipe": "NATIVE-REBUILD-SOURCES592.json",
+  "native_source_recipe_pin": {
+    "bytes": 16241,
+    "sha256": "ae408f06d40ad9289dbb9c8d5b4e90357193b7af07726be7ef73d0eea8592d2c"
+  },
+  "new_native_members": 0,
+  "phone_operations": 0,
+  "private_corpus_distributed": false,
+  "private_originals_distributed": false,
+  "production_java_count": 551,
+  "production_source_count": 1935,
+  "production_source_unchanged_count": 1933,
+  "public_projection_parent_version": 592,
+  "public_source_count": 796,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "schema": "hepta.public593.production-change-dispositions.v1",
+  "source_delta": {
+    "AndroidManifest.xml": {
+      "after": {
+        "bytes": 4884,
+        "sha256": "2a890e5e542cce1d3d5a537980cb120ad6d749120086c4436e9b588ca7341330"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "18e292cc1b8e953c5b282f4470bd2ce2069a25ae35e4c9e7846cea8886f6ca07"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java": {
+      "after": {
+        "bytes": 28724,
+        "sha256": "7cdb99e53501916373e3b8d02185fa5acee194c9068d2446f016ebb24d454150"
+      },
+      "before": {
+        "bytes": 24102,
+        "sha256": "28162caacf2e394bb996d7f474a2904c8f7fe99265724c56aae85e7de5aafa4c"
+      }
+    }
+  },
+  "source_parent_version": 592,
+  "source_unchanged_count": 794,
+  "target_version": 593
+}

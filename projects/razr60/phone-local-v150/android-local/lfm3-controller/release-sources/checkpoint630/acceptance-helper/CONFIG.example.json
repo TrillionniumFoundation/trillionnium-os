@@ -1,0 +1,22 @@
+{
+  "baseline_dex": "/absolute/path/to/authorized-baseline-probe.dex",
+  "libraries": {
+    "android.jar": "/absolute/path/to/android.jar",
+    "baksmali-2.5.2.jar": "/absolute/path/to/baksmali-2.5.2.jar",
+    "dexlib2-2.5.2.jar": "/absolute/path/to/dexlib2-2.5.2.jar",
+    "error_prone_annotations-2.2.0.jar": "/absolute/path/to/error_prone_annotations-2.2.0.jar",
+    "failureaccess-1.0.1.jar": "/absolute/path/to/failureaccess-1.0.1.jar",
+    "guava-27.1-android.jar": "/absolute/path/to/guava-27.1-android.jar",
+    "j2objc-annotations-1.1.jar": "/absolute/path/to/j2objc-annotations-1.1.jar",
+    "jcommander-1.64.jar": "/absolute/path/to/jcommander-1.64.jar",
+    "json-20240303.jar": "/absolute/path/to/json-20240303.jar",
+    "jsr305-3.0.2.jar": "/absolute/path/to/jsr305-3.0.2.jar",
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": "/absolute/path/to/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+    "util-2.5.2.jar": "/absolute/path/to/util-2.5.2.jar"
+  },
+  "tools": {
+    "d8": "/absolute/path/to/d8",
+    "java": "/absolute/path/to/java",
+    "javac": "/absolute/path/to/javac"
+  }
+}

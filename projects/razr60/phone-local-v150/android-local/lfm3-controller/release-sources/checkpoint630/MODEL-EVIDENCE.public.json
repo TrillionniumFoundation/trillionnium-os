@@ -1,0 +1,857 @@
+{
+  "benchmark_32_requests": {
+    "accuracy": null,
+    "complete_results_included": false,
+    "completed_request_count": null,
+    "completed_request_count_is_unknown_here": true,
+    "host_protocol_cases_are_not_phone_model_requests": true,
+    "latency_summary": null,
+    "planned_requests": 32,
+    "pmu_verified": false,
+    "thermal_conclusion": null,
+    "unplugged_usb_conclusion": null,
+    "winner": null
+  },
+  "checked_client_date": "2026-12-22",
+  "default_recommendation": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "cpu_side_threads": 4,
+    "mini15": "KEEP_PENDING_COMPARISON",
+    "phone_model_retirement": "HOLD",
+    "profile": "qwen3.5-4b-q4_0",
+    "scope": "temporary integrated default supported by specific completed tasks; not a universal model ranking"
+  },
+  "document_scope": "586 documentation candidate; historical device execution stays versioned",
+  "hardware_evidence": {
+    "all_operators_on_npu_verified": false,
+    "current_version_pmu_verified": false,
+    "mini15": {
+      "actual_ready_and_native": true,
+      "htp_sessions": 2,
+      "loaded_libraries_include": [
+        "libm511-hexagon.so",
+        "libm511-cpu.so",
+        "libcdsprpc.so"
+      ],
+      "pmu_verified": false,
+      "refs": [
+        "M15_547",
+        "M15_558_READY"
+      ],
+      "two_sessions_not_two_physical_npus": true
+    },
+    "mini47": {
+      "batch_counter_lines": 0,
+      "htp0_mentions": 66,
+      "operation_counter_lines": 0,
+      "pmu_verified": false,
+      "positive_cycle_counter_lines": 0,
+      "ref": "M47_515",
+      "stderr_bytes": 199188
+    },
+    "strongest_independent_file_sample": {
+      "all_operators_placed_on_npu": false,
+      "apk_version": 558,
+      "buffer_sum_is_memory_peak": false,
+      "cdsp_domain": 3,
+      "cpu_hash_backend": "armv8-sha2",
+      "htp0_mentions": 15,
+      "library": "libggml-htp-v79.so",
+      "literal_gpu_is_generic_offload_label_not_Adreno_proof": true,
+      "literal_log": "load_tensors: offloaded 33/33 layers to GPU",
+      "log_offload_layers": "33/33",
+      "pmu_verified": false,
+      "refs": [
+        "Q558_FILES",
+        "Q558_NATIVE",
+        "Q558_STDERR"
+      ],
+      "reported_buffers_mib": {
+        "htp0_compute": 138,
+        "htp0_host_compute": 36.05,
+        "htp0_host_model": 497.31,
+        "htp0_host_output": 0.95,
+        "htp0_kv": 256,
+        "htp0_model": 2501.25,
+        "htp0_rs": 50.25
+      },
+      "resolved_device": "HTP0",
+      "selected_devices": 1,
+      "software_backend_verified": true
+    }
+  },
+  "historical547": [
+    {
+      "accepted_children": 5,
+      "apk_version": 547,
+      "app_model_ms": 12402,
+      "create_ms": 6860.55,
+      "decode_tokens_per_second": 16.17134938757985,
+      "generate_ms": 2280.46,
+      "generated_tokens": 29,
+      "goal": true,
+      "hash_ms": 2647.311,
+      "model": "Qwen3.5-4B",
+      "native_ms": 12380.212,
+      "prepare_ms": null,
+      "prompt_tokens": 201,
+      "ref": "Q547",
+      "task_resource_to_goal_ax_ms": 22402,
+      "ttft_ms": 576.473,
+      "typed_decisions": 1
+    },
+    {
+      "accepted_children": 5,
+      "apk_version": 547,
+      "app_model_ms": 5745,
+      "create_ms": 3262.649,
+      "decode_tokens_per_second": 42.45699794599929,
+      "generate_ms": 1067.51,
+      "generated_tokens": 37,
+      "goal": true,
+      "hash_ms": 1006.982,
+      "model": "LFM3-1.7B",
+      "native_ms": 5704.254,
+      "prepare_ms": null,
+      "prompt_tokens": 210,
+      "ref": "L547",
+      "task_resource_to_goal_ax_ms": 15803,
+      "ttft_ms": 196.836,
+      "typed_decisions": 1
+    },
+    {
+      "accepted_children": 5,
+      "apk_version": 547,
+      "app_model_ms": null,
+      "generate_request_ms": 6130,
+      "generated_tokens": 45,
+      "goal": true,
+      "model": "Gemma4 E2B",
+      "output_rate_is_not_a_cross_runtime_decode_equivalence": true,
+      "output_tokens_per_second": 28.008971557414085,
+      "prepare_ms": 9106,
+      "prepare_plus_request_ms": 15236,
+      "prompt_tokens": 135,
+      "ref": "G547",
+      "sdk_inference_ms": 1750,
+      "task_resource_to_goal_ax_ms": 25676,
+      "ttft_ms": null,
+      "typed_decisions": 1
+    }
+  ],
+  "historical558": [
+    {
+      "apk_version": 558,
+      "app_model_ms": 17412,
+      "create_ms": 7431.258,
+      "decode_tokens_per_second": 16.406759584949,
+      "generate_ms": 2989.074,
+      "generated_tokens": 41,
+      "hash_ms": 3261.003,
+      "model": "Qwen3.5-4B",
+      "native_ms": 14262.343,
+      "prompt_tokens": 214,
+      "ref": "Q558",
+      "task_resource_to_goal_ax_ms": 27946,
+      "ttft_ms": 576.948
+    },
+    {
+      "accepted_children": 5,
+      "apk_version": 558,
+      "app_request_excludes_prepare": true,
+      "app_request_ms": 5708,
+      "decode_ms": 2354.999,
+      "derived_decode_tokens_per_second": 17.8344024775,
+      "exact_title_and_body_reopened": true,
+      "generated_tokens": 42,
+      "goal": true,
+      "hardware_independent": false,
+      "intervening_ms": 381,
+      "model": "MiniCPM5 15B-A2.5B",
+      "native_refs": [
+        "M15_558_AGG",
+        "M15_558_READY",
+        "M15_558_NATIVE"
+      ],
+      "prepare_ms": 12439,
+      "prepare_plus_request_ms": 18147,
+      "prepare_start_to_callback_ms": 18528,
+      "prompt_ms": 3115.952,
+      "prompt_tokens": 240,
+      "ref": "M15_558_APP",
+      "task_resource_to_goal_ax_ms": 30090,
+      "ttft_ms": 3122,
+      "typed_decisions": 1,
+      "worker_exit_code": 0
+    }
+  ],
+  "historical579": [
+    {
+      "accepted_children": 5,
+      "apk_version": 579,
+      "app_model_ms": 18764,
+      "create_ms": 9029.075,
+      "decode_tokens_per_second": 16.3543407,
+      "generate_ms": 2010.905,
+      "generated_tokens": 26,
+      "goal": true,
+      "hardware_independent": false,
+      "hash_ms": 3660.767,
+      "model": "Qwen3.5-4B",
+      "model_reported_complete": false,
+      "native_ms": 15281.923,
+      "native_result_file_independently_read": false,
+      "prompt_tokens": 188,
+      "ref": "Q579_NOTE",
+      "task_resource_to_goal_ax_ms": 29711,
+      "ttft_ms": 504.358,
+      "typed_decisions": 1
+    }
+  ],
+  "historical579_calculator": {
+    "answer_typed_by_model": false,
+    "app_model_ms": 15948,
+    "create_ms": 6976.643,
+    "decode_tokens_per_second": 14.6352845665,
+    "generate_ms": 4728.919,
+    "generated_tokens": 53,
+    "goal": true,
+    "hardware_independent": false,
+    "hash_ms": 3619.504,
+    "inner_and_outer_cleanup": true,
+    "key_children": 9,
+    "native_ms": 15918.957,
+    "physical_inputs": 0,
+    "prompt_tokens": 955,
+    "ref": "Q579_CALC",
+    "task_resource_to_goal_ax_ms": 27661,
+    "ttft_ms": 1109.057,
+    "typed_decisions": 1,
+    "worker_exit_code": 0
+  },
+  "historical582": [
+    {
+      "apk_version": 582,
+      "app_model_ms": 16470,
+      "app_model_ms_comparable_across_samples": false,
+      "business": {
+        "accepted_tool_children": 5,
+        "active": false,
+        "actual_edit_virtual_key_events_accepted": 4,
+        "cleanup_known": true,
+        "exact_save_leave_reopen_verified": true,
+        "external_model_requests": 0,
+        "goal_verified": true,
+        "model_decisions": 1,
+        "model_reported_complete": false,
+        "outer_release_verified": true,
+        "physical_inputs": 0,
+        "runtime_verified": true,
+        "target_verified": true,
+        "tool_workflow_complete": true
+      },
+      "compute": "npu",
+      "context_tokens": 8192,
+      "controlled_abba": false,
+      "cpu_side_threads": 4,
+      "hardware_independently_verified": false,
+      "independent_prepare_ms": null,
+      "model": "Qwen3.5-4B",
+      "native": {
+        "automatic_cpu_fallback": false,
+        "create_ms": 7854.816,
+        "decode_ms": 1635.744,
+        "decode_tokens_per_second": 15.89490776062758,
+        "elapsed_ms": 13622.927,
+        "generate_ms": 1886.201,
+        "generated_tokens": 26,
+        "generation_complete": true,
+        "hash_ms": 3257.736,
+        "prompt_tokens": 188,
+        "request_status": 0,
+        "ttft_ms": 339.027
+      },
+      "profile": "qwen3.5-4b-q4_0",
+      "ref": "Q582_NOTE",
+      "thermal_and_cache_controlled": false
+    },
+    {
+      "apk_version": 582,
+      "app_model_ms": null,
+      "app_model_ms_comparable_across_samples": false,
+      "business": {
+        "accepted_tool_children": 5,
+        "active": false,
+        "actual_edit_virtual_key_events_accepted": 4,
+        "cleanup_known": true,
+        "exact_save_leave_reopen_verified": true,
+        "external_model_requests": 0,
+        "goal_verified": true,
+        "model_decisions": 1,
+        "model_reported_complete": false,
+        "outer_release_verified": true,
+        "physical_inputs": 0,
+        "runtime_verified": true,
+        "target_verified": true,
+        "tool_workflow_complete": true
+      },
+      "compute": "npu",
+      "context_tokens": 8192,
+      "controlled_abba": false,
+      "cpu_side_threads": 4,
+      "hardware_independently_verified": false,
+      "independent_prepare_ms": 11960,
+      "model": "MiniCPM5 15B-A2.5B",
+      "native": {
+        "decode_ms": 1744.445,
+        "derived_decode_tokens_per_second": 14.90445385208476,
+        "generated_tokens": 26,
+        "inference_complete": true,
+        "prompt_cache_reused": false,
+        "prompt_ms": 3110.814,
+        "prompt_tokens": 203,
+        "request_committed": true,
+        "ttft_ms": 3118
+      },
+      "profile": "minicpm5-moe15b-q3k-compact-r1",
+      "ref": "M15_582_NOTE",
+      "thermal_and_cache_controlled": false
+    }
+  ],
+  "historical_failures": [
+    {
+      "apk_version": 547,
+      "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+      "is_native_generation_failure": false,
+      "is_oom_proven": false,
+      "last_action_ax_from_resource_ms": 57414,
+      "mechanism": "Original ordinary-create origin gate admitted only MOBI047_35B, not MINICPM5_MOE_15B_Q3_COMPACT. One new-note click was accepted; title/body/leave/reopen did not finish.",
+      "model": "MiniCPM5 15B",
+      "native_requests_completed": 2,
+      "prepare_ms": 12487,
+      "ref": "M15_547"
+    },
+    {
+      "apk_version": 554,
+      "derived_decode_tokens_per_second_range": [
+        11.06551,
+        16.013456
+      ],
+      "error": "No verified complete save/leave/reopen; ordinary search/UI choices diverged after create/title/body.",
+      "is_comparable_to_one_typed_decision": false,
+      "model": "MiniCPM5 15B",
+      "native_requests_completed": 6,
+      "prepare_ms": 12352,
+      "ref": "M15_554",
+      "request_ms": [
+        21243,
+        18655,
+        18311,
+        16778,
+        16621,
+        22990
+      ],
+      "task_elapsed_ms": 134379,
+      "ttft_ms_range": [
+        9614,
+        15048
+      ]
+    },
+    {
+      "apk_version": 515,
+      "collected_on_apk": 517,
+      "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+      "host_replay_did_not_generate_model_requests": true,
+      "model": "MiniCPM-V4.7",
+      "native_requests_completed": 2,
+      "native_worker_exit": 0,
+      "prepare_ms": 31976,
+      "prompt_cache_reused": false,
+      "ref": "M47_515",
+      "requests": [
+        {
+          "decode_ms": 14009.341,
+          "decode_tokens_per_second": 8.280189624908123,
+          "generated_tokens": 116,
+          "prompt_ms": 51879.106,
+          "prompt_tokens": 2446,
+          "ttft_ms": 51891
+        },
+        {
+          "decode_ms": 13959.602,
+          "decode_tokens_per_second": 8.811139457987412,
+          "generated_tokens": 123,
+          "prompt_ms": 39574.706,
+          "prompt_tokens": 2057,
+          "ttft_ms": 39587
+        }
+      ]
+    },
+    {
+      "accepted_inputs": 1,
+      "apk_version": 521,
+      "cleanup": true,
+      "error": "GENERAL_NOTALLY_ORDINARY_ORIGIN_ORIGINAL_LEAF_CHANGED",
+      "goal": false,
+      "model": "MiniCPM-V4.7",
+      "native_model_rounds": 2,
+      "prepare_finish_to_first_action_ms": 69327,
+      "prepare_ms": 31676,
+      "ref": "M47_521",
+      "submitted_to_last_read_ms": 160441
+    },
+    {
+      "accepted_children": 3,
+      "apk_version": 558,
+      "business": "Product",
+      "cleanup": true,
+      "detail_executed": false,
+      "error": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_FRESH_CAPTURE_LIMIT",
+      "fresh_capture_limit": 12,
+      "goal": false,
+      "model": "Qwen3.5-4B",
+      "model_rounds": 1,
+      "ref": "DECISION558"
+    },
+    {
+      "apk_version": 579,
+      "business": "Flight",
+      "goal": false,
+      "mechanism": "Personalized one-tap login was missed by SMS-only recognizer; accepted Back invalidated query/year authority.22 subsequent proposals hit complete-graph changes and were rejected before input, then original budget ended. Full source/foreign protection was retained.",
+      "model": "Qwen3.5-4B",
+      "model_ms_range": [
+        15395,
+        17204
+      ],
+      "models_on_stale_pairs": 22,
+      "not_model_never_generated": true,
+      "ref": "Q579_FLIGHT",
+      "stale_frame_attempts": 22,
+      "stale_pair_inputs": 0,
+      "total_stale_model_ms": 363791
+    }
+  ],
+  "historical_memory": [
+    {
+      "full_model_peak_bytes": null,
+      "model": "Qwen547",
+      "ref": "Q547",
+      "system_available_after_bytes": 5786927104,
+      "system_available_before_bytes": 9531502592
+    },
+    {
+      "full_model_peak_bytes": null,
+      "model": "Qwen558",
+      "ref": "Q558",
+      "system_available_after_bytes": 5680496640,
+      "system_available_before_bytes": 9385807872
+    },
+    {
+      "full_model_peak_bytes": null,
+      "model": "LFM547",
+      "ref": "L547",
+      "system_available_after_bytes": 7917547520,
+      "system_available_before_bytes": 9438953472,
+      "worker_peak_bytes": null
+    },
+    {
+      "full_model_or_gpu_peak_bytes": null,
+      "model": "Gemma547",
+      "ref": "G547",
+      "worker_rss_after_close_kib": 443208,
+      "worker_rss_after_kib": 954124,
+      "worker_rss_before_kib": 737304,
+      "worker_vm_hwm_kib": 991692
+    },
+    {
+      "full_model_peak_bytes": null,
+      "max_sampled_worker_pss_bytes": 111500288,
+      "min_system_available_bytes": 2812039168,
+      "model": "Mini15_547",
+      "ref": "M15_547",
+      "worker_pss_samples": 108
+    },
+    {
+      "full_model_peak_bytes": null,
+      "max_sampled_worker_pss_bytes": 114933760,
+      "min_system_available_bytes": 2500685824,
+      "model": "Mini15_554",
+      "ref": "M15_554"
+    },
+    {
+      "app_parent_pss_sample_bytes": 160813056,
+      "dsp_attributed_peak_bytes": null,
+      "full_model_peak_bytes": null,
+      "max_sampled_worker_pss_bytes": 209458176,
+      "min_system_available_bytes": 2739036160,
+      "model": "Mini15_558",
+      "planner_estimate_bytes": 6717949824,
+      "ref": "M15_558_AGG",
+      "worker_pss_samples": 57
+    },
+    {
+      "dsp_attributed_peak_bytes": null,
+      "full_model_peak_bytes": null,
+      "kernel_mem_total_bytes": 15913943040,
+      "max_sampled_worker_pss_bytes": 167733248,
+      "min_system_available_bytes": 2886660096,
+      "model": "Mini47_515",
+      "planner_estimate_bytes": 6857978624,
+      "ref": "M47_515",
+      "sampling_span_seconds": 154.887534524,
+      "worker_pss_samples": 294
+    }
+  ],
+  "limits": [
+    "Only indexed retained original device evidence and fixed source qualifications are summarized; no new Phone, benchmark, model import, training, download, weight hashing or deletion.",
+    "Execution APK is recorded per sample. Historical515/521/547/554/558/579 and separately pinned582 records are not relabeled586. No complete586 32-request performance or quality conclusion is included.",
+    "547 Qwen/Gemma/LFM are one successful Note sample per model on the same APK with equivalent unique-label tasks. Cache, thermal state, order, prompt/tokenizer, context and runtime are not controlled; no statistical speed/quality winner is established.",
+    "Task duration is resource creation to final goal AX and excludes outer release/configuration unless explicitly stated. Request latency, separate prepare, generation TTFT and end-to-end business have different boundaries.",
+    "Token/s cannot fairly rank different tokenizers, prompts and structured-output protocols. There is no broad Chinese/reasoning/coding quality suite, controlled same-prompt CPU/GPU/NPU comparison, sustained thermal, power, bandwidth or whole-model memory-peak test here.",
+    "Worker PSS/RSS/VmHWM, system MemAvailable, planned buffer budget, package bytes and accelerator allocation are different quantities. None should be summed or treated as full-model peak.",
+    "Backend receipt/loaded Hexagon library/offload log proves software-level routing and reported execution only. PMU, per-operator placement, all-operator NPU execution and physical-screen responsiveness are not independently established.",
+    "Cleanup success, native generation success, HOST fixture PASS and source admission do not equal successful Android business completion.",
+    "This report neither changes the default nor grants cleanup authority. Fixed asset sizes are historical manifests, not a new inventory or a claim that those bytes remain present/reclaimable."
+  ],
+  "model_assets": [
+    {
+      "architecture": "4B dense FFN, not routed MoE",
+      "asset_bytes": 2583221408,
+      "asset_files": 1,
+      "asset_sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+      "configuration": {
+        "automatic_cpu_fallback": false,
+        "backend": "npu",
+        "context_tokens": 8192,
+        "reported_device": "HTP0",
+        "threads": 4
+      },
+      "label": "Qwen3.5-4B Q4_0",
+      "profile": "qwen3.5-4b-q4_0",
+      "runtime": "GenieX0.13.0 / llama_cpp; installed native runner via EngineInferenceAdapter",
+      "source_qualification_not_business_pass": true
+    },
+    {
+      "architecture": "1.7B candidate; not the larger MoE",
+      "asset_bytes": 1049615680,
+      "asset_files": 1,
+      "asset_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "configuration": {
+        "automatic_cpu_fallback": false,
+        "backend": "npu",
+        "context_tokens": 8192,
+        "reported_device": "HTP0",
+        "threads": 4
+      },
+      "label": "LFM3-1.7B QAD Q4_0",
+      "profile": "lfm3-1.7b-qad-q4_0",
+      "runtime": "GenieX0.13.0 / llama_cpp LFM3 grammar",
+      "source_qualification_not_business_pass": true
+    },
+    {
+      "architecture": "Historical package metadata: dense,5.1B total including embeddings,2.3B effective; not MoE",
+      "asset_bytes": 2481831936,
+      "asset_files": 1,
+      "asset_sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
+      "configuration": {
+        "backend": "GPU",
+        "context_tokens": 4096,
+        "fallback_observed": null,
+        "threads": 4
+      },
+      "label": "Gemma4 E2B IT",
+      "profile": "gemma4-e2b-litert021-gpu-text",
+      "runtime": "LiteRT-LM0.21.0 in the App :litert021 service",
+      "source_qualification_not_business_pass": true
+    },
+    {
+      "architecture": "28 attention/27 routed layers,160 experts/routed layer,trained top16; historical pinned text subset",
+      "asset_bytes": 6825993673,
+      "asset_files": 29,
+      "asset_sha256": null,
+      "configuration": {
+        "backend": "npu",
+        "context_tokens": 8192,
+        "kv_type": "f16",
+        "reported_htp_sessions": 2,
+        "target_arch": 79,
+        "threads": 4
+      },
+      "label": "MiniCPM5 15B-A2.5B",
+      "profile": "minicpm5-moe15b-q3k-compact-r1",
+      "runtime": "Mobi0.5.11; source750fcc23fda34a689eb69e36a123370c0b17b5d2; Mini5MoeInferenceAdapter; ten pinned m511 libraries",
+      "source_qualification_not_business_pass": true
+    },
+    {
+      "architecture": "35B total/3B active;40 routed layers,256 experts/top8; text-only execution here",
+      "asset_bytes": 17769032040,
+      "asset_files": 43,
+      "asset_sha256": null,
+      "configuration": {
+        "backend": "npu",
+        "context_tokens": 8192,
+        "draft_enabled": false,
+        "kv_type": "f16",
+        "mmproj_enabled": false,
+        "reported_htp_sessions": 2,
+        "target_arch": 79,
+        "threads": 4
+      },
+      "label": "MiniCPM-V4.7 35B-A3B",
+      "profile": "minicpm47-35b-a3b-mobi047",
+      "runtime": "Actual worker Mobi0.5.10/b43cab0818e76515766c2df6ecce8fad8624301a; profile retains legacy mobi047 name",
+      "source_qualification_not_business_pass": true
+    },
+    {
+      "architecture": "Historical model metadata includes additional~20B PLE/ngram parameters; package draft is DFlash2, not a claim to use publisher2B MTP",
+      "asset_bytes": 27547187520,
+      "asset_files": 43,
+      "asset_sha256": null,
+      "configuration": {
+        "backend_requested": "npu",
+        "context_tokens": 8192,
+        "runtime": "Mobi0.5.4",
+        "threads": 4
+      },
+      "label": "Qwen4-35B-A3B compact-v2",
+      "profile": "qwen4-35b-a3b-q3k-compact-v2-mobi054",
+      "runtime": null,
+      "source_qualification_not_business_pass": true
+    }
+  ],
+  "release586": {
+    "complete_32_request_comparison_included": false,
+    "installation_is_not_business_acceptance": true,
+    "installation_proves_model_ready_and_runtime_preservation": true,
+    "installed": true,
+    "new_business_results_included": false,
+    "normal_upgrade_verified": true
+  },
+  "schema": "hepta.public-model-evidence-summary.v1",
+  "source586_inference_authority": {
+    "meaning": "Inference-engine permission boundary; Android dispatcher separately validates and executes bound actions",
+    "original_flags_preserved": true,
+    "phone_actions_supported_by_engine": false,
+    "production_agent_ready": false
+  },
+  "source586_native_search": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "cpu_side_threads": 4,
+    "fixed_profile": "qwen3.5-4b-q4_0",
+    "other_profile_flight_product_success_claimed": false
+  },
+  "source_evidence_index": [
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "ADAPTER579",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "DECISION558",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "EARLY_REVIEW",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "ENGINE579",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "G521",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "G523",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "G547",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "L547",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_547",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_554",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_558_AGG",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_558_APP",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_558_NATIVE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_558_READY",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_558_RELEASE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M47_515",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M47_521",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M47_REPLAY",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q547",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q558",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q558_FILES",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q558_NATIVE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q558_STDERR",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q579_CALC",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q579_COMPLETE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q579_FLIGHT",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q579_NATIVE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q579_NOTE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "SEARCH579",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "Q582_NOTE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "M15_582_NOTE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "SOURCE586_ENGINE",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "SOURCE586_ADAPTER",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "SOURCE586_SEARCH",
+      "original_private": true,
+      "published_raw": false
+    },
+    {
+      "full_pin_retained_in_private_review": true,
+      "id": "INSTALL586",
+      "original_private": true,
+      "published_raw": false
+    }
+  ]
+}

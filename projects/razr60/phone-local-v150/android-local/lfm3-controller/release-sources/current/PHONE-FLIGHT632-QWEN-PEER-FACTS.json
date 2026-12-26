@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.phone632.flight-peer-observed-facts.v1",
+  "record_date": "2026-12-22",
+  "version_code": 632,
+  "actor": "peer original execution; independently audited HOST records",
+  "new_root_run_claimed": false,
+  "entry": "BackgroundControlActivity owned virtual display",
+  "target_package": "ctrip.android.view",
+  "target_profile_user": 10,
+  "runtime": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "model_rounds": 2,
+  "action_attempts": 2,
+  "goal_verified": false,
+  "model_reported_complete": false,
+  "tool_workflow_complete": false,
+  "error": "GENERAL_CALENDAR_READING_DATE_AUXILIARY_OVERLAP_UNSUPPORTED",
+  "calendar": {
+    "complete_reads_started": 2,
+    "shared_reobservations_consumed": 1,
+    "exported_sequence_read_records": 1,
+    "first_read_refusal": "price-update toast",
+    "second_read_refusal": "DATE_AUXILIARY_OVERLAP_UNSUPPORTED before ReadSequence.record",
+    "second_read_raw_and_image_available_in_this_publication": false,
+    "overlap_reconstructed_from_first_read": false,
+    "date_input_attempted": false,
+    "date_selected_and_read_back": false,
+    "query_submitted": false,
+    "flight_or_fare_verified": false,
+    "deadline_extended": false
+  },
+  "confirmation_decision_by_root": false,
+  "physical_input_count": 0,
+  "external_model_used": false,
+  "model_exit_code": 0,
+  "model_exit_receipt_valid": true,
+  "inner_cleanup_verified": true,
+  "owned_outer_release_verified": true,
+  "other_tasks_modified": false,
+  "outer_release_main_cover_business_inputs": 0,
+  "original_records": {
+    "terminal": {
+      "bytes": 55810,
+      "sha256": "f7419557f73f4d33b97f27dbcfba3acf9c9bf9733a7af014c4950bc202f9ce12"
+    },
+    "resource": {
+      "bytes": 5974,
+      "sha256": "711f8b9b88aea77d6fdd4fc4c8a8582b3ec792daaf871e91e94b342ad2ea432b"
+    },
+    "date_readback": {
+      "bytes": 3022,
+      "sha256": "729067ed0dc5da7a9041220b9dc7a96fc8f3fe92ac14866fbe37f7ed13b6173f"
+    },
+    "read_sequence": {
+      "bytes": 4171,
+      "sha256": "e722f6a3f94c4c040ae058378aa2fc14532d6ff34187b878fb748d53dedb1714"
+    },
+    "exported_complete_read0": {
+      "bytes": 62921,
+      "sha256": "32a7a7653a38060326c561dcc8f08d9c9866136e34f349083aa1ac91393dccbf"
+    },
+    "exported_ocr0": {
+      "bytes": 78063,
+      "sha256": "46d8540f2d2d90f05be339d80516fa4e2a687a9fca9113d4474c01ca88d1d4f6"
+    },
+    "outer_release": {
+      "bytes": 5684,
+      "sha256": "df112ff51e95fd4f43e4e7cc36eeae8a4976ae639789485b06922f677d25d27d"
+    }
+  },
+  "original_private_identity_and_captures_distributed": false
+}

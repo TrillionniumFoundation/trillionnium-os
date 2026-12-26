@@ -1,0 +1,334 @@
+{
+  "affected_original549_results": {
+    "flight_loading": {
+      "actual_loading_snapshot": true,
+      "cases": 58,
+      "checks": 249,
+      "old_reader_cases": 24,
+      "result": {
+        "bytes": 20681,
+        "sha256": "d6d42dcaac35e61b726967cc38ed8866287cdc0c7dfb5006c6f3fb532819c3c0"
+      },
+      "synthetic_complete_card": true
+    },
+    "flight_query": {
+      "actual_failed_pairs_available": false,
+      "cases": 41,
+      "checks": 517,
+      "live_handles_tested": false,
+      "result": {
+        "bytes": 6517,
+        "sha256": "69b418e3fa252cb6aed4e8d4508530e8e31ba2ff51712c43c57d33756d7643ae"
+      }
+    },
+    "owners": {
+      "counts": {
+        "notes": [
+          50,
+          251
+        ],
+        "original_six_owner_rows": 6,
+        "product": [
+          66,
+          434
+        ]
+      },
+      "live_business_qualified": false,
+      "result": {
+        "bytes": 115035,
+        "sha256": "cae812d99543140dbc3f6491878a4bafd25ba6cc910b228548c6c6dd37fbbaf2"
+      }
+    },
+    "product": {
+      "Android_Binder_executed": false,
+      "groups": {
+        "after-back": {
+          "cases": 103,
+          "checks": 1070
+        },
+        "after-back-reader83": {
+          "cases": 83,
+          "checks": null
+        },
+        "carousel-reader38": {
+          "cases": 38,
+          "checks": 41
+        },
+        "carousel54": {
+          "cases": 54,
+          "checks": 99
+        },
+        "old-unclaimed106": {
+          "cases": 106,
+          "checks": 534
+        }
+      },
+      "result": {
+        "bytes": 27906,
+        "sha256": "d2f5ae3ae9b12f542b7ebc3d7d28f36d9f1e6fefd80e80785f874b451f73bcad"
+      }
+    },
+    "reader_pairs": {
+      "counts": {
+        "flight_loading_reader_cases": 24,
+        "product_owner": [
+          290,
+          418
+        ]
+      },
+      "java_reexecuted": false,
+      "result": {
+        "bytes": 11055,
+        "sha256": "49f51d1bfd729c5c24a9eb1f7011c5d61b7632794d600c1c405094bdbe7808b9"
+      }
+    }
+  },
+  "compiled_app": {
+    "bytes": 6939818,
+    "sha256": "00b2f827422c10a3c5ca65c97fb5f66f19d03bf1c2f119320bc6399b2a42fd80"
+  },
+  "current549_installation_pending": true,
+  "current549_phone_acceptance_pending": true,
+  "evidence_scope": {
+    "actual_complete_549_JAR": true,
+    "affected_suites_reexecuted_by_export": false,
+    "formal_qualification_reexecuted_by_export": false,
+    "model_generation_by_export": false,
+    "native_cross_compile_repeated_by_export": false,
+    "phone_acceptance_inferred": false,
+    "phone_operations": 0,
+    "private_phone_fixtures_distributed": false,
+    "production_overlay": false
+  },
+  "historical_reports": {
+    "CTRIP-HOST-TEST-RESULT.json": {
+      "executed_as_current549": false,
+      "original_version_code": 530,
+      "report": {
+        "bytes": 1215,
+        "sha256": "c379f55a644092e14a669751c1c0599109dda39f263c622e0b68f5ca699fe4d5"
+      }
+    },
+    "HOST-QUALIFICATION531.json": {
+      "executed_as_current549": false,
+      "original_version_code": 531,
+      "report": {
+        "bytes": 7855,
+        "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+      }
+    },
+    "HOST-QUALIFICATION532.json": {
+      "executed_as_current549": false,
+      "original_version_code": 532,
+      "report": {
+        "bytes": 3020,
+        "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
+      }
+    },
+    "HOST-QUALIFICATION533.json": {
+      "executed_as_current549": false,
+      "original_version_code": 533,
+      "report": {
+        "bytes": 6529,
+        "sha256": "c0a314c1445fd3c66bff0c7f62a4b51fe161df5f8b0ef5a911aadc2cee0e9513"
+      }
+    },
+    "HOST-QUALIFICATION535.json": {
+      "executed_as_current549": false,
+      "original_version_code": 535,
+      "report": {
+        "bytes": 1839,
+        "sha256": "df0eb972634c4345058a16478c178e4217690072a1934b56449fedb87614d9d0"
+      }
+    },
+    "HOST-QUALIFICATION538.json": {
+      "executed_as_current549": false,
+      "original_version_code": 538,
+      "report": {
+        "bytes": 11312,
+        "sha256": "c1b8e4a97429d78b3832d974bb1db0a67322d13cfcd01fbfb2b59bdadbd5059e"
+      }
+    },
+    "HOST-QUALIFICATION541.json": {
+      "executed_as_current549": false,
+      "original_version_code": 541,
+      "report": {
+        "bytes": 6913,
+        "sha256": "9f944030acd23a8916d542efa1e5a2285af92a76f76d398f2f307e39efbaf5f5"
+      }
+    },
+    "HOST-QUALIFICATION544.json": {
+      "executed_as_current549": false,
+      "original_version_code": 544,
+      "report": {
+        "bytes": 9753,
+        "sha256": "8e35fe7d7698b8d1be70fb54fa717d743bf3c3c87542890de1887fe90bc01404"
+      }
+    },
+    "HOST-QUALIFICATION545.json": {
+      "executed_as_current549": false,
+      "original_version_code": 545,
+      "report": {
+        "bytes": 10159,
+        "sha256": "ce7fabec7d2099c6866f5243aafcaddc1909061b48fc606d62ba3db7780b207f"
+      }
+    },
+    "HOST-QUALIFICATION546.json": {
+      "executed_as_current549": false,
+      "original_version_code": 546,
+      "report": {
+        "bytes": 10570,
+        "sha256": "3d03851f897402088d8d3c7833362e39f5f3b83f034b02bdc72634fb52bd4397"
+      }
+    },
+    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": {
+      "executed_as_current549": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 911,
+        "sha256": "642f1dda0be629816a32306c82949e0e8b0e2b95a9f8a858b6a6846e261785f4"
+      }
+    },
+    "NOTE-OWNER-HOST-TEST-RESULT.json": {
+      "executed_as_current549": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 943,
+        "sha256": "34aff03c4f2f1b18ad74566b10b9c0eabe68b1cdaf4879cfe8017fbefcdbfc6a"
+      }
+    },
+    "ROUTING-HOST-TEST-RESULT.json": {
+      "executed_as_current549": false,
+      "original_version_code": 527,
+      "report": {
+        "bytes": 972,
+        "sha256": "5a5e09fa36e5e7c53d873c8886d05bc98b7bb940f6bc2ba2b1cad0d56351ab6f"
+      }
+    },
+    "UI-ENTRY-HOST-TEST-RESULT.json": {
+      "executed_as_current549": false,
+      "original_version_code": 524,
+      "report": {
+        "bytes": 963,
+        "sha256": "5b2f9d7277eaeb1cad1c2dfffcb00ed23c28299c3ba98a518b2af1f67a5e051d"
+      }
+    }
+  },
+  "inherited_original547_qualification": {
+    "bytes": 30705,
+    "sha256": "70ee1e60ba9530f6751881b61f4c3fc94216b924f6d7dc627bed0b024ce18c32"
+  },
+  "inherited_original_result_groups": 37,
+  "inherited_public_authored_test_sources": {
+    "tests/contract-regressions/InitialFocusHostTest.java": {
+      "bytes": 13470,
+      "sha256": "14c64d056565bbad6ac8f56868fd0f717b65f818a6469011fb6dbe932c898142"
+    },
+    "tests/contract-regressions/NoteNavigation544Host.java": {
+      "bytes": 8399,
+      "sha256": "22c9274d7f0dccbc5837363625faad6bdb9389299db65a6dd960f390722c319b"
+    },
+    "tests/contract-regressions/Product546SixPlanHost.java": {
+      "bytes": 3947,
+      "sha256": "a4d3423a10eea2887c5d8dff5e7de44758273c27d2e43edd8a79150335275945"
+    },
+    "tests/contract-regressions/ProductPreviewOwnerHost.java": {
+      "bytes": 11159,
+      "sha256": "0e24adb9b6dbb785fd93629b211813b400a83edfebd1a8c41f2b8f0f581c7400"
+    },
+    "tests/contract-regressions/PublicCalendarDateOnlyV2Test.java": {
+      "bytes": 21407,
+      "sha256": "7bf2207d8252fa0fa52b119efa9b254288a73ecc70724dac3442b6610a989fdc"
+    },
+    "tests/contract-regressions/PublicMiniGrammarTest.java": {
+      "bytes": 6714,
+      "sha256": "d299eff568897e7740dcb444b3f3c02d1617c6a9b41f1bc1c269eee55ba501fb"
+    },
+    "tests/contract-regressions/PublicProductIdentityTest.java": {
+      "bytes": 2634,
+      "sha256": "bb23693bf0605f2389ce2c3eb6ec1abfa057e3d0e64770f5955e5ff242f31976"
+    },
+    "tests/contract-regressions/PublicSingleAxProtocolTest.java": {
+      "bytes": 10150,
+      "sha256": "49e4616076f13eb459b19503dd582950170344856d08aa0221476d7e9525c435"
+    },
+    "tests/contract-regressions/PublicTaskPresentationTest.java": {
+      "bytes": 15478,
+      "sha256": "e5da081d394a7c990728798b1e0cab3ba1fabf4f78c19ce9b40997492ea518c7"
+    }
+  },
+  "inherited_tests_counted_as_new": false,
+  "original_qualification_snapshot": {
+    "expected_installed_predecessor_version": 547,
+    "installed": false,
+    "phone_operations": 0,
+    "signed": false,
+    "source_parent_version": 547
+  },
+  "passed": true,
+  "public_source_manifest": {
+    "bytes": 132118,
+    "sha256": "d636ab33d44624fbb52a42b998fdd76d574ea853bf0137d5a80382c933c43552"
+  },
+  "qualification_receipt": {
+    "bytes": 18413,
+    "sha256": "931fac63608c35db413f28226b99ae6a31667bdb4b8cf94e3f0cc45717ba48b1"
+  },
+  "qualifier": {
+    "bytes": 25974,
+    "sha256": "b182ccd6e6a582d6c222eaa35c32162f11978a98629cf04835b4a25a5bbb653a"
+  },
+  "schema": "hepta.public549.host-qualification.v1",
+  "selected_original_complete_production_HOST_summary": {
+    "actual_preinstall_version_expected": 547,
+    "actual_saved_result_groups": 5,
+    "added_native_count": 0,
+    "business_success_claimed": false,
+    "changed_classes": 44,
+    "current_idle_inferred": false,
+    "functional_source_count": 27,
+    "inherited_original_result_groups": 37,
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "installed": false,
+    "java_classes": 2373,
+    "java_sources": 527,
+    "model_executions": 0,
+    "native_count": 71,
+    "passed": true,
+    "phone_operations": 0,
+    "prelaunch_cleanup547_class_cohort_identical": true,
+    "replaced_native_count": 0,
+    "retained_native_count": 71,
+    "signed": false,
+    "source_additions": 5,
+    "source_changes": 7,
+    "source_count": 1860,
+    "source_parent_version_code": 547,
+    "unchanged_classes_inherited": 2329,
+    "version_code": 549,
+    "version_name": "0.549.0-local-bg-litert"
+  },
+  "subsequent_actual_signature": {
+    "all_commands_succeeded": true,
+    "automatic_retry": false,
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "expected_installed_predecessor_version": 547,
+    "no_internet_permission": true,
+    "original_product_payload_unchanged": true,
+    "passed": true,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 80125856,
+      "sha256": "314c55a7c548df62a7f3477a0c6492fb0af3a421e16ce542c26bfdf7a2a1b310"
+    },
+    "signer_invocations": 1,
+    "signing_receipt": {
+      "bytes": 4916,
+      "sha256": "5292019ddd993056345e56051a7e44294c157b6615fc8f3b5d9048f163dabcbc"
+    },
+    "standard_commands": 7,
+    "version_code": 549
+  },
+  "version_code": 549
+}

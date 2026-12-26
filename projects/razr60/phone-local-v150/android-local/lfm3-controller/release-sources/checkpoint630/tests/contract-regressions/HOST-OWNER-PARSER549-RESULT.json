@@ -1,0 +1,38 @@
+{
+  "authored_fixture_version_labels": 546,
+  "business_acceptance_claimed": false,
+  "groups": {
+    "notes": {
+      "cases": 50,
+      "checks": 251
+    },
+    "product": {
+      "cases": 66,
+      "checks": 434
+    },
+    "six-owner": {
+      "cases": 6,
+      "checks": null
+    }
+  },
+  "model_calls": 0,
+  "original_affected_delivery": {
+    "bytes": 15922,
+    "sha256": "fb373670ac9bc254226ddbc7880239ca701db614a0342c24dd364e619b6b77a1"
+  },
+  "original_result": {
+    "bytes": 115035,
+    "sha256": "cae812d99543140dbc3f6491878a4bafd25ba6cc910b228548c6c6dd37fbbaf2"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_jar": {
+    "bytes": 6939818,
+    "sha256": "00b2f827422c10a3c5ca65c97fb5f66f19d03bf1c2f119320bc6399b2a42fd80"
+  },
+  "production_overlay": false,
+  "public_export_reexecuted_tests": false,
+  "public_reconstruction_jar_equal": true,
+  "schema": "hepta.public549.original-affected-owner-tests.v1",
+  "version_code": 549
+}

@@ -17,7 +17,8 @@ import org.trillionnium.hepta.background.ProfileNotesTarget;
  * effect and must be followed by the unchanged exact readback contract.
  * No input API here; draft acceptance alone never proves a saved note. */
 final class MotoNotesWriteWorkflow {
-    static final String SCHEMA="hepta.general-moto-notes-workflow.v2-literal-body";
+    static final String SCHEMA="hepta.general-moto-notes-workflow.v3-strict-body";
+    static final String BODY_READBACK_POLICY="exact OWNER title and body including CR/LF; no normalization";
     static final long MAX_WORKFLOW_MS=45000,MAX_FRAME_AGE_MS=5000,READINESS_MS=4000;
     static final int MAX_READINESS_READS=3;
     static final String CREATE="notes.create";
@@ -151,10 +152,35 @@ final class MotoNotesWriteWorkflow {
         active=new Step(this,f,++issued,action,node,label);return active;
     }
     private void current(Step step,long now){live(now);need(active==step&&step.workflow==this,"FOREIGN_CHILD");}
+    /** Receipt data never authorizes a replay. The live Step has already entered
+     * through the original Run claim. Ordinary AX records the no-replay contract
+     * in its exact child evidence; direct SEND/system Back also publish it at the
+     * top level. A present top-level value must always be the Boolean false. */
+    private void requireReturnedChild(Step step,JSONObject receipt)throws Exception{
+        JSONObject expected=step.evidence(),actual=receipt.getJSONObject("tool_workflow");
+        need(actual.length()==expected.length(),"RETURN_CHILD_SHAPE");
+        for(java.util.Iterator<String> keys=expected.keys();keys.hasNext();){
+            String key=keys.next();
+            need(java.util.Objects.equals(expected.get(key),actual.get(key)),"RETURN_CHILD_BINDING");
+        }
+        need("tool_workflow".equals(receipt.getString("actor_kind"))
+                &&Boolean.FALSE.equals(receipt.get("model_issued"))
+                &&binding.modelRun.equals(receipt.getString("parent_model_run_id"))
+                &&binding.modelReceiptSha.equals(receipt.getString("model_receipt_sha256")),"RETURN_CHILD_PARENT");
+        if(receipt.has("replay_allowed")){
+            need(Boolean.FALSE.equals(receipt.get("replay_allowed")),"RETURN_REPLAY_NOT_FORBIDDEN");
+        }else{
+            need(("type".equals(step.action)||"click".equals(step.action)||"back".equals(step.action))
+                    &&!receipt.has("input_route")&&!receipt.has("window_set_sha256")&&!receipt.has("image_sha256")
+                    &&"unchanged_complete_graph".equals(receipt.getString("target_continuity"))
+                    &&step.source.graph.equals(receipt.getString("source_graph_sha256"))
+                    &&step.source.windowSet.equals(receipt.getString("source_window_set_sha256")),"RETURN_ORDINARY_AX_CHILD_REQUIRED");
+        }
+    }
     private void returned(Step step,JSONObject receipt,long now)throws Exception{
         current(step,now);need(step.entered&&!step.finished&&receipt!=null,"RETURN_WITHOUT_ORIGINAL_ENTRY");
         need(Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
-                &&Boolean.FALSE.equals(receipt.get("physical_input"))&&Boolean.FALSE.equals(receipt.get("replay_allowed"))
+                &&Boolean.FALSE.equals(receipt.get("physical_input"))
                 &&binding.task.equals(receipt.getString("task_id"))&&binding.generation.equals(receipt.getString("generation"))
                 &&binding.ownerSha.equals(receipt.getString("owner_sha256"))
                 &&binding.authorizationSha.equals(receipt.getString("authorization_sha256"))
@@ -163,6 +189,7 @@ final class MotoNotesWriteWorkflow {
                 &&step.source.id.equals(receipt.getString("observation_id"))
                 &&step.action.equals(receipt.getString("action"))&&receipt.getInt("display_id")==binding.display
                 &&receipt.getInt("task_id_android")==anchorTask,"RETURN_BINDING_OR_EFFECT_UNCONFIRMED");
+        requireReturnedChild(step,receipt);
         if(CREATE.equals(step.action)){
             need(receipt.has("root_notes_receipt")&&receipt.getJSONObject("root_notes_receipt").getBoolean("validated")
                     &&!receipt.getJSONObject("root_notes_receipt").getBoolean("saved_note_verified"),"DRAFT_RECEIPT_REQUIRED");
@@ -180,10 +207,8 @@ final class MotoNotesWriteWorkflow {
         step.finished=true;active=null;steps.put(new JSONObject().put("child",step.evidence()).put("return",receipt));
     }
     private boolean exact(Frame f){return plan.title.equals(f.title)&&bodyMatches(plan.content,f.body);}
-    /** Preserve all OWNER characters. Only the renderer's single final LF may
-     * be additional; never trim or normalize the supplied payload itself. */
-    static boolean bodyMatches(String expected,String actual){return expected!=null&&actual!=null
-            &&(expected.equals(actual)||(expected+"\n").equals(actual));}
+    /** Preserve every OWNER character, including terminal CR and LF. */
+    static boolean bodyMatches(String expected,String actual){return expected!=null&&expected.equals(actual);}
     /** This recognizes only the observed mutation and grants no success. It
      * preserves every OWNER character, including its original terminal LF. */
     static boolean originalBodyWithExtraLf(String expected,String actual){
@@ -272,7 +297,7 @@ final class MotoNotesWriteWorkflow {
             .put("fixed_intent_outcome","draft_opened").put("saved_note_proven_by_intent",false)
             .put("body_replacement_source_sha256",replacementSourceBodySha==null?JSONObject.NULL:replacementSourceBodySha)
             .put("body_replacement_extra_lf",bodyReplacementIssued?OBSERVED_EXTRA_LF:0)
-            .put("raw_body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
+            .put("raw_body_normalization",BODY_READBACK_POLICY)
             .put("raw_readback_body_sha256",finalBody==null?JSONObject.NULL:hash(finalBody))
             .put("expected_body_sha256",hash(plan.content)).put("steps",steps).put("reads",reads)
             .put("error",failure==null?JSONObject.NULL:failure).put("physical_input_count",0)

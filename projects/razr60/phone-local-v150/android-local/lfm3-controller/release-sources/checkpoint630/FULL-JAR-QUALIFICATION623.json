@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.public623.formal-full-jar-qualification-summary.v1",
+  "version_code": 623,
+  "source_parent_version": 621,
+  "complete_jar": {
+    "bytes": 7492029,
+    "sha256": "8987a0ed1857f3dcea98fef6c09505319f19fe9dc9624fd6e782fd349e8d225d"
+  },
+  "original_qualification": {
+    "bytes": 14837,
+    "sha256": "7279075ee875bdccc242bd5d06aa9ada6a5bc31d6e1698b96449b5617b4f50b4"
+  },
+  "cases": 406,
+  "assertions": 993,
+  "production_overlay": false,
+  "phone_operations": 0,
+  "suites": [
+    {
+      "name": "sico_prompt_projection",
+      "cases": 16,
+      "assertions": 177,
+      "result": {
+        "bytes": 4665,
+        "sha256": "6c1058ce05e019e002d0b9d99e00abf384ac8e3d085e3af52fb1e700b600165a"
+      }
+    },
+    {
+      "name": "permission_pair_preparation",
+      "cases": 27,
+      "assertions": 73,
+      "result": {
+        "bytes": 16930,
+        "sha256": "121ce4dbd7e798f32b5ea6601544c09ae6e782780c95bb2848c69cb9fd68c341"
+      }
+    },
+    {
+      "name": "original_preselection_harnesses",
+      "cases": 363,
+      "assertions": 743,
+      "subgroups": [
+        {
+          "name": "legacy_permission",
+          "cases": 7,
+          "assertions": 13
+        },
+        {
+          "name": "owner_core",
+          "cases": 102,
+          "assertions": 311
+        },
+        {
+          "name": "transport",
+          "cases": 254,
+          "assertions": 419
+        }
+      ],
+      "result": {
+        "bytes": 19764,
+        "sha256": "a4df2e35f680a00ec625cc3ec0bd07e0c1abad905a976f59fe4f10b944e881ff"
+      }
+    }
+  ],
+  "classes": {
+    "total": 2517,
+    "unchanged_from621": 2490,
+    "changed": 27,
+    "added": 0,
+    "removed": 0
+  },
+  "web_path_bridge": {
+    "family_members": 68,
+    "raw_byte_identical_members": 45,
+    "changed_shared_broker_members": 23,
+    "resolved_methods_equal": 13,
+    "raw_code_hashes_different_from_constant_pool_indices": 12,
+    "source_web_methods_equal": 9,
+    "no_new_web_business_suite": true,
+    "result": {
+      "bytes": 4374,
+      "sha256": "728ee0f998c65c2aad2994111bd353f8a9cdb17c20ae68a37c1d24197702d8e6"
+    }
+  },
+  "native_members_retained": 74,
+  "public_portable_execution": {
+    "cases": 43,
+    "assertions": 250,
+    "synthetic_fixtures": true,
+    "counted_separately": true
+  },
+  "permission_old_phone_sticky_flag": null,
+  "old_failures_relabelled": false,
+  "boundary": {
+    "private_device_identity_included": false,
+    "private_instruction_or_note_body_included": false,
+    "host_absolute_paths_included": false,
+    "raw_logs_included": false
+  }
+}

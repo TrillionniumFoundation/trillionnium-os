@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.public589.qwen-calculator-completed-case.v1",
+  "version_code": 589,
+  "signed_apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
+  "application": "Calculator",
+  "case": "Clear, enter 731*29 with six accepted keys, press equals and verify fresh AX 21,199",
+  "passed": true,
+  "complete_cases_in_this_record": 1,
+  "complete_distinct_apps_in_this_record": 1,
+  "business": {
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "business_model_rounds": 1,
+    "routing_model_requests": 1,
+    "action_attempts": 8,
+    "requested_expression": "731*29",
+    "raw_result": "21,199",
+    "clear_observed": true,
+    "accepted_key_count": 6,
+    "equals_accepted": true,
+    "result_from_current_ax": true,
+    "exact_numeric_match": true,
+    "result_directly_typed": false,
+    "model_report_is_proof": false,
+    "physical_input_count": 0,
+    "external_model_used": false
+  },
+  "cleanup": {
+    "model_process_exit_observed": true,
+    "model_exit_code": 0,
+    "model_receipt_valid": true,
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "owned_live_tasks_and_recents_absent": true,
+    "outer_owned_release_verified": true,
+    "other_tasks_modified": false
+  },
+  "interpretation": {
+    "earlier_create_refusals_are_separate_pre_start_records": true,
+    "earlier_refusal_input_count": 0,
+    "normal_task_exit_observed": true,
+    "force_path_phone_qualification_claimed": false,
+    "all_shutdown_paths_verified": false,
+    "release_goal_fields_are_cleanup_only": true,
+    "historical588_results_promoted_to589": false,
+    "matched32_request_benchmark": false,
+    "unmeasured_performance_values_not_invented": true
+  },
+  "evidence_commitments": {
+    "capture": {
+      "bytes": 2911920,
+      "sha256": "1819cf70c4c36b290de9e726e153083036c2ec637b8f7b2811c7f337e770d11d"
+    },
+    "root_original_observation_projection": {
+      "bytes": 68791,
+      "sha256": "729431250e583b5de01a72e9110af8dd6e67c913e87e67d3adfe513cad4c1d96"
+    },
+    "outer_release": {
+      "bytes": 5259,
+      "sha256": "254d771b1e7df00283aacf4e0d68907fdf25538e77ba220f7ccb85c7440b9af8"
+    }
+  },
+  "evidence_review": {
+    "root_read_original_general_terminal_and_summary": true,
+    "root_viewed_original_image": true,
+    "root_read_complete_original_outer_release": true,
+    "original_observation_and_release_jobs_succeeded_with_complete_durable_output": true,
+    "subagent_reread_originals": false
+  },
+  "raw_phone_logs_published": false,
+  "private_device_or_task_identity_published": false
+}

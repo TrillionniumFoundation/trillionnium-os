@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.phone632.notally-peer-observed-facts.v1",
+  "record_date": "2026-12-22",
+  "version_code": 632,
+  "actor": "peer original execution; independently audited HOST records",
+  "new_root_run_claimed": false,
+  "entry": "BackgroundControlActivity owned virtual display",
+  "target_package": "com.philkes.notallyx",
+  "target_profile_user": 10,
+  "runtime": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "model_rounds": 1,
+  "model_proposals": 1,
+  "tool": "write_note",
+  "accepted_child_actions": 5,
+  "child_sequence": [
+    "create_editor",
+    "type_original_title",
+    "type_original_body",
+    "leave_editor",
+    "reopen_unique_title"
+  ],
+  "human_confirmation_used": false,
+  "host_chose_business_inputs": false,
+  "physical_input_count": 0,
+  "external_model_used": false,
+  "goal_verified": true,
+  "runtime_verified": true,
+  "target_verified": true,
+  "tool_workflow_complete": true,
+  "model_reported_complete": false,
+  "cleanup_known": true,
+  "expected_title": {
+    "bytes": 8,
+    "sha256": "99c71c1806d0ca58faea667398aa2d6bee854fe249537c4f2150a2cacf84ade5"
+  },
+  "expected_body": {
+    "bytes": 57,
+    "sha256": "140eb1b960ba628dd1af66537acb0c75b574583f9bac1f798d526c68147ce4f4"
+  },
+  "readback": "fresh complete owned AX after save, leaving the editor and unique-title reopen; literal text and original line breaks exact",
+  "database_byte_equality_claimed": false,
+  "model_exit_code": 0,
+  "model_exit_receipt_valid": true,
+  "inner_cleanup_verified": true,
+  "owned_outer_release_verified": true,
+  "other_tasks_modified": false,
+  "outer_release_main_cover_business_inputs": 0,
+  "performance": {
+    "request_scope": "first request of one worker, short local proposal; not a benchmark",
+    "prompt_tokens": 218,
+    "generated_tokens": 49,
+    "eos": true,
+    "app_elapsed_ms": 14371,
+    "native_elapsed_ms": 14347.903,
+    "sdk_ttft_us": 380089,
+    "sdk_decode_tokens_per_second": 16.891065040252442,
+    "sdk_prefill_tokens_per_second": 752.1806337639396,
+    "model_hash_ms": 2782.089,
+    "vocabulary_ms": 557.265,
+    "create_ms": 7778.162,
+    "template_ms": 27.947,
+    "generate_ms": 3191.224,
+    "tool_workflow_ms": 7659,
+    "intervals_not_added_as_independent_wall_time": true
+  },
+  "native": {
+    "backend": "HTP0",
+    "automatic_cpu_fallback": false,
+    "independent_hardware_trace": false,
+    "sdk": "GenieX v0.13.0",
+    "source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+    "engine_flags_are_not_phone_action_authority": true
+  },
+  "memory": {
+    "total_bytes": 15913943040,
+    "system_available_before_bytes": 7948529664,
+    "system_available_after_bytes": 4265746432,
+    "low_memory": false,
+    "process_peak_measured": false
+  },
+  "original_records": {
+    "terminal": {
+      "bytes": 216785,
+      "sha256": "1dc77f2321cc75745d226c6f81d835360233c153da6ac9a620e0e1ab62fd55da"
+    },
+    "resource": {
+      "bytes": 5402,
+      "sha256": "41396a5cb39db5f92af024d652698dad473adfdbd5a8f7e4825e3e7e7f7f8314"
+    },
+    "proposal": {
+      "bytes": 3571,
+      "sha256": "fdd515d27b2c0cff3fe39f0c77afac01afebd1d220658bbe9c52c39755d52b55"
+    },
+    "workflow": {
+      "bytes": 87066,
+      "sha256": "45029e0cf596a8cd3916eaba87e27a4e4c730e3457f47ae7f0a152a4b5e64011"
+    },
+    "native": {
+      "bytes": 14207,
+      "sha256": "f2450b5a7b0987b03fc793ac586324c8ec5a2886f4d602c160f2063bf8b1688c"
+    },
+    "outer_release": {
+      "bytes": 5633,
+      "sha256": "be9c2412ae226d747a0bf9ee5419b7372c4702f60d12d52b993eba5219ce4314"
+    },
+    "released_state": {
+      "bytes": 23999,
+      "sha256": "50d061492434227eff0d3464ed6f84e99a8cea8ab6cc932f8cdce1621fc769c9"
+    }
+  },
+  "original_private_identity_and_literals_distributed": false
+}

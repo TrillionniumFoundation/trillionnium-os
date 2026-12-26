@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.public592.phone-business-summary.v1",
+  "observation_version_code": 592,
+  "complete_cases": 4,
+  "distinct_successful_apps": 2,
+  "cases": [
+    {
+      "case": "qwen_notes",
+      "app": "com.philkes.notallyx",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "business_model_requests": 1,
+      "accepted_tool_actions": 5,
+      "verification": "Create, save, leave, reopen; exact title and body match.",
+      "model_compute": "npu",
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "workflow_complete": true,
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "original_capture": {
+        "bytes": 1970686,
+        "sha256": "f25a1d81b3228d131d6ab54077519d7d283f1076bf94997e0eb589231dd6ffbd"
+      },
+      "original_release": {
+        "bytes": 5283,
+        "sha256": "43f19e0b5712ae74197a32778d55d3876ad08d3990ea51a8af6bfbfe8c2c22ff"
+      }
+    },
+    {
+      "case": "mini5_notes",
+      "app": "com.philkes.notallyx",
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "business_model_requests": 1,
+      "accepted_tool_actions": 5,
+      "verification": "Independent new note, save, leave, reopen; exact title and body match.",
+      "model_compute": "npu",
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "workflow_complete": true,
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "original_capture": {
+        "bytes": 2229805,
+        "sha256": "215094b48c2a1a1d4aa31ab0af7edff1d8e47f4e1cb777d6ad368ae02b8dbdb6"
+      },
+      "original_release": {
+        "bytes": 6464,
+        "sha256": "81fc40f1480cab15b2f045b7efeeaae07e8307ace8be2ccd5bc9e6f0a750a8ce"
+      }
+    },
+    {
+      "case": "qwen_calculator",
+      "app": "com.motorola.cn.calculator",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "routing_model_requests": 1,
+      "business_model_requests": 1,
+      "accepted_tool_actions": 8,
+      "verification": "Clear, six numeric/operator keys, equals; fresh AX expression 731*29 and result 21,199.",
+      "model_compute": "npu",
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "workflow_complete": true,
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "original_capture": {
+        "bytes": 2911708,
+        "sha256": "0f771b4c81b3f373abd80dae5a21c70d4e0198a7c43a0937f1faa781779b218e"
+      },
+      "original_release": {
+        "bytes": 5255,
+        "sha256": "6afc060de90c82cf176483c175e089b6d00f68d6e2b879f3570c599e87514c2c"
+      }
+    },
+    {
+      "case": "qwen_notes_automatic_target",
+      "app": "com.philkes.notallyx",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "routing_model_requests_app_record": 1,
+      "routing_native_receipt_separately_collected": false,
+      "business_model_requests": 1,
+      "accepted_tool_actions": 5,
+      "verification": "Local-model catalogue target selection, save, leave and reopen exact note; manual default selection retained.",
+      "model_compute": "npu",
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "goal_verified": true,
+      "runtime_verified": true,
+      "target_verified": true,
+      "workflow_complete": true,
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "original_capture": {
+        "bytes": 1963547,
+        "sha256": "1924ffc8d1939eb175791bb262179feed37d1e3eb0bde1a2aed609ec4c86eb5a"
+      },
+      "original_release": {
+        "bytes": 5293,
+        "sha256": "027170889a530c7903ac8323d1d0f7cb860a58120359eadcea8e9f5a4f8b6d9b"
+      }
+    }
+  ],
+  "other_business": [
+    {
+      "case": "ctrip_guest_query",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "goal_verified": false,
+      "date_readback_verified": true,
+      "query_accepted": true,
+      "one_login_return_accepted": true,
+      "query_preserved": true,
+      "guest_result_cards_verified": false,
+      "terminal": "FLIGHT_LOGIN_RETURN_NO_CURRENT_GUEST_RESULTS",
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "original_capture": {
+        "bytes": 8493619,
+        "sha256": "4367e519e425a98651f0c685ad2ff0a06607fb1e5bdcacd86fba8c6ef129eed1"
+      }
+    },
+    {
+      "case": "xiaomi_product_query",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "goal_verified": false,
+      "business_model_requests": 1,
+      "tool_dispatch_calls": 3,
+      "accepted_tool_actions": 2,
+      "query_submitted": false,
+      "details_verified": false,
+      "terminal": "PRODUCT_SEARCH_WORKFLOW_STOPPED_StaleFrame",
+      "cause": "PRODUCT_TOOLBAR_CHANGED_BEFORE_INPUT",
+      "network_cause_established": false,
+      "model_cleanup_verified": true,
+      "target_cleanup_verified": true,
+      "control_display_released": true,
+      "external_model_used": false,
+      "physical_display_inputs": 0,
+      "original_capture": {
+        "bytes": 2973064,
+        "sha256": "f7bb30930120723ec94614da895525d0bf6b8e4cad23f9a46a4bd3665e125303"
+      }
+    }
+  ],
+  "privacy": {
+    "raw_screenshots": false,
+    "ax_content": false,
+    "note_text": false,
+    "account_identifiers": false,
+    "phone_identifiers": false,
+    "private_host_paths": false
+  },
+  "counting": "Cases retain their actual observation version. Initial-page visibility and benchmark requests are counted separately from complete application tasks."
+}

@@ -1,0 +1,197 @@
+{
+  "actual_preinstall_observed_version": 588,
+  "all74_members_byte_equal_owner": true,
+  "all_native_sdk_sources_or_binaries_distributed": false,
+  "app_public_build_uses_locked_native_binaries": true,
+  "current_native_closure": {
+    "bytes": 30176,
+    "sha256": "cb7d284e5f29bbc30230f3a6969e397dd8914a9829de836665046e73d171f3ae"
+  },
+  "force_build": {
+    "bytes": 3092,
+    "sha256": "8e31b9f2af064837acc452ae41ccb96ec9900e1dc6046800ee644e53fc9ec73e"
+  },
+  "historical588_owned_leader_source_retained_but_unused": true,
+  "historical_mini47_source_files": {
+    "native/runtime-candidates/mini47_retirement/source/M47_IO.h": {
+      "bytes": 16044,
+      "sha256": "e248543ea48c69d96b529f45eede707a79bdf3ab7cc2fcef2d3296d93b7f41ec"
+    },
+    "native/runtime-candidates/mini47_retirement/source/MINI47_PINS.h": {
+      "bytes": 5840,
+      "sha256": "716bd3245ca600cc262179904e1c1fd8a72ef774860a428a6699551ee6699309"
+    },
+    "native/runtime-candidates/mini47_retirement/source/RETIRE_MEMBER.review.c": {
+      "bytes": 11106,
+      "sha256": "e58078c10cd179859e59d170f0b52c6cbdb07100be81b7f4b69f3cf241854b42"
+    },
+    "native/runtime-candidates/mini47_retirement/source/SHA_SAME_FD.review.c": {
+      "bytes": 4107,
+      "sha256": "6a3044c207071475cd5a803409511e31832956b9d0000fa145019684e09a99fa"
+    },
+    "native/runtime-candidates/mini47_retirement/source/mini47_lease_probe.c": {
+      "bytes": 16046,
+      "sha256": "0088424bd4a5949bee74651ae4df5973dbeb3245cfae6c0bcf79e3e31ae820e5"
+    },
+    "native/runtime-candidates/mini47_retirement/source/mini47_retire.c": {
+      "bytes": 29163,
+      "sha256": "2267854f45bdb2703312ebcc96d0981a1900f324af4983b664cc849b73470c61"
+    },
+    "native/runtime-candidates/mini47_retirement/source/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    }
+  },
+  "historical_original_native_closure": {
+    "bytes": 27078,
+    "sha256": "0aed5cf9cb3207ab5036d5fb9a080f0ad52cba0b2fca69fcc4a748febede5e11"
+  },
+  "historical_passive_helpers": {
+    "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {
+      "bytes": 33480,
+      "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"
+    },
+    "lib/arm64-v8a/libhepta_mini47_retire.so": {
+      "bytes": 64656,
+      "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
+    }
+  },
+  "mini47_maintenance_execution_admitted": false,
+  "native_asset_members": 4,
+  "native_binary_execution_in_publication": false,
+  "native_cross_build_executed_for_this_public_capsule": false,
+  "native_lib_members": 70,
+  "native_members": 74,
+  "native_transition_from_actual588": {
+    "added": {
+      "lib/arm64-v8a/libhepta_owned_force.so": {
+        "bytes": 31568,
+        "sha256": "253a420c58781a064e384f574ede68c7c1aaa2a423d2a52294fe72bbd6257e9a"
+      }
+    },
+    "removed": [],
+    "replaced": {
+      "lib/arm64-v8a/libhepta_local_runner.so": {
+        "after": {
+          "bytes": 112240,
+          "sha256": "966912084d2983e76c3d58d411cff951c165c0a3e3102cdc6fada70c4cc1ad8f"
+        },
+        "before": {
+          "bytes": 118472,
+          "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f"
+        }
+      }
+    },
+    "retained": 72
+  },
+  "native_transition_from_source586": {
+    "added": {
+      "lib/arm64-v8a/libhepta_owned_force.so": {
+        "bytes": 31568,
+        "sha256": "253a420c58781a064e384f574ede68c7c1aaa2a423d2a52294fe72bbd6257e9a"
+      }
+    },
+    "removed": [],
+    "replaced": {
+      "lib/arm64-v8a/libhepta_local_runner.so": {
+        "after": {
+          "bytes": 112240,
+          "sha256": "966912084d2983e76c3d58d411cff951c165c0a3e3102cdc6fada70c4cc1ad8f"
+        },
+        "before": {
+          "bytes": 111912,
+          "sha256": "2138ac2dfc4005a39fe544f5bff2d0a3472c1d2a8230e09a7cf7c61deba17bb9"
+        }
+      }
+    },
+    "retained": 72
+  },
+  "new_public_native_sources": {
+    "native/local-text-runtime-pins.json": {
+      "bytes": 8262,
+      "sha256": "6857f2b683f6c0fd3be27ac637f401736384d652d6db29b35bf1bead21054912"
+    },
+    "native/owned-force-runtime-pins.json": {
+      "bytes": 2193,
+      "sha256": "f087b6fb4dd50f82e6a8173e0493166ed747a3422c83f6db475f86dddba618e4"
+    },
+    "native/probe-worker.c": {
+      "bytes": 4656,
+      "sha256": "e69ddb57e56cbff662c1781137fa1b39394e783a491a23a2b57430fdab11f780"
+    },
+    "native/runtime-candidates/owned-force/REBUILD-RECIPE.json": {
+      "bytes": 2057,
+      "sha256": "7b42515c2ec02f9ed87eb54eaf34d67e13405ee48588d6303d7b4f7d2a199cd6"
+    },
+    "native/runtime-candidates/owned-force/source/exact/identity-hash.inc": {
+      "bytes": 2832,
+      "sha256": "b7625c66267dea46d68b622c796dc4ad548f6c1426b798c108ff19c14d5021b4"
+    },
+    "native/runtime-candidates/owned-force/source/exact/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/runtime-candidates/owned-force/source/exact/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/runtime-candidates/owned-force/source/exact/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.c": {
+      "bytes": 860,
+      "sha256": "c7e023154d4ecd3c155810e5299dceca9a4929511973cb098696f86fd1396213"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.inc": {
+      "bytes": 10145,
+      "sha256": "8f38664467784cad154af7dca714a987825a99b17341ab15a015ea8861829f3a"
+    },
+    "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json": {
+      "bytes": 10090,
+      "sha256": "374cb108350660c0781c0642c1d7eb516928b8dcc58438f907ad49894cabf489"
+    },
+    "native/warm-protocol.inc": {
+      "bytes": 11287,
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
+    }
+  },
+  "original_sdk_compile_generated_worker_unchanged": true,
+  "producer": {
+    "all_original_function_asts_identical": true,
+    "all_original_function_bodies_byte_identical": true,
+    "function_count": 10,
+    "native_cross_build_executed_for_this_public_capsule": false,
+    "original": {
+      "bytes": 15288,
+      "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
+    },
+    "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
+    "private_host_paths_replaced_by_explicit_configuration": true,
+    "private_job_identifier_replaced_by_provenance_label": true,
+    "public": {
+      "bytes": 15268,
+      "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
+    },
+    "recovery_receipt_is_an_explicit_external_pin": true,
+    "source_tool_and_seven_link_member_content_pins_unchanged": true
+  },
+  "recipe_scripts_claimed_as_original_execution": false,
+  "recipes_are_derived_from_original_completed_commands": true,
+  "runner_build": {
+    "bytes": 30882,
+    "sha256": "60b1fac8344b645eacc24a73245b7b07ce226d51ca0eee36b9153df0692b2648"
+  },
+  "runner_strip": {
+    "bytes": 1516,
+    "sha256": "493cb2334b872ef10c559a30922e0c9cf6f0300c227c65543e7cf115a4dba91a"
+  },
+  "schema": "hepta.public589.native-provenance.v1",
+  "sdk_distributed": false,
+  "sdk_vendor_and_weight_upgrade": false,
+  "signal_receipt_is_not_process_exit_proof": true,
+  "source_parent_version": 586,
+  "terminal_receipt_is_not_process_exit_proof": true,
+  "version_code": 589,
+  "weights_distributed": false
+}

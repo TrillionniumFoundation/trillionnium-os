@@ -1,0 +1,44 @@
+{
+  "complete_jar": {
+    "bytes": 7492029,
+    "sha256": "8987a0ed1857f3dcea98fef6c09505319f19fe9dc9624fd6e782fd349e8d225d"
+  },
+  "groups": [
+    {
+      "cases": 16,
+      "checks": 177,
+      "fixture": "authored synthetic; no original Phone request/pair",
+      "name": "sico",
+      "result": {
+        "bytes": 4665,
+        "path": "PUBLIC-SICO-PROJECTION623.json",
+        "sha256": "49a084e0ad96e60709973e6e3b2c3988c5991829c723f60e6179f22130eacb3f"
+      }
+    },
+    {
+      "cases": 27,
+      "checks": 73,
+      "fixture": "authored synthetic; no original Phone request/pair",
+      "name": "permission_pair",
+      "result": {
+        "bytes": 8931,
+        "path": "PUBLIC-PERMISSION-PAIR623.json",
+        "sha256": "1f0a9ac32d6b79fb8eab52eadb4c081d21302e5d8253bc2bc6ebe079b895050e"
+      }
+    }
+  ],
+  "model_executions": 0,
+  "new_business_pass_claimed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "schema": "hepta.public623.portable-qualification.v1",
+  "scope": "Public complete-JAR replay of affected Sico and permission-pair code using authored fixtures. The original private permission pair is not distributed or replayed here. Production 406/993 evidence remains separate; unchanged suites were not rerun.",
+  "source_boundary": {
+    "bytes": 2596,
+    "path": "PUBLIC-SOURCE-BOUNDARY.json",
+    "sha256": "fc6aebfd22bba9f26e6c6be2c37799e65333e9592734a18141ffd1b9261abd6b"
+  },
+  "total_cases": 43,
+  "total_checks": 250
+}

@@ -1,0 +1,340 @@
+{
+  "application_classes": 2359,
+  "compiled_app": {
+    "bytes": 6893442,
+    "sha256": "95ccad808af87d0d08d73716a072636f947b9841950270063c882f8ae58b8306"
+  },
+  "evidence_scope": {
+    "all_numbered_cases_are_HOST_boundaries": true,
+    "current538_phone_acceptance_not_inferred": true,
+    "current_complete_JAR_groups_and_inherited_groups_distinguished": true,
+    "model_executions": 0,
+    "native_worker_cross_compile_repeated_by_public_export": false,
+    "order_or_payment_executed": false,
+    "phone_operations": 0,
+    "private_qualification_records_distributed": false,
+    "read_only_verifier_reexecuted_by_public_export": false,
+    "real_Android_Binder_identity_not_supplied_by_HOST_ports": true,
+    "tests_reexecuted_by_public_export": false
+  },
+  "historical_OCR_reports_remain_historical": true,
+  "historical_reports": {
+    "CTRIP-HOST-TEST-RESULT.json": {
+      "current538_execution": false,
+      "original_version_code": 530,
+      "report": {
+        "bytes": 1215,
+        "sha256": "c379f55a644092e14a669751c1c0599109dda39f263c622e0b68f5ca699fe4d5"
+      }
+    },
+    "HOST-QUALIFICATION531.json": {
+      "current538_execution": false,
+      "original_version_code": 531,
+      "report": {
+        "bytes": 7855,
+        "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+      }
+    },
+    "HOST-QUALIFICATION532.json": {
+      "current538_execution": false,
+      "original_version_code": 532,
+      "report": {
+        "bytes": 3020,
+        "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
+      }
+    },
+    "HOST-QUALIFICATION533.json": {
+      "current538_execution": false,
+      "original_version_code": 533,
+      "report": {
+        "bytes": 6529,
+        "sha256": "c0a314c1445fd3c66bff0c7f62a4b51fe161df5f8b0ef5a911aadc2cee0e9513"
+      }
+    },
+    "HOST-QUALIFICATION535.json": {
+      "current538_execution": false,
+      "original_version_code": 535,
+      "report": {
+        "bytes": 1839,
+        "sha256": "df0eb972634c4345058a16478c178e4217690072a1934b56449fedb87614d9d0"
+      }
+    },
+    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": {
+      "current538_execution": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 911,
+        "sha256": "642f1dda0be629816a32306c82949e0e8b0e2b95a9f8a858b6a6846e261785f4"
+      }
+    },
+    "NOTE-OWNER-HOST-TEST-RESULT.json": {
+      "current538_execution": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 943,
+        "sha256": "34aff03c4f2f1b18ad74566b10b9c0eabe68b1cdaf4879cfe8017fbefcdbfc6a"
+      }
+    },
+    "ROUTING-HOST-TEST-RESULT.json": {
+      "current538_execution": false,
+      "original_version_code": 527,
+      "report": {
+        "bytes": 972,
+        "sha256": "5a5e09fa36e5e7c53d873c8886d05bc98b7bb940f6bc2ba2b1cad0d56351ab6f"
+      }
+    },
+    "UI-ENTRY-HOST-TEST-RESULT.json": {
+      "current538_execution": false,
+      "original_version_code": 524,
+      "report": {
+        "bytes": 963,
+        "sha256": "5b2f9d7277eaeb1cad1c2dfffcb00ed23c28299c3ba98a518b2af1f67a5e051d"
+      }
+    }
+  },
+  "java_sources": 526,
+  "owner_HOST_summary": {
+    "actual538_native_payload_checked": true,
+    "actual_preinstall_version_expected": 537,
+    "added_native_count": 11,
+    "calendar_panel_compiled": true,
+    "current_JAR_groups": {
+      "date_consumer": {
+        "cases": 35,
+        "negative": 31
+      },
+      "date_java": {
+        "cases": 23,
+        "checks": 584,
+        "negative": 19
+      },
+      "flight_owner": {
+        "cases": 138,
+        "java_checks": 556,
+        "negative": 87,
+        "positive": 51
+      },
+      "singleax": {
+        "actual538_note_domains": {
+          "lfm": {
+            "cases": 34,
+            "checks": 147
+          },
+          "mobi": {
+            "cases": 48,
+            "checks": 251
+          }
+        },
+        "closed": {
+          "cases": 19,
+          "checks": 207
+        },
+        "consumer": {
+          "cases": 31,
+          "negative": 20
+        },
+        "legacy": {
+          "cases": 126,
+          "checks": 174
+        },
+        "upstream_grammar_syntax_cases": 6
+      }
+    },
+    "current_idle_inferred": false,
+    "current_phone_acceptance_pending": true,
+    "full_source_build": true,
+    "functional_driver_prior_cases": 18,
+    "functional_driver_prior_checks": 514,
+    "functional_source_count": 26,
+    "historical535_complete_qualification_replayed": true,
+    "historical537_installation_replayed": true,
+    "inherited_groups": {
+      "calendar_toast_ancestry": {
+        "changed_shared_contracts_qualified_separately": [
+          "actual538 date-only23/584 and35 consumer; old geometry methods unchanged by exact operations"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "cases": 76,
+          "checks": 588,
+          "original_assertions_retained": true,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 2
+      },
+      "consumer_ancestry": {
+        "changed_shared_contracts_qualified_separately": [
+          "date-only35",
+          "owner138",
+          "diagnostic consumer45; exact final source operations"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "cases": 285,
+          "original_case_assertions_retained": true,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 16
+      },
+      "core_java": {
+        "changed_shared_contracts_qualified_separately": [
+          "date-only23/584",
+          "owner138/556",
+          "diagnostic20/66 and HOME106"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "cases": 461,
+          "checks": 43521,
+          "original_assertions_retained": true,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 38
+      },
+      "mini5_protocol": {
+        "changed_shared_contracts_qualified_separately": [
+          "current DecisionGrammar exact new SingleAX branch; default path unchanged"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "checks": 124,
+          "native_protocol_inherited_checks": 34,
+          "native_protocol_inherited_negatives": 31,
+          "negative_cases": 64,
+          "phone_operations": 0,
+          "production_overlay": false
+        },
+        "unchanged_member_count": 33
+      },
+      "mobi_note_pair": {
+        "changed_shared_contracts_qualified_separately": [
+          "actual538 Mobi48/251 and LFM34/147 grammar qualification"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "actual_native_parser_executed": true,
+          "actual_producer_methods_executed": true,
+          "phone_operations": 0,
+          "production_overlay": false,
+          "system_rejection_count": 8
+        },
+        "unchanged_member_count": 7
+      },
+      "occlusion26_ancestry": {
+        "changed_shared_contracts_qualified_separately": [
+          "current date-only35; historical driver fixture is not current controller"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "cases": 26,
+          "negative_cases": 21,
+          "original_assertions_unchanged": true,
+          "original_historical_driver_not_final_controller": true,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 2
+      },
+      "product_identity_compatibility": {
+        "changed_shared_contracts_qualified_separately": [],
+        "execution_repeated": false,
+        "original_metrics": {
+          "groups.consumer173.cases": 173,
+          "groups.consumer173.negative_cases": 156,
+          "groups.diagnostic_consumer_pair.cases": 45,
+          "groups.diagnostic_consumer_pair.negative_cases": 36,
+          "groups.home106.cases": 106,
+          "groups.home106.checks": 534,
+          "groups.home106.explicit_rejections": 79,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 51
+      },
+      "product_identity_diagnostic": {
+        "changed_shared_contracts_qualified_separately": [],
+        "execution_repeated": false,
+        "original_metrics": {
+          "metrics.actual_double_embedded_terminal_bytes": 120283,
+          "metrics.cases": 20,
+          "metrics.checks": 66,
+          "phone_operations": 0
+        },
+        "unchanged_member_count": 8
+      },
+      "shopping239": {
+        "changed_shared_contracts_qualified_separately": [
+          "current SingleAX grammar and source whole inverse"
+        ],
+        "execution_repeated": false,
+        "original_metrics": {
+          "groups.adapter.summary.case_count": 9,
+          "groups.adapter.summary.checks": 75,
+          "groups.collector_pair.summary.case_count": 24,
+          "groups.consumer_pair.summary.case_count": 34,
+          "groups.preview.summary.cases": 25,
+          "groups.preview.summary.checks": 55,
+          "groups.scheduler.summary.case_count": 33,
+          "groups.scheduler.summary.checks": 397,
+          "groups.sku.summary.cases": 66,
+          "groups.sku.summary.checks": 93,
+          "groups.v1.summary.case_count": 48,
+          "groups.v1.summary.checks": 157,
+          "phone_operations": 0,
+          "production_overlay_at_runtime": false
+        },
+        "unchanged_member_count": 302
+      }
+    },
+    "installation_admitted": false,
+    "installed": false,
+    "java_classes": 2359,
+    "java_sources": 526,
+    "live_business_qualified": false,
+    "math21_classes_equal_qualified535": true,
+    "mini51_classes_equal_qualified535": true,
+    "mini5_cleanup_prior_cases": 93,
+    "mini5_cleanup_prior_checks": 536,
+    "model_executions": 0,
+    "native_asset_count": 4,
+    "native_count": 71,
+    "native_hardware_qualification_pending": true,
+    "native_lib_count": 67,
+    "no_internet_permission": true,
+    "passed": true,
+    "payload_donor_version": 535,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "retained_native_count": 60,
+    "shopping_order_or_payment_executed": false,
+    "signed": false,
+    "signer_invocations": 0,
+    "source_files": 1854,
+    "source_parent_version_code": 536,
+    "source_parent_was_installed": false,
+    "version_code": 538,
+    "version_name": "0.538.0-local-bg-litert",
+    "xiaomi44_55_inherited": true
+  },
+  "owner_HOST_summary_deployment_fields_are_qualification_snapshot": true,
+  "passed": true,
+  "public_source_files": 715,
+  "public_source_manifest": {
+    "bytes": 131147,
+    "sha256": "8001108b7d26cb7af2643d2cd8d661bbe3cf06e33cfa0026be52f0089bd42ee6"
+  },
+  "schema": "hepta.public538.host-qualification.v1",
+  "subsequent_owner_signature_observation": {
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "original_product_payload_unchanged": true,
+    "owner_installation_status": "not_inferred_by_export",
+    "owner_signed_APK_distributed": false,
+    "owner_signed_apk": {
+      "bytes": 80101280,
+      "sha256": "14e20c1fd9065f2b81510e360ef2629be5a76219e0e7e58bb4931279cf216b11"
+    },
+    "owner_signed_artifact_verified": true,
+    "owner_signer_invocations": 1,
+    "owner_signing_source": "standard_signer_once",
+    "public_export_signer_invocations": 0
+  },
+  "version_code": 538
+}

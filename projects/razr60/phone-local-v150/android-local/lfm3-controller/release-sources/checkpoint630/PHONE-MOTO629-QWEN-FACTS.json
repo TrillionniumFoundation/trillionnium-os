@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.public629.moto-literal-repair-original-phone-case.v1",
+  "actual_version": 629,
+  "version_name": "0.629.0-local-bg-litert",
+  "configured_model_profile": "qwen3.5-4b-q4_0",
+  "configured_compute": "npu",
+  "configured_context_tokens": 8192,
+  "configured_threads": 4,
+  "entry": "ordinary Main on owned virtual display",
+  "original_terminal": {
+    "bytes": 69943,
+    "sha256": "ae8d7f45bd1ca9dfbeab4d9287adbce5963a7116d09e99dbc71b07c99abf7af1"
+  },
+  "original_workflow": {
+    "bytes": 14880,
+    "sha256": "8250cb2b420b3b3c7a66cdf4cf9855deb5fe30463c73d4d9608dc21c9f4fc259"
+  },
+  "original_release_state": {
+    "bytes": 27178,
+    "sha256": "e6274ada74d84944bb6c924c8c8810a467d6b2b2d89198c6f7ae910ed61c3d06"
+  },
+  "model_rounds": 1,
+  "action_attempts": 2,
+  "public_intent_accepted": true,
+  "workflow_schema": "hepta.general-moto-notes-workflow.v2-literal-body",
+  "observed_initial_extra_lf": 40,
+  "body_replacement_attempted": true,
+  "body_replacement_accepted": false,
+  "body_replacement_no_effect_proved": false,
+  "raw_body_readback_sha256": null,
+  "leave_editor_accepted": false,
+  "unique_title_reopen_accepted": false,
+  "two_final_reopen_reads_verified": false,
+  "goal_verified": false,
+  "model_reported_complete": false,
+  "tool_workflow_complete": false,
+  "error": "No value for replay_allowed",
+  "model_process_exit_observed": true,
+  "model_exit_code": 0,
+  "model_receipt_valid": true,
+  "cleanup_known": true,
+  "outer_owned_release": true,
+  "other_tasks_modified": false,
+  "main_screen_inputs": 0,
+  "cover_screen_inputs": 0,
+  "automatic_retry": false,
+  "old626_failure_relabelled": false,
+  "post_failure_fix_in_this_build": false,
+  "interpretation": "Original 40-LF condition recognized, but JSON receipt processing raised No value for replay_allowed. Attempted=true and accepted=false do not establish absence of an accessibility side effect. No saved/reopened exact-note success is proved.",
+  "private_owner_or_phone_raw_files_distributed": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.public592.maintenance-checkpoint.v1",
+  "phone": {
+    "observation_version_code": 592,
+    "peer_completed_batches": [
+      {
+        "files": 45,
+        "logical_bytes": 21300479656,
+        "original_result": {
+          "bytes": 697876,
+          "sha256": "ee25f6dce597021b09fea14d711ab1eeb93af7e8280eb0728f1122397d94d1f7"
+        },
+        "scope": "43 old MiniCPM-V4.7 files plus LFM3 and Gemma legacy weights."
+      },
+      {
+        "files": 29,
+        "logical_bytes": 6825993673,
+        "original_result": {
+          "bytes": 592501,
+          "sha256": "1d6b7e414b702e967e089a39cf6c217deb3ce4817f8ddd6b5222525c7d53df51"
+        },
+        "scope": "MiniCPM5 experimental compact weight package, retired after its recorded Notes success."
+      }
+    ],
+    "union_file_count": 74,
+    "union_logical_bytes": 28126473329,
+    "net_filesystem_space_measured": false,
+    "qwen_retained_sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+    "own_old10_remaining_candidates": 8,
+    "own_old10_first_attempt_confirmed_deletions": 0,
+    "own_old10_original_result_preserved": true,
+    "own_old10_original_once_preserved": true,
+    "fresh_metadata_read": {
+      "phone_commands": 4,
+      "phone_deletions": 0,
+      "model_bytes_read": 0,
+      "mini5_leaves_missing": 29,
+      "qwen_metadata_matches": true,
+      "source": {
+        "bytes": 11237,
+        "sha256": "92eb26bbb7d6d68b2fdffea8971252a369b8a3f248d481da0928f412f51b2920"
+      }
+    },
+    "unrelated_imports_not_counted_as_deleted": true
+  },
+  "host": {
+    "own_cumulative_logical_bytes_deleted": 6086404779,
+    "latest_batch": {
+      "file_count": 50061,
+      "logical_bytes": 890132406,
+      "allocated_bytes_at_admission": 1012498432,
+      "df_available_delta_bytes": -241025024,
+      "result": {
+        "bytes": 1378,
+        "sha256": "70ff0d38d28f117b95fa937e16574b7062cefcae150c56bd31edc9445318cb20"
+      },
+      "ledger": {
+        "bytes": 19986994,
+        "sha256": "376430ade3e1af9c553469fddeb7022b87662a6db195e09721a4a757641d5efc"
+      }
+    },
+    "other_team_host_deletions_included": false
+  },
+  "all_experimental_files_removed": false
+}

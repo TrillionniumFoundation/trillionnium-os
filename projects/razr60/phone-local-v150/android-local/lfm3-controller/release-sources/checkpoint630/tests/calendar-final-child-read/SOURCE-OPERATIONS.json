@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.calendar-final-child-read.public-source-operations.v1",
+  "path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+  "parent": {
+    "bytes": 231664,
+    "sha256": "41fd5b4b22dba3b0397a3387cd53f1c4d663e858f536e32e12585ff546d57ce5"
+  },
+  "candidate": {
+    "bytes": 233030,
+    "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+  },
+  "operations": [
+    {
+      "id": "calendar-final-read-comment",
+      "before": "     * read, not a later timestamp on C. Calendar opening may discard one failed\n     * node-refresh read within the same original proof and deadlines. No proof\n",
+      "after": "     * read, not a later timestamp on C. Calendar opening may discard one failed\n     * node refresh or incomplete child read within the original proof and deadlines. No proof\n"
+    },
+    {
+      "id": "calendar-final-read-typed-incomplete-child",
+      "before": "            if(!discarded.finalNodeRefresh||discarded.initialRootRefresh\n                    ||!\"GENERAL_APP_NODE_REFRESH_STALE\".equals(discarded.getMessage()))throw discarded;",
+      "after": "            boolean nodeRefresh=discarded.finalNodeRefresh&&!discarded.initialRootRefresh\n                    &&\"GENERAL_APP_NODE_REFRESH_STALE\".equals(discarded.getMessage());\n            boolean missingGraphChild=discarded.finalGraphChildMissing&&!discarded.initialRootRefresh\n                    &&!discarded.finalNodeRefresh&&!discarded.targetStateChanged&&!discarded.targetSubtreeIdentityChanged\n                    &&\"GENERAL_APP_ACTION\".equals(code)&&\"GENERAL_APP_CHILD_UNAVAILABLE\".equals(discarded.getMessage());\n            if(!nodeRefresh&&!missingGraphChild)throw discarded;"
+    },
+    {
+      "id": "typed-private-child-field",
+      "before": "        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged;",
+      "after": "        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,finalGraphChildMissing;"
+    },
+    {
+      "id": "typed-private-child-constructor",
+      "before": "        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,\n                boolean targetSubtreeIdentityChanged){\n            super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;\n            this.targetStateChanged=targetStateChanged;this.targetSubtreeIdentityChanged=targetSubtreeIdentityChanged;\n        }",
+      "after": "        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,\n                boolean targetSubtreeIdentityChanged){\n            this(message,initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,false);\n        }\n        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,\n                boolean targetSubtreeIdentityChanged,boolean finalGraphChildMissing){\n            super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;\n            this.targetStateChanged=targetStateChanged;this.targetSubtreeIdentityChanged=targetSubtreeIdentityChanged;\n            this.finalGraphChildMissing=finalGraphChildMissing;\n        }"
+    },
+    {
+      "id": "complete-graph-only-child-reader",
+      "before": "    static AccessibilityNodeInfo requireCurrentChild(AccessibilityNodeInfo parent,int index,String code)throws StaleFrame{\n        AccessibilityNodeInfo child=parent.getChild(index);freshNeed(child!=null,code);return child;\n    }\n",
+      "after": "    static AccessibilityNodeInfo requireCurrentChild(AccessibilityNodeInfo parent,int index,String code)throws StaleFrame{\n        AccessibilityNodeInfo child=parent.getChild(index);freshNeed(child!=null,code);return child;\n    }\n    /** Only a failed child read while constructing a complete graph sets this\n     * private flag. Action-path disappearance remains a distinct hard failure\n     * for the retained calendar input, and error text cannot create this flag. */\n    private static AccessibilityNodeInfo requireGraphChild(AccessibilityNodeInfo parent,int index)throws StaleFrame{\n        AccessibilityNodeInfo child=parent.getChild(index);\n        if(child==null)throw new StaleFrame(\"GENERAL_APP_CHILD_UNAVAILABLE\",false,false,false,false,true);\n        return child;\n    }\n"
+    },
+    {
+      "id": "graph-traversal-private-child-origin",
+      "before": "AccessibilityNodeInfo child=requireCurrentChild(node.handle,n,\"GENERAL_APP_CHILD_UNAVAILABLE\");queue.add(new Entry(child,entry.path+\"/\"+n,node.id));",
+      "after": "AccessibilityNodeInfo child=requireGraphChild(node.handle,n);queue.add(new Entry(child,entry.path+\"/\"+n,node.id));"
+    }
+  ]
+}

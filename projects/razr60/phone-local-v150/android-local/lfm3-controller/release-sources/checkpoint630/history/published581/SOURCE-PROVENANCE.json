@@ -1,0 +1,37 @@
+{
+  "additional_passive_native_inputs": 2,
+  "all_543_production_java_files_byte_equal_owner": true,
+  "all_7_new_native_implementation_files_byte_equal_owner": true,
+  "classes": 2442,
+  "explicit_public_producer_adaptations": 1,
+  "java_sources": 543,
+  "original_offline_regular_inputs": 350,
+  "owner_build": {
+    "bytes": 5661,
+    "sha256": "38cfd87f7f4ff4dcc5cb439c1470d7ea7ab5d70ea23d9204b35512f96964b403"
+  },
+  "owner_changes_from579": {
+    "added": 9,
+    "modified": 26,
+    "removed": 0
+  },
+  "owner_compiled_app": {
+    "bytes": 7219388,
+    "sha256": "c5177947c56fb7f7d003e90a5941de64113b106fedc7c60380eec565a4cac593"
+  },
+  "owner_source_count": 1884,
+  "owner_source_manifest": {
+    "bytes": 349609,
+    "sha256": "96e3d861ed6126c5171c9edf0f0ebff21052321235c59f8ce28057ab9cdfc55f"
+  },
+  "phone_operations": 0,
+  "public_source_count": 744,
+  "public_source_files_byte_equal_owner": 743,
+  "published": true,
+  "revision": 3,
+  "schema": "hepta.public581.source-provenance.v1",
+  "source_parent_revision": 2,
+  "source_parent_version": 581,
+  "source_parent_was_installed": false,
+  "version_code": 581
+}

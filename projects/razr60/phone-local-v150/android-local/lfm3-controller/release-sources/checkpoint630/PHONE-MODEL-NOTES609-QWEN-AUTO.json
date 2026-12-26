@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.public609.qwen-auto-notes-observation.v1",
+  "installed_version_code": 609,
+  "installed_version_name": "0.609.0-local-bg-litert",
+  "business_cases": 1,
+  "applications": 1,
+  "application": "NotallyX",
+  "target_profile": "work profile",
+  "model": "Qwen3.5 4B Q4_0",
+  "compute": "NPU",
+  "context_tokens": 8192,
+  "threads": 4,
+  "outcome": "PASS",
+  "automatic_app_selection": true,
+  "application_name_in_instruction": false,
+  "routing_model_requests": 1,
+  "write_model_decisions": 1,
+  "accepted_tool_actions": 5,
+  "workflow": [
+    "create_note",
+    "write_title",
+    "write_body",
+    "leave_editor",
+    "reopen_unique_exact_title"
+  ],
+  "complete_equivalent_save_leave_reopen_verify_suffix_executed": true,
+  "literal_title_and_body_preserved": true,
+  "numeric_literals_preserved": true,
+  "fresh_reopen_readbacks": 2,
+  "complete_graphs_and_target_identity_verified": true,
+  "physical_screen_inputs": 0,
+  "external_model_used": false,
+  "inner_cleanup_verified": true,
+  "outer_owned_release_verified": true,
+  "other_tasks_modified": false,
+  "write_request_metrics": {
+    "prompt_tokens": 205,
+    "generated_tokens": 42,
+    "sdk_ttft_us": 340335,
+    "decode_tokens_per_second": 16.746738672326533,
+    "native_elapsed_ms": 2807.603,
+    "app_elapsed_ms": 2819,
+    "app_call_to_callback_ms": 2823,
+    "request_sequence": 2,
+    "worker_started_this_request": false,
+    "hash_or_model_create_in_this_request": false,
+    "memavailable_before_bytes": 5202477056,
+    "memavailable_after_bytes": 5247733760,
+    "memory_peak_measured": false,
+    "routing_request_latency_available": false
+  },
+  "evidence": {
+    "capture_result": {
+      "bytes": 1971407,
+      "sha256": "03873d803252bf5295049f7bd422c38523aeeaf3102b38296de69cf5cce2284d"
+    },
+    "terminal": {
+      "bytes": 216734,
+      "sha256": "20349882560727599b2449cd79bafe506a5b8eaa5b838fe1641291d2eadc2cda"
+    },
+    "routing": {
+      "bytes": 4013,
+      "sha256": "d4196c3ff82bea383f7b0ef2cab7a49aad97a22b8b4f7506ea22d1d1f19bbcad"
+    },
+    "resource": {
+      "bytes": 5407,
+      "sha256": "83bd9b0ac34037c6e31e5e692836d335caf2eb3e3876a4a0b21024eae03d41ff"
+    },
+    "outer_release": {
+      "bytes": 5566,
+      "sha256": "a89f1193835e7667f4ff43933dfdb4f0b51aa0bb00538a470643f33b083f5f7d"
+    }
+  },
+  "limits": [
+    "One observed case, not general accuracy or all-app coverage.",
+    "The SDK TTFT measures its generation segment; it is not end-to-end workflow latency.",
+    "Write request was warm sequence 2. The original routing App/native request receipt is absent from this capture; no routing latency is inferred.",
+    "Final worker exit 0 and receipt validity are reported by the task/resource/journal records. A separate final App-session/native-exit receipt was not captured among the 29 files.",
+    "HTP0 is software evidence; no independent PMU verification or memory peak measurement.",
+    "Release was cleanup-only and deliberately did not reevaluate business goal, runtime, or target.",
+    "The accepted complete suffix does not imply arbitrary wording or CRLF General admission.",
+    "No raw instruction, note title/body, device identifier, session identifier, or HOST path is included here."
+  ]
+}

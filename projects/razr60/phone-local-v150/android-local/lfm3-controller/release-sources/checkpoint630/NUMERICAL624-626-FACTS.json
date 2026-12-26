@@ -1,0 +1,390 @@
+{
+  "schema": "hepta.public627.historical-fixed-prompt-numerical-facts.v1",
+  "original_result": {
+    "bytes": 20827,
+    "sha256": "46e3a7943e356fc23d54d9cfd286e653f3394e84c9b67fb3d309f9d8cea134f2"
+  },
+  "comparison_completed": true,
+  "collection_and_original_consumption_passed": true,
+  "fixed_prompt_engineering_gate_passed": false,
+  "numerical_equivalence": false,
+  "numerical_equivalence_verified": false,
+  "products": {
+    "cpu_version": 624,
+    "htp_version": 626
+  },
+  "new627_model_execution": false,
+  "same_native_bytes_do_not_establish_numerical_pass": true,
+  "input_token_count": 124,
+  "vocabulary": 248320,
+  "scope": "One fixed prompt; the engineering triage thresholds are not calibrated general-accuracy guarantees.",
+  "engineering_gate_policy": {
+    "cosine_similarity_min": 0.999,
+    "jensen_shannon_max": 0.001,
+    "max_abs_max": 0.5,
+    "relative_rmse_max": 0.02,
+    "scope": "single fixed prompt only; uncalibrated engineering triage",
+    "top10_overlap_fraction_min": 0.8,
+    "top1_equal_required": true
+  },
+  "cases": {
+    "cpu": {
+      "compute": "cpu",
+      "product_version": 624,
+      "requested_n_ubatch": 0,
+      "actual_n_ubatch": 1024,
+      "engineering_gate": {
+        "checks": {
+          "cosine": true,
+          "js": true,
+          "max_abs": true,
+          "relative_rmse": true,
+          "top1": true,
+          "top10": true
+        },
+        "passed": true
+      },
+      "metrics_vs_cpu": {
+        "centered_rmse": 0,
+        "cosine_similarity": 1,
+        "exact_values_equal": true,
+        "jensen_shannon": 0,
+        "kl_candidate_to_cpu": 0,
+        "kl_cpu_to_candidate": 0,
+        "max_abs": 0,
+        "mean_abs": 0,
+        "mean_signed_error": 0,
+        "relative_rmse": 0,
+        "rmse": 0,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "generation": {
+        "strict_json": true,
+        "expected_key": "value",
+        "observed_keys": [
+          "total"
+        ],
+        "observed_number": 42,
+        "exact_requested_object": false
+      }
+    },
+    "htp-default": {
+      "compute": "npu",
+      "product_version": 626,
+      "requested_n_ubatch": 0,
+      "actual_n_ubatch": 1024,
+      "engineering_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      },
+      "metrics_vs_cpu": {
+        "centered_rmse": 0.3427068539421146,
+        "cosine_similarity": 0.9794264701014702,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.008553157617571328,
+        "kl_candidate_to_cpu": 0.050056310732359686,
+        "kl_cpu_to_candidate": 0.027998572994885416,
+        "max_abs": 1.8758840560913086,
+        "mean_abs": 0.3262233181321526,
+        "mean_signed_error": -0.21951910624658594,
+        "relative_rmse": 0.20188938917176705,
+        "rmse": 0.4069847979300968,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "generation": {
+        "strict_json": true,
+        "expected_key": "value",
+        "observed_keys": [
+          "total"
+        ],
+        "observed_number": 42,
+        "exact_requested_object": false
+      }
+    },
+    "htp16": {
+      "compute": "npu",
+      "product_version": 626,
+      "requested_n_ubatch": 16,
+      "actual_n_ubatch": 16,
+      "engineering_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      },
+      "metrics_vs_cpu": {
+        "centered_rmse": 0.35293881604610433,
+        "cosine_similarity": 0.9793581416299654,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.012099850590090276,
+        "kl_candidate_to_cpu": 0.06892649338657612,
+        "kl_cpu_to_candidate": 0.04100920902592752,
+        "max_abs": 2.0182723999023438,
+        "mean_abs": 0.32564561757603505,
+        "mean_signed_error": -0.20409094233140712,
+        "relative_rmse": 0.20224394848535324,
+        "rmse": 0.4076995469874202,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          97996,
+          34521,
+          13215
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "generation": {
+        "strict_json": true,
+        "expected_key": "value",
+        "observed_keys": [
+          "total"
+        ],
+        "observed_number": 42,
+        "exact_requested_object": false
+      }
+    },
+    "htp31": {
+      "compute": "npu",
+      "product_version": 626,
+      "requested_n_ubatch": 31,
+      "actual_n_ubatch": 31,
+      "engineering_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      },
+      "metrics_vs_cpu": {
+        "centered_rmse": 0.35533674290843253,
+        "cosine_similarity": 0.9794257337157005,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.013380783506683218,
+        "kl_candidate_to_cpu": 0.0844476808336403,
+        "kl_cpu_to_candidate": 0.0429312662661836,
+        "max_abs": 2.138214409351349,
+        "mean_abs": 0.3244094991300295,
+        "mean_signed_error": -0.19839982370754997,
+        "relative_rmse": 0.20188333444657616,
+        "rmse": 0.4069725923301966,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          97996,
+          13215,
+          34521
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "generation": {
+        "strict_json": true,
+        "expected_key": "value",
+        "observed_keys": [
+          "total"
+        ],
+        "observed_number": 42,
+        "exact_requested_object": false
+      }
+    },
+    "htp32": {
+      "compute": "npu",
+      "product_version": 626,
+      "requested_n_ubatch": 32,
+      "actual_n_ubatch": 32,
+      "engineering_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      },
+      "metrics_vs_cpu": {
+        "centered_rmse": 0.34966686454961127,
+        "cosine_similarity": 0.9780892933777802,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.00999532094766067,
+        "kl_candidate_to_cpu": 0.060027314604296125,
+        "kl_cpu_to_candidate": 0.03244576814480986,
+        "max_abs": 1.9758739471435547,
+        "mean_abs": 0.3371459712973551,
+        "mean_signed_error": -0.2323831558753517,
+        "relative_rmse": 0.20826826011704075,
+        "rmse": 0.4198438367995226,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          97996,
+          13215,
+          34521
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "generation": {
+        "strict_json": true,
+        "expected_key": "value",
+        "observed_keys": [
+          "total"
+        ],
+        "observed_number": 42,
+        "exact_requested_object": false
+      }
+    }
+  },
+  "generation_sampler": {
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1,
+    "seed": 42
+  },
+  "generation_boundary": "All five outputs contained total:42. The arithmetic value was correct, but the fixed prompt required the value field, so exact instruction-format checking failed.",
+  "performance_benchmark": false,
+  "performance_boundary": "Native prompt_time and TTFT in this diagnostic belong to the subsequent generate call after logits export. They are not a separately measured cold first-forward or independent prefill benchmark; no such timing claim is made here.",
+  "comparison_phone_operations": 0,
+  "comparison_new_model_requests": 0,
+  "phone_business_success_claimed": false,
+  "raw_device_identifiers_or_private_paths_distributed": false
+}

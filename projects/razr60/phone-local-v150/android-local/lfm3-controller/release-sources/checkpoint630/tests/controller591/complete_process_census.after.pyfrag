@@ -1,0 +1,249 @@
+def complete_process_census(phone, raw, label, deadline):
+    """Complete only ambiguous Content rows using bounded original proc bytes."""
+    started = time.monotonic()
+    need(type(deadline) in (int, float) and started < deadline <= started + 20.0,
+         'complete process collection deadline is unavailable')
+    phone.lock_check()
+    original = main_worker_census(raw.decode('utf-8', 'strict'), phone.state,
+                                  require_owned_helper=False)
+    targets = [r for r in original['busy'] if r['uid'] == 0
+               and re.match(r'^app_process(?:32|64)? /system/bin '
+                            r'com\.android\.commands\.content\.Content(?: |$)', r['argv'])]
+    if not targets:
+        return raw
+    need(len(targets) <= 8, 'too many ambiguous Content records')
+    need(len({r['pid'] for r in targets}) == len(targets), 'duplicate Content PID')
+    directory = phone.out / ('complete-process-census-%04d' % phone.n)
+    directory.mkdir(mode=0o700)
+    put(directory / 'original-ps.txt', raw)
+    nonce = uuid.uuid4().hex
+    fields = [('BOOT_A', '/proc/sys/kernel/random/boot_id', 37)]
+    for row in targets:
+        pid = row['pid']
+        need(type(pid) is int and 0 < pid <= 4194304, 'finite observed process PID')
+        fields.append((str(pid) + '_PRESENT_A', '/proc/%d' % pid, 8))
+        for suffix, leaf, cap in (
+                ('STAT_A', 'stat', 8192), ('STATUS_A', 'status', 8192),
+                ('CMD_A', 'cmdline', 65536), ('CMD_B', 'cmdline', 65536),
+                ('STATUS_B', 'status', 8192), ('STAT_B', 'stat', 8192)):
+            fields.append((str(pid) + '_' + suffix, '/proc/%d/%s' % (pid, leaf), cap))
+        fields.append((str(pid) + '_PRESENT_B', '/proc/%d' % pid, 8))
+    fields.append(('BOOT_B', '/proc/sys/kernel/random/boot_id', 37))
+    # Paths and caps are generated only from the numeric current census.
+    script = (
+        "set -u\n"
+        "emit() {\n"
+        "  printf 'B_" + nonce + "_%s\\n' \"$1\" || exit 99\n"
+        "  ( if [ \"$4\" = presence ]; then\n"
+        "      if [ -d \"$2\" ]; then printf 'PRESENT\\n'; "
+        "elif [ ! -e \"$2\" ] && [ ! -L \"$2\" ]; then printf 'ABSENT\\n'; "
+        "else printf 'UNKNOWN\\n'; fi\n"
+        "    else head -c \"$3\" \"$2\"; fi\n"
+        "    r=$?; printf '\\000RC_" + nonce + "_%s\\n' \"$r\" ) | base64 || exit 99\n"
+        "  printf '\\nE_" + nonce + "_%s\\n' \"$1\" || exit 99\n"
+        "}\n"
+        "emit BOOT_A /proc/sys/kernel/random/boot_id 38 file\n"
+        "for p in " + ' '.join(str(row['pid']) for row in targets) + "; do\n"
+        "  emit \"$p\"_PRESENT_A \"/proc/$p\" 9 presence\n"
+        "  emit \"$p\"_STAT_A \"/proc/$p/stat\" 8193 file\n"
+        "  emit \"$p\"_STATUS_A \"/proc/$p/status\" 8193 file\n"
+        "  emit \"$p\"_CMD_A \"/proc/$p/cmdline\" 65537 file\n"
+        "  emit \"$p\"_CMD_B \"/proc/$p/cmdline\" 65537 file\n"
+        "  emit \"$p\"_STATUS_B \"/proc/$p/status\" 8193 file\n"
+        "  emit \"$p\"_STAT_B \"/proc/$p/stat\" 8193 file\n"
+        "  emit \"$p\"_PRESENT_B \"/proc/$p\" 9 presence\n"
+        "done\n"
+        "emit BOOT_B /proc/sys/kernel/random/boot_id 38 file\n"
+    )
+    phone.scripts.add(script)
+    left = deadline - time.monotonic()
+    need(left > 0, 'complete process collection deadline expired')
+    _, wire = phone.command(['run-as', PKG, 'su', '-c', script],
+                            label + '-complete-proc', timeout=min(20.0, left))
+    put(directory / 'proc-wire.txt', wire)
+    need(time.monotonic() < deadline and len(wire) <= 2 * 1024 * 1024,
+         'complete process wire exceeds time/byte bound')
+    lines = wire.split(b'\n')
+    need(lines and lines[-1] == b'', 'complete process frame lacks final newline')
+    lines.pop()
+    index = 0
+    evidence = {}
+    statuses = {}
+    original_refs = {}
+    for name, path, cap in fields:
+        header = ('B_' + nonce + '_' + name).encode()
+        trailer = ('E_' + nonce + '_' + name).encode()
+        need(index < len(lines) and lines[index] == header, 'complete process frame header')
+        index += 1
+        encoded_lines = []
+        while index < len(lines) and lines[index] != trailer:
+            encoded_lines.append(lines[index])
+            index += 1
+        need(index < len(lines) and encoded_lines and encoded_lines[-1] == b'',
+             'complete process frame trailer')
+        index += 1
+        encoded_lines.pop()
+        need(encoded_lines and all(re.fullmatch(rb'[A-Za-z0-9+/=]+', x)
+                                   for x in encoded_lines), 'complete process base64 rows')
+        decoded = base64.b64decode(b''.join(encoded_lines), validate=True)
+        marker = ('\x00RC_' + nonce + '_').encode()
+        need(decoded.count(marker) == 1, 'complete process command status marker')
+        body, rc = decoded.split(marker)
+        put(directory / (name + '.original'), body)
+        original_refs[name] = reference(directory / (name + '.original'))
+        need(re.fullmatch(rb'[0-9]+\n', rc), 'complete process read status is unavailable')
+        statuses[name] = int(rc)
+        need(len(body) <= cap, 'complete process original exceeds bound: ' + name)
+        evidence[name] = body
+    need(index == len(lines), 'unexpected complete process wire data')
+    boot = (phone.state['phone_boot'] + '\n').encode()
+    need(statuses['BOOT_A'] == statuses['BOOT_B'] == 0
+         and evidence['BOOT_A'] == evidence['BOOT_B'] == boot,
+         'process evidence belongs to another boot')
+
+    def identity(pid, suffix):
+        stat_raw = evidence[str(pid) + '_STAT_' + suffix]
+        status_raw = evidence[str(pid) + '_STATUS_' + suffix]
+        stat_text = stat_raw.decode('utf-8', 'strict')
+        status = status_raw.decode('utf-8', 'strict')
+        end = stat_text.rfind(') ')
+        need(stat_text.startswith(str(pid) + ' (') and end > 0
+             and '\x00' not in stat_text and '\x00' not in status,
+             'complete process stat shape')
+        tail = stat_text[end + 2:].split()
+        need(len(tail) >= 20 and re.fullmatch(r'[0-9]+', tail[1])
+             and re.fullmatch(r'[0-9]+', tail[19]), 'complete process stat numbers')
+        uid = re.findall(r'(?m)^Uid:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$', status)
+        gid = re.findall(r'(?m)^Gid:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$', status)
+        ppid = re.findall(r'(?m)^PPid:\s+(\d+)\s*$', status)
+        need(len(uid) == len(gid) == len(ppid) == 1
+             and tuple(map(int, uid[0])) == (0, 0, 0, 0)
+             and int(ppid[0]) == int(tail[1]) and int(tail[19]) > 0,
+             'complete process UID/PPID/start identity')
+        return dict(pid=pid, ppid=int(tail[1]), start_ticks=int(tail[19]),
+                    uid=list(map(int, uid[0])), gid=list(map(int, gid[0])),
+                    comm=stat_text[len(str(pid)) + 2:end])
+
+    replacements = {}
+    checked = []
+    exited = []
+    for row in targets:
+        pid = row['pid']
+        prefix = str(pid) + '_'
+        need(statuses[prefix + 'PRESENT_A'] == statuses[prefix + 'PRESENT_B'] == 0
+             and evidence[prefix + 'PRESENT_A'] in (b'PRESENT\n', b'ABSENT\n')
+             and evidence[prefix + 'PRESENT_B'] in (b'PRESENT\n', b'ABSENT\n'),
+             'process presence is unknown')
+        if evidence[prefix + 'PRESENT_B'] == b'ABSENT\n':
+            exited.append(dict(pid=pid, original_ps_row=row,
+                presence_before=evidence[prefix + 'PRESENT_A'].decode().strip(),
+                presence_after='ABSENT', old_argv_completed=False))
+            continue
+        need(evidence[prefix + 'PRESENT_A'] == b'PRESENT\n'
+             and all(statuses[prefix + suffix] == 0 for suffix in
+                     ('STAT_A', 'STATUS_A', 'CMD_A', 'CMD_B', 'STATUS_B', 'STAT_B')),
+             'complete process read failed or process identity became unknown')
+        before, after = identity(pid, 'A'), identity(pid, 'B')
+        need(before == after and before['ppid'] == row['ppid'],
+             'complete process identity changed')
+        cmdline = evidence[str(pid) + '_CMD_A']
+        need(cmdline == evidence[str(pid) + '_CMD_B'] and cmdline.endswith(b'\x00')
+             and not cmdline.endswith(b'\x00\x00'), 'complete stable NUL argv required')
+        args = [part.decode('utf-8', 'strict') for part in cmdline[:-1].split(b'\x00')]
+        need(len(args) == 32 and all(args), 'complete typed notification argument count')
+        canonical_argv0 = {
+            'app_process': 'app_process', 'app_process32': 'app_process32',
+            'app_process64': 'app_process64',
+            '/system/bin/app_process': 'app_process',
+            '/system/bin/app_process32': 'app_process32',
+            '/system/bin/app_process64': 'app_process64',
+        }.get(args[0])
+        need(canonical_argv0 is not None
+             and args[1:10] == ['/system/bin', 'com.android.commands.content.Content',
+                 'call', '--uri', 'content://com.topjohnwu.magisk.provider',
+                 '--user', '0', '--method', 'notify'],
+             'actual notification executable and Java main class')
+        need([canonical_argv0] + args[1:3] == row['argv'].split()[:3],
+             'ps/proc main class differs')
+        need(args[10::2] == ['--extra'] * 11, 'actual typed notification option positions')
+        values = args[11::2]
+        need(re.fullmatch(r'from\.uid:i:[1-9][0-9]*', values[0])
+             and values[1] == 'to.uid:i:0'
+             and re.fullmatch(r'pid:i:[1-9][0-9]*', values[2])
+             and values[3:7] == ['policy:i:2', 'target:i:-1', 'context:s:', 'gids:s:']
+             and values[7].startswith('command:s:')
+             and 1 <= len(values[7][10:].encode()) <= 32768
+             and values[8:] == ['legacy_cmd:b:false', 'notify:b:false', 'log:b:true'],
+             'actual complete typed notification fields and tail')
+        text = ' '.join(''.join('?' if ord(ch) < 32 or ord(ch) == 127 else ch
+                               for ch in value) for value in ([canonical_argv0] + args[1:]))
+        replacements[pid] = '%d %d %d %s' % (row['uid'], pid, row['ppid'], text)
+        checked.append(dict(identity=before, original_ps_argv_sha256=sha(row['argv'].encode()),
+                            complete_cmdline_sha256=sha(cmdline),
+                            original_argv0=args[0], canonical_argv0=canonical_argv0,
+                            argv0_normalized=args[0] != canonical_argv0,
+                            kernel_executable_identity_claimed=False,
+                            command_data_used_for_execution=False,
+                            typed_tail_observed_in_original_NUL_argv=True))
+    if exited:
+        # Exactly one new whole census; an exited old row is never completed.
+        left = deadline - time.monotonic()
+        need(left > 0 and not getattr(phone, '_complete_census_resampling', False),
+             'whole census resample is not available')
+        phone._complete_census_resampling = True
+        try:
+            _, fresh = phone.command(['ps', '-A', '-o', 'UID,PID,PPID,ARGS'],
+                                      label + '-after-exit-ps', timeout=min(20.0, left))
+        finally:
+            phone._complete_census_resampling = False
+        put(directory / 'after-exit-ps.txt', fresh)
+        now = main_worker_census(fresh.decode('utf-8', 'strict'), phone.state,
+                                 require_owned_helper=False)
+        current_pids = {int(line.split(None, 3)[1]) for line in
+                        fresh.decode('utf-8', 'strict').splitlines()[1:] if line.strip()}
+        need(all(row['pid'] not in current_pids for row in exited),
+             'exited process PID returned or was reused')
+        need(not now['busy'], 'fresh whole census still has unknown/busy processes')
+        put(directory / 'complete-census.txt', fresh)
+        put(directory / 'RESULT.json', encoded(dict(
+            schema='hepta.complete-process-census.original-proc.v1',
+            original_ps=reference(directory / 'original-ps.txt'),
+            proc_wire=reference(directory / 'proc-wire.txt'), originals=original_refs,
+            read_statuses=statuses, observed_exited_targets=exited,
+            fresh_whole_ps=reference(directory / 'after-exit-ps.txt'),
+            complete_census=reference(directory / 'complete-census.txt'),
+            whole_ps_resamples=1, old_missing_rows_never_completed=True,
+            original_classifier_changed=False, no_tail_inferred=True,
+            phone_inputs=0, signals=0, only_classification_not_input_authority=True)))
+        phone.lock_check()
+        need(time.monotonic() < deadline, 'whole census resample exceeded original window')
+        return fresh
+    new_lines = []
+    for index, line in enumerate(raw.decode('utf-8', 'strict').splitlines()):
+        if index == 0 or not line.strip():
+            new_lines.append(line)
+            continue
+        parts = line.split(None, 3)
+        pid = int(parts[1])
+        new_lines.append(replacements.get(pid, line))
+    completed = ('\n'.join(new_lines) + '\n').encode()
+    classified = main_worker_census(completed.decode(), phone.state, require_owned_helper=False)
+    ambient = {row['pid']: row for row in classified['ambient_apps']}
+    need(all(pid in ambient and ambient[pid].get('classification') == 'MAGISK_NOTIFY_DATA_ONLY'
+             for pid in replacements), 'original typed notification classifier still refuses')
+    put(directory / 'complete-census.txt', completed)
+    put(directory / 'RESULT.json', encoded(dict(
+        schema='hepta.complete-process-census.original-proc.v1',
+        original_ps=reference(directory / 'original-ps.txt'),
+        proc_wire=reference(directory / 'proc-wire.txt'), originals=original_refs,
+        complete_census=reference(directory / 'complete-census.txt'),
+        identities=checked, read_statuses=statuses, completed_rows=len(replacements),
+        whole_ps_resamples=0, observed_exited_targets=[],
+        original_classifier_changed=False, original_ps_modified=False,
+        no_tail_inferred=True, no_path_exemption=True,
+        all_other_rows_preserved=True, phone_inputs=0, signals=0,
+        remaining_busy=classified['busy'], only_classification_not_input_authority=True)))
+    phone.lock_check()
+    need(time.monotonic() < deadline, 'complete process collection deadline expired')
+    return completed
+

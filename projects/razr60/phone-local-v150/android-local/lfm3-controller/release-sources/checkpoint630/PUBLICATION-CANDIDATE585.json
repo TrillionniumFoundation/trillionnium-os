@@ -1,0 +1,66 @@
+{
+  "application_classes": 2472,
+  "benchmark_private_corpus_distributed": false,
+  "business_acceptance585": "pending",
+  "changed_source_paths": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java",
+    "src/org/trillionnium/hepta/local/XiaomiHomeReadOnlyContract.java"
+  ],
+  "controller_published": true,
+  "file_deletions": 0,
+  "fresh_git_CAS_required": true,
+  "git_base_commit": "577ce0dc5fa02963836abe71dc48cccc8ac1aee5",
+  "git_base_tree": "fe36dec349f5001bc1f7d4142aa1ae85688b5b74",
+  "git_mutations": 0,
+  "historical582_completed_cases": 4,
+  "historical582_distinct_apps": 2,
+  "installation_result": {
+    "bytes": 45255057,
+    "sha256": "0a1e6c80bb44f99bfc503ac9725e5adda53533b332ef35216408dce1f51e8eca"
+  },
+  "installed": true,
+  "model_executions": 0,
+  "native_current_added": 0,
+  "native_current_replaced": 0,
+  "native_current_retained": 73,
+  "new585_business_results_must_be_added_from_originals": true,
+  "original584_public_status_preserved": "STATUS584-BASE.json",
+  "phone_operations": 0,
+  "privacy": "No private corpus, device identity, task identifiers, phone AX, screenshots, contacts, journals, credentials or model weights.",
+  "production_java_sources": 550,
+  "public_application_jar": {
+    "bytes": 7325436,
+    "sha256": "60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08"
+  },
+  "public_owner_apk_reproduced": false,
+  "public_rebuild_passed": true,
+  "public_source_count": 751,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "public_unsigned_apk": {
+    "bytes": 80117617,
+    "sha256": "9fab7e02fc1c01b975d2459135ea4c368f07871350ffcc93b59a87b1f430394a"
+  },
+  "schema": "hepta.public585.publication-candidate.v1",
+  "signed_apk": {
+    "bytes": 80359588,
+    "sha256": "8d093c322a248c41fcb40dac196b1c4c1a1bd5d7c3422437d2ff28059907bd64"
+  },
+  "signer_invocations": 0,
+  "source_additions": [],
+  "source_delta_counts": {
+    "added": 0,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 746
+  },
+  "source_parent_version": 584,
+  "source_parent_was_installed": true,
+  "source_removals": [],
+  "version_code": 585
+}

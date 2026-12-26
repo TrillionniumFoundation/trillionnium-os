@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.public629.host-ssh-response-checkpoint.v1",
+  "status": "RECOVERED_AFTER_SSH_BANNER_INTERRUPTION",
+  "last_verified_phone_version": 629,
+  "new_phone_identity_after_connection_loss_observed": true,
+  "configured_hosts_checked": 7,
+  "other_configured_hosts_authenticated": 6,
+  "failed_build_host_count": 1,
+  "failed_host_health_roundtrip_ms": [
+    9202.990541,
+    9177.739541
+  ],
+  "authenticated": true,
+  "existing_build_host_endpoints": 3,
+  "main_existing_endpoint_observations": {
+    "tcp_connect_completed": 3,
+    "ssh_banner_received": 0,
+    "original_endpoint_deadline_seconds": 3,
+    "required_interface_binding_preserved": true,
+    "usb4_and_wifi_interfaces_active": true,
+    "arp_entries_present": true
+  },
+  "independent_configured_clients": [
+    "main",
+    "desktop",
+    "rog"
+  ],
+  "desktop_and_rog_existing_endpoint_probes_passed": false,
+  "existing_authenticated_build_host_mux_found": false,
+  "normal_wake_hook_found_in_checked_configurations": false,
+  "shared_h_service_outage_proved": false,
+  "specific_host_or_sshd_cause_proved": false,
+  "proxy_error_interpretation": "The configured proxy could not obtain an SSH banner and therefore passed no socket descriptor to OpenSSH. The later fd-pass error is not an authentication diagnosis.",
+  "source_evidence": {
+    "existing_ssh_config_projection": {
+      "bytes": 2302,
+      "sha256": "95440d28985fe6220581af0d7a13f05928de5915cf2c9a835f7d2f1dda187261"
+    },
+    "original_proxy_probe": {
+      "bytes": 3082,
+      "sha256": "f16ea11ca7975f3822b589e95e50c9728d6505df3e18a0c0f0b200da995f4d0d"
+    },
+    "interface_and_neighbor_projection": {
+      "bytes": 4243,
+      "sha256": "ae554d5a05725dded53ebc20b45a909f8824ec0df3ee52a8eb5e5ad6696483f7"
+    },
+    "tcp_and_banner_stage_projection": {
+      "bytes": 3567,
+      "sha256": "d2774263cbad55c3d96c5bfb986f30dfc07af91fc1c704cd2ce6d98532e4716d"
+    },
+    "existing_proxy_source": {
+      "bytes": 15526,
+      "sha256": "62806672b699d794e2fe9c738a281727fa1fd6595266440a747f8a4145d449e9"
+    }
+  },
+  "configuration_changes": 0,
+  "acl_or_permission_changes": 0,
+  "services_restarted": 0,
+  "other_processes_terminated": 0,
+  "phone_commands": 0,
+  "installation_replays": 0,
+  "original_jobs_replayed": 0,
+  "recovery_performed": false,
+  "original_jd_terminal_invalidated": false,
+  "raw_network_addresses_macs_credentials_or_private_paths_distributed": false,
+  "next_step": "Original JD readback is complete. A separate Notally629 Start after local ADB recovery failed before business launch; its normal original-task App recovery and new owned outer release are now verified. The original goal remains false. No original Phone action was replayed.",
+  "recovery": {
+    "observed": true,
+    "independent_health_roundtrip_ms": 54.03225,
+    "reachable": true,
+    "authenticated": true,
+    "original_jd_release_replayed": false,
+    "original_jd_release_body_read_back": true,
+    "cause_of_recovery_established": false,
+    "host_boot_change_observed_by_coordinator": true,
+    "host_restart_as_cause_of_banner_failure_proved": false
+  },
+  "phone_identity_after_recovery": {
+    "version_code": 629,
+    "version_name": "0.629.0-local-bg-litert",
+    "apk_sha256": "60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc",
+    "phone_boot_unchanged": true,
+    "reported_by_coordinator": true
+  },
+  "local_adb_recovery": {
+    "performed_by_coordinator": true,
+    "prior_daemon_missing_after_host_restart": true,
+    "first_own_recovery_unit_failed_for_unsupported_existing_adb_argument": true,
+    "corrected_own_recovery_unit_succeeded": true,
+    "existing_authorized_phone_connected": true,
+    "phone_commands_by_this_host_git_worker": 0
+  },
+  "installed_phone_identity_changed_after_recovery": false,
+  "diagnostic_counter_scope": "This HOST-only SSH investigation; the coordinator's later own ADB recovery is recorded separately.",
+  "subsequent_notally_facts": "PHONE-NOTALLY629-RECOVERY-FACTS.json"
+}

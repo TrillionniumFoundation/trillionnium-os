@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.public632.actual-build-reuse.v1",
+  "version_code": 632,
+  "source_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+  },
+  "source_files": 857,
+  "java_sources": 568,
+  "complete_classes": 2538,
+  "compiled_app": {
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+  },
+  "unsigned_apk": {
+    "bytes": 80268459,
+    "sha256": "1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69"
+  },
+  "signed_apk": {
+    "bytes": 80285636,
+    "sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4"
+  },
+  "all_unsigned_signed_payload_members_equal": true,
+  "payload_members": 101,
+  "native_members": 74,
+  "runtime_members": 96,
+  "original_build_steps": [
+    {
+      "name": "javac",
+      "exit_code": 0,
+      "seconds": 5.302372368000761
+    },
+    {
+      "name": "d8",
+      "exit_code": 0,
+      "seconds": 8.815853031000188
+    },
+    {
+      "name": "aapt-compile",
+      "exit_code": 0,
+      "seconds": 0.002157637999516737
+    },
+    {
+      "name": "aapt-link",
+      "exit_code": 0,
+      "seconds": 0.05466694999995525
+    },
+    {
+      "name": "zipalign",
+      "exit_code": 0,
+      "seconds": 0.021423670000331185
+    },
+    {
+      "name": "alignment",
+      "exit_code": 0,
+      "seconds": 0.0012002799994661473
+    },
+    {
+      "name": "badging",
+      "exit_code": 0,
+      "seconds": 0.0023417320007865783
+    },
+    {
+      "name": "permissions",
+      "exit_code": 0,
+      "seconds": 0.0015013400006864686
+    }
+  ],
+  "original_build_result": {
+    "bytes": 5776,
+    "sha256": "b58fbe354b9d5aed8de916e266b8dd0a2b99bb4f6099fcd779fce5982fd64529"
+  },
+  "original_build_output_pins": {
+    "bytes": 17169,
+    "sha256": "98e995d82e2b53fa13b5a2ec24812b76f30775d0437ff701fac56b543897b70f"
+  },
+  "build_event_reused_not_rerun": true,
+  "new_build_invocations": 0,
+  "new_business_suite_replays": 0,
+  "new_phone_operations": 0,
+  "original_prebuild_metadata_preserved": true,
+  "prebuild_pending_flags_do_not_describe_later_installation": true,
+  "actual_installation_and_business_facts_maintained_separately": true,
+  "private_qualification_assets_included": false
+}

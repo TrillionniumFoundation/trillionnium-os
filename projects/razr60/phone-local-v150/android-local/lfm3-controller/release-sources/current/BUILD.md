@@ -1,38 +1,30 @@
-# Rebuilding public source 629
+# Reproduce the public632 source build
 
-The public projection includes 856 text files and all 567 production Java sources. The completed independent eight-command build reproduces the entire qualified production JAR:
+The frozen public tree contains 857 text files and 568 Java sources. The original632 build completed all eight steps: javac, D8, resource compilation, resource linking, ZIP alignment, alignment verification, package badging and permissions. This publication reuses that completed event and verifies its artifacts; it does not claim another full rebuild was run.
 
-```text
-bytes: 7555907
-sha256: a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab
-classes: 2537
-```
+The full2,538-class JAR is7,571,116 bytes with SHA-256 `c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c`. The original unsigned APK is80,268,459 bytes / `1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69`. All101 payload members match the owner-signed APK;74 native members and 96 runtime inputs are fixed. Signing credentials are not published. [Exact original result](PUBLIC-BUILD-RESULT632.json) · [Post-build reuse verification](PUBLIC-BUILD-REUSE632.json) · [Output pins](ACTUAL-BUILD-OUTPUT-PINS632.json)
 
-[PUBLIC-BUILD-RESULT629.json](PUBLIC-BUILD-RESULT629.json) records the execution; [PUBLIC-BUILD-COMPARISON629.json](PUBLIC-BUILD-COMPARISON629.json) records the complete payload comparison. The private source has 1,995 files. Four Moto-related Java files and the Manifest change from complete 626; no source/class is added or removed. The 627 LF-acceptance policy is excluded. [Source projection](SOURCE-PROJECTION629.json)
-
-## Exact offline inputs
-
-Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and 96 runtime members in `EXTERNAL-INPUTS.json`. Every size/SHA must match. The Java installation includes its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
+## Verify source membership
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-output
 ```
 
-Use a fresh output outside this source tree. The existing pipeline validates inputs, runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then rechecks inputs. All 8 commands passed. The published verifier's later explicit bare-627 compatibility branch is retained;629 uses its unchanged general version-name rule.
+This checks the complete manifest, UTF-8 text, file hashes, package/version and no INTERNET permission. It performs no compilation, Phone action or inference.
 
-## Native and APK boundaries
+## Rebuild with pinned external inputs
 
-All 74 native members remain byte-identical to source 626 and actual 627:70 library entries and 4 LiteRT asset libraries. Text runner SHA is `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; VLM runner SHA is `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. This Java/APK build performs no native recompilation or model execution.
+Provide the exact compiler dependencies and tools plus all 96 runtime members listed in [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). Preserve the included `parent629` metadata; those are real build inputs.
 
-[NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json) retains history 40 source/recipe. Consuming pinned binaries does not claim a new native rebuild or turn the failed historical CPU/HTP gate into a pass.
+```sh
+python3 -I -B build/build_successor.py \
+  --config PATH_TO_PINNED_CONFIG \
+  --runtime-root PATH_TO_PINNED_RUNTIME \
+  --out NEW_OUTPUT_DIRECTORY
+```
 
-The public unsigned APK is 80,261, 315 bytes, SHA `f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14`:99 common payload members are identical, public identity and synthetic corpus deliberately differ, and 3 private qualification assets are excluded. JAR, DEX, Manifest, resources and native contents are compared separately. This APK is unsigned and uninstalled.
+The config must satisfy the included builder's original schema and fixed input pins. The source tree alone does not supply Android SDK binaries, the shared JDK, native payloads, model weights or signing keys. Do not replace a missing pinned input with a stub or a different SDK and call the resulting artifact reproduced.
 
-## Signature and installation
+Original prebuild metadata may state `installed=false`, `signed=false` or `owner_apk_reproduced=false`. Those fields describe their original build-time event. They remain unchanged; the later whole-payload comparison and actual installation are documented separately in [PUBLIC-BUILD-REUSE632.json](PUBLIC-BUILD-REUSE632.json) and [installation facts](INSTALLATION632-CONTROLLER-FACTS.json).
 
-[Signing facts](SIGNING629-FACTS.json) record one successful production chain. Source and recorded build-time installed predecessor remain 626. A later original upgrade installed 627, and the successful 629 installation used that actual predecessor. The two earlier 629 attempts against 626 stopped before installation.
-
-The original normal 627→629 installation completed successfully, followed by actual C629/U629 publication. Full current identity, idle state, original data, seven runtime contracts and 74 native members passed the existing gates. The 40,035 files / 4,544 directories matched across before, preinstall and after snapshots. The original 140-byte Qwen NPU configuration and both optional Sico files were preserved. This event does not assert continuous device idleness or later model choices. [Installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
-
-Full-JAR fixtures, public rebuild, signing, installation and business are distinct gates. See [VALIDATION.md](VALIDATION.md),[PHONE-RESULTS.md](PHONE-RESULTS.md) and preserved [BUILD627.md](BUILD627.md)/[BUILD626.md](BUILD626.md).
+The production verifier retains the peer627 bare-version compatibility branch. The current632 source is not a630 projection. [632 provenance](SOURCE-PROVENANCE632.json) · [Historical630 build](../checkpoint630/BUILD.md) · [Historical629 build](BUILD629-CHECKPOINT.md)

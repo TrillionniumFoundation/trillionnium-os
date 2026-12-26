@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.public589.qwen-notes-completed-case.v1",
+  "version_code": 589,
+  "signed_apk_sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0",
+  "application": "Notes (NotallyX)",
+  "case": "Create, save, return to list, reopen and verify exact requested title and body",
+  "passed": true,
+  "complete_cases_in_this_record": 1,
+  "complete_distinct_apps_in_this_record": 1,
+  "business": {
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_rounds": 1,
+    "action_attempts": 5,
+    "save_list_reopen_exact_contents_verified": true,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "model_report_used_as_business_proof": false
+  },
+  "cleanup": {
+    "model_process_exit_observed": true,
+    "model_exit_code": 0,
+    "model_receipt_valid": true,
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "owned_live_tasks_and_recents_absent": true,
+    "outer_owned_release_verified": true,
+    "other_tasks_modified": false
+  },
+  "model_request": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute_requested": "npu",
+    "device_resolved": "HTP0",
+    "automatic_cpu_fallback": false,
+    "prompt_tokens": 191,
+    "generated_tokens": 29,
+    "decode_tokens_per_second_rounded": 16.36796,
+    "hardware_execution_independently_verified": false,
+    "short_sample_is_model_ranking": false
+  },
+  "interpretation": {
+    "normal_task_exit_observed": true,
+    "force_path_phone_qualification_claimed": false,
+    "all_shutdown_paths_verified": false,
+    "release_goal_fields_are_cleanup_only": true,
+    "historical588_results_promoted_to589": false,
+    "other589_business_passes_inferred": false,
+    "matched32_request_benchmark": false,
+    "phone_physical_concurrency_tested": false,
+    "usb_or_host_disconnect_tested": false,
+    "lock_screen_execution_tested": false,
+    "power_temperature_fps_measured": false
+  },
+  "evidence_commitments": {
+    "capture": {
+      "bytes": 1971071,
+      "sha256": "642b856038805f3d078535fd4fce124881ecfb115553be4d6bf1ff5d0386071d"
+    },
+    "root_original_observation_projection": {
+      "bytes": 43515,
+      "sha256": "cfb25e8355a5ffee863ed0efae7d1eb1f1ce8ea48e54f09b409d48434e182238"
+    },
+    "outer_release": {
+      "bytes": 5287,
+      "sha256": "361d36fd2f649578e19d0e54cc7ba79eff4c5ecb6ab8b3fc6f31cfddbb106c7c"
+    }
+  },
+  "evidence_review": {
+    "root_read_complete_capture_summary_and_original_general_terminal": true,
+    "root_viewed_original_image": true,
+    "root_read_original_outer_release": true,
+    "original_observation_and_release_jobs_succeeded_with_complete_durable_output": true,
+    "subagent_reread_after_ssh_outage": false
+  },
+  "raw_phone_logs_published": false,
+  "private_device_or_task_identity_published": false
+}

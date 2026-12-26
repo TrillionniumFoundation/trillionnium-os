@@ -1,0 +1,70 @@
+{
+  "all_native_members_equal": true,
+  "all_production_classes_byte_equal": true,
+  "application_dex_equal": true,
+  "byte_identical_common_members": 99,
+  "complete_production_classes": 2473,
+  "complete_production_jar": {
+    "bytes": 7337661,
+    "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
+  },
+  "dependency_dex_equal": true,
+  "different_members": {
+    "assets/hepta-build-identity.json": {
+      "owner": {
+        "bytes": 225997,
+        "sha256": "02cd59d1edaf649363279eeca971aad5aae693783ef98cad97dfa0af1792a3cb"
+      },
+      "public": {
+        "bytes": 116053,
+        "sha256": "c7a774cd68d30fa4c47c5618f50d5424df9b6f4c11c0a5a3037c12e0d5f07a45"
+      }
+    },
+    "assets/local-tool-benchmark/corpus.json": {
+      "owner": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "excluded_owner_private_assets": {
+    "assets/litert021-qualification/case-01-initial.json": {
+      "bytes": 16764,
+      "sha256": "cac9ee86e290604e60d4ecdbf7c4ebb4ed2e59c219dd3d343765aa4e56ac6b9d"
+    },
+    "assets/litert021-qualification/case-02-after-clear.json": {
+      "bytes": 17438,
+      "sha256": "9b5a39fd0a0ab9f773f2f3d0d549a3a9c4695a64cc2a6ed250f31cdc11595d90"
+    },
+    "assets/litert021-qualification/case-03-rejected-completion.json": {
+      "bytes": 17644,
+      "sha256": "b481f6aa1bfc62e1695016b3e24a68f4c4c28f89a7c247823ea65e8459771620"
+    }
+  },
+  "native_count": 74,
+  "owner_apk_reproduced": false,
+  "owner_payload_count": 104,
+  "owner_unsigned_apk": {
+    "bytes": 80403328,
+    "sha256": "617d64f3468a50579ff632d38da7d8fad7adacd272bd0fbfe8cc9865d5ecea9a"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "private_corpus_published": false,
+  "private_gold_published": false,
+  "private_phone_records_published": false,
+  "public_installed": false,
+  "public_only_members": [],
+  "public_payload_count": 101,
+  "public_signed": false,
+  "public_unsigned_apk": {
+    "bytes": 80139325,
+    "sha256": "84cfa3c3f1b4d5b7dc971a393b0d33bb2274bb6ffb6089cc729e5a90a9abb04b"
+  },
+  "resources_equal": true,
+  "schema": "hepta.public589.complete-member-comparison.v1"
+}

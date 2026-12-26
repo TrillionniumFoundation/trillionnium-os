@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.public586.calendar-source-candidate-provenance.v1",
+  "baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+  "installed586_baseline_provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
+  "source_candidate_summary": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "public_source_count": 752,
+  "java_sources": 550,
+  "classes": 2471,
+  "source_changed": 1,
+  "source_added": 0,
+  "source_removed": 0,
+  "all_550_java_sources_byte_equal_complete_candidate_source": true,
+  "unchanged_java_sources_from_installed586": 549,
+  "complete_candidate_jar": {
+    "bytes": 7329027,
+    "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+  },
+  "expected_classes_scope": "Already compiled complete candidate JAR; ten changed family classes, 2461 unchanged.",
+  "native_members": 73,
+  "native_source_and_locked_runtime_changed": false,
+  "public_projection_adaptations": [
+    {
+      "all_original_function_asts_and_bodies_unchanged": true,
+      "kind": "previously_reviewed_host_path_parameterization",
+      "original": {
+        "bytes": 15288,
+        "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
+      },
+      "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
+      "producer_executed_here": false,
+      "public": {
+        "bytes": 15268,
+        "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
+      }
+    },
+    {
+      "kind": "authorized_public_synthetic_substitution",
+      "path": "assets/local-tool-benchmark/corpus.json",
+      "private_corpus_published": false,
+      "private_gold_published": false,
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  ],
+  "public_builder_unchanged_from_published581": {
+    "bytes": 14011,
+    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  },
+  "source_verifier_unchanged": {
+    "bytes": 4398,
+    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
+  },
+  "current_full_apk_owner_build_bound": false,
+  "current_full_apk_independent_public_rebuild_executed": false,
+  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain exact installed586-baseline reports at baseline_commit.",
+  "expected_application_dex_scope": "EXTERNAL-INPUTS retains the old 586 DEX as historical metadata only; complete_owner_build_bound=false rejects APK construction for this source candidate.",
+  "phone_operations": 0,
+  "signer_invocations": 0,
+  "new_java_builds_in_publication": 0,
+  "new_test_runs_in_publication": 0,
+  "private_phone_logs_published": false,
+  "private_benchmark_corpus_published": false,
+  "private_gold_published": false
+}
