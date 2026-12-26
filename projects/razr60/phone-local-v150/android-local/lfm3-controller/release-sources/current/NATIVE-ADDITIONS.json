@@ -1,0 +1,10 @@
+{
+  "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+    "bytes": 136776,
+    "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+  },
+  "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+    "bytes": 136776,
+    "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+  }
+}

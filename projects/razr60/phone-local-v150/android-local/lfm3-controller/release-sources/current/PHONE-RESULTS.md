@@ -1,12 +1,16 @@
 # Phone results by actual installed version
 
-## Actual640: complete original installation and C/U; business pending
+## Actual640: installation complete; Ctrip query failed after correct form readback
 
 The later normal637→640 installation is verified from the complete **55,484,841-byte original result**, SHA-256 `362d875d95f2a18d86f1bcb3721776a5a7d007521c9e1637a8e723d0dda1e19e`. All three41336-file/4652-directory/7-root archives agree. The143-byte LFM3 NPU/8192/4 configuration, complete selected model, ordinary preferences, accessibility and optional model presence are preserved. The complete original3264 commands were independently read:3129 returned0 and135 returned the original permitted absence code40, all with empty stderr. This is original installation evidence, not a perpetual idle/runtime claim.
 
-C640/U640 publication then passed all22 HOST loaders and supervisor validate-only with31 sources,23 direct dependencies,9 nested dependencies and34 frozen entries. The publication's662-byte stderr consists only of inherited Xiaomi SyntaxWarnings. It started no Phone task. No640 business completion is claimed by this deployment checkpoint. The public tree still denotes637 until the separate640 projection is ready. [Actual640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+C640/U640 publication then passed all22 HOST loaders and supervisor validate-only with31 sources,23 direct dependencies,9 nested dependencies and34 frozen entries. The publication's662-byte stderr consists only of inherited Xiaomi SyntaxWarnings. It started no Phone task. This installation event alone does not establish a business result; the later Ctrip failure is recorded below. The public tree now denotes exact640 source; original640 build evidence is reused without a new build or business run. [Actual640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
-The subsequent640 Ctrip create passed installed identity, then refused a preexisting other controller before creating its own UI/helper or dispatching Start; inputs remained0. It is an admission refusal, not a completed Ctrip business attempt. [Original refusal](PHONE-CTRIP640-PRECREATE-FACTS.json)
+The subsequent640 Ctrip a01, a02 and a03 creates refused another controller before creating their own helper/UI or dispatching Start; their inputs remained0. The original a03 wait observed the prior owner release but then fresh precreate detected a new owner. These are admission refusals, not completed business attempts. [Original refusal facts](PHONE-CTRIP640-PRECREATE-FACTS.json)
+
+The a04 ordinary Main task then ran once with LFM3 NPU. Its search proposal, date selection and form readback correctly specified2027-01-20,北京→上海,one adult,economy. It subsequently encountered17 continuity refusals with no input dispatched by those refusals. The full task recorded19 model rounds,20 steps and3 action attempts; query_submitted=false, so flight/fare business completion is **FAIL**. Native exit0, inner cleanup and owned outer release were verified. The complete terminal is193809 bytes / `fa4e2bf6c7c0786036d01710e3ef1f457d25e8314345211a14a9fe8a85f41b90`. [Complete factual summary](PHONE-FLIGHT640-LFM3-FACTS.json)
+
+A separate later Gemma GPU Calculator task has one original Start (suffix2e307); no terminal result is included yet. It is pending, with no PASS claimed.
 
 ## Actual637: Gemma and LFM3 both passed the full Notally workflow
 
@@ -28,7 +32,7 @@ That earlier deployment-only checkpoint added **zero business passes at its publ
 
 ## Historical pre-install checkpoint: peer633,637 then uninstalled
 
-At that earlier checkpoint, the reconciled Phone was peer 633 / `0.633.0-local-bg-litert`, APK SHA-256 `0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b`. Its original installation result and archive are independently bound. It is distinct from the separately prepared, never-installed own 633 artifact. The public production source at that checkpoint remained632; it is now superseded by the exact637 snapshot.
+At that earlier checkpoint, the reconciled Phone was peer 633 / `0.633.0-local-bg-litert`, APK SHA-256 `0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b`. Its original installation result and archive are independently bound. It is distinct from the separately prepared, never-installed own 633 artifact. The public production source at that checkpoint remained632. Its later exact637 snapshot is retained as history, and the current source is the independently recovered exact640 tree.
 
 Target 637 has a complete build, signed APK and original 213-case / 1,035-check HOST qualification. Its first normal installation attempt verified actual 633, then rejected a nonphysical display during the read-only census. It did not enter installation and recorded zero private writes. C637/U637 remain prepared with actual installation identity, join and publication unset. No 637 business outcome is claimed. [Latest facts](ACTUAL633-PREPARED637-FACTS.json) · [Normal source review](NORMAL637-SOURCE-REVIEW.md)
 

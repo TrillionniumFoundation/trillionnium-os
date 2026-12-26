@@ -1,0 +1,140 @@
+{
+  "authored_source_members": 41,
+  "diagnostic_native_members_added": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    }
+  },
+  "new_model_executions": 0,
+  "new_native_builds": 0,
+  "normal_worker_changed": false,
+  "numerical_equivalence_proven": false,
+  "original_native_build_result": {
+    "bytes": 40485,
+    "sha256": "505f6d0bd58be5ecd6f11c74179750e2402525bd89e0cac9ef0672f0e6a385dc"
+  },
+  "original_native_builder": {
+    "bytes": 10572,
+    "sha256": "ee34207ee24dcd3a5bd77191f3fed1160ea37a9e1af5153736f0de7813f1f38a"
+  },
+  "original_native_inputs": {
+    "bytes": 24297,
+    "sha256": "46d32d5be47c43121b9d280eee89f8af423d6e9a7c5f67ce683767e1cc7822f0"
+  },
+  "original_parent_binary": {
+    "bytes": 134616,
+    "path": "/home/qq/hepta-razr-6ea7979e-source-fix/native-tool-history40-android-build-r1/build/payload/libhepta_local_runner.so",
+    "sha256": "d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3"
+  },
+  "original_parent_build": {
+    "bytes": 30511,
+    "path": "/home/qq/hepta-razr-6ea7979e-source-fix/native-tool-history40-android-build-r1/RESULT.json",
+    "sha256": "5e158a16b040c8a48494f4d843b53806a095a9984d016dcf711e20140817e19c"
+  },
+  "production_native_members_retained": 74,
+  "rebuild_boundary": "APK recipe consumes both exact prebuilt diagnostic inputs. Original native builder is fixed-HOST historical provenance; external NDK/vendor/input records are required. This publication does not execute or port it.",
+  "schema": "hepta.public640.diagnostic-native-provenance.v1",
+  "variants": {
+    "1": {
+      "binary": {
+        "bytes": 136776,
+        "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+      },
+      "gdn_select": 1,
+      "hardware_execution_proven": false,
+      "needed": [
+        "libgeniex.so",
+        "libllama.so",
+        "libggml-base.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "runpath": "$ORIGIN",
+      "sdk_controls_unchanged": {
+        "fa_select": 2,
+        "mm_fwht": 0,
+        "mm_select": 2
+      },
+      "steps": [
+        {
+          "exit_code": 0,
+          "name": "compile-boundary"
+        },
+        {
+          "exit_code": 0,
+          "name": "compile-text"
+        },
+        {
+          "exit_code": 0,
+          "name": "link-text"
+        },
+        {
+          "exit_code": 0,
+          "name": "elf"
+        },
+        {
+          "exit_code": 0,
+          "name": "strip"
+        },
+        {
+          "exit_code": 0,
+          "name": "payload-elf"
+        }
+      ]
+    },
+    "2": {
+      "binary": {
+        "bytes": 136776,
+        "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+      },
+      "gdn_select": 2,
+      "hardware_execution_proven": false,
+      "needed": [
+        "libgeniex.so",
+        "libllama.so",
+        "libggml-base.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "runpath": "$ORIGIN",
+      "sdk_controls_unchanged": {
+        "fa_select": 2,
+        "mm_fwht": 0,
+        "mm_select": 2
+      },
+      "steps": [
+        {
+          "exit_code": 0,
+          "name": "compile-boundary"
+        },
+        {
+          "exit_code": 0,
+          "name": "compile-text"
+        },
+        {
+          "exit_code": 0,
+          "name": "link-text"
+        },
+        {
+          "exit_code": 0,
+          "name": "elf"
+        },
+        {
+          "exit_code": 0,
+          "name": "strip"
+        },
+        {
+          "exit_code": 0,
+          "name": "payload-elf"
+        }
+      ]
+    }
+  }
+}

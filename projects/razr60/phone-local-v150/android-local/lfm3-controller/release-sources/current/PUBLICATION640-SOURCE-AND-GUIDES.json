@@ -1,0 +1,555 @@
+{
+  "schema": "hepta.public640.source-guides-publication.v1",
+  "repository": "TrillionniumFoundation/trillionnium-os",
+  "branch": "codex/hepta-227-ime-guard",
+  "expected_parent_commit": "d1d9e6c9a4fba3191a4e94ce349dd7ec03ec15da",
+  "source_snapshot_version": 640,
+  "actual_installed_version_evidence": 640,
+  "source_production_members": 857,
+  "java_sources": 568,
+  "exact_capsule_delta_members": 62,
+  "publication_entries_excluding_this_file": 86,
+  "original_recipe_used": true,
+  "original_builder_pin": {
+    "bytes": 19280,
+    "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe"
+  },
+  "new_build_executions": 0,
+  "new_qualification_executions": 0,
+  "new_phone_operations": 0,
+  "original_build_reuse": "PUBLIC-BUILD-REUSE640.json",
+  "current_facts": "STATUS.json",
+  "business_facts": "PHONE-FLIGHT640-LFM3-FACTS.json",
+  "original_public_capsule_delivery": {
+    "bytes": 3403,
+    "sha256": "5100c7c61e0ec7701a80f1ca7912522dc0b73724a2eda669fa86b0a0cd197c37"
+  },
+  "original_public_delta": {
+    "bytes": 10813,
+    "sha256": "e4858dc6d4a1a1433619012c0c99336976ec6d94e069cded63fcad7aed68d2f6"
+  },
+  "complete_blob_readback_before_branch_update": true,
+  "entries": {
+    "ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json": {
+      "bytes": 10150,
+      "sha256": "7a244727a73c8d9948c1f429eb3a1da5ee011fb6d96860de1ea9bb20849f6cdb",
+      "blob_sha": "8d6df2edc4ac06ba983dd0a8ac886b428f6695d0",
+      "full_text_readback_equal": true
+    },
+    "APP-COVERAGE.md": {
+      "bytes": 21823,
+      "sha256": "11935193d2520994e039ae300c94be13ae6fd2be62c9d718ff06b9f02b47d573",
+      "blob_sha": "4f60c24e14685671ea8acb530f590faabba5a942",
+      "full_text_readback_equal": true
+    },
+    "AUDIO-FOCUS-ANDROID16-SOURCE-MANIFEST.json": {
+      "bytes": 3069,
+      "sha256": "bb5fcabcbe0f631b70c0e8c4812643f85b43d78df0d9cba220df82a47ece4fe9",
+      "blob_sha": "c4a885d8cd779c952d929720ce38326819cecca7",
+      "full_text_readback_equal": true
+    },
+    "AUDIO-FOCUS-ANDROID16-SOURCE-REVIEW.md": {
+      "bytes": 4623,
+      "sha256": "a171c6311f7303037c190bb58cff5db4ebe76060ca092eb520ec219e66483db0",
+      "blob_sha": "ba4bcc05c2e4bc6d8713cf794856666ab9e04453",
+      "full_text_readback_equal": true
+    },
+    "BUILD.md": {
+      "bytes": 5450,
+      "sha256": "469d154e1985d7fe8c51f21fd52424bb497133bd3e9dc504163ea29307056327",
+      "blob_sha": "66fc8653bca369a50bed09bf4e8c37524616a579",
+      "full_text_readback_equal": true
+    },
+    "BUILD637-HISTORICAL.md": {
+      "bytes": 3904,
+      "sha256": "62820a3f44172c761eb574cbc8e4e59d9cc62315d5f389f83308565696f29229",
+      "blob_sha": "0be92b6af863c038fa1a04b098f7a4307c309488",
+      "full_text_readback_equal": true
+    },
+    "BUILD640-REUSE.md": {
+      "bytes": 2202,
+      "sha256": "78741d505148f4c0d33ca9e689e982472de723a82164070b8f4f635e2d55a577",
+      "blob_sha": "d0f18c85c4f3069792aa6884188ed16251512f11",
+      "full_text_readback_equal": true
+    },
+    "EXPECTED-PUBLIC-BUILD-IDENTITY.json": {
+      "bytes": 130129,
+      "sha256": "daf853765b77ce18205e067e85939b215cf8946af2603d2c17a4e3851175f366",
+      "blob_sha": "b65e0df33dba4ccd9b876a22d0c1018294f8d8c9",
+      "full_text_readback_equal": true
+    },
+    "EXTERNAL-INPUTS.json": {
+      "bytes": 20145,
+      "sha256": "b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4",
+      "blob_sha": "a8703805d79526117229b1598255080eadc1a8e5",
+      "full_text_readback_equal": true
+    },
+    "FINAL-EVIDENCE637.md": {
+      "bytes": 4511,
+      "sha256": "8ad1e1c69fdad02ccfcf0c87d5cd6e0fed25f6984bedb173ff5cae49629eaf22",
+      "blob_sha": "bf80cc3f8c758821ba429df6515c8115c88ac18e",
+      "full_text_readback_equal": true
+    },
+    "FINAL-EVIDENCE640.md": {
+      "bytes": 7216,
+      "sha256": "ec178512526c38aa7aa53eaf0ea910d375368d33ec9db49186cf26dede4097b5",
+      "blob_sha": "fcae19b283bb87982d2ebaa7309a9102a98cd5d8",
+      "full_text_readback_equal": true
+    },
+    "HOST-CLEANUP640-NINE-GROUPS-FACTS.json": {
+      "bytes": 991,
+      "sha256": "dd2cdf2c4b910777450be3e5882ff77c8d3b0d54b04c985d7159be0a34df2dc3",
+      "blob_sha": "214be5b93e5b72be4976522343ee8932c95eb189",
+      "full_text_readback_equal": true
+    },
+    "MOBILE-MODEL-RESEARCH.md": {
+      "bytes": 22081,
+      "sha256": "291626fc65e03fe2e35cc2b8511f380db1a39b5fc64cf6ad337e8db13d8ad7e1",
+      "blob_sha": "6c7ea1f2ecf3c9593e93ddab20fd6cf27db961a1",
+      "full_text_readback_equal": true
+    },
+    "MODELS.zh.md": {
+      "bytes": 15736,
+      "sha256": "2d33ecb430668aa1e0821761565ba386eb8375de0d762fc04c1b287f006cdfa2",
+      "blob_sha": "d0930afa6f6890bdb24fe69668fb62c108ac8f8a",
+      "full_text_readback_equal": true
+    },
+    "NATIVE-ADDITIONS.json": {
+      "bytes": 319,
+      "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726",
+      "blob_sha": "09f01187009534da9959f4466f2190fa784791b5",
+      "full_text_readback_equal": true
+    },
+    "NOTALLY637-MODEL-COMPARISON.md": {
+      "bytes": 5850,
+      "sha256": "b9a66cce4f7459eae615008a3edc0fe7ae8de534c6311dc0b01899ff25a33501",
+      "blob_sha": "925a6134b56ee0f09c93c33c2d3a0faf4e22fc8e",
+      "full_text_readback_equal": true
+    },
+    "PHONE-CTRIP640-PRECREATE-FACTS.json": {
+      "bytes": 2581,
+      "sha256": "e8b899f61a33b589303d89532594834e10145f431f9befb20873e2f69acefcc1",
+      "blob_sha": "e36d8c93a9321c688a0cf65af41e715ef605a224",
+      "full_text_readback_equal": true
+    },
+    "PHONE-FLIGHT640-LFM3-FACTS.json": {
+      "bytes": 1841,
+      "sha256": "f3241e5d845430562fcc819b574a68c922fda6b9a0e0ca8ce203d3ee69a7439d",
+      "blob_sha": "3cda2057c797af4a9645326ce664405b092a0e41",
+      "full_text_readback_equal": true
+    },
+    "PHONE-POST637-IDENTITY-CHANGE.json": {
+      "bytes": 1723,
+      "sha256": "231e748f8c96dfcdbacd392ec62d49756877df7ec4528a4e2c1a355dd89723d5",
+      "blob_sha": "7af6ff163b382484bf74ed8a6093a4bdb9e8dd5f",
+      "full_text_readback_equal": true
+    },
+    "PHONE-RESULTS.md": {
+      "bytes": 54641,
+      "sha256": "ca7952f3e5ba4b6bd4f0a6e4d98f19c7823c960a0b72c3cc199c3c43c5147d72",
+      "blob_sha": "11628beaf16c705e7741cc916841084b8fbcda0f",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-BUILD-REUSE640.json": {
+      "bytes": 1714,
+      "sha256": "1059511ddf097c8bbc91b0e25e187bf777616e80a48f72cace576e39c4c6a4f0",
+      "blob_sha": "681b75731383dcefa7bb81e63e765f4fe91daf5c",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-BUILD-SUMMARY640.json": {
+      "bytes": 7260,
+      "sha256": "ae31ba8988cdd18841071d8eba9dc219423db9ff524ad062680ef2f2817aa0de",
+      "blob_sha": "a385888791401af0324fbc94bd47477f4ff79bbc",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-RECIPE-COMPARISON640.json": {
+      "bytes": 2076,
+      "sha256": "12cd2a78333a74c5360ff9ddc7172375cdb8a02ac35aecbe7ec9b8e936a02114",
+      "blob_sha": "4751746f87dd8fe77a33eb03fe57e66462e9f98e",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-SOURCE-MANIFEST.json": {
+      "bytes": 157555,
+      "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f",
+      "blob_sha": "d7025fc2a788765b421b2b09bf873795ec36671b",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-SOURCE-MANIFEST637.json": {
+      "bytes": 157555,
+      "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841",
+      "blob_sha": "2aaf277051609b1432bb4e5146a2d5a0fc0981b9",
+      "full_text_readback_equal": true
+    },
+    "PUBLIC-SOURCE-RECOVERY640.json": {
+      "bytes": 2294,
+      "sha256": "c767d8bf3c484a03b45762fa530a55b6b90f58a9bb80245592c0af1a45030fbb",
+      "blob_sha": "55a83e884284a1fc1f830c82439a7324373035a8",
+      "full_text_readback_equal": true
+    },
+    "README.md": {
+      "bytes": 11789,
+      "sha256": "c1fc9e32a2a578823adf607455562c9e331787fa840401460f11bfa7d0885b69",
+      "blob_sha": "83c14225aa40b65359af7a6bd7f7fc06a6a4af79",
+      "full_text_readback_equal": true
+    },
+    "SOURCE-PROVENANCE.json": {
+      "bytes": 2219,
+      "sha256": "13482a30a0c10c4a1f273756a86dd7fc30bb022772948e678220f8a63aa89758",
+      "blob_sha": "3d0f066dd2f85e9dbffe35d8f242d798973bfbaf",
+      "full_text_readback_equal": true
+    },
+    "SOURCE-PROVENANCE640.json": {
+      "bytes": 2219,
+      "sha256": "13482a30a0c10c4a1f273756a86dd7fc30bb022772948e678220f8a63aa89758",
+      "blob_sha": "3d0f066dd2f85e9dbffe35d8f242d798973bfbaf",
+      "full_text_readback_equal": true
+    },
+    "STATUS.json": {
+      "bytes": 8486,
+      "sha256": "5e5f28fb4f527c83cb94336c89098cd0568645263fe4d377bf9dfbfcd3964794",
+      "blob_sha": "ba0ebfa9769f551d08787e190a6a7009a99bbc60",
+      "full_text_readback_equal": true
+    },
+    "TECHNICAL-AND-PHONE-REVIEW.zh.md": {
+      "bytes": 50331,
+      "sha256": "fd4ca412ab3d70d6a3ab3e36cd6ca3e9e6c08d5e910411241d6e5ea4ef888b97",
+      "blob_sha": "bd7c7588eee9dba24246f433fe1dcbcef249e956",
+      "full_text_readback_equal": true
+    },
+    "USER-GUIDE.md": {
+      "bytes": 8844,
+      "sha256": "f32b014add72d155528f1f602e1a40bdfe192eea68add8b12d984c1ec3077cbb",
+      "blob_sha": "901a3b0253dd3a3320d4170053bd54c9a076794d",
+      "full_text_readback_equal": true
+    },
+    "USER-GUIDE_ZH.md": {
+      "bytes": 7632,
+      "sha256": "70e31bbe904b34ee60d84ef0266cf85ba3bbcadaf68c4023eb8dd0ffeaec090e",
+      "blob_sha": "8570f2ae28dbf10fa786d3c349f10ba8ebdc4ccf",
+      "full_text_readback_equal": true
+    },
+    "VALIDATION.md": {
+      "bytes": 5499,
+      "sha256": "61fc11bb26a602d3705f43385fa6a83f35ec43317cdee5aa9ac6de07e7a17072",
+      "blob_sha": "3d32488f51ec27fc39fddf64fe9cf7fba945267a",
+      "full_text_readback_equal": true
+    },
+    "build/build_successor.py": {
+      "bytes": 19280,
+      "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe",
+      "blob_sha": "eb13611ea5edced23d86d3b126265913f814fc3b",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/BUILD-PROVENANCE.json": {
+      "bytes": 3845,
+      "sha256": "f111ec061bcd6273b2ab4cc534f287e0edbcae011a747d2d3de56d6ca6137c2c",
+      "blob_sha": "d6f2b3d19d702195bf5621c185bc74d0113c95bf",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/NATIVE-SOURCE-MANIFEST.json": {
+      "bytes": 5756,
+      "sha256": "1ba548b9ccbe17762a1ea442dc32c1f4191cc4b8896572d0233d17a3e91f08c1",
+      "blob_sha": "52ff3aefe46cff5c83aa87208636f933bf3063be",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/ORIGINAL-BUILD-GDN-ANDROID.py": {
+      "bytes": 10572,
+      "sha256": "ee34207ee24dcd3a5bd77191f3fed1160ea37a9e1af5153736f0de7813f1f38a",
+      "blob_sha": "1283d4b2f44b736038f413579c7b261bd1c68037",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/README.md": {
+      "bytes": 378,
+      "sha256": "a6df07d18eabecec69920b1c20f1d71e798bc94ed91180b63eeac900702198fd",
+      "blob_sha": "e58020839a3f6758cb722a5a60ba10291e933516",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/first-token-checkpoint.h": {
+      "bytes": 2019,
+      "sha256": "89922ad7ee4a4a38605133e2c65cd7565963403cd2081a129fa002a951f66e1f",
+      "blob_sha": "aa2af608e2cd58bf19e2bc95dd1254f41c60aae0",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/generate_adapter.py": {
+      "bytes": 17006,
+      "sha256": "273ef27d4404d562d68860a01f9a320d139f61e7cc15acda9da5eb954864e9ce",
+      "blob_sha": "156366aa192d19c0b786a960e99419d6698b3b86",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/geniex012_abi.py": {
+      "bytes": 1000,
+      "sha256": "e0559fac85deb6863cade35cc879a8197fd9e5d1525d53f3fce881b2b0b6a6bc",
+      "blob_sha": "f5d00c5f2702f7293210afbb582b0e6d273fd0a7",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/geniex013-bootstrap.h": {
+      "bytes": 3151,
+      "sha256": "6ea25c0761e7c6bcc94e560fd75b6a2591167651d405b16b50c631a60adaeb94",
+      "blob_sha": "770673bf02d6104be01c12faceb02d1c7a1c249d",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/geniex013-selected.h": {
+      "bytes": 292,
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf",
+      "blob_sha": "64a0fc0e9286d83fd7554a2b5be0e717a6612f96",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/geniex013_abi.py": {
+      "bytes": 957,
+      "sha256": "d0ada77a1ae85b19c07836a74f5f08719a05e362271ada87525ebe0e45c7d797",
+      "blob_sha": "476ce9bc294b606bb2baf7eb22b859a5b5a760ad",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/lfm3-tools.inc": {
+      "bytes": 15029,
+      "sha256": "0a6d8b8d6f3154ebb5a9bcad504138fcc4021a2f093541fafd75ad4193e55d0d",
+      "blob_sha": "b3eb1cdd68cdf446597f10e3b069d7f51f5f5b67",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/lfm_tools_adapter.py": {
+      "bytes": 2653,
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42",
+      "blob_sha": "dd31af252cefcd340330ea6bc5f0497d3b039ef5",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/model-profile.h": {
+      "bytes": 3241,
+      "sha256": "b351582ed3ac014b76ac78210c28ab2f0dbeee4401e1462517dbfe0b78557725",
+      "blob_sha": "f84793a1a62348f70cea4033835ddb4bb7a93acf",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/model-runtime.inc": {
+      "bytes": 6354,
+      "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4",
+      "blob_sha": "8a45dd9bdba3c21ab8cbc00921f15877fc6367be",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce",
+      "blob_sha": "2461bcb740d1123bc371a8fedbc0931bb9244c8d",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/owned-once-arguments.inc": {
+      "bytes": 5302,
+      "sha256": "de535d6ceccdcfa13a91f1c1cba6c41b2924e6a9ab6638a1e134bda03daee9d7",
+      "blob_sha": "cd65e96ec323f60924c2373c607223412d84607c",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92",
+      "blob_sha": "551bd1c9da47ce3bf20b1dc1d0b29d584fce0471",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/phase-timing.h": {
+      "bytes": 2899,
+      "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f",
+      "blob_sha": "0ab949cf59af8b82ba80d7b6656d0f97d8e6ca54",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/prefill-gdn-triage.h": {
+      "bytes": 4190,
+      "sha256": "6429de5f86233c33e95cbb559f0600755c7ab5c69383a90bd369355e53587875",
+      "blob_sha": "24b13978a143153480eb4c95769c83aa9f67aa7b",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/probe-worker.c": {
+      "bytes": 14110,
+      "sha256": "942711dbfe884f0639c1214ceaedfaf1e5877397506536fb6c1cf85154089f64",
+      "blob_sha": "e71f1871f0b8d278b60cc58df72912794a1ebafd",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/prompt-budget.h": {
+      "bytes": 4700,
+      "sha256": "4ccfef4e4fbe6214db5a5ca3da89da12aab2e255d24da9476ca7f4b7c715c6b9",
+      "blob_sha": "7a5d87fd21402496973cbbee7e93f5763537c98c",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/prompt-evidence.inc": {
+      "bytes": 6092,
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd",
+      "blob_sha": "95afd0dc30f0b067b10d0c472552b41a5067ce65",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/prompt_evidence_adapter.py": {
+      "bytes": 1105,
+      "sha256": "deb988a8d3fd2299cb9441cbb2df7bff120d842ebc323971bf119962cf62a509",
+      "blob_sha": "53b8d77951bf9ff8206dd702ec784c5a34b15e3e",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/publish-appuid.inc": {
+      "bytes": 1147,
+      "sha256": "e6551438e8190ac56026a072bc06af7f2db4297bdcbecff1eca7e7363a322835",
+      "blob_sha": "c4d4840050ec71bef693f512cdeee5964f04cb94",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sampler-profile.inc": {
+      "bytes": 2293,
+      "sha256": "7ee715fa0e0e1cd3490b64dc521c7718a4318f85aaf492e120664327b6ae85e4",
+      "blob_sha": "153d4e340e4b6039d48928e3ade502a4881b635f",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sdk-exception-boundary.cpp": {
+      "bytes": 2084,
+      "sha256": "58c3238de13cd4873b37b4ec344f57e77fb285898315c71dfd79efb4e79b40cb",
+      "blob_sha": "ab869b593ad00d65ab5b59fe6a5776109909bc9a",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sdk-exception-boundary.h": {
+      "bytes": 1425,
+      "sha256": "1d01129aefbf2ec4f10afe7ec78a1efddc389afc952b4e50eda6b4742de769c4",
+      "blob_sha": "c67fb13bd0e37b8054bcb4cc437fe606cdb249e7",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sdk-exception-metadata.inc": {
+      "bytes": 913,
+      "sha256": "7bb6b853f4aff7e0c5082d0f4c0e6f874d358d34a1531006dc3b220aead43db8",
+      "blob_sha": "94265652c37b313b286e1d58eab31559f3a084ee",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sdk_exception_adapter.py": {
+      "bytes": 1897,
+      "sha256": "7e6838b1bf0770d053bda728a576196481a6e5231ccef63fb13a0105c7889a1e",
+      "blob_sha": "4a545e990916bfcfea4962e70302d6014e5eb0f8",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a",
+      "blob_sha": "f3b2fd969257dced8340adb9e2ec15f635a9a244",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/geniex.h": {
+      "bytes": 50035,
+      "sha256": "f5329c5c2f0cfb8f7dfccd3c421998f1869fc0aabb11ae40d196b61354e23223",
+      "blob_sha": "0405fb2cd875ee18de160d145993fce91818a8c3",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "blob_sha": "e7dca554bcb802f98408383a864404e3aa4eacca",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/PIN.json": {
+      "bytes": 3362,
+      "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff",
+      "blob_sha": "b9117ad2dd45a4b1b35c14fb8a4024630504ef40",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/ggml-alloc.h": {
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+      "blob_sha": "81cce2e2a60778f5fe6d923a74b38f7fa47d7dcc",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/ggml-backend.h": {
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052",
+      "blob_sha": "4f63999009b9f56034515d89f75ef0c4f3207f0c",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/ggml-cpu.h": {
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e",
+      "blob_sha": "dc6453c6eaa16667f720f987659ad42d03a403a2",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/ggml-opt.h": {
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+      "blob_sha": "1c2ed79b77420e74fd3b81b83367109164380853",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/ggml.h": {
+      "bytes": 114152,
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1",
+      "blob_sha": "a223d69f591e40d6035af6195da6c52d56082da6",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/gguf.h": {
+      "bytes": 11428,
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa",
+      "blob_sha": "7423d3fcce66e066d52c949ae90493572d72bd99",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vendor/llama/llama.h": {
+      "bytes": 91980,
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0",
+      "blob_sha": "9cc17a82b529098c8849f3f023f22818bf3d64eb",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/vlm-worker/native/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446",
+      "blob_sha": "851519ede1883c429c2934239e13f2c5bcf35199",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/warm-protocol.inc": {
+      "bytes": 11287,
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e",
+      "blob_sha": "feda088659beaa8a211364f170fd326315a477d7",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/warm-state.inc": {
+      "bytes": 1194,
+      "sha256": "dca5621913e137364d041df497683b220ddd6a36a53a8a456521be4335ce2b10",
+      "blob_sha": "99157256b871746a255087a7753f8604788c2382",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/warm_runtime_adapter.py": {
+      "bytes": 5107,
+      "sha256": "804f891e470313e670cf0b3b45d7c340e8828ab8471de762d98c9a737ff656ad",
+      "blob_sha": "f94d4f096b0c16e8679e51d73f8bb301e7e4e432",
+      "full_text_readback_equal": true
+    },
+    "diagnostics/gdn640/source/native/worker-upstream.c": {
+      "bytes": 30066,
+      "sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e",
+      "blob_sha": "f2db9a40f6b12a6563df048df39700dc122134d6",
+      "full_text_readback_equal": true
+    },
+    "parent637/BUILD-RESULT.json": {
+      "bytes": 7303,
+      "sha256": "a9b9525f0bcac3513d5c783c568e7dc9947cab167acfa6a5134540a0f36e61c6",
+      "blob_sha": "2c91615f1e5695a190ba18b944a2f701f61e6f4e",
+      "full_text_readback_equal": true
+    },
+    "parent637/PUBLIC-SOURCE-MANIFEST.json": {
+      "bytes": 157555,
+      "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841",
+      "blob_sha": "2aaf277051609b1432bb4e5146a2d5a0fc0981b9",
+      "full_text_readback_equal": true
+    },
+    "source/AndroidManifest.xml": {
+      "bytes": 4884,
+      "sha256": "51e65bd7b45cdee50aae56a2d2de2fd178e4b9f9a2c14aac4b81d0e87635e3a5",
+      "blob_sha": "86df9dc63bc771742d2b6b49e6bd9fddcdf9730f",
+      "full_text_readback_equal": true
+    },
+    "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+      "bytes": 266471,
+      "sha256": "f17c71e28b2ca613ee1d90eb8e3b589d38012763005118bc0b9592fd2d637cc4",
+      "blob_sha": "7d3eadd6302c1eb28afa9a660c06c225520d014d",
+      "full_text_readback_equal": true
+    },
+    "source/src/org/trillionnium/hepta/local/LocalModelEngine.java": {
+      "bytes": 149783,
+      "sha256": "28abf86028588371dd3aa3028b65bfbd5776f357e8caf727b8dbdb1f82ee312a",
+      "blob_sha": "0d23ad3f675e59b92c179d8a5bd2f1f87b52d127",
+      "full_text_readback_equal": true
+    },
+    "source/src/org/trillionnium/hepta/local/MainActivity.java": {
+      "bytes": 228575,
+      "sha256": "dd05e4b3e0603d811873b4bd5405ef4254abe0d286c324c1baabfa7fc6058035",
+      "blob_sha": "8d89aab5134f571235fee8faeda77e58ade74f48",
+      "full_text_readback_equal": true
+    }
+  },
+  "historical_evidence_preserved": true,
+  "branch_update_policy": {
+    "expected_sha_required": true,
+    "force": false
+  }
+}

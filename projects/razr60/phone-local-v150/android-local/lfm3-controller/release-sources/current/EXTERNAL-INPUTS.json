@@ -1,4 +1,5 @@
 {
+  "compile_lineage_parent_version": 629,
   "compiler_dependencies": {
     "android.jar": {
       "bytes": 27768026,
@@ -44,14 +45,38 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "complete_owner_build_bound": false,
+  "direct_parent_build_result": {
+    "bytes": 7303,
+    "sha256": "a9b9525f0bcac3513d5c783c568e7dc9947cab167acfa6a5134540a0f36e61c6"
+  },
+  "direct_parent_source_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
   "expected_java_source_count": 568,
   "expected_public_identity": {
     "bytes": 130129,
-    "sha256": "1ea1ce7aa9024c7212dec87956019b67b42a2b9f8eaefaf5686948015f9f8cf1"
+    "sha256": "daf853765b77ce18205e067e85939b215cf8946af2603d2c17a4e3851175f366"
   },
   "expected_source_count": 857,
   "installed": false,
+  "native_additions": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    }
+  },
+  "native_additions_manifest": {
+    "bytes": 319,
+    "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726"
+  },
+  "native_members_added": 2,
   "native_members_inherited": 74,
+  "native_members_total": 76,
   "output_pins": null,
   "output_pins_pending_build": true,
   "parent_application_classes": {
@@ -226,6 +251,14 @@
     "lib/arm64-v8a/libggml.so": {
       "bytes": 30480,
       "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
+      "bytes": 136776,
+      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
+      "bytes": 136776,
+      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
     },
     "lib/arm64-v8a/libhepta_local_runner.so": {
       "bytes": 134616,
@@ -472,9 +505,9 @@
   "signed": false,
   "source_manifest": {
     "bytes": 157555,
-    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
   },
-  "source_parent_version": 629,
+  "source_parent_version": 637,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -503,6 +536,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 637,
-  "version_name": "0.637.0-local-bg-litert"
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
 }

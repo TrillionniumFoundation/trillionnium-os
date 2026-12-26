@@ -1,86 +1,86 @@
-# Hepta phone guide — actual640
+# Hepta phone guide · 640
 
-Actual640 and this project's C640/U640 are verified. Read the current model card before use: installation preserved LFM3 NPU/8192/4, but subsequent settings can change it. This publication keeps the exact637 public source pending a separate640 projection. [640 installation and controller](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+Open **Hepta 本地助手**, choose a complete local model and the target app in the work profile, enter one concrete goal, and tap **开始任务** (Start task).
 
-Open **Hepta 本地助手**, choose an available local model, enter a concrete instruction and press ordinary Start. The reviewed637 source has a Phone-local path from physical-main display0/1 to its own target business VD, local inference and tools; a HOST-created outer Hepta UI display is not a product prerequisite. That physical-main route has not been phone-tested in this checkpoint, and the637 audit retains its version rather than claiming a new640 physical-main test. [Ordinary entry source proof](ORDINARY-MAIN637-LOCAL-START.md)
+This guide describes the 640 source. Installation and this project's controller are verified; **complete 640 business acceptance is still pending**. Model choices below draw on two real Notally tasks on 637. Those results retain their original version. [Current status](STATUS.json) · [640 evidence](FINAL-EVIDENCE640.md) · [中文](USER-GUIDE_ZH.md)
 
-On637, Gemma GPU and LFM3 NPU each completed one real Notally task with one model proposal and five automatic Phone actions, including fresh exact title/body readback after reopening. Both tasks cleaned up and released their own outer displays. They cover one App and remain637 results;640 business acceptance is still pending. [Two original cases](NOTALLY637-MODEL-COMPARISON.md)
+## 1. Prepare the phone
 
-Review any specific-operation confirmation in the same owned task window. The original90-second deadline is unchanged; do not count human approval as model autonomy. Wait for another owner's active configuration or business window to be released by that owner. A completed HOST create-supervisor does not itself release its Phone display. [Versioned results](PHONE-RESULTS.md) · [Finite matrix](APP-COVERAGE.md)
+If Start is unavailable, tap **查看下一步** (View next step) and address the reason shown now:
 
-## Preserved version-specific controls and examples
+- Complete the normal Hepta accessibility and local background-permission setup.
+- Enable and unlock the work profile, and confirm the target app is installed there.
+- Import all required model files and meet the current memory and idle requirements.
+- Wait for an existing task, import, configuration change or cleanup to finish. Another operator must close their own window; do not repeatedly start tasks or clear another owner's resources.
 
+If an original-task recovery entry is offered, follow that entry and wait for actual cleanup. Recovery does not turn the earlier business failure into a success.
 
-Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
+## 2. Select and save a model
 
-At the preserved 629 checkpoint, the verified phone installation was 629 / `0.629.0-local-bg-litert`. Its normal 627→629 upgrade and C/U publication completed, preserving Qwen NPU / 8192 / 4 at installation time. The controls below are unchanged. The first repaired Moto task failed with `No value for replay_allowed`; a saved-and-reopened exact note is not yet proved. The versioned 626 cohort retains three Qwen tasks and zero business passes. [Current status](STATUS.json) · [629 installation](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
+Tap **选择本地模型** (Choose local model), select an available entry, and tap **保存** (Save). Then read the main page's **current configuration**. A previous installation record or this guide cannot establish the setting currently saved.
 
-The later JD629 task reached a verification-code confirmation and expired naturally with neither approval nor rejection. No SMS-send action executed; zero action attempts and false business completion remain. Notally629 had not been created at that checkpoint. The build-host SSH connection then stopped returning a banner and later recovered. The original JD release body and state were read after recovery and verify owned release; no task was replayed. Subsequent Phone work requires its own original result. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection facts](HOST-CONNECTION629-FACTS.json)
+| Choice for this checkpoint | Menu entry and configuration | Evidence and limit |
+| --- | --- | --- |
+| First candidate | **LFM3-1.7B · Hexagon NPU（基线）**; context 8192, four threads | Completed one Notally save, exit, reopen and exact-readback task on 637. This is not an all-app success claim. |
+| Alternative | **Gemma 4 E2B · GPU（4K 工具调用候选）**; context 4096, four threads | Completed the corresponding Notally task on 637. Different tokenizers, backends and context sizes prevent a strict ranking from the reported tokens/s alone. |
+| Experimental | **Qwen3.5 4B · Hexagon NPU（实验）** | The published four-context CPU/HTP comparison failed its cross-backend numerical and output-format gates. It is not the current default recommendation. Some dedicated features still require its specific configuration. |
 
-After local ADB recovery and a fresh check of the same 629 identity, one new ordinary Main Notally Start failed before business launch with “后台 socket 尚不可连接”. The existing App recovery page was then opened in a new owned outer window, and “仅恢复此原任务” was pressed once. The original App recovery result and current-absence proof verified resource recovery; the new outer window was released separately. The original error and false goal remain, so this is no saved-note or model-performance pass. [Notally recovery facts](PHONE-NOTALLY629-RECOVERY-FACTS.json)
+If files are missing, use **导入模型文件** (Import model file), or **导入已传入模型** (Import staged model) when a complete file has already been transferred. Wait for normal copying and verification. A visible menu entry does not prove complete files; advanced candidates do not imply business acceptance. [Model records](MODELS.zh.md) · [Two 637 cases](NOTALLY637-MODEL-COMPARISON.md) · [Numerical research](MOBILE-MODEL-RESEARCH.md)
 
-## Prepare and choose Qwen NPU
+## 3. Choose an app and start once
 
-If Start is disabled, tap **“查看下一步”** and follow the current reason. Requirements include a connected accessibility service, permitted local root access, complete model files, available memory, an enabled and unlocked work profile, and no unresolved original task or cleanup. The UI provides **“启用无障碍”**, **“打开 Magisk 管理器”**, **“核验后台执行权限”** and, when appropriate, **“清理上一次通用任务”**.
+1. Select the background work-profile app mode on the task page and open its app picker.
+2. For an initial task, manually choose the target under **选择工作资料应用的方式** (Choose how to select a work-profile app). Check its name, profile and package. This checkpoint targets user 10; the personal-profile copy is a different instance.
+3. Enter one specific goal and choose an offered time limit. Automatic app selection depends on the selected model and entry. Matching an app name at the beginning of the instruction is deterministic selection, not model routing.
+4. Tap **开始任务** once. Keep the page visible if the startup identity or permission handoff requests it. Do not repeat Start for a task that has already begun.
+5. Watch for task status and specific-operation confirmations, then check the result and cleanup.
 
-Open **“选择本地模型”**, choose the entry beginning **“Qwen3.5 4B · Hexagon NPU（实验）”**, then tap **“保存”**. Read the actual **“当前配置”** after the transaction: Qwen, NPU, 8192 context and four threads. This is the recommended configuration, not a claim that a past setting remains current. Installation preserved the setting at installation time; later UI saves can change it. Missing files must be imported through the normal workflow. Sico model/projector files and the different Mini profiles are not interchangeable.
-
-For the 626 acceptance workflows, use **Qwen3.5 4B / NPU / 8192 / 4** for the typed flight search, typed product search and typed Moto Notes route. These specialized tools are not offered to LFM3 or Sico merely because those profiles appear in the model menu. LFM3's earlier Calculator and Notally speed/result samples remain useful separate evidence; they do not establish the best default model for every App.
-
-## Start a concrete task
-
-1. Enable **“通用任务 · 本机模型操作所选工作资料应用”**; it restores a saved preference.
-2. Open the current app row, such as **“本次应用：按指令选择（更改）”**, to reach **“选择工作资料应用的方式”**.
-3. A manual row identifies the app, work profile10 and package. Qwen text tools also offer **“由本机模型根据指令自动选择”**. The separate exact-name option **“按指令开头的应用名称选择（需唯一匹配）”** is deterministic matching, not model-routing inference.
-4. Enter one goal under **“指令输入（点击开始后执行）”**. The offered limits are five minutes/20 rounds or ten minutes/40 rounds.
-5. Tap **“开始任务”** once. Keep the controller visible when the UI requests it for identity or permission handoff. After admission, the phone runs the observation/model/action loop.
-
-For a first Notes task, manually choose NotallyX and use a new unique quoted title and body. Request save, leave the editor, reopen from the list by title, and exact readback. Quoted body line breaks are preserved; each field remains limited to 94 UTF-16 code units. Calculator completion needs real keys and a newly observed result, not the model's answer.
-
-The retained 624 Moto Notes route uses the target App's public text-share entry. In 626, only eligible Qwen3.5 4B / NPU / 8192 / 4 requests enter this typed workflow; LFM and Sico retain the General loop and are not made Qwen requests. Either path must save, leave, list and reopen with exact title/body evidence. HOST qualification does not establish that the target's title dialog can be opened on the phone.
-
-A complete authored Moto example is:
+For a first note, manually select NotallyX and use a new, unique title. This Chinese instruction is an example, not an executed case:
 
 ```text
-在Moto笔记中创建笔记，标题为“本地记录001234”，正文为“订单编号 001234，预算 199.00 元，数量 2。”。保存后离开编辑页，再从笔记列表重新打开，逐字核对标题和正文。
+新建一条笔记，标题为“旅行准备640A”，正文为“明天09:30出发，带身份证和充电器。”。保存后退出编辑页，再从列表按标题重开，逐字核对标题和正文。
 ```
 
-Use a new unique title for each actual task. Leading zeros, punctuation and decimal formatting are content to preserve, not values to normalize.
+It requests a note with the exact quoted title and body, followed by saving, leaving the editor, reopening by title, and exact readback. Use a fresh title each time. The dedicated note fields each remain limited to 94 UTF-16 code units. Preserve requested line breaks, leading zeroes, punctuation and decimal formatting.
 
-The actual 626 Moto case accepted the public text-share request and preserved the title, but the editor exposed the original 29 UTF-16 body units plus 40 trailing LF characters. The original exact-or-one-LF check rejected it before leaving or reopening. Do not trim those characters to claim success; save/list/reopen remains unverified. [Original Moto outcome](PHONE-MOTO626-QWEN-FACTS.json)
+The verified 637 note path used one local model proposal followed by five implemented Phone tool actions: create, title, body, save/exit and reopen checks. It did not demonstrate free-form composition or independent planning of five arbitrary actions.
 
-The installed 629 workflow handles that exact initial 40-LF draft condition with one real owned accessibility write of the original body, followed by fresh exact readback, leaving the editor, unique-title reopen and two final observations. It does not trim content or accept arbitrary LF padding. Its first phone case recognized the 40-LF condition, then failed during replacement-receipt processing with `No value for replay_allowed`. The attempt's side effect remains unproven, and save/reopen did not complete. Keep requested title/body line breaks and punctuation unchanged. [629 validation](VALIDATION.md)
+## 4. Keep general and dedicated tools distinct
 
-The 626 parsers and paired reader also accept this authored flight-query example:
+The general path proposes actions from the target app's current page. The phone checks the target, authorization and confirmation conditions before execution. Login, confirmation, page changes or other actual constraints can stop a task. Selecting a model does not grant every dedicated tool.
 
-```text
-在携程查询2027年2月18日广州到杭州的单程机票，1位成人，经济舱。读取真实航班和价格，只查询，不预订、不下单、不付款。
-```
+| Feature | Boundary in 640 source |
+| --- | --- |
+| Dedicated Notally save/reopen | Separate proposal and readback contract. The LFM3 and Gemma device results cited here are from 637. |
+| Structured flight and product queries | LFM3 / NPU / 8192 / 4 integration is present alongside Qwen's exact configuration, with separate origin checks. Calling these tools “Qwen only” is now outdated. Source and HOST qualification do not prove a completed 640 search. |
+| Dedicated Moto note path and Contacts model read | Their dedicated Qwen gates remain. Selecting LFM3 or Gemma does not automatically qualify for those routes. |
+| Other general app actions | Depend on the app, current model, current page and allowed actions. No all-app business-pass claim is made. |
 
-Replace the date and route with the user's intended query. This is a syntax example, not observed availability or a completed booking. Product and flight goals need real current result cards; search is not checkout or payment. The actual 626 Xiaomi task typed and read back its query and clicked search, then received an App data-error page without a verified product price or detail. A later network snapshot cannot establish that error's cause during the query. [Original product outcome](PHONE-PRODUCT626-QWEN-FACTS.json)
+A search is not a booking, order or payment. This checkpoint has no completed purchase acceptance. Account actions, orders and payment cannot be inferred from permission to search. [Finite coverage matrix](APP-COVERAGE.md)
 
-## Accounts and the visible Ctrip login window
+## 5. Login and specific-operation confirmation
 
-The current business targets belong to work profile **user10**. Hepta's controller/model live in the personal profile. A login in the user0 copy of an app does not establish a login in the user10 copy. No private login database was copied, and no cross-profile account-sharing mechanism is claimed.
+Accounts in work profile user 10 are separate from accounts in the personal profile. Being logged into the personal copy does not establish that the target copy is logged in.
 
-The actual 626 query reached the requested January 20, 2027 date and Beijing→Shanghai form, then displayed the target profile's login page. No verified flight or fare was returned. The user's normal authentication step remains necessary. [Original Ctrip outcome](PHONE-FLIGHT626-QWEN-FACTS.json)
+Ctrip provides **打开携程后台手动登录** (Open Ctrip background manual login). Open it while idle, complete the real login or verification yourself, then use **关闭后台窗口** (Close background window) and wait for cleanup before querying. Other apps need their own supported normal login flow; do not substitute the personal-profile account.
 
-The ordinary UI has a Ctrip-specific **“打开携程后台手动登录”** button. It opens **“携程后台工作资料 · 本人登录”**, resolves the actual user10 Ctrip instance and does not fall back to the personal copy. The window displays its real background screen and current controls, with **“刷新后台画面”**, **“点按此控件”**, **“输入到后台”**, scrolling and **“关闭后台窗口”**. The user completes the real app's login/verification personally, closes the window and waits for cleanup before starting a query. Source availability does not establish that login was executed or succeeded.
+When **确认本次具体操作** (Confirm this specific operation) appears, read the proposal before choosing **确认执行一次** (Execute once) or **拒绝并停止** (Reject and stop). The original 90-second deadline remains. Expiry does not mean approval. Verify the actual item, price, address or sending action when relevant. Human confirmation and user-supplied inputs are not counted as model autonomy.
 
-For other apps, target selection and restricted viewing are established; a general visible login navigator is not. If an account is required, it must be available in the target profile's app through that app's normal flow. The absence of a verified way to reach that login UI remains a usability condition, not something solved by the personal-profile login.
+## 6. Check the result and finish cleanly
 
-## Results, Stop and entry boundaries
+Task records separate **the model's report, independently verified target results, and resource cleanup**. A model saying “done” is insufficient. A note needs fresh exact title/body readback after reopening; a query needs real current results. Successful cleanup does not establish successful business.
 
-Use **“任务与清理记录（展开）”** and **“查看原始任务详情”** to distinguish the model report, independently verified app result, and resource cleanup. A generic task may end normally with a model summary while independent goal verification remains false. Login/welcome fields and clean release are narrower results than business completion.
+To cancel, tap **停止** (Stop), then wait for the actual terminal state or original recovery instructions before another task.
 
-**“停止”** requests cancellation of the current task. Wait for its actual terminal state or recovery instructions before starting another. Recovery does not relabel a failed business as a success, and historical saved-note cards do not establish a save by the current task.
+Ordinary use does not require the user to run HOST test-controller commands. Source review establishes the normal Main-to-Phone session/model/target-background-space path. The physical-main display 0/1 review retains its 637 version; it is not reported as a new 640 end-to-end phone test. [Versioned ordinary-entry proof](ORDINARY-MAIN637-LOCAL-START.md)
 
-Desktop Main and BackgroundControl share the actual local model, configuration and task engine. Their unchanged 623→624 entry implementation and the real623 Main-VD Calculator result remain historical facts. Version 626 adds a separate owned virtual-display Main role to the ordinary permission handoff; it does not replace Main with BackgroundControl or relax task/token/display checks. [626 role facts](MAIN-ENTRY626-FACTS.json) · [624 entry facts](MAIN-ENTRY624-FACTS.json)
+A background window also does not establish audio isolation. Arbitrary concurrent main-screen use, independent audio, new tasks after USB disconnection, locked-screen continuation and full post-reboot operation remain unverified here. App menu membership, the 47-item HOME plan and completed business acceptance are separate scopes.
 
-For native Ctrip, physical Main on display0/1 and an owned BackgroundControl keep their existing roles. The separate 626 Main-VD role now has complete-JAR and paired-reader qualification, with actual manifest mode, task token, owner and display identity. An actual 626 ordinary Main-VD task has now passed entry, read the real calendar/form and submitted the query. Authentication blocked the flight result; successful entry does not imply completed flight business. The earlier 623 Main-role restriction and failed BackgroundControl flight case remain unchanged historical results.
+## Evidence and retained history
 
-## On-phone execution and outstanding acceptance
+- [640 installation and controller](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+- [Original 637 Notally comparison](NOTALLY637-MODEL-COMPARISON.md)
+- [Versioned Phone results](PHONE-RESULTS.md) · [Business coverage](APP-COVERAGE.md)
+- [Previous English/Chinese guides and historical notes at their fixed commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/d1d9e6c9a4fba3191a4e94ce349dd7ec03ec15da/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current)
 
-The app itself starts the local privileged broker and native model process. Leaving the UI detaches listeners rather than directly stopping the General task, subject to the visible startup handoff requirements. This source path is not proof of successful new tasks after USB disconnection, Wi-Fi debugging shutdown or reboot; lock-screen continuation, sustained power/temperature and unrestricted human main-screen concurrency also remain separately tested conditions.
-
-The current 47-app plan, 53 business-app inventory, 8 auxiliary packages and 18 prepared targets are explicitly separated in [APP-COVERAGE.md](APP-COVERAGE.md). None is an all-app pass count. The preceding [624 guide](USER-GUIDE624.md) and [623 guide](USER-GUIDE623.md) are retained verbatim.
+Original failures, recovery records, installations and model evidence are retained. This guide separates daily use from those reports.

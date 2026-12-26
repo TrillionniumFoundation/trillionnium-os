@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.actual640-public637.checkpoint.v1",
+  "schema": "hepta.actual640-public640.checkpoint.v1",
   "record_date": "2026-12-22",
   "timezone": "America/New_York",
   "version_code": 640,
   "version_name": "0.640.0-local-bg-litert",
-  "public_source_snapshot_version": 637,
+  "public_source_snapshot_version": 640,
   "last_verified_phone_version": 640,
   "last_verified_phone_version_name": "0.640.0-local-bg-litert",
   "build_source_parent_version": 637,
@@ -21,7 +21,7 @@
   "controller_nested_dependencies": 9,
   "controller_loader_count": 22,
   "controller_freeze_entries": 34,
-  "source_publication": "EXACT637_PUBLIC_TREE_RETAINED; ACTUAL640_PROJECTION_PENDING",
+  "source_publication": "EXACT640_PUBLIC_SOURCE_AND_REUSE_OF_COMPLETED_ORIGINAL_BUILD_EVIDENCE",
   "public_source_files": 857,
   "java_sources": 568,
   "complete_classes": 2547,
@@ -34,13 +34,12 @@
   "native_members": 76,
   "runtime_preservation_contracts": 8,
   "phone_business_evidence": {
-    "scope": "Actual640 deployment checkpoint; no640 business completion claimed",
-    "completed_cases": 0,
+    "scope": "Actual640: one completed Ctrip task failed after correct date/form readback; three earlier precreate refusals are separate admission events.",
+    "completed_cases": 1,
     "passes": 0,
     "pending": [
       "Notally",
       "Moto",
-      "Ctrip",
       "JD",
       "Xiaomi",
       "calculator and remaining Apps"
@@ -48,12 +47,54 @@
     "precreate_refusals": [
       {
         "app": "Ctrip",
-        "count": 1,
-        "identity_verified": true,
-        "start_dispatched": false,
+        "root_observed_refused_cases": 3,
+        "all_before_business_Start": true,
+        "not_counted_as_completed_business_cases": true,
         "facts": "PHONE-CTRIP640-PRECREATE-FACTS.json"
       }
-    ]
+    ],
+    "latest_original_create": {
+      "scope_label": "a03",
+      "original_job_suffix": "2e116",
+      "exit_code": 2,
+      "output_complete": true,
+      "output_durable": true,
+      "wait_observed_prior_owner_release": true,
+      "fresh_precreate": "REFUSED_NEW_FOREIGN_CONTROLLER",
+      "helper_created": false,
+      "new_outer_display_created": false,
+      "business_Start": false,
+      "inputs": 0
+    },
+    "current_original_business_task": {
+      "app": "Ctrip",
+      "scope_label": "a04",
+      "original_Start_job_suffix": "2e1b8",
+      "created": true,
+      "Start_dispatched_once": true,
+      "selected_runtime_observed": "LFM3 NPU",
+      "terminal_result": "FAIL_QUERY_NOT_SUBMITTED",
+      "facts": "PHONE-FLIGHT640-LFM3-FACTS.json",
+      "date_and_form_readback_passed": true,
+      "model_rounds": 19,
+      "steps": 20,
+      "action_attempts": 3,
+      "subsequent_continuity_refusals": 17,
+      "query_submitted": false,
+      "cleanup_known": true,
+      "native_exit_code": 0,
+      "owned_outer_release_verified": true,
+      "business_pass_claimed": false
+    },
+    "failures": 1,
+    "latest_in_progress_task": {
+      "app": "Calculator",
+      "runtime_observed": "Gemma GPU 4096 / 4",
+      "ordinary_General_path": true,
+      "original_Start_job_suffix": "2e307",
+      "original_terminal": "NOT_YET_RECEIVED",
+      "pass_claimed": false
+    }
   },
   "historical632_phone_business_evidence": {
     "scope": "three independently audited original peer tasks; no new Root task claimed",
@@ -88,11 +129,11 @@
   "default_model_ranking_proved": false,
   "private_inputs_distributed": false,
   "no_global_device_reservation_claimed": true,
-  "host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
+  "host_cleanup_facts": "HOST-CLEANUP640-NINE-GROUPS-FACTS.json",
   "final_all_redundancy_removed": false,
   "final_evidence_index": "FINAL-EVIDENCE640.md",
-  "build_reuse": "PUBLIC-BUILD-REUSE637.json",
-  "source_provenance": "SOURCE-PROVENANCE637.json",
+  "build_reuse": "PUBLIC-BUILD-REUSE640.json",
+  "source_provenance": "SOURCE-PROVENANCE640.json",
   "four_context_numerical_review": {
     "inference_version": 632,
     "cpu2_retrieval_version": 633,
@@ -107,12 +148,12 @@
   "ordinary_main_source_review": "ORDINARY-MAIN637-LOCAL-START.md",
   "physical_main_start_tested": false,
   "latest_versioned_facts": "ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json",
-  "production_source_changed_by_this_publication": false,
+  "production_source_changed_by_this_publication": true,
   "public_source_snapshot_exact": true,
-  "actual640_source_projection": "PENDING",
-  "source_snapshot_is_not_current_phone_binary": true,
-  "public_source_complete_classes": 2539,
-  "public_source_build_reuse": "PUBLIC-BUILD-REUSE637.json",
+  "actual640_source_projection": "COMPLETE_EXACT_SOURCE_MANIFEST",
+  "source_snapshot_is_not_current_phone_binary": false,
+  "public_source_complete_classes": 2547,
+  "public_source_build_reuse": "PUBLIC-BUILD-REUSE640.json",
   "native_original_members_retained": 74,
   "native_members_added": 2,
   "native_members_replaced": 0,
@@ -132,12 +173,41 @@
     "transferred_to640": false
   },
   "source_only_CI": {
+    "status": "PENDING_NEW_PUBLICATION",
+    "proves": "Source verification only; not a new build or Phone business result."
+  },
+  "public637_runtime_members": 96,
+  "actual640_build_and_Q_not_reexecuted": true,
+  "historical_source_only_CI637": {
     "run_id": 51916584780,
     "head_sha": "b19c0a425cac0153250b3a678bab63eb2b1256b6",
     "status": "completed",
     "conclusion": "success",
     "proves": "public637 source projection only"
   },
-  "public637_runtime_members": 96,
-  "actual640_build_and_Q_not_reexecuted": true
+  "public_source_exact_recovery": "PUBLIC-SOURCE-RECOVERY640.json",
+  "public_build_recipe_origin": "Exact original640 build_successor.py and EXTERNAL-INPUTS.json; completed original eight-step build reused as evidence, with no new build invocation.",
+  "public_build_recipe_executed_for_this_publication": false,
+  "new_source_build_or_phone_suite_claimed": false,
+  "audio_focus_source_review": "AUDIO-FOCUS-ANDROID16-SOURCE-REVIEW.md",
+  "historical_host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
+  "public_build_recipe_original_bytes_equal": true,
+  "public_build_recipe_comparison": "PUBLIC-RECIPE-COMPARISON640.json",
+  "public_runtime_members": 98,
+  "phone_diagnostic_cleanup": {
+    "original_job_suffix": "2e258",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "files_deleted": 2,
+    "original_result": {
+      "bytes": 51644,
+      "sha256": "cda60a4deb788701132cdc71376cb84c730f31539e77530fdb1328120e6271a8"
+    },
+    "original_inode_and_sha_verified": true,
+    "absence_errno": "ENOENT",
+    "original_commands": 26,
+    "actual640_identity_before_after_equal": true,
+    "attribution": "Root executed and fully read the original result; this publication performs no Phone operation."
+  }
 }

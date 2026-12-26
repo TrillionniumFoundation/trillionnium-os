@@ -1,0 +1,70 @@
+{
+  "class_delta_domains": "Original builder compares historical629 inventory; direct637 comparison is separate.",
+  "compiler_lineage_parent_version": 629,
+  "compiler_order": [
+    "json-20240303.jar",
+    "android.jar",
+    "kotlin-stdlib-2.1.0.jar",
+    "annotations-23.0.0.jar",
+    "onnxruntime-android-1.21.1.jar",
+    "compile-only-window-infos.jar",
+    "ocr-dex-derived-host-only.jar",
+    "opencv-dex-derived-host-only.jar"
+  ],
+  "java_options": [
+    "--release",
+    "8",
+    "-proc:none",
+    "-implicit:none",
+    "-sourcepath",
+    "",
+    "-encoding",
+    "UTF-8"
+  ],
+  "java_source_count": 568,
+  "native2_added_exact": true,
+  "native74_retained_exact": true,
+  "new_build_executions": 0,
+  "new_qualification_executions": 0,
+  "original_builder_pin": {
+    "bytes": 19280,
+    "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe"
+  },
+  "original_external_inputs_pin": {
+    "bytes": 20145,
+    "sha256": "b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4"
+  },
+  "parent637_build_result": {
+    "bytes": 7303,
+    "sha256": "a9b9525f0bcac3513d5c783c568e7dc9947cab167acfa6a5134540a0f36e61c6"
+  },
+  "parent637_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
+  "phone_operations": 0,
+  "public_builder_pin": {
+    "bytes": 19280,
+    "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe"
+  },
+  "public_external_inputs_pin": {
+    "bytes": 20145,
+    "sha256": "b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4"
+  },
+  "runtime96_retained_exact": true,
+  "runtime_total": 98,
+  "schema": "hepta.public640.recipe-comparison.v1",
+  "source_count": 857,
+  "source_parent_version": 637,
+  "tool_dependency_input_sets_unchanged": [
+    "tools",
+    "tool_runtime_libraries",
+    "compiler_dependencies",
+    "compiler_order"
+  ],
+  "verifier_unchanged": true,
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert",
+  "whole_builder_bytes_equal": true,
+  "whole_external_input_bytes_equal": true
+}

@@ -149,18 +149,34 @@
     "all_original_ordinary_Phone_input_idle_lease_and_once_gates_retained": true
   },
   "source_publication": {
-    "current_public_tree_version": 637,
-    "actual640_source_projection": "PENDING_SEPARATE_COMPLETE_PROJECTION",
-    "current637_tree_not_claimed_to_be640": true,
+    "current_public_tree_version": 640,
+    "actual640_source_projection": "COMPLETE_EXACT_SOURCE_AND_MANIFEST",
+    "original637_public_source_retained_in_git_history": true,
+    "exact_source_recovery": "PUBLIC-SOURCE-RECOVERY640.json",
+    "actual_manifest": {
+      "bytes": 157555,
+      "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+    },
+    "original_build_reuse": "PUBLIC-BUILD-REUSE640.json",
     "new_build_invocations": 0,
     "new_qualification_suite_runs": 0,
-    "foreign_production_sources_modified": false
+    "foreign_production_sources_modified": false,
+    "original_builder_byte_equality_claimed": true,
+    "original_recipe_comparison": "PUBLIC-RECIPE-COMPARISON640.json",
+    "original_builder": {
+      "bytes": 19280,
+      "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe"
+    },
+    "original_external_inputs": {
+      "bytes": 20145,
+      "sha256": "b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4"
+    }
   },
   "business_checkpoint": {
     "version": 640,
-    "completed_cases": 0,
+    "completed_cases": 1,
     "passes": 0,
-    "scope": "installation/controller publication checkpoint; later original task outcomes need separate evidence",
+    "scope": "Original installation/controller evidence remains separate from the later Ctrip failure; no640 business pass claimed.",
     "historical637_Notally_passes": 2,
     "historical637_distinct_Apps_passed": 1,
     "historical637_passes_transferred_to640": false,
@@ -172,6 +188,48 @@
       "business_Start": false,
       "inputs": 0,
       "facts": "PHONE-CTRIP640-PRECREATE-FACTS.json"
+    },
+    "latest_original_wait_create": {
+      "scope_label": "a03",
+      "original_job_suffix": "2e116",
+      "exit_code": 2,
+      "output_complete": true,
+      "output_durable": true,
+      "wait_observed_prior_owner_release": true,
+      "fresh_precreate": "REFUSED_NEW_FOREIGN_CONTROLLER",
+      "helper_created": false,
+      "new_outer_display_created": false,
+      "business_Start": false,
+      "inputs": 0
+    },
+    "current_original_task": {
+      "app": "Ctrip",
+      "scope_label": "a04",
+      "original_Start_job_suffix": "2e1b8",
+      "created": true,
+      "Start_dispatched_once": true,
+      "selected_runtime_observed": "LFM3 NPU",
+      "terminal_result": "FAIL_QUERY_NOT_SUBMITTED",
+      "facts": "PHONE-FLIGHT640-LFM3-FACTS.json",
+      "date_and_form_readback_passed": true,
+      "model_rounds": 19,
+      "steps": 20,
+      "action_attempts": 3,
+      "subsequent_continuity_refusals": 17,
+      "query_submitted": false,
+      "cleanup_known": true,
+      "native_exit_code": 0,
+      "owned_outer_release_verified": true,
+      "business_pass_claimed": false
+    },
+    "failures": 1,
+    "latest_in_progress_task": {
+      "app": "Calculator",
+      "runtime_observed": "Gemma GPU 4096 / 4",
+      "ordinary_General_path": true,
+      "original_Start_job_suffix": "2e307",
+      "original_terminal": "NOT_YET_RECEIVED",
+      "pass_claimed": false
     }
   },
   "private_device_owner_or_task_material_distributed": false,

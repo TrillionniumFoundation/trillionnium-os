@@ -8,13 +8,15 @@
 
 637在被替换前已有两项完整Notally成功：Gemma GPU4096/4与LFM3 NPU8192/4各1模型轮、5个自动子动作，新的AX观察精确核定保存退出重开后的标题正文，内外资源正常释放。两项覆盖一个App，保留637版本，不转记为640通过。Gemma MTP明确OFF；Gemma29.8474与LFM3 41.6809 tokens/s来自不同分词、提示、预算与计时口径，不是严格控制的速度排名。[完整同版对照](NOTALLY637-MODEL-COMPARISON.md)
 
-公开生产source本批仍为637的完整857文件/568 Java，640独立投影待接合。当前入口分别标明设备实际640、公开source637与版本化637业务；未把旧source改名冒充640。物理主屏直接Start、人工并发、拔线和锁屏仍只有既有源码结论或待测状态。[最新索引](FINAL-EVIDENCE640.md)
+公开生产source本批已是640的完整857文件/568 Java：四个完整变更叶和全部manifest均精确匹配实际640原SHA。原640八步构建证据单独复用；公开builder、EXTERNAL-INPUTS及NATIVE-ADDITIONS均已完整取得并逐字匹配原已执行640文件，parent637必需输入齐全。本次没有新构建或重跑资格。当前入口将实际640及其源码与版本化637业务分别记录。物理主屏直接Start、人工并发、拔线和锁屏仍只有既有源码结论或待测状态。[最新索引](FINAL-EVIDENCE640.md)
+
+640携程a04已真实终止为失败：LFM3的搜索字段、日期选择及表单读回正确，随后17次连续性拒绝均未派发输入，查询未提交；全任务19轮模型、20步骤、3次动作尝试，native退出0且内外清理完成。此前三个创建前拒绝不是业务执行，当前没有640业务PASS。[原终态事实](PHONE-FLIGHT640-LFM3-FACTS.json)
 
 ## 0.1 历史637初始公开检查点：安装与C/U，尚未进行下述两项业务
 
 实际633→637的原正常升级已完成，前/预安装/后三份档案在41,220文件、4,644目录、7根上完整一致；当时Qwen NPU/8192/4的140字节原流保持。C637-r2/U637-r2消费该原结果，31源/23直接依赖/9嵌套依赖/34冻结项及22个HOST loader均通过。首次foreign VD拒绝和两个HOST元数据绑定失败保留，不因后来成功删除失败历史，也没有为C/U修复重装APK。[原事件事实](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
 
-当前公开源码是实际637的857文件/568 Java。复用原8步完整构建，2539类JAR、101 payload与签包逐成员一致，74native/96runtime闭合；signed ZIP另有3个签名元数据成员。本次投影没有重新编译或重跑资格。生产源码父636、实际安装前驱633、公开recipe参考629分列。[源码与复现](BUILD637-REUSE.md)
+当时的公开源码是实际637的857文件/568 Java。复用原8步完整构建，2539类JAR、101 payload与签包逐成员一致，74native/96runtime闭合；signed ZIP另有3个签名元数据成员。本次投影没有重新编译或重跑资格。生产源码父636、实际安装前驱633、公开recipe参考629分列。[源码与复现](BUILD637-REUSE.md)
 
 普通Main从物理display0/1点击Start有完整的手机本机链路，Phone App自行启动broker并创建目标业务VD；不以HOST先建Hepta外层控制VD为产品前提。正常任务允许无关主屏展示变化，但保留原owned display/task/window、用户、权限、deadline与输入门。这是源码结论，尚未做物理主屏直接Start、人工并发、拔线和锁屏验收。[普通入口](ORDINARY-MAIN637-LOCAL-START.md) · [实际生产调用链](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md)
 
@@ -38,9 +40,9 @@
 
 历史 629 LFM2.5 任务则完成 18 轮、17 次 click、0 次 type，具体操作确认到期，goal=false。App 确认 worker 正常退出0。汇总收据没有逐请求 token/time，不能给出吞吐数；该路线没有接入 LFM3 的 typed `write_note`，所以不能作为公平模型排名。[LFM2.5 原汇总](PHONE-NOTALLY629-LFM25-FACTS.json)
 
-公开 current 现为完整 632：857 源、568 Java、2,538 类，复用其真实完成的八步原构建，并核全部 101 个 unsigned/signed payload 成员相同。不是又运行一次构建。完整 630 历史仍保存在 [checkpoint630](../checkpoint630/README.md)。公开 parser CI 使用真实固定 Android API 后通过，与私有 full-JAR 资格分开。[最终索引](FINAL-EVIDENCE630-632.md)
+该历史检查点的公开 current 为完整 632：857 源、568 Java、2,538 类，复用其真实完成的八步原构建，并核全部 101 个 unsigned/signed payload 成员相同。不是又运行一次构建。完整 630 历史仍保存在 [checkpoint630](../checkpoint630/README.md)。公开 parser CI 使用真实固定 Android API 后通过，与私有 full-JAR 资格分开。[最终索引](FINAL-EVIDENCE630-632.md)
 
-### 当前 632 的自动完成与失败边界
+### 历史632的自动完成与失败边界
 
 632 Qwen Notally 的 1 个本地提案自动驱动 5 个子动作，没有 HOST 替模型选择业务输入或代确认；原请求 218/49 tokens，decode 16.8911 tokens/s，SDK TTFT 380,089 µs，App 14,371 ms。这与上面的 630 LFM3 是不同短请求，不是公平排名。[632 原收据](PHONE-NOTALLY632-QWEN-PEER-FACTS.json)
 

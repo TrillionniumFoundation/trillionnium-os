@@ -74,7 +74,7 @@ def build(args):
     version_code, version_name = manifest["version_code"], manifest["version_name"]
     need(lock["schema"] == "hepta.successor-prebuild-inputs.v1"
          and lock["version_code"] == version_code and lock["version_name"] == version_name, "external manifest version")
-    need(lock["source_parent_version"] == 629 and version_code > 629, "successor parent/version")
+    need(lock["source_parent_version"] == 637 and lock["compile_lineage_parent_version"] == 629 and version_code == 640, "successor direct637 and historical629")
     need(pin(root / "PUBLIC-SOURCE-MANIFEST.json") == lock["source_manifest"]
          and scope["source_count"] == lock["expected_source_count"]
          and scope["java_source_count"] == lock["expected_java_source_count"], "frozen successor source inputs")
@@ -84,8 +84,14 @@ def build(args):
     checked(parent / "EXPECTED-APPLICATION-CLASSES.json", lock["parent_application_classes"])
     parent_inputs = load(parent / "EXTERNAL-INPUTS.json")
     need(all(lock[key] == parent_inputs[key] for key in
-             ("tools", "tool_runtime_libraries", "compiler_dependencies", "compiler_order", "runtime_members")),
+             ("tools", "tool_runtime_libraries", "compiler_dependencies", "compiler_order")),
          "inherited tool/runtime inputs changed")
+    checked(root / "parent637/PUBLIC-SOURCE-MANIFEST.json", lock["direct_parent_source_manifest"])
+    checked(root / "parent637/BUILD-RESULT.json", lock["direct_parent_build_result"])
+    additions=load(checked(root / "NATIVE-ADDITIONS.json",lock["native_additions_manifest"]))
+    need(additions == {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}} and lock["native_additions"] == additions, "fixed diagnostic additions")
+    need(not set(additions).intersection(parent_inputs["runtime_members"]), "no native replacement")
+    need(lock["runtime_members"] == {**parent_inputs["runtime_members"],**additions}, "all inherited runtime bytes plus exact additions")
     config = load(args.config)
     need(set(config) == {"tools", "compiler_dependencies"} and set(config["tools"]) == set(lock["tools"]) == TOOLS, "closed tool set")
     need(set(config["compiler_dependencies"]) == set(lock["compiler_dependencies"]) == set(ORDER)
@@ -103,7 +109,10 @@ def build(args):
              and not name.startswith(("META-INF/", "res/", "assets/litert021-qualification/"))
              and not {"sessions", "fixtures", "provenance", "screenshots"}.intersection(Path(name).parts), "runtime cannot replace production or import private fixtures")
         checked(args.runtime_root / name, row)
-    native = {n: row for n, row in runtime.items() if n.endswith(".so")}
+    all_native = {n: row for n, row in runtime.items() if n.endswith(".so")}
+    need(len(all_native)==76 and {n:all_native.get(n) for n in additions}==additions, "exact76 with fixed2 additions")
+    native = {n:row for n,row in all_native.items() if n not in additions}
+    need(native == {n:row for n,row in parent_inputs["runtime_members"].items() if n.endswith(".so")}, "entire inherited74 unchanged")
     need(len(native) == 74 and sum(n.startswith("lib/") for n in native) == 70
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",
@@ -120,7 +129,8 @@ def build(args):
     metadata = [args.config.resolve(strict=True), root / "PUBLIC-SOURCE-MANIFEST.json", root / "EXTERNAL-INPUTS.json",
                 parent / "PUBLIC-SOURCE-MANIFEST.json", parent / "EXTERNAL-INPUTS.json",
                 parent / "EXPECTED-APPLICATION-CLASSES.json", root / "EXPECTED-PUBLIC-BUILD-IDENTITY.json", Path(__file__).resolve(),
-                Path(__file__).resolve().parent / "verify_public_source.py"]
+                Path(__file__).resolve().parent / "verify_public_source.py", root / "parent637/PUBLIC-SOURCE-MANIFEST.json",
+                root / "parent637/BUILD-RESULT.json", root / "NATIVE-ADDITIONS.json"]
     input_refs = {str(p): pin(p) for p in [*metadata, *tools.values(), *tool_runtime.values(), *deps.values(), *(args.runtime_root / n for n in runtime)]}
     out = args.out.absolute()
     need(not out.exists() and root not in out.parents and out not in root.parents, "fresh output outside source required")
@@ -128,7 +138,7 @@ def build(args):
     (out / "tmp").mkdir()
     dump(out / "BUILD-INPUTS.json", input_refs)
     report = {"schema": "hepta.successor-initial-build.v1", "passed": False, "signed": False, "installed": False,
-              "version_code": version_code, "version_name": version_name, "source_parent_version": 629,
+              "version_code": version_code, "version_name": version_name, "source_parent_version": 637, "compile_lineage_parent_version": 629,
               "prior_qualification_reused_as_new": False, "business_qualified": False,
               "model_executions": 0, "phone_operations": 0, "source_scope": scope, "steps": [],
               "private_qualification_assets_included": False, "owner_apk_reproduced": False}
@@ -246,7 +256,8 @@ def build(args):
                       class_delta_counts={key: len(class_delta[key]) for key in ("same", "changed", "added", "removed")},
                       output_pins=pin(out / "BUILD-OUTPUT-PINS.json"), build_inputs=pin(out / "BUILD-INPUTS.json"),
                       public_identity_sha256=hashlib.sha256(identity_raw).hexdigest(),
-                      native_member_count=74, native_lib_member_count=70, native_asset_member_count=4,
+                      native_member_count=76, native_lib_member_count=72, native_asset_member_count=4,
+                      inherited_native_members_unchanged=74, added_native_members=additions,
                       inherited_runtime_members_equal=True, dependency_dex_equal=True)
     except Exception as exc:
         report["error"] = type(exc).__name__ + ": " + str(exc)

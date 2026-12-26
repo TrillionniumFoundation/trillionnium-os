@@ -1,40 +1,49 @@
-# Reproduce the exact public637 source
+# 640 public source and original build recipe
 
-The last verified Phone installation is now640. This file still describes the complete637 public source snapshot; a separate640 projection is pending. Do not use this637 recipe or source manifest as a declaration that its output is the installed640 binary. [640 installation facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+The current application tree contains the exact **857 production files / 568 Java files** used for version **640**. Four complete changed leaves were recovered from the original 637→640 diff without fuzzy patching; each matches its actual size and SHA-256. The full manifest matches the original 640 manifest, and the other 853 source members are unchanged. [Recovery record](PUBLIC-SOURCE-RECOVERY640.json) · [Complete manifest](PUBLIC-SOURCE-MANIFEST.json)
 
-The current tree contains857 source files and568 Java files. It is the exact input of the original complete637 build, which produced2,539 classes. All eight original steps returned0: javac, D8, resource compilation, resource linking, alignment, alignment verification, package badging and permissions. This publication projects and verifies those completed artifacts; it runs no second build or business suite.
+## Completed original artifacts
+
+The published builder, verifier and external-input lock are the **exact original 640 files**. The original eight-step build completed successfully. This publication copies and verifies source and existing evidence; it performs no new compilation, qualification, signing, installation or model inference.
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Complete application JAR | 7,579,522 | `d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a` |
-| Original unsigned APK | 80,275,870 | `34458b015c1f79fc4c7df9fb43fc8a0a854abfbe444280eec9440411ca4fe538` |
-| Actual signed APK | 80,293,828 | `f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3` |
+| Complete original 640 application JAR | 7,594,591 | `ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb` |
+| Original unsigned APK | 80,397,061 | `4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c` |
+| Actual signed APK | 80,412,790 | `69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed` |
+| Complete source manifest | 157,555 | `0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f` |
+| Original build script | 19,280 | `ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe` |
+| Original external-input lock | 20,145 | `b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4` |
 
-All101 non-signature payload members match between unsigned and signed packages. The signed ZIP has104 entries, including exactly three META-INF signature metadata members. All96 fixed runtime members, including74 native libraries, retain their original bytes. The application and dependency DEX hashes and every complete class hash are published in the output maps.
+The original complete JAR contains 2,547 classes. The direct 637→640 comparison finds 2,489 identical classes, 50 changed classes and eight additions. All 74 previous native members remain byte-identical, and two fixed GDN diagnostic workers raise the native total to 76. The normal and warm model workers remain unchanged. The runtime set has 98 members.
 
-## Verify source membership
+[Original build summary](PUBLIC-BUILD-SUMMARY640.json) records the eight original command results and their output pins. [Recipe comparison](PUBLIC-RECIPE-COMPARISON640.json) establishes whole-file equality with the original builder and inputs. [Build reuse](PUBLIC-BUILD-REUSE640.json) explicitly records zero new build or qualification executions. The original 288-case / 711-check qualification remains a separate event, without a new Phone or numerical PASS inferred.
+
+## Independent use of the original recipe
+
+Supply the exact tools, ordered compiler dependencies and all 98 runtime members declared by [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). A config contains only `tools` and `compiler_dependencies`, mapping the required inputs to real local paths. Use a new output directory outside this public source root.
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
-```
 
-The verifier checks complete membership, full file hashes, version/package, text-only source boundaries and the absence of an Android INTERNET permission. The existing verifier, including its627 compatibility branch, is unchanged. This is source verification, not a new APK build or Phone run.
-
-## Build with the pinned inputs
-
-Provide the exact five tools, eight ordered compiler dependencies and96 runtime members described by [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). The config maps tool and dependency names to your actual local paths. Compiler/runtime binaries, weights, credentials and private fixtures are not distributed with this source.
-
-```sh
 python3 -I -B build/build_successor.py \
-  --config PATH_TO_PINNED_CONFIG \
-  --runtime-root PATH_TO_PINNED_RUNTIME \
-  --out NEW_OUTPUT_DIRECTORY
+  --config /absolute/path/config.json \
+  --runtime-root /absolute/path/runtime98 \
+  --out /absolute/path/fresh-output
 ```
 
-The public recipe retains its fixed parent629 reference. The actual production source parent is636, while the actual installed predecessor was633. The reference is a reproducible-build baseline, not a claim that629 was installed before637. The public recipe's complete javac/JAR and D8/resource/identity/APK blocks, helper functions and tool/runtime pins were compared with the actual637 builder. The private builder also enforced original lineage and exact tool relocation checks. [Recipe comparison](PUBLIC-RECIPE-COMPARISON637.json) · [Build reuse details](BUILD637-REUSE.md)
+These commands are usage instructions, not another completed build. The original script checks source membership and hashes, the fixed compiler/input order, both parent domains, before/after input integrity, runtime members and package outputs. It compiles the whole Java source set with release 8 and UTF-8, records the complete resulting class map and checks the unsigned package. Source verification alone proves neither a rebuilt APK nor Phone business acceptance.
 
-The unsigned/pending fields in EXTERNAL-INPUTS describe a future recipe invocation. Completed original results are in [PUBLIC-BUILD-SUMMARY637.json](PUBLIC-BUILD-SUMMARY637.json), [ACTUAL-BUILD-OUTPUT-PINS637.json](ACTUAL-BUILD-OUTPUT-PINS637.json) and [EXPECTED-APPLICATION-CLASSES.json](EXPECTED-APPLICATION-CLASSES.json). Do not treat the input flags as the later installation state. Signing credentials and signature generation are outside this public recipe.
+The direct source/build parent is **637**. The compiler and historical class-inventory baseline is **629**. The required files under `parent637/` and `parent629/` retain those distinct meanings; the original class-delta report against 629 is not the direct 637 comparison. Older generic class maps remain historical records, not an assertion that 640 has the old class inventory.
 
-## Installation and historical evidence
+The original external-input declaration still carries its prebuild pending fields. Those fields describe the input document and a future invocation; they do not undo the completed original build, signing or installation. The public recipe produces an unsigned artifact. Signing credentials, model weights, compiler/runtime binaries and private Phone fixtures are not distributed.
 
-Actual637 installation and C637-r2/U637-r2 publication are separately verified in [ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json). They do not turn HOST tests into business passes. The prior632 build instructions are preserved byte for byte in [BUILD632-HISTORICAL.md](BUILD632-HISTORICAL.md), and older source snapshots remain in Git history.
+## Added diagnostic native source
+
+[NATIVE-ADDITIONS.json](NATIVE-ADDITIONS.json) pins the two diagnostic binaries. Their complete 41-file source set, original source manifest, build provenance and original native builder are under [diagnostics/gdn640](diagnostics/gdn640). That historical native builder requires its exact NDK, vendor and input records; it is not represented as a newly portable or newly executed build. The two original six-step native builds do not establish numerical equivalence or business quality.
+
+## Versioned evidence
+
+Actual installation and the bound controller are recorded in [ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json). [VALIDATION.md](VALIDATION.md) separates source, build, qualification and Phone results.
+
+[BUILD637-HISTORICAL.md](BUILD637-HISTORICAL.md) and [PUBLIC-SOURCE-MANIFEST637.json](PUBLIC-SOURCE-MANIFEST637.json) preserve the previous guide and complete manifest byte for byte. All earlier source and metadata remain available at the [fixed 637 public commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/d1d9e6c9a4fba3191a4e94ce349dd7ec03ec15da/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current).

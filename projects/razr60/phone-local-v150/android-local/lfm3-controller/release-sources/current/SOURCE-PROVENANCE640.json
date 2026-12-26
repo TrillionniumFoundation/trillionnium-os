@@ -1,0 +1,68 @@
+{
+  "build": "PUBLIC-BUILD-REUSE640.json",
+  "changed_source_members": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "51e65bd7b45cdee50aae56a2d2de2fd178e4b9f9a2c14aac4b81d0e87635e3a5"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "e62d08dd9cffb803b5254b357a06d757095ac4205cec666994c6930a1b398ca6"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 266471,
+        "sha256": "f17c71e28b2ca613ee1d90eb8e3b589d38012763005118bc0b9592fd2d637cc4"
+      },
+      "before": {
+        "bytes": 256716,
+        "sha256": "9192887d0d71d00d479b083e5971b6994dcd91a5d254523ebdbd3add9dc8a06b"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 149783,
+        "sha256": "28abf86028588371dd3aa3028b65bfbd5776f357e8caf727b8dbdb1f82ee312a"
+      },
+      "before": {
+        "bytes": 144938,
+        "sha256": "24fae847024851a40389ca02d6527a339577e31dfe5f678bc86e384f344b82c9"
+      },
+      "path": "src/org/trillionnium/hepta/local/LocalModelEngine.java"
+    },
+    {
+      "after": {
+        "bytes": 228575,
+        "sha256": "dd05e4b3e0603d811873b4bd5405ef4254abe0d286c324c1baabfa7fc6058035"
+      },
+      "before": {
+        "bytes": 220056,
+        "sha256": "b97654c9270887465448e597314db617ca283238db53ce9415bfdf91e7a8067d"
+      },
+      "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+    }
+  ],
+  "compiler_lineage_parent_version": 629,
+  "extra_diagnostic_sources_outside_production_manifest": 41,
+  "inherited_source_members": 853,
+  "java_source_count": 568,
+  "native": "diagnostics/gdn640/BUILD-PROVENANCE.json",
+  "new_build_executions": 0,
+  "new_qualification_executions": 0,
+  "parent_git_commit": "d1d9e6c9a4fba3191a4e94ce349dd7ec03ec15da",
+  "phone_operations": 0,
+  "private_owner_request_logs_or_fixtures_copied": false,
+  "public_source_manifest": {
+    "bytes": 157555,
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+  },
+  "schema": "hepta.public640.source-provenance.v1",
+  "source_count": 857,
+  "source_parent_version": 637,
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
+}

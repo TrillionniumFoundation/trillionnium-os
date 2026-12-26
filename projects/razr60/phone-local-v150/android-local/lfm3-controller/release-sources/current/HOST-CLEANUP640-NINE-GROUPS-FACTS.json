@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.public.own50d.host-retirement-nine-groups.v1",
+  "original_job": "1a2b1ab1f78-d253-2e1fd",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "original_result": {
+    "bytes": 9071,
+    "sha256": "15481ab611eb39e8dfaff4fb0c8249ed2c254aaad06cf035838939c4880a805f"
+  },
+  "scope": "Exactly nine authorized own50d final633/final634/final636 build-r1 groups: classes, dex and unaligned.apk.",
+  "groups_deleted": 9,
+  "files_deleted": 7620,
+  "directories_deleted": 39,
+  "logical_bytes_removed": 316012543,
+  "allocated_bytes_removed": 335314944,
+  "observed_filesystem_free_bytes_delta": 242884608,
+  "filesystem_delta_is_not_exact_attributed_reclamation": true,
+  "phone_operations": 0,
+  "foreign_roots_deleted": false,
+  "source_complete_JAR_signed_APK_original_job_and_current_controller_evidence_preserved": true,
+  "further_redundancy_audit": "PENDING_METADATA_REVIEW; no additional deletion claimed",
+  "final_all_redundancy_removed": false
+}

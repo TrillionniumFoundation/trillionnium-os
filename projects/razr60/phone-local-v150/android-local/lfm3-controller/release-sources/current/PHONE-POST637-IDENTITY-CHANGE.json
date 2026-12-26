@@ -36,6 +36,8 @@
     "bytes": 35304,
     "sha256": "8aaf746bf2b0e918bd5c95bc2bc7bcae0b9e4fbde51354da733fb5d42f2cc2df"
   },
-  "current_public_source_snapshot_version": 637,
-  "actual640_source_projection_pending": true
+  "current_public_source_snapshot_version": 640,
+  "actual640_source_projection_pending": false,
+  "public_source_at_previous_documentation_checkpoint": 637,
+  "actual640_source_projection": "PUBLIC-SOURCE-RECOVERY640.json"
 }

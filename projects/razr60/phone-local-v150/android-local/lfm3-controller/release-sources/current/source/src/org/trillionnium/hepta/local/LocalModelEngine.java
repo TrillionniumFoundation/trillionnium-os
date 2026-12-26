@@ -74,10 +74,16 @@ public final class LocalModelEngine implements AutoCloseable {
     enum PrefillCase {
         CPU("cpu","CPU 参考",0), HTP16("htp16","HTP 16",16),
         HTP31("htp31","HTP 31",31), HTP32("htp32","HTP 32",32),
-        HTP_DEFAULT("htp-default","HTP 默认",0);
-        final String id,label;final int requestedUbatch;
-        PrefillCase(String id,String label,int requestedUbatch){this.id=id;this.label=label;this.requestedUbatch=requestedUbatch;}
-        String compute(){return this==CPU?"cpu":"npu";}
+        HTP_DEFAULT("htp-default","HTP 默认",0),
+        GDN2_CPU("cpu","GDN2 · CPU 参考",0,2), GDN2_HTP("htp-default","GDN2 · HTP 默认",0,2),
+        GDN1_CPU("cpu","GDN1 · CPU 参考",0,1), GDN1_HTP("htp-default","GDN1 · HTP 默认",0,1);
+        final String id,label;final int requestedUbatch,gdnSelect;
+        PrefillCase(String id,String label,int requestedUbatch){this(id,label,requestedUbatch,0);}
+        PrefillCase(String id,String label,int requestedUbatch,int gdnSelect){
+            this.id=id;this.label=label;this.requestedUbatch=requestedUbatch;this.gdnSelect=gdnSelect;
+        }
+        String compute(){return "cpu".equals(id)?"cpu":"npu";}
+        String controlId(){return gdnSelect==0?id:"gdn"+gdnSelect+"-"+id;}
     }
     private static final String PREFILL_SYSTEM="你正在执行手机本地数值诊断。只输出一个 JSON 对象，不调用工具，不修改任何应用，不解释推理过程。";
     private static final String PREFILL_PROMPT="这是固定的多词元预填充输入。请依次阅读这些事实：甲盒有十七颗蓝色珠子，乙盒有二十五颗蓝色珠子，两盒互不重叠，也没有移入或移出珠子。不要读取设备信息，不要搜索网络，不要执行任何工具。请把两盒珠子的总数放在 JSON 的 value 字段中，只输出这个对象。";
@@ -1513,15 +1519,17 @@ public final class LocalModelEngine implements AutoCloseable {
             if (h.isCancellationRequested()) { status = "cancelled_before_start"; throw new IOException("cancel requested before model verification"); }
             snapshot.verifier.verify(selectedModel,config.profile, () -> h.isCancellationRequested());
             File nativeDir = new File(context.getApplicationInfo().nativeLibraryDir).getCanonicalFile();
-            File runner = new File(nativeDir, "libhepta_local_runner.so").getCanonicalFile();
+            File runner = new File(nativeDir, prefillRunnerName(r.prefillCase)).getCanonicalFile();
             if (!runner.getParentFile().equals(nativeDir) || !runner.isFile() || !runner.canExecute())
                 throw new IOException("installed nativeLibraryDir runner unavailable");
             if (!new File(nativeDir, "libgeniex_plugin_llama_cpp.so").isFile()) throw new IOException("llama_cpp plugin not installed");
             if(r.prefillCase!=null){
                 MobiMindPrivateFiles.Read executable=MobiMindPrivateFiles.read(runner,1048576,false);
-                if(executable.bytes.length!=134616||!PREFILL_RUNNER_SHA256.equals(sha256(executable.bytes)))
-                    throw new IOException("installed diagnostic runner identity differs");
-                executable.unchangedPath();put(receipt,"prefill_runner_sha256",PREFILL_RUNNER_SHA256);
+                requirePrefillRunnerIdentity(r.prefillCase,executable.bytes);
+                executable.unchangedPath();put(receipt,"prefill_runner_sha256",prefillRunnerSha(r.prefillCase));
+                put(receipt,"prefill_runner_file",prefillRunnerName(r.prefillCase));
+                put(receipt,"prefill_control_id",r.prefillCase.controlId());
+                if(r.prefillCase.gdnSelect!=0)put(receipt,"prefill_gdn_select",r.prefillCase.gdnSelect);
             }
             put(receipt, "model_directory", model.getPath());
             put(receipt, "model_path", selectedModel.getPath());
@@ -1616,6 +1624,10 @@ public final class LocalModelEngine implements AutoCloseable {
                     throw new IOException("OpenCL kernel cache path changed");
                 env.put("GGML_OPENCL_KERNEL_CACHE_DIR", kernelCache.getPath());
                 put(receipt, "opencl_kernel_cache_directory", kernelCache.getPath());
+            }
+            if(r.prefillCase!=null&&r.prefillCase.gdnSelect!=0){
+                requirePrefillEngineEnvironment(env,nativeDir.getPath());
+                put(receipt,"prefill_engine_environment_contract","hepta.prefill-no-inherited-engine-overrides.v1");
             }
             if(task!=null){
                 if(task.session==null){
@@ -1878,6 +1890,57 @@ public final class LocalModelEngine implements AutoCloseable {
         h.child.set(null);active.compareAndSet(h,null);PROCESS_ACTIVE.compareAndSet(h,null);
     }
 
+    /** These four explicit diagnostics never replace the ordinary or warm worker. */
+    private static String prefillRunnerName(PrefillCase selected){
+        if(selected!=null&&selected.gdnSelect==1)return "libhepta_diag_prefill_gdn1.so";
+        if(selected!=null&&selected.gdnSelect==2)return "libhepta_diag_prefill_gdn2.so";
+        return "libhepta_local_runner.so";
+    }
+    private static String prefillRunnerSha(PrefillCase selected){
+        if(selected!=null&&selected.gdnSelect==1)return "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3";
+        if(selected!=null&&selected.gdnSelect==2)return "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b";
+        return PREFILL_RUNNER_SHA256;
+    }
+    private static void requirePrefillRunnerIdentity(PrefillCase selected,byte[] bytes)throws IOException{
+        if(selected==null||bytes==null||bytes.length!=(selected.gdnSelect==0?134616:136776)
+                ||!prefillRunnerSha(selected).equals(sha256(bytes)))
+            throw new IOException("installed diagnostic runner identity differs");
+    }
+    /** Exact readback of the selected compile-time experiment, not hardware proof. */
+    private static boolean prefillOperatorMatches(PrefillCase selected,JSONObject value){
+        if(selected==null||selected.gdnSelect==0)return true;
+        if(value==null||!"hepta.prefill-gdn-environment.v1".equals(value.optString("schema"))
+                ||!Integer.valueOf(selected.gdnSelect).equals(value.opt("build_gdn_select"))
+                ||!Boolean.TRUE.equals(value.opt("checked"))
+                ||!value.has("previous_gdn_select")||!value.isNull("previous_gdn_select")
+                ||!value.has("unchanged_ssm_environment")||!value.isNull("unchanged_ssm_environment")
+                ||!Integer.valueOf(2).equals(value.opt("ssm_source_default_when_unset"))
+                ||!Boolean.FALSE.equals(value.opt("ssm_environment_modified"))
+                ||!Boolean.FALSE.equals(value.opt("mm_fwht_fa_modified_by_this_patch"))
+                ||!Boolean.FALSE.equals(value.opt("device_execution_proven")))return false;
+        if("cpu".equals(selected.compute()))
+            return Boolean.FALSE.equals(value.opt("applied_before_plugin"))
+                    &&value.has("gdn_select_readback")&&value.isNull("gdn_select_readback");
+        return Boolean.TRUE.equals(value.opt("applied_before_plugin"))
+                &&Integer.valueOf(selected.gdnSelect).equals(value.opt("gdn_select_readback"));
+    }
+
+    /** Diagnostic-only preflight: reject inherited engine overrides, do not clear them. */
+    private static void requirePrefillEngineEnvironment(Map<String,String> env,String nativeDirectory)throws IOException{
+        if(env==null||nativeDirectory==null||!nativeDirectory.startsWith("/"))
+            throw new IOException("diagnostic environment is unavailable");
+        for(String key:env.keySet()){
+            if(key==null||key.startsWith("GGML_")||key.startsWith("LLAMA_")||"LD_PRELOAD".equals(key)
+                    ||key.startsWith("GENIEX_")&&!"GENIEX_PLUGIN_PATH".equals(key))
+                throw new IOException("diagnostic environment has an inherited engine override");
+        }
+        if(!nativeDirectory.equals(env.get("GENIEX_PLUGIN_PATH"))
+                ||!nativeDirectory.equals(env.get("HEPTA_LOCAL_NATIVE_LIB_DIR"))
+                ||!(nativeDirectory+":/vendor/lib64").equals(env.get("LD_LIBRARY_PATH"))
+                ||!(nativeDirectory+";/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp").equals(env.get("ADSP_LIBRARY_PATH")))
+            throw new IOException("diagnostic environment differs from the installed native directory");
+    }
+
     private static void requirePrefillRequest(Request request,LocalRuntimeConfig config,WarmTask task)throws IOException{
         if(request.prefillCase==null)return;
         if(task!=null||config.profile!=ModelProfile.QWEN35_4B||!"npu".equals(config.compute)
@@ -1888,7 +1951,7 @@ public final class LocalModelEngine implements AutoCloseable {
             throw new IOException("diagnostic requires the saved Qwen3.5-4B NPU/8192/4 and fixed owned-once request; no settings change");
     }
     private static boolean requestDeviceMatches(Request request,LocalRuntimeConfig config,JSONObject nativeResult){
-        if(request.prefillCase==PrefillCase.CPU)
+        if(request.prefillCase!=null&&"cpu".equals(request.prefillCase.compute()))
             return nativeResult.has("device_resolved")&&nativeResult.isNull("device_resolved")
                     &&nativeResult.has("device_warning")&&nativeResult.isNull("device_warning")
                     &&nativeResult.has("n_gpu_layers_create")&&nativeResult.optInt("n_gpu_layers_create",-1)==0;
@@ -1911,7 +1974,9 @@ public final class LocalModelEngine implements AutoCloseable {
             int width=value.optInt("row_width",-1),nonfinite=0;
             java.nio.ByteBuffer data=java.nio.ByteBuffer.wrap(logits.bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN);
             while(data.remaining()>=4){float sample=data.getFloat();if(Float.isNaN(sample)||Float.isInfinite(sample))nonfinite++;}
-            boolean bound="hepta.prefill-boundary-diagnostic.v1".equals(value.optString("schema"))
+            boolean operatorBound=prefillOperatorMatches(request.prefillCase,value.optJSONObject("operator_triage"));
+            if(request.prefillCase.gdnSelect!=0)put(receipt,"prefill_operator_binding_valid",operatorBound);
+            boolean bound=operatorBound&&"hepta.prefill-boundary-diagnostic.v1".equals(value.optString("schema"))
                     &&runId.equals(value.optString("request_id"))&&request.prefillCase.id.equals(value.optString("case"))
                     &&request.prefillCase.compute().equals(value.optString("compute"))
                     &&config.profile.id.equals(value.optString("model_profile"))&&config.profile.sha256.equals(value.optString("model_sha256"))

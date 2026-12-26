@@ -135,6 +135,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private Button generalTaskDetails;
     private String generalTaskDetailText;
     private long generalChoiceEpoch;
+    private final GeneralCatalogueReads generalCatalogueReads=new GeneralCatalogueReads();
     private String generalFeedback;
     private GeneralAppStartAttempt generalStartAttempt;
     private String generalAttemptFeedback;
@@ -1144,7 +1145,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private boolean generalAutomaticMode(){return GeneralAppPreferences.automatic(this);}
     private boolean generalUiIdle(boolean recovery,boolean focused){
         return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&(!focused||hasWindowFocus())
-                &&!profileCatalogueLoading&&!automaticStartPending()&&((LocalProbeApplication)getApplication()).canUseGeneralApp(recovery);
+                &&!profileCatalogueLoading&&!generalCatalogueReads.busy()&&!automaticStartPending()&&((LocalProbeApplication)getApplication()).canUseGeneralApp(recovery);
     }
     /** Read-only controller metadata; unavailable observations are never authority. */
     final org.json.JSONObject generalStartControllerObservation(){
@@ -1211,16 +1212,136 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             generalFeedback=generalAttemptFeedback;refresh(false);return false;
         }
     }
+    /** Exact read ownership is independent of its UI epoch. Completion is not
+     * subprocess cleanup authority and releases no App lease or journal. */
+    static final class GeneralCatalogueReads {
+        static final class Operation {
+            final long uiEpoch;private boolean started,completed,presentationFailed;
+            private Operation(long epoch){uiEpoch=epoch;}
+        }
+        static final class Result<T> {
+            final T value;final Exception failure;
+            Result(T value,Exception failure){this.value=value;this.failure=failure;}
+        }
+        private Operation current;
+        synchronized Operation begin(long epoch){
+            if(current!=null)throw new IllegalStateException("原应用目录或安装身份读取尚未结束");
+            current=new Operation(epoch);return current;
+        }
+        synchronized boolean busy(){return current!=null;}
+        <T> Result<T> execute(Operation expected,java.util.concurrent.Callable<T> read){
+            synchronized(this){
+                if(expected==null||current!=expected||expected.started||expected.completed||read==null)
+                    throw new IllegalStateException("original catalogue read required");
+                expected.started=true;
+            }
+            try{return new Result<T>(read.call(),null);}
+            catch(Exception failure){return new Result<T>(null,failure);}
+            finally{synchronized(this){expected.completed=true;}}
+        }
+        synchronized boolean startFailed(Operation expected){
+            if(expected==null||current!=expected||expected.started||expected.completed)return false;
+            expected.completed=true;return true;
+        }
+        synchronized boolean releaseCompleted(Operation expected){
+            if(expected==null||current!=expected||!expected.completed)return false;
+            current=null;return true;
+        }
+        /** No-result failure is not selection success. The original unchecked
+         * failure still reaches the thread's uncaught handler. If UI notification
+         * fails, resume can retire this finished read even in the same epoch. */
+        void runWorker(Operation expected,Runnable worker,Runnable failedNotification){
+            try{worker.run();}
+            catch(RuntimeException|Error failed){
+                try{
+                    if(abandonAfterWorkerFailure(expected)&&failedNotification!=null)failedNotification.run();
+                }finally{throw failed;}
+            }
+        }
+        private synchronized boolean abandonAfterWorkerFailure(Operation expected){
+            if(expected==null||current!=expected)return false;
+            if(!expected.started)expected.completed=true;
+            if(!expected.completed)return false;
+            expected.presentationFailed=true;return true;
+        }
+        synchronized boolean presentationFailed(Operation expected){
+            return expected!=null&&current==expected&&expected.completed&&expected.presentationFailed;
+        }
+        synchronized Operation completedWithoutCurrentResult(long epoch){
+            return current!=null&&current.completed&&(current.presentationFailed||current.uiEpoch!=epoch)?current:null;
+        }
+    }
+    private GeneralCatalogueReads.Operation beginGeneralCatalogueRead(long epoch,String progress){
+        if(profileCatalogueLoading)throw new IllegalStateException("原应用读取尚未结束");
+        GeneralCatalogueReads.Operation op=generalCatalogueReads.begin(epoch);
+        profileCatalogueLoading=true;generalFeedback=progress;refresh(false);return op;
+    }
+    private boolean releaseGeneralCatalogueRead(GeneralCatalogueReads.Operation op){
+        if(!generalCatalogueReads.releaseCompleted(op))return false;
+        profileCatalogueLoading=false;return true;
+    }
+    private void showGeneralCatalogueReadNotApplied(){
+        generalFeedback="本次应用读取已结束；当前控制页未接纳结果，原选择保持不变。请重新选择应用。";
+        if(controlUiCurrent()&&accessibilityUiStarted&&!isFinishing()&&!isDestroyed())refresh(false);
+    }
+    private boolean acceptGeneralCatalogueRead(GeneralCatalogueReads.Operation op){
+        boolean failedPresentation=generalCatalogueReads.presentationFailed(op);
+        if(!releaseGeneralCatalogueRead(op))return false;
+        if(failedPresentation||op.uiEpoch!=generalChoiceEpoch||!generalUiIdle(false,true)){
+            showGeneralCatalogueReadNotApplied();return false;
+        }
+        return true;
+    }
+    private void reconcileCompletedGeneralCatalogueRead(){
+        GeneralCatalogueReads.Operation op=generalCatalogueReads.completedWithoutCurrentResult(generalChoiceEpoch);
+        if(op!=null&&releaseGeneralCatalogueRead(op))showGeneralCatalogueReadNotApplied();
+    }
+    private void finishAbandonedGeneralCatalogueRead(GeneralCatalogueReads.Operation op){
+        if(!generalCatalogueReads.presentationFailed(op)||!releaseGeneralCatalogueRead(op))return;
+        generalFeedback="应用读取异常退出，未应用结果，原选择保持不变。请重新选择应用。";
+        if(controlUiCurrent()&&accessibilityUiStarted&&!isFinishing()&&!isDestroyed())refresh(false);
+    }
+    private void dispatchGeneralCatalogueRead(GeneralCatalogueReads.Operation op,Runnable worker,String name){
+        try{new Thread(()->generalCatalogueReads.runWorker(op,worker,
+                ()->runOnUiThread(()->finishAbandonedGeneralCatalogueRead(op))),name).start();}
+        catch(RuntimeException|Error failed){
+            if(generalCatalogueReads.startFailed(op)&&releaseGeneralCatalogueRead(op)){
+                generalFeedback="应用读取线程未开始，原选择保持不变："+HeptaAccessibilityService.message(failed);refresh(false);
+            }
+            if(failed instanceof Error)throw (Error)failed;
+        }
+    }
+    interface QualificationScopePresence {boolean exists()throws Exception;}
+    /** A read-only sample; it neither clears a scope nor accepts an expired one. */
+    static String qualificationScopeStartIssue(String launchError,QualificationScope.Launch launch,
+            String owner,QualificationScopePresence presence){
+        if(launchError!=null)return "本次限定测试范围的界面身份无法确认，普通通用任务未开始。";
+        try{
+            if(launch==null||presence==null)throw new IllegalStateException("scope read unavailable");
+            if(launch.claim(owner)!=null)return "本次控制页仍绑定限定测试范围，请退出该原范围后再开始普通通用任务。";
+            if(presence.exists())return "限定测试范围 qualification-scope.json 仍存在，普通通用任务未开始。请通过该范围原有退出流程完成核验；“停止”不会删除它。";
+            return null;
+        }catch(Exception unavailable){
+            return "无法只读核验当前限定测试范围，普通通用任务未开始。原范围与记录保持不变。";
+        }
+    }
+    private String qualificationScopeStartIssue(String owner){
+        return qualificationScopeStartIssue(scopeLaunchError,scopeLaunch,owner,()->{
+            QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
+            return MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME));
+        });
+    }
     private void chooseGeneralInstalledApp(){
         if(!generalUiIdle(false,true))return;
-        final long epoch=++generalChoiceEpoch;profileCatalogueLoading=true;generalFeedback="正在读取工作资料中的已安装应用……";refresh(false);
-        new Thread(()->{
-            java.util.List<GeneralAppPreferences.Candidate> rows=null;String error=null;
-            try{rows=GeneralAppPreferences.catalogue(getApplicationContext());}catch(Exception failed){error=HeptaAccessibilityService.message(failed);}
-            final java.util.List<GeneralAppPreferences.Candidate> candidates=rows;final String failure=error;
+        final long epoch=++generalChoiceEpoch;
+        final GeneralCatalogueReads.Operation operation=beginGeneralCatalogueRead(epoch,"正在读取工作资料中的已安装应用……");
+        dispatchGeneralCatalogueRead(operation,()->{
+            final GeneralCatalogueReads.Result<java.util.List<GeneralAppPreferences.Candidate>> read=
+                    generalCatalogueReads.execute(operation,()->GeneralAppPreferences.catalogue(getApplicationContext()));
+            final java.util.List<GeneralAppPreferences.Candidate> candidates=read.value;
+            final String failure=read.failure==null?null:HeptaAccessibilityService.message(read.failure);
             runOnUiThread(()->{
-                if(epoch!=generalChoiceEpoch)return;profileCatalogueLoading=false;
-                if(!generalUiIdle(false,true))return;
+                if(!acceptGeneralCatalogueRead(operation))return;
                 if(failure!=null||candidates==null||candidates.isEmpty()){
                     generalFeedback=failure==null?"工作资料中没有可选择的已安装应用；个人空间应用不会自动复制。":failure;refresh(false);return;
                 }
@@ -1244,17 +1365,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                         }).setNegativeButton("取消",null).show();
                 generalFeedback=null;refresh(false);
             });
-        },"hepta-general-app-catalogue").start();
+        },"hepta-general-app-catalogue");
     }
     private void resolveGeneralSelection(GeneralAppPreferences.Candidate candidate,long epoch){
-        profileCatalogueLoading=true;generalFeedback="正在核验所选应用的版本、签名与工作资料身份……";refresh(false);
-        new Thread(()->{
-            GeneralAppPreferences.Selection selected=null;String error=null;
-            try{selected=candidate.resolve(getApplicationContext());}catch(Exception failed){error=HeptaAccessibilityService.message(failed);}
-            final GeneralAppPreferences.Selection result=selected;final String failure=error;
+        final GeneralCatalogueReads.Operation operation=beginGeneralCatalogueRead(epoch,"正在核验所选应用的版本、签名与工作资料身份……");
+        dispatchGeneralCatalogueRead(operation,()->{
+            final GeneralCatalogueReads.Result<GeneralAppPreferences.Selection> read=
+                    generalCatalogueReads.execute(operation,()->candidate.resolve(getApplicationContext()));
+            final GeneralAppPreferences.Selection result=read.value;
+            final String failure=read.failure==null?null:HeptaAccessibilityService.message(read.failure);
             runOnUiThread(()->{
-                if(epoch!=generalChoiceEpoch)return;profileCatalogueLoading=false;
-                if(!generalUiIdle(false,true))return;
+                if(!acceptGeneralCatalogueRead(operation))return;
                 try{
                     if(result==null)throw new IllegalStateException(failure==null?"所选应用核验未完成":failure);
                     GeneralAppPreferences.save(this,result);GeneralAppPreferences.automatic(this,false);
@@ -1262,7 +1383,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 }catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
                 refresh(false);
             });
-        },"hepta-general-app-selection").start();
+        },"hepta-general-app-selection");
     }
     /** UI presentation only. Call the original native-domain lease condition;
      * recover() independently re-reads and rechecks it before claiming work. */
@@ -1414,7 +1535,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(generalMode()){
             boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
                     &&(!automatic||GeneralAppSession.generalAutomaticToolsConfiguration(runtime));
-            boolean ready=accessibilityReady&&(automatic||selected)&&modelReady&&budget!=null&&!generalBudgetWriteFailed&&generalUiIdle(false,false);
+            String scopeIssue=qualificationScopeStartIssue(taskInput.getText().toString());
+            boolean ready=accessibilityReady&&(automatic||selected)&&modelReady&&budget!=null&&!generalBudgetWriteFailed&&scopeIssue==null&&generalUiIdle(false,false);
             boolean qualificationBusy=(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this));
             boolean hasTask=GeneralAppStartPresentation.hasTask(taskInput.getText().toString());
             startTask.setEnabled(GeneralAppStartPresentation.enabled(ready&&!qualificationBusy,taskInput.getText().toString()));startReadiness=null;
@@ -1426,7 +1548,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             boolean settingsRecovery=idleIssue!=null&&idleIssue.target==GeneralAppStartPresentation.Target.MODEL_RESTORE;
             String message=generalApp.running()?generalApp.message():budget==null||generalBudgetWriteFailed?"请重新选择并保存本次任务时限。":!accessibilityReady?"请先启用 Hepta 无障碍服务。":!automatic&&!selected?
                     "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":settingsRecovery?idleIssue.message:!configReady?"本地模型配置需要修正，请查看模型状态。":!cachedModelFilePresent?"当前模型文件尚未准备齐全，请选择或导入本地模型。":!modelReady?
-                    (automatic?"按指令选择应用需要导入并选择支持的本机文本工具模型，或 LFM3-VL 的 tools 模式；视觉模式需明确应用名称。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):idleIssue!=null?idleIssue.message:!hasTask?GeneralAppStartPresentation.EMPTY_TASK:
+                    (automatic?"按指令选择应用需要导入并选择支持的本机文本工具模型，或 LFM3-VL 的 tools 模式；视觉模式需明确应用名称。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):scopeIssue!=null?scopeIssue:idleIssue!=null?idleIssue.message:!hasTask?GeneralAppStartPresentation.EMPTY_TASK:
                     explicitVisual&&automatic?"请在指令开头明确应用名称，或手动选择应用；视觉模型会在该应用的后台空间读取页面并推理。任务时限："+budget.label()+"。":
                     boundText&&automatic?"请在指令开头明确应用名称，或手动选择应用；专家流式模型将在该应用的后台空间读取页面后推理。任务时限："+budget.label()+"。":
                     "输入普通指令并点击开始。任务时限："+budget.label()+"。";
@@ -1438,6 +1560,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 else if(!automatic&&!selected)generalReadinessTarget=chooseGeneralApp;
                 else if(settingsRecovery)generalIdleTarget(idleIssue.target);
                 else if(!modelReady)generalReadinessTarget=chooseLocalModel;
+                else if(scopeIssue!=null)generalReadinessTarget=null;
                 else if(idleIssue!=null)generalIdleTarget(idleIssue.target);
                 else if(!hasTask)generalReadinessTarget=taskInput;
             }
@@ -1524,9 +1647,20 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     static LocalModelEngine.PrefillCase prefillDiagnosticCase(LocalModelEngine.Result result){
         if(result==null||!Boolean.TRUE.equals(result.receipt.opt("prefill_diagnostic_only")))return null;
-        String id=result.receipt.optString("prefill_case","");
-        for(LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values())
-            if(selected.id.equals(id))return selected;
+        Object id=result.receipt.opt("prefill_case");
+        Object control=result.receipt.opt("prefill_control_id");
+        boolean explicit=result.receipt.has("prefill_control_id");
+        if(!(id instanceof String)||(explicit&&!(control instanceof String)))return null;
+        for(LocalModelEngine.PrefillCase selected:LocalModelEngine.PrefillCase.values()){
+            if(!selected.id.equals(id))continue;
+            if(explicit){if(!selected.controlId().equals(control))continue;}
+            else if(selected.gdnSelect!=0)continue;
+            if(selected.gdnSelect==0){
+                if(result.receipt.has("prefill_gdn_select"))return null;
+            }else if(!Integer.valueOf(selected.gdnSelect).equals(result.receipt.opt("prefill_gdn_select"))
+                    ||!Boolean.TRUE.equals(result.receipt.opt("prefill_operator_binding_valid")))return null;
+            return selected;
+        }
         return null;
     }
     static String prefillDiagnosticSummary(LocalModelEngine.PrefillCase selected,LocalModelEngine.Result result){
@@ -2692,7 +2826,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     @Override protected void onResume(){super.onResume();if(manualCtripLoginUi!=null)manualCtripLoginUi.foreground(true);
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.refresh();return;}
-        if(!controlUiCurrent())return;if(tasks!=null){recheckBackgroundChoice();refresh();}
+        if(!controlUiCurrent())return;reconcileCompletedGeneralCatalogueRead();
+        if(tasks!=null){recheckBackgroundChoice();refresh();}
         if(noteResults!=null)noteResults.resume(generalApp==null?null:generalApp.lastTaskResult());}
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);

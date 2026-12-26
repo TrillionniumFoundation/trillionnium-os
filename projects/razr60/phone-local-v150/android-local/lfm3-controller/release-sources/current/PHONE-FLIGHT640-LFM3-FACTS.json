@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.public.actual640.lfm3-ctrip-original-terminal.v1",
+  "actual_version": 640,
+  "execution_attribution": "Root ordinary Main create and one reviewed Start; Root fully read the original terminal and release.",
+  "runtime_observed": {
+    "model_profile": "LFM3",
+    "compute": "npu"
+  },
+  "original_Start_job_suffix": "2e1b8",
+  "original_terminal": {
+    "bytes": 193809,
+    "sha256": "fa4e2bf6c7c0786036d01710e3ef1f457d25e8314345211a14a9fe8a85f41b90"
+  },
+  "original_terminal_basename": "after-capture-general-04.json",
+  "business_outcome": "FAIL_QUERY_NOT_SUBMITTED",
+  "search_proposal_fields_verified": true,
+  "date_selection_and_form_readback": {
+    "passed": true,
+    "date": "2027-01-20",
+    "origin": "北京",
+    "destination": "上海",
+    "adults": 1,
+    "cabin": "经济舱"
+  },
+  "model_rounds": 19,
+  "steps": 20,
+  "action_attempts": 3,
+  "subsequent_continuity_refusals": {
+    "count": 17,
+    "codes": [
+      "AX_CONTINUITY_TARGET_STATE_CHANGED",
+      "TARGET_SUBTREE_IDENTITY_CHANGED"
+    ],
+    "phone_input_dispatched_by_these_refusals": false
+  },
+  "query_submitted": false,
+  "flight_or_fare_results_verified": false,
+  "cleanup_known": true,
+  "native_process_exit_code": 0,
+  "outer_release": {
+    "original_job_suffix": "2e239",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "owned_release_verified": true,
+    "other_tasks_modified": false
+  },
+  "precreate_refusals_counted_as_business_attempts": false,
+  "exact_changing_AX_field_root_cause_verified": false,
+  "model_JSON_failure_inferred": false,
+  "current_source_modified_for_this_result": false,
+  "repair_status": "Separate HOST diagnosis; no candidate merged into actual640.",
+  "new_phone_operations_by_publication": 0,
+  "private_device_owner_or_task_material_distributed": false
+}

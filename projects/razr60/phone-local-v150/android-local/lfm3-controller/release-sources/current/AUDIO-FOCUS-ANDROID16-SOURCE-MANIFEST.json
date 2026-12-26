@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.public.android16.audio-focus-source-manifest.v1",
+  "official_commit": "99b01a65cc4c104933788b3143285ab6bae65827",
+  "read_branch": "android16-release",
+  "scope": "Fixed AOSP source review; no Phone test or vendor-framework equivalence claim.",
+  "phone_operations": 0,
+  "settings_modified": false,
+  "original_manifest": {
+    "bytes": 4394,
+    "sha256": "f44fe3d0b3b389f58aa1cf8390c5eb03cdd8fc73c595f76f751cc73196ef5aae"
+  },
+  "sources": [
+    {
+      "path": "services/core/java/com/android/server/audio/AudioService.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/services/core/java/com/android/server/audio/AudioService.java",
+      "bytes": 692021,
+      "sha256": "7986d859794a523304a63a9baede1110a63e3e8a99b0eb3db39ab98e3f646b9a",
+      "git_blob": "b1acfe830eeda3b35e4ab759f4768dbb701bbe97"
+    },
+    {
+      "path": "services/core/java/com/android/server/audio/HardeningEnforcer.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/services/core/java/com/android/server/audio/HardeningEnforcer.java",
+      "bytes": 13511,
+      "sha256": "c4342a793c1d7af18663eb040c050941ca8ca768058f85646c85b619880ad6cf",
+      "git_blob": "46693614e137c58da504cac63fde60740736f836"
+    },
+    {
+      "path": "services/core/java/com/android/server/audio/MediaFocusControl.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/services/core/java/com/android/server/audio/MediaFocusControl.java",
+      "bytes": 67742,
+      "sha256": "fbfdf09943360b359a03497b4f33be7dcd70ddaa20dfb1cbc6ed6074f4f4602a",
+      "git_blob": "1604e94e5a6d8a47adea2361555c7591ff83cf90"
+    },
+    {
+      "path": "core/java/android/app/AppOpsManager.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/app/AppOpsManager.java",
+      "bytes": 486725,
+      "sha256": "8a7847b8c8b8d223d4d311be4ec12b9a35f6e95310e2baf8b0734208ac17b6b1",
+      "git_blob": "1864d4a55f2ed1b050341abe2dc872c4cd592c68"
+    },
+    {
+      "path": "services/core/java/com/android/server/appop/AppOpsUidStateTrackerImpl.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/services/core/java/com/android/server/appop/AppOpsUidStateTrackerImpl.java",
+      "bytes": 28523,
+      "sha256": "30d2f313399d8ccbb5821b3f4be52d263524325e483b10eaf333c551e3d886fd",
+      "git_blob": "1a1077ad0e7b842b4fdc2fa983192da37215d507"
+    },
+    {
+      "path": "media/java/android/media/AudioManager.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/media/java/android/media/AudioManager.java",
+      "bytes": 442777,
+      "sha256": "bac21f143f9618263bab68f6876d17f26bf9b6aa903b260f728c8965fd0980cf",
+      "git_blob": "0a1bfd55e77fd2af91dd73050bd3197f9ac23b77"
+    }
+  ]
+}

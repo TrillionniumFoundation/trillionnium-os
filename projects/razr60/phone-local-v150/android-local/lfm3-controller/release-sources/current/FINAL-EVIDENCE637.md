@@ -5,7 +5,7 @@ This versioned checkpoint verifies actual633→637 installation, exact public637
 | Question | Record | What it establishes |
 | --- | --- | --- |
 | What is actually installed? | [ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) | Original normal637 result, signed APK SHA, preservation and C/U binding |
-| Is the source complete and tied to that package? | [PUBLIC-SOURCE-MANIFEST.json](PUBLIC-SOURCE-MANIFEST.json), [SOURCE-PROVENANCE637.json](SOURCE-PROVENANCE637.json) | Exact857-file /568-Java tree; production parent636 and actual predecessor633 remain distinct |
+| Is the source complete and tied to that package? | [PUBLIC-SOURCE-MANIFEST637.json](PUBLIC-SOURCE-MANIFEST637.json), [SOURCE-PROVENANCE637.json](SOURCE-PROVENANCE637.json) | Exact857-file /568-Java tree; production parent636 and actual predecessor633 remain distinct |
 | What build actually ran? | [PUBLIC-BUILD-SUMMARY637.json](PUBLIC-BUILD-SUMMARY637.json), [PUBLIC-BUILD-REUSE637.json](PUBLIC-BUILD-REUSE637.json) | Original8 successful steps and full2539-class JAR; no new build/retest claimed |
 | What can be reproduced? | [BUILD.md](BUILD.md), [PUBLIC-RECIPE-COMPARISON637.json](PUBLIC-RECIPE-COMPARISON637.json), [ACTUAL-BUILD-OUTPUT-PINS637.json](ACTUAL-BUILD-OUTPUT-PINS637.json) | Fixed public recipe/tool/runtime content and original output comparison, separate from signing credentials |
 | Does ordinary physical-main Start require a HOST-created UI VD? | [ORDINARY-MAIN637-LOCAL-START.md](ORDINARY-MAIN637-LOCAL-START.md) | Source supports Phone-created target business VD and local execution fromdisplay0/1; physical-main start remains untested here |

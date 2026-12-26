@@ -31,5 +31,38 @@
   },
   "later_foreign_owner_observation": "Original owner released the first scope and subsequently created another configuration/diagnostic scope; this is not current idle authority.",
   "new_phone_operations_by_this_HOST_audit": 0,
-  "private_owner_device_or_session_material_distributed": false
+  "private_owner_device_or_session_material_distributed": false,
+  "original_pinned_case_label": "a01",
+  "additional_root_observations": [
+    {
+      "case_label": "a02",
+      "original_job_suffix": "2e061",
+      "evidence_scope": "Root-read original terminal result; full result pin not restated here",
+      "exit_code": 2,
+      "output_complete": true,
+      "foreign_controller_guard_refused": true,
+      "new_helper": false,
+      "new_outer_display": false,
+      "business_Start": false,
+      "inputs": 0,
+      "business_failure_inferred": false
+    },
+    {
+      "case_label": "a03",
+      "original_job_suffix": "2e116",
+      "evidence_scope": "Root fully read the original terminal, 5379-byte stdout, wait result and original before-create/state records; exact full pins are not restated here.",
+      "exit_code": 2,
+      "output_complete": true,
+      "output_durable": true,
+      "operation": "bounded HOST wait then one original create",
+      "wait_observed_prior_owner_release": true,
+      "fresh_foreign_controller_guard_refused": true,
+      "new_helper": false,
+      "new_outer_display": false,
+      "business_Start": false,
+      "inputs": 0,
+      "business_failure_inferred": false,
+      "business_pass_claimed": false
+    }
+  ]
 }

@@ -1,0 +1,55 @@
+{
+  "builder": {
+    "bytes": 19280,
+    "sha256": "ceeba6fd874edb17a6d80a1aa8e73af04abbb363258f2231f97f58fb2aa613fe"
+  },
+  "compiler_lineage_parent_version": 629,
+  "expected_identity": {
+    "bytes": 130129,
+    "sha256": "daf853765b77ce18205e067e85939b215cf8946af2603d2c17a4e3851175f366"
+  },
+  "external_inputs": {
+    "bytes": 20145,
+    "sha256": "b9982ca51289cb9be7261e5e7704c897e0f395fc406d5601b13490d24c736de4"
+  },
+  "future_recipe_candidate_used": false,
+  "java_source_count": 568,
+  "native_additions": {
+    "bytes": 319,
+    "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726"
+  },
+  "new_build_executions": 0,
+  "new_portable_replays": 0,
+  "new_qualification_executions": 0,
+  "original_build_passed": true,
+  "original_build_result": {
+    "bytes": 6227,
+    "sha256": "8211df96f63ad731eb3d1bca4470d4de028e872da9b84e1dcae180e0bd2f4695"
+  },
+  "original_build_steps": 8,
+  "original_outputs": {
+    "compiled_app": {
+      "bytes": 7594591,
+      "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+    },
+    "unsigned_apk": {
+      "bytes": 80397061,
+      "sha256": "4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c"
+    }
+  },
+  "phone_operations": 0,
+  "schema": "hepta.public640.original-build-reuse.v1",
+  "source_and_recipe_copied_exactly": true,
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+  },
+  "source_parent_version": 637,
+  "verifier": {
+    "bytes": 4656,
+    "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
+  },
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert"
+}

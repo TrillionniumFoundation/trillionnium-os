@@ -2,11 +2,11 @@
 
 ## Latest actual640 checkpoint
 
-The original637→640 installation and C640/U640 publication are verified. All41336 files,4652 directories and7 archive roots agree before/preinstall/after;8 runtime contracts and the actual selected model/configuration are preserved. The640 original qualification is288 cases711 checks. Its31-source/23-direct/9-nested/34-freeze controller passed22 HOST loaders and supervisor validate-only, with no Phone task dispatched by publication. Publicsource remains637 pending a separate projection;640 business acceptance is still separate. [640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+The original637→640 installation and C640/U640 publication are verified. All41336 files,4652 directories and7 archive roots agree before/preinstall/after;8 runtime contracts and the actual selected model/configuration are preserved. The640 original qualification is288 cases711 checks. Its31-source/23-direct/9-nested/34-freeze controller passed22 HOST loaders and supervisor validate-only, with no Phone task dispatched by publication. The public source now matches the complete actual640 manifest; its published recipe and external inputs are the exact original 640 files, with no second build claimed.640 business acceptance remains separate. [640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
 ## Complete source and original build
 
-The exact637 public tree has857 source files /568 Java files and a complete2,539-class JAR. All eight original build steps returned0. This publication verifies source hashes, the full JAR and all101 APK payload members while reusing the original event. The signed ZIP adds three signature metadata entries. No new compilation, qualification suite or Phone task is claimed by the source projection. [Build reuse](PUBLIC-BUILD-REUSE637.json) · [Full source manifest](PUBLIC-SOURCE-MANIFEST.json)
+The exact640 public tree has857 source files /568 Java files, matching the complete original640 manifest. Four complete source leaves were recovered from the original diff and checked against actual640 SHA-256 values. The original full2,547-class JAR, original eight-step build and signed payload checks are reused as completed evidence. The complete original640 builder and input lock are published byte for byte. Their completed original eight-step execution is retained; publication does not execute the recipe again. No new compilation, qualification suite or Phone task is claimed. [Recovery](PUBLIC-SOURCE-RECOVERY640.json) · [Build reuse](PUBLIC-BUILD-REUSE640.json) · [Full source manifest](PUBLIC-SOURCE-MANIFEST.json)
 
 ## Original637 HOST qualification
 
@@ -19,6 +19,8 @@ The normal actual633→637 upgrade completed with full durable original output a
 C637-r2/U637-r2 consumes that original successful result. All31 source files,23 direct dependencies,9 nested dependencies and34 freeze entries are bound; all22 HOST loaders and supervisor validate-only passed. The inherited Xiaomi SyntaxWarnings are recorded. Earlier metadata-label and Start-consumer constant failures remain original failed events, with the partial first publication preserved. Neither fix reinstalled the APK or changed Phone permission/input gates.
 
 ## Business and numerical outcomes
+
+The completed actual640 Ctrip a04 task failed after correct date selection and form readback. Seventeen later continuity refusals dispatched no input; the query was not submitted. The full task had19 model rounds,20 steps and3 action attempts, with native exit0 and verified inner/outer cleanup. Earlier a01–a03 precreate refusals are separate admission events. [640 Ctrip facts](PHONE-FLIGHT640-LFM3-FACTS.json)
 
 Two subsequent original637 Notally tasks passed: Gemma GPU and LFM3 NPU each produced one local proposal followed by five automatic Phone actions and exact fresh AX readback after reopening. Both inner cleanup and outer release were verified; [the comparison](NOTALLY637-MODEL-COMPARISON.md) preserves different tokenizers and timing scopes. They are historical637 results, not640 passes. The historical630 LFM3 and632 peer Qwen Notally successes remain versioned. Earlier Ctrip, Xiaomi, Moto, JD and LFM2.5 failures remain failures. HOME and package inventory are not business coverage. [Phone results](PHONE-RESULTS.md) · [Finite App matrix](APP-COVERAGE.md)
 

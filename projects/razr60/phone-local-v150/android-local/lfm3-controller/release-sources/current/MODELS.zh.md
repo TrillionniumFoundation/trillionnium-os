@@ -1,12 +1,14 @@
 # 本地模型：实际640与版本化业务证据
 
-当前实际安装640且本组C640/U640已绑定；其安装时保留LFM3 NPU/8192/4，后续其他设置会话已显示Qwen，因此必须读取当次模型卡和原运行配置，不能把安装配置写成永久当前值。公开生产源码本批仍为637，640独立公开投影另行接合。[640安装与控制器](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+当前实际安装640且本组C640/U640已绑定；其安装时保留LFM3 NPU/8192/4，后续其他设置会话已显示Qwen，因此必须读取当次模型卡和原运行配置，不能把安装配置写成永久当前值。公开生产源码本批已精确接合640；原637两笔记仍保持其实际版本。[640安装与控制器](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
 637上已完成两项真实Notally业务：Gemma4 E2B IT / LiteRT-LM 0.21 / GPU4096 /4，及LFM3-1.7B QAD Q4_0 / NPU8192 /4。各一次本机模型提案自动驱动5个子动作，保存、退出、重开后在新的AX观察中核定精确标题与正文，内外资源均正常释放。两项覆盖一个App，不转记为640通过，也不代表全部App已验收。[完整对照](NOTALLY637-MODEL-COMPARISON.md) · [Gemma原事实](PHONE-NOTALLY637-GEMMA-FACTS.json) · [LFM3原事实](PHONE-NOTALLY637-LFM3-FACTS.json)
 
 Gemma原请求154 prompt/65 output，SDK输出29.8474 tokens/s、SDK inference2311ms，另有prepare18657ms；LFM3原请求219/53，decode41.6809 tokens/s、SDK TTFT116.642ms、App5021ms。任务到最终重开证据分别35.110s与14.576s。分词、提示渲染、上下文、输出预算与标题后缀不同，这不是严格控制的跨模型benchmark。两路都有精确标题正文约束；Gemma MTP由实际DEX三处配置证明OFF，不能解释为开启了推测解码。
 
 632 CPU1→HTP1→HTP2→CPU2正式复核仍保留真实失败：两组后端自身逐字重复通过，四组跨后端门和四次生成对象格式未通过，历史五case门未重现。一次短笔记成功不能推导数值门通过或一般应用准确率。[模型研究](RAZR-LOCAL-MODEL-SELECTION.md) · [脱敏原指标](QWEN632-FOUR-CONTEXT-METRICS.json)
+
+640携程a04已真实终止为失败：LFM3的搜索字段、日期选择及表单读回正确，随后17次连续性拒绝均未派发输入，查询未提交；全任务19轮模型、20步骤、3次动作尝试，native退出0且内外清理完成。此前三个创建前拒绝不是业务执行，当前没有640业务PASS。[原终态事实](PHONE-FLIGHT640-LFM3-FACTS.json)
 
 ## 历史632及更早版本的实际记录
 
@@ -16,7 +18,7 @@ Gemma原请求154 prompt/65 output，SDK输出29.8474 tokens/s、SDK inference23
 
 632 peer 的 Qwen Notally 也已真实完成保存退出重开逐字核验：1 提案/5 自动动作，218 prompt/49 generated，SDK decode 16.8911 tokens/s、TTFT 380.089 ms、App 14.371 s。没有人工作业务确认。同版携程和小米仍失败；不能由笔记成功推断全部 App，也不把两个不同短请求当模型排名。[632 原事实](PHONE-NOTALLY632-QWEN-PEER-FACTS.json)
 
-634 正准备把固定 Gemma 接收入口与经独审的 LFM3 航班/商品搜索接到同一后继版本；当前 632 代码仍保留 Qwen 专用搜索门。Gemma 接收路径、文件就绪和真正推理/业务通过是三个不同事实，未安装的候选不写成已运行。
+在该历史632检查点，634当时正在准备把固定 Gemma 接收入口与经独审的 LFM3 航班/商品搜索接到后继版本；当时632代码仍保留Qwen专用搜索门。Gemma 接收路径、文件就绪和真正推理/业务通过是三个不同事实，未安装的候选不写成已运行。
 
 ## 旧版本记录
 
