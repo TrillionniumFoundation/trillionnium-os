@@ -1,0 +1,215 @@
+{
+  "all_existing_checks_counted": false,
+  "android_dispatch_executed": false,
+  "command_counts": {
+    "exit_zero": 6,
+    "expected_fixture_rejection_exit_one": 1,
+    "total": 7,
+    "unexpected_failures": 0
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "compile-original97",
+      "timed_out": false
+    },
+    {
+      "exit_code": 1,
+      "expected_fixture_failure": true,
+      "name": "original97-missing-stamp",
+      "timed_out": false
+    },
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "compile-moto-harnesses",
+      "timed_out": false
+    },
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "moto97",
+      "timed_out": false
+    },
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "v3-normal",
+      "timed_out": false
+    },
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "v3-repair",
+      "timed_out": false
+    },
+    {
+      "exit_code": 0,
+      "expected_fixture_failure": false,
+      "name": "full-configured-consumer",
+      "timed_out": false
+    }
+  ],
+  "compiled_app": {
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+  },
+  "counts_are_not_unique_behavior_totals": true,
+  "existing_case_invocations": 121,
+  "existing_counted_checks": 2454,
+  "existing_suites": [
+    {
+      "cases": 41,
+      "cases_result": {
+        "bytes": 9017,
+        "sha256": "9e0b06c0db1868a1e506a795ebc34b7641ffc038cdbf4de4d1e87a981696b6ce"
+      },
+      "counted_checks": 1255,
+      "rerun_by_this_supplement": false,
+      "result": {
+        "bytes": 5676,
+        "sha256": "8a4ebfb98b803758f54084e1ff7275df2eae41d4aff254ab69b78eb5859d7438"
+      },
+      "suite": "business_contracts"
+    },
+    {
+      "cases": 18,
+      "cases_result": {
+        "bytes": 3460,
+        "sha256": "71ab9d6272edd9df662232fba27985085cdd5bcd0f771b8583b094205342e640"
+      },
+      "counted_checks": 88,
+      "rerun_by_this_supplement": false,
+      "result": {
+        "bytes": 1846,
+        "sha256": "cb540872c8b2a5edd02103625e2db717e155bd1f0386bfa351a6fce41612280c"
+      },
+      "suite": "main_vd_recents"
+    },
+    {
+      "cases": 46,
+      "cases_result": {
+        "bytes": 5238,
+        "sha256": "c61cacbe554fb958b80557ddcf2b2977fa572d0f924817394a46d137c027cbce"
+      },
+      "counted_checks": 893,
+      "rerun_by_this_supplement": false,
+      "result": {
+        "bytes": 1515,
+        "sha256": "5620fa72ec3d9e69a5960dd5787e249316fec755ae863d6d7944061955d98c1a"
+      },
+      "suite": "moto_history"
+    },
+    {
+      "cases": 16,
+      "cases_result": {
+        "bytes": 2816,
+        "sha256": "a4f03e2057cb6f1906f3a0ea730987c2b90ef778de630989674963521fbb9c19"
+      },
+      "counted_checks": 218,
+      "rerun_by_this_supplement": false,
+      "result": {
+        "bytes": 3190,
+        "sha256": "f40675c596a159118e882a0d0ae3c1c795b01b0e0171e8e60ac71179a4c0e51b"
+      },
+      "suite": "moto_receipt_compat"
+    }
+  ],
+  "fixture_correction": {
+    "assertions_or_original_inputs_changed": false,
+    "fields_added_before_original_negative_mutations": [
+      "tool_workflow",
+      "actor_kind",
+      "model_issued",
+      "parent_model_run_id",
+      "model_receipt_sha256"
+    ],
+    "production_changed": false
+  },
+  "model_executions": 0,
+  "native_executions": 0,
+  "new_full_configured_consumer": {
+    "additional_boundaries": 9,
+    "case_invocations": 71,
+    "controller_configured": true,
+    "legacy": 31,
+    "passed": true,
+    "production_overlay": false,
+    "result": {
+      "bytes": 48340,
+      "sha256": "f5c0d1efd83b9f091a589db51010d285703229a1fa5abff33b509e5adfdae029"
+    },
+    "strict": 31
+  },
+  "new_moto97": {
+    "all_original_assertions_retained": true,
+    "cases": 97,
+    "checks": 586,
+    "passed": true,
+    "production_overlay": false,
+    "result": {
+      "bytes": 10881,
+      "sha256": "0c0b0b8d89449875fcff476124e6d27b3f3d5eecad5f20504ac29daf0de79ea9"
+    }
+  },
+  "new_supplement_result": {
+    "bytes": 21282,
+    "sha256": "e265c86375a5e2a4e622bc07935c6fe6f89f8d4d3f6cacd5e3eb3c8731680f7e"
+  },
+  "not_covered": [
+    "Android real input",
+    "model numerical equivalence",
+    "App network and login",
+    "private removed fixture dependent suites",
+    "actual task content and independent cleanup originals",
+    "thermal endurance",
+    "USB-disconnected reboot bootstrap"
+  ],
+  "original97_fixture_failure": {
+    "completed_cases": 0,
+    "exit_code": 1,
+    "preserved": true,
+    "reason": "Fixture lacked production tool_workflow stamp; rejection occurred before completed case counting.",
+    "result": {
+      "bytes": 388,
+      "sha256": "a27d4e77b00ff1a7eab3e2c5c1f84bd7babdbd5ceeef00726f7a9cdfb87c6b8e"
+    },
+    "stderr": {
+      "bytes": 1069,
+      "sha256": "23737649d52c2af652f51acd0c0baaf46a27bf1ec8ef5aee5248998be3c6c29e"
+    }
+  },
+  "original_existing_qualification": {
+    "bytes": 9568,
+    "sha256": "2b880f8687bc0546586bb79f93164c7f6845fea24aa7ef9d3972997d622e9ebe"
+  },
+  "package_boundary": {
+    "native_members": 74,
+    "old_private_corpus_qualification_inherited": false,
+    "payload_members": 101,
+    "private_fixture_contents_restored": false
+  },
+  "passed": true,
+  "phone_business_qualification_by_this_result": false,
+  "phone_operations": 0,
+  "phone_status": "STATUS.json",
+  "production_overlay": false,
+  "production_sources_recompiled": false,
+  "published_consumer": {
+    "bytes": 60791,
+    "sha256": "5dd26a4d1cd42913710a32ead2b1d8771e999f493c160a64fc568c98122d5986"
+  },
+  "published_controller_binding": {
+    "bytes": 30302,
+    "sha256": "c91b75e7ccfe36648ae4898c9a3a198083fd058dd9ae8fbf6d5cdf714937ad49"
+  },
+  "published_driver": {
+    "bytes": 338429,
+    "sha256": "e0267ab25d0a72535eff47e22ef4353d170ce83de037586b3c87e5ee09d93c45"
+  },
+  "schema": "hepta.public-actual632-qualification-summary.v1",
+  "scope": "HOST contracts and exact current producer/consumer; no phone or model execution",
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
+}

@@ -1,67 +1,27 @@
-# Building source 631-r2
+# 构建632源码
 
-This projection binds the completed 631-r2 source build: 857 public text files, all 568 production Java sources and 2,538 classes. The complete JAR is 7,570,067 bytes, SHA-256 `bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2`. [Original eight-command result](PUBLIC-BUILD-RESULT631.json) · [Original output pins](EXPECTED-BUILD-OUTPUTS631.json) · [Source mapping](SOURCE-PROJECTION631.json)
+本目录对应实际完成的632构建：857个公开文本文件、568份生产Java、2538个类，原八命令通过。[原构建结果](PUBLIC-BUILD-RESULT632.json) · [输出清单](EXPECTED-BUILD-OUTPUTS632.json) · [源码映射](SOURCE-PROJECTION632.json)
 
-The existing `build/build_public.py` and `build/verify_public_source.py` are unchanged. Their four input manifests now bind the actual 631-r2 source, class inventory, DEX, resources and public identity. This metadata update was statically checked; this repository entry was not executed again merely to prepare the publication. The original complete build used the retained successor recipe and the same pinned eight compiler dependencies and toolchain.
-
-Use the existing offline inputs and a fresh output directory:
+按[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json)提供精确离线工具、八个真实编译依赖与runtime，在全新目录使用原入口：
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public631-output
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public632-output
 ```
 
-The source verifier and byte gates must remain enabled. No private fixture, corpus, APK, model weight, compiler or native binary is distributed by this patch. The public runtime list remains the original 96 pinned members, including the unchanged 74 native members. Native source/build behavior and model defaults are not changed here.
+两个build脚本保持原字节。PUBLIC-SOURCE-MANIFEST、EXPECTED-APPLICATION-CLASSES、EXPECTED-PUBLIC-BUILD-IDENTITY与EXTERNAL-INPUTS须共同绑定实际632，源码、依赖、JAR、DEX、资源与native比对门保持开启。
 
-## Compilation, public APK and private packaging
+| 产物 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| 完整JAR | 7,571,116 | `c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c` |
+| 应用DEX | 8,127,064 | `7c1bf89ca0ce1e942c871bc1fb639840462f28dc8d75b9e0f5f903cb2f1ddff4` |
+| 未签APK | 80,268,459 | `1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69` |
+| 实际签名并安装APK | 80,285,636 | `b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4` |
 
-The original public 101-member unsigned APK is 80,267,402 bytes, SHA-256 `34c7b07d5f12f31bf2f7d61602a3d107d4de8387ba84795ecb4505dfe6020648`. A separate packaging-only operation restored three original 629 LiteRT qualification JSON assets and the original 6,894-byte private benchmark corpus, and generated a truthful full-source identity. It produced a 104-member unsigned APK of 80,534,400 bytes, SHA-256 `c9cf7e7ea6c45c598869c0b3c530081428318e33c0bdf31753562dc6529ce209`.
+构建保留diagnostic/debuggable属性，资源工具使用原 `--debug-mode`。build receipt的未签／未装字段描述构建阶段；后来的原七步骤签名和正常安装是独立事件。[状态](STATUS.json)
 
-That operation ran five alignment/manifest-readback commands. It did not rerun Java, D8, resource compilation or native building. Relative to 629, the private package retains 101 members exactly and changes only Manifest, the application DEX and build identity. Relative to the public631 package, 99 common members match; the public and private identity/corpus members differ and three private fixtures are absent publicly. Complete JAR, both DEX files, resources and 74 native members match between the two 631 forms. [Boundary](PUBLIC-SOURCE-BOUNDARY.json)
+实际632采用101成员公开形态。相对629／630私有104成员包，97个共同成员相同，Manifest、应用DEX、build identity、benchmark corpus四个共同成员变化，三个 `assets/litert021-qualification/` fixture被排除。74个native全部逐字保留，无新增、替换或重编。公开合成corpus不能继承旧私有内容资格。[资产边界](PUBLIC-SOURCE-BOUNDARY.json)
 
-`INHERITED-BUILD` and the original compiler receipts remain distinct from the new packaging receipt. The original eight-command result is not relabelled as a new private full build. The updated public builder still produces the public 101-member variant; it is not the private signing input.
+相对完整631-r2，仅Manifest和三个Java变化，其余565份Java相同；类清单2535相同、3修改、无新增／删除。历史631-r2私有恢复包不是本次签名输入。[631-r2构建历史](https://github.com/TrillionniumFoundation/trillionnium-os/blob/8fff8a61ddba99e92ae127fb41131a931f4d1a48/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/BUILD.md)
 
-[HOST qualification and original receipt hashes](tests/review-root568-631-r2/VALIDATION.json) record actual scopes and the preserved first failed supplement. Signature, normal installation, controller publication, Android dispatch and phone business are separate gates. No 631 phone pass is asserted here.
-
----
-
-## Preserved629 build history
-
-# Rebuilding public source 629
-
-The public projection includes 856 text files and all 567 production Java sources. The completed independent eight-command build reproduces the entire qualified production JAR:
-
-```text
-bytes: 7555907
-sha256: a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab
-classes: 2537
-```
-
-[PUBLIC-BUILD-RESULT629.json](PUBLIC-BUILD-RESULT629.json) records the execution; [PUBLIC-BUILD-COMPARISON629.json](PUBLIC-BUILD-COMPARISON629.json) records the complete payload comparison. The private source has 1,995 files. Four Moto-related Java files and the Manifest change from complete 626; no source/class is added or removed. The 627 LF-acceptance policy is excluded. [Source projection](SOURCE-PROJECTION629.json)
-
-## Exact offline inputs
-
-Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and 96 runtime members in `EXTERNAL-INPUTS.json`. Every size/SHA must match. The Java installation includes its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
-
-```sh
-python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-output
-```
-
-Use a fresh output outside this source tree. The existing pipeline validates inputs, runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then rechecks inputs. All 8 commands passed. The published verifier's later explicit bare-627 compatibility branch is retained;629 uses its unchanged general version-name rule.
-
-## Native and APK boundaries
-
-All 74 native members remain byte-identical to source 626 and actual 627:70 library entries and 4 LiteRT asset libraries. Text runner SHA is `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; VLM runner SHA is `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. This Java/APK build performs no native recompilation or model execution.
-
-[NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json) retains history 40 source/recipe. Consuming pinned binaries does not claim a new native rebuild or turn the failed historical CPU/HTP gate into a pass.
-
-The public unsigned APK is 80,261, 315 bytes, SHA `f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14`:99 common payload members are identical, public identity and synthetic corpus deliberately differ, and 3 private qualification assets are excluded. JAR, DEX, Manifest, resources and native contents are compared separately. This APK is unsigned and uninstalled.
-
-## Signature and installation
-
-[Signing facts](SIGNING629-FACTS.json) record one successful production chain. Source and recorded build-time installed predecessor remain 626. A later original upgrade installed 627, and the successful 629 installation used that actual predecessor. The two earlier 629 attempts against 626 stopped before installation.
-
-The original normal 627→629 installation completed successfully, followed by actual C629/U629 publication. Full current identity, idle state, original data, seven runtime contracts and 74 native members passed the existing gates. The 40,035 files / 4,544 directories matched across before, preinstall and after snapshots. The original 140-byte Qwen NPU configuration and both optional Sico files were preserved. This event does not assert continuous device idleness or later model choices. [Installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
-
-Full-JAR fixtures, public rebuild, signing, installation and business are distinct gates. See [VALIDATION.md](VALIDATION.md),[PHONE-RESULTS.md](PHONE-RESULTS.md) and preserved [BUILD627.md](BUILD627.md)/[BUILD626.md](BUILD626.md).
+现有实际构建已完成。这次仓库同步只做元数据静态核对，未另跑公开入口并声称一次新的重建。HOST资格不执行模型或Android输入，也不代替正常签装与真实业务验收。[本版资格](PUBLIC-QUALIFICATION632.json)

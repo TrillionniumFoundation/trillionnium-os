@@ -145,7 +145,17 @@ final class GeneralAppMotoNoteHistory {
             eq(model,receipt,"model_run_id");eq(modelReceipt,receipt,"model_receipt_sha256");
             eq(observation,receipt,"observation_id");eq(actions[i],receipt,"action");
             eq("tool_workflow",receipt,"actor_kind");no(receipt,"model_issued");
-            yes(receipt,"accepted");yes(receipt,"dispatch_attempted");no(receipt,"physical_input");no(receipt,"replay_allowed");
+            yes(receipt,"accepted");yes(receipt,"dispatch_attempted");no(receipt,"physical_input");
+            eq(model,receipt,"parent_model_run_id");
+            if(receipt.has("replay_allowed"))no(receipt,"replay_allowed");
+            else {
+                need(("type".equals(actions[i])||"click".equals(actions[i])||"back".equals(actions[i]))
+                        &&!receipt.has("input_route")&&!receipt.has("window_set_sha256")&&!receipt.has("image_sha256"),
+                        "ORIGINAL_ORDINARY_AX_CHILD_REQUIRED");
+                eq("unchanged_complete_graph",receipt,"target_continuity");
+                eq(digest(frame,"graph_sha256"),receipt,"source_graph_sha256");
+                eq(digest(frame,"window_set_sha256"),receipt,"source_window_set_sha256");
+            }
             no(receipt,"requires_human_confirmation");nil(receipt,"confirmation_nonce");
             need(!receipt.has("error")&&same(child,receipt.getJSONObject("tool_workflow")),"ACCEPTED_CHILD");
             number(receipt,"display_id",display);number(receipt,"task_id_android",taskId);

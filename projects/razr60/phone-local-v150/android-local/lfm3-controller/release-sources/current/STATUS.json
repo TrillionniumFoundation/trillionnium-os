@@ -1,29 +1,153 @@
 {
-  "complete_java_build": "PASSED_568_JAVA_2538_CLASSES",
-  "controller_publication_631": "NOT_VERIFIED_BY_THIS_SOURCE_CHECKPOINT",
-  "current_device_idle_claimed": false,
-  "historical_failures_relabelled": false,
-  "historical_phone_checkpoint": "STATUS629-BASE.json",
-  "host_qualification": "tests/review-root568-631-r2/VALIDATION.json",
-  "installed_version_not_inferred_from_source": true,
-  "model_or_numerical_passes_inferred_from_native_equality": 0,
-  "native_members_retained": 74,
-  "original_public_source_build": "PASSED_EIGHT_COMMANDS",
-  "phone_business_acceptance_631": "NOT_EXECUTED_BY_THE_REPORTED_HOST_QUALIFICATION",
-  "phone_passes_inferred_from_host": 0,
-  "private104_packaging": "PASSED_FIVE_PACKAGING_READBACK_COMMANDS",
-  "private_fixture_contents_distributed": false,
-  "qualified_complete_jar": {
-    "bytes": 7570067,
-    "sha256": "bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2"
+  "build": {
+    "command_count": 8,
+    "compiled_app": {
+      "bytes": 7571116,
+      "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+    },
+    "debuggable": true,
+    "passed": true,
+    "public_entry_rerun_for_this_publication": false,
+    "repository_metadata_static_check_only": true,
+    "result": "PUBLIC-BUILD-RESULT632.json"
   },
-  "schema": "hepta.public631-r2.source-checkpoint.v1",
-  "signing_and_installation_631": "NOT_VERIFIED_BY_THIS_SOURCE_CHECKPOINT",
-  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_parent_version": 629,
-  "source_projection": "SOURCE-PROJECTION631.json",
-  "source_revision": "r2",
-  "updated_repository_public_entry": "NOT_REEXECUTED",
-  "version_code": 631,
-  "version_name": "0.631.0-local-bg-litert"
+  "history": {
+    "numerical": "NUMERICAL624-626-FACTS.json",
+    "old629_status": "STATUS629-BASE.json",
+    "old631_source": "SOURCE-PROJECTION631.json",
+    "phone_results": "PHONE-RESULTS.md"
+  },
+  "not_claimed": [
+    "all applications passed",
+    "all native operators executed on NPU",
+    "independent native/generation close for current Notally task",
+    "USB-disconnected operation",
+    "reboot without external host bootstrap",
+    "unrestricted concurrent physical-screen use",
+    "thermal endurance",
+    "new numerical equivalence pass"
+  ],
+  "package": {
+    "corpus": "public synthetic",
+    "installation_result": {
+      "bytes": 54560644,
+      "sha256": "d1d750cd8b4d0aa2488432541a1a318a526d4bdd0ef2a2a03d14a01cc5a70723"
+    },
+    "installed": true,
+    "native_members": 74,
+    "native_members_preserved_from629": 74,
+    "payload_members": 101,
+    "private_three_fixtures_included": false,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 80285636,
+      "sha256": "b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4"
+    },
+    "signing_result": {
+      "bytes": 4726,
+      "sha256": "eb4afa6512a5d0594cd80affa16909b2f38ccae3cd26d25f63c7741fa89b56cc"
+    }
+  },
+  "phone_business": {
+    "calculator": {
+      "created": false,
+      "goal_verified": false,
+      "inputs": 0,
+      "reason": "preexisting recovery controller",
+      "started": false,
+      "status": "PRECREATE_REFUSED"
+    },
+    "ctrip": {
+      "goal_verified": false,
+      "status": "NOT_CLOSED_AT_THIS_CHECKPOINT"
+    },
+    "moto": {
+      "goal_verified": false,
+      "status": "NOT_CLOSED_AT_THIS_CHECKPOINT"
+    },
+    "notally": {
+      "all_close_originals_independently_verified": false,
+      "compute": "npu",
+      "context": 8192,
+      "goal_verified": true,
+      "main_screen_change_observed": false,
+      "model_decisions": 1,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "native_close_evidence": "App receipt embedded proof only",
+      "native_close_independently_read": false,
+      "original_state": {
+        "bytes": 29847,
+        "sha256": "ca6e369c42de5c729ec3ba7bf70db657c6662fc61eea708d8a2bf748158116a3"
+      },
+      "owned_outer_release_verified": true,
+      "physical_inputs": 0,
+      "proof_schema": "hepta.notally-controller-completion.v1",
+      "runtime_verified": true,
+      "save_leave_reopen_verified": true,
+      "status": "PASS_CONTENT_VERIFIED",
+      "target_verified": true,
+      "threads": 4,
+      "tool_children": 5,
+      "tool_workflow_complete": true
+    },
+    "xiaomi": {
+      "goal_verified": false,
+      "status": "NOT_CLOSED_AT_THIS_CHECKPOINT"
+    }
+  },
+  "public_privacy": {
+    "credentials": false,
+    "device_identifiers": false,
+    "model_or_native_binaries": false,
+    "private_fixture_contents": false,
+    "private_host_paths": false,
+    "private_prompts": false,
+    "raw_phone_captures": false
+  },
+  "qualification": {
+    "counts_are_not_unique_behaviors": true,
+    "current_full_consumer_case_invocations": 71,
+    "existing_all_checks_counted": false,
+    "existing_cases": 121,
+    "existing_counted_checks": 2454,
+    "host_passed": true,
+    "new_moto_cases": 97,
+    "new_moto_checks": 586,
+    "phone_or_model_executions_by_host_qualification": 0,
+    "summary": "PUBLIC-QUALIFICATION632.json"
+  },
+  "runtime": {
+    "configuration_release_state": {
+      "bytes": 15857,
+      "sha256": "5ebefc48cb7a81434245887dc21b39b06d219f062a8fafc39306655c0c40f09b"
+    },
+    "configuration_scope_release_verified": true,
+    "current_read_result": {
+      "bytes": 21707,
+      "sha256": "2a2e0e1e255c8fe9639b6acae1188281a42505661878c08f420f8ad131d27ad2"
+    },
+    "current_ui_saved_and_independently_read": {
+      "compute": "npu",
+      "context": 8192,
+      "profile": "qwen3.5-4b-q4_0",
+      "threads": 4
+    },
+    "global_idle_at_current_checkpoint_not_claimed": true,
+    "preserved_at_upgrade": {
+      "compute": "npu",
+      "context": 8192,
+      "profile": "lfm3-1.7b-qad-q4_0",
+      "threads": 4
+    }
+  },
+  "schema": "hepta.public-current-status.v1",
+  "source": {
+    "application_classes": 2538,
+    "manifest": "PUBLIC-SOURCE-MANIFEST.json",
+    "production_java_files": 568,
+    "projection": "SOURCE-PROJECTION632.json",
+    "public_text_files": 857
+  },
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
 }

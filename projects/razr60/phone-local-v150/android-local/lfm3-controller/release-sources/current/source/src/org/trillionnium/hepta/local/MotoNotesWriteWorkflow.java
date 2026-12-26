@@ -152,10 +152,35 @@ final class MotoNotesWriteWorkflow {
         active=new Step(this,f,++issued,action,node,label);return active;
     }
     private void current(Step step,long now){live(now);need(active==step&&step.workflow==this,"FOREIGN_CHILD");}
+    /** Receipt data never authorizes a replay. The live Step has already entered
+     * through the original Run claim. Ordinary AX records the no-replay contract
+     * in its exact child evidence; direct SEND/system Back also publish it at the
+     * top level. A present top-level value must always be the Boolean false. */
+    private void requireReturnedChild(Step step,JSONObject receipt)throws Exception{
+        JSONObject expected=step.evidence(),actual=receipt.getJSONObject("tool_workflow");
+        need(actual.length()==expected.length(),"RETURN_CHILD_SHAPE");
+        for(java.util.Iterator<String> keys=expected.keys();keys.hasNext();){
+            String key=keys.next();
+            need(java.util.Objects.equals(expected.get(key),actual.get(key)),"RETURN_CHILD_BINDING");
+        }
+        need("tool_workflow".equals(receipt.getString("actor_kind"))
+                &&Boolean.FALSE.equals(receipt.get("model_issued"))
+                &&binding.modelRun.equals(receipt.getString("parent_model_run_id"))
+                &&binding.modelReceiptSha.equals(receipt.getString("model_receipt_sha256")),"RETURN_CHILD_PARENT");
+        if(receipt.has("replay_allowed")){
+            need(Boolean.FALSE.equals(receipt.get("replay_allowed")),"RETURN_REPLAY_NOT_FORBIDDEN");
+        }else{
+            need(("type".equals(step.action)||"click".equals(step.action)||"back".equals(step.action))
+                    &&!receipt.has("input_route")&&!receipt.has("window_set_sha256")&&!receipt.has("image_sha256")
+                    &&"unchanged_complete_graph".equals(receipt.getString("target_continuity"))
+                    &&step.source.graph.equals(receipt.getString("source_graph_sha256"))
+                    &&step.source.windowSet.equals(receipt.getString("source_window_set_sha256")),"RETURN_ORDINARY_AX_CHILD_REQUIRED");
+        }
+    }
     private void returned(Step step,JSONObject receipt,long now)throws Exception{
         current(step,now);need(step.entered&&!step.finished&&receipt!=null,"RETURN_WITHOUT_ORIGINAL_ENTRY");
         need(Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
-                &&Boolean.FALSE.equals(receipt.get("physical_input"))&&Boolean.FALSE.equals(receipt.get("replay_allowed"))
+                &&Boolean.FALSE.equals(receipt.get("physical_input"))
                 &&binding.task.equals(receipt.getString("task_id"))&&binding.generation.equals(receipt.getString("generation"))
                 &&binding.ownerSha.equals(receipt.getString("owner_sha256"))
                 &&binding.authorizationSha.equals(receipt.getString("authorization_sha256"))
@@ -164,6 +189,7 @@ final class MotoNotesWriteWorkflow {
                 &&step.source.id.equals(receipt.getString("observation_id"))
                 &&step.action.equals(receipt.getString("action"))&&receipt.getInt("display_id")==binding.display
                 &&receipt.getInt("task_id_android")==anchorTask,"RETURN_BINDING_OR_EFFECT_UNCONFIRMED");
+        requireReturnedChild(step,receipt);
         if(CREATE.equals(step.action)){
             need(receipt.has("root_notes_receipt")&&receipt.getJSONObject("root_notes_receipt").getBoolean("validated")
                     &&!receipt.getJSONObject("root_notes_receipt").getBoolean("saved_note_verified"),"DRAFT_RECEIPT_REQUIRED");

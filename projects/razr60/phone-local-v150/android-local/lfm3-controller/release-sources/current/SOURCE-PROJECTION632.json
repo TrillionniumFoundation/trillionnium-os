@@ -1,0 +1,82 @@
+{
+  "added_from629": [
+    "src/org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.java"
+  ],
+  "changes_from629": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNoteResultStore.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNotes.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppVerifiedNote.java",
+    "src/org/trillionnium/hepta/local/MainActivity.java",
+    "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java",
+    "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java"
+  ],
+  "compiled_class_delta_from629": {
+    "added": 1,
+    "modified": 34,
+    "removed": 0,
+    "same": 2503
+  },
+  "compiled_class_delta_from631r2": {
+    "added": 0,
+    "modified": 3,
+    "original_delta": {
+      "bytes": 2010,
+      "sha256": "8e1dcdd096ce040a15495b31f68b3c9d6f05ee452c46e2b59a59d5c48cfbb066"
+    },
+    "removed": 0,
+    "same": 2535
+  },
+  "complete_jar": {
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+  },
+  "existing_actual632_successor_build": "PASSED_EIGHT_COMMANDS",
+  "expected_build_outputs": "EXPECTED-BUILD-OUTPUTS632.json",
+  "java_added_from629": 1,
+  "java_modified_from629": 12,
+  "java_removed_from629": 0,
+  "java_sources_equal_actual_complete_build": true,
+  "native_members_unchanged_from629": 74,
+  "phone_business_claimed": false,
+  "previous_review_source_revision": "r2",
+  "previous_review_source_version": 631,
+  "private_corpus_contents_distributed": false,
+  "private_fixture_contents_distributed": false,
+  "private_identity_used_in_current_apk": false,
+  "production_classes": 2538,
+  "production_java_sources": 568,
+  "public_source_count": 857,
+  "public_source_manifest": {
+    "bytes": 157554,
+    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+  },
+  "public_synthetic_corpus_retained": true,
+  "qualification_summary": "PUBLIC-QUALIFICATION632.json",
+  "removed_from629": [],
+  "repository_public_entry_reexecuted": false,
+  "review_branch_base_commit": "8fff8a61ddba99e92ae127fb41131a931f4d1a48",
+  "review_branch_changed_source_files": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/GeneralAppMotoNoteHistory.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+  ],
+  "review_branch_unchanged_source_files": 853,
+  "schema": "hepta.public632.source-projection.v1",
+  "signed_installed_payload_count": 101,
+  "source_build_receipt": "PUBLIC-BUILD-RESULT632.json",
+  "source_delta_original": {
+    "bytes": 5049,
+    "sha256": "bce0a26ccccfec3bd65b41e698ed4d86ae06f985b0c735bf7cbec418ce8e344e"
+  },
+  "source_parent_version": 629,
+  "version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
+}

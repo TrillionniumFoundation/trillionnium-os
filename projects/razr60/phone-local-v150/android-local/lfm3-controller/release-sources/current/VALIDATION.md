@@ -1,63 +1,32 @@
-# Validation scope — 629
+# 632验证状态
 
-The production source has 1,995 files, 567 Java sources and 2,537 classes. New Moto qualification loaded the actual complete 629 JAR without production overlays. HOST framework objects/paired readers are fixtures, not Android runtime evidence. [Formal summary](FULL-JAR-QUALIFICATION629.json)
+构建、HOST合同、手机业务与资源关闭分别记录。当前完整应用JAR为 `c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c`，7,571,116字节；以下HOST组均绑定该真实JAR，不使用生产类overlay。[原构建](PUBLIC-BUILD-RESULT632.json) · [机器资格汇总](PUBLIC-QUALIFICATION632.json)
 
-## New executions and inherited evidence
+## HOST已完成
 
-| Evidence | Actual result | Boundary |
+| 组 | 案例／检查 | 执行范围 |
 | --- | --- | --- |
-| Moto literal restoration | 97 cases/590 assertions | Original focused harness on complete 629 JAR |
-| Paired Moto reader | 31 cases | Actual producer/consumer domain; no separate assertion count invented |
-| New total | 128 cases | 590 is the Java assertion total |
-| Original 626 qualification | 616 cases/1,627 assertions | Historical, not rerun or counted as new |
-| Public rebuild | 8 commands passed | Whole JAR, application/dependency DEX, resources and 74 native members match |
-| New public portable suites | 0 | Private fixtures excluded; whole qualified-JAR equality recorded |
+| Main VD／recents | 18／88 | 实际632既有结果，本次未重跑 |
+| Moto历史卡 | 46／893 | 实际632既有结果，本次未重跑 |
+| 业务合同与设置 | 41／1255个已计检查 | Moto9／51、Product12／1204、设置20；设置检查数未单列 |
+| Moto回执兼容 | 16／218 | 实际632既有结果，本次未重跑 |
+| 严格正文完整JAR回归 | 97／586 | 本次实际重跑632生产类 |
+| 完整已配置消费者 | 71次调用 | 31legacy＋31strict＋9边界，实际C632消费者 |
 
-Original 626 failure and failed preparation attempts remain intact. The new result does not relabel any task or prove a phone saved-note result. [Public boundary](PUBLIC-QUALIFICATION629.json)
+原有四组为121案、2454个已计检查，不代表所有检查均已计数。本次97与71重复验证部分旧行为，不能相加成独立行为总数，也不虚构消费者检查数。
 
-## Exact-content repair
+原97夹具首轮缺少生产回执已有的子步骤stamp，被实际632拒绝：exit1、未完成案例。原失败和stderr均保留。修正仅在原负向mutation之前补五个真实字段：tool_workflow、actor_kind、model_issued、parent_model_run_id、model_receipt_sha256；没有修改97输入或断言，也没有修改生产代码。七条命令中六条成功、一条为保留的预期夹具拒绝，不写成七条全零。
 
-Only ActionDecision, GeneralAppMotoNotesTool, GeneralAppNotes, MotoNotesWriteWorkflow and Manifest change. The new repair handles the observed initial editor condition only after public sharing is accepted, the title is exact and the body is the original literal plus exactly the known 40 LF padding. One bound accessibility ACTION_SET_TEXT restores the original body; a fresh exact read must follow.
+完整消费者绑定实际C632的60791字节 `ordinary_moto_notes.py`（SHA-256 `5dd26a4d1cd42913710a32ead2b1d8771e999f493c160a64fc568c98122d5986`）与原配置／driver。真实Java producer生成证明供完整消费者读取；不是只对函数切片重新命名版本。所有补测Phone、模型、native执行均为零。
 
-Leaving the editor, list observation, unique-title reopen and 2 fresh final readbacks remain required. Target/window/node identity, action claims, original deadlines and failed-input refusal remain. The private Moto child action is unavailable to model JSON. Repair cannot repeat or make an unrelated mismatch acceptable. The ordinary final content rule remains unchanged.
+## 手机事实
 
-Installed 627's 0–41 LF rendering allowance and rejection of user bodies ending in CR/LF are not imported. Both versions retain their original evidence. The signed 629 bytes are unchanged after this decision.
+Notally632已通过真实保存、离开编辑页、重开和内容核验：一轮模型决定、五个工具子步骤，Qwen/NPU/8192/4，物理屏输入为零，所属外层释放通过，主屏未观察到变化。业务证明为 `hepta.notally-controller-completion.v1`。
 
-## Shared classes and native payload
+该任务native收尾尚未独立读取，当前只有App收据内嵌证明。不能把业务通过写成App/native/generation全部原件独立通过，或声称全部算子100%在NPU。[当前事实和原件摘要](STATUS.json)
 
-| Comparison from complete 626 | Result |
-| --- | --- |
-| Source | 5 modified;0 added/removed |
-| Classes | 2,524 identical;13 changed;2,537 total |
-| Native | All 74 identical;0 replaced/added/removed |
-| Mini/Xiaomi producer families | 51/27 members byte-identical |
-| Web family | 68 members byte-identical |
-| Math family | 18 byte-identical plus 3 affected ActionDecision members |
+本轮计算器创建被已有恢复占用拒绝，未创建、未开始、零输入。Moto、商城与携程的新业务结果尚未闭合。旧版携程登录墙、商城数据错误和Moto读回失败仍按原版本保留，不由源码修复自动改判。[历史业务](PHONE-RESULTS.md)
 
-The focused Moto harness contains no Calculator case. Math compatibility uses unchanged calculator/parser source blocks and constant-pool-resolved instruction/exception comparisons of relevant methods. Raw recompiled classes are not called identical, and no Calculator suite or phone business run is claimed.
+## 未覆盖项
 
-## Controller and upgrade preparation
-
-C629 derives from published C626:31 sources, 23 dependencies, 20 ordinary loaders plus Mini/Web handling.28 source leaves are unchanged. Moto paired reader, independent Mini native domain and driver metadata change; every driver function remains unchanged. The new reader keeps old receipt interpretation and strictly requires the repair/action chain for its new domain.
-
-The fixed Mini artifact domain remains 626→629 with 74 native members retained. Actual operational comparison is 627→629, also 74 retained. The one-hop basis consumes 627's original installation and final publication without replaying its failed Web publication or old suites. Source/build/controller ancestor 626 and actual predecessor 627 are separate facts.
-
-Ready-r2 HOST preparation first passed with actual identity/publication unset. The subsequent original normal installation succeeded; the same factory then bound and published actual C629/U629. The publication exit code was 0 with complete durable output; stderr contained 579 bytes of two inherited Xiaomi Python invalid-escape warnings. Functional composition and publication functions remain unchanged. [Preparation checkpoint](CONTROLLER629-PREPARATION-FACTS.json) · [Actual publication](CONTROLLER629-FACTS.json)
-
-## Phone and numerical boundaries
-
-The latest verified phone is 629 / `0.629.0-local-bg-litert`, installed by the original normal 627→629 transaction. Earlier attempts based on 626 stopped at the canonical lock and then exact APK-path mismatch, without arming or executing installation. Installation and publication do not prove the repaired Moto business or a new numerical result. [Installation facts](INSTALLATION629-FACTS.json)
-
-The first actual 629 Moto task failed after recognizing the known 40-LF draft condition. The body-replacement attempt reached receipt processing, which raised `No value for replay_allowed`; attempted=true / accepted=false does not prove no side effect. No final body readback, list transition or reopened saved note was verified. Model exit 0 with a valid receipt and the separate owned outer release succeeded. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
-
-A one-line producer candidate now explicitly emits `replay_allowed=false` before the original generic action-result write. Its 16-case/161-check HOST regression passed with a production overlay; no complete successor build, signature, installation or Phone acceptance is claimed. The current 629 source and manifest remain unchanged. [Repair record and minimal patch](MOTO-RECEIPT-REPAIR.md)
-
-A separate two-leaf producer/paired-consumer proposal is preserved outside the release tree for review. Its complete source bytes are pinned. Its separate HOST interface run passed 186 Java cases/1,118 checks and 58 paired-reader cases using a candidate production overlay; no complete successor JAR, installation or Phone pass is claimed. It does not replace the one-line candidate or change current629. [Independent candidate directory](../candidates/moto629-receipt-protocol-r1/README.md)
-
-The later actual 629 JD task ended after two model rounds and zero action attempts when its verification-code confirmation expired naturally. The operator neither approved nor rejected it, and no SMS-send action executed. Goal, model completion and tool-workflow completion remain false. Model exit 0/valid receipt and known inner cleanup are recorded separately. The original 4,962-byte release stdout was temporarily unread during the SSH interruption. After recovery, complete readback of it and the original state verified owned release, no other-task modification and zero main/cover/business inputs, without replay. Notally629 had not been created or started at the outage checkpoint; later work requires a separate original result. The two terminal 629 cases have zero business passes. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection checkpoint](HOST-CONNECTION629-FACTS.json)
-
-Actual 626 Ctrip, Moto and Xiaomi retain 3 completed tasks and 0 business passes, with separate cleanup success. Prior 623 LFM3 Calculator success and Sico failures remain in [PHONE-RESULTS.md](PHONE-RESULTS.md).
-
-The CPU 624/HTP 626 fixed-prompt numerical gate remains failed for requested micro-batches 16/31/32/default (actual default 1024), despite equal top-1/full top-10 overlap. All 5 temperature-zero outputs used total rather than the requested value key. This is one prompt and uncalibrated engineering triage, not a general quality guarantee. No new 629 numerical/model run is inferred. [Original numerical facts](NUMERICAL624-626-FACTS.json)
-
-[VALIDATION627.md](VALIDATION627.md) and [VALIDATION626.md](VALIDATION626.md) preserve original histories. Private owners, device identifiers, raw network dumps and phone permission pairs are excluded.
+本次HOST资格不验证Android真实输入、模型数值、账号登录、App网络、目标内容或资源关闭。实际101成员包缺三个旧私有fixture，benchmark corpus为公开合成版本，依赖旧资产的资格不能继承。断USB、重启后无主机自举、热稳定性、任意主屏并行和全App覆盖仍需独立实测。

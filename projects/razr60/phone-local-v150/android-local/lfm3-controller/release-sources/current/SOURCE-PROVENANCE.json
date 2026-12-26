@@ -3,17 +3,19 @@
   "native_members_retained_from629": 74,
   "no_private_paths_or_phone_evidence_distributed": true,
   "phone_business_claimed": false,
+  "previous_source_checkpoint": "SOURCE-PROJECTION631.json",
   "production_source_parent_version": 629,
   "public_projection_parent_version": 629,
-  "qualification_summary": "tests/review-root568-631-r2/VALIDATION.json",
+  "qualification_summary": "PUBLIC-QUALIFICATION632.json",
   "qualified_complete_jar": {
-    "bytes": 7570067,
-    "sha256": "bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2"
+    "bytes": 7571116,
+    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
   },
-  "schema": "hepta.public631-r2.provenance.v1",
-  "source_build_only": true,
+  "schema": "hepta.public632.provenance.v1",
+  "signed_and_installed_artifact_verified": true,
+  "source_build_only": false,
   "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_projection": "SOURCE-PROJECTION631.json",
-  "source_version_code": 631,
-  "version_name": "0.631.0-local-bg-litert"
+  "source_projection": "SOURCE-PROJECTION632.json",
+  "source_version_code": 632,
+  "version_name": "0.632.0-local-bg-litert"
 }
