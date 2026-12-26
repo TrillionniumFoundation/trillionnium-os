@@ -1,0 +1,69 @@
+--- /home/qq/hepta-razr-6ea7979e-source-fix/final621-preparation-r1/prefill-export-preparation-r1/revision-r2/EXPORT_PREFILL.py
++++ /home/qq/hepta-razr-50d46e4dab9a-final630-preparation-r1/prefill-export-ten-leaf-candidate-r1/source-r1/EXPORT_PREFILL.py
+@@ -2,7 +2,7 @@
+ """Export one UI-observed fixed prefill run using the published controller's original lock and bounded private reader. No input or model launch."""
+ import argparse,fcntl,json,hashlib,os,pathlib,re,stat,sys,time,traceback,types
+ CASES={'cpu':'CPU 参考','htp16':'HTP 16','htp31':'HTP 31','htp32':'HTP 32','htp-default':'HTP 默认'}
+-LEAVES={'app-receipt.json':1048576,'native-result.json':1048576,'raw-text.txt':1048576,'prefill-logits.json':65536,'prefill-logits.f32':1048576,'stdout.log':4194304,'stderr.log':4194304}
++LEAVES={'app-receipt.json':1048576,'native-result.json':1048576,'raw-text.txt':1048576,'prefill-logits.json':65536,'prefill-logits.f32':1048576,'stdout.log':4194304,'stderr.log':4194304,'prompt.txt':65536,'system.txt':65536,'formatted-prompt.txt':1048576,'formatted-input-ids.le32':32768,'prompt-evidence.json':65536}
+ UI_SOURCE={'path':'/home/qq/hepta-razr-6ea7979e-source-fix/current-menu-ui-helper-preparation-r1/installed-version-exact-r1/RUN_CURRENT_UI.py','bytes':28398,'sha256':'84dc5676280c6529328ba839173f8648bfd73e8ad2aa13549cc0af4161738032'}
+ def need(ok,message):
+  if not ok:raise RuntimeError(message)
+@@ -145,7 +145,56 @@
+  if len(units)>32000:raw_text=units[:32000].decode('utf-16-le','surrogatepass')+'\n（此处显示前 16000 字符，完整输出保存在凭据目录）'
+  rendered='状态：completed\n真实进程退出：true / 0\n推理完整完成：true\n\n'+raw_text+'\n\n凭据：'+witness['run_directory']+'\n'+witness['app_json']+witness['suffix']
+  need(witness['text']==rendered,'original Main renderProbe payload differs')
+- return dict(app_receipt_matches_visible=True,complete_native_and_metadata_match=True,numerical_equivalence=False,native_owner_authority=False)
++ prompt_binding=verify_prompt_files(d,run_id,bodies,files,app,native,metadata,witness)
++ return dict(app_receipt_matches_visible=True,complete_native_and_metadata_match=True,numerical_equivalence=False,native_owner_authority=False,prompt_input_evidence=prompt_binding)
++PROMPT_LEAVES=('prompt.txt','system.txt','formatted-prompt.txt','formatted-input-ids.le32','prompt-evidence.json')
++def verify_prompt_files(d,run_id,bodies,files,app,native,metadata,witness):
++ need(all(n in bodies and n in files for n in PROMPT_LEAVES),'complete original prompt leaves required')
++ for n in PROMPT_LEAVES:
++  b=bodies[n];p=files[n]
++  need(type(b)is bytes and type(p)is dict and type(p.get('bytes'))is int
++       and p['bytes']==len(b)and p.get('sha256')==hashlib.sha256(b).hexdigest(),'complete exported prompt bytes and SHA: '+n)
++ for n in ('prompt.txt','system.txt','formatted-prompt.txt'):bodies[n].decode('utf-8')
++ directory=witness['run_directory']
++ need(re.fullmatch(r'/data/(?:user/0|data)/'+re.escape(d.PKG)+r'/files/runs/'+re.escape(run_id),directory),'same visible original request directory')
++ e=native.get('prompt_evidence')
++ need(type(e)is dict and set(e)=={'schema','complete','formatted_file','input_ids_file','metadata_file'}
++      and e['schema']=='hepta.private-prompt-evidence.v1'and e['complete']is True,'native complete original prompt evidence')
++ for k,n in (('formatted_file','formatted-prompt.txt'),('input_ids_file','formatted-input-ids.le32'),('metadata_file','prompt-evidence.json')):
++  need(e[k]==directory+'/'+n,'native evidence path belongs to original request: '+k)
++ p=strict_json(bodies['prompt-evidence.json']);budget=native.get('prompt_budget')
++ need(type(p)is dict and p.get('schema')=='hepta.private-prompt-evidence.v1'and p.get('request_id')==run_id
++      and p.get('model_profile')==app['model_profile']and p.get('model_sha256')==native.get('model_sha256_verified')
++      and type(p.get('model_sha256'))is str and re.fullmatch(r'[0-9a-f]{64}',p['model_sha256']),'original prompt request/model')
++ need(type(budget)is dict and p.get('sdk_source_commit')==native.get('sdk_source_commit')
++      and type(p.get('sdk_source_commit'))is str and re.fullmatch(r'[0-9a-f]{40}',p['sdk_source_commit'])
++      and p.get('llama_source_commit')==budget.get('tokenizer_source_commit')
++      and type(p.get('llama_source_commit'))is str and re.fullmatch(r'[0-9a-f]{40}',p['llama_source_commit']),'original SDK/tokenizer evidence')
++ expected=dict(prompt=files['prompt.txt']['sha256'],system=files['system.txt']['sha256'],grammar=None,image=None)
++ need(native.get('input_sha256')==expected and p.get('source_input_sha256')==expected
++      and app.get('prompt_sha256')==expected['prompt'],'original prompt/system hash and no grammar/media')
++ f=files['formatted-prompt.txt']
++ need(p.get('formatted_prompt_sha256')==native.get('formatted_prompt_sha256')==f['sha256']
++      and type(p.get('formatted_prompt_bytes'))is int and p['formatted_prompt_bytes']==f['bytes']
++      and type(budget.get('formatted_utf8_bytes'))is int and budget['formatted_utf8_bytes']==f['bytes'],'actual formatted bytes')
++ ids=files['formatted-input-ids.le32'];count=p.get('input_ids_count')
++ need(type(count)is int and 0<count<=8192 and type(p.get('input_ids_bytes'))is int
++      and p['input_ids_bytes']==ids['bytes']==4*count and p.get('input_ids_encoding')=='uint32-little-endian'
++      and type(budget.get('input_ids_count'))is int and budget['input_ids_count']==count
++      and type(metadata.get('input_ids_count'))is int and metadata['input_ids_count']==count
++      and p.get('input_ids_sha256')==budget.get('input_ids_sha256')==metadata.get('input_ids_sha256')==ids['sha256'],'complete original input IDs')
++ for k,v in (('input_ids_will_be_passed_directly',True),('add_special',True),('parse_special',True),
++             ('chat_template_override',False),('use_jinja',True),('enable_thinking',False),
++             ('add_generation_prompt',True),('native_tools_argument',False),('diagnostic_only',True),
++             ('action_authorized',False),('does_not_prove_generation_completed',True)):
++  need(p.get(k)is v,'fixed original diagnostic prompt flag: '+k)
++ need(type(p.get('gguf_default_template_sha256'))is str and re.fullmatch(r'[0-9a-f]{64}',p['gguf_default_template_sha256'])
++      and type(p.get('gguf_default_template_bytes'))is int and 0<p['gguf_default_template_bytes']<=1048576,'original GGUF template evidence')
++ return dict(schema='hepta.prefill.original-prompt-export-binding.v1',request_id=run_id,
++  complete_original_prompt_files_verified=True,original_private_paths_verified=True,file_names=list(PROMPT_LEAVES),
++  input_ids_count=count,actual_ids_reconstructed=False,original_bytes_modified=False,
++  numerical_equivalence=False,generation_format_evaluated=False)
++
+ def persist_admitted(d,session,s,expected):
+  need(expected is not None and pin(session/'STATE.json')==expected,'STATE changed after locked admission; no stale writeback')
+  existing=strict_json(fixed(expected));idle_scope(existing)

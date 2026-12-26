@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.public-prefill-original-evidence.manifest.v1",
+  "prepared_candidate": true,
+  "source_qualified_on_host": true,
+  "actual630_binding": null,
+  "actual_phone_exports": 0,
+  "files": {
+    "EXPORT_PREFILL.py": {
+      "bytes": 24188,
+      "sha256": "3e46804d0da5281f6bc5a238a3b909305b3f2d655fb2f0a1df2ad4bbc0f71b7e"
+    },
+    "SOURCE.patch": {
+      "bytes": 7038,
+      "sha256": "b074e9b3d6e5ffa25c9da5de408b0b320771cb6cd37c6820c77ca247cf0e3046"
+    },
+    "HOST-QUALIFICATION.json": {
+      "bytes": 3319,
+      "sha256": "fdb5032064d7c48136c0e31452220c4d23853bb789302d448643040e9688d7f3"
+    },
+    "README.md": {
+      "bytes": 2713,
+      "sha256": "a3397bb01189169a3fdbad9f4f9623534c4cb1612106dc1d654cd7a3bc404cf6"
+    }
+  },
+  "original_seven_leaves_and_caps_unchanged": true,
+  "added_fixed_leaves": [
+    "prompt.txt",
+    "system.txt",
+    "formatted-prompt.txt",
+    "formatted-input-ids.le32",
+    "prompt-evidence.json"
+  ],
+  "total_export_leaves": 12,
+  "four_context_review_leaves": 10,
+  "retained_diagnostic_logs": 2,
+  "no_new_controller_or_device_authority": true
+}

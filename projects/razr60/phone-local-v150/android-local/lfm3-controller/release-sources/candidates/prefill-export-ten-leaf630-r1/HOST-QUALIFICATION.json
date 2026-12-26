@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.public-prefill-original-evidence.host-facts.v1",
+  "passed": true,
+  "qualification_kind": "authored HOST regression",
+  "case_count": 28,
+  "checks": 28,
+  "cases": [
+    {
+      "name": "complete_twelve_original_leaves_cpu",
+      "passed": true
+    },
+    {
+      "name": "complete_twelve_original_leaves_htp-default",
+      "passed": true
+    },
+    {
+      "name": "original_parent_seven_leaf_boundary",
+      "passed": true
+    },
+    {
+      "name": "candidate_requires_added_original_files",
+      "passed": true
+    },
+    {
+      "name": "missing_prompt.txt",
+      "passed": true
+    },
+    {
+      "name": "missing_system.txt",
+      "passed": true
+    },
+    {
+      "name": "missing_formatted-prompt.txt",
+      "passed": true
+    },
+    {
+      "name": "missing_formatted-input-ids.le32",
+      "passed": true
+    },
+    {
+      "name": "missing_prompt-evidence.json",
+      "passed": true
+    },
+    {
+      "name": "changed_full_bytes_prompt.txt",
+      "passed": true
+    },
+    {
+      "name": "changed_full_bytes_system.txt",
+      "passed": true
+    },
+    {
+      "name": "changed_full_bytes_formatted-prompt.txt",
+      "passed": true
+    },
+    {
+      "name": "changed_full_bytes_formatted-input-ids.le32",
+      "passed": true
+    },
+    {
+      "name": "changed_full_bytes_prompt-evidence.json",
+      "passed": true
+    },
+    {
+      "name": "cross_request_native_path",
+      "passed": true
+    },
+    {
+      "name": "cross_request_prompt_metadata",
+      "passed": true
+    },
+    {
+      "name": "native_prompt_evidence_incomplete",
+      "passed": true
+    },
+    {
+      "name": "wrong_ids_encoding",
+      "passed": true
+    },
+    {
+      "name": "wrong_ids_count",
+      "passed": true
+    },
+    {
+      "name": "integer_zero_is_not_false",
+      "passed": true
+    },
+    {
+      "name": "integer_one_is_not_true",
+      "passed": true
+    },
+    {
+      "name": "different_tokenizer",
+      "passed": true
+    },
+    {
+      "name": "unexpected_grammar",
+      "passed": true
+    },
+    {
+      "name": "original_decoded_text_gate_kept",
+      "passed": true
+    },
+    {
+      "name": "all_original_function_bodies_except_verifier_identical",
+      "passed": true
+    },
+    {
+      "name": "only_one_new_helper",
+      "passed": true
+    },
+    {
+      "name": "seven_original_caps_unchanged",
+      "passed": true
+    },
+    {
+      "name": "source_exact_inverse_projection",
+      "passed": true
+    }
+  ],
+  "original_source": {
+    "bytes": 24188,
+    "sha256": "3e46804d0da5281f6bc5a238a3b909305b3f2d655fb2f0a1df2ad4bbc0f71b7e"
+  },
+  "original_parent": {
+    "bytes": 19444,
+    "sha256": "0e51e4f40f1ea2383194511bd716ff902abde8f1afc40509f24f66ba24e27eef"
+  },
+  "original_patch": {
+    "bytes": 7038,
+    "sha256": "b074e9b3d6e5ffa25c9da5de408b0b320771cb6cd37c6820c77ca247cf0e3046"
+  },
+  "original_qualification": {
+    "bytes": 2392,
+    "sha256": "97c5d79d12e48ede20b8713325015e5a52b29f6e74bac1131ef54ec6fd7c3f30"
+  },
+  "phone_operations": 0,
+  "model_requests": 0,
+  "controller_loaded": false,
+  "operation_locks_acquired": 0,
+  "actual_ui_exports": 0,
+  "original_phone_fixtures_replayed": false,
+  "actual_ids_reconstructed": false,
+  "actual630_binding": null,
+  "numerical_equivalence": false,
+  "production_controller_modified": false
+}
