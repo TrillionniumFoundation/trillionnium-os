@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.public629.controller-preparation-facts.v1",
+  "passed": true,
+  "prepared": true,
+  "actual_predecessor_version": 627,
+  "source_parent_version": 626,
+  "recorded_build_predecessor_version": 626,
+  "source_count": 31,
+  "additional_runtime_dependencies": 23,
+  "planned_freeze_entries": 34,
+  "ordinary_loaders": 20,
+  "web_loader": 1,
+  "mini_separate": true,
+  "functional_original": {
+    "bytes": 26154,
+    "sha256": "0d0c4a8263647c3952154f70f069e7de8132786b23bb7193bc4fe8288878fb25"
+  },
+  "functional_source_byte_identical": 28,
+  "functional_changed": [
+    "ordinary_moto_notes.py",
+    "ordinary_single_ax_mini.py",
+    "ordinary_task_driver.py metadata only"
+  ],
+  "all_driver_functions_unchanged": true,
+  "new_ready_delivery": {
+    "bytes": 2715,
+    "sha256": "81efd925c42824c22e81ff513344eb9c41577bd1fc103f57ad3e4a026a1137dd"
+  },
+  "original_prepare_result": {
+    "bytes": 920,
+    "sha256": "ad063dbabd313a3565e24f167c1f58885294a1272544b0a877e1196435af8397"
+  },
+  "original_preview": {
+    "bytes": 1374,
+    "sha256": "eb17001421c8d3a81f8edb481dbc0c99802654f7a4bb3d87665f2a51ad66bcce"
+  },
+  "fixed_mini_artifact_parent_version": 626,
+  "operational_native_parent_version": 627,
+  "native_retained": 74,
+  "native_replaced": 0,
+  "actual627_basis": {
+    "bytes": 415849,
+    "sha256": "b66ce05b0a6a5ff2661c3139d3e7107781a1f27ac737341efe0b44765b1ea7ed"
+  },
+  "actual627_event": {
+    "archive_files": 40035,
+    "archive_directories": 4544
+  },
+  "normal_runtime_contracts": 7,
+  "actual629_installed_identity": null,
+  "actual629_installation": null,
+  "published": false,
+  "phone_operations": 0,
+  "business_qualified": false,
+  "scope": "Historical HOST preparation checkpoint before successful installation; later actual publication is in CONTROLLER629-FACTS.json.",
+  "subsequent_publication": "CONTROLLER629-FACTS.json"
+}

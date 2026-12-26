@@ -138,15 +138,15 @@ final class GeneralAppNotes {
         }
         JSONObject result()throws Exception{
             if(!notally&&progress.motoWorkflow!=null)return new JSONObject()
-                    .put("schema","hepta.general-moto-notes-saved-reopened-ax.v2").put("verified",verified())
+                    .put("schema","hepta.general-moto-notes-saved-reopened-ax.v1").put("verified",verified())
                     .put("verification_scope","original public SEND draft; actual leave, unique-title reopen and two fresh owned editor reads")
                     .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
                     .put("window_set_sha256",windowSet).put("title_node",nil(titleNode)).put("body_node",nil(bodyNode))
                     .put("raw_title",titleText).put("raw_body",bodyText)
-                    .put("body_normalization",MotoNotesWriteWorkflow.BODY_RENDERING_POLICY)
+                    .put("body_normalization","exact or one additional WebView document terminal LF; OWNER unchanged")
                     .put("raw_body_sha256",GeneralAppContract.sha(bodyText.getBytes(StandardCharsets.UTF_8)))
                     .put("model_report_is_proof",false).put("database_byte_equality_claimed",false)
-                    .put("title_typed_by_ax",false).put("body_typed_by_ax",false)
+                    .put("title_typed_by_ax",false).put("body_typed_by_ax",progress.motoWorkflow.bodyWasReplaced())
                     .put("progress",progress.evidence()).put("workflow",progress.motoWorkflow.result());
             JSONObject result=new JSONObject().put("schema","hepta.general-notes-saved-reopened-ax.v1").put("verified",verified())
                     .put("verification_scope","accepted authorized local tool edits, leave-editor, exact unique title reopen, fresh owned AX title/body readback")
@@ -191,6 +191,10 @@ final class GeneralAppNotes {
         v.editor=safe(title)&&webs==1&&bodies==1&&descendant(v,body,web)&&!v.home;
         if(v.editor){v.titleNode=title.getString("id");v.bodyNode=body.getString("id");v.titleText=title.optString("text");v.bodyText=body.optString("text");}
         progress.observe(v);
+        // Only the live original public draft may offer one real replacement.
+        // Recognizing extra LF does not make the unedited page exact or saved.
+        if(v.editor&&progress.motoWorkflow!=null&&progress.motoWorkflow.bodyReplacementOffered(v.titleText,v.bodyText))
+            v.meanings.put(v.bodyNode,new Meaning(v.bodyNode,BODY,"笔记正文",v.bodyNode,web.getString("id"),v.titleNode));
         if(v.editor&&progress.motoWorkflow==null&&progress.localWrite&&progress.created&&progress.newEditorObserved&&!progress.reopenAccepted){
             if(progress.title!=null&&title.optBoolean("clickable")&&action(title,16))
                 v.meanings.put(v.titleNode,new Meaning(v.titleNode,TITLE,"编辑笔记标题："+v.titleText,v.titleNode,web.getString("id"),v.bodyNode));

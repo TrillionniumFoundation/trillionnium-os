@@ -10,7 +10,7 @@
     "assets/local-tool-benchmark/corpus.json"
   ],
   "model_weights_distributed": false,
-  "native_equal_source_parent624": 74,
+  "native_equal_source_parent626": 74,
   "native_member_count": 74,
   "native_source_rebuild_performed": false,
   "new_portable_replays": 0,
@@ -23,21 +23,21 @@
   "private_device_logs_distributed": false,
   "private_qualification_assets_excluded": 3,
   "private_qualification_fixtures_distributed": false,
-  "production_source_parent_version": 624,
+  "production_source_parent_version": 626,
   "public_apk_installed_or_phone_test_claimed": false,
   "public_build_comparison": {
     "bytes": 13849,
-    "path": "PUBLIC-BUILD-COMPARISON626.json",
-    "sha256": "1fa5cc10a4e2f95c0a7d6a6749c5163e08f3d65882e12d0e07c755df44a4a309"
+    "path": "PUBLIC-BUILD-COMPARISON629.json",
+    "sha256": "938539ce885701c8fabf24e7d6cb006c71dd5ac04fe93be798f35717ac7f60a3"
   },
   "public_build_passed": true,
   "public_build_result": {
-    "bytes": 4026,
-    "path": "PUBLIC-BUILD-RESULT626.json",
-    "sha256": "2c8a08db780a439ea10a83ccf0716036643a687cd866575a78ff65201c084ea5"
+    "bytes": 4028,
+    "path": "PUBLIC-BUILD-RESULT629.json",
+    "sha256": "9a7249eb7f496f08772ad795cbbb93afb8267397fabe8b5f92b90dd1143a6f10"
   },
   "public_payload_count": 101,
-  "public_projection_parent_version": 624,
+  "public_projection_parent_version": 626,
   "public_source_count": 856,
   "public_synthetic_corpus": {
     "bytes": 1060,
@@ -45,11 +45,11 @@
     "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
   "public_unsigned_apk": {
-    "bytes": 80260071,
-    "sha256": "1dbf1316e638131474d24d894f1d2d3aa4559365196cbf8aaeba1e7160a78d45"
+    "bytes": 80261315,
+    "sha256": "f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14"
   },
   "raw_device_identity_distributed": false,
   "resources_equal": true,
-  "schema": "hepta.public626.private-owner-boundary.v1",
-  "version_code": 626
+  "schema": "hepta.public629.private-owner-boundary.v1",
+  "version_code": 629
 }

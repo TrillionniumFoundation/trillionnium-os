@@ -1,0 +1,134 @@
+{
+  "actual627_controller_binding": {
+    "bytes": 218126,
+    "sha256": "5d65bfde3db3471f1c93a62d5e0cacaeb460fe81e3d046455648f17439e6ae10"
+  },
+  "actual627_identity": {
+    "apk_sha256": "15a5bbbddea822b5e7b7edc3f06ae7d04adb18bfb6047e163556b48935332d1e",
+    "version_code": 627,
+    "version_name": "0.627.0"
+  },
+  "actual627_install_result": {
+    "bytes": 53954902,
+    "sha256": "20b6235337c991a042db9ac8de9d6e1d013459164b540f204ac607a749468a0e"
+  },
+  "actual627_installation_join": {
+    "bytes": 150696,
+    "sha256": "f484e16470ac622cfbfee2d0ac794d29c40b27cb182240c45ecfc854b2618a03"
+  },
+  "actual627_publication": {
+    "bytes": 4791,
+    "sha256": "be4181a805a7b6be2785fe66a04dfd7887815dbd9cd51a2f0b537132d225e2cd"
+  },
+  "actual_normal_upgrade_predecessor_version": 626,
+  "controller_and_supervisor": "PUBLISHED_BOUND_TO_ACTUAL627_INSTALLATION",
+  "controller_facts": "CONTROLLER627-FACTS.json",
+  "controller_publication_revision": 2,
+  "current_version_business_cases_in_this_publication": 0,
+  "current_version_business_passes_in_this_publication": 0,
+  "evidence_scope": {
+    "actual_complete_jar_cases": 167,
+    "actual_counted_assertions": 564,
+    "inherited_cases_counted_as_new": false,
+    "original_exporter_bound_to_complete_jar": true,
+    "paired_host_reader_assertions_inherited": 219,
+    "paired_host_reader_cases_inherited": 120,
+    "parent626_assertions_historical": 1627,
+    "parent626_cases_historical": 616,
+    "phone_passes_inferred_from_host": 0,
+    "production_classes": 2537,
+    "production_java_sources": 567,
+    "production_overlay": false,
+    "production_source_files": 1995,
+    "public_build_result": {
+      "bytes": 4030,
+      "sha256": "848e1b63caa8bedea3347461f266620747a417cc61dfd01b83911c25271b577c"
+    },
+    "public_build_steps": 8,
+    "public_build_steps_passed": 8,
+    "public_complete_jar_matches_owner": true,
+    "public_text_sources": 856
+  },
+  "final_saved_model_configuration": "QWEN_NPU_8192_4_PRESERVED_AT_INSTALL_EVENT; NOT_ASSERTED_CONTINUOUSLY_CURRENT",
+  "historical626_business_cases": [
+    {
+      "business_pass": false,
+      "file": "PHONE-FLIGHT626-QWEN-FACTS.json",
+      "outcome": "BLOCKED_AUTHENTICATION_REQUIRED"
+    },
+    {
+      "business_pass": false,
+      "file": "PHONE-MOTO626-QWEN-FACTS.json",
+      "outcome": "FAILED_EXACT_EDITOR_READBACK"
+    },
+    {
+      "business_pass": false,
+      "file": "PHONE-PRODUCT626-QWEN-FACTS.json",
+      "outcome": "FAILED_APP_REPORTED_DATA_ERROR"
+    }
+  ],
+  "historical626_business_passes": 0,
+  "historical626_case_count": 3,
+  "historical626_cleanup": {
+    "cleanup_does_not_change_business_verdict": true,
+    "model_and_inner_cleanup_verified": 3,
+    "owned_outer_releases_verified": 3,
+    "physical_main_or_cover_inputs": 0
+  },
+  "historical_failures_relabelled": false,
+  "installation": "PASSED_NORMAL626_TO627_R1",
+  "installation_facts": "INSTALLATION627-FACTS.json",
+  "last_verified_phone_version": 627,
+  "last_verified_phone_version_name": "0.627.0",
+  "moto_editor_body_policy": {
+    "complete_expected_prefix_required": true,
+    "extra_suffix": "0_TO_41_LF_ONLY",
+    "internal_line_breaks_preserved": true,
+    "owner_trailing_CR_or_LF": "REJECTED_BEFORE_SEND",
+    "phone_success_claimed": false,
+    "save_list_unique_reopen_two_fresh_reads_required": true,
+    "schema": "versioned_target_specific_rendering"
+  },
+  "native_from_actual626": {
+    "added": 0,
+    "removed": 0,
+    "replaced": 0,
+    "retained": 74
+  },
+  "no_global_device_reservation_claimed": true,
+  "original_installation_algorithm_executions": 1,
+  "original_installer_reexecuted_for_publication": false,
+  "owner_apk_signing": "PASSED",
+  "phone_business_acceptance": "PENDING_FOR627",
+  "planned_normal_upgrade_predecessor_version": 626,
+  "previous_public_checkpoint": "STATUS626-BASE.json",
+  "prior_guides_and_inventory_preserved": true,
+  "private_raw_device_identity_distributed": false,
+  "public_apk_installed": false,
+  "public_apk_signed": false,
+  "public_qualification": "PUBLIC-QUALIFICATION627.json",
+  "record_date": "2026-12-22",
+  "recorded_build_time_installed_predecessor_version": 626,
+  "runtime_preservation_alternatives": 7,
+  "schema": "hepta.public627.checkpoint.v1",
+  "signing_facts": "SIGNING627-FACTS.json",
+  "source_parent_version": 626,
+  "source_parent_was_installed_at_build": true,
+  "source_public_rebuild": "PASSED",
+  "source_publication_base_commit": "9a8297abf0b6a830b8e77f77049308fb625ae791",
+  "timezone": "America/New_York",
+  "version_code": 627,
+  "version_name": "0.627.0",
+  "web_metadata_failure_preserved": true,
+  "historical_fixed_prompt_numerical": {
+    "facts": "NUMERICAL624-626-FACTS.json",
+    "cpu_version": 624,
+    "htp_version": 626,
+    "collection_and_comparison_completed": true,
+    "fixed_prompt_engineering_gate_passed": false,
+    "numerical_equivalence": false,
+    "new627_model_execution": false,
+    "all_five_strict_requested_output_objects_passed": false,
+    "performance_benchmark": false
+  }
+}

@@ -1,47 +1,42 @@
-# Hepta local Android source — 627
+# Hepta local Android source — 629
 
-**627 is installed, and its controller and supervisor are published against that actual installation.** The sole normal 626→627 transaction passed the original fresh-identity, idle and preservation gates. The installed Qwen3.5 4B / NPU / 8192 / 4 configuration, models, history, preferences and task archives were preserved. New 627 business acceptance is still pending. The prior phone cohort was 626. Its three Qwen tasks remain unsuccessful business results: Ctrip required login, Moto Notes rejected editor readback, and Xiaomi Shop reported an App data error. Their original cleanup successes and failures are preserved. [Current state](STATUS.json) · [627 installation](INSTALLATION627-FACTS.json) · [Controller publication](CONTROLLER627-FACTS.json) · [626 checkpoint](README626.md) · [Versioned phone results](PHONE-RESULTS.md)
+**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
 
-627 retains the complete 626 source, including the ordinary Main virtual-display role, AX node-point handling, flight owner grammar, boot identity and model dispatch. The only production changes are **two Moto Java files and the Manifest version**. All **74 native members** and the model engine remain byte-identical to 626. The full production source contains **1,995 files, 567 Java sources and 2,537 classes**. [Source projection](SOURCE-PROJECTION627.json)
+629 retains the complete **626 source** and adds a narrow Moto Notes literal-body repair. It does not import 627's bounded extra-LF acceptance or its rejection of user bodies ending in CR/LF. The actual 627 source review found only those two Notes changes and the Manifest version; all 74 native members remain equal. The original 627 source, installation, publication and qualification remain as history. [Source projection](SOURCE-PROJECTION629.json)
 
-## Moto editor-body repair
+## Restore the original Moto body, then prove save and reopen
 
-The inspected OEM editor creates empty trailing paragraphs. In the original phone failure, the expected 29 UTF-16 characters were followed by 40 LF characters in the accessibility body. That observation did not prove a saved note and remains a failed task.
+The original 626 task accepted public text sharing but read the requested body followed by 40 LF characters. It stopped before leaving and reopening, and remains a failed task. The new workflow handles that precise initial-draft condition with one owned, freshly observed accessibility `ACTION_SET_TEXT` carrying the original literal body. It then requires a fresh exact readback, transition to the list, unique-title reopen and two fresh final observations.
 
-The new, target-specific rule preserves the complete expected body, including internal LF, CRLF and CR, and permits only the documented editor rendering's bounded pure-LF suffix. It does not strip arbitrary whitespace or delete a fixed number of characters. Inputs ending in CR or LF are rejected before the public share action, because flat accessibility text cannot distinguish those user characters from the editor's padding. The user-selected App is not silently changed.
+The repair is confined to the bound Moto workflow after accepted public sharing. It does not let arbitrary model JSON acquire the private workflow action. Target, window, node, owner, freshness, action-claim and original deadline checks remain. An unrelated mismatch, failed write, repeated repair or incomplete save/list/reopen remains a failure. Leading zeros, decimal formatting, punctuation and user line breaks remain literal content. [Workflow source](source/src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java) · [Validation](VALIDATION.md)
 
-Success still requires the original owned target, exact title, save, exit to the note list, unique reopen and two fresh readbacks. A typed public share receipt or an initial editor match alone does not establish success. The paired HOST reader implements a separate versioned domain and retains the old receipt interpretation. [Validation](VALIDATION.md)
+Typed Moto, flight and product workflows still require eligible **Qwen3.5 4B / NPU / 8192 / 4**. Other local profiles retain their existing General loop. Independent goal verification, authentication and cleanup remain separate.
 
 ## Evidence at this checkpoint
 
 | Gate | Actual result |
 | --- | --- |
-| Complete production build | Passed; 2,537 classes, five changed and 2,532 byte-identical to 626 |
-| New affected-domain HOST execution | Original 167 cases / 564 assertions on the complete 627 JAR; production exporter also bound to that JAR |
-| Paired reader | Previously qualified 120 cases / 219 assertions retained through exact source identity; not counted as a new run |
-| Public eight-step rebuild | Passed; complete JAR and application/dependency DEX equal to production, with all 74 fixed native members |
-| Owner signing | Passed; original seven-command signing chain, one signer invocation |
-| Normal 626→627 installation | Passed once; all seven runtime contracts, 74 native members, original models and data preserved |
-| Controller and supervisor | Published against the actual installed identity; final HOST loaders and Web ready check passed |
-| Historical fixed-prompt CPU/HTP numerical gate | Failed on CPU624 / HTP626 comparisons; not a new 627 model test |
-| New 627 business acceptance | Pending; installation and HOST qualification do not establish a phone business pass |
+| Complete production build | 1,995 files, 567 Java sources, 2,537 classes;2,524 classes unchanged and 13 changed from 626 |
+| New Moto qualification | 97 Java cases/590 assertions plus 31 paired-reader cases on the actual complete 629 JAR; no separate assertion count invented for paired cases |
+| Shared Calculator compatibility | 18 family members byte-identical;3 ActionDecision members assessed through unchanged source and resolved-instruction comparison, not a new Calculator suite |
+| Native payload | All 74 members identical to source 626 and actual 627; zero replacements |
+| Independent public rebuild | Eight commands passed; whole production JAR, DEX, resources and fixed native payload reproduced |
+| Owner signing | Established seven-command chain passed with the original certificate |
+| Normal upgrade and C/U publication | Original 627→629 installation passed; actual C629/U629 published with 31 sources and 23 direct dependencies |
+| 629 phone business | First Moto task failed during body-replacement receipt processing; model and owned outer resources exited |
 
-The complete public JAR is `eaddae0398e425fed19b1c0f2c2af1e32c7e0e8c7f6d11af17a22e7f43ff53e9`. The signed owner APK is recorded separately in [signing facts](SIGNING627-FACTS.json). Public source membership is fixed by [PUBLIC-SOURCE-MANIFEST.json](PUBLIC-SOURCE-MANIFEST.json).
+The complete production/public JAR is `a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab`, 7,555, 907 bytes. The public projection has 856 text files. Its unsigned APK uses public identity and synthetic corpus and excludes 3 private qualification assets; it was neither signed nor installed. [Build](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON629.json)
 
-## Open numerical result
+## Actual phone and numerical results remain versioned
 
-The five original fixed-input exports were collected and compared successfully, but the engineering numerical gate **failed** for HTP micro-batches 16, 31, 32 and the default (actual 1024). This is a CPU624 / HTP626 comparison, not a 627 acceptance run. All five generations returned `total:42`; the prompt required the `value` field, so the exact output-format check also failed. Matching native bytes, correct arithmetic and matching top tokens do not establish numerical equivalence. [Numerical facts and limits](NUMERICAL624-626-FACTS.json)
+629's first ordinary Main Moto task completed one model round and two action attempts. Public sharing was accepted and the exact initial 40-LF condition was recognized. The workflow then recorded `body_replacement_attempted=true`, `body_replacement_accepted=false` and `No value for replay_allowed`; there was no final body readback, list transition or reopen. Those flags do not establish that the accessibility action had no effect. Model exit was 0 with a valid receipt, and owned outer release succeeded. The case remains **FAIL**. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
 
-These diagnostic timing fields came from the later generation call after logits export. They are not reported as cold first-forward or independent prefill speed.
+The 626 Qwen cohort has **3 completed tasks and 0 business passes**: Ctrip required authentication after a real query; Moto rejected the extra-LF editor body; Xiaomi reported an App data error after real search inputs. All 3 have independent model/inner cleanup and owned outer release. Earlier 623 LFM3 Calculator success and Sico failures retain their original scope. [Phone results](PHONE-RESULTS.md)
 
-## Phone use and existing limitations
+The preserved CPU 624/HTP 626 fixed-prompt comparison failed its engineering numerical gate for all 4 HTP settings. All 5 generations also used `total` rather than the requested `value` field. Unchanged native bytes do not establish a new 629 numerical pass or general model-accuracy conclusion. [Original numerical facts](NUMERICAL624-626-FACTS.json)
 
-Open **“Hepta 本地助手”** for ordinary use. The [Chinese guide](USER-GUIDE_ZH.md), [English guide](USER-GUIDE.md), [App coverage](APP-COVERAGE.md), and existing phone results are preserved from the latest remote publication. Work-profile App accounts are separate from personal-space accounts. The visible Ctrip manual-login window is a Ctrip-specific feature, not evidence that every App has a supported login flow.
+Open **“Hepta 本地助手”** for ordinary use. The [Chinese guide](USER-GUIDE_ZH.md), [English guide](USER-GUIDE.md) and [App coverage](APP-COVERAGE.md) retain actual controls and work-profile account boundaries. Authentication, exact saved-note readback, product results, HOME, unrestricted main-screen concurrency and physical disconnection/reboot each need separate evidence. There is no all-App pass claim.
 
-The reviewed typed flight, product and Moto Notes workflows use eligible **Qwen3.5 4B / NPU / 8192 / 4**. Other profiles retain their existing General paths; appearing in the model menu does not qualify specialized tools. No unrestricted all-App, authentication, purchase, reboot/disconnection or numerical-accuracy success is inferred here.
+Source/build/controller parent 626 and actual installation predecessor 627 remain distinct. The factory bound the successful original 629 installation result and issued no Phone commands. No old signature or failed attempt was overwritten. [Controller publication](CONTROLLER629-FACTS.json)
 
-## Rebuild and distribution
-
-[Build instructions](BUILD.md) describe the exact offline inputs. The public unsigned APK contains a synthetic corpus and public build identity and excludes private qualification assets. It is not the signed owner APK and was neither signed nor installed. The public projection distributes no model weights, APKs, credentials, private task text, raw phone captures or device identifiers.
-
-The entire preceding 626 overview, build instructions, validation and status remain in [README626.md](README626.md), [BUILD626.md](BUILD626.md), [VALIDATION626.md](VALIDATION626.md) and [STATUS626-BASE.json](STATUS626-BASE.json). Concurrent documentation and historical evidence are preserved.
+No APKs, model weights, credentials, private owners, raw phone captures or device identifiers are distributed. Preserve [README627.md](README627.md), [BUILD627.md](BUILD627.md), [VALIDATION627.md](VALIDATION627.md), [STATUS627-BASE.json](STATUS627-BASE.json) and all earlier 626/624 records.

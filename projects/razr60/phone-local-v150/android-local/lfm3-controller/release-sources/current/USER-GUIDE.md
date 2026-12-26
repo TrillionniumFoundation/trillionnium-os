@@ -1,8 +1,8 @@
-# Hepta user guide — 626
+# Hepta user guide — 629 source checkpoint
 
 Open the phone's **“Hepta 本地助手”** launcher, select an available local model, enable General tasks, choose an app and tap **“开始任务”**. This is a real on-phone inference and tool path. Ordinary use does not require the HOST test-controller commands. [中文完整指南](USER-GUIDE_ZH.md) · [Current status](STATUS.json) · [Complete app scope](APP-COVERAGE.md)
 
-The last verified phone is 626. The third normal upgrade from 624 succeeded and preserved Qwen3.5 4B / NPU / 8192 / 4; the first two preinstallation refusals remain in the record. Its controller and supervisor are bound to that actual installation. The controls below retain the verified 624 interface and identify the new 626 role and grammar; three new Qwen workflows have now returned original terminal results: Ctrip required authentication, Moto failed exact editor readback, and Xiaomi reported an App data error. They establish actual entry/tool execution but no business pass. A prepared queue, readable page, HOST test or saved model is not a business pass. [Installation facts](INSTALLATION626-FACTS.json)
+The last verified phone installation is 629 / `0.629.0-local-bg-litert`. Its normal 627→629 upgrade and C/U publication completed, preserving Qwen NPU / 8192 / 4 at installation time. The controls below are unchanged. The first repaired Moto task failed with `No value for replay_allowed`; a saved-and-reopened exact note is not yet proved. The versioned 626 cohort retains three Qwen tasks and zero business passes. [Current status](STATUS.json) · [629 installation](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
 
 ## Prepare and choose Qwen NPU
 
@@ -33,6 +33,8 @@ A complete authored Moto example is:
 Use a new unique title for each actual task. Leading zeros, punctuation and decimal formatting are content to preserve, not values to normalize.
 
 The actual 626 Moto case accepted the public text-share request and preserved the title, but the editor exposed the original 29 UTF-16 body units plus 40 trailing LF characters. The original exact-or-one-LF check rejected it before leaving or reopening. Do not trim those characters to claim success; save/list/reopen remains unverified. [Original Moto outcome](PHONE-MOTO626-QWEN-FACTS.json)
+
+The installed 629 workflow handles that exact initial 40-LF draft condition with one real owned accessibility write of the original body, followed by fresh exact readback, leaving the editor, unique-title reopen and two final observations. It does not trim content or accept arbitrary LF padding. Its first phone case recognized the 40-LF condition, then failed during replacement-receipt processing with `No value for replay_allowed`. The attempt's side effect remains unproven, and save/reopen did not complete. Keep requested title/body line breaks and punctuation unchanged. [629 validation](VALIDATION.md)
 
 The 626 parsers and paired reader also accept this authored flight-query example:
 

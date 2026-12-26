@@ -1,38 +1,38 @@
-# Rebuilding public source 627
+# Rebuilding public source 629
 
-The public projection includes **856 text sources**, including all **567 production Java files**. The independent public build has actually run the existing eight-command pipeline and reproduced the entire qualified production JAR:
+The public projection includes 856 text files and all 567 production Java sources. The completed independent eight-command build reproduces the entire qualified production JAR:
 
 ```text
-bytes: 7554367
-sha256: eaddae0398e425fed19b1c0f2c2af1e32c7e0e8c7f6d11af17a22e7f43ff53e9
+bytes: 7555907
+sha256: a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab
 classes: 2537
 ```
 
-[PUBLIC-BUILD-RESULT627.json](PUBLIC-BUILD-RESULT627.json) records that execution; [PUBLIC-BUILD-COMPARISON627.json](PUBLIC-BUILD-COMPARISON627.json) records the payload comparison. The full private production source has 1,995 files. Public Java files are whole-byte copies of production. Four nonproduction native metadata files retain their earlier sanitized public projection. Relative to the actual public 626 tree, only the two Moto Java files and Manifest differ within `source/`.
+[PUBLIC-BUILD-RESULT629.json](PUBLIC-BUILD-RESULT629.json) records the execution; [PUBLIC-BUILD-COMPARISON629.json](PUBLIC-BUILD-COMPARISON629.json) records the complete payload comparison. The private source has 1,995 files. Four Moto-related Java files and the Manifest change from complete 626; no source/class is added or removed. The 627 LF-acceptance policy is excluded. [Source projection](SOURCE-PROJECTION629.json)
 
 ## Exact offline inputs
 
-Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and **96 runtime members** listed in `EXTERNAL-INPUTS.json`. All full sizes and SHA-256 values must match. The Java installation must include its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
+Use `CONFIG.example.json` as a path template. Supply the exact Java/Javac, D8, AAPT2, zipalign, compiler dependencies, zipalign runtime library and 96 runtime members in `EXTERNAL-INPUTS.json`. Every size/SHA must match. The Java installation includes its runtime files. The builder does not fetch compilers, models, native libraries or APKs.
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
 python3 -I -B build/build_public.py --config /absolute/path/build-config.json --runtime-root /absolute/path/offline-runtime --out /absolute/path/fresh-output
 ```
 
-Use a fresh output directory outside the source tree. The original pipeline validates fixed inputs, runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then rechecks inputs. This public run had eight successful commands. Javac's existing warning text is retained in its result.
+Use a fresh output outside this source tree. The existing pipeline validates inputs, runs Javac, D8, AAPT2 compile/link, zipalign, alignment, badging and permission checks, then rechecks inputs. All 8 commands passed. The published verifier's later explicit bare-627 compatibility branch is retained;629 uses its unchanged general version-name rule.
 
 ## Native and APK boundaries
 
-All **74 native members** are unchanged from actual 626: 70 library entries and four LiteRT asset libraries. The text runner remains `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; the VLM runner remains `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. No new native compilation, model execution or numerical-equivalence claim is made by this Java/APK rebuild.
+All 74 native members remain byte-identical to source 626 and actual 627:70 library entries and 4 LiteRT asset libraries. Text runner SHA is `d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3`; VLM runner SHA is `da8dc1855b94d82f9bff9be39331f1cd9b35dbfaca5dd0f54d3fb7f9403d6d1a`. This Java/APK build performs no native recompilation or model execution.
 
-The history40 derivation and recipe remain in [NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json). The public build consumes pinned binaries; preserving that recipe does not claim a new native rebuild.
+[NATIVE-REBUILD-SOURCES624.json](NATIVE-REBUILD-SOURCES624.json) retains history 40 source/recipe. Consuming pinned binaries does not claim a new native rebuild or turn the failed historical CPU/HTP gate into a pass.
 
-The public unsigned APK differs from the signed owner APK through its synthetic corpus, public identity and exclusion of three private qualification assets. JAR, DEX, Manifest, resources and native contents are compared separately. The public APK is unsigned and uninstalled.
+The public unsigned APK is 80,261, 315 bytes, SHA `f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14`:99 common payload members are identical, public identity and synthetic corpus deliberately differ, and 3 private qualification assets are excluded. JAR, DEX, Manifest, resources and native contents are compared separately. This APK is unsigned and uninstalled.
 
-## Signature and device state
+## Signature and installation
 
-[Signing facts](SIGNING627-FACTS.json) record the unique successful production signature. Source parent, recorded build-time installed predecessor and actual normal-upgrade predecessor are all 626. The sole original installation completed successfully, and the controller/supervisor are bound to its exact identity. The public unsigned APK was not used for that upgrade. [Installation facts](INSTALLATION627-FACTS.json) · [Controller publication](CONTROLLER627-FACTS.json)
+[Signing facts](SIGNING629-FACTS.json) record one successful production chain. Source and recorded build-time installed predecessor remain 626. A later original upgrade installed 627, and the successful 629 installation used that actual predecessor. The two earlier 629 attempts against 626 stopped before installation.
 
-The install event retained Qwen3.5 4B / NPU / 8192 / 4 and all seven runtime-preservation contracts. This does not establish continuous future settings, global device idleness, a model numerical pass or any new 627 business result.
+The original normal 627→629 installation completed successfully, followed by actual C629/U629 publication. Full current identity, idle state, original data, seven runtime contracts and 74 native members passed the existing gates. The 40,035 files / 4,544 directories matched across before, preinstall and after snapshots. The original 140-byte Qwen NPU configuration and both optional Sico files were preserved. This event does not assert continuous device idleness or later model choices. [Installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
 
-Full-JAR fixtures, public rebuilding, signing, installation and business acceptance are separate gates. See [VALIDATION.md](VALIDATION.md), [STATUS.json](STATUS.json) and [PHONE-RESULTS.md](PHONE-RESULTS.md). [BUILD626.md](BUILD626.md) preserves the prior instructions and installation facts verbatim.
+Full-JAR fixtures, public rebuild, signing, installation and business are distinct gates. See [VALIDATION.md](VALIDATION.md),[PHONE-RESULTS.md](PHONE-RESULTS.md) and preserved [BUILD627.md](BUILD627.md)/[BUILD626.md](BUILD626.md).

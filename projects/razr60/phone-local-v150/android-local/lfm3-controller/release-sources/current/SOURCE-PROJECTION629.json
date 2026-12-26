@@ -1,0 +1,90 @@
+{
+  "added": [],
+  "all_java_whole_bytes_equal": true,
+  "changed_from_public626": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "136520c2851a81ac5c8f48ee311c8d3d5217e0557743cae17bc82c65a2f03b3a"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "353632869d49e0283f5c090df3a0578d7da516d19bfcded4a1ea400fc0fef3bb"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 41027,
+        "sha256": "69e49329085a5fc1a4d51f16168c572738f8ba791b8f1218b6dfd0eb9be71135"
+      },
+      "before": {
+        "bytes": 40433,
+        "sha256": "30a885b6daa9888903c119818b057922ef40770132d5133b0347e34da59a127b"
+      },
+      "path": "src/org/trillionnium/hepta/local/ActionDecision.java"
+    },
+    {
+      "after": {
+        "bytes": 16415,
+        "sha256": "2d97dcddd86a2bc7a6a83d5bf350e02ed586053ce5f80b8b14b63b90999c9ac0"
+      },
+      "before": {
+        "bytes": 16279,
+        "sha256": "5c0a0ae2d5c25f77192707c48dca75125cffcd81dc682f6a46c487c17d043daa"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppMotoNotesTool.java"
+    },
+    {
+      "after": {
+        "bytes": 22332,
+        "sha256": "ed64cff362755746f3b7dcba9001bd9502b7663a6747c22cdf30442092cecd84"
+      },
+      "before": {
+        "bytes": 21892,
+        "sha256": "2fe1c8f040636d752662aa96aa82656cdf34cfa3120968a48b8c63737d68eb6f"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppNotes.java"
+    },
+    {
+      "after": {
+        "bytes": 21796,
+        "sha256": "c40cbb0627a88582c3ff4798cd48e1c0d2f214b263cf0a48c531bdfcbf759227"
+      },
+      "before": {
+        "bytes": 17278,
+        "sha256": "933029208720e6401406aad37bd8bbb0595e7c6b837cca545a5d9d064e82e0fc"
+      },
+      "path": "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+    }
+  ],
+  "full_java_source_count": 567,
+  "full_source_count": 1995,
+  "native_inputs": "NATIVE-RUNTIME629.json",
+  "native_rebuilt": false,
+  "phone_operations": 0,
+  "private_corpus_distributed": false,
+  "private_request_owner_logs_distributed": false,
+  "production_complete_jar": {
+    "bytes": 7555907,
+    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+  },
+  "production_source_manifest": {
+    "bytes": 369862,
+    "sha256": "f746346e1b51e39ab4688ff423eb59b054d9441caa19a705a80610970d9ff707"
+  },
+  "production_source_parent_version": 626,
+  "public_java_source_count": 567,
+  "public_projection_parent_version": 626,
+  "public_source_count": 856,
+  "public_synthetic_corpus": {
+    "bytes": 1060,
+    "path": "assets/local-tool-benchmark/corpus.json",
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "recorded_build_time_installed_predecessor_version": 626,
+  "removed": [],
+  "sanitized_nonproduction_sources_retained": true,
+  "schema": "hepta.public629.source-projection.v1",
+  "version_code": 629
+}

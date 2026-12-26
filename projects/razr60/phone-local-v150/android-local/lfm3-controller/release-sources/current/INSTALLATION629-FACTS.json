@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.public629.original-installation-facts.v1",
+  "target_version": 629,
+  "target_name": "0.629.0-local-bg-litert",
+  "target_apk_sha256": "60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc",
+  "source_parent_version": 626,
+  "recorded_build_predecessor_version": 626,
+  "last_verified_phone_version": 629,
+  "last_verified_phone_version_name": "0.629.0-local-bg-litert",
+  "actual627_apk_sha256": "15a5bbbddea822b5e7b7edc3f06ae7d04adb18bfb6047e163556b48935332d1e",
+  "actual627_original_installation": {
+    "bytes": 53954902,
+    "sha256": "20b6235337c991a042db9ac8de9d6e1d013459164b540f204ac607a749468a0e"
+  },
+  "actual627_fresh_observation": {
+    "bytes": 6417,
+    "sha256": "95a08d8d39d760f99eb8946117b018990ba4dbfc66dca2fb52d15f30ab6a54e7"
+  },
+  "prior_attempts": [
+    {
+      "expected_version": 626,
+      "attempt": 1,
+      "outcome": "CANONICAL_LOCK_REFUSAL",
+      "original": {
+        "bytes": 279867,
+        "sha256": "1d5a7b18a79a7cb338dcdca22415ab5adfde98cd12b38c492c1b929377ab2264"
+      },
+      "install_armed": false,
+      "install_command_executed": false,
+      "phone_operations": 0
+    },
+    {
+      "expected_version": 626,
+      "attempt": 2,
+      "outcome": "EXACT_APK_PATH_REFUSAL_AFTER_CHANGED_PREDECESSOR",
+      "original": {
+        "bytes": 281633,
+        "sha256": "b9d85633c389f4c0e6d2ea551ac6bad36a5cd6fc99b7d55fdb5ad62aaf0c2b07"
+      },
+      "same_pid_lock_handoff_completed": true,
+      "install_armed": false,
+      "install_command_executed": false
+    }
+  ],
+  "normal_from627": {
+    "prepared": true,
+    "host_check": {
+      "bytes": 285302,
+      "sha256": "7edbc5926462ad6ab3bb8d2ea9663e4684182fcfe8218ab2ce3078e63c327bc6"
+    },
+    "handoff": {
+      "bytes": 10998,
+      "sha256": "53e29256de88a1b941d89283b63d0f30e73a50af456d86674b9afee2ed5f4597"
+    },
+    "all_fresh_checks_required": true,
+    "seven_runtime_contracts": 7,
+    "native_retained": 74,
+    "native_replaced": 0
+  },
+  "installed": true,
+  "installation_receipt": {
+    "bytes": 53970797,
+    "sha256": "b465630a80040e3f66a3b3bc7584ea0d62524cfddc666be30446c87714a2c947"
+  },
+  "actual629_identity": {
+    "version_code": 629,
+    "version_name": "0.629.0-local-bg-litert",
+    "apk_sha256": "60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc"
+  },
+  "business_cases": 0,
+  "business_passes": 0,
+  "old_failures_relabelled": false,
+  "private_device_identity_distributed": false,
+  "actual_installation_predecessor_version": 627,
+  "passed": true,
+  "install_command_returncode": 0,
+  "original_job_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_stderr_bytes": 0,
+  "complete_original_result_sha256_verified": true,
+  "archive_preserved": {
+    "before_files": 40035,
+    "preinstall_files": 40035,
+    "after_files": 40035,
+    "before_directories": 4544,
+    "preinstall_directories": 4544,
+    "after_directories": 4544,
+    "all_original_archive_streams_equal": true
+  },
+  "preservation": {
+    "all_required_original_gates_passed": true,
+    "history": true,
+    "user_data": true,
+    "preferences": true,
+    "accessibility_setting": true,
+    "seven_runtime_contracts": 7,
+    "active_runtime_bytes_preserved": true,
+    "optional_sico_two_files_present_and_preserved": true,
+    "main_screen_inputs": 0,
+    "cover_screen_inputs": 0,
+    "business_inputs": 0,
+    "direct_private_writes": 0
+  },
+  "active_runtime_at_install": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "original_bytes": 140,
+    "original_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "before_after_equal": true
+  },
+  "actual_installation_join": {
+    "bytes": 145719,
+    "sha256": "d0b78edcb193dac4b829116f67eed9b72e79934d2521dee2aa98255b79aa3494"
+  },
+  "current_device_idle_inferred": false,
+  "later_model_choice_inferred": false,
+  "public_unsigned_apk_used": false
+}

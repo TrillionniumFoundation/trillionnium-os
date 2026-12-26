@@ -122,7 +122,7 @@ final class GeneralAppMotoNotesTool {
         public JSONObject dispatch(MotoNotesWriteWorkflow.Step step)throws Exception{
             RuntimeFrame frame=frame(step.source);requireCurrent(step.workflow.binding);frame.requireOpen();
             Child child=new Child(grant,step,frame);
-            ActionDecision action=ActionDecision.motoNotesWorkflowChild(child,step.action,frame.id,step.node,step.label);
+            ActionDecision action=ActionDecision.motoNotesWorkflowChild(child,step.action,frame.id,step.node,step.label,step.value);
             child.bind(action);child.enterService(grant.run.task,grant.run.authorization.sha256,grant.proposal.modelRunId,frame.id);
             JSONObject receipt=MotoNotesWriteWorkflow.CREATE.equals(step.action)?
                     frame.view.dispatchMotoNotesCreate(action,grant.proposal.modelRunId,child):
@@ -145,7 +145,8 @@ final class GeneralAppMotoNotesTool {
                     v.after.parentTaskId,v.after.taskTokenId,v.after.fullUid,v.graph.window.display,v.started,v.completed,
                     v.notes.home,v.notes.editor,v.grammar().actions.contains("back"),v.notes.titleText,v.notes.bodyText,
                     v.notes.exactTitleMatches,v.notes.reopenNode,v.notes.reopenTitle,
-                    v.notes.reopenNode==null?null:v.labels.labels.get(v.notes.reopenNode));
+                    v.notes.reopenNode==null?null:v.labels.labels.get(v.notes.reopenNode),
+                    v.notes.bodyNode,v.notes.bodyNode==null?null:v.labels.labels.get(v.notes.bodyNode));
             grant=g;view=v;
             need(v.run==g.run&&v.notes.progress==g.run.notes&&v.notes.supported&&!v.notes.notally
                     &&v.graph.window.display==g.binding.display,"FRAME_DOMAIN");
@@ -164,7 +165,7 @@ final class GeneralAppMotoNotesTool {
         }
         private void bind(ActionDecision a){
             need(action==null&&a!=null&&a.toolChildOrigin==this&&step.action.equals(a.action)
-                    &&Objects.equals(step.node,a.nodeId)&&Objects.equals(step.label,a.nodeLabel)&&a.text==null
+                    &&Objects.equals(step.node,a.nodeId)&&Objects.equals(step.label,a.nodeLabel)&&Objects.equals(step.value,a.text)
                     &&frame.id.equals(a.observationId)&&ProfileNotesTarget.PACKAGE.equals(a.packageName),"CHILD_ACTION");
             action=a;
         }

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.public629.full-jar-qualification-facts.v1",
+  "passed": true,
+  "original_qualification": {
+    "bytes": 12269,
+    "sha256": "8ab11aa514db18626414b6b4e99bf48b5b6583940e9cd73cadb3d11a197ba76e"
+  },
+  "full_jar": {
+    "bytes": 7555907,
+    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+  },
+  "source_parent_version": 626,
+  "production_overlay": false,
+  "counts": {
+    "cases": 128,
+    "classes": 2537,
+    "focused_cases": 97,
+    "focused_checks": 590,
+    "java_sources": 567,
+    "native": 74,
+    "paired_consumer_assertion_counter": null,
+    "paired_consumer_cases": 31
+  },
+  "original_full_jar_result": {
+    "bytes": 27025,
+    "sha256": "aa0cdd9b3a63b1c35f4a558d277c5f3e8f5a58221d6053d0bc5b65adc246216c"
+  },
+  "math": {
+    "complete_family_members": 21,
+    "byte_identical": 18,
+    "shared_actiondecision_members_changed": 3,
+    "compatibility": "UNCHANGED_CALCULATOR_PARSER_SOURCE_AND_CONSTANT_POOL_RESOLVED_METHOD_COMPARISON",
+    "original_method_bridge": {
+      "bytes": 4327,
+      "sha256": "41ef04a2f06aa7f0e1b045225743e25bcffa2b2aed30b6e885604becb5804766"
+    },
+    "calculator_cases_in_moto_suite": 0,
+    "new_math_suite_claimed": false
+  },
+  "class_delta": {
+    "total": 2537,
+    "unchanged": 2524,
+    "changed": 13,
+    "added": 0,
+    "removed": 0,
+    "original": {
+      "bytes": 5378,
+      "sha256": "2accd22dfb02a2ab0319da9b69fa73c00066af8b35a3ffed89b58858533f8d6c"
+    }
+  },
+  "native": {
+    "total": 74,
+    "retained": 74,
+    "replaced": 0,
+    "added": 0,
+    "original": {
+      "bytes": 38530,
+      "sha256": "a68abafe82fb24b763631ff57295b4d8af0b4823b4b04e013f8310136b4c4aa7"
+    }
+  },
+  "historical_parent_counts": {
+    "cases": 616,
+    "checks": 1627
+  },
+  "inherited_tests_counted_as_new": false,
+  "new_public_portable_replays": 0,
+  "model_executions": 0,
+  "phone_operations": 0,
+  "business_success_claimed": false,
+  "private_fixtures_distributed": false
+}

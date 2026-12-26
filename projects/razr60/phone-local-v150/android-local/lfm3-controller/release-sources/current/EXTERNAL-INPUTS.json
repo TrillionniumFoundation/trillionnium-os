@@ -54,17 +54,17 @@
   "current_native_replaced": 0,
   "current_native_retained": 74,
   "expected_application_dex": {
-    "bytes": 8107960,
-    "sha256": "ffa0e3780e807894c79956458a66d8f466bf3ab05cc3d717a0e6c992c21165b7"
+    "bytes": 8110492,
+    "sha256": "0ad41408159dfc2411337d6384f97348da226f203a26ecafd30146561df3edd0"
   },
   "expected_public_identity": {
     "bytes": 129978,
-    "sha256": "df6ec70271c6d896e92a19a143c47ceb331b33cd38ead3b376b5c68298d211d3"
+    "sha256": "948aefd17b21c6c464ae5b7b1cbcef8e4b51ad2757f3bb507439a927ec321ebf"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
-      "bytes": 9396,
-      "sha256": "869b0425563984435ac4ce8027a5309370fbaea8b19dc986026ac3b5c8b1bc08"
+      "bytes": 9428,
+      "sha256": "f90dfa6cfbcd73b8d3ca7eb879afb1d5bb1c81bcfc8f3cb9f8d22dc180decf2c"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -77,12 +77,12 @@
   },
   "native_replacement_members": [],
   "owner_complete_jar": {
-    "bytes": 7554367,
-    "sha256": "eaddae0398e425fed19b1c0f2c2af1e32c7e0e8c7f6d11af17a22e7f43ff53e9"
+    "bytes": 7555907,
+    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
   },
   "owner_complete_unsigned_apk": {
     "bytes": 80522112,
-    "sha256": "37c7a7cc25d17e2597cbcc893410cb3e92591594f843979f9b4d25159d4e04eb"
+    "sha256": "4f2c5f86d36e60e2be9f305e6ab94a5f3734819f4d211f18678fd06a9083044a"
   },
   "private_benchmark_corpus_included": false,
   "public_projection_parent_version": 626,
@@ -509,6 +509,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 627,
-  "version_name": "0.627.0"
+  "version_code": 629,
+  "version_name": "0.629.0-local-bg-litert"
 }

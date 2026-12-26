@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.public629.original-controller-publication-facts.v1",
+  "passed": true,
+  "published": true,
+  "actual_installed_version": 629,
+  "source_parent_version": 626,
+  "actual_installation_predecessor_version": 627,
+  "original_publication": {
+    "bytes": 2971,
+    "sha256": "3bbc53222e979d8c5dc955e0c4a1e97bfc1c8e824c2865447dae7ed6effd89ad"
+  },
+  "actual_install_join": {
+    "bytes": 145719,
+    "sha256": "d0b78edcb193dac4b829116f67eed9b72e79934d2521dee2aa98255b79aa3494"
+  },
+  "binding": {
+    "bytes": 213500,
+    "sha256": "7fe1d1c675ed127adb90dd5fab3fa2c4e7cc6a33ad6a6dfc80c760efd9f5a87d"
+  },
+  "delivery": {
+    "bytes": 14295,
+    "sha256": "2d5e7069699fe85510530b40332f7331df982f11f063d2a120a2ffc8b29f210a"
+  },
+  "freeze": {
+    "bytes": 9041,
+    "sha256": "d883e2e5d01a3306a98361fbb6401e49055443097aea7b6071136ff38b4fd7d8"
+  },
+  "supervisor_exact_identity": {
+    "bytes": 3462,
+    "sha256": "5d571f22ed0d2a83902fce033dfcb8c3f41207ca1e344e6182d79434583f2873"
+  },
+  "supervisor_entry": {
+    "bytes": 15206,
+    "sha256": "27d84d3421217b0fc16e56a5e86f00b2ca2f075eb98376427227ebbdf82ba9c3"
+  },
+  "driver": {
+    "bytes": 338519,
+    "sha256": "51716bc55c4cc25fcd9faed12303a6b602e0499f2cfae29b21ddf905ff16d26b"
+  },
+  "source_count": 31,
+  "additional_runtime_dependencies": 23,
+  "freeze_entries": 34,
+  "ordinary_loader_count": 20,
+  "web_loader_count": 1,
+  "mini_actual_binding_verified": true,
+  "phone_operations": 0,
+  "original_job_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_stderr_bytes": 579,
+  "original_stderr_kind": "Two inherited Xiaomi Python invalid-escape SyntaxWarnings; not stderr0.",
+  "business_qualified": false,
+  "business_success_inferred": false,
+  "current_global_idle_inferred": false,
+  "phone_reobserved_by_factory": false,
+  "prior_preparation": "CONTROLLER629-PREPARATION-FACTS.json",
+  "private_device_identity_distributed": false
+}

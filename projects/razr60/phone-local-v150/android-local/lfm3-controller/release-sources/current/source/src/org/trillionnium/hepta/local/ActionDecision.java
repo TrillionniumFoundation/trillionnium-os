@@ -122,16 +122,23 @@ public final class ActionDecision {
     /** Private Moto public-intent workflow. Model JSON cannot construct this origin. */
     static ActionDecision motoNotesWorkflowChild(GeneralAppMotoNotesTool.Child origin,String action,
             String observation,String node,String label){
-        if(origin==null||!("notes.create".equals(action)||"back".equals(action)||"click".equals(action))
+        return motoNotesWorkflowChild(origin,action,observation,node,label,null);
+    }
+    static ActionDecision motoNotesWorkflowChild(GeneralAppMotoNotesTool.Child origin,String action,
+            String observation,String node,String label,String value){
+        if(origin==null||!("notes.create".equals(action)||"back".equals(action)||"click".equals(action)||"type".equals(action))
                 ||observation==null||!OBSERVATION_ID.matcher(observation).matches())
             throw new IllegalArgumentException("invalid Moto Notes workflow child");
-        if("click".equals(action)){
+        if("click".equals(action)||"type".equals(action)){
             if(node==null||!NODE_ID.matcher(node).matches()||label==null||label.isEmpty())
-                throw new IllegalArgumentException("Moto reopen requires an observed exact title row");
+                throw new IllegalArgumentException("Moto child requires an observed exact control");
             ObservedTargetLabels.requireProjectedLabel(label);
-        }else if(node!=null||label!=null)throw new IllegalArgumentException("Moto draft/Back has no AX target");
+            if("type".equals(action)){
+                if(!GeneralAppTextContract.permitsTypeText(value))throw new IllegalArgumentException("Moto literal body text bound");
+            }else if(value!=null)throw new IllegalArgumentException("Moto reopen has no text");
+        }else if(node!=null||label!=null||value!=null)throw new IllegalArgumentException("Moto draft/Back has no AX target or text");
         return new ActionDecision(action,observation,"com.motorola.stylus",null,GENERAL_APP_ACTION_SCHEMA,
-                node,label,null,null,null,null,"Authorized public Notes draft workflow child; not a model decision",
+                node,label,value,null,null,null,"Authorized public Notes draft workflow child; not a model decision",
                 -1,-1,0,null,0,origin);
     }
 

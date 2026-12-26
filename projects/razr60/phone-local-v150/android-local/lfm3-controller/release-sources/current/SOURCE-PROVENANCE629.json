@@ -1,0 +1,16 @@
+{
+  "native_input_manifest": "NATIVE-RUNTIME629.json",
+  "no_private_paths_or_phone_evidence_distributed": true,
+  "phone_business_claimed": false,
+  "production_source_parent_version": 626,
+  "public_projection_parent_version": 626,
+  "qualified_complete_jar": {
+    "bytes": 7555907,
+    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+  },
+  "schema": "hepta.public629.provenance.v1",
+  "source_build_only": true,
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_projection": "SOURCE-PROJECTION629.json",
+  "source_version_code": 629
+}

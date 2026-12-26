@@ -1,5 +1,25 @@
 # Phone results by actual installed version
 
+## 629 actual installation and controller publication
+
+The original normal 627→629 installation completed successfully. Its complete 53,970,797-byte result has SHA-256 `b465630a80040e3f66a3b3bc7584ea0d62524cfddc666be30446c87714a2c947`, and the signed installed APK is version 629 / `0.629.0-local-bg-litert`, SHA-256 `60f0bee520bd9352bd95602ad806132dce9b2bd2f4a3e112265eda3656bd92fc`. The 40,035 original files / 4,544 directories matched before, immediately before installation and after. The 140-byte Qwen NPU / 8192 / 4 configuration and both optional Sico files were preserved. [Installation facts](INSTALLATION629-FACTS.json)
+
+Actual C629/U629 then published with 31 sources, 23 direct dependencies and 34 frozen entries. The HOST factory issued no Phone commands. Installation and controller publication do not constitute a saved-note pass. The first actual 629 Moto case below has completed and failed; this checkpoint includes one 629 case and zero business passes. [Publication facts](CONTROLLER629-FACTS.json)
+
+## 629 first Moto task: replacement receipt failed
+
+The ordinary Main task completed one local model round and two action attempts. The public text-share draft was accepted. The v2 workflow recognized the original literal body plus the known 40 LF padding and recorded a body-replacement attempt, then raised `No value for replay_allowed`. The original fields are `body_replacement_attempted=true`, `body_replacement_accepted=false` and no final raw body readback. They do not establish that the accessibility action had no effect.
+
+No editor-leave, unique-title reopen or two final fresh observations completed. Goal, model-reported completion and tool-workflow completion remain false. The model process exited 0 with a valid receipt; inner cleanup was known, and the separate owned outer release succeeded with no physical/cover input or modification of other tasks. This is one failed business case. The signed/public 629 source and the original terminal remain unchanged; a later repair is not included here. [Original case facts](PHONE-MOTO629-QWEN-FACTS.json)
+
+## 627 predecessor and retained earlier refusals
+
+Normal 626→627 completed and its final controller publication is verified. The 53,954,902-byte original result has SHA-256 `20b6235337c991a042db9ac8de9d6e1d013459164b540f204ac607a749468a0e`; the installed version is 627 / `0.627.0`. The original 140-byte Qwen NPU / 8192 / 4 configuration was preserved at that event. [627 installation](INSTALLATION627-FACTS.json) · [Final publication](CONTROLLER627-FACTS.json)
+
+The two earlier 629 attempts against the 626 identity stopped first at the canonical lock and then at an exact APK-path mismatch, without arming or executing installation. A fresh observation established 627; the successful normal 627→629 transaction used that original event. No old failure is relabelled. [629 installation](INSTALLATION629-FACTS.json)
+
+The following cases retain their actual installed-version cohorts.
+
 ## 626 normal installation and controller publication
 
 The original third normal 624→626 installation completed successfully. Its complete 53,694,022-byte result was independently read and SHA-256 verified before the actual installation join and C626/U626 were published. The installed signed APK has SHA-256 `5b084636ef44cf8ff99abfe4c0a00c77b8d6fdf3a3398fd9cfbd9cf3abe582e6` and version name `0.626.0-local-bg-litert`. The first two attempts remain preinstallation refusals at the original foreign-display gate; their results were not rewritten. [626 installation facts](INSTALLATION626-FACTS.json) · [Controller publication](CONTROLLER626-FACTS.json)
