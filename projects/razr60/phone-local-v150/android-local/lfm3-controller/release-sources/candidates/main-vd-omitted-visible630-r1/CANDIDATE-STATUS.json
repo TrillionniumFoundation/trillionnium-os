@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.public.main-vd-omitted-visible630.candidate.v1",
+  "status": "source_candidate_not_compiled_not_installed",
+  "intended_successor_version": 630,
+  "current_product_unchanged": 629,
+  "parent": {
+    "commit": "efd4ad0a0a1e5b26942428a30363acc4a836230b",
+    "path": "projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/source/src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+    "git_blob": "f7aac9e4cf52032918f42d972fa4247e555366ac",
+    "bytes": 163765,
+    "sha256": "e7b9674f11fe46e4c874820000bb0fc393cb2f80601e1c3efdfabcb6cfa64080"
+  },
+  "source": {
+    "path": "producer/PublicOwnGroupPhysicalFence.java",
+    "bytes": 164396,
+    "sha256": "8976c3e96027b383718aab8648ed351953c9c188ae136cd42f3e7653808641b1"
+  },
+  "patch": {
+    "path": "SOURCE.patch",
+    "bytes": 2301,
+    "sha256": "2a3997e583d707a2155b6876928b33739f9dff04f5f4f4962796a37ed4755dad"
+  },
+  "changed_methods": [
+    "omittedVisibleRow"
+  ],
+  "production_source_files_changed": 1,
+  "static_review": {
+    "complete_parent_read": true,
+    "exact_patch_application": true,
+    "complete_candidate_sha256_verified": true,
+    "original_census_records_and_facts_retained": true,
+    "original_visible_membership_unchanged": true,
+    "original_single_controller_limit_retained": true,
+    "ownership_or_input_authority_added": false,
+    "lease_extended": false
+  },
+  "verification": {
+    "compile_executed": false,
+    "complete_jar_replay_executed": false,
+    "original_phone_capture_replay_executed": false,
+    "signed": false,
+    "installed": false,
+    "phone_operations": 0,
+    "business_success_inferred": false
+  },
+  "evidence_boundary": {
+    "original_capture_bytes_included": false,
+    "projected_rows_reconstructed_as_original": false,
+    "originals_require_authorized_retrieval": true
+  },
+  "integration": {
+    "current_source_unchanged": true,
+    "current_build_unchanged": true,
+    "peer_single_line_producer_candidate_merged": false,
+    "moto_receipt_candidate_merged": false,
+    "jd_prompt_candidate_merged": false,
+    "recovery_only_host_controller_included": false
+  }
+}
