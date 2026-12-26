@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.public629.notally-original-task-recovery-facts.v1",
+  "actual_version": 629,
+  "version_name": "0.629.0-local-bg-litert",
+  "configured_model_profile": "qwen3.5-4b-q4_0",
+  "entry": "ordinary Main on owned virtual display",
+  "business_result": "FAILED_BEFORE_BUSINESS_LAUNCH; NORMAL_ORIGINAL_TASK_RECOVERY_COMPLETED",
+  "start_observed": true,
+  "business_started": false,
+  "business_launch_attempted": false,
+  "goal_verified": false,
+  "model_reported_complete": false,
+  "tool_workflow_complete": false,
+  "runtime_verified": false,
+  "target_verified": false,
+  "error": "后台 socket 尚不可连接",
+  "counted_as_started_general_task": true,
+  "counted_as_completed_business_case": false,
+  "business_passes": 0,
+  "original_start_state": {
+    "bytes": 22355,
+    "sha256": "292a0867a2fba56246952a000168e31bd6b69277ab68042e9de5f60792d43c63"
+  },
+  "original_start_result": {
+    "bytes": 124069,
+    "sha256": "4450608ec9fccdb2d6b3948d0687621390434fcc30d5c215e7d79267703b319b"
+  },
+  "original_pending_journal": {
+    "bytes": 3543,
+    "sha256": "ceb35a571cc7d133c00d8578f157165f5ac9435730aa2c545fc39eb600a74c44"
+  },
+  "recovery": {
+    "route": "existing BackgroundControlActivity GeneralAppRecoveryUi; exact original task selected through its normal button",
+    "button_label": "仅恢复此原任务",
+    "button_invocations": 1,
+    "new_owned_outer": true,
+    "old_helper_renewed": false,
+    "old_host_state_modified": false,
+    "old_business_lease_extended": false,
+    "ordinary_start_invocations": 0,
+    "direct_private_mutations": 0,
+    "phase": "recovered",
+    "active": false,
+    "cleanup_known": true,
+    "recovered_current_absence": true,
+    "business_success_claimed": false,
+    "cleanup_claimed_from_button": false,
+    "original_host_result": {
+      "bytes": 6641,
+      "sha256": "6f10a661305664f99963f3adb629d0976872a831546b2ad21a40802f38d29c2a"
+    },
+    "original_app_recovery_result": {
+      "bytes": 426,
+      "sha256": "c248b7ca5a300db4d9cff5e2b9bb7fa2f808693fb8ec0a3f8d006edc81b8af08"
+    },
+    "original_absence_proof": {
+      "bytes": 24757,
+      "sha256": "14c8407e37734ef11722dc20d88b4eba62be4f882c4c3ea836651bd02f55c130"
+    },
+    "original_journal_backup": {
+      "bytes": 3543,
+      "sha256": "ceb35a571cc7d133c00d8578f157165f5ac9435730aa2c545fc39eb600a74c44"
+    },
+    "host_contract_checks": 66,
+    "host_contract_checks_are_phone_business_cases": false
+  },
+  "new_outer_release": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stderr_bytes": 0,
+    "owned_release_verified": true,
+    "other_tasks_modified": false,
+    "original_result": {
+      "bytes": 10790,
+      "sha256": "56aa99c0eca90bc16d35a29aa603e336583859b1583c024e1a0b8346a8ab1356"
+    },
+    "original_state": {
+      "bytes": 18103,
+      "sha256": "f14dea895f20a985a6bec5555af94cc6231ea11264ec6897befcd8a0226ad3e4"
+    },
+    "own_outer_release_result": {
+      "bytes": 102,
+      "sha256": "64e9f6f8a1e7c482aa6f05008393bf59081720b02761540a7a8ddcf42447c39d"
+    },
+    "new_outer_release_is_original_cleanup": false,
+    "original_business_success_claimed": false
+  },
+  "recovery_and_release_main_screen_inputs": 0,
+  "recovery_and_release_cover_screen_inputs": 0,
+  "recovery_and_release_business_app_inputs": 0,
+  "host_external_model_requests": 0,
+  "automatic_retry": false,
+  "earlier_create_before_adb_recovery": {
+    "refused_before_start": true,
+    "business_started": false,
+    "counted_as_started_general_task": false
+  },
+  "source_or_apk_changed_for_recovery": false,
+  "successor630_installed": false,
+  "historical_failures_relabelled": false,
+  "private_task_owner_generation_device_identity_and_raw_captures_distributed": false,
+  "interpretation": "The original Notally Start failed before business launch. A new owned recovery-only UI invoked the existing App recovery button once, and the App's original recovery and current-absence proofs closed the original resource state. Releasing that new outer window is separate evidence. The original socket error and false goal remain; no note-save or model-quality pass is claimed."
+}

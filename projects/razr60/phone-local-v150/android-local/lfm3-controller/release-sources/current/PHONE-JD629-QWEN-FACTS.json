@@ -76,8 +76,9 @@
     "scope_created_at_jd_outage_checkpoint": false,
     "start_dispatched_at_jd_outage_checkpoint": false,
     "business_cases_in_this_publication": 0,
-    "subsequent_work": "NEW_SCOPE_STARTED_AFTER_HOST_AND_ADB_RECOVERY; ORIGINAL_BUSINESS_AND_RESOURCE_RESULTS_PENDING",
-    "result_inferred_from_start": false
+    "subsequent_work": "SEPARATE_ORIGINAL_START_FAILED_BEFORE_BUSINESS_LAUNCH; NORMAL_APP_RECOVERY_AND_NEW_OWNED_OUTER_RELEASE_VERIFIED; GOAL_FALSE",
+    "result_inferred_from_start": false,
+    "subsequent_original_facts": "PHONE-NOTALLY629-RECOVERY-FACTS.json"
   },
   "automatic_retry": false,
   "jobs_replayed_during_connection_outage": 0,

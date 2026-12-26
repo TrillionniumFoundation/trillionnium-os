@@ -44,7 +44,7 @@
     "sha256": "be4181a805a7b6be2785fe66a04dfd7887815dbd9cd51a2f0b537132d225e2cd"
   },
   "current_version_business_passes_in_this_publication": 0,
-  "phone_business_acceptance": "MOTO_RECEIPT_FIELD_FAILURE; JD_CONFIRMATION_EXPIRED_ZERO_ACTIONS",
+  "phone_business_acceptance": "MOTO_RECEIPT_FIELD_FAILURE; JD_CONFIRMATION_EXPIRED_ZERO_ACTIONS; NOTALLY_PRELAUNCH_SOCKET_FAILURE_RECOVERED_WITH_FALSE_GOAL",
   "historical_failures_relabelled": false,
   "evidence_scope": {
     "production_source_files": 1995,
@@ -130,14 +130,23 @@
   "current_version_terminal_business_cases_in_this_publication": 2,
   "phone_case_fact_files": [
     "PHONE-MOTO629-QWEN-FACTS.json",
-    "PHONE-JD629-QWEN-FACTS.json"
+    "PHONE-JD629-QWEN-FACTS.json",
+    "PHONE-NOTALLY629-RECOVERY-FACTS.json"
   ],
   "notally629": {
     "scope_created_at_jd_outage_checkpoint": false,
     "start_dispatched_at_jd_outage_checkpoint": false,
-    "subsequent_work": "NEW_SCOPE_STARTED_AFTER_HOST_AND_ADB_RECOVERY; ORIGINAL_BUSINESS_AND_RESOURCE_RESULTS_PENDING",
+    "subsequent_work": "ORIGINAL_START_FAILED_BEFORE_BUSINESS_LAUNCH; NORMAL_APP_RECOVERY_VERIFIED; NEW_OWNED_OUTER_RELEASE_VERIFIED",
     "business_cases_in_this_publication": 0,
-    "result_inferred_from_start": false
+    "result_inferred_from_start": false,
+    "facts": "PHONE-NOTALLY629-RECOVERY-FACTS.json",
+    "start_observed": true,
+    "business_started": false,
+    "goal_verified": false,
+    "cleanup_known": true,
+    "recovered_current_absence": true,
+    "original_error_retained": true,
+    "new_outer_release_verified": true
   },
   "host_connection": {
     "facts": "HOST-CONNECTION629-FACTS.json",
@@ -147,5 +156,9 @@
     "local_adb_recovered_by_coordinator": true
   },
   "jd_release_body_read_back": true,
-  "latest_fact_update_base_commit": "02c3627e8bd437630d405ea687ebbba0757489fa"
+  "latest_fact_update_base_commit": "a3dd4fcaef84d583e7287d660e052977d98bfbaf",
+  "current_version_started_general_tasks_in_this_publication": 3,
+  "current_version_recovered_prelaunch_failures_in_this_publication": 1,
+  "host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
+  "final_all_redundancy_removed": false
 }

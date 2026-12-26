@@ -6,7 +6,7 @@ The last verified phone installation is 629 / `0.629.0-local-bg-litert`. Its nor
 
 The later JD629 task reached a verification-code confirmation and expired naturally with neither approval nor rejection. No SMS-send action executed; zero action attempts and false business completion remain. Notally629 had not been created at that checkpoint. The build-host SSH connection then stopped returning a banner and later recovered. The original JD release body and state were read after recovery and verify owned release; no task was replayed. Subsequent Phone work requires its own original result. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection facts](HOST-CONNECTION629-FACTS.json)
 
-After recovery, the coordinator restored local ADB and rechecked the same 629 identity. A new Notally629 scope has started; its original business and resource results are pending and no pass is inferred.
+After local ADB recovery and a fresh check of the same 629 identity, one new ordinary Main Notally Start failed before business launch with “后台 socket 尚不可连接”. The existing App recovery page was then opened in a new owned outer window, and “仅恢复此原任务” was pressed once. The original App recovery result and current-absence proof verified resource recovery; the new outer window was released separately. The original error and false goal remain, so this is no saved-note or model-performance pass. [Notally recovery facts](PHONE-NOTALLY629-RECOVERY-FACTS.json)
 
 ## Prepare and choose Qwen NPU
 

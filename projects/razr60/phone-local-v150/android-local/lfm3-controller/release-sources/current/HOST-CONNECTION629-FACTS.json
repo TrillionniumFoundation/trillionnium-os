@@ -63,7 +63,7 @@
   "recovery_performed": false,
   "original_jd_terminal_invalidated": false,
   "raw_network_addresses_macs_credentials_or_private_paths_distributed": false,
-  "next_step": "Original JD readback is complete. The coordinator has started a separate Notally629 scope after local ADB recovery; its original business and resource results are pending. No original Phone action was replayed.",
+  "next_step": "Original JD readback is complete. A separate Notally629 Start after local ADB recovery failed before business launch; its normal original-task App recovery and new owned outer release are now verified. The original goal remains false. No original Phone action was replayed.",
   "recovery": {
     "observed": true,
     "independent_health_roundtrip_ms": 54.03225,
@@ -91,5 +91,6 @@
     "phone_commands_by_this_host_git_worker": 0
   },
   "installed_phone_identity_changed_after_recovery": false,
-  "diagnostic_counter_scope": "This HOST-only SSH investigation; the coordinator's later own ADB recovery is recorded separately."
+  "diagnostic_counter_scope": "This HOST-only SSH investigation; the coordinator's later own ADB recovery is recorded separately.",
+  "subsequent_notally_facts": "PHONE-NOTALLY629-RECOVERY-FACTS.json"
 }

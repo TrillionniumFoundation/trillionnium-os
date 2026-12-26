@@ -16,7 +16,7 @@
 
 三案的完整版本化结果与清理分界见 [PHONE-RESULTS.md](PHONE-RESULTS.md)；[携程](PHONE-FLIGHT626-QWEN-FACTS.json)、[Moto](PHONE-MOTO626-QWEN-FACTS.json)、[小米](PHONE-PRODUCT626-QWEN-FACTS.json)均保留原失败，不把HOST后继修复当本案成功。
 
-恢复后协调者已恢复原本机 ADB并确认同一629完整身份；新 Notally629 会话已Start，原业务与资源结果待核，不计通过。
+本机 ADB 恢复并重新核定同一629身份后，Notally 新普通 Main 任务已实际 Start，但在业务启动前报“后台 socket 尚不可连接”。随后在新的自有外层窗口中，通过既有 App 恢复页面点击一次“仅恢复此原任务”；原 App 恢复结果和当前缺席证明核定资源已恢复，新外层也独立正常释放。原错误与 goal=false 保留，不计笔记保存重开或模型性能通过。[Notally 恢复事实](PHONE-NOTALLY629-RECOVERY-FACTS.json)
 
 ## 61、53、47和18分别是什么
 

@@ -2,11 +2,11 @@
 
 本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和连接中断与恢复，不新增手机业务通过声明。
 
-**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. A later JD task stopped when the verification-code confirmation expired naturally, without approval, rejection or an SMS-send action. The two recorded 629 business tasks both failed; Notally629 had not been created at the JD/outage checkpoint. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
+**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. A later JD task stopped when the verification-code confirmation expired naturally, without approval, rejection or an SMS-send action. The two recorded 629 business cases both failed. A subsequent Notally Start failed before business launch and its original resources were recovered through the normal App recovery UI; this adds no business pass. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
 
 629 retains the complete **626 source** and adds a narrow Moto Notes literal-body repair. It does not import 627's bounded extra-LF acceptance or its rejection of user bodies ending in CR/LF. The actual 627 source review found only those two Notes changes and the Manifest version; all 74 native members remain equal. The original 627 source, installation, publication and qualification remain as history. [Source projection](SOURCE-PROJECTION629.json)
 
-After recovery, the coordinator restored local ADB and rechecked the same 629 identity. A new Notally629 scope has started; its original business and resource results are pending and no pass is inferred.
+After local ADB recovery and a fresh check of the same 629 identity, one new ordinary Main Notally Start failed before business launch with “后台 socket 尚不可连接”. The existing App recovery page was then opened in a new owned outer window, and “仅恢复此原任务” was pressed once. The original App recovery result and current-absence proof verified resource recovery; the new outer window was released separately. The original error and false goal remain, so this is no saved-note or model-performance pass. [Notally recovery facts](PHONE-NOTALLY629-RECOVERY-FACTS.json)
 
 ## Restore the original Moto body, then prove save and reopen
 
@@ -27,7 +27,7 @@ Typed Moto, flight and product workflows still require eligible **Qwen3.5 4B / N
 | Independent public rebuild | Eight commands passed; whole production JAR, DEX, resources and fixed native payload reproduced |
 | Owner signing | Established seven-command chain passed with the original certificate |
 | Normal upgrade and C/U publication | Original 627→629 installation passed; actual C629/U629 published with 31 sources and 23 direct dependencies |
-| 629 phone business | Two terminal cases, zero passes: Moto receipt failure; JD confirmation expired with zero actions. Notally not created at the JD/outage checkpoint |
+| 629 phone business | Two terminal business cases, zero passes: Moto receipt failure and JD confirmation expiry. One separate Notally prelaunch failure was recovered through the App UI; its goal remains false |
 
 The complete production/public JAR is `a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab`, 7,555,907 bytes. The public projection has 856 text files. Its unsigned APK uses public identity and synthetic corpus and excludes 3 private qualification assets; it was neither signed nor installed. [Build](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON629.json)
 
@@ -44,5 +44,7 @@ The preserved CPU 624/HTP 626 fixed-prompt comparison failed its engineering num
 Open **“Hepta 本地助手”** for ordinary use. The [Chinese guide](USER-GUIDE_ZH.md), [English guide](USER-GUIDE.md) and [App coverage](APP-COVERAGE.md) retain actual controls and work-profile account boundaries. Authentication, exact saved-note readback, product results, HOME, unrestricted main-screen concurrency and physical disconnection/reboot each need separate evidence. There is no all-App pass claim.
 
 Source/build/controller parent 626 and actual installation predecessor 627 remain distinct. The factory bound the successful original 629 installation result and issued no Phone commands. No old signature or failed attempt was overwritten. [Controller publication](CONTROLLER629-FACTS.json)
+
+Nine approved old HOST build-output groups were retired: 7,617 files, 316,072,924 logical bytes and 334,688,256 allocated bytes at admission. The measured filesystem free-space increase was 213,241,856 bytes; it is a separate measure. Current629 process outputs, source, required runtime dependencies and 14 complete artifacts were retained. This batch does not claim that final HOST/phone cleanup is complete. [Cleanup facts](HOST-CLEANUP629-NINE-GROUPS-FACTS.json)
 
 No APKs, model weights, credentials, private owners, raw phone captures or device identifiers are distributed. Preserve [README627.md](README627.md), [BUILD627.md](BUILD627.md), [VALIDATION627.md](VALIDATION627.md), [STATUS627-BASE.json](STATUS627-BASE.json) and all earlier 626/624 records.
