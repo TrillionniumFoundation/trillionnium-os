@@ -1,0 +1,358 @@
+{
+  "USB_disconnection_tested": false,
+  "actual996_HOST_qualification": {
+    "cases": 100,
+    "checks": 748,
+    "complete_JAR": true,
+    "historical_wide_suites_reexecuted": false,
+    "is_phone_business_pass": false,
+    "production_overlay": false
+  },
+  "actual_candidate_compiled_app": {
+    "bytes": 7685791,
+    "sha256": "816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f"
+  },
+  "actual_candidate_signed_apk": {
+    "bytes": 80519384,
+    "sha256": "1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0"
+  },
+  "all_app_business_pass": false,
+  "candidate_built": true,
+  "candidate_controller_published": false,
+  "candidate_installed": true,
+  "candidate_narrow_HOST_qualified": true,
+  "candidate_signed": true,
+  "current_controller_and_supervisor": "ACTUAL996_PUBLICATION_PENDING",
+  "current_live_idle_claimed": false,
+  "current_phone_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "current_selected_runtime": "The original995-to996 installation preserved Qwen GPU8192/4 byte-for-byte. Later selections must be read from the current Phone UI.",
+  "final_all_redundancy_removed": false,
+  "final_evidence_index": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "four_context_numerical_review": {
+    "backend_self_repeatability": "PASS_BYTE_IDENTICAL",
+    "cpu2_retrieval_version": 633,
+    "cross_backend_gates": "FAIL_ALL_FOUR_PAIRS",
+    "facts": "QWEN632-FOUR-CONTEXT-METRICS.json",
+    "generation_format": "FAIL_ALL_FOUR_RUNS",
+    "historical_five_case_gate": "NOT_REPRODUCED",
+    "inference_version": 632
+  },
+  "historical_evidence_relabelled": false,
+  "historical_previous_status": "STATUS995-PRE996-HISTORICAL.json",
+  "home_is_business_pass": false,
+  "independent_public_rebuild_proven": false,
+  "installation": "PASSED_ORIGINAL995_TO996",
+  "installation_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "installation_is_business_pass": false,
+  "java_sources": 571,
+  "last_verified_phone_apk_sha256": "1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0",
+  "last_verified_phone_version": 996,
+  "last_verified_phone_version_name": "0.996.0-local-bg-litert",
+  "latest_996_business_pass": false,
+  "latest_versioned_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "mini5_import_version": 994,
+  "mini5_phone_import_completed": true,
+  "mini5_private29_postimport_verification_completed": true,
+  "mini5_private29_verified_version": 995,
+  "mini5_staging_cleanup995": {
+    "business_pass": false,
+    "current_external_absence": "UNKNOWN",
+    "exit_code": 0,
+    "independent_journal_and_terminal_proof": "PASS",
+    "independent_postcleanup_private29_verification": "PASS",
+    "journal_deleted_logical_bytes": 6825993673,
+    "journal_deleted_members": 29,
+    "net_disk_free_delta": "UNKNOWN",
+    "original_job": "1a2b3b052ec-d253-32cdb",
+    "output_complete": true,
+    "output_durable": true,
+    "preferences_and_runtime_preserved": true,
+    "private_full_sha256_preserved": true,
+    "private_members": 29,
+    "private_total_bytes": 6825993673,
+    "raw_source_reviewed_by": "Root",
+    "result": {
+      "bytes": 113234,
+      "sha256": "dc1533446acb380f3a8bf1f6ce1f5a0fc1f90646bde973e03af652512f5bb10e"
+    },
+    "scope": "Original995 ordinary UI cleanup and subsequent independent readonly postcheck; not a new996 cleanup or business test.",
+    "stderr_bytes": 0,
+    "terminal_publication_confirmed": true,
+    "ui_already_absent_members": 0,
+    "ui_deleted_members": 29,
+    "ui_reported_complete": true
+  },
+  "mini5_staging_receipts_complete": true,
+  "native_members": 77,
+  "new_build_invocations_for_this_publication": 0,
+  "new_business_suite_replays": 0,
+  "no_global_device_reservation_claimed": true,
+  "original996_normal_install": {
+    "actual_predecessor": 995,
+    "allowed_absence_commands": 135,
+    "archives": {
+      "directories": 4810,
+      "files": 43470,
+      "objects_equal": true,
+      "roots": 7
+    },
+    "compact_review": {
+      "checks": 38,
+      "delivery": {
+        "bytes": 1667,
+        "sha256": "cdaa2dd3bd9356abd9893545d0f6f451a99dbb770106e42c77e204159a81b4df"
+      },
+      "exit_code": 0,
+      "job_id": "1a2b3cfdada-d253-33229",
+      "output_complete": true,
+      "output_durable": true,
+      "passed": true,
+      "phone_operations": 0,
+      "readset": {
+        "bytes": 2463853,
+        "sha256": "dad9ea823ff2a43bc1b11efdf25ca65fdbdad741a5e306698a0d4792705c1cf4"
+      },
+      "result": {
+        "bytes": 797,
+        "sha256": "9bff7e27ef714f354a746679d0994c77f54b06bfb022103fa4b0e70c4fe23dd4"
+      },
+      "summary": {
+        "bytes": 40424,
+        "sha256": "e39ff903a6feac0255a1148075ff19b337882ced6ab5c3249a2ee965dabc7b8a"
+      }
+    },
+    "current_live_idle_claimed": false,
+    "error": null,
+    "exit_code": 0,
+    "history": {
+      "digest_only": 8,
+      "records": 749
+    },
+    "installed": true,
+    "installed_apk_sha256": "1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0",
+    "job_id": "1a2b3c23566-d253-32fde",
+    "model_readiness_is_business_acceptance": false,
+    "model_ready": true,
+    "native_members": 77,
+    "original_commands": 3264,
+    "output_complete": true,
+    "output_durable": true,
+    "passed": true,
+    "phone_cover_inputs": 0,
+    "phone_main_inputs": 0,
+    "result": {
+      "bytes": 58351897,
+      "record": "normal-from995-preparation-r1/deploy-ready-r1/install-r1/RESULT.json",
+      "sha256": "f02cf3bb3740a3e4ec4a0661c61ee463b9a3d1f8b260b79ca3f081f0ba9d601c"
+    },
+    "runtime_preservation_contracts": 9,
+    "runtime_preserved": true,
+    "runtime_raw": {
+      "bytes": 140,
+      "sha256": "3183745bb5fa44037951053be782a4f6384a7942f9a7fb5bb66d45bfba1d33b1"
+    },
+    "selected_runtime": {
+      "compute": "gpu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "stderr_bytes": 0,
+    "target": 996,
+    "terminal_publication_confirmed": true,
+    "version_name": "0.996.0-local-bg-litert"
+  },
+  "phone_business_evidence": {
+    "all_app_business_pass": false,
+    "current996": {
+      "business_pass": false,
+      "status": "PENDING_PHONE_ACCEPTANCE"
+    },
+    "historical994": {
+      "calculator_lfm3": {
+        "passed": false,
+        "reason": "Original window bounds changed while other recorded identity fields remained equal; subsequent separate candidate qualification does not change this failure.",
+        "terminal": {
+          "bytes": 20851,
+          "sha256": "6985a053d7a6ddbc1bbe728abbf01b74fa8115b64ae6c65794edeb52f1065c9b"
+        }
+      },
+      "calculator_mini5": {
+        "accepted_clicks": 7,
+        "capture": {
+          "bytes": 2318707,
+          "sha256": "1da27e5760586a69ec43ee50a405828989acffa33fd52dfd7e72d0da61b5e0ba"
+        },
+        "cleanup": true,
+        "clear_clicks": 6,
+        "digit_clicks": 1,
+        "error": "REQUESTED_EXPRESSION_NOT_OBSERVED",
+        "model_rounds": 8,
+        "native_exit": 0,
+        "passed": false
+      },
+      "ctrip_lfm3": {
+        "accepted_app_actions": 5,
+        "error": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED",
+        "final_unlabelled_click_rejected_by_owner": true,
+        "model_rounds": 7,
+        "passed": false,
+        "terminal": {
+          "bytes": 74587,
+          "sha256": "67c85fb78ac94547a374aac7b632aed80fd9d5929171ed8f0e7f67de49a8d151"
+        }
+      },
+      "notally_lfm3": {
+        "accepted_background_children": 5,
+        "cleanup": true,
+        "independent_leave_reopen_exact_title_body": true,
+        "model_calls": 1,
+        "original_release_job_suffix": "31b94",
+        "passed": true,
+        "raw_source_reviewed_by": "Root"
+      },
+      "notally_mini5": {
+        "accepted_background_children": 5,
+        "benchmark_limit": "One original task; not a controlled cross-model benchmark, process RSS, memory peak or proof that every operation ran on HTP.",
+        "capture": {
+          "bytes": 2314373,
+          "sha256": "c2ea05803d47be27ccb6e49c61b92f22751c24f2a287f57ebe03fed2c0f0774a"
+        },
+        "cleanup": true,
+        "external_model_used": false,
+        "independent_leave_reopen_exact_title_body": true,
+        "native_exit": 0,
+        "passed": true,
+        "proposal_count": 1,
+        "timing": {
+          "decode_seconds": 2.642164,
+          "generated_tokens": 40,
+          "prefill_seconds": 3.258229,
+          "prepare_seconds": 11.911,
+          "prompt_tokens": 234,
+          "time_to_first_token_seconds": 3.265,
+          "workflow_seconds": 10.297
+        }
+      },
+      "notally_qwen_gpu": {
+        "cleanup_known": true,
+        "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+        "fix_in995_not_phone_verified": true,
+        "native_exit": 0,
+        "passed": false,
+        "terminal": {
+          "bytes": 41131,
+          "sha256": "ec7c72945dafd0cbf8217771b2159c56bb49d309f7dc8fe14a1d591569e75d47"
+        }
+      },
+      "scope": "Root-verified original994 cases, retained as historical outcomes; not promoted to995.",
+      "xiaomi_lfm3": {
+        "error": "GRAPH_BOUND",
+        "model_rounds": 0,
+        "passed": false,
+        "phone_inputs": 0,
+        "reason": "Initial complete empty-home observation exhausted the original read budget; not a successful search.",
+        "terminal": {
+          "bytes": 16659,
+          "sha256": "fe22003dda572c813702158f0be17ed06fe8e90c9de30dd13dcbba24d08ab8ef"
+        }
+      }
+    },
+    "qwen_gpu995": {
+      "business_failure": false,
+      "business_pass": false,
+      "business_started": false,
+      "config_outer_release_job_suffix": "3283d",
+      "create_exit_code": 2,
+      "model_started": false,
+      "original_job_suffix": "32877",
+      "own_new_virtual_display_created": false,
+      "reason": "Another workflow still had a controller; original admission refused before own VD creation.",
+      "status": "PRECREATE_REFUSED_FOREIGN_CONTROLLER"
+    }
+  },
+  "phone_operations_for_this_publication": 0,
+  "physical_main_concurrency_tested": false,
+  "physical_main_start_tested": false,
+  "private_inputs_distributed": false,
+  "production_source_bytes_modified_during_projection": false,
+  "public_build_recipe_comparison": "PUBLIC-RECIPE-COMPARISON996.json",
+  "public_source_build_reuse": "PUBLIC-BUILD-REUSE996.json",
+  "public_source_complete_classes": 2577,
+  "public_source_files": 860,
+  "public_source_full_qualification": "PUBLIC-QUALIFICATION996.json",
+  "public_source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "public_source_provenance": "SOURCE-PROVENANCE996.json",
+  "public_source_snapshot_exact": true,
+  "public_source_snapshot_version": 996,
+  "rebuild_requires_pinned_external_inputs": true,
+  "recorded_runtime": {
+    "compute": "gpu",
+    "context_tokens": 8192,
+    "evidence_scope": "Original successful995-to996 installation event, authenticated against original command streams; no new configuration change or live idle claim.",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "preservation_is_recommendation": false,
+    "raw_configuration": {
+      "bytes": 140,
+      "sha256": "3183745bb5fa44037951053be782a4f6384a7942f9a7fb5bb66d45bfba1d33b1"
+    },
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "runtime_members": 99,
+  "runtime_preservation_contracts": 9,
+  "schema": "hepta.actual996-installed-public-source.checkpoint.v1",
+  "selected_runtime_is_recommendation": false,
+  "source_parent_version": 995,
+  "source_publication": "EXACT_ACTUAL996_SOURCE_AND_ORIGINAL_RECIPE_PROJECTED",
+  "version_code": 996,
+  "version_code_scope": "Exact public production source and original normal995-to996 installation; controller publication and Phone business acceptance are separate.",
+  "version_name": "0.996.0-local-bg-litert",
+  "workspace_cleanup": {
+    "all_redundancy_removed": false,
+    "historical_first25": {
+      "all_process_file_descriptors_observed": false,
+      "all_redundancy_removed": false,
+      "exit_code": 0,
+      "observed_free_delta_bytes": 1391300608,
+      "original_job_suffix": "2fd40",
+      "original_terminal_and_release_bytes_retained": 410442,
+      "other_concurrent_disk_changes_excluded": false,
+      "output_complete": true,
+      "output_durable": true,
+      "passed": true,
+      "phone_operations": 0,
+      "process_files_removed": 65839,
+      "removed_allocated_bytes": 1393782784,
+      "result": {
+        "bytes": 15542,
+        "record": "old-session-cleanup-final-r1/RESULT.json",
+        "sha256": "109569f2b2fad363fbb17540c0a7d8706c6ebff00d9a6229a6115e660675e211"
+      },
+      "scope": "First batch of 25 own, released, no-business-Start old sessions. Other 158 or unknown/business/foreign scopes remain held.",
+      "session_directories": 25,
+      "stderr_bytes": 0
+    },
+    "latest_exact_duplicate_batch": {
+      "directories_removed": 26,
+      "exit_code": 0,
+      "files_removed": 6607,
+      "groups": 25,
+      "observed_free_delta_bytes": -195563520,
+      "original_job_suffix": "31872",
+      "other_concurrent_disk_changes_excluded": false,
+      "output_complete": true,
+      "output_durable": true,
+      "passed": true,
+      "phone_operations": 0,
+      "removed_allocated_bytes": 346775552,
+      "removed_logical_bytes": 331404377,
+      "result": {
+        "bytes": 524518,
+        "sha256": "ce1f38084cf671b0eedbe4629bed2dfae7507ce22505cc1a9a7ea525ab8377e5"
+      },
+      "scope": "Six old994 build intermediate groups and1482 duplicate leaves in19 released sessions; original results, images, model output, complete JARs/APKs and active dependencies retained."
+    }
+  }
+}
