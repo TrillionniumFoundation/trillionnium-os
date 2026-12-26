@@ -1,0 +1,19 @@
+{
+  "added_sources": [],
+  "changed_sources": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+  ],
+  "parent_source_manifest": {
+    "bytes": 158109,
+    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
+  },
+  "removed_sources": [],
+  "schema": "hepta.actual996-to997.approved-source-delta.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+  },
+  "source_parent_version": 996,
+  "version_code": 997
+}

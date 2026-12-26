@@ -32,6 +32,14 @@ final class GeneralAppNotallyEditOrigin {
                 &&!config.modelOnlyQualification&&"npu".equals(config.compute)
                 &&config.contextTokens==8192&&config.threads==4;
     }
+    /** Only pinned ordinary text routes retain this live new-note handoff.
+     * Qwen GPU keeps its ordinary per-action model loop; this is not a typed proposal. */
+    static boolean ordinaryConfiguration(LocalRuntimeConfig config){
+        return miniConfiguration(config)||(config!=null&&config.profile==ModelProfile.QWEN35_4B
+                &&config.profile.runtimeAdmissionAvailable&&"gpu".equals(config.compute)
+                &&config.contextTokens==8192&&config.threads==4
+                &&!config.visualObservationOnly&&!config.modelOnlyQualification);
+    }
     /** Called only after the original action result was written, and requires
      * the very claim whose synchronous input returned true. JSON alone fails. */
     static GeneralAppNotallyEditOrigin returned(Object liveRun,GeneralAppNotes.Progress progress,

@@ -1,42 +1,48 @@
-# 构建 994 源码
+# 构建 997 源码
 
-994 直接承接 993 完整源码。860 份源码、571 份 Java 中，858 份逐字保持；只更新 AndroidManifest.xml 的版本和 LocalModelImport 的安静窗口样本保留。实际完整构建产生 2561 个类，相对 993 有 2560 个类逐字相同，只有 LocalModelImport.class 变化，没有类新增或删除。
+997 的直接生产父版是实际 996；本次公开目录由已发布的 994 更新到 997。两条比较轴分别保留，版本化历史文件不删除。
 
-[实际构建与签名摘要](PUBLIC-BUILD-RESULT994.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS994.json) · [当前完整 HOST 回归](PUBLIC-QUALIFICATION994.json) · [源码差分](SOURCE-DELTA994.json) · [原生库继承](NATIVE-RUNTIME-CLOSURE994.json)
+[实际构建摘要](PUBLIC-BUILD-RESULT997.json) · [完整 HOST 资格](PUBLIC-QUALIFICATION997.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS997.json) · [994→997 源码与类差分](SOURCE-CLASS-DELTA994-997.json) · [996→997 源码差分](SOURCE-DELTA997.json) · [原生库闭包](NATIVE-RUNTIME-CLOSURE997.json)
 
-## 本次变化与保留边界
+## 变化边界
 
-LocalModelImport 在最多八个安静期样本中保留第一个时间锚点，并淘汰中间旧样本，使有界样本窗口仍覆盖原规定安静期。修改前先验证输入；owner、设置 lease、journal、完整 hash、复制、发布和 abort 要求保持。本改动没有更换模型、GPU/NPU 加载路径或原生 worker。
+公开增量保留 995、996 已有的 Qwen 当前输入来源、Mini5 分阶段导入与清理、有限航班查询语法、计算器当前窗口校验及 Xiaomi 初始内容处理。具体文件和完整字节哈希见差分，不将这些继承变化记作 997 新增行为。
 
-993 的三个业务修复全部保留：携程完整图比较复用同次计算的索引，京东查询与已允许的关闭登录页提示保持。原 2500 毫秒动作时效、完整图、节点和 owner/window 身份、授权、900/120 秒控制器期限及业务预算均未放宽。HOST 边界回归不能替代 Android 现场耗时或业务完成证明。
+997 相对 996 只改变 Manifest 版本与 GeneralAppObservation 的 16 行计算器提示：仅当已有受证实的清除观察、当前表达式为空、且接受键数量为零时，说明显示的 0 是清除后状态并提示从已允许的键开始输入。它不自行点击，不改变表达式、按键映射、清除证明、owner/window 绑定或完成验收。LFM3 的 typed calculator 与 Mini5 通用模型路线仍分别验收。
 
-## 已有实际资格
+完整源码 860 份，其中 Java 571 份；相对 996 有 858 份逐字相同。完整 JAR 2577 个类，2544 个逐字相同，33 个变化类全部属于 Observation 家族，没有类新增或删除。995→996 的精确匿名类重命名例外没有加入本次后继。
 
-实际八步构建和原七步签名成功；原签名输入、签名时资格与签名回执保持原件。之后对同一 994 完整 JAR 执行九条原 HOST 命令，所有返回码为零。九个资格角色合计 1261 次用例调用、4423 项检查：
+## 实际完整 JAR 资格
 
-| 角色 | 用例调用 | 检查 |
+原九命令矩阵、995 两套、996 三套以及 CalcClear 38 案都对同一实际 997 完整 JAR 重新执行，生产类无 overlay。十五个角色合计 1460 次 authored 用例调用；原套件记录 6146 项检查，另有 CalcClear 五个 CodeSource 来源检查，共 6151。各套件边界有重叠，不表示 1460 种独立能力。CalcClear 的 137 项语义断言与五项来源检查分别记录。
+
+| 角色 | 用例调用 | 原套件检查 |
 | --- | ---: | ---: |
-| Engine / OPLOWER0 | 239 | 414 |
-| 京东查询提示 | 14 | 76 |
-| 过期动作可观察性 | 22 | 152 |
-| 业务针对性边界 | 31 | 130 |
-| 航班 Java 与短信页 | 177 | 277 |
-| 航班 Python 配对与短信页 | 116 | 118 |
-| Gemma 计算器合同 | 183 | 350 |
-| Mini5 / Xiaomi 与嵌套输入配对 | 437 | 1519 |
-| Mini5 导入安静窗口 | 42 | 1387 |
+| engine_oplower0 | 239 | 414 |
+| jd_query_guidance | 14 | 76 |
+| stale_observability | 22 | 152 |
+| targeted_business | 31 | 130 |
+| typed_flight_query | 177 | 277 |
+| typed_flight_pair | 116 | 118 |
+| gemma_calculator | 183 | 350 |
+| mini_xiaomi | 437 | 1519 |
+| mini5_import_quiet_window | 42 | 1387 |
+| qwen_gpu_notally_live_origin | 38 | 113 |
+| mini5_fixed_staging_cleanup | 23 | 725 |
+| flight_readable_owner | 38 | 567 |
+| calculator_current_window | 41 | 46 |
+| xiaomi_initial_content | 21 | 135 |
+| calculator_clear_guidance | 38 | 137 |
 
-这些是含重叠边界的套件用例调用，不是 1261 种独立业务。测试只编译 harness，生产类来自同一完整 JAR，没有 production overlay、生产重编译、手机操作或模型推理。另列的 31 项先前原生合同是历史记录，本轮没有执行 ARM worker，不额外计入此总数。此次补齐的完整回归发生在原签名之后，不回写原签名时资格。
+31 项历史原生合同没有在本轮重新执行，不计入上述总数。本轮 HOST 资格不含手机输入、真实模型推理、硬件放置证明或 CPU/NPU 数值等价证明；签名、安装、核心业务与 49 应用首页验收须另用各自实际回执。
 
 ## 按公开入口构建
 
-提供 EXTERNAL-INPUTS.json 固定的五个工具、八个编译依赖和 99 个运行时文件，在全新输出目录执行：
+提供 EXTERNAL-INPUTS.json 固定的五个工具、八个编译依赖及 99 个运行时文件，在全新输出目录执行：
 
     python3 -I -B build/verify_public_source.py --root .
-    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public994-output
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public997-output
 
-公开入口绑定实际 994 完整类清单、JAR、DEX、资源和构建身份；原八条工具命令保持。直接原生父合同复用已公开的 NATIVE-RUNTIME-CLOSURE993.json，并核对固定完整文件哈希、明确 schema、993 版本和全部 77 成员；当前 994 闭包与父源码、JAR、unsigned APK 及当前输出分别绑定。本次只生成和核验公开投影，没有重新运行公开构建入口。
+公开入口仍使用原八条工具命令，严格核完整类清单、JAR、DEX、资源和构建身份。直接原生父合同 NATIVE-RUNTIME-CLOSURE996.json 是原始实际 996 闭包的无路径公开投影；当前 997 闭包与父源码、JAR、unsigned APK 和当前输出分别绑定。77 个原生文件全部逐字继承，99 个运行时成员、普通 worker 及既有诊断 worker 不变。本次仅准备公开投影，没有重新执行公开构建。
 
-全部 77 个原生文件逐字继承，新增、替换和删除均为零；其中 73 件在 lib、4 件是 LiteRT 资产。普通 worker 和既有 GDN 诊断 worker 不变；OPLOWER0 仍仅为隔离诊断选项，不表示全 F32，也不放宽六项数值门。
-
-991/993 的版本化历史证据继续保留。公开包不含模型权重、APK、用户指令、AX、截图、私有测试夹具或凭据。994 安装、京东/携程/便签业务、49 应用首页检查及新的数值比较须分别引用真实设备结果；本页与上述 HOST 回归不声称这些设备验收已经通过。
+原完整图、动作时效、权限、交易确认、900/120 秒控制器期限及业务预算不因本次提示变化而放宽。公开包不含模型权重、APK、用户任务、AX、截图、私有测试夹具或凭据。

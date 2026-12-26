@@ -131,6 +131,39 @@ final class GeneralAppFlightResult {
                 +SPACE+"(?:的|[，,])?"+SPACE+PLAIN_QUERY_DATE+PLAIN_QUERY_SUFFIX);
         private static final Pattern PLAIN_QUERY_CITY_CONJUNCTION=Pattern.compile(".{2,}(?:和|与|及|并).{2,}");
 
+
+        // Optional read-only verification/report clauses are part of the same
+        // complete owner. No substring extraction, booking intent or unknown
+        // constraint is dropped; the original literal query guards still apply.
+        private static final String READ_REPORT_JOIN=SPACE+"(?:以及|和|及|与|[、，,])"+SPACE;
+        private static final String READ_REPORT_FROM="(?:出发地|出发城市|始发地)";
+        private static final String READ_REPORT_TO="(?:目的地|到达城市|目的城市)";
+        private static final String READ_REPORT_DATE="(?:(?:出发|出行|查询)?日期)";
+        private static final String READ_REPORT_VERIFY="(?:核对|确认|核实)"+SPACE+"(?:"
+                +READ_REPORT_FROM+READ_REPORT_JOIN+READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_DATE+"|"
+                +READ_REPORT_FROM+READ_REPORT_JOIN+READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_TO+"|"
+                +READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_FROM+READ_REPORT_JOIN+READ_REPORT_DATE+"|"
+                +READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_FROM+"|"
+                +READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_FROM+READ_REPORT_JOIN+READ_REPORT_TO+"|"
+                +READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_FROM+")";
+        private static final String READ_REPORT_VISIBLE="(?:列出|返回|查看|读取)"+SPACE
+                +"(?:(?:页面(?:上)?|结果页(?:中|上)?)(?:实际|当前|明确)?(?:显示|展示)的"
+                +"|(?:当前|实际)?可见的?|真实)?航班"+READ_REPORT_JOIN+"(?:价格|票价)";
+        private static final String READ_REPORT_TRANSACTION="(?:预订|预定|订票|下单|提交订单|付款|支付)";
+        private static final String READ_REPORT_DENY="(?:不|不要)"+READ_REPORT_TRANSACTION
+                +"(?:(?:或|和|及|、)(?:不|不要)?"+READ_REPORT_TRANSACTION
+                +"|(?:也不|也不要)"+READ_REPORT_TRANSACTION+"){0,3}";
+        private static final String READ_REPORT_ONLY="(?:只|仅)(?:查询|查看|浏览)"
+                +"(?:"+SPACE+"(?:[，,、]"+SPACE+")?"+READ_REPORT_DENY+")?";
+        private static final String READ_REPORT_CLAUSE="(?:"+READ_REPORT_VERIFY+"|"+READ_REPORT_VISIBLE
+                +"|"+READ_REPORT_ONLY+"|"+READ_REPORT_DENY+")";
+        private static final String READ_REPORT_SEPARATOR=SPACE
+                +"(?:[，,；;。.]"+SPACE+"(?:并且|并|且)?|并且|并|且)"+SPACE;
+        private static final String READ_REPORT_TAIL="[，,；;。.]"+SPACE+READ_REPORT_CLAUSE
+                +"(?:"+READ_REPORT_SEPARATOR+READ_REPORT_CLAUSE+"){0,5}"+SPACE+"[。.]?"+SPACE;
+        private static final Pattern READ_REPORT_DATE_FIRST=Pattern.compile(PLAIN_QUERY_DATE_FIRST.pattern()+READ_REPORT_TAIL);
+        private static final Pattern READ_REPORT_ROUTE_FIRST=Pattern.compile(PLAIN_QUERY_ROUTE_FIRST.pattern()+READ_REPORT_TAIL);
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false,plainQuery=false;
@@ -150,6 +183,8 @@ final class GeneralAppFlightResult {
                         if(!m.matches()){
                             m=PLAIN_QUERY_DATE_FIRST.matcher(owner);plainQuery=true;
                             if(!m.matches())m=PLAIN_QUERY_ROUTE_FIRST.matcher(owner);
+                            if(!m.matches())m=READ_REPORT_DATE_FIRST.matcher(owner);
+                            if(!m.matches())m=READ_REPORT_ROUTE_FIRST.matcher(owner);
                         }
                         if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
                     }

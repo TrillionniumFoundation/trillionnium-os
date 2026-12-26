@@ -70,7 +70,7 @@ def build(args):
     lock = load(root / "EXTERNAL-INPUTS.json")
     need(lock.get("complete_owner_build_bound") is True, "successor owner build pins are pending; do not build this draft")
     version_code, version_name = manifest["version_code"], manifest["version_name"]
-    need(version_code == 994 and version_name == "0.994.0-local-bg-litert", "exact public 994 release")
+    need(version_code == 997 and version_name == "0.997.0-local-bg-litert", "exact public 997 release")
     need(lock["schema"] == "hepta.public-successor.external-inputs.v1"
          and lock["version_code"] == version_code and lock["version_name"] == version_name, "external manifest version")
     config = load(args.config)
@@ -92,25 +92,25 @@ def build(args):
         checked(args.runtime_root / name, row)
     native = {n: row for n, row in runtime.items() if n.endswith(".so")}
     additions = lock["native_addition_members"]
-    need(additions == {}, "994 has no added native member")
-    need(lock["native_parent_manifest"] == "NATIVE-RUNTIME-CLOSURE993.json"
-         and lock["native_parent_manifest_pin"] == {'bytes': 25190, 'sha256': '774b44f50faef9613d609e9a28333c86a13693a82e3f8aab434c069b563b64ac'},
-         "fixed published993 complete native parent pin")
-    parent_manifest = checked(root / "NATIVE-RUNTIME-CLOSURE993.json", lock["native_parent_manifest_pin"])
+    need(additions == {}, "997 has no added native member")
+    need(lock["native_parent_manifest"] == "NATIVE-RUNTIME-CLOSURE996.json"
+         and lock["native_parent_manifest_pin"] == {'bytes': 25190, 'sha256': '4ea13d51d4b8440d063ac2baf7d9138fcb8c2c8618d13e71647fa7143871e5ae'},
+         "fixed published996 complete native parent pin")
+    parent_manifest = checked(root / "NATIVE-RUNTIME-CLOSURE996.json", lock["native_parent_manifest_pin"])
     parent_native = load(parent_manifest)
-    need(parent_native["schema"] == "hepta.public993.native77-inheritance.v1"
-         and type(parent_native["version_code"]) is int and parent_native["version_code"] == 993
+    need(parent_native["schema"] == "hepta.public996.native77-inheritance.v1"
+         and type(parent_native["version_code"]) is int and parent_native["version_code"] == 996
          and parent_native["passed"] is True and parent_native["native_member_count"] == 77
          and parent_native["runtime_member_count"] == 99
          and parent_native["added"] == parent_native["changed"] == parent_native["removed"] == {}
          and len(parent_native["native_members"]) == 77 and native == parent_native["native_members"],
-         "direct993 complete77 native bytes retained")
-    need(lock["native_closure_manifest"] == "NATIVE-RUNTIME-CLOSURE994.json", "exact current native closure")
-    closure_manifest = checked(root / "NATIVE-RUNTIME-CLOSURE994.json", lock["native_closure_manifest_pin"])
+         "direct996 complete77 native bytes retained")
+    need(lock["native_closure_manifest"] == "NATIVE-RUNTIME-CLOSURE997.json", "exact current native closure")
+    closure_manifest = checked(root / "NATIVE-RUNTIME-CLOSURE997.json", lock["native_closure_manifest_pin"])
     closure = load(closure_manifest)
-    need(closure["schema"] == "hepta.public994.native77-inheritance.v1" and closure["passed"] is True
-         and type(closure["version_code"]) is int and closure["version_code"] == 994
-         and type(closure["source_parent_version"]) is int and closure["source_parent_version"] == 993
+    need(closure["schema"] == "hepta.public997.native77-inheritance.v1" and closure["passed"] is True
+         and type(closure["version_code"]) is int and closure["version_code"] == 997
+         and type(closure["source_parent_version"]) is int and closure["source_parent_version"] == 996
          and closure["native_member_count"] == 77 and closure["runtime_member_count"] == 99
          and closure["added"] == closure["changed"] == closure["removed"] == {}
          and closure["native_members"] == closure["parent_native_members"] == native
@@ -120,12 +120,12 @@ def build(args):
          and closure["source_manifest"] == pin(root / "PUBLIC-SOURCE-MANIFEST.json")
          and closure["compiled_app"] == lock["owner_complete_jar"]
          and closure["unsigned_apk"] == lock["owner_complete_unsigned_apk"],
-         "current994 complete native closure and parent/artifact binding")
+         "current997 complete native closure and parent/artifact binding")
     need({n: native.get(n) for n in ADDITIONS991} == ADDITIONS991,
          "historical isolated GDN1 OPLOWER0 diagnostic worker unchanged")
-    need(lock["current_native_parent_version"] == 993 and lock["current_native_retained"] == 77
+    need(lock["current_native_parent_version"] == 996 and lock["current_native_retained"] == 77
          and lock["current_native_added"] == 0 and lock["current_native_replaced"] == 0,
-         "994 direct native inheritance metadata")
+         "997 direct native inheritance metadata")
     need(len(native) == 77 and sum(n.startswith("lib/") for n in native) == 73
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",

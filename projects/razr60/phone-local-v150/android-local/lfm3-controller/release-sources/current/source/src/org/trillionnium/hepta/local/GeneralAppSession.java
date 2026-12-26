@@ -999,6 +999,14 @@ final class GeneralAppSession {
             }catch(Exception failure){pending.retire();clearConfirmation(pending);throw failure;}
         }
         void clearConfirmation(GeneralAppConfirmation expected){if(confirmation==expected){confirmation=null;session.changed();}}
+        void initialProductContentPending(int cycle,boolean continuing){
+            requireCurrent();
+            if(actions!=0||modelRounds!=0||!consumedAttempts.isEmpty()||round!=null||inModelCall)
+                throw new IllegalStateException("GENERAL_PRODUCT_INITIAL_STATUS_AFTER_EFFECT");
+            session.state(this,continuing?"小米商城首页内容尚未就绪，正在原任务剩余时间内重新只读观察（"
+                    +cycle+" / "+GeneralAppObservation.MAX_INITIAL_PRODUCT_CAPTURES+"）……"
+                    :"小米商城首页内容仍未就绪，已停止等待；没有派发模型决策或应用输入。");
+        }
         long workDeadline(){return resource.expires-30000;}
         public boolean cancelled(){return stopped()||session.active!=this;}
         @Override boolean cancelWorkerDrained(){GeneralAppPermissionPreparation permission=permissionPreparation;
