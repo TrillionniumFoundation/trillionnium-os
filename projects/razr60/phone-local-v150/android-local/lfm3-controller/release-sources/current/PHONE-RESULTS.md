@@ -1,12 +1,30 @@
 # Phone results by actual installed version
 
-## Actual637: normal installation and C/U publication completed
+## Actual640: complete original installation and C/U; business pending
+
+The later normal637→640 installation is verified from the complete **55,484,841-byte original result**, SHA-256 `362d875d95f2a18d86f1bcb3721776a5a7d007521c9e1637a8e723d0dda1e19e`. All three41336-file/4652-directory/7-root archives agree. The143-byte LFM3 NPU/8192/4 configuration, complete selected model, ordinary preferences, accessibility and optional model presence are preserved. The complete original3264 commands were independently read:3129 returned0 and135 returned the original permitted absence code40, all with empty stderr. This is original installation evidence, not a perpetual idle/runtime claim.
+
+C640/U640 publication then passed all22 HOST loaders and supervisor validate-only with31 sources,23 direct dependencies,9 nested dependencies and34 frozen entries. The publication's662-byte stderr consists only of inherited Xiaomi SyntaxWarnings. It started no Phone task. No640 business completion is claimed by this deployment checkpoint. The public tree still denotes637 until the separate640 projection is ready. [Actual640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+
+The subsequent640 Ctrip create passed installed identity, then refused a preexisting other controller before creating its own UI/helper or dispatching Start; inputs remained0. It is an admission refusal, not a completed Ctrip business attempt. [Original refusal](PHONE-CTRIP640-PRECREATE-FACTS.json)
+
+## Actual637: Gemma and LFM3 both passed the full Notally workflow
+
+Each Root-executed case used one local proposal and five accepted children: create, type title, type body, leave and reopen the unique title. Fresh owned AX proved exact title/body without trimming or normalization. The common body was **会议时间 09:30，编号 001234，预算 199.00 元。** Titles were **本地验收637GEMMAA01** and **本地验收637LFM3A01**. Independent goal/runtime/target/workflow/cleanup are true despite model_reported_complete=false.
+
+Gemma GPU4096/4 reported154 input/65 output tokens, SDK output29.84736589 tokens/s and2311ms inference, with6940ms request-operation time and a separate18657ms preparation interval. MTP is explicitly OFF. LFM3 HTP0/8192/4 reported219/53 tokens,41.68085520 decode tokens/s,116.642ms SDK TTFT,5021ms App and4997.617ms native time. Different tokenizers, exact-output grammars, input rendering, context and output budgets prevent a controlled throughput ranking.
+
+Both tasks recorded zero physical-main/cover and HOST target-App inputs. Hepta UI interaction was not zero: one Start for Gemma, five configuration inputs plus Start for LFM. Neither needed human business confirmation. Gemma cleanup is proved by Binder/worker absence; its Java exit_code is null. LFM's final model exit is0. Inner cleanup and both owned outer releases passed; cleanup-only release summaries with default goalfalse do not revoke the earlier full business proofs. [Full comparison](NOTALLY637-MODEL-COMPARISON.md) · [Gemma originals](PHONE-NOTALLY637-GEMMA-FACTS.json) · [LFM originals](PHONE-NOTALLY637-LFM3-FACTS.json)
+
+After these completed cases and releases, a later Ctrip create rejected a changed APK before UI creation or Start. The new installation was independently joined to640. Neither637 success is transferred to640. [Identity-change facts](PHONE-POST637-IDENTITY-CHANGE.json)
+
+## Historical637 deployment checkpoint before the two Note cases
 
 The original actual633→637 normal installation completed with exit0, complete durable output and stderr0. The actual APK SHA-256 is `f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3`; source/build parent636 and installed predecessor633 are recorded separately. The complete original result is55,426,412 bytes / `c886fdfbe3ce519d422e55ec91dc6eace4d806c1f72100376139a6472450651f`. Before/preinstall/after archives match across41,220 files,4,644 directories and7 roots. The140-byte Qwen NPU/8192/4 configuration was preserved exactly.
 
 C637-r2/U637-r2 were then published from that actual result. All31 sources,23 direct dependencies,9 nested dependencies and34 frozen entries are bound; all22 HOST loaders and supervisor validate-only passed. The publication's stderr contains662 bytes of inherited Xiaomi SyntaxWarnings, so it is not reported as stderr0. Two earlier HOST publication failures are retained: an archive metadata-label mismatch, followed by two missing Start-consumer version constants. They did not operate the Phone; the APK was not reinstalled to fix C/U. The earlier normal attempt's foreign-display refusal also remains recorded.
 
-This checkpoint adds **zero new637 business passes**. It verifies deployment and controller availability only. Later model imports, settings changes and business tasks require their own original results. The installation's Qwen stream is not a perpetual current-runtime claim. [Actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [Source/build reuse](PUBLIC-BUILD-REUSE637.json) · [Ordinary physical-main entry: source support, not phone-tested](ORDINARY-MAIN637-LOCAL-START.md)
+That earlier deployment-only checkpoint added **zero business passes at its publication time**; the later two original637 Note results are recorded above. It verifies deployment and controller availability only. Later model imports, settings changes and business tasks require their own original results. The installation's Qwen stream is not a perpetual current-runtime claim. [Actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [Source/build reuse](PUBLIC-BUILD-REUSE637.json) · [Ordinary physical-main entry: source support, not phone-tested](ORDINARY-MAIN637-LOCAL-START.md)
 
 ## Historical pre-install checkpoint: peer633,637 then uninstalled
 

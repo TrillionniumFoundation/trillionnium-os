@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.public.notally637.original-case.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "actual_version": 637,
+  "actual_signed_apk_sha256": "f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3",
+  "case": "Gemma 4 E2B / LiteRT-LM",
+  "execution": "Root original Phone task, independently audited from HOST originals",
+  "business": "NotallyX create, save, leave, reopen, literal title/body readback",
+  "target_package": "com.philkes.notallyx",
+  "target_version_code": 71140,
+  "runtime": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "gemma4-e2b-litert021-gpu-text",
+    "compute": "gpu",
+    "context_tokens": 4096,
+    "threads": 4
+  },
+  "business_passed": true,
+  "independent_controller": {
+    "goal_verified": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "tool_workflow_complete": true,
+    "cleanup_known": true
+  },
+  "model_reported_complete": false,
+  "payload": {
+    "title": "本地验收637GEMMAA01",
+    "body": "会议时间 09:30，编号 001234，预算 199.00 元。",
+    "title_sha256": "db4edb8cd664736d188835ff671fc29528931ad546d4a46bb8faeed83d9d23ce",
+    "body_sha256": "140eb1b960ba628dd1af66537acb0c75b574583f9bac1f798d526c68147ce4f4"
+  },
+  "model_rounds": 1,
+  "routing_model_requests": 0,
+  "accepted_tool_children": 5,
+  "children": [
+    {
+      "index": 1,
+      "role": "create_note",
+      "action": "click",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "677217a827510bbdf2d7076bf3b19ebcaa6350e83472040dd79bcc4fd4b94bd4"
+    },
+    {
+      "index": 2,
+      "role": "title_value",
+      "action": "type",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "bd97050830a27c4d0519758cc2044bec31121b7d094c3ddf6be51787794915bb"
+    },
+    {
+      "index": 3,
+      "role": "body_value",
+      "action": "type",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "8b286f0acee90a413a71446003e9cefbf42113de8ab8ff33ffa6ce2761c882a7"
+    },
+    {
+      "index": 4,
+      "role": "leave_created_editor",
+      "action": "back",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "04773b73f0afb8f5c8272d8db59edb82624aace7e8e08194a59a69c15ba6e350"
+    },
+    {
+      "index": 5,
+      "role": "reopen_exact_title",
+      "action": "click",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "c049d413efda2ed7443341eaa7bef9d504fcd8d76f812a434fe6301930c376aa"
+    }
+  ],
+  "inputs": {
+    "host_Hepta_UI_total_recorded": 1,
+    "host_Hepta_Start_input_delta": 1,
+    "host_target_App_inputs": 0,
+    "physical_main_inputs": 0,
+    "physical_cover_inputs": 0,
+    "human_confirmations_after_Start": 0,
+    "external_model_requests": 0,
+    "actual_local_virtual_key_events_for_two_type_commits": 4
+  },
+  "result_scope": "fresh owned AX after accepted local edits, leave-editor and exact unique-title reopen; no body normalization",
+  "database_byte_equality_claimed": false,
+  "model_output_is_success_proof": false,
+  "cleanup": {
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "target_live_tasks_absent": true,
+    "target_recents_tasks_absent": true,
+    "inner_display_cleanup_known": true,
+    "model_receipt_valid": true,
+    "model_exit_code": null,
+    "owned_outer_release_verified": true,
+    "other_tasks_modified": false,
+    "release_cleanup_only_goal_default_does_not_revoke_business_pass": true,
+    "engine_close_returned": true,
+    "owned_binder_death_observed": true,
+    "unbind_returned": true,
+    "worker_absence_samples": 2,
+    "exit_code_interpretation": "Java process exit_code is null; native engine close/Binder death/unbind and current absence establish cleanup"
+  },
+  "metrics": {
+    "tool_begin_to_reopened_AX_ms": 7516,
+    "task_created_to_reopened_AX_ms": 35110,
+    "input_tokens": 154,
+    "output_tokens": 65,
+    "SDK_reported_output_tokens_per_second": 29.847365888270414,
+    "SDK_inference_ms": 2311,
+    "generate_operation_total_elapsed_ms": 6940,
+    "input_budget_no_decode_prefill_ms": 253,
+    "prepare_submit_to_prepared_ms": 18657,
+    "SDK_TTFT_ms": null,
+    "executor_stats_raw": "ExecutorStats(moduleName=LLM, metrics={plain_steps=65.0}, latenciesInMicroseconds={plain_step_time=2172056}, substats=[])",
+    "worker_peak_RSS_MiB": 996.17578125,
+    "worker_RSS_before_MiB": 757.02734375,
+    "worker_RSS_after_MiB": 963.5703125,
+    "memory_measurement_scope": "worker RSS/HWM; not total GPU/device allocation, not whole-task system peak"
+  },
+  "evidence": {
+    "terminal": {
+      "bytes": 215405,
+      "sha256": "d2181a386c91a816697bb3643978ef92127f8a0baf4f1e6fa1086d78e54323f1"
+    },
+    "resource": {
+      "bytes": 6925,
+      "sha256": "42574042ab5c76d3bc6c619a20348855863facd278cf4ceee4a3d716f9f7bed6"
+    },
+    "model_receipt": {
+      "bytes": 3561,
+      "sha256": "1921730bac4fac28a5ab7e503f028ef6b278a36d92eb3b49b617039a478fbd12"
+    },
+    "controller_state": {
+      "bytes": 31727,
+      "sha256": "ee5127657f66a84efe791d06cbdce3bf986b37a7a00ea260b8bd77aa69df2db2"
+    },
+    "runtime": {
+      "bytes": 154,
+      "sha256": "e716f09cc73ed7d5525e75893591a2bbdf3a12321ec00edc9374ab2cf119dbb9"
+    },
+    "fresh_reopened_AX": {
+      "bytes": 16977,
+      "sha256": "7a656543fbe09ca2de0db2d481cf67c457918881497977cfeb647473b67bffda"
+    },
+    "last_AX": {
+      "bytes": 16977,
+      "sha256": "af435187eac66bfd38cb66ca2bec1b5ead6be967ab02101a06393549dc31c557"
+    },
+    "release_state": {
+      "bytes": 26280,
+      "sha256": "0d1a19fe4891ec6c608f9e127a8d7c8fedb2e90febe77bd0ba7c765676563692"
+    },
+    "mtp_static": {
+      "bytes": 12400,
+      "sha256": "4b750b31ee09bbb5027b11c835d4db1ea39c06ec9bbef2d6f845b69fbc10486c"
+    }
+  },
+  "no_new_Phone_operation_by_this_audit": true,
+  "no_model_rerun_by_this_audit": true,
+  "current_Phone_identity_claimed": false,
+  "sdk": {
+    "name": "LiteRT-LM",
+    "version": "0.21.0",
+    "backend_requested": "GPU",
+    "hardware_execution_independently_verified": false,
+    "module_sha256": "5cd4a438dabd96fb337b10da3d6a79a7f23dbe469b2a687ad6ffe0c6ee3a2a42",
+    "mtp": "explicit OFF at Engine, Conversation and prefill-only Session"
+  },
+  "constraints": {
+    "type": "JSON Schema",
+    "contract": "hepta.litert021.note-owner-exact-schema.v1",
+    "title_and_content": "const equal to fields parsed from complete original instruction",
+    "input_budget_method": "exact_sdk_render_no_decode_prefill_before_generate",
+    "rendered_input_utf8_bytes": 574,
+    "rendered_input_sha256": "6afaa147c95dc742ce009c69e7c5db32edcc41194ad5abd7f3a73888a468c060",
+    "max_output_tokens": 256,
+    "manual_input_truncation": false
+  },
+  "original_jobs": {
+    "start": "1a2b14d14ef-d253-2d855",
+    "capture": "1a2b14ebdd7-d253-2d87f",
+    "release": "1a2b14f0c52-d253-2d88b",
+    "all_exit_code": 0,
+    "all_output_complete": true,
+    "all_output_durable": true,
+    "all_stderr_bytes": 0
+  },
+  "limitations": [
+    "Two one-off tasks on the same original637 APK; no controlled or statistically sampled model benchmark.",
+    "Exact field values were constrained in both backends: JSON Schema const for Gemma and GBNF literals for LFM3.",
+    "Tokenizers, input rendering/system/schema, context sizes, output budgets and test-title suffixes differ.",
+    "Gemma SDK output-rate scope differs from LFM3 SDK decode-rate scope; do not divide them into a claimed speedup.",
+    "Gemma preparation is separately timed; LFM native request includes hash/create stages. Report both preparation and request scopes.",
+    "Both backend receipts explicitly lack independent hardware execution verification.",
+    "Successful Note tasks do not settle the earlier Qwen numerical failures, all-App coverage, concurrent human-use or unplugged operation.",
+    "After both original tasks and owned releases, a later create rejected a changed APK. These637 successes are historical; newer Phone installation/controller provenance is being reconciled."
+  ],
+  "source_pins": {
+    "source/src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java": {
+      "bytes": 49382,
+      "sha256": "9ca99f0489becdf1d83c4764b8136d6db8fad0ad376d3ad01d332e0a5259850a"
+    },
+    "source/src/org/trillionnium/hepta/local/GeneralAppLfmNoteProposal.java": {
+      "bytes": 20851,
+      "sha256": "00d6b707789f978c39242ae3ea7849af395b351afd6d1af72a23077d6f8c9653"
+    },
+    "source/src/org/trillionnium/hepta/local/DecisionGrammar.java": {
+      "bytes": 94950,
+      "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
+    },
+    "source/src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "bytes": 205210,
+      "sha256": "b56537a77a87273a712284e375582cb4ad5077fe5d4332cc240fa812f6dd9cdf"
+    }
+  }
+}

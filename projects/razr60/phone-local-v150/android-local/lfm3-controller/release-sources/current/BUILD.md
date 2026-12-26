@@ -1,5 +1,7 @@
 # Reproduce the exact public637 source
 
+The last verified Phone installation is now640. This file still describes the complete637 public source snapshot; a separate640 projection is pending. Do not use this637 recipe or source manifest as a declaration that its output is the installed640 binary. [640 installation facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+
 The current tree contains857 source files and568 Java files. It is the exact input of the original complete637 build, which produced2,539 classes. All eight original steps returned0: javac, D8, resource compilation, resource linking, alignment, alignment verification, package badging and permissions. This publication projects and verifies those completed artifacts; it runs no second build or business suite.
 
 | Artifact | Bytes | SHA-256 |

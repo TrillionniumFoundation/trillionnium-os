@@ -1,8 +1,12 @@
-# 本地模型：实际637与版本化证据
+# 本地模型：实际640与版本化业务证据
 
-637的原安装保留当时Qwen3.5-4B Q4_0 / NPU /8192 /4和完整模型；设置可能随后改变，使用前必须读当前UI，不能把安装时配置当作永久当前值。LFM3 typed航班/商品接线与Gemma固定接收入口已进入637源码，尚不能据此填报新业务PASS、性能或默认最优结论。[637安装/发布](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
+当前实际安装640且本组C640/U640已绑定；其安装时保留LFM3 NPU/8192/4，后续其他设置会话已显示Qwen，因此必须读取当次模型卡和原运行配置，不能把安装配置写成永久当前值。公开生产源码本批仍为637，640独立公开投影另行接合。[640安装与控制器](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
-632 CPU1→HTP1→HTP2→CPU2正式复核保留真实失败：两组后端自身重复性通过，四组跨后端门和四次生成对象格式未通过。历史五case门未重现。本轮模型选择仍应比较相同版本、任务和工具能力下的实际成功与完整耗时。[模型研究](RAZR-LOCAL-MODEL-SELECTION.md) · [脱敏原指标](QWEN632-FOUR-CONTEXT-METRICS.json)
+637上已完成两项真实Notally业务：Gemma4 E2B IT / LiteRT-LM 0.21 / GPU4096 /4，及LFM3-1.7B QAD Q4_0 / NPU8192 /4。各一次本机模型提案自动驱动5个子动作，保存、退出、重开后在新的AX观察中核定精确标题与正文，内外资源均正常释放。两项覆盖一个App，不转记为640通过，也不代表全部App已验收。[完整对照](NOTALLY637-MODEL-COMPARISON.md) · [Gemma原事实](PHONE-NOTALLY637-GEMMA-FACTS.json) · [LFM3原事实](PHONE-NOTALLY637-LFM3-FACTS.json)
+
+Gemma原请求154 prompt/65 output，SDK输出29.8474 tokens/s、SDK inference2311ms，另有prepare18657ms；LFM3原请求219/53，decode41.6809 tokens/s、SDK TTFT116.642ms、App5021ms。任务到最终重开证据分别35.110s与14.576s。分词、提示渲染、上下文、输出预算与标题后缀不同，这不是严格控制的跨模型benchmark。两路都有精确标题正文约束；Gemma MTP由实际DEX三处配置证明OFF，不能解释为开启了推测解码。
+
+632 CPU1→HTP1→HTP2→CPU2正式复核仍保留真实失败：两组后端自身逐字重复通过，四组跨后端门和四次生成对象格式未通过，历史五case门未重现。一次短笔记成功不能推导数值门通过或一般应用准确率。[模型研究](RAZR-LOCAL-MODEL-SELECTION.md) · [脱敏原指标](QWEN632-FOUR-CONTEXT-METRICS.json)
 
 ## 历史632及更早版本的实际记录
 

@@ -1,10 +1,12 @@
-# Hepta phone guide — actual637
+# Hepta phone guide — actual640
 
-Actual637 and C637-r2/U637-r2 are verified. Open **Hepta 本地助手**, choose a model actually present on the Phone, enter a concrete instruction and press ordinary Start. Source review confirms that a physical-main display0/1 entry can create its own target business VD and run the model/tools on the Phone; the product source does not depend on HOST creating an outer Hepta UI display. This particular physical-main entry has not been phone-tested in this checkpoint. [Actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [Ordinary entry source proof](ORDINARY-MAIN637-LOCAL-START.md)
+Actual640 and this project's C640/U640 are verified. Read the current model card before use: installation preserved LFM3 NPU/8192/4, but subsequent settings can change it. This publication keeps the exact637 public source pending a separate640 projection. [640 installation and controller](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
-Read the current model card before use. The installation preserved Qwen NPU/8192/4, but a later settings session can change it. The reviewed637 source includes eligible LFM3/Qwen typed flight/product search; Contacts retains its Qwen gate. These capabilities and HOST qualifications are not new637 business passes. Historical630 LFM3 and632 peer Qwen Note successes keep their original versions.
+Open **Hepta 本地助手**, choose an available local model, enter a concrete instruction and press ordinary Start. The reviewed637 source has a Phone-local path from physical-main display0/1 to its own target business VD, local inference and tools; a HOST-created outer Hepta UI display is not a product prerequisite. That physical-main route has not been phone-tested in this checkpoint, and the637 audit retains its version rather than claiming a new640 physical-main test. [Ordinary entry source proof](ORDINARY-MAIN637-LOCAL-START.md)
 
-Review any specific-operation confirmation in the same owned task window. The original90-second deadline is unchanged; no automatic approval or repeated Start is authorized. A human confirmation remains human participation. Wait for another owner's active configuration/business window to be released by that owner. [Versioned results](PHONE-RESULTS.md) · [Finite matrix](APP-COVERAGE.md)
+On637, Gemma GPU and LFM3 NPU each completed one real Notally task with one model proposal and five automatic Phone actions, including fresh exact title/body readback after reopening. Both tasks cleaned up and released their own outer displays. They cover one App and remain637 results;640 business acceptance is still pending. [Two original cases](NOTALLY637-MODEL-COMPARISON.md)
+
+Review any specific-operation confirmation in the same owned task window. The original90-second deadline is unchanged; do not count human approval as model autonomy. Wait for another owner's active configuration or business window to be released by that owner. A completed HOST create-supervisor does not itself release its Phone display. [Versioned results](PHONE-RESULTS.md) · [Finite matrix](APP-COVERAGE.md)
 
 ## Preserved version-specific controls and examples
 

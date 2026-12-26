@@ -1,4 +1,8 @@
-# Validation: actual637 and versioned evidence
+# Validation: actual640 and versioned637 evidence
+
+## Latest actual640 checkpoint
+
+The original637→640 installation and C640/U640 publication are verified. All41336 files,4652 directories and7 archive roots agree before/preinstall/after;8 runtime contracts and the actual selected model/configuration are preserved. The640 original qualification is288 cases711 checks. Its31-source/23-direct/9-nested/34-freeze controller passed22 HOST loaders and supervisor validate-only, with no Phone task dispatched by publication. Publicsource remains637 pending a separate projection;640 business acceptance is still separate. [640 facts](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
 
 ## Complete source and original build
 
@@ -16,7 +20,7 @@ C637-r2/U637-r2 consumes that original successful result. All31 source files,23 
 
 ## Business and numerical outcomes
 
-This checkpoint adds no new637 business PASS. The historical630 LFM3 and632 peer Qwen Notally successes remain versioned. Earlier Ctrip, Xiaomi, Moto, JD and LFM2.5 failures remain failures. HOME and package inventory are not business coverage. [Phone results](PHONE-RESULTS.md) · [Finite App matrix](APP-COVERAGE.md)
+Two subsequent original637 Notally tasks passed: Gemma GPU and LFM3 NPU each produced one local proposal followed by five automatic Phone actions and exact fresh AX readback after reopening. Both inner cleanup and outer release were verified; [the comparison](NOTALLY637-MODEL-COMPARISON.md) preserves different tokenizers and timing scopes. They are historical637 results, not640 passes. The historical630 LFM3 and632 peer Qwen Notally successes remain versioned. Earlier Ctrip, Xiaomi, Moto, JD and LFM2.5 failures remain failures. HOME and package inventory are not business coverage. [Phone results](PHONE-RESULTS.md) · [Finite App matrix](APP-COVERAGE.md)
 
 The actual632 CPU1→HTP1→HTP2→CPU2 experiment has exact within-backend repeatability but fails all four cross-backend engineering comparisons and all four generated-object format checks. The historical five-case gate was not reproduced. Those results do not measure general App accuracy. [Formal metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
 

@@ -1,42 +1,40 @@
 {
-  "schema": "hepta.public637.checkpoint.v1",
+  "schema": "hepta.actual640-public637.checkpoint.v1",
   "record_date": "2026-12-22",
   "timezone": "America/New_York",
-  "version_code": 637,
-  "version_name": "0.637.0-local-bg-litert",
+  "version_code": 640,
+  "version_name": "0.640.0-local-bg-litert",
   "public_source_snapshot_version": 637,
-  "last_verified_phone_version": 637,
-  "last_verified_phone_version_name": "0.637.0-local-bg-litert",
-  "build_source_parent_version": 636,
-  "actual_installation_predecessor_version": 633,
-  "installation": "PASSED_ORIGINAL633_TO637",
-  "installation_facts": "ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json",
+  "last_verified_phone_version": 640,
+  "last_verified_phone_version_name": "0.640.0-local-bg-litert",
+  "build_source_parent_version": 637,
+  "actual_installation_predecessor_version": 637,
+  "installation": "PASSED_ORIGINAL637_TO640",
+  "installation_facts": "ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json",
   "actual_signed_apk": {
-    "bytes": 80293828,
-    "sha256": "f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3"
+    "bytes": 80412790,
+    "sha256": "69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed"
   },
-  "controller_and_supervisor": "ACTUAL637_R2_BOUND_AND_PUBLISHED",
+  "controller_and_supervisor": "ACTUAL640_R1_BOUND_AND_PUBLISHED",
   "controller_source_count": 31,
   "controller_additional_dependencies": 23,
   "controller_nested_dependencies": 9,
   "controller_loader_count": 22,
   "controller_freeze_entries": 34,
-  "source_publication": "EXACT637_TREE_AND_REUSE_OF_COMPLETED_ORIGINAL_BUILD",
+  "source_publication": "EXACT637_PUBLIC_TREE_RETAINED; ACTUAL640_PROJECTION_PENDING",
   "public_source_files": 857,
   "java_sources": 568,
-  "complete_classes": 2539,
+  "complete_classes": 2547,
   "compiled_app": {
-    "bytes": 7579522,
-    "sha256": "d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a"
+    "bytes": 7594591,
+    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
   },
-  "original_build_steps": 8,
   "new_build_invocations_for_this_publication": 0,
   "new_business_suite_replays": 0,
-  "native_members": 74,
-  "runtime_members": 96,
+  "native_members": 76,
   "runtime_preservation_contracts": 8,
   "phone_business_evidence": {
-    "scope": "637 deployment checkpoint; no new637 business result claimed",
+    "scope": "Actual640 deployment checkpoint; no640 business completion claimed",
     "completed_cases": 0,
     "passes": 0,
     "pending": [
@@ -46,6 +44,15 @@
       "JD",
       "Xiaomi",
       "calculator and remaining Apps"
+    ],
+    "precreate_refusals": [
+      {
+        "app": "Ctrip",
+        "count": 1,
+        "identity_verified": true,
+        "start_dispatched": false,
+        "facts": "PHONE-CTRIP640-PRECREATE-FACTS.json"
+      }
     ]
   },
   "historical632_phone_business_evidence": {
@@ -63,7 +70,7 @@
   },
   "historical630_notally_lfm3_pass": "PHONE-NOTALLY630-LFM3-FACTS.json",
   "historical629_lfm25_failure": "PHONE-NOTALLY629-LFM25-FACTS.json",
-  "historical_previous_status": "STATUS632-PRE637-HISTORICAL.json",
+  "historical_previous_status": "STATUS637-PREBUSINESS-HISTORICAL.json",
   "historical_prepared637_checkpoint": "ACTUAL633-PREPARED637-FACTS.json",
   "historical_failures_relabelled": false,
   "all_app_business_pass": false,
@@ -72,7 +79,7 @@
   "phone_passes_inferred_from_host": 0,
   "runtime_at_original_installation": {
     "schema": "hepta.local-runtime.v2",
-    "model_profile": "qwen3.5-4b-q4_0",
+    "model_profile": "lfm3-1.7b-qad-q4_0",
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4
@@ -83,7 +90,7 @@
   "no_global_device_reservation_claimed": true,
   "host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
   "final_all_redundancy_removed": false,
-  "final_evidence_index": "FINAL-EVIDENCE637.md",
+  "final_evidence_index": "FINAL-EVIDENCE640.md",
   "build_reuse": "PUBLIC-BUILD-REUSE637.json",
   "source_provenance": "SOURCE-PROVENANCE637.json",
   "four_context_numerical_review": {
@@ -99,6 +106,38 @@
   "latest_source_review": "GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md",
   "ordinary_main_source_review": "ORDINARY-MAIN637-LOCAL-START.md",
   "physical_main_start_tested": false,
-  "latest_versioned_facts": "ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json",
-  "production_source_changed_by_this_publication": true
+  "latest_versioned_facts": "ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json",
+  "production_source_changed_by_this_publication": false,
+  "public_source_snapshot_exact": true,
+  "actual640_source_projection": "PENDING",
+  "source_snapshot_is_not_current_phone_binary": true,
+  "public_source_complete_classes": 2539,
+  "public_source_build_reuse": "PUBLIC-BUILD-REUSE637.json",
+  "native_original_members_retained": 74,
+  "native_members_added": 2,
+  "native_members_replaced": 0,
+  "historical637_phone_business_evidence": {
+    "scope": "two Root-executed original Notally tasks; independently audited full records",
+    "completed_cases": 2,
+    "passes": 2,
+    "distinct_Apps_passed": 1,
+    "gemma": "PASS_SAVED_LEFT_REOPENED_LITERAL_READBACK",
+    "lfm3": "PASS_SAVED_LEFT_REOPENED_LITERAL_READBACK",
+    "facts": [
+      "PHONE-NOTALLY637-GEMMA-FACTS.json",
+      "PHONE-NOTALLY637-LFM3-FACTS.json"
+    ],
+    "comparison": "NOTALLY637-MODEL-COMPARISON.md",
+    "strict_cross_model_benchmark": false,
+    "transferred_to640": false
+  },
+  "source_only_CI": {
+    "run_id": 51916584780,
+    "head_sha": "b19c0a425cac0153250b3a678bab63eb2b1256b6",
+    "status": "completed",
+    "conclusion": "success",
+    "proves": "public637 source projection only"
+  },
+  "public637_runtime_members": 96,
+  "actual640_build_and_Q_not_reexecuted": true
 }

@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.public.actual640.ctrip-precreate-refusal.v1",
+  "version": 640,
+  "original_job": "1a2b177b585-d253-2dd8c",
+  "original_exit_code": 2,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "command": "create",
+  "actual_installed_identity_verified": true,
+  "passed": false,
+  "error": "RuntimeError: preexisting recovery controller; no move or delete is allowed",
+  "helper_created": false,
+  "new_outer_display_created": false,
+  "business_start_attempted": false,
+  "business_task_created": false,
+  "hepta_ui_inputs": 0,
+  "main_screen_inputs": 0,
+  "cover_screen_inputs": 0,
+  "business_app_inputs": 0,
+  "direct_private_mutations": 0,
+  "automatic_retry": false,
+  "foreign_controller_modified_or_released": false,
+  "business_completion_or_failure_inferred_from_precreate": false,
+  "original_result": {
+    "bytes": 2574,
+    "sha256": "9d149ce50c19298ec8d4387f00687f9839fd73686d7afe80132bbd9490df03e8"
+  },
+  "original_state": {
+    "bytes": 1442,
+    "sha256": "814c32c29c91d4b7d89c2f86730dfcfee461d202498537c104aa3aa61fa09db8"
+  },
+  "later_foreign_owner_observation": "Original owner released the first scope and subsequently created another configuration/diagnostic scope; this is not current idle authority.",
+  "new_phone_operations_by_this_HOST_audit": 0,
+  "private_owner_device_or_session_material_distributed": false
+}

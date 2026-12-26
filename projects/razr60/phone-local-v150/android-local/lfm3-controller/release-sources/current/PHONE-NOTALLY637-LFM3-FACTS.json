@@ -1,0 +1,247 @@
+{
+  "schema": "hepta.public.notally637.original-case.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "actual_version": 637,
+  "actual_signed_apk_sha256": "f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3",
+  "case": "LFM3-1.7B-QAD-Q4_0 / GenieX",
+  "execution": "Root original Phone task, independently audited from HOST originals",
+  "business": "NotallyX create, save, leave, reopen, literal title/body readback",
+  "target_package": "com.philkes.notallyx",
+  "target_version_code": 71140,
+  "runtime": {
+    "schema": "hepta.local-runtime.v2",
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
+  },
+  "business_passed": true,
+  "independent_controller": {
+    "goal_verified": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "tool_workflow_complete": true,
+    "cleanup_known": true
+  },
+  "model_reported_complete": false,
+  "payload": {
+    "title": "本地验收637LFM3A01",
+    "body": "会议时间 09:30，编号 001234，预算 199.00 元。",
+    "title_sha256": "c31496abb3fc3141fbf0433333e03cd2d20a086755f7243778b21355722ad899",
+    "body_sha256": "140eb1b960ba628dd1af66537acb0c75b574583f9bac1f798d526c68147ce4f4"
+  },
+  "model_rounds": 1,
+  "routing_model_requests": 0,
+  "accepted_tool_children": 5,
+  "children": [
+    {
+      "index": 1,
+      "role": "create_note",
+      "action": "click",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "18470b974fc301a2addb86ef90b3062dd22b60585356076c862c86fdb1783046"
+    },
+    {
+      "index": 2,
+      "role": "title_value",
+      "action": "type",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "d9eca87747f44f723ef129f0c23b8b9e593ad0c2c30e1872f44540be6f5e5fe5"
+    },
+    {
+      "index": 3,
+      "role": "body_value",
+      "action": "type",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "34e17c72712c9e7c4b11caa35450bb49653c254555192c8a3f1e023d4e268c71"
+    },
+    {
+      "index": 4,
+      "role": "leave_created_editor",
+      "action": "back",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "b4961f3a79f45e7da038176616e3f3e242aa5517d9d012a4381d2483f54cfe72"
+    },
+    {
+      "index": 5,
+      "role": "reopen_exact_title",
+      "action": "click",
+      "accepted": true,
+      "physical_input": false,
+      "requires_human_confirmation": false,
+      "model_issued": false,
+      "receipt_sha256": "e5ed7fd305e99e712d1bb799684e4fcd1af0f1a19fc6070d4a6a23d0da8e606c"
+    }
+  ],
+  "inputs": {
+    "host_Hepta_UI_total_recorded": 6,
+    "host_Hepta_Start_input_delta": 1,
+    "host_target_App_inputs": 0,
+    "physical_main_inputs": 0,
+    "physical_cover_inputs": 0,
+    "human_confirmations_after_Start": 0,
+    "external_model_requests": 0,
+    "actual_local_virtual_key_events_for_two_type_commits": 4
+  },
+  "result_scope": "fresh owned AX after accepted local edits, leave-editor and exact unique-title reopen; no body normalization",
+  "database_byte_equality_claimed": false,
+  "model_output_is_success_proof": false,
+  "cleanup": {
+    "broker_exit_code": 0,
+    "broker_output_eof": true,
+    "target_live_tasks_absent": true,
+    "target_recents_tasks_absent": true,
+    "inner_display_cleanup_known": true,
+    "model_receipt_valid": true,
+    "model_exit_code": 0,
+    "owned_outer_release_verified": true,
+    "other_tasks_modified": false,
+    "release_cleanup_only_goal_default_does_not_revoke_business_pass": true
+  },
+  "metrics": {
+    "tool_begin_to_reopened_AX_ms": 7236,
+    "task_created_to_reopened_AX_ms": 14576,
+    "input_tokens": 219,
+    "output_tokens": 53,
+    "SDK_reported_decode_tokens_per_second": 41.680855196776896,
+    "SDK_reported_prefill_tokens_per_second": 1891.5674097618698,
+    "SDK_TTFT_ms": 116.642,
+    "SDK_prompt_ms": 115.777,
+    "SDK_decode_ms": 1271.567,
+    "App_request_elapsed_ms": 5021,
+    "native_request_elapsed_ms": 4997.617,
+    "native_phase_ms": {
+      "hash": 828.807,
+      "vocab": 239.475,
+      "create": 2520.561,
+      "template_tokenize": 14.669,
+      "generate": 1387.464,
+      "destroy": null,
+      "deinit": null
+    },
+    "model_hash_count": 1,
+    "model_create_count": 1,
+    "SDK_init_count": 1,
+    "model_reset_count": 1,
+    "worker_started_this_request": true,
+    "draft_n_total": 0,
+    "draft_n_accepted": 0,
+    "available_system_memory_before_bytes": 7720636416,
+    "available_system_memory_after_bytes": 6223187968,
+    "memory_source": "kernel_memavailable",
+    "worker_peak_RSS_MiB": null
+  },
+  "evidence": {
+    "terminal": {
+      "bytes": 217014,
+      "sha256": "aa866179795db3f33e78c49133f9de648485d8f595422c859898a7fbd10c277e"
+    },
+    "resource": {
+      "bytes": 5402,
+      "sha256": "12808afbe825495e197392cbedcf5270ea8e0ec4956ced9e5141e86722461bfa"
+    },
+    "model_receipt": {
+      "bytes": 14181,
+      "sha256": "444f1784cb67059e324214f12b0fa8b98dd43b505eb78ee8510a8c82afc14602"
+    },
+    "controller_state": {
+      "bytes": 30988,
+      "sha256": "0e9977c3c88ef8936c361ada212920d694d7427555eb954cb0146c5310075276"
+    },
+    "runtime": {
+      "bytes": 143,
+      "sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961"
+    },
+    "fresh_reopened_AX": {
+      "bytes": 16972,
+      "sha256": "a0ebc21d10f247c4d69cef9aaca95eff592da2da1ddef53aa8db5a07107fb8cd"
+    },
+    "last_AX": {
+      "bytes": 16972,
+      "sha256": "260c3ba2241db8ce444f51828dc3f95910e6afb009d6f12cdeb61c8ffa2d0375"
+    },
+    "release_state": {
+      "bytes": 25154,
+      "sha256": "075308c5971109e86f581640ec372a26992cf65bf558707f1b13297d31afd5f6"
+    }
+  },
+  "no_new_Phone_operation_by_this_audit": true,
+  "no_model_rerun_by_this_audit": true,
+  "current_Phone_identity_claimed": false,
+  "sdk": {
+    "name": "GenieX / llama_cpp",
+    "version": "v0.13.0",
+    "source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+    "backend_requested": "npu",
+    "device_resolved": "HTP0",
+    "automatic_cpu_fallback": false,
+    "hardware_execution_independently_verified": false,
+    "native_receipt_embedded_in_original_App_receipt": true,
+    "native_result_file_independently_read": false,
+    "model_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+  },
+  "constraints": {
+    "type": "GBNF",
+    "contract": "hepta.lfm3-note-tool-proposal.v1",
+    "title_and_content": "exact expected-field string literals in original637 DecisionGrammar LFM constructor",
+    "system": "original note instructions plus general JSON Schema",
+    "grammar_sha256": "235765f29b915f209a27b468b78c3d68520f3d896c3af8a0f12901173e5ec5fd",
+    "tokenizer_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+    "input_budget_method": "llama_tokenize_exact_same_input_ids",
+    "formatted_utf8_bytes": 886,
+    "formatted_prompt_sha256": "be5d59576892b77681d408493f657e24fb93ab649dbbf9946bc1f0992040ce47",
+    "input_ids_count": 219,
+    "input_ids_sha256": "3fbf041b89d6d6989f108235a7215b9cc095ff2044195dc7662182dfe3bcf681",
+    "input_ids_passed_directly": true,
+    "max_output_tokens": 384
+  },
+  "original_jobs": {
+    "start": "1a2b1547caa-d253-2d93b",
+    "release": "1a2b155e609-d253-2d97d",
+    "all_exit_code": 0,
+    "all_output_complete": true,
+    "all_output_durable": true,
+    "all_stderr_bytes": 0
+  },
+  "limitations": [
+    "Two one-off tasks on the same original637 APK; no controlled or statistically sampled model benchmark.",
+    "Exact field values were constrained in both backends: JSON Schema const for Gemma and GBNF literals for LFM3.",
+    "Tokenizers, input rendering/system/schema, context sizes, output budgets and test-title suffixes differ.",
+    "Gemma SDK output-rate scope differs from LFM3 SDK decode-rate scope; do not divide them into a claimed speedup.",
+    "Gemma preparation is separately timed; LFM native request includes hash/create stages. Report both preparation and request scopes.",
+    "Both backend receipts explicitly lack independent hardware execution verification.",
+    "Successful Note tasks do not settle the earlier Qwen numerical failures, all-App coverage, concurrent human-use or unplugged operation.",
+    "After both original tasks and owned releases, a later create rejected a changed APK. These637 successes are historical; newer Phone installation/controller provenance is being reconciled."
+  ],
+  "source_pins": {
+    "source/src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java": {
+      "bytes": 49382,
+      "sha256": "9ca99f0489becdf1d83c4764b8136d6db8fad0ad376d3ad01d332e0a5259850a"
+    },
+    "source/src/org/trillionnium/hepta/local/GeneralAppLfmNoteProposal.java": {
+      "bytes": 20851,
+      "sha256": "00d6b707789f978c39242ae3ea7849af395b351afd6d1af72a23077d6f8c9653"
+    },
+    "source/src/org/trillionnium/hepta/local/DecisionGrammar.java": {
+      "bytes": 94950,
+      "sha256": "3ac729987d381b2ac778b53738a95f3ded64795b5e848cdbeb9f525433dda68e"
+    },
+    "source/src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "bytes": 205210,
+      "sha256": "b56537a77a87273a712284e375582cb4ad5077fe5d4332cc240fa812f6dd9cdf"
+    }
+  }
+}

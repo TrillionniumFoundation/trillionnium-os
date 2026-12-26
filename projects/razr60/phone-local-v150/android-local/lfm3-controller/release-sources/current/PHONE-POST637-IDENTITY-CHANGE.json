@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.public.post637.identity-refusal.v1",
+  "original_job": "1a2b15b049a-d253-2d9e9",
+  "exit_code": 2,
+  "output_complete": true,
+  "output_durable": true,
+  "stderr_bytes": 0,
+  "error": "RuntimeError: installed expected APK differs",
+  "start_dispatched": false,
+  "UI_created": false,
+  "main_screen_inputs": 0,
+  "cover_screen_inputs": 0,
+  "business_app_inputs": 0,
+  "state_after": {
+    "bytes": 1377,
+    "sha256": "97515822f3e92d471f2e291526a62defd16b73b0123f34558aaa642ff01e6282"
+  },
+  "original637_successes_preserved": true,
+  "new_observed_apk_sha256": "69c8576175a26daf700fb6af15ad108a462afaf6d764c3bd123b27df48d5ebed",
+  "matching_HOST_signed_artifact_version": 640,
+  "matching_artifact_source": "Root original failed SHA command and exact HOST sign-result lookup",
+  "full_new_installation_controller_join": "COMPLETE_ORIGINAL_INSTALL_JOIN_AND_C640_PUBLICATION_VERIFIED",
+  "new_business_pass_claimed": false,
+  "new_observed_version": 640,
+  "new_version_name": "0.640.0-local-bg-litert",
+  "original_installation": {
+    "bytes": 55484841,
+    "sha256": "362d875d95f2a18d86f1bcb3721776a5a7d007521c9e1637a8e723d0dda1e19e",
+    "passed": true,
+    "installed": true,
+    "build_parent_version": 637,
+    "installed_predecessor_version": 637
+  },
+  "new_apk_independently_verified_from_original_installation": true,
+  "subsequent_controller_publication": {
+    "bytes": 35304,
+    "sha256": "8aaf746bf2b0e918bd5c95bc2bc7bcae0b9e4fbde51354da733fb5d42f2cc2df"
+  },
+  "current_public_source_snapshot_version": 637,
+  "actual640_source_projection_pending": true
+}

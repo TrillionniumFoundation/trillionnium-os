@@ -2,7 +2,15 @@
 
 本文汇总本轮已核验的安装、生产源码、原始手机结果和公开技术资料。公开技术发布日期以 2026-12-22 为核对基准。版本、模型生成、工具执行、业务完成、资源退出分别记录；下文不是“全量 App 已通过”的声明。
 
-## 0. 最新事实：实际637、完整源码与C/U已发布
+## 0. 最新事实：实际640与637两项真实笔记
+
+完整原正常637→640安装及本组C640/U640均已核验。41336文件、4652目录、7根的三期完整档案相等；原所选LFM3 NPU8192/4、模型与偏好保持。后续其他owner已进行Qwen配置，使用前仍须核当次原流。640较637只改Manifest和GeneralAppObservation、LocalModelEngine、MainActivity；五个固定producer类集合逐字同，原74个native保留并增加两个GDN诊断成员。普通/warm runner没有被诊断runner替换。640 HOST资格288例711项及C/U 22个loader通过，不代替手机业务验收。[实际640安装与控制器](ACTUAL640-INSTALLATION-CONTROLLER-FACTS.json)
+
+637在被替换前已有两项完整Notally成功：Gemma GPU4096/4与LFM3 NPU8192/4各1模型轮、5个自动子动作，新的AX观察精确核定保存退出重开后的标题正文，内外资源正常释放。两项覆盖一个App，保留637版本，不转记为640通过。Gemma MTP明确OFF；Gemma29.8474与LFM3 41.6809 tokens/s来自不同分词、提示、预算与计时口径，不是严格控制的速度排名。[完整同版对照](NOTALLY637-MODEL-COMPARISON.md)
+
+公开生产source本批仍为637的完整857文件/568 Java，640独立投影待接合。当前入口分别标明设备实际640、公开source637与版本化637业务；未把旧source改名冒充640。物理主屏直接Start、人工并发、拔线和锁屏仍只有既有源码结论或待测状态。[最新索引](FINAL-EVIDENCE640.md)
+
+## 0.1 历史637初始公开检查点：安装与C/U，尚未进行下述两项业务
 
 实际633→637的原正常升级已完成，前/预安装/后三份档案在41,220文件、4,644目录、7根上完整一致；当时Qwen NPU/8192/4的140字节原流保持。C637-r2/U637-r2消费该原结果，31源/23直接依赖/9嵌套依赖/34冻结项及22个HOST loader均通过。首次foreign VD拒绝和两个HOST元数据绑定失败保留，不因后来成功删除失败历史，也没有为C/U修复重装APK。[原事件事实](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
 
@@ -10,9 +18,9 @@
 
 普通Main从物理display0/1点击Start有完整的手机本机链路，Phone App自行启动broker并创建目标业务VD；不以HOST先建Hepta外层控制VD为产品前提。正常任务允许无关主屏展示变化，但保留原owned display/task/window、用户、权限、deadline与输入门。这是源码结论，尚未做物理主屏直接Start、人工并发、拔线和锁屏验收。[普通入口](ORDINARY-MAIN637-LOCAL-START.md) · [实际生产调用链](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md)
 
-本检查点没有新增637业务PASS。历史630/632笔记成功和各失败保持原版本。632四轮数值复核已经完成：同后端逐字重复通过，四组跨后端原工程门与四次生成格式均失败，历史五case总体门未重现。不能由top1/top10一致或一次笔记成功推定全部App准确率。[正式指标](QWEN632-FOUR-CONTEXT-METRICS.json) · [当前索引](FINAL-EVIDENCE637.md)
+该初始公开检查点当时没有新增637业务PASS；随后两项真实笔记已在上节另列。历史630/632笔记成功和各失败保持原版本。632四轮数值复核已经完成：同后端逐字重复通过，四组跨后端原工程门与四次生成格式均失败，历史五case总体门未重现。不能由top1/top10一致或一次笔记成功推定全部App准确率。[正式指标](QWEN632-FOUR-CONTEXT-METRICS.json) · [当前索引](FINAL-EVIDENCE637.md)
 
-## 0.1 历史632事实：保留630完整笔记通过
+## 0.2 历史632事实：保留630完整笔记通过
 
 手机已从实际 630 正常升级到 **632 / 0.632.0-local-bg-litert**，LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 与完整模型、用户资料保留。C632/U632 的 31 源、23 依赖已逐文件核验；普通 Main、General、Notally 的传输、锁、单次动作、期限和释放算法保持。Moto 配对的是严格正文 v3。当前已独立核验三个 peer 原始 632 任务：Qwen Notally 保存退出重开逐字读回 PASS；携程第二次日历读取拒绝；小米在真实搜索后显示数据错误。后两者目标未完成，三个任务都正常清理并释放自有外层。它们不是 Root 新执行的任务，安装、HOME 和 HOST 资格也不能代替业务结果。[实际 632](INSTALLATION632-CONTROLLER-FACTS.json)
 

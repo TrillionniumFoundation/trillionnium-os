@@ -1,6 +1,6 @@
-# Actual637 evidence index
+# Historical637 evidence index
 
-This checkpoint verifies actual633→637 installation, exact public637 source and C637-r2/U637-r2 publication. It adds no new637 business PASS. The repository keeps earlier original failures and versioned successes; no HOST result is converted to phone business completion.
+This versioned checkpoint verifies actual633→637 installation, exact public637 source and C637-r2/U637-r2 publication. Later on637, Gemma GPU and LFM3 NPU each passed a full Notally workflow; see [the two-case comparison](NOTALLY637-MODEL-COMPARISON.md). The Phone was subsequently upgraded to640; [the latest index](FINAL-EVIDENCE640.md) keeps that installation separate. The repository keeps earlier original failures and versioned successes; no HOST result is converted to phone business completion.
 
 | Question | Record | What it establishes |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ This checkpoint verifies actual633→637 installation, exact public637 source an
 | Does ordinary physical-main Start require a HOST-created UI VD? | [ORDINARY-MAIN637-LOCAL-START.md](ORDINARY-MAIN637-LOCAL-START.md) | Source supports Phone-created target business VD and local execution fromdisplay0/1; physical-main start remains untested here |
 | Does the normal business loop freeze unrelated main-screen presentation? | [GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md) | Stable device/owned-scope guards and mutable presentation facts are distinct; source review is not human-concurrency acceptance |
 | Is inference local? | [LOCAL-INFERENCE-AND-NETWORK632.md](LOCAL-INFERENCE-AND-NETWORK632.md), [current manifest](source/AndroidManifest.xml), [637 execution review](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md) | Versioned network-path audit, current no-INTERNET source verifier and local phone workers; no air-gap/PMU/unplugged proof |
-| Which business tasks passed? | [PHONE-RESULTS.md](PHONE-RESULTS.md), [APP-COVERAGE.md](APP-COVERAGE.md) | Finite original630/632 successes and failures; current637 new outcomes pending |
+| Which business tasks passed? | [PHONE-RESULTS.md](PHONE-RESULTS.md), [APP-COVERAGE.md](APP-COVERAGE.md) | Two original637 Notally successes, plus earlier630/632 successes and failures; no transfer to640 |
 | How do the local models compare? | [RAZR-LOCAL-MODEL-SELECTION.md](RAZR-LOCAL-MODEL-SELECTION.md), [QWEN632-FOUR-CONTEXT-METRICS.json](QWEN632-FOUR-CONTEXT-METRICS.json) | Actual request timings with limits; repeatabilityPASS but cross-backend/formatFAIL, not App accuracy or final model ranking |
 | What failed before publication? | [ACTUAL633-PREPARED637-FACTS.json](ACTUAL633-PREPARED637-FACTS.json), [actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) | Foreign-display refusal and two HOST metadata failures retained; no forced foreign release or extra APK install |
 | What was cleaned? | [HOST-CLEANUP629-NINE-GROUPS-FACTS.json](HOST-CLEANUP629-NINE-GROUPS-FACTS.json) | A specific historical deletion event, not an assertion that all redundancy is now gone |
