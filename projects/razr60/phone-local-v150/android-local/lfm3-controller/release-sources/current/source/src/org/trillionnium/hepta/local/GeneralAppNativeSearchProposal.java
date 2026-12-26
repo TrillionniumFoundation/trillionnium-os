@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
 
-/** One planning-only flight or product query on the original Qwen NPU warm task.
+/** One planning-only flight or product query on the original Qwen or LFM3 NPU warm task.
  * Saved JSON is evidence, never a constructor for this live proposal authority. */
 final class GeneralAppNativeSearchProposal {
     static final String SCHEMA="hepta.native-flight-search-proposal.v1";
@@ -38,9 +38,17 @@ final class GeneralAppNativeSearchProposal {
     }
 
     static boolean configured(LocalRuntimeConfig c){
-        return c!=null&&c.profile==ModelProfile.QWEN35_4B&&c.profile.runtimeAdmissionAvailable
+        return c!=null&&(c.profile==ModelProfile.QWEN35_4B||c.profile==ModelProfile.LFM3)&&c.profile.runtimeAdmissionAvailable
                 &&"npu".equals(c.compute)&&c.contextTokens==8192&&c.threads==4
                 &&!c.visualObservationOnly&&!c.modelOnlyQualification;
+    }
+    static String provider(LocalRuntimeConfig c){
+        need(configured(c),"CLOSED_NATIVE_SEARCH_PROFILE");
+        return c.profile==ModelProfile.QWEN35_4B?"original_qwen_npu_warm_task":"original_lfm3_npu_warm_task";
+    }
+    static String callbackProvider(LocalRuntimeConfig c){
+        need(configured(c),"CLOSED_NATIVE_SEARCH_PROFILE");
+        return c.profile==ModelProfile.QWEN35_4B?"original_qwen_npu_search_callback":"original_lfm3_npu_search_callback";
     }
     interface Callback {
         void onProposal(Request exact,Proposal proposal);
@@ -218,8 +226,10 @@ final class GeneralAppNativeSearchProposal {
                     &&modelReceiptSha256.equals(receipt.appSha),"ORIGINAL_CALLBACK_PROPOSAL");
             request.requireScope();
         }
+        String provider(){return GeneralAppNativeSearchProposal.provider(request.config);}
+        String callbackProvider(){return GeneralAppNativeSearchProposal.callbackProvider(request.config);}
         JSONObject evidence()throws Exception{
-            return new JSONObject().put("schema",request.schema).put("provider","original_qwen_npu_warm_task")
+            return new JSONObject().put("schema",request.schema).put("provider",provider())
                     .put("task_id",request.originalTask.taskId).put("model_run_id",modelRunId)
                     .put("runtime_generation",request.runtime.id).put("runtime_config_sha256",request.runtime.source.sha())
                     .put("model_profile",request.config.profile.id).put("compute","npu").put("context_tokens",8192)

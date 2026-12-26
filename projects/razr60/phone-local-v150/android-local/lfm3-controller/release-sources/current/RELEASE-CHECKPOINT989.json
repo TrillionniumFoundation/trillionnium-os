@@ -1,0 +1,39 @@
+{
+  "actual_signing_completed": true,
+  "all_apps_passed": false,
+  "current_idle_inferred_by_host_check": false,
+  "device_business_acceptance_recorded": false,
+  "guarded_installation_state_at_checkpoint": "in_progress_no_successful_installation_receipt",
+  "historical_archive_marker_qualification_count": 8,
+  "live_idle_marker_count": 10,
+  "native_members_added": 0,
+  "native_members_preserved": 76,
+  "native_members_replaced": 0,
+  "normal_host_authoritative_status": {
+    "bytes": 731,
+    "sha256": "957a0b645d88f6e198c2c45aa00c94a06e8beda970eebb0b486479ee7fda6233"
+  },
+  "normal_host_check_passed": true,
+  "normal_host_only_mode": "--host-check-only",
+  "normal_host_result": {
+    "bytes": 211043,
+    "sha256": "5292fd9628ba77c3a0f4df9acea78607a1d8bb04b7c81a828080f0d425eb3134"
+  },
+  "normal_host_snapshot_installed": false,
+  "normal_wrapper_authoritative_status": {
+    "bytes": 731,
+    "sha256": "225bc25b0703f8578f8fc64247825095779cdd5f0cb421ffc05ba5b277531b9d"
+  },
+  "normal_wrapper_host_check_passed": true,
+  "normal_wrapper_host_output": {
+    "bytes": 1315,
+    "sha256": "c5e2dfbf4ce2a1087e27fac870555bdff3410c26b2a44ee359997d5392ea60b9"
+  },
+  "private_records_or_paths_distributed": false,
+  "runtime_policy_count": 8,
+  "schema": "hepta989.public-release-checkpoint.v1",
+  "signed_artifact": "SIGNED-IDENTITY989.json",
+  "signing_and_host_checks_do_not_admit_phone_operations": true,
+  "source_parent_version": 640,
+  "version_code": 989
+}

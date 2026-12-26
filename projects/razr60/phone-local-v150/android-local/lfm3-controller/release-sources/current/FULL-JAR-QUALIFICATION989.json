@@ -1,0 +1,362 @@
+{
+  "actual_build_result": {
+    "bytes": 6451,
+    "sha256": "3be438cb7b47f034cec9655003fac84860bb2093ded6d618833e88b5d966e1ee"
+  },
+  "all_apps_passed": false,
+  "all_assertions_counted": false,
+  "business_success_claimed": false,
+  "case_count": 965,
+  "complete_jar": {
+    "bytes": 7607322,
+    "sha256": "568278c44842bd1b804e9408875d5fdb37f07a7f93eee92507eb890983338e6b"
+  },
+  "counted_assertions": 5120,
+  "execution_groups": 16,
+  "final_qualification_original_record": {
+    "bytes": 77377,
+    "sha256": "45c61ba849e86ffb11d3e2834f533d18fc567fc42d387c277e41c3286e5ff0e1"
+  },
+  "model_executions_by_publication": 0,
+  "original_host_results_rerun_from_git_location": false,
+  "passed": true,
+  "phone_operations_by_publication": 0,
+  "private_fixtures_distributed": false,
+  "raw_phone_evidence_distributed": false,
+  "schema": "hepta989.public-complete-jar-qualification-summary.v1",
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
+  },
+  "source_parent_version": 640,
+  "suite_groups": 19,
+  "suites": [
+    {
+      "case_count": 41,
+      "cases": {
+        "bytes": 9017,
+        "sha256": "c9550dcbf681ef025c40073a4d56f6a005ce05df78065b6f661638953a34d25d"
+      },
+      "checks": 1255,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5680,
+        "sha256": "7b055767f6443b496ccfbc7c351594a4b8ff06be5186ce5ede57a2ccfaa690ea"
+      },
+      "role": "business_contracts"
+    },
+    {
+      "case_count": 95,
+      "cases": null,
+      "checks": 415,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 31080,
+        "sha256": "f0d7d1bc57a53e8e0ae3a42263338eb906e6b5270d8370095c2e129648794b63"
+      },
+      "role": "calendar_v4"
+    },
+    {
+      "case_count": 23,
+      "cases": {
+        "bytes": 5402,
+        "sha256": "42b5250582da59a8cb0e5a17d061a688720c78e63da1fd3c2dd9ff65532df1de"
+      },
+      "checks": 425,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5159,
+        "sha256": "4818bef1e5f1b11ae1927f926245586294ba65d3d05c7e7a8fd4c90e811840d0"
+      },
+      "role": "calendar_v4_intersection"
+    },
+    {
+      "case_count": 37,
+      "cases": {
+        "bytes": 15636,
+        "sha256": "fbfbe97fcd8f62343c64b0528d394c194f7c7244656b3fdfad465d0d4c4192e1"
+      },
+      "checks": 132,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5600,
+        "sha256": "881e3aa75e65fbb7b0c74f7d3df1f919aaded9a3528c663c32a6fe9b52e55ab1"
+      },
+      "role": "capability_result_card"
+    },
+    {
+      "case_count": 86,
+      "cases": {
+        "bytes": 7495,
+        "sha256": "8a86a335e42abdc0f425c6e74672acf8afc1c30ab4dcfc9d42c89e8da44312eb"
+      },
+      "checks": 158,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 6735,
+        "sha256": "7a3442826299ab2e34732e3d9812938dd43e9a7794b13849176e2d3ecabb5199"
+      },
+      "role": "ctrip_sms_navigation"
+    },
+    {
+      "case_count": 150,
+      "cases": {
+        "bytes": 22045,
+        "sha256": "8af6008683e79b14de9b97b5492c5392d803f0972dc9ff06535d356dedca1eaa"
+      },
+      "checks": 288,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 32988,
+        "sha256": "b1822aef5fa0aa289d0ca59cb422ff866c434bedcf943baa1815ede614099e04"
+      },
+      "role": "gdn_engine"
+    },
+    {
+      "case_count": 72,
+      "cases": {
+        "bytes": 7312,
+        "sha256": "a873e6bc2e2dc12e1400f416c9e0647b37f960e958b76d3dfd43feae5ae02dcd"
+      },
+      "checks": 150,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 32988,
+        "sha256": "b1822aef5fa0aa289d0ca59cb422ff866c434bedcf943baa1815ede614099e04"
+      },
+      "role": "gdn_presentation"
+    },
+    {
+      "case_count": 36,
+      "cases": {
+        "bytes": 8557,
+        "sha256": "fa657415c268095cb1d1e68d5a5fd90eb12015b813c207f8a967424a1321be17"
+      },
+      "checks": 75,
+      "current_producer_tested": false,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 2363,
+        "sha256": "7736583fc228be9ded560818bf6c38118cc878a9b72f0ca590c279dae4d21ea1"
+      },
+      "role": "historical633_calendar_consumer"
+    },
+    {
+      "case_count": 34,
+      "cases": {
+        "bytes": 4783,
+        "sha256": "329cea5f87557fabf39a325eeb109a0e57ce9b8cfff0653c23b8c25fd5b76ac7"
+      },
+      "checks": 161,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 32988,
+        "sha256": "b1822aef5fa0aa289d0ca59cb422ff866c434bedcf943baa1815ede614099e04"
+      },
+      "role": "jd_null_child_recovery"
+    },
+    {
+      "case_count": 32,
+      "cases": {
+        "bytes": 4220,
+        "sha256": "9a0737e25dc8936d0bd01328dbcd3708e5b3435a93c72ed18a1c98088af531fe"
+      },
+      "checks": 112,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 32988,
+        "sha256": "b1822aef5fa0aa289d0ca59cb422ff866c434bedcf943baa1815ede614099e04"
+      },
+      "role": "main_startup_ui"
+    },
+    {
+      "case_count": 18,
+      "cases": {
+        "bytes": 3460,
+        "sha256": "71ab9d6272edd9df662232fba27985085cdd5bcd0f771b8583b094205342e640"
+      },
+      "checks": 88,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 1846,
+        "sha256": "5022fa31a956de461e1cb1bf894423ef21457e48fe81257234ea783d13e1b998"
+      },
+      "role": "main_vd_recents"
+    },
+    {
+      "case_count": 8,
+      "cases": {
+        "bytes": 1949,
+        "sha256": "fa389185896e399b0d1ac1906683ada827307625ef1d95a23f655d9b01a45333"
+      },
+      "checks": 42,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 2988,
+        "sha256": "c99d0557a28c059f3904cecca3c957162a272185f4af8ab4ab04b204f3072c3e"
+      },
+      "role": "missing_child_diagnostic"
+    },
+    {
+      "case_count": 46,
+      "cases": {
+        "bytes": 5238,
+        "sha256": "835a5f8119f08fca2d8bca2a1fade47a33b20782eb7bf939126d97410b2c481b"
+      },
+      "checks": 893,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 1515,
+        "sha256": "d225587d89b6eff6ee49965d7afad558e717520bf36ad9222590371528b4c149"
+      },
+      "role": "moto_history"
+    },
+    {
+      "case_count": 16,
+      "cases": {
+        "bytes": 2816,
+        "sha256": "28c5dc5a88bbe575d747291b492c30f7046c2faf53e46b4d6a0b3768e7b9526a"
+      },
+      "checks": 218,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 3193,
+        "sha256": "0811bc6f257b5c15aeb4ee46593dc1cf24ca8d891eac341d69391ebfcf1fffca"
+      },
+      "role": "moto_receipt_compat"
+    },
+    {
+      "case_count": 46,
+      "cases": {
+        "bytes": 9406,
+        "sha256": "920ea0e8f069ea303bf0da289f818b1454e17766651cf4022d8e7458206c1e7f"
+      },
+      "checks": 139,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5048,
+        "sha256": "5b24e7878fbd61ba4aebf6d3c55aa114e340320d3aac07fc3c326ba5bc7e1ead"
+      },
+      "role": "ordinary_authentication_surface"
+    },
+    {
+      "case_count": 103,
+      "cases": null,
+      "checks": 252,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 10409,
+        "sha256": "b8d8ab4b093d186171a6df3193ba93334c59183c3ba85897248b4e97f54f5e1c"
+      },
+      "role": "preserved637_functions"
+    },
+    {
+      "case_count": 28,
+      "cases": {
+        "bytes": 5827,
+        "sha256": "43c008144ae380fa47b64031e0e817f8cb8e758d39cb78e0b6cdd50bf2c39cae"
+      },
+      "checks": 85,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5355,
+        "sha256": "fd0a47c3aa29783361d97ec872e1d90bb5c146ab5c4812534577a797765ecfb6"
+      },
+      "role": "readonly_auth_guard"
+    },
+    {
+      "case_count": 53,
+      "cases": {
+        "bytes": 7390,
+        "sha256": "af60702303116927ac2fef574f9aa3c6dd48fdbb41d07390c9a469e38cba4dae"
+      },
+      "checks": 113,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 4475,
+        "sha256": "5f511cb3c42642b9534dfebef0e00df50d60e875f448aeb8bd97b42ec38f6221"
+      },
+      "role": "xiaomi_nested_editor"
+    },
+    {
+      "case_count": 41,
+      "cases": {
+        "bytes": 6959,
+        "sha256": "df35c7fa270cc8fc4ebc3c1caee2c59f6117966ee1979b482de4fe3c24c7d480"
+      },
+      "checks": 119,
+      "current_producer_tested": true,
+      "historical_producer_reexecuted": false,
+      "phone_operations": 0,
+      "result": {
+        "bytes": 5461,
+        "sha256": "01a2526c6e1240675f07bd454f9ae0754482d6fbd300fa7ccc85f0b1d8ac1e12"
+      },
+      "role": "xiaomi_nested_editor_consumer"
+    }
+  ],
+  "summary": {
+    "actual_counted_assertions": 5120,
+    "actual_host_cases": 965,
+    "all_assertions_counted": false,
+    "business_success_claimed": false,
+    "complete_application_classes": 2548,
+    "current_idle_inferred": false,
+    "execution_groups": 16,
+    "historical633_consumer_cases": 36,
+    "historical633_producer_checks_reexecuted": false,
+    "java_source_files": 568,
+    "model_executions": 0,
+    "native_members": 76,
+    "native_search_java_assertions": 44,
+    "native_search_java_assertions_already_counted": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "production_stubs": false,
+    "runtime_class_families": 11,
+    "runtime_classes": 60,
+    "source_files": 857,
+    "source_parent_version": 640,
+    "suite_groups": 19,
+    "uncounted_assertion_suites": [
+      "business_contracts.settings_blocked"
+    ],
+    "version_code": 989
+  },
+  "version_code": 989
+}

@@ -1,0 +1,126 @@
+{
+  "actual640_engine_main_preserved": true,
+  "added": [],
+  "changed": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "328ae6625d93411c1681c3f3ec8a59d924bd92b019afe2c5a9dfd18d89837316"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "51e65bd7b45cdee50aae56a2d2de2fd178e4b9f9a2c14aac4b81d0e87635e3a5"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 30563,
+        "sha256": "967ef4bc380d62ed7fe2495713241490457dd2309882727ce9e074d488b1b681"
+      },
+      "before": {
+        "bytes": 14817,
+        "sha256": "328eec559d111aac1a001a355f3f053d2bc98508bfa1fd19ebc8aaeda27dbf74"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java"
+    },
+    {
+      "after": {
+        "bytes": 22742,
+        "sha256": "79e12e187cdaadb0e31c085c45579fc7757de14a1ca291dcb6cb15cd6918989b"
+      },
+      "before": {
+        "bytes": 22645,
+        "sha256": "8133c4befeea683718aac21fccf1aea7d02020808772199222a77530f6b26b23"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java"
+    },
+    {
+      "after": {
+        "bytes": 15872,
+        "sha256": "1e8d7eac53578871c0cd5ed0dbabda6e0456da52447de33ca17bfa1bcc190771"
+      },
+      "before": {
+        "bytes": 10207,
+        "sha256": "014bb6815a961310f21b62fa25d71436d636c12ed8673b3cb0343640eb80d03d"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppCtripQueryNavigation.java"
+    },
+    {
+      "after": {
+        "bytes": 71285,
+        "sha256": "5caa1d245fdccfbec30abfa153ac47807d036acb758a09219e9645748d252748"
+      },
+      "before": {
+        "bytes": 71503,
+        "sha256": "7163165e4c3b5cedfd8972f63b2c77314e83d94e87267dfea63dda04fd8fdefd"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+    },
+    {
+      "after": {
+        "bytes": 16675,
+        "sha256": "ee4a9c3e04116c78f8e1f696634133a3f7be5ba65dd937c2eeb116632de7ca27"
+      },
+      "before": {
+        "bytes": 16415,
+        "sha256": "2d97dcddd86a2bc7a6a83d5bf350e02ed586053ce5f80b8b14b63b90999c9ac0"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppMotoNotesTool.java"
+    },
+    {
+      "after": {
+        "bytes": 271519,
+        "sha256": "6d1b6623e7956be871718ff1fb8943651b937040dcdffc3bbadc05d87dee31c2"
+      },
+      "before": {
+        "bytes": 266471,
+        "sha256": "f17c71e28b2ca613ee1d90eb8e3b589d38012763005118bc0b9592fd2d637cc4"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 39516,
+        "sha256": "c4281120857da024a43d09de4e1ab67240dc0e029a3f865961b7a079307ff11f"
+      },
+      "before": {
+        "bytes": 34303,
+        "sha256": "80d5622024a0d62e5fa038e2aa773b921297050b3ede6bf48193d21408f56c21"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppProductQuery.java"
+    },
+    {
+      "after": {
+        "bytes": 18921,
+        "sha256": "c1692a2284dc470553a7e5a6576ea3175cd7e4b6e11dbf5e9aebf47e363eb060"
+      },
+      "before": {
+        "bytes": 18330,
+        "sha256": "3c6592042d9a03149261328d0d4a01ee2418bf2d8ad70fd5fcc1a211cc6ad01e"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java"
+    }
+  ],
+  "java_source_count": 568,
+  "original_private_record": {
+    "bytes": 7855,
+    "sha256": "007a83fd482433a9452b90a80bc1700503d9c808eabe541c54ed9c1351443880"
+  },
+  "parent_native_members_retained": 76,
+  "parent_runtime_members_retained": 98,
+  "parent_source_manifest": {
+    "bytes": 157555,
+    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+  },
+  "removed": [],
+  "schema": "hepta989.public-actual640-source-delta.v1",
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
+  },
+  "source_parent_version": 640,
+  "unchanged_count": 848,
+  "version_code": 989
+}

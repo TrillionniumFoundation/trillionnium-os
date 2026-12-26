@@ -80,6 +80,7 @@ final class GeneralAppAutoSelection {
     }
     static JSONArray installationTools(ProfileInstallation target,LocalRuntimeConfig config)throws Exception{
         JSONArray tools=new JSONArray();if(target==null||config==null)return tools;
+        if(GeneralAppMotoNotesTool.installationSupported(target,config))tools.put("write_note");
         if((config.litert021TextToolsConfiguration()||GeneralAppQwenNoteProposal.configured(config)||GeneralAppLfmNoteProposal.configured(config))
                 &&GeneralAppNotallyNotes.supports(target))tools.put("write_note");
         if(GeneralAppCalculatorTool.configured(config)&&GeneralAppCalculatorKeys.supported(target))tools.put("calculate");

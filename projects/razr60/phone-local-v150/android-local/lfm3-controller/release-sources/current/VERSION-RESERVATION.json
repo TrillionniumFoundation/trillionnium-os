@@ -1,0 +1,9 @@
+{
+  "original_private_record": {
+    "bytes": 2522,
+    "sha256": "c849255356e6e3641b4f2d3b13436550f18cb1803ef12594c7488792ac6bd3c5"
+  },
+  "schema": "hepta.public-source-version-reservation-projection.v1",
+  "source_parent_version": 640,
+  "version_code": 989
+}

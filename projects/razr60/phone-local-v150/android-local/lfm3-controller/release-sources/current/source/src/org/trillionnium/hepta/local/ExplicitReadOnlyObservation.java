@@ -180,6 +180,19 @@ final class ExplicitReadOnlyObservation {
             matches(change.first,change.before,now);
             rootRestart=change;pending=true;
         }
+        /** The one retained same-window restart may wait for its framework
+         * root inside the original initial window deadline. No rootless sample
+         * supplies pixels, nodes, ownership, or a third read round. */
+        void awaitingRestartRoot(RootMissing missing,long now)throws Exception{
+            current(now);
+            need(round==2&&!pending&&restart==null&&rootRestart!=null
+                    &&"initial_window".equals(stage)&&missing!=null&&missing.initial
+                    &&missing.observed!=null&&rootRestart.before.same(rootRestart.after)
+                    &&missing.observed.same(rootRestart.after),
+                    "EXPLICIT_OBSERVATION_ROOT_WAIT_ONLY_RETAINED_RESTART");
+            need(now<initialDeadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE");
+            matches(rootRestart.first,rootRestart.before,now);
+        }
         void complete(long now)throws Exception{current(now);need(round>=1&&round<=2&&!pending,"EXPLICIT_OBSERVATION_ROUND_LIMIT");finished=true;stage="publish";}
         String failure(Exception failure){
             return HeptaAccessibilityService.message(failure)+" round="+round+" gate="+stage
@@ -207,7 +220,8 @@ final class ExplicitReadOnlyObservation {
             diagnostic=census(true,display,count);
         }
     }
-    private static Window initialSelected(HeptaAccessibilityService service,ExplicitReadOnlySession session,long started,long deadline)throws Exception{
+    private static Window initialSelected(HeptaAccessibilityService service,ExplicitReadOnlySession session,ReadRounds rounds)throws Exception{
+        final long started=rounds.initialStarted,deadline=rounds.initialDeadline;
         String diagnostic=census(true,session.displayId(),-2);
         need(started>=0&&started<deadline&&deadline-started<=INITIAL_WAIT_MS,
                 "EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE"+diagnostic);
@@ -222,6 +236,10 @@ final class ExplicitReadOnlyObservation {
             try{
                 try{ready=selected(service,session,true);diagnostic=census(true,session.displayId(),1);}
                 catch(InitialWindowsNotReady pending){diagnostic=pending.diagnostic;}
+                catch(RootMissing missing){
+                    rounds.awaitingRestartRoot(missing,SystemClock.elapsedRealtime());
+                    diagnostic=census(true,session.displayId(),1);
+                }
                 session.requireReadActive();
                 need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED"+diagnostic);
                 long after=SystemClock.elapsedRealtime();
@@ -295,7 +313,7 @@ final class ExplicitReadOnlyObservation {
     private static JSONObject captureRound(HeptaAccessibilityService service,ExplicitReadOnlySession session,
             File directory,ReadRounds rounds)throws Exception{
         final long started=rounds.started,deadline=rounds.deadline;
-        try(Window before=initialSelected(service,session,rounds.initialStarted,rounds.initialDeadline)){
+        try(Window before=initialSelected(service,session,rounds)){
             rounds.before=tuple(before);rounds.stage="fresh_ownership";
             WindowOwnership first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
             rounds.first(tuple(before),first,SystemClock.elapsedRealtime());

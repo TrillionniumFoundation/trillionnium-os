@@ -1,0 +1,45 @@
+{
+  "actual_outputs": {
+    "bytes": 17501,
+    "sha256": "f1193418484e0bd1b8b5b5540621944350da6326f31d69f8dbfe34b3fd68fd7a"
+  },
+  "business_qualified": false,
+  "class_count": 2548,
+  "compiled_app": {
+    "bytes": 7607322,
+    "sha256": "568278c44842bd1b804e9408875d5fdb37f07a7f93eee92507eb890983338e6b"
+  },
+  "complete_output_identity_equal": true,
+  "expected_outputs": {
+    "bytes": 17501,
+    "sha256": "f1193418484e0bd1b8b5b5540621944350da6326f31d69f8dbfe34b3fd68fd7a"
+  },
+  "historical_qualification_relabelled": false,
+  "installed_by_this_comparison": false,
+  "java_source_count": 568,
+  "model_executions": 0,
+  "native_members_unchanged": 76,
+  "original_build_result": {
+    "bytes": 6451,
+    "sha256": "3be438cb7b47f034cec9655003fac84860bb2093ded6d618833e88b5d966e1ee"
+  },
+  "passed": true,
+  "payload_members": 103,
+  "phone_operations": 0,
+  "rebuild_result": {
+    "bytes": 6449,
+    "sha256": "42276d3f20478c5484befece20df56254e704b75d6d98cff3b7d69ba8ae4382d"
+  },
+  "schema": "hepta989.public-rebuild-comparison.v1",
+  "signed_by_this_comparison": false,
+  "source_count": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "78bb9e3daef2c30bc9065beab3604fb07ebe7a2780bf37272057f7fba12d476e"
+  },
+  "unsigned_apk": {
+    "bytes": 80402987,
+    "sha256": "0327ee5b3347eaedd92e5161ff3fdd2fe7acd2331a1143837c373f716bca5ad5"
+  },
+  "version_code": 989
+}

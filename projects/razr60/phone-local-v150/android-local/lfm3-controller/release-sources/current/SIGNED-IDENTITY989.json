@@ -1,0 +1,41 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80420982,
+    "sha256": "60a438e21807354e02cd43a93042ef49b90bd853e2a186f9eec85f65e6934582"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "command_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "command_labels": [
+    "unsigned-alignment",
+    "unsigned-badging",
+    "unsigned-permissions",
+    "key-certificate",
+    "sign-once",
+    "signed-certificate",
+    "signed-alignment"
+  ],
+  "original_signing_result": {
+    "bytes": 4708,
+    "sha256": "251cbe9830d54f87df0dd8a7819015920e6b76e095c13778b003cb636adda146"
+  },
+  "passed": true,
+  "phone_installation_inferred": false,
+  "schema": "hepta989.public-signed-artifact-identity.v1",
+  "signed": true,
+  "signer_invocations": 1,
+  "signing_material_distributed": false,
+  "unsigned_apk": {
+    "bytes": 80402987,
+    "sha256": "0327ee5b3347eaedd92e5161ff3fdd2fe7acd2331a1143837c373f716bca5ad5"
+  },
+  "version_code": 989,
+  "version_name": "0.989.0-local-bg-litert"
+}

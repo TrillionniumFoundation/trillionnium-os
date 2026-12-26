@@ -260,10 +260,8 @@ final class GeneralAppFlightResult {
                     ||!later(current,query.observation,query.returned))return false;
             CtripFlightFields.Page p=page(current.getJSONArray("nodes"),current.getInt("window_id"));
             CtripFlightFields.Node back=p.tree.byId.get(navigation.nodeId);
-            return "AUTHENTICATION_REQUIRED".equals(p.reason)&&back!=null&&back.click()
-                    &&(CtripFlightFields.PACKAGE+":id/ivTitleBarLeftBtn").equals(back.resource)
-                    &&"android.widget.ImageView".equals(back.clazz)&&"返回".equals(back.description)
-                    &&back.text.isEmpty()&&query.date.equals(spec.date);
+            return "AUTHENTICATION_REQUIRED".equals(p.reason)&&navigation.loginBack(back)
+                    &&query.date.equals(spec.date);
         }
         void requireAuthenticationTransition(JSONObject current,JSONObject result,
                 GeneralAppCtripQueryNavigation.Match navigation,long now)throws Exception{

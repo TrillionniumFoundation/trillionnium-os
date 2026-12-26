@@ -1,0 +1,23 @@
+{
+  "only_changed_external_field": "version_reservation",
+  "original_external_inputs": {
+    "bytes": 20599,
+    "sha256": "7f4a48cd0a2cf40aab015963b92aeaea402286f7d5dcf4163cfafe2feaacbf41"
+  },
+  "original_reservation": {
+    "bytes": 2522,
+    "sha256": "c849255356e6e3641b4f2d3b13436550f18cb1803ef12594c7488792ac6bd3c5"
+  },
+  "private_reservation_distributed": false,
+  "production_source_changed_by_projection": false,
+  "public_external_inputs": {
+    "bytes": 20598,
+    "sha256": "c8245e2522702ba40d59e496d7b721d0692602316b295bc81c966a6deab9dcd8"
+  },
+  "public_identity_changed_by_projection": false,
+  "public_reservation": {
+    "bytes": 263,
+    "sha256": "bb1bac53bec687ee04aed3a7310c278d84a1676da8d347e46f9bcae8eebf3958"
+  },
+  "schema": "hepta989.public-input-projection.v1"
+}

@@ -282,6 +282,11 @@ final class GeneralAppProductQuery {
                 need(count==n.children,"COMPLETE_DIRECT_CHILDREN");
                 for(int i=0;i<n.children;i++)need(tree.byPath.containsKey(n.path+"/"+i),"CONTIGUOUS_CHILD_PATHS");
             }
+            if(root.children==4){
+                field=tree.path("0/1/1");normal=tree.path("0/1/2");
+                semantics=nestedEditorSemantics(rows,root,field,normal);
+                normalSearchSemantics=null;return;
+            }
             need("android.widget.FrameLayout".equals(root.clazz)&&root.parent.isEmpty()&&root.usable()&&(root.children==5||root.children==6||root.children==7)
                     &&root.text.isEmpty()&&root.description.isEmpty()&&root.resource.isEmpty()&&!root.clickable,"DIRECT_EDITOR_ROOT");
             field=tree.path("0/1");boolean filled=!field.text.isEmpty();
@@ -300,6 +305,57 @@ final class GeneralAppProductQuery {
                     .put("mode_toggle_label",semantic(tree.path(toggle.path+"/0"))).put("root_children",root.children);
             semantics=values.toString();
             normalSearchSemantics=filledNormalSearchSemantics(root,field,toggle,normal,values);
+        }
+        /** Complete observed nested toolbar. The disabled auxiliary editor stays
+         * in the graph and in every input comparison; it never receives a role.
+         * This family has no optional topology normalization or new input grant. */
+        private String nestedEditorSemantics(JSONArray rows,CtripFlightFields.Node root,
+                CtripFlightFields.Node query,CtripFlightFields.Node search)throws Exception{
+            String[] paths={"0","0/0","0/1","0/2","0/3","0/1/0","0/1/1","0/1/2","0/1/2/0"};
+            String[] classes={"android.widget.FrameLayout","android.view.ViewGroup","android.view.ViewGroup",
+                    "android.widget.EditText","android.widget.ScrollView","android.widget.TextView",
+                    "android.widget.EditText","android.view.ViewGroup","android.widget.TextView"};
+            int[] counts={4,0,3,0,0,0,0,1,0};
+            need(tree.nodes.size()==paths.length&&root.parent.isEmpty()&&root.left==0&&root.top==0
+                    &&root.right<=8192&&root.bottom<=8192,"NESTED_EDITOR_COMPLETE_ROOT");
+            JSONArray all=new JSONArray();int actionableEditors=0,searchLabels=0;
+            for(int i=0;i<paths.length;i++){
+                CtripFlightFields.Node n=tree.byPath.get(paths[i]);
+                need(n!=null&&classes[i].equals(n.clazz)&&n.children==counts[i]&&n.visible
+                        &&n.enabled==(i!=3)&&!n.password&&!n.scrollable&&!n.selected&&!n.checkable&&!n.checked
+                        &&n.resource.isEmpty()&&n.description.isEmpty(),"NESTED_EDITOR_LITERAL_NODE");
+                need(n.editable==(i==3||i==6)&&n.clickable==(i==1||i==2||i==3||i==6||i==7)
+                        &&(i==5||i==6||i==8||n.text.isEmpty()),"NESTED_EDITOR_NODE_ROLE");
+                JSONObject raw=null;for(int j=0;j<rows.length();j++)if(n.id.equals(rows.getJSONObject(j).getString("id")))raw=rows.getJSONObject(j);
+                need(raw!=null&&"".equals(raw.opt("hint"))&&Boolean.FALSE.equals(raw.opt("showing_hint_text"))
+                        &&Boolean.FALSE.equals(raw.opt("heading"))&&Boolean.FALSE.equals(raw.opt("collection"))
+                        &&raw.opt("focused") instanceof Boolean,"NESTED_EDITOR_NO_OTHER_FIELD_HINT");
+                if(n.usable()&&n.editable&&n.actions.contains(2097152))actionableEditors++;
+                if(n.usable()&&"搜索".equals(n.text))searchLabels++;
+                JSONObject value=semantic(n).put("visible",n.visible).put("enabled",n.enabled).put("password",n.password)
+                        .put("scrollable",n.scrollable).put("selected",n.selected).put("checkable",n.checkable).put("checked",n.checked)
+                        .put("hint",raw.get("hint")).put("showing_hint_text",raw.get("showing_hint_text"))
+                        .put("heading",raw.get("heading")).put("collection",raw.get("collection")).put("focused",raw.get("focused"));
+                all.put(value);
+            }
+            CtripFlightFields.Node back=tree.path("0/0"),group=tree.path("0/1"),aux=tree.byPath.get("0/2"),
+                    tail=tree.path("0/3"),placeholder=tree.path("0/1/0"),label=tree.path("0/1/2/0");
+            need(actionableEditors==1&&searchLabels==1&&query.usable()&&query.actions.contains(16)&&query.actions.contains(2097152)
+                    &&back.click()&&group.click()&&search.click()&&"搜索".equals(label.text),"NESTED_EDITOR_UNIQUE_QUERY_AND_SEARCH");
+            need(!aux.enabled&&!aux.actions.contains(16)&&!aux.actions.contains(2097152)&&aux.left>=root.left&&aux.top>=root.top
+                    &&aux.right>aux.left&&aux.bottom>aux.top&&aux.right<=back.left&&aux.bottom<=root.bottom,
+                    "NESTED_EDITOR_DISABLED_AUXILIARY");
+            need(group.within(root)&&back.within(root)&&tail.within(root)&&query.within(group)&&search.within(group)
+                    &&placeholder.within(group)&&label.within(search)&&back.right<=group.left&&back.top>=query.top&&back.bottom<=query.bottom
+                    &&search.right>query.right&&label.left>=query.right&&search.top>=query.top&&search.bottom<=query.bottom,
+                    "NESTED_EDITOR_DISTINCT_CONTROL_BOUNDS");
+            need(placeholder.text.length()<=256&&placeholder.left>=query.left&&placeholder.right<=query.right
+                    &&placeholder.top>=query.top&&placeholder.bottom<=query.bottom&&tail.left==root.left&&tail.right==root.right
+                    &&tail.bottom==root.bottom&&tail.top>Math.max(group.bottom,Math.max(back.bottom,aux.bottom)),
+                    "NESTED_EDITOR_READ_ONLY_PLACEHOLDER_AND_EMPTY_TAIL");
+            return new JSONObject().put("editor_layout_family","complete_nested_editor_disabled_auxiliary.v1")
+                    .put("query_field",semantic(query)).put("normal_search",semantic(search)).put("normal_search_label",semantic(label))
+                    .put("editor_root",semantic(root)).put("root_children",root.children).put("complete_toolbar_nodes",all).toString();
         }
         String inputSemantics(String action,CtripFlightFields.Node node)throws InputChanged{
             int children=tree.byPath.get("0").children;

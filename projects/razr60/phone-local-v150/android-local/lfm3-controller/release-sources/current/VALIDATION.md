@@ -1,54 +1,51 @@
-# 633-r2 validation and evidence boundaries
+# 989 validation and evidence boundaries
 
-All 857 source members and 568 compiled Java files match the frozen633-r2 manifest. The Git parent is the complete 632 integration. Exactly four production files change: AndroidManifest, GeneralAppCalendarGeometry, GeneralAppActionPolicy and GeneralAppObservation. The other853 files remain identical.
+## Exact source and build
 
-## Actual build and signature
+The actual 989 source contains 857 files /568 Java sources; the complete JAR contains 2,548 classes. Compared with actual 640, 2,495 classes remain identical, 52 change and one nested GeneralAppActionPolicy$AuthenticationSurface class is added. No class is removed. All 98 runtime members, including 76 native members, retain actual 640 bytes. The original eight build steps passed.
 
-[PUBLIC-BUILD-RESULT633.json](PUBLIC-BUILD-RESULT633.json) is the unchanged5,776-byte original, SHA `a9a52d16c46ebc06506295e9cf056ac1f3be4047d5620aa3a6a3acf7316f2c47`. All 8 build commands exited0. The complete 2539-class JAR changes 36 classes from 632, preserves 2502 and adds `GeneralAppActionPolicy$ReadOnlyLogin`; none are removed. The 74 native members and dependency DEX remain equal.
+The exact source preserves actual 640 MainActivity/LocalModelEngine and its bounded graph-recovery implementation. Current producer tests load the final 989 JAR, without a production overlay or stub.
 
-[SIGNED-IDENTITY633.json](SIGNED-IDENTITY633.json) is a whitelist projection of the actual single successful original-certificate signing event. It records original result and signed APK hashes, omits credentials/private paths, and reports7 commands exiting0. A signature does not establish installation or business acceptance.
+## 965 cases /5,120 explicitly counted assertions
 
-No independent Android rebuild from this Git location has run. Local source hashing, metadata reconstruction and syntax checks are not reported as another build.
+| Suite | Cases | Counted checks |
+|---|---:|---:|
+| business_contracts | 41 | 1255 |
+| calendar_v4 | 95 | 415 |
+| calendar_v4_intersection | 23 | 425 |
+| capability_result_card | 37 | 132 |
+| ctrip_sms_navigation | 86 | 158 |
+| gdn_engine | 150 | 288 |
+| gdn_presentation | 72 | 150 |
+| historical633_calendar_consumer | 36 | 75 |
+| jd_null_child_recovery | 34 | 161 |
+| main_startup_ui | 32 | 112 |
+| main_vd_recents | 18 | 88 |
+| missing_child_diagnostic | 8 | 42 |
+| moto_history | 46 | 893 |
+| moto_receipt_compat | 16 | 218 |
+| ordinary_authentication_surface | 46 | 139 |
+| preserved637_functions | 103 | 252 |
+| readonly_auth_guard | 28 | 85 |
+| xiaomi_nested_editor | 53 | 113 |
+| xiaomi_nested_editor_consumer | 41 | 119 |
 
-## Seven actual complete-JAR groups:208 cases
+These are 19 logical suites /16 execution groups on the actual 989 artifacts. The 965 cases ran once in 16 underlying test processes; subsequent sealing/release verification rereads their complete pinned evidence without rerunning tests. The new results are not a sum of previously passed641 and 640 reports.
 
-[FULL-JAR-QUALIFICATION633.json](FULL-JAR-QUALIFICATION633.json) preserves original RESULT/CASES hashes, schemas, command-output hashes and accounting. Every new suite binds the same complete 633-r2 JAR; no production overlay or stub is used.
+The settings-blocked suite reports no aggregate assertion count, so all_assertions_counted=false remains. Historical 633's 36 consumer cases do not execute the current producer; its 193 producer checks were not rerun or counted. Native-search Java44 assertions are already included. The public qualification summary retains result/case hashes without raw private inputs or host paths.
 
-| Suite | Cases | Check accounting |
-|---|---:|---|
-| Moto history |46|884 case +8 CodeSource +1 schema =893|
-| Original Main-VD replay |18|88; private original recents|
-| Business contracts |41|12 product +20 settings +9 strict-body; no invented aggregate check count|
-| Moto AX compatibility |16|213 case +4 CodeSource +1 schema =218|
-| Calendar geometry |23|64 case +357 provenance =421|
-| Readonly login guard |28|73 case +12 provenance =85|
-| Paired calendar consumer |36|75 consumer +193 Java-producer|
+The first batch aggregator refused existing short-pin schemas after all 16 test processes exited 0. Read-only sealing retained that refusal and bound only the two exact affected roles to their actual argv/INPUTS. A later suite-order serialization difference was fixed by deterministic ordering; complete summary/suites/readset equality remains. No case or assertion was removed to obtain the final qualification.
 
-The original 121 cases were rerun on 633-r2. Calendar tests use the exact failed OCR/AX pair and labelled boundary mutations; an original 632 baseline separately reproduces the refusal. JD tests use original source/fresh/post AX, the accepted type record and Xiaomi search AX. The separate original 632 JD baseline reproduces wrong-field allowance in 3 cases/14 checks and is excluded from 208.
+## Public reproduction and phone evidence
 
-The paired test runs both whole Python consumers against actual final-JAR producer output. Only `verify_date_only_geometry_v2` changes. It independently recomputes OCR projection, band/cell/centre and proof bindings without broad key allowances, price claims or new authority.
+The public tree preserves the original production source and expected artifacts. Its minimal reservation projection changes only that metadata pin. A separate full public-snapshot build has now passed all eight steps and compared every expected artifact exactly. [Original public comparison](PUBLIC-REBUILD-COMPARISON 989.json). [Build instructions](BUILD.md) · [Current state](STATUS.json)
 
-## Public replay limitations
+HOST qualification alone does not establish an installed 989 device outcome, current idle state, local NPU business execution, saved note, returned flight/price data, submitted order or physical-screen smoothness. Zero physical inputs do not measure frame timing. Signing, normal installation and each App result require separate original evidence.
 
-Original fixture hashes are public; raw phone AX/OCR, owner, task and operation records are not. Public calendar sources replace private task/generation literal comparisons by exact SHA-256 comparisons. Original input-byte pins, cross-record joins and geometry checks remain. These privacy-derived sources have different hashes and have not been executed; they are not relabelled as the original qualification harnesses.
+Ctrip's SMS return is a qualified one-return navigation option, not a promise of guest results or login. Xiaomi's supported editor topology does not prove backend availability. Authentication restrictions remain active; existing dismissal/return controls require their original complete-layout/fresh-target checks. Bounded recovery does not waive complete AX or input barriers.
 
-Readonly-login Java retains its original bytes. The consumer source hashes and exact function patch are present, but the operational controller/private deployment inputs are omitted. Missing private originals must not be replaced by mocks and called device replay.
+Existing 633 and earlier records keep their original versions and outcomes. Their successful actions, failures and cleanup evidence are not 989 acceptance. This publication does not authorize bypassing cleanup, replaying an uncertain action, entering credentials or submitting a purchase.
 
-The additional public Main-VD synthetic18-case suite is separate. Its633 runner now binds the actual 633 manifest. This integration records no current execution of that additional suite and does not add it to208.
+## Actual signing and normal HOST checks
 
-## Observed632 phone results
-
-[PHONE-BUSINESS632-SUMMARY.json](PHONE-BUSINESS632-SUMMARY.json) derives from existing independent audits and captures, preserving their sizes and hashes. It separates capture/cleanup from goal success:
-
-- Notally completed5 accepted tool children and two fresh exact reopened-title/body reads. Inner cleanup and outer release were verified. Main/cover inputs were zero and physical-screen projections matched, while those screens were off. No active-human concurrency/frame-timing benchmark is claimed.
-- Ctrip stopped on `GENERAL_CALENDAR_READING_DATE_AUXILIARY_OVERLAP_UNSUPPORTED`; requested date readback, flight search and goal remained incomplete.
-- JD accepted query text into a phone-number field without confirmation for that type action. A later confirmation expired. Cleanup was known; the goal was not verified.
-- Xiaomi stopped on `PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR`. An App-data error is not an empty successful result.
-
-These observations belong to632. No completed633 installation or phone business retest is recorded. Historical installation, Notally632 success and 208 HOST cases confer no fresh idle, input or cleanup authority.
-
-## Remaining validation
-
-633 needs live installed identity, actual guarded Android dispatch, final saved/query effects, cleanup and concurrent main-screen evidence. HOST tests do not prove local numerical performance, hardware NPU residency, sustained load, authentication, shopping orders, payment or all-App coverage. The unchanged native runtime is not numerically qualified by Java/consumer tests.
-
-Earlier build/sign/install/phone results retain their actual versions. No prior phone success is relabelled as 633 acceptance.
+The original certificate signed 989 once; all seven standard signing commands exited 0. The signed APK identity is recorded in [SIGNED-IDENTITY 989.json](SIGNED-IDENTITY 989.json). Both the normal installer and its continuous-lock wrapper passed their HOST-only checks, with authoritative succeeded/exit0/output-complete evidence. The protected device upgrade is in progress and has no successful installation receipt at this checkpoint. No 989 App case is marked passed. These later events do not rewrite the historical preparation snapshots. [Release checkpoint](RELEASE-CHECKPOINT 989.json)

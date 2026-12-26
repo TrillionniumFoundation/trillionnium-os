@@ -219,6 +219,10 @@ final class GeneralAppStartPresentation {
                 ||lines[0].equals("本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。")
                 ||lines[0].equals("本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。")))return null;
         String reason=lines[1];
+        if("携程后台工作资料需要登录：请先在该工作资料内完成登录，再重新发起查询。当前任务已停止，尚未读回航班和票价。".equals(reason))
+            return "携程机票查询未完成：当前流程在登录页停止，尚未读回航班和票价。请先处理工作资料内的登录条件，再重新发起查询。";
+        if("GENERAL_APP_CHILD_UNAVAILABLE".equals(reason))
+            return "未能完整读取当前应用界面，任务尚未完成。请先核对已执行步骤与原始详情，再决定是否重新开始。";
         // This exact third line is emitted only by the bounded Product failure diagnostic.
         // Keep the original machine error and cleanup facts in the complete details.
         if(lines.length==3&&"本次任务已结束，后台空间和模型已退出。".equals(lines[0])
