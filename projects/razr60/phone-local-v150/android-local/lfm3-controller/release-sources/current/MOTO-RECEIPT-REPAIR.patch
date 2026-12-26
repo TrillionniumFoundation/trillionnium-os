@@ -1,0 +1,11 @@
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
+@@ -1737,7 +1737,7 @@
+             }catch(Exception refused){dispatchFailure=refused;failure=HeptaAccessibilityService.message(refused);receipt.put("error",failure);}
+             if(claim!=null){receipt.put("dispatch_attempted",claim.dispatchAttempted);
+                 receipt.put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);}
+-            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
++            receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("replay_allowed",false);
+             final byte[] writtenResult=receipt.toString().getBytes(StandardCharsets.UTF_8);
+             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),writtenResult);
+             run.shopping.returned(shoppingInput,receipt);

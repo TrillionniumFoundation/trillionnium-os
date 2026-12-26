@@ -50,6 +50,8 @@ The latest verified phone is 629 / `0.629.0-local-bg-litert`, installed by the o
 
 The first actual 629 Moto task failed after recognizing the known 40-LF draft condition. The body-replacement attempt reached receipt processing, which raised `No value for replay_allowed`; attempted=true / accepted=false does not prove no side effect. No final body readback, list transition or reopened saved note was verified. Model exit 0 with a valid receipt and the separate owned outer release succeeded. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
 
+A one-line producer candidate now explicitly emits `replay_allowed=false` before the original generic action-result write. Its 16-case/161-check HOST regression passed with a production overlay; no complete successor build, signature, installation or Phone acceptance is claimed. The current 629 source and manifest remain unchanged. [Repair record and minimal patch](MOTO-RECEIPT-REPAIR.md)
+
 Actual 626 Ctrip, Moto and Xiaomi retain 3 completed tasks and 0 business passes, with separate cleanup success. Prior 623 LFM3 Calculator success and Sico failures remain in [PHONE-RESULTS.md](PHONE-RESULTS.md).
 
 The CPU 624/HTP 626 fixed-prompt numerical gate remains failed for requested micro-batches 16/31/32/default (actual default 1024), despite equal top-1/full top-10 overlap. All 5 temperature-zero outputs used total rather than the requested value key. This is one prompt and uncalibrated engineering triage, not a general quality guarantee. No new 629 numerical/model run is inferred. [Original numerical facts](NUMERICAL624-626-FACTS.json)
