@@ -22,7 +22,7 @@ Math21, Mini51, Xiaomi27 and Web68 mapped members are byte-identical. Preselecti
 
 [Run 51885887954](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954) succeeded at `72d531d6c8b4827a0863284916fbc324d586a0b1`. Real immutable 629 source closure and the one-leaf candidate compiled with fixed Android API36 revision2 and JSON dependencies. Twenty-two authored fixtures in strict/history modes produced baseline 44 cases/307 checks and candidate 44/335. CodeSource and retained-record assertions passed.
 
-Original run 51879987385 failed because the Android API dependency was missing; that failure is preserved. The successor supplied the real pinned API, not stubs. CI executes no original private Phone fixtures, Android services, native code or model and grants no recovery/input authority. It is separate from the private 78-case complete-JAR run. [Complete results](../candidates/main-vd-omitted-visible630-r1/CI-RESULTS/51885887954/RESULT.json)
+Original run 51879987385 failed because the Android API dependency was missing; that failure is preserved. The successor supplied the real pinned API, not stubs. CI executes no original private Phone fixtures, Android services, native code or model and grants no recovery/input authority. It is separate from the private 78-case complete-JAR run. [Original CI run](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954)
 
 ## Build, installation, publication and business
 
