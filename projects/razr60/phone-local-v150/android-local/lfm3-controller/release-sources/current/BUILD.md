@@ -1,35 +1,35 @@
-# Building the exact 996 source
+# Building the exact 997 source
 
-This public tree contains the exact **860 source files / 571 production Java files** used for the signed and normally installed 996 package. Actual 995 is the source parent; four Java files and the Manifest change. [Provenance](SOURCE-PROVENANCE996.json) · [Approved delta](SOURCE-DELTA.json)
+This tree contains the exact **860 source files / 571 production Java files** used for the original signed and normally installed 997 package. Actual 996 is the source parent. Manifest and Observation change; 858 files remain byte-identical. [Provenance](SOURCE-PROVENANCE997.json) · [Delta](SOURCE-DELTA.json)
 
-The build, signature and installation are original completed events. Publication performs no second build, signature, qualification replay or Phone operation. [Layered facts](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json)
+Build, signature and installation are original completed events. Publication performs no second build, signature, qualification replay or Phone operation. C/U997 and App acceptance are separate [recorded layers](ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json).
 
-## Required exact inputs
+## Required inputs
 
 Supply authorized inputs matching [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json):
 
 | Input | Required content |
 | --- | --- |
-| Compiler tools | Fixed Java, javac, D8, aapt2 and zipalign |
+| Compiler tools | Pinned Java, javac, D8, aapt2 and zipalign |
 | Compiler dependencies | Eight exact JARs in the recorded order |
 | Tool runtime | Fixed `lib64/libc++.so` beside zipalign |
-| Runtime payload | All 99 members, including all 77 native members |
-| Actual 995 parent | Complete JAR and unsigned APK below |
+| Runtime payload | All 99 members, including 77 native members |
+| Actual 996 parent | Complete application JAR and unsigned APK below |
 
-[CONFIG.example.json](CONFIG.example.json) provides local path fields. It does not download or authorize external inputs.
+[CONFIG.example.json](CONFIG.example.json) supplies local path fields. It does not download or authorize external inputs.
 
-| Actual 995 parent output | Bytes | SHA-256 |
+| Actual 996 parent | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `compiled-app.jar` | 7,678,099 | `a8eb905e636967bfba2c2931158c40bed4c2925b6e28a03a5ebe06ca4043d912` |
-| `hepta-local-0.995.0-local-bg-litert-candidate-unsigned.apk` | 80,497,825 | `572b967819586bcba103dd3905ece4edc43df6e0e2878d78d23ea3dc40e3ce6d` |
+| `compiled-app.jar` | 7,685,791 | `816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f` |
+| `hepta-local-0.996.0-local-bg-litert-candidate-unsigned.apk` | 80,501,923 | `3b76246492e9c983b2a577179244b1607aea63484e26ff26301829b67c8144c5` |
 
-The five [parent995](parent995) records bind all 2,572 parent classes and the original payload. [parent629](parent629) retains compiler/runtime lineage; other parent directories remain historical.
+The five [parent996](parent996) records bind all 2,577 parent classes and original payload. [parent629](parent629) retains compiler/runtime lineage. Other parent directories remain historical.
 
-The retained GDN1/OPLOWER0 diagnostic binary is 137,848 bytes, SHA-256 `8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651`. Public metadata locates it at `runtime-inputs/lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so`, relative to the build working directory. Prepare all runtime members beneath that runtime-inputs directory.
+The inherited GDN1/OPLOWER0 diagnostic binary is 137,848 bytes / `8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651`. Public metadata uses `runtime-inputs/lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so`, relative to the build working directory. Prepare the complete runtime set under that directory. No new diagnostic execution is implied.
 
-## Source verification and a future build
+## Source verification and future build
 
-Run from the authorized-input working directory. Substitute prepared local paths. The output must not exist and must be outside the source tree.
+Run from the authorized-input working directory. Substitute local paths. Output must not exist and must be outside the source tree.
 
 ```sh
 cd /absolute/path/authorized-inputs
@@ -38,36 +38,32 @@ python3 -I -B /absolute/path/current/build/verify_public_source.py \
   --root /absolute/path/current
 
 python3 -I -B /absolute/path/current/build/build_successor.py \
-  --config /absolute/path/CONFIG996.local.json \
-  --parent-build-root /absolute/path/actual995-build \
+  --config /absolute/path/CONFIG997.local.json \
+  --parent-build-root /absolute/path/actual996-build \
   --runtime-root /absolute/path/authorized-inputs/runtime-inputs \
-  --out /absolute/path/fresh996-output
+  --out /absolute/path/fresh997-output
 ```
 
-The exact original r2 builder checks the complete manifest, tools/dependencies, parent JAR/APK, approved four-Java delta and embedded build identity. Changed and added classes must map through actual SourceFile attributes to those producers.
+The exact builder checks the complete manifest, tools/dependencies, actual996 parent JAR/APK, approved source delta and embedded identity. The 33 changed classes must belong to Observation. No class addition or removal is admitted. All 77 native and 99 runtime members must equal actual996. APK payload changes are limited to Manifest, application DEX and build identity.
 
-The original r1 build rejected one removed anonymous inner class. Its failed record remains preserved. The final r2 builder admits only the exact **917-byte** Observation anonymous-class rename: its generated name changes and three LineNumberTable entries move; method Code bytes remain identical. The fixed old/new pins, producer, method inventory and complete remaining class closure are checked. No unrelated class removal is admitted.
-
-All 77 native and 99 runtime members must equal actual 995. APK payload changes are limited to Manifest, application DEX and build identity.
-
-## Recorded original 996 outputs
+## Original 997 outputs
 
 | Output | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Complete application JAR | 7,685,791 | `816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f` |
-| Candidate unsigned APK | 80,501,923 | `3b76246492e9c983b2a577179244b1607aea63484e26ff26301829b67c8144c5` |
-| Standard signed APK | 80,519,384 | `1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0` |
+| Complete application JAR | 7,686,234 | `3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741` |
+| Candidate unsigned APK | 80,502,296 | `c32bdba3aa8995c8317133bcdee4a620c15afbdab82f8bf9c62e46ea96b3352e` |
+| Standard signed APK | 80,519,384 | `107a8b54c11672181898143d6fd04932fa272e21811f728e04f1545b8e67e885` |
 
-All eight final build commands returned zero. The JAR has 2,577 classes: 2,508 unchanged, 63 changed, six added and the one admitted compiler rename removal. [Original result](ORIGINAL-BUILD-RESULT996.json) · [Output pins](ACTUAL-BUILD-OUTPUT-PINS996.json) · [Build reuse](PUBLIC-BUILD-REUSE996.json)
+All eight original build commands returned zero; javac emitted 336 bytes of warnings. The JAR has 2,577 classes: 2,544 unchanged, 33 changed, none added or removed. [Original result](ORIGINAL-BUILD-RESULT997.json) · [Output pins](ACTUAL-BUILD-OUTPUT-PINS997.json) · [Build reuse](PUBLIC-BUILD-REUSE997.json)
 
-The final complete JAR passed **100 cases / 748 checks** in the three affected areas. The 38 Flight owner inputs are counted once across Java and paired-parser checks. Production classes came from the complete JAR; no production overlay was used. Historical broad suites and inherited 995 tests were not rerun or added. [Qualification scope](PUBLIC-QUALIFICATION996.json)
+Original complete-JAR qualification records **15 roles / 1,460 authored case invocations / 6,151 checks**. Suites overlap. Reported suite checks total 6,146; five additional Calculator provenance checks make 6,151. Production CodeSource is the complete JAR, without production overlay. This publication does not rerun those checks; they are not Phone business acceptance. [Qualification](PUBLIC-QUALIFICATION997.json)
 
-## Exact recipe and projected metadata
+## Exact recipe and public metadata
 
-[build/build_successor.py](build/build_successor.py) is the original **33,995-byte** script, SHA-256 `263b0bc803f44bb8f7817c80c6b13ce89875b3c6fd5492e4ebabd1bf93702fcf`. The unchanged source verifier is 4,656 bytes / `7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c`.
+[build/build_successor.py](build/build_successor.py) is the original **31,218-byte** script, SHA-256 `d98a9b5f9eb9c0481e318f529759996da3305ff22708dafbab71f67bc3a6d1c5`. The unchanged verifier is 4,656 bytes / `7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c`.
 
-Four metadata records are projected: reservation omits private locators, source-parent binding uses that projected reservation, parent external inputs reuse the published 995 projection, and the current lock binds those records plus the fixed relative diagnostic locator. The original reservation integer timestamp is preserved. Source, native, compiler/runtime and original output content pins remain unchanged. [Complete comparison](PUBLIC-RECIPE-COMPARISON996.json)
+Four explicit metadata projections remove the reservation's private parent-manifest locator, bind that projected reservation, reuse the published parent996 external-input projection, and bind those pins plus the fixed relative diagnostic locator in the current lock. The original reservation owner is retained as provenance. Production source and compiler/runtime/output content pins do not change. [Comparison](PUBLIC-RECIPE-COMPARISON997.json)
 
-Prebuild `signed:false`, `installed:false` and pending-output fields remain preparation-time facts. Completed signature and installation are separate [996 facts](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json), not retroactive edits to the original recipe.
+Prebuild `signed:false`, `installed:false` and pending-output fields remain preparation-time facts. Completed signature and installation appear separately in [997 facts](ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json). Independent public reproduction is not claimed.
 
-The inherited [diagnostic source](diagnostics/gdn991-oplower0/README.md) and its original 42-file closure remain unchanged. No diagnostic execution, numerical pass or independent diagnostic rebuild is claimed. The previous exact 995 tree remains at [commit 565ef440](https://github.com/TrillionniumFoundation/trillionnium-os/tree/565ef440c3f8ddfa2685aeed6e79a14e1335cc42/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current).
+The inherited [diagnostic source](diagnostics/gdn991-oplower0/README.md) and original 42-file closure are unchanged. No numerical pass or diagnostic rebuild is inferred. Prior exact source remains at [commit 3a39877c](https://github.com/TrillionniumFoundation/trillionnium-os/tree/3a39877c709b8c7e97d20e6bb073859c374b3fc5/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current).
