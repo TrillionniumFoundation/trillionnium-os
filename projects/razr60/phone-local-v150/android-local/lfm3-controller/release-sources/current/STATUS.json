@@ -46,16 +46,23 @@
     "runtime_members": 99,
     "compiler_dependencies": 8
   },
-  "installation_status": "waiting_for_other_virtual_display_release",
+  "installation_status": "rejected_before_apk_write_predecessor_changed",
   "installation": {
     "target_version": 1000,
-    "last_verified_installed_version": 997,
-    "installer_exec_attempts": 0,
-    "actual_installation_result": null
+    "expected_predecessor_version": 997,
+    "wrapper_installer_invocations": 1,
+    "apk_install_calls": 0,
+    "actual_installation_result": {
+      "passed": false,
+      "installed": false,
+      "last_completed_stage": "apk-path-before",
+      "reason": "expected predecessor APK path changed before APK hash, version and install steps"
+    },
+    "retry_or_downgrade_performed": false
   },
-  "controller_binding_status": "preparing_actual1000_binding",
+  "controller_binding_status": "1000_held; preparing isolated binding to actual1001",
   "phone_business_execution_included": false,
-  "phone_execution_scope": "historical997_business_only; actual1000_pending",
+  "phone_execution_scope": "historical997_business_only; actual1000 not installed; actual1001 acceptance pending",
   "actual1000_business_results": [],
   "historical_phone_evidence": {
     "version": 997,
@@ -80,10 +87,10 @@
   },
   "numeric_equivalence_proven": false,
   "pending": [
-    "actual1000 installation and readback",
-    "actual1000 controller binding",
-    "ordinary-home automatic app selection and LFM3 task acceptance",
-    "MiniCPM5 generic calculator task acceptance",
+    "complete actual1001 source and qualification review",
+    "isolated actual1001 controller binding with preserved input and display boundaries",
+    "actual1001 ordinary-home automatic app selection and LFM3 task acceptance",
+    "actual1001 MiniCPM5 generic calculator task acceptance",
     "49 App home inventory acceptance",
     "independent unplug, lockscreen, fold, reboot, process-recovery and thermal acceptance",
     "final dependency-aware experiment cleanup"
@@ -95,5 +102,19 @@
     "private_host_paths": false,
     "private_prompts": false,
     "raw_phone_captures": false
+  },
+  "actual_phone": {
+    "version_code": 1001,
+    "version_name": "0.1001.0-local-bg-litert",
+    "apk_sha256": "fca6658a75100f6b566329ebc5cc1ed39eab5210a9651b9a55ee27ef610c976b",
+    "identity_probe_passed": true,
+    "identity_probe_phone_inputs": 0,
+    "identity_probe_installations": 0,
+    "source_comparison": {
+      "default_runtime_and_flight_form_and_main_activity": "byte-identical to corresponding release 1000 sources",
+      "rejected_action_feedback": "different implementation; own qualification required",
+      "review_complete": false
+    },
+    "business_acceptance_this_scope": []
   }
 }
