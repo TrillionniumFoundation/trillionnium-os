@@ -1,0 +1,191 @@
+{
+  "actual_android_dispatch_executed": false,
+  "actual_device_business_verified": false,
+  "complete_jar": {
+    "bytes": 7570067,
+    "sha256": "bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2"
+  },
+  "controller_publication_verified_by_this_summary": false,
+  "historical_source_contract": {
+    "cases": 38,
+    "checks": 191,
+    "files": "../review-root568-629-r1/moto-contract/",
+    "reexecuted_by_final_supplement": false,
+    "scope": "real method slices and receipt predicate; not complete Android dispatch"
+  },
+  "model_executions": 0,
+  "native_executions": 0,
+  "original_complete_build": {
+    "command_count": 8,
+    "commands_all_exit0": true,
+    "original_receipt": {
+      "bytes": 5777,
+      "sha256": "9b42f15fc776fcf5133523f7d36d07e05f4ce5f7a5fe75b23ab0330a637ce09e"
+    },
+    "output_pins": "../../EXPECTED-BUILD-OUTPUTS631.json",
+    "passed": true,
+    "result": "../../PUBLIC-BUILD-RESULT631.json"
+  },
+  "prior_failed_supplement": {
+    "compile_stderr": {
+      "bytes": 1278,
+      "sha256": "3527740fdb246ff51da04911e7ae3c46b300bda870ed60325d2a4f33bdc14156"
+    },
+    "original_preserved": true,
+    "result": {
+      "bytes": 11510,
+      "sha256": "823f1acf9737ab945a133ae5bd9854f656ba016d6560e5654e87b96941ae4cb1"
+    },
+    "superseded_by_new_execution": true
+  },
+  "private_packaging": {
+    "build_identity": {
+      "bytes": 236282,
+      "sha256": "bb20fd724bf9dabca4d45fca9312a0c4cf5f48c275c06f8326d203f1527a75f3"
+    },
+    "changed_from629": [
+      "AndroidManifest.xml",
+      "classes.dex",
+      "assets/hepta-build-identity.json"
+    ],
+    "commands": 5,
+    "commands_all_exit0": true,
+    "complete_jar_unchanged": true,
+    "java_native_dex_recompiled": false,
+    "native_closure": {
+      "bytes": 13065,
+      "sha256": "1e4983e62efb86732acaaaba65b1c68f404d7271e106ae93424d13ae9ac78806"
+    },
+    "native_unchanged": 74,
+    "original_receipt": {
+      "bytes": 25737,
+      "sha256": "c8063daca0c0bcfd8c2485ab5a73e8bc1bcfa4855bbec2846e2ff381501f67e0"
+    },
+    "packaging_only": true,
+    "passed": true,
+    "payload_count": 104,
+    "private_contents_distributed": false,
+    "restored_private_asset_count": 4,
+    "source_count": 1996,
+    "source_manifest": {
+      "bytes": 370040,
+      "sha256": "18739b4f4dd2e9b300fc4a4c7d438354c7ad64bd7f3eebe6bcf59fe8ad07776c"
+    },
+    "unchanged_from629": 101,
+    "unsigned_apk": {
+      "bytes": 80534400,
+      "sha256": "c9cf7e7ea6c45c598869c0b3c530081428318e33c0bdf31753562dc6529ce209"
+    }
+  },
+  "private_paths_or_raw_phone_evidence_distributed": false,
+  "production_classes": 2538,
+  "production_java_sources": 568,
+  "production_overlay": false,
+  "public_private_comparison": {
+    "changed_common_members": {
+      "assets/hepta-build-identity.json": {
+        "private": {
+          "bytes": 236282,
+          "sha256": "bb20fd724bf9dabca4d45fca9312a0c4cf5f48c275c06f8326d203f1527a75f3"
+        },
+        "public": {
+          "bytes": 130129,
+          "sha256": "e200cf67ec1b1b7888fb5d2fdc42cc5ebc12e31ec7d9422059311a3fc43bd075"
+        }
+      },
+      "assets/local-tool-benchmark/corpus.json": {
+        "private": {
+          "bytes": 6894,
+          "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+        },
+        "public": {
+          "bytes": 1060,
+          "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+        }
+      }
+    },
+    "excluded_private_member_names": [
+      "assets/litert021-qualification/case-01-initial.json",
+      "assets/litert021-qualification/case-02-after-clear.json",
+      "assets/litert021-qualification/case-03-rejected-completion.json"
+    ],
+    "jar_dex_resources_native_equal": true,
+    "private_payload_count": 104,
+    "public_payload_count": 101,
+    "same_common_members": 99
+  },
+  "reused_same_jar_groups": {
+    "business": {
+      "aggregate_checks": null,
+      "breakdown": {
+        "moto": 9,
+        "product": 12,
+        "settings": 20
+      },
+      "cases": 41,
+      "original_receipt": {
+        "bytes": 5680,
+        "sha256": "b8344cd5a44c2caa6849d5733e85cdc7bdbbaabaed02b0f5d1e3559b8a7de672"
+      },
+      "product_checks": 1204
+    },
+    "history": {
+      "cases": 46,
+      "checks": 893,
+      "original_receipt": {
+        "bytes": 1515,
+        "sha256": "581fc99b1e28d98a8a3b7890786229d69f243101c65a31bf24baa21a84332369"
+      },
+      "replaces_previous_44_case_group": true
+    },
+    "main_vd": {
+      "cases": 18,
+      "checks": 88,
+      "original_receipt": {
+        "bytes": 1846,
+        "sha256": "6d36f2440619b4d49538e1b8d362fb4a14d2cc25f86ec576bdd8e8470f00b2dd"
+      },
+      "raw_captures_and_identity_bound_harness_distributed": false
+    },
+    "main_vd_baseline": {
+      "cases": 2,
+      "checks": 13,
+      "original_receipt": {
+        "bytes": 1842,
+        "sha256": "025a67abd87e01da904d701d68c53f14355c29882c24ba02ea675ff2ffaa77ef"
+      },
+      "scope": "negative reproduction on previous complete JAR"
+    }
+  },
+  "schema": "hepta.public631-r2.validation-summary.v1",
+  "signing_or_installation_verified_by_this_summary": false,
+  "supplement": {
+    "command_count": 5,
+    "commands_all_exit0": true,
+    "moto97_cases": 97,
+    "moto97_checks": 586,
+    "moto97_receipt": {
+      "bytes": 10881,
+      "sha256": "00ddaf1ab89303e6020e8874734ee11337575c0be6b4b4e4ef1af1b6b2655198"
+    },
+    "new_unique_behaviors_claimed": false,
+    "original_receipt": {
+      "bytes": 18855,
+      "sha256": "c59f772e8d130e80c51ee840844b7aff4ca5c67ed15fabb42484ed129e76c549"
+    },
+    "paired_breakdown": {
+      "additional_boundaries": 9,
+      "legacy": 31,
+      "strict": 31
+    },
+    "paired_cases": 71,
+    "paired_receipt": {
+      "bytes": 48322,
+      "sha256": "96ed28dff1b2cf8cc1247e2fb9f3825d4e21a69d0ef72867217b4443ded31518"
+    },
+    "passed": true,
+    "production_recompiled": false
+  },
+  "version_code": 631,
+  "version_name": "0.631.0-local-bg-litert"
+}

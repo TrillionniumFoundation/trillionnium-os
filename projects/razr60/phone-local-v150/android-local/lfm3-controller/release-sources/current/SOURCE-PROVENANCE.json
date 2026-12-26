@@ -1,16 +1,19 @@
 {
   "native_input_manifest": "NATIVE-RUNTIME629.json",
+  "native_members_retained_from629": 74,
   "no_private_paths_or_phone_evidence_distributed": true,
   "phone_business_claimed": false,
-  "production_source_parent_version": 626,
-  "public_projection_parent_version": 626,
+  "production_source_parent_version": 629,
+  "public_projection_parent_version": 629,
+  "qualification_summary": "tests/review-root568-631-r2/VALIDATION.json",
   "qualified_complete_jar": {
-    "bytes": 7555907,
-    "sha256": "a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab"
+    "bytes": 7570067,
+    "sha256": "bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2"
   },
-  "schema": "hepta.public629.provenance.v1",
+  "schema": "hepta.public631-r2.provenance.v1",
   "source_build_only": true,
   "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "source_projection": "SOURCE-PROJECTION629.json",
-  "source_version_code": 629
+  "source_projection": "SOURCE-PROJECTION631.json",
+  "source_version_code": 631,
+  "version_name": "0.631.0-local-bg-litert"
 }

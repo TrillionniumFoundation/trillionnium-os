@@ -1375,16 +1375,23 @@ public final class PublicOwnGroupPhysicalFence {
         if(historyCandidates&&omittedProfilePhysicalCandidate(row,kind))return false;
         boolean background=row.display>1&&("10481:"+BACKGROUND_AFFINITY).equals(row.affinity)
                 &&BACKGROUND_CONTROL.equals(row.base)&&BACKGROUND_CONTROL.equals(row.activity)&&"18800000".equals(row.flags);
+        // A complete ordinary Main VD row is presentation evidence only.
+        // Keep the row in the census and share the original single-controller
+        // limit with BackgroundControl; this grants no ownership or input.
+        boolean ordinaryMainVd=row.display>1&&("10481:"+CONTROLLER).equals(row.affinity)
+                &&PERSONAL_MAIN.equals(row.base)&&PERSONAL_MAIN.equals(row.activity)&&"18800000".equals(row.flags);
+        if(ordinaryMainVd)one("^    autoRemoveRecents=true isPersistable=false activityType=1$",body,
+                "PHYSICAL_OMITTED_VISIBLE_MAIN_VD_LIFECYCLE");
         boolean personal=(row.display==0||row.display==1)&&("10481:"+CONTROLLER).equals(row.affinity)
                 &&PERSONAL_MAIN.equals(row.base)&&PERSONAL_MAIN.equals(row.activity)
                 &&(Long.parseLong(row.flags,16)&0x08000000L)==0;
         String main=background?BACKGROUND_CONTROL:PERSONAL_MAIN;
-        need(kind==1&&row.user==0&&row.uid==10481&&row.root==row.task&&(background||personal),"PHYSICAL_OMITTED_VISIBLE_NON_HOME");
+        need(kind==1&&row.user==0&&row.uid==10481&&row.root==row.task&&(background||ordinaryMainVd||personal),"PHYSICAL_OMITTED_VISIBLE_NON_HOME");
         Matcher activity=one("^    Activities=\\[ActivityRecord\\{([0-9a-f]+) u0 ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t([0-9]+)\\}\\]$",
                 body,"PHYSICAL_OMITTED_VISIBLE_CONTROLLER_ACTIVITY");
         need(component(activity.group(2)).equals(main)&&n(activity.group(3))==row.task,
                 "PHYSICAL_OMITTED_VISIBLE_CONTROLLER_ACTIVITY");
-        return background;
+        return background||ordinaryMainVd;
     }
     private static void requireOmittedProfileActivityProcesses(RecentRecord row,String raw,String windowRaw,
             RecentCensus census,Hierarchy hierarchy){

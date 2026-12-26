@@ -1,3 +1,32 @@
+# Building source 631-r2
+
+This projection binds the completed 631-r2 source build: 857 public text files, all 568 production Java sources and 2,538 classes. The complete JAR is 7,570,067 bytes, SHA-256 `bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2`. [Original eight-command result](PUBLIC-BUILD-RESULT631.json) · [Original output pins](EXPECTED-BUILD-OUTPUTS631.json) · [Source mapping](SOURCE-PROJECTION631.json)
+
+The existing `build/build_public.py` and `build/verify_public_source.py` are unchanged. Their four input manifests now bind the actual 631-r2 source, class inventory, DEX, resources and public identity. This metadata update was statically checked; this repository entry was not executed again merely to prepare the publication. The original complete build used the retained successor recipe and the same pinned eight compiler dependencies and toolchain.
+
+Use the existing offline inputs and a fresh output directory:
+
+```sh
+python3 -I -B build/verify_public_source.py --root .
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public631-output
+```
+
+The source verifier and byte gates must remain enabled. No private fixture, corpus, APK, model weight, compiler or native binary is distributed by this patch. The public runtime list remains the original 96 pinned members, including the unchanged 74 native members. Native source/build behavior and model defaults are not changed here.
+
+## Compilation, public APK and private packaging
+
+The original public 101-member unsigned APK is 80,267,402 bytes, SHA-256 `34c7b07d5f12f31bf2f7d61602a3d107d4de8387ba84795ecb4505dfe6020648`. A separate packaging-only operation restored three original 629 LiteRT qualification JSON assets and the original 6,894-byte private benchmark corpus, and generated a truthful full-source identity. It produced a 104-member unsigned APK of 80,534,400 bytes, SHA-256 `c9cf7e7ea6c45c598869c0b3c530081428318e33c0bdf31753562dc6529ce209`.
+
+That operation ran five alignment/manifest-readback commands. It did not rerun Java, D8, resource compilation or native building. Relative to 629, the private package retains 101 members exactly and changes only Manifest, the application DEX and build identity. Relative to the public631 package, 99 common members match; the public and private identity/corpus members differ and three private fixtures are absent publicly. Complete JAR, both DEX files, resources and 74 native members match between the two 631 forms. [Boundary](PUBLIC-SOURCE-BOUNDARY.json)
+
+`INHERITED-BUILD` and the original compiler receipts remain distinct from the new packaging receipt. The original eight-command result is not relabelled as a new private full build. The updated public builder still produces the public 101-member variant; it is not the private signing input.
+
+[HOST qualification and original receipt hashes](tests/review-root568-631-r2/VALIDATION.json) record actual scopes and the preserved first failed supplement. Signature, normal installation, controller publication, Android dispatch and phone business are separate gates. No 631 phone pass is asserted here.
+
+---
+
+## Preserved629 build history
+
 # Rebuilding public source 629
 
 The public projection includes 856 text files and all 567 production Java sources. The completed independent eight-command build reproduces the entire qualified production JAR:

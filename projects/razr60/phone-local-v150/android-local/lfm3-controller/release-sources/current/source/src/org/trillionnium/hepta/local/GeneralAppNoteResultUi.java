@@ -92,7 +92,9 @@ final class GeneralAppNoteResultUi {
         Button launch=button("打开工作资料中的 "+note.applicationLabel());content.addView(launch);
         // Only a normal foreground user gesture can leave Hepta. A background control display never launches on the physical display.
         launch.setEnabled(normalForeground()&&ordinaryIdle.getAsBoolean());
-        if(!launch.isEnabled())content.addView(text("后台控制页不能打开主屏应用。请在手机主屏打开 Hepta，并先结束当前任务和后台空间清理。",12));
+        if(!launch.isEnabled())content.addView(text(!normalForeground()
+                ?"后台控制页不能打开主屏应用。请在手机主屏打开 Hepta，并先结束当前任务和后台空间清理。"
+                :"当前任务或后台空间尚未空闲。请先结束任务和清理，再打开笔记应用。",12));
         launch.setOnClickListener(v->{
             if(!gesture(v)||!normalForeground()||!ordinaryIdle.getAsBoolean())return;
             try{openProfileApplication(note);}

@@ -1,3 +1,15 @@
+# Hepta local Android source — 631-r2
+
+当前源码已对齐实际完整631-r2构建：**857个公开文本文件、568份生产Java、2538个类**。原8步构建通过；同一完整JAR上的Moto97案/586检查、完整配对71次案例调用、历史卡46案/893检查及Main VD18案/88检查均有独立HOST原件。私有104成员包装也已完成，继承相同JAR、DEX及74个native。
+
+**这些是源码、构建和HOST结果，不是手机端到端通过声明。** 本页保留下面629历史检查点；631签名、安装、控制器发布及真实业务应以另外的当前回执判断，不从代码版本推断。[631-r2说明与风险](tests/review-root568-631-r2/README.zh.md) · [机器状态](STATUS.json) · [源码映射](SOURCE-PROJECTION631.json) · [构建](BUILD.md)
+
+新增补足包括严格Moto历史NPU身份、配置恢复提示、Main虚拟屏省略Visible section时的精确识别。既有Moto通用回执replay字段、严格正文、历史卡和购物阶段修复均保留；没有增加输入、网络、账号或foreign任务清理权限。
+
+---
+
+## 保留的629历史检查点
+
 # Hepta local Android source — 629
 
 本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和连接中断与恢复，不新增手机业务通过声明。

@@ -34,6 +34,7 @@ final class GeneralAppMotoNoteHistory {
         for(String key:new String[]{"notally_tool_workflow","calculator_tool_workflow",
                 "product_search_tool_workflow","product_detail_tool_workflow","calendar_date_tool"})nil(terminal,key);
         eq(ModelProfile.QWEN35_4B.id,owner,"model_profile");eq(text(owner,"model_profile"),terminal,"model_profile");
+        eq("npu",owner,"compute");
         JSONObject cleanup=terminal.getJSONObject("model_cleanup");
         yes(cleanup,"cleanup_known");yes(cleanup,"process_exit_observed");yes(cleanup,"receipt_valid");
         eq(task,cleanup,"task_id");GeneralAppNoteModelCleanup.verify(task,uid,owner,terminal,source);

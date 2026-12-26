@@ -29,7 +29,7 @@ final class GeneralAppStartPresentation {
     static boolean enabled(boolean originalAdmission,String owner){return originalAdmission&&hasTask(owner);}
 
     enum Target { NONE, GENERAL_RECOVERY, READONLY_RECOVERY, AGENT_RECOVERY,
-        BACKGROUND_RECOVERY, STOP, PERMISSION, MODEL_SETTINGS, MODEL_IMPORT, MODEL_STATUS, DIAGNOSTICS }
+        BACKGROUND_RECOVERY, STOP, PERMISSION, MODEL_SETTINGS, MODEL_RESTORE, MODEL_IMPORT, MODEL_STATUS, DIAGNOSTICS }
 
     static final class Idle {
         boolean generalCancellation,generalCatalogueCleanup,generalPending,generalRecoveryAvailable;
@@ -38,6 +38,7 @@ final class GeneralAppStartPresentation {
         boolean readonlyRunning,readonlyPending,readonlyRecoveryAvailable;
         boolean agentRunning,agentPending,agentRecoveryAvailable;
         boolean catalogueLoading,permissionBusy,settingsBusy,importBusy,diagnosticBusy,modelBusy;
+        boolean settingsBlocked,settingsRecoveryAvailable;
     }
 
     static final class Issue {
@@ -91,6 +92,11 @@ final class GeneralAppStartPresentation {
             return new Issue("本地模型文件正在导入，请等待导入完成，或使用“取消导入”。",Target.MODEL_IMPORT);
         if(value.diagnosticBusy)
             return new Issue("本地模型诊断仍在运行或等待退出确认，请查看高级诊断记录。",Target.DIAGNOSTICS);
+        if(value.settingsBlocked)
+            return new Issue(value.settingsRecoveryAvailable
+                    ?"上次本地模型配置未完成。请点击“恢复上次配置”，核验通过后再开始。"
+                    :"上次本地模型配置未完成，恢复条件暂未满足。请查看模型设置与任务退出状态，待“恢复上次配置”可用后再恢复。",
+                    Target.MODEL_RESTORE);
         if(value.modelBusy)
             return new Issue("本地模型正在运行或等待退出核验，请等待当前请求结束。",Target.MODEL_STATUS);
         return new Issue("当前任务、模型或后台空间尚未满足空闲条件，请查看任务与清理状态。",Target.NONE);

@@ -1,55 +1,45 @@
 {
   "actual_byte_equal_common_payloads": 99,
-  "application_dex_equal": true,
+  "complete_jar": {
+    "bytes": 7570067,
+    "sha256": "bc117cf9c488158a1586e8004335c6eeaad61ed5327c837ee3fa41b4f2f370a2"
+  },
   "credentials_distributed": false,
-  "dependency_dex_equal": true,
-  "full_jar_byte_identical": true,
-  "java_source_count": 567,
+  "device_captures_distributed": false,
+  "java_source_count": 568,
   "known_different_members": [
     "assets/hepta-build-identity.json",
     "assets/local-tool-benchmark/corpus.json"
   ],
   "model_weights_distributed": false,
-  "native_equal_source_parent626": 74,
+  "native_binaries_distributed": false,
   "native_member_count": 74,
-  "native_source_rebuild_performed": false,
-  "new_portable_replays": 0,
-  "original_owner_distributed": false,
-  "original_phone_permission_pair_distributed": false,
-  "original_start_request_distributed": false,
-  "owner_apk_reproduced": false,
-  "owner_payload_count": 104,
+  "native_members_unchanged_from629": 74,
+  "original_public_source_build_passed": true,
   "private_corpus_distributed": false,
-  "private_device_logs_distributed": false,
+  "private_fixture_contents_distributed": false,
+  "private_identity_distributed": false,
+  "private_payload_count": 104,
   "private_qualification_assets_excluded": 3,
-  "private_qualification_fixtures_distributed": false,
-  "production_source_parent_version": 626,
-  "public_apk_installed_or_phone_test_claimed": false,
-  "public_build_comparison": {
-    "bytes": 13849,
-    "path": "PUBLIC-BUILD-COMPARISON629.json",
-    "sha256": "938539ce885701c8fabf24e7d6cb006c71dd5ac04fe93be798f35717ac7f60a3"
+  "private_source_count": 1996,
+  "private_unsigned_apk": {
+    "bytes": 80534400,
+    "sha256": "c9cf7e7ea6c45c598869c0b3c530081428318e33c0bdf31753562dc6529ce209"
   },
-  "public_build_passed": true,
-  "public_build_result": {
-    "bytes": 4028,
-    "path": "PUBLIC-BUILD-RESULT629.json",
-    "sha256": "9a7249eb7f496f08772ad795cbbb93afb8267397fabe8b5f92b90dd1143a6f10"
+  "production_classes": 2538,
+  "public_apk_installed_or_phone_test_claimed": false,
+  "public_apk_signed": false,
+  "public_original_build_result": "PUBLIC-BUILD-RESULT631.json",
+  "public_original_unsigned_apk": {
+    "bytes": 80267402,
+    "sha256": "34c7b07d5f12f31bf2f7d61602a3d107d4de8387ba84795ecb4505dfe6020648"
   },
   "public_payload_count": 101,
-  "public_projection_parent_version": 626,
-  "public_source_count": 856,
-  "public_synthetic_corpus": {
-    "bytes": 1060,
-    "path": "assets/local-tool-benchmark/corpus.json",
-    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
-  },
-  "public_unsigned_apk": {
-    "bytes": 80261315,
-    "sha256": "f7a3bc2b5844decf8df58e4f35160f1fe0d681b049a52e8dd304a631d3ea9c14"
-  },
-  "raw_device_identity_distributed": false,
-  "resources_equal": true,
-  "schema": "hepta.public629.private-owner-boundary.v1",
-  "version_code": 629
+  "public_source_count": 857,
+  "public_source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "repository_build_entry_reexecuted": false,
+  "schema": "hepta.public631-r2.private-owner-boundary.v1",
+  "source_parent_version": 629,
+  "validation": "tests/review-root568-631-r2/VALIDATION.json",
+  "version_code": 631
 }
