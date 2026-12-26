@@ -1,5 +1,7 @@
 # Hepta local Android source — 629
 
+本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和当前连接阻塞，不新增手机业务通过声明。
+
 **629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
 
 629 retains the complete **626 source** and adds a narrow Moto Notes literal-body repair. It does not import 627's bounded extra-LF acceptance or its rejection of user bodies ending in CR/LF. The actual 627 source review found only those two Notes changes and the Manifest version; all 74 native members remain equal. The original 627 source, installation, publication and qualification remain as history. [Source projection](SOURCE-PROJECTION629.json)
