@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.public637.physical-main-local-start-source-pins.v1",
+  "source_snapshot_version": 637,
+  "public_source_snapshot_version": 637,
+  "source_review_only": true,
+  "phone_operations": 0,
+  "physical_main_start_tested": false,
+  "host_outer_display_required_by_product_source": false,
+  "sources": [
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/MainActivity.java",
+      "bytes": 220056,
+      "sha256": "b97654c9270887465448e597314db617ca283238db53ce9415bfdf91e7a8067d",
+      "reviewed_line_ranges": [
+        [
+          28,
+          35
+        ],
+        [
+          1031,
+          1061
+        ],
+        [
+          1150,
+          1169
+        ],
+        [
+          1174,
+          1206
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "bytes": 205210,
+      "sha256": "b56537a77a87273a712284e375582cb4ad5077fe5d4332cc240fa812f6dd9cdf",
+      "reviewed_line_ranges": [
+        [
+          209,
+          258
+        ],
+        [
+          796,
+          817
+        ],
+        [
+          1122,
+          1188
+        ],
+        [
+          2145,
+          2185
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 96379,
+      "sha256": "8055bd1d8cf97d707d98c312d6e49d05b6483fab5396afe0b092a73a772ba02b",
+      "reviewed_line_ranges": [
+        [
+          63,
+          82
+        ],
+        [
+          110,
+          151
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppOwnerPreselection.java",
+      "bytes": 13776,
+      "sha256": "50fe07e750955d76f35ddc785b9e81756f243d46b822095215310649c6771e61",
+      "reviewed_line_ranges": [
+        [
+          44,
+          65
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppStartAttempt.java",
+      "bytes": 18180,
+      "sha256": "b2f68026530e5c496fb00112b81304be49b48835594b0019df4021ed95b22ba3",
+      "reviewed_line_ranges": [
+        [
+          150,
+          220
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/LocalInference.java",
+      "bytes": 15940,
+      "sha256": "bd10e176e848cb74096eb9f64167e3bfff584f6d2720f6b65252e9f2c532010a",
+      "reviewed_line_ranges": []
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java",
+      "bytes": 22539,
+      "sha256": "bc2a7993274d35cd252395d90e9b70a669d71ea667788b3ae6bc21e4ccbd1ae0",
+      "reviewed_line_ranges": []
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/PublicPermissionControllerUi.java",
+      "bytes": 38559,
+      "sha256": "5c4f04bb590d799cfd890042438994e6559a8e3fbdd83a8a18e61115a118e9ca",
+      "reviewed_line_ranges": [
+        [
+          41,
+          72
+        ]
+      ]
+    }
+  ],
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
+  "scope": "full original source reads; no Phone run, lease modification, permission relaxation or production mutation"
+}

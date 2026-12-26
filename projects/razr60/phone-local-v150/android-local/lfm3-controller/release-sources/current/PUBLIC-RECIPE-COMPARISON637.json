@@ -1,0 +1,49 @@
+{
+  "compiled_source_files_equal": 857,
+  "complete_common_helpers_equal": {
+    "checked": true,
+    "dump": true,
+    "put": true,
+    "zmap": true
+  },
+  "full_d8_resources_identity_apk_alignment_block_equal": true,
+  "full_javac_jar_block_equal": true,
+  "native_members_equal": 74,
+  "original_builder": {
+    "bytes": 31820,
+    "sha256": "efc5b77c8f3695c09fe340437ad11e876632e4e73eb2ca886c052924c9757b52"
+  },
+  "original_public_identity_equal": true,
+  "original_source_parent_version": 636,
+  "production_history_admission_exported": false,
+  "public_builder": {
+    "bytes": 17734,
+    "sha256": "cca1da7611775a0c1b6e47862f3bd86fe9b31a0cd90ba708564556aadae4ad8a"
+  },
+  "public_recipe_is_not_original_builder": true,
+  "public_recipe_reference_version": 629,
+  "public_verifier": {
+    "bytes": 4656,
+    "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
+  },
+  "runtime_members_equal": 96,
+  "schema": "hepta.public637.recipe-comparison.v1",
+  "separately_rebuilt_public637": false,
+  "signature_metadata_members": {
+    "META-INF/HEPTA-LO.RSA": {
+      "bytes": 1645,
+      "sha256": "9e36bcdd587999e28514f67de6143ae76bbd5a133b6e5b7e32999ad5faa798ad"
+    },
+    "META-INF/HEPTA-LO.SF": {
+      "bytes": 10689,
+      "sha256": "33a31f3a45e3634e8a13c901c60766a1d0f5ce798add6cf15d6954108f122c6e"
+    },
+    "META-INF/MANIFEST.MF": {
+      "bytes": 10562,
+      "sha256": "101bf376fb1fe8e15366a3cece30dfb2acaca1e3e2a24e8b819b6368e33c81a0"
+    }
+  },
+  "signed_unsigned_payload_members_equal": 101,
+  "signed_zip_members": 104,
+  "tool_and_compiler_pins_equal": true
+}

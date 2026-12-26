@@ -1694,7 +1694,7 @@ final class GeneralAppSession {
                     .put("prompt_sha256",GeneralAppContract.sha(intent.owner.getBytes(StandardCharsets.UTF_8)))
                     .put("image_captured",false).put("image_sha256",JSONObject.NULL)
                     .put("model_maximum_tokens",GeneralAppNativeSearchProposal.MAX_TOKENS).put("model_profile",runtime.configuration().profile.id)
-                    .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("native_search_proposal",proposal.evidence())
+                    .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("lfm3_tools",JSONObject.NULL).put("native_search_proposal",proposal.evidence())
                     .put("context_observation_used_as_model_input",false).put("external_model_used",false)
                     .toString().getBytes(StandardCharsets.UTF_8));
             proposal.requireCurrent(original,request);
@@ -1703,7 +1703,7 @@ final class GeneralAppSession {
                     .put("target_sha256",resource.target().sha256).put("package",resource.target().packageName).put("display_id",resource.display)
                     .put("source_observation_id",context.id).put("model_run_id",proposal.modelRunId)
                     .put("model_receipt_sha256",proposal.modelReceiptSha256).put("generated_fields",proposal.fields())
-                    .put("provider","original_qwen_npu_warm_task").put("native_search_proposal",proposal.evidence())
+                    .put("provider",proposal.provider()).put("native_search_proposal",proposal.evidence())
                     .put("original_parameters_equal",true).put("grants_action_authority",false)
                     .put("app_query_executed",false).put("business_completed",false).put("model_output_executes_tools",false);
             JSONObject parameterSources=request.spec.queryParameterSources();

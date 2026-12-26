@@ -1,10 +1,10 @@
 # 手机本地模型、后台执行与测量边界
 
-## 最新审阅：实际 633、待安装 637、四轮数值门仍未通过
+## 最新审阅：实际 637 与 C/U 已发布，四轮数值门仍未通过
 
 最新正式模型选择说明见 [RAZR-LOCAL-MODEL-SELECTION.md](RAZR-LOCAL-MODEL-SELECTION.md)，实际四轮原数据的脱敏比较见 [QWEN632-FOUR-CONTEXT-METRICS.json](QWEN632-FOUR-CONTEXT-METRICS.json)。CPU1/CPU2 和 HTP1/HTP2 各自逐字重复；四组跨后端比较均未通过原工程门，四次生成对象格式也未通过。推理发生在 632；CPU2 完成文件后来在实际 633 下只读回收，没有重推理。top-1、top-10 相同不能把这些失败改为通过，也不能推导一般应用准确率。
 
-当前已核实手机为 peer 633；637 已完整构建、签名并完成原 HOST 资格，但首次正常安装被其他虚拟屏拦在只读准入阶段，尚未安装或发布 C/U。公开生产源码仍保留 632。下面保留各历史版本的原结论，不将后继准备或 HOME 检查计作新业务通过。[最新版本事实](ACTUAL633-PREPARED637-FACTS.json) · [普通任务的手机本地执行与主屏并行源码审查](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md)
+当前已核实手机为637，actual633→637原正常升级及C637-r2/U637-r2发布已完成；公开生产源码同步为完整637。首次foreign VD准入拒绝及两次HOST绑定失败仍保留。安装保留当时Qwen NPU/8192/4，不把它当作后续设置永远不变，也不新增637业务PASS。下面保留各历史版本的原结论，HOME和HOST资格仍不计业务通过。[最新版本事实](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [普通任务的手机本地执行与主屏并行源码审查](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md)
 
 以下原记录对应629源码检查点：构建、签名、97例590项Java检查与31例配对reader已完成，实际 627→629 正常升级及 C/U 发布也已完成。安装前后的 Qwen NPU / 8192 / 4 原配置保留。629首次Moto任务1模型轮/2动作尝试，在正文替换回执处理处报 `No value for replay_allowed`，未证明保存重开；模型退出0且内外清理完成，业务失败不改。完整626源与74个native成员保持；629只增加四个Moto相关Java叶的原文恢复和Manifest，不采用627的0–41 LF容许或拒绝用户末尾换行策略。626三项Qwen任务仍是独立业务通过0项，模型/资源退出成功单独记录。623、620、618等手机结果保留原版本范围。[当前状态](STATUS.json) · [629验证](VALIDATION.md) · [模型表](MODELS.zh.md)
 

@@ -59,7 +59,8 @@ final class ContactsModelReadSession {
         TaskAuthorization auth=TaskAuthorization.parseForGeneralApp(owner);
         GeneralAppPageReadResult.requireOwner(owner,selected.choice.label,auth);
         LocalModelEngine.RuntimeGeneration runtime=app.modelEngine().runtimeGeneration();
-        if(!GeneralAppNativeSearchProposal.configured(runtime.configuration()))
+        if(runtime.configuration().profile!=ModelProfile.QWEN35_4B
+                ||!GeneralAppNativeSearchProposal.configured(runtime.configuration()))
             throw new IllegalStateException("通讯录模型只读当前需要 Qwen 3.5 4B、NPU、8192 上下文与 4 线程。");
         GeneralAppStartMemory.require(app,app.modelEngine(),runtime);
         Run run=new Run(this,selected,owner,auth,runtime);

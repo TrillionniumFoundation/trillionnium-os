@@ -31,7 +31,7 @@ final class GeneralAppSearchOrigin {
         this.run=run;liteRequest=null;liteProposal=null;nativeRequest=request;nativeProposal=proposal;
         originalTask=request.originalTask;spec=request.spec;rawText=proposal.rawText;
         modelRunId=proposal.modelRunId;modelReceiptSha256=proposal.modelReceiptSha256;
-        rawTextSha256=hash(rawText);provider="original_qwen_npu_search_callback";
+        rawTextSha256=hash(rawText);provider=proposal.callbackProvider();
         requireSource();
     }
     static GeneralAppSearchOrigin publishLiteRt(GeneralAppSession.Run run,
@@ -74,7 +74,8 @@ final class GeneralAppSearchOrigin {
                     &&nativeRequest.originalTask==originalTask&&nativeRequest.spec==spec&&nativeProposal.spec==spec
                     &&run.searchRequest==null&&run.searchProposal==null&&run.originalBoundModelTask==null
                     &&modelRunId.equals(nativeProposal.modelRunId)&&rawText.equals(nativeProposal.rawText)
-                    &&modelReceiptSha256.equals(nativeProposal.modelReceiptSha256),"NATIVE_REQUEST_OR_PACKET_CHANGED");
+                    &&modelReceiptSha256.equals(nativeProposal.modelReceiptSha256)
+                    &&provider.equals(nativeProposal.callbackProvider()),"NATIVE_REQUEST_OR_PACKET_CHANGED");
             nativeProposal.requireCurrent(originalTask,nativeRequest);
         }
         spec.parseProposal(rawText);

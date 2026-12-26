@@ -4,7 +4,11 @@
 
 普通 GeneralApp 的 public-own-group 生产调用链没有把整份主屏画面、焦点、任务或 recents 快照始终相等作为持续运行条件。它持续比较物理屏设备身份、自有虚拟屏身份、原目标安装与会话归属，并将可变的物理展示状态单独记录。因此源码允许无关主屏展示在任务期间演化。
 
-这是对已构建、已签名的 637 源码的静态结论。封件时 637 尚未实际安装成功或发布 C/U，不能写成真机并发、业务或拔线验收通过。本核查没有操作手机、执行模型、重跑资格或修改生产。
+这是对实际 637 完整生产源码的静态结论。原审阅封件早于安装；其后实际633→637升级及C637-r2/U637-r2发布已另行核实，但这不会把静态审查变成真机并发、业务或拔线验收。本核查没有操作手机、执行模型、重跑资格或修改生产。[实际安装/发布](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
+
+## 普通物理 Main 也有完整本机入口
+
+实际637源码明确允许普通Main从物理display0/1点击Start。手机GeneralAppResource自行启动root BackgroundDisplayBroker并创建目标业务VD；LocalInference所要求的display>1绑定目标业务资源，不要求Hepta自身位于HOST外层控制VD。本轮HOST外层仅是验收Hepta UI的方式。物理主屏直接Start尚未实测，原权限、模型、用户/profile、安装和输入门保持。[完整8叶源码证明](ORDINARY-MAIN637-LOCAL-START.md)
 
 ## 普通任务在手机执行的入口
 
@@ -41,11 +45,11 @@ Session1166–1172还在原 runtime handoff 成功后提示可切换主屏应用
 
 ## 可复核证据
 
-[GENERAL637-LOCAL-EXECUTION-SOURCE-PINS.json](GENERAL637-LOCAL-EXECUTION-SOURCE-PINS.json)列出10个完整637生产叶的相对路径、字节数、SHA-256和相关行号。它们属于已封637候选，当前公开生产树仍为632。封件重新读取完整叶核同SHA，仅保存静态结果。普通入口原HOST读取1a2b116c8d3-d253-2d12f已0/full/durable/stderr0；其它normal guard/projection/resource原分段读取均已完整读回。
+[GENERAL637-LOCAL-EXECUTION-SOURCE-PINS.json](GENERAL637-LOCAL-EXECUTION-SOURCE-PINS.json)列出10个完整637生产叶的相对路径、字节数、SHA-256和相关行号。它们现在对应本次公开的实际637生产树。封件重新读取完整叶核同SHA，仅保存静态结果。普通入口原HOST读取1a2b116c8d3-d253-2d12f已0/full/durable/stderr0；其它normal guard/projection/resource原分段读取均已完整读回。
 
 原私有审阅报告5955字节，SHA-256 7e82526c4ef1083406bbf1ec71635eb321289a6e2f6f01ad4acc269351743e80；本公开版仅调整索引文件名及路径说明。
 
 目标JAR：7579522字节，SHA-256 d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a。
 目标签包：80293828字节，SHA-256 f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3。
 
-构建/签名与静态源码事实，不转换为实际安装、当前idle、业务或人工并发实测结论。
+构建/签名与静态源码事实不转换为当前idle、业务或人工并发实测结论；实际安装已有独立原事件证明。

@@ -1,0 +1,12 @@
+{
+  "apk_built": false,
+  "installed": false,
+  "java_source_count": 568,
+  "model_executions": 0,
+  "phone_operations": 0,
+  "schema": "hepta.public-source-verification.v1",
+  "signed": false,
+  "source_count": 857,
+  "source_verified": true,
+  "version_code": 637
+}

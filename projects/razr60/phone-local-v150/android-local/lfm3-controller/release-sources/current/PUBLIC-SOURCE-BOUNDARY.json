@@ -1,13 +1,13 @@
 {
-  "schema": "hepta.public632.privacy-boundary.v1",
-  "public_source_count": 857,
+  "binary_runtime_or_weights_distributed": false,
   "full_frozen_public_source_reused": true,
-  "source_manifest_sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc",
+  "metadata_scope": "exact public source and original complete build; private HOST originals retained",
+  "new_portable_replays": 0,
+  "new_tests_distributed": false,
   "private_inputs_distributed": false,
   "private_real_requests_owners_task_ids_device_ids_logs_and_fixtures_included": false,
-  "binary_runtime_or_weights_distributed": false,
-  "new_tests_distributed": false,
-  "new_portable_replays": 0,
   "production_source_exact": true,
-  "metadata_scope": "public source and reproducible original build; original HOST evidence retained privately"
+  "public_source_count": 857,
+  "schema": "hepta.public637.privacy-boundary.v1",
+  "source_manifest_sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
 }

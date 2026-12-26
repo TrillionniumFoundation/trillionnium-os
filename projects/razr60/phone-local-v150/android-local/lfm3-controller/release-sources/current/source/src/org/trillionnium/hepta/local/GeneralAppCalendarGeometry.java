@@ -20,6 +20,8 @@ final class GeneralAppCalendarGeometry {
     static final String SCHEMA="hepta.general-calendar-local-date-reading.v1";
     static final String DATE_ONLY_SCHEMA="hepta.general-calendar-date-only-reading.v1";
     static final String DATE_ONLY_SCHEMA_V2="hepta.general-calendar-date-only-reading.v2";
+    static final String DATE_ONLY_SCHEMA_V3="hepta.general-calendar-date-only-reading.v3";
+    static final String DATE_ONLY_SCHEMA_V4="hepta.general-calendar-date-only-reading.v4";
     static final double DATE_FLOOR=0.99,ROW_FLOOR=0.95,PRICE_FLOOR=0.90;
 
     static final class Reading {
@@ -350,6 +352,22 @@ final class GeneralAppCalendarGeometry {
      * never inferred digits, a verified fare, or authority to dispatch. */
     static Reading inspectDateOnlyV2(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
             JSONArray originalFullImageBoxes)throws Exception {
+        return inspectDateOnlyCommon(originalNodes,window,width,height,requested,originalFullImageBoxes,false,false);
+    }
+    /** Select the original date with a bounded lower-price OCR edge margin. */
+    static Reading inspectDateOnlyV3(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
+            JSONArray originalFullImageBoxes)throws Exception {
+        return inspectDateOnlyCommon(originalNodes,window,width,height,requested,originalFullImageBoxes,true,false);
+    }
+    /** Current date-only contract intersects the actual633 common-band proof
+     * with the v3 edge and centre-distance limits. Historical v2/v3 entry
+     * points above retain their distinct original evidence and behaviour. */
+    static Reading inspectDateOnlyV4(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
+            JSONArray originalFullImageBoxes)throws Exception {
+        return inspectDateOnlyCommon(originalNodes,window,width,height,requested,originalFullImageBoxes,true,true);
+    }
+    private static Reading inspectDateOnlyCommon(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
+            JSONArray originalFullImageBoxes,boolean allowAuxiliaryEdgeOverlap,boolean requireCommonBand)throws Exception {
         need(width>0&&height>0&&width<=8192&&height<=8192&&(long)width*height<=24000000L
                 &&requested!=null&&originalFullImageBoxes!=null&&originalFullImageBoxes.length()<=256,
                 "BOUNDED_INPUT");
@@ -438,12 +456,47 @@ final class GeneralAppCalendarGeometry {
                     &&auxiliary==null&&value.rect.b-value.rect.t<=rowHeight/3,"ONLY_ONE_SEPARATE_TARGET_AUXILIARY");
             auxiliary=value;
         }
-        // No overlap relaxation, pixel-gap approximation, OCR correction or
-        // narrower comparison region exists in this General subset.
-        if(auxiliary!=null)need(auxiliary.rect.t>=date.rect.b,"DATE_AUXILIARY_OVERLAP_UNSUPPORTED");
         int x=date.rect.l+(date.rect.r-date.rect.l)/2,y=date.rect.t+(date.rect.b-date.rect.t)/2;
+        int dateHeight=date.rect.b-date.rect.t,auxiliaryOverlap=0,pointGap=-1;
+        if(auxiliary!=null){
+            auxiliaryOverlap=Math.max(0,date.rect.b-auxiliary.rect.t);
+            pointGap=auxiliary.rect.t-y;
+            if(allowAuxiliaryEdgeOverlap){
+                int auxiliaryHeight=auxiliary.rect.b-auxiliary.rect.t;
+                need(auxiliary.rect.b>date.rect.b
+                        &&8L*auxiliaryOverlap<=Math.min(dateHeight,auxiliaryHeight)
+                        &&4L*pointGap>=dateHeight,"DATE_AUXILIARY_EDGE_MARGIN");
+            }else need(auxiliaryOverlap==0,"DATE_AUXILIARY_OVERLAP_UNSUPPORTED");
+        }
         need(x>=date.rect.l&&x<date.rect.r&&y>=date.rect.t&&y<date.rect.b,"POINT_INSIDE_ACTUAL_DATE_GLYPH");
-        JSONObject record=new JSONObject().put("schema",DATE_ONLY_SCHEMA_V2).put("requested_date",requested.toString())
+        JSONObject overlapProof=null;
+        if(requireCommonBand&&auxiliaryOverlap>0){
+            // Preserve the actual633 lower auxiliary proof in addition to,
+            // never instead of, the unchanged v3 edge/distance inequalities.
+            need(auxiliary.rect.t>=minBottom&&auxiliary.rect.t>y&&auxiliary.rect.b>date.rect.b,
+                    "DATE_AUXILIARY_OVERLAP_OUTSIDE_LOWER_BAND");
+            for(Box other:boxes)if(other.index!=date.index)
+                need(!(x>=other.rect.l&&x<other.rect.r&&y>=other.rect.t&&y<other.rect.b),
+                        "DATE_CENTER_INTERSECTS_OTHER_READING");
+            JSONArray rowIndices=new JSONArray();
+            for(int column=0;column<7;column++)rowIndices.put(indices[row*7+column]);
+            overlapProof=new JSONObject().put("schema","hepta.general-calendar-lower-auxiliary-geometry.v1")
+                    .put("common_date_text_band_top",maxTop).put("common_date_text_band_bottom",minBottom)
+                    .put("original_seven_date_reading_indices",rowIndices)
+                    .put("original_date_reading_index",date.index)
+                    .put("original_date_reading",originalFullImageBoxes.getJSONObject(date.index))
+                    .put("original_auxiliary_reading_index",auxiliary.index)
+                    .put("original_auxiliary_reading",originalFullImageBoxes.getJSONObject(auxiliary.index))
+                    .put("target_cell_ltrb",targetCell.json()).put("target_slot",target)
+                    .put("vertical_overlap_pixels",date.rect.b-auxiliary.rect.t)
+                    .put("original_center_x",x).put("original_center_y",y)
+                    .put("original_center_outside_all_other_readings",true)
+                    .put("auxiliary_outside_common_date_text_band",true)
+                    .put("pixel_colors_inspected",false).put("price_verified",false)
+                    .put("grants_input_authority",false);
+        }
+        JSONObject record=new JSONObject().put("schema",requireCommonBand?DATE_ONLY_SCHEMA_V4:
+                allowAuxiliaryEdgeOverlap?DATE_ONLY_SCHEMA_V3:DATE_ONLY_SCHEMA_V2).put("requested_date",requested.toString())
                 .put("observed_month_title",title.fact("text")).put("month_region",region.json())
                 .put("actual_week_rows",rowFacts).put("columns_per_week",7)
                 .put("source_coordinate_space","full_display_pixels").put("width",width).put("height",height)
@@ -454,7 +507,7 @@ final class GeneralAppCalendarGeometry {
                         .put("recognizer_text_is_amount_proof",false))
                 .put("original_auxiliary_reading",auxiliary==null?JSONObject.NULL:originalFullImageBoxes.getJSONObject(auxiliary.index))
                 .put("auxiliary_detection_required",false)
-                .put("target_row_all_seven_dates_directly_read",true).put("date_auxiliary_overlap_accepted",false)
+                .put("target_row_all_seven_dates_directly_read",true).put("date_auxiliary_overlap_accepted",auxiliaryOverlap>0)
                 .put("date_confidence_floor",DATE_FLOOR).put("row_confidence_floor",ROW_FLOOR)
                 .put("reading_purpose","select_original_owner_date_only")
                 .put("calendar_price_verified",false).put("calendar_price_reported",false)
@@ -463,6 +516,13 @@ final class GeneralAppCalendarGeometry {
                 .put("missing_digits_inferred",false).put("weekday_origin_used",false)
                 .put("score_is_correctness_proof",false).put("grants_input_authority",false)
                 .put("serialized_record_can_create_live_grant",false);
+        if(allowAuxiliaryEdgeOverlap)record.put("auxiliary_edge_policy",new JSONObject()
+                .put("schema","hepta.calendar-date-auxiliary-edge.v1")
+                .put("maximum_overlap_denominator",8).put("minimum_point_gap_denominator",4)
+                .put("overlap_pixels",auxiliaryOverlap)
+                .put("point_to_auxiliary_top_pixels",auxiliary==null?JSONObject.NULL:pointGap)
+                .put("point_in_auxiliary_box",false));
+        if(requireCommonBand)record.put("date_auxiliary_overlap_proof",overlapProof==null?JSONObject.NULL:overlapProof);
         return new Reading(requested,x,y,target,targetReading,record);
     }
     /** Only a known status text crossing missing cells in the actual target

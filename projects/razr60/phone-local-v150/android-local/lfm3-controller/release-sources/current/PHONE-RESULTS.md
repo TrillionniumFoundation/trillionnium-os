@@ -1,8 +1,16 @@
 # Phone results by actual installed version
 
-## Latest verified identity: peer 633; signed 637 remains uninstalled
+## Actual637: normal installation and C/U publication completed
 
-The current reconciled Phone is peer 633 / `0.633.0-local-bg-litert`, APK SHA-256 `0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b`. Its original installation result and archive are independently bound. It is distinct from the separately prepared, never-installed own 633 artifact. The public production source below remains the 632 snapshot.
+The original actual633→637 normal installation completed with exit0, complete durable output and stderr0. The actual APK SHA-256 is `f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3`; source/build parent636 and installed predecessor633 are recorded separately. The complete original result is55,426,412 bytes / `c886fdfbe3ce519d422e55ec91dc6eace4d806c1f72100376139a6472450651f`. Before/preinstall/after archives match across41,220 files,4,644 directories and7 roots. The140-byte Qwen NPU/8192/4 configuration was preserved exactly.
+
+C637-r2/U637-r2 were then published from that actual result. All31 sources,23 direct dependencies,9 nested dependencies and34 frozen entries are bound; all22 HOST loaders and supervisor validate-only passed. The publication's stderr contains662 bytes of inherited Xiaomi SyntaxWarnings, so it is not reported as stderr0. Two earlier HOST publication failures are retained: an archive metadata-label mismatch, followed by two missing Start-consumer version constants. They did not operate the Phone; the APK was not reinstalled to fix C/U. The earlier normal attempt's foreign-display refusal also remains recorded.
+
+This checkpoint adds **zero new637 business passes**. It verifies deployment and controller availability only. Later model imports, settings changes and business tasks require their own original results. The installation's Qwen stream is not a perpetual current-runtime claim. [Actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [Source/build reuse](PUBLIC-BUILD-REUSE637.json) · [Ordinary physical-main entry: source support, not phone-tested](ORDINARY-MAIN637-LOCAL-START.md)
+
+## Historical pre-install checkpoint: peer633,637 then uninstalled
+
+At that earlier checkpoint, the reconciled Phone was peer 633 / `0.633.0-local-bg-litert`, APK SHA-256 `0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b`. Its original installation result and archive are independently bound. It is distinct from the separately prepared, never-installed own 633 artifact. The public production source at that checkpoint remained632; it is now superseded by the exact637 snapshot.
 
 Target 637 has a complete build, signed APK and original 213-case / 1,035-check HOST qualification. Its first normal installation attempt verified actual 633, then rejected a nonphysical display during the read-only census. It did not enter installation and recorded zero private writes. C637/U637 remain prepared with actual installation identity, join and publication unset. No 637 business outcome is claimed. [Latest facts](ACTUAL633-PREPARED637-FACTS.json) · [Normal source review](NORMAL637-SOURCE-REVIEW.md)
 
@@ -18,7 +26,7 @@ After the completed 630 Note case and release, a C630 HOME pilot encountered a d
 
 ## Actual 632: three audited peer business cases
 
-The complete public source preserves the tree used by the historical 632 installation. Three original peer tasks were independently audited without a new Root run: Notally passed save/leave/reopen/literal readback; Ctrip stopped on its second calendar read before query; Xiaomi accepted three search children but returned an App data-error page. All three proved inner cleanup and a separate owned outer release. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
+The previous public632 source and original build remain available through their immutable Git history and versioned metadata. Three original peer tasks were independently audited without a new Root run: Notally passed save/leave/reopen/literal readback; Ctrip stopped on its second calendar read before query; Xiaomi accepted three search children but returned an App data-error page. All three proved inner cleanup and a separate owned outer release. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
 
 The Notally task used Qwen NPU / 8192 / 4, one local proposal and five automatic children, with no human confirmation. Its request reported 218 prompt / 49 generated tokens, 16.8911 decode tokens/s, 380.089 ms SDK TTFT and 14,371 ms App time. Ctrip used two model rounds and Xiaomi one. Those counts do not make their failed business results passes.
 

@@ -1,6 +1,6 @@
 # 637 normal-installation source review
 
-The normal installer is prepared for **actual peer 633 → target 637**. The target's source/build parent is636. These are separate provenance domains. Version637 is signed, but its first Phone admission stopped on a foreign nonphysical display before installation. This document records source review and completed HOST checks; it does not claim current idle, a successful upgrade or a published C637/U637.
+The normal installer is prepared for **actual peer 633 → target 637**. The target's source/build parent is636. These are separate provenance domains. This document's original source review preceded installation and retained the first foreign-display refusal. The later original install-r2 succeeded, and C637-r2/U637-r2 are now published; those are separate events in [actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json). The source review itself makes no current-idle or business claim.
 
 ## What was checked
 
@@ -18,4 +18,4 @@ The original revision2 HOST check completed with exit0, complete durable output 
 
 The first normal attempt independently verified actual 633 and then rejected `nonphysical display exists` during the read-only census. It returned `installed=false`, recorded zero private writes and never recorded entry into installation. The selected-runtime read had not yet occurred. No foreign session was released or killed.
 
-C637/U637 remain prepared with 31 sources,23 direct dependencies and34 frozen entries. Twenty-two direct dependencies and nine nested content copies are assigned to the final637 domain; the complete shared JDK remains a single retained root. Actual637 identity, installation join and publication stay null until an original successful normal result is fully verified. A fresh installer admission remains required even after a foreign owner's release.
+The reviewed C637/U637 preparation used31 sources,23 direct dependencies and34 frozen entries. Twenty-two direct dependencies and nine nested content copies are assigned to the final637 domain; the complete shared JDK remains a single retained root. Those fields remained null during preparation. They were later populated only from the fully verified original install-r2 result. The final namespace isC637-r2/U637-r2, with all22 bound HOST loaders passed. The archive-label and Start-consumer metadata fixes retain their original failed attempts and require no APK reinstall. A historical installation/foreign release still does not imply present idle.

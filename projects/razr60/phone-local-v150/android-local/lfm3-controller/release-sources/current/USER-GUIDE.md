@@ -1,10 +1,10 @@
-# Hepta phone guide — latest installed 632
+# Hepta phone guide — actual637
 
-Actual 632 and its controller bindings are verified. Ordinary Main/General/Notally retains the reviewed locking, single-action, deadline and release rules. The successful 630 LFM3 saved-note case remains versioned. An independently audited peer Qwen Notally task on 632 also passed; the peer Ctrip and Xiaomi tasks failed. Those original peer runs are not new Root runs. A settings session can change the model, so read the current card before use. [632 facts](INSTALLATION632-CONTROLLER-FACTS.json) · [630 Note](PHONE-NOTALLY630-LFM3-FACTS.json)
+Actual637 and C637-r2/U637-r2 are verified. Open **Hepta 本地助手**, choose a model actually present on the Phone, enter a concrete instruction and press ordinary Start. Source review confirms that a physical-main display0/1 entry can create its own target business VD and run the model/tools on the Phone; the product source does not depend on HOST creating an outer Hepta UI display. This particular physical-main entry has not been phone-tested in this checkpoint. [Actual637 facts](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json) · [Ordinary entry source proof](ORDINARY-MAIN637-LOCAL-START.md)
 
-Review a specific-operation confirmation in the same owned task window. The original 90-second deadline remains; there is no automatic approval, Start replay or lease extension. Wait for another owner's configuration/business window to be released normally.
+Read the current model card before use. The installation preserved Qwen NPU/8192/4, but a later settings session can change it. The reviewed637 source includes eligible LFM3/Qwen typed flight/product search; Contacts retains its Qwen gate. These capabilities and HOST qualifications are not new637 business passes. Historical630 LFM3 and632 peer Qwen Note successes keep their original versions.
 
-The current source is the exact 632 public tree. In this version, typed flight/product/Moto routes still require the eligible Qwen configuration. The prepared 634 LFM3 search extension has not been installed. Review the [autonomy and shopping limits](AUTONOMY-AND-SHOPPING632.md) before relying on an unattended transaction.
+Review any specific-operation confirmation in the same owned task window. The original90-second deadline is unchanged; no automatic approval or repeated Start is authorized. A human confirmation remains human participation. Wait for another owner's active configuration/business window to be released by that owner. [Versioned results](PHONE-RESULTS.md) · [Finite matrix](APP-COVERAGE.md)
 
 ## Preserved version-specific controls and examples
 

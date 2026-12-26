@@ -1,8 +1,14 @@
-# Reproduce the public632 source build
+# Reproduce the exact public637 source
 
-The frozen public tree contains 857 text files and 568 Java sources. The original632 build completed all eight steps: javac, D8, resource compilation, resource linking, ZIP alignment, alignment verification, package badging and permissions. This publication reuses that completed event and verifies its artifacts; it does not claim another full rebuild was run.
+The current tree contains857 source files and568 Java files. It is the exact input of the original complete637 build, which produced2,539 classes. All eight original steps returned0: javac, D8, resource compilation, resource linking, alignment, alignment verification, package badging and permissions. This publication projects and verifies those completed artifacts; it runs no second build or business suite.
 
-The full2,538-class JAR is7,571,116 bytes with SHA-256 `c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c`. The original unsigned APK is80,268,459 bytes / `1599f71dadd82d3f3b30f36dbde0a58397cab71fbe8530433ac541447f293c69`. All101 payload members match the owner-signed APK;74 native members and 96 runtime inputs are fixed. Signing credentials are not published. [Exact original result](PUBLIC-BUILD-RESULT632.json) · [Post-build reuse verification](PUBLIC-BUILD-REUSE632.json) · [Output pins](ACTUAL-BUILD-OUTPUT-PINS632.json)
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Complete application JAR | 7,579,522 | `d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a` |
+| Original unsigned APK | 80,275,870 | `34458b015c1f79fc4c7df9fb43fc8a0a854abfbe444280eec9440411ca4fe538` |
+| Actual signed APK | 80,293,828 | `f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3` |
+
+All101 non-signature payload members match between unsigned and signed packages. The signed ZIP has104 entries, including exactly three META-INF signature metadata members. All96 fixed runtime members, including74 native libraries, retain their original bytes. The application and dependency DEX hashes and every complete class hash are published in the output maps.
 
 ## Verify source membership
 
@@ -10,11 +16,11 @@ The full2,538-class JAR is7,571,116 bytes with SHA-256 `c7c899d3d2e4c5dae60134f4
 python3 -I -B build/verify_public_source.py --root .
 ```
 
-This checks the complete manifest, UTF-8 text, file hashes, package/version and no INTERNET permission. It performs no compilation, Phone action or inference.
+The verifier checks complete membership, full file hashes, version/package, text-only source boundaries and the absence of an Android INTERNET permission. The existing verifier, including its627 compatibility branch, is unchanged. This is source verification, not a new APK build or Phone run.
 
-## Rebuild with pinned external inputs
+## Build with the pinned inputs
 
-Provide the exact compiler dependencies and tools plus all 96 runtime members listed in [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). Preserve the included `parent629` metadata; those are real build inputs.
+Provide the exact five tools, eight ordered compiler dependencies and96 runtime members described by [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json). The config maps tool and dependency names to your actual local paths. Compiler/runtime binaries, weights, credentials and private fixtures are not distributed with this source.
 
 ```sh
 python3 -I -B build/build_successor.py \
@@ -23,8 +29,10 @@ python3 -I -B build/build_successor.py \
   --out NEW_OUTPUT_DIRECTORY
 ```
 
-The config must satisfy the included builder's original schema and fixed input pins. The source tree alone does not supply Android SDK binaries, the shared JDK, native payloads, model weights or signing keys. Do not replace a missing pinned input with a stub or a different SDK and call the resulting artifact reproduced.
+The public recipe retains its fixed parent629 reference. The actual production source parent is636, while the actual installed predecessor was633. The reference is a reproducible-build baseline, not a claim that629 was installed before637. The public recipe's complete javac/JAR and D8/resource/identity/APK blocks, helper functions and tool/runtime pins were compared with the actual637 builder. The private builder also enforced original lineage and exact tool relocation checks. [Recipe comparison](PUBLIC-RECIPE-COMPARISON637.json) · [Build reuse details](BUILD637-REUSE.md)
 
-Original prebuild metadata may state `installed=false`, `signed=false` or `owner_apk_reproduced=false`. Those fields describe their original build-time event. They remain unchanged; the later whole-payload comparison and actual installation are documented separately in [PUBLIC-BUILD-REUSE632.json](PUBLIC-BUILD-REUSE632.json) and [installation facts](INSTALLATION632-CONTROLLER-FACTS.json).
+The unsigned/pending fields in EXTERNAL-INPUTS describe a future recipe invocation. Completed original results are in [PUBLIC-BUILD-SUMMARY637.json](PUBLIC-BUILD-SUMMARY637.json), [ACTUAL-BUILD-OUTPUT-PINS637.json](ACTUAL-BUILD-OUTPUT-PINS637.json) and [EXPECTED-APPLICATION-CLASSES.json](EXPECTED-APPLICATION-CLASSES.json). Do not treat the input flags as the later installation state. Signing credentials and signature generation are outside this public recipe.
 
-The production verifier retains the peer627 bare-version compatibility branch. The current632 source is not a630 projection. [632 provenance](SOURCE-PROVENANCE632.json) · [Historical630 build](../checkpoint630/BUILD.md) · [Historical629 build](BUILD629-CHECKPOINT.md)
+## Installation and historical evidence
+
+Actual637 installation and C637-r2/U637-r2 publication are separately verified in [ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json). They do not turn HOST tests into business passes. The prior632 build instructions are preserved byte for byte in [BUILD632-HISTORICAL.md](BUILD632-HISTORICAL.md), and older source snapshots remain in Git history.

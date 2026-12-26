@@ -1,21 +1,27 @@
 {
-  "schema": "hepta.public632.source-provenance.v1",
-  "version_code": 632,
-  "version_name": "0.632.0-local-bg-litert",
-  "source_manifest": {
-    "bytes": 157554,
-    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
-  },
-  "original_public_distribution_base_version": 629,
-  "source_merge": "complete631 public source with preserved630 Fence/Session and exact ordinary AX returned-child route",
-  "moto_schema": "v3-strict-body",
-  "raw_body_cr_lf_exact": true,
-  "native_members_unchanged_from630": 74,
+  "actual_installed_predecessor_version": 633,
+  "actual_installed_version": 637,
+  "build_reuse_evidence": "PUBLIC-BUILD-REUSE637.json",
   "compiled_app": {
-    "bytes": 7571116,
-    "sha256": "c7c899d3d2e4c5dae60134f4571fc2cb34ab839622e1e4baab58aec2e50f998c"
+    "bytes": 7579522,
+    "sha256": "d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a"
   },
-  "build_reuse_evidence": "PUBLIC-BUILD-REUSE632.json",
+  "complete_classes": 2539,
+  "complete_public_source_files": 857,
+  "java_sources": 568,
+  "native_members": 74,
+  "new_business_pass_claimed": false,
   "phone_results_are_separate_evidence": true,
-  "current_source_not_630": true
+  "production_source_parent_version": 636,
+  "public_recipe_reference_version": 629,
+  "recipe_comparison": "PUBLIC-RECIPE-COMPARISON637.json",
+  "runtime_members": 96,
+  "schema": "hepta.public637.source-provenance.v1",
+  "source_integration": "frozen636 plus actual633 Policy/Observation and merged Calendar V4",
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
+  "version_code": 637,
+  "version_name": "0.637.0-local-bg-litert"
 }

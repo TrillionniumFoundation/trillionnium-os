@@ -1,4 +1,10 @@
-# 本地模型：实际632配置与版本化证据
+# 本地模型：实际637与版本化证据
+
+637的原安装保留当时Qwen3.5-4B Q4_0 / NPU /8192 /4和完整模型；设置可能随后改变，使用前必须读当前UI，不能把安装时配置当作永久当前值。LFM3 typed航班/商品接线与Gemma固定接收入口已进入637源码，尚不能据此填报新业务PASS、性能或默认最优结论。[637安装/发布](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
+
+632 CPU1→HTP1→HTP2→CPU2正式复核保留真实失败：两组后端自身重复性通过，四组跨后端门和四次生成对象格式未通过。历史五case门未重现。本轮模型选择仍应比较相同版本、任务和工具能力下的实际成功与完整耗时。[模型研究](RAZR-LOCAL-MODEL-SELECTION.md) · [脱敏原指标](QWEN632-FOUR-CONTEXT-METRICS.json)
+
+## 历史632及更早版本的实际记录
 
 632安装时保留LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4；peer随后开启Qwen设置会话，因此最新运行配置必须读当次原流，不能永远沿用安装配置。630的LFM3 Notally已真实PASS，首次worker请求219 prompt/53 generated，SDK decode42.902821 tokens/s、TTFT115690µs、App5159ms。一个短提案样本不证明整体吞吐、续航或全部App。
 

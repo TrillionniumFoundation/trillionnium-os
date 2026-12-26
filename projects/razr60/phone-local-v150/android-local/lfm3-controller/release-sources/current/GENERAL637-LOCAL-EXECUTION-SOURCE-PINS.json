@@ -1,7 +1,7 @@
 {
   "schema": "hepta.public.general637.local-execution-source-pins.v1",
   "source_snapshot_version": 637,
-  "public_source_snapshot_version": 632,
+  "public_source_snapshot_version": 637,
   "source_review_only": true,
   "phone_operations": 0,
   "concurrent_physical_use_tested": false,
@@ -172,5 +172,5 @@
       ]
     }
   ],
-  "note": "Paths identify the sealed637 production source snapshot, not the current632 public tree."
+  "note": "Paths identify the exact current637 public production tree; the review itself remains static, with no Phone operation."
 }

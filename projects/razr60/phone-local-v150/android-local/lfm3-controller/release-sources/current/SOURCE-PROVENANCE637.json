@@ -1,0 +1,27 @@
+{
+  "actual_installed_predecessor_version": 633,
+  "actual_installed_version": 637,
+  "build_reuse_evidence": "PUBLIC-BUILD-REUSE637.json",
+  "compiled_app": {
+    "bytes": 7579522,
+    "sha256": "d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a"
+  },
+  "complete_classes": 2539,
+  "complete_public_source_files": 857,
+  "java_sources": 568,
+  "native_members": 74,
+  "new_business_pass_claimed": false,
+  "phone_results_are_separate_evidence": true,
+  "production_source_parent_version": 636,
+  "public_recipe_reference_version": 629,
+  "recipe_comparison": "PUBLIC-RECIPE-COMPARISON637.json",
+  "runtime_members": 96,
+  "schema": "hepta.public637.source-provenance.v1",
+  "source_integration": "frozen636 plus actual633 Policy/Observation and merged Calendar V4",
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
+  "version_code": 637,
+  "version_name": "0.637.0-local-bg-litert"
+}

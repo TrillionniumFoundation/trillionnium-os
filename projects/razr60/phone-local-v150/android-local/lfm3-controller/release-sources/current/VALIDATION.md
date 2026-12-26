@@ -1,31 +1,29 @@
-# Validation: actual632 and preserved original evidence
+# Validation: actual637 and versioned evidence
 
 ## Complete source and original build
 
-The current public source is the exact632 tree:857 source files,568 Java sources and a complete2,538-class JAR. All eight original build steps returned0. This publication verifies and reuses the original build, with no additional full build, business suite or Phone execution. All101 unsigned/signed payload members,74 native members and 96 runtime inputs match their fixed originals. [Build reuse](PUBLIC-BUILD-REUSE632.json) · [Manifest](PUBLIC-SOURCE-MANIFEST.json)
+The exact637 public tree has857 source files /568 Java files and a complete2,539-class JAR. All eight original build steps returned0. This publication verifies source hashes, the full JAR and all101 APK payload members while reusing the original event. The signed ZIP adds three signature metadata entries. No new compilation, qualification suite or Phone task is claimed by the source projection. [Build reuse](PUBLIC-BUILD-REUSE637.json) · [Full source manifest](PUBLIC-SOURCE-MANIFEST.json)
 
-The production lineage comparison from 630 has2,505 unchanged classes,32 changed classes and 1 added class. The original build result compares against its source baseline629 and therefore records a different delta,2,503/34/1. These are distinct comparisons, not conflicting counts. Main-VD Fence and optional-login Session source bytes match630; Moto's strict-body v3 path and paired reader were independently reviewed. [Installation/controller/source review](INSTALLATION632-CONTROLLER-FACTS.json)
+## Original637 HOST qualification
 
-## Actual632 business results
+The formal original qualification contains213 cases and1,035 counted checks. The result is26,883 bytes / `76cf0fadce52a9a5a6e2aeaebd764685d946714b8ed2c1cac1eea87cda0def16`. Actual637 full-JAR tests, the current Calendar V4 producer/reader, old636 V2/V3 compatibility and historical633 extended-V2 evidence stay in their declared domains. Historical checks are not relabelled as new runs. [Versioned qualification summary](ACTUAL637-INSTALLATION-CONTROLLER-FACTS.json)
 
-| Original task | Model/tool result | Independent business result | Resource result |
-| --- | --- | --- | --- |
-| Peer Notally / Qwen | One proposal, five accepted children | PASS: literal title/body after save, leave and unique-title reopen | Model0/valid, inner cleanup, owned outer release |
-| Peer Ctrip / Qwen | Two model rounds; date-reading sequence starts twice | FAIL: second read rejects auxiliary overlap before record; no date selection/query/fare | Model0/valid, inner cleanup, owned outer release |
-| Peer Xiaomi / Qwen | One proposal, three accepted search children | FAIL:16 pending observations then App data-error page | Model0/valid, inner cleanup, owned outer release |
+## Actual installation and C/U
 
-These are original peer tasks, independently audited without re-executing them. No new Root execution is claimed. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
+The normal actual633→637 upgrade completed with full durable original output and preserved all41,220 files /4,644 directories /7 archive roots, selected runtime/model, optional assets and existing settings. Source/build parent636 is a separate lineage fact. The first foreign-display rejection remains recorded.
 
-The Root632 Note admission that encountered an existing peer controller created no VD, sent no Start and issued no input. It is not a model failure. Likewise,630 HOME's first APK gate correctly refused the later632 identity and cannot count as a HOME result.
+C637-r2/U637-r2 consumes that original successful result. All31 source files,23 direct dependencies,9 nested dependencies and34 freeze entries are bound; all22 HOST loaders and supervisor validate-only passed. The inherited Xiaomi SyntaxWarnings are recorded. Earlier metadata-label and Start-consumer constant failures remain original failed events, with the partial first publication preserved. Neither fix reinstalled the APK or changed Phone permission/input gates.
 
-## Historical qualification retains its original scope
+## Business and numerical outcomes
 
-630's actual complete-JAR qualification passed 322 cases with 1,834 counted assertions: Fence78/716, Moto186/1,118 and 58 paired-reader cases. Its optional-login prompt had source review rather than a claimed new phone success. [630 validation](../checkpoint630/VALIDATION.md)
+This checkpoint adds no new637 business PASS. The historical630 LFM3 and632 peer Qwen Notally successes remain versioned. Earlier Ctrip, Xiaomi, Moto, JD and LFM2.5 failures remain failures. HOME and package inventory are not business coverage. [Phone results](PHONE-RESULTS.md) · [Finite App matrix](APP-COVERAGE.md)
 
-The separate public parser CI [51885887954](https://github.com/TrillionniumFoundation/trillionnium-os/actions/runs/51885887954) used real immutable source closure and a fixed Android API dependency. Its44 baseline/307 checks and 44 candidate/335 checks are not original Phone fixtures, a new full APK or model inference. Earlier CI dependency failure remains history.
+The actual632 CPU1→HTP1→HTP2→CPU2 experiment has exact within-backend repeatability but fails all four cross-backend engineering comparisons and all four generated-object format checks. The historical five-case gate was not reproduced. Those results do not measure general App accuracy. [Formal metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
 
-629 and earlier failures are not relabelled by successor code. [629 validation](VALIDATION629-CHECKPOINT.md) · [Phone history](PHONE-RESULTS.md)
+## Source-supported behavior and remaining acceptance
 
-## What remains unproved
+Ordinary physical Main display0/1 Start has a Phone-local path to the broker, target VD, local model and tools; a HOST-created outer Hepta UI display is not required by that source path. This particular physical-main entry has not been phone-tested here. Normal public-own-group code permits unrelated physical presentation changes while retaining owned display, task, user, installation, input and lifetime checks; real concurrent-human, unplugged, lock-screen and audio isolation acceptance is still separate. [Ordinary entry audit](ORDINARY-MAIN637-LOCAL-START.md) · [Production execution chain](GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md)
 
-No all-App business pass, actual paid order, current632 Moto/JD business pass, sustained model ranking, independent per-operator NPU trace, or general reboot/disconnection guarantee is asserted. HOME, installation, a model's `done`, and resource cleanup do not replace independent business proof. The634 successor is being prepared separately and is not installed or mixed into this632 source.
+The no-INTERNET manifest and local model path support the local-inference finding. They do not prove an air-gapped phone or every root/native process's network behavior. Commerce Apps use their own UIDs and networks. [Versioned network audit](LOCAL-INFERENCE-AND-NETWORK632.md)
+
+Prior632 validation text is preserved in [VALIDATION632-HISTORICAL.md](VALIDATION632-HISTORICAL.md). No old failure or missing current-version result is converted into a pass.

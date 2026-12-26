@@ -1,0 +1,87 @@
+{
+  "actual_installation_and_business_facts_maintained_separately": true,
+  "actual_installed_predecessor_version": 633,
+  "all_unsigned_signed_payload_members_equal": true,
+  "build_event_reused_not_rerun": true,
+  "compiled_app": {
+    "bytes": 7579522,
+    "sha256": "d6ebc59e153c273da2d7f6272f6ea7aed6fb474bc190dbb9a0f59d768e1cc74a"
+  },
+  "complete_classes": 2539,
+  "java_sources": 568,
+  "native_members": 74,
+  "new_build_invocations": 0,
+  "new_business_suite_replays": 0,
+  "new_phone_operations": 0,
+  "original_build_output_pins": {
+    "bytes": 17169,
+    "sha256": "902ed0cf226ccc2f282d29c3a599f1f73f11ff74dc27813485a8c0b291a25cca"
+  },
+  "original_build_result": {
+    "bytes": 7303,
+    "sha256": "a9b9525f0bcac3513d5c783c568e7dc9947cab167acfa6a5134540a0f36e61c6"
+  },
+  "original_build_steps": [
+    {
+      "exit_code": 0,
+      "name": "javac",
+      "seconds": 8.613387264998892
+    },
+    {
+      "exit_code": 0,
+      "name": "d8",
+      "seconds": 17.731699503001437
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-compile",
+      "seconds": 0.02831283400155371
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-link",
+      "seconds": 1.4170172410013038
+    },
+    {
+      "exit_code": 0,
+      "name": "zipalign",
+      "seconds": 0.03471130899924901
+    },
+    {
+      "exit_code": 0,
+      "name": "alignment",
+      "seconds": 0.0017394809983670712
+    },
+    {
+      "exit_code": 0,
+      "name": "badging",
+      "seconds": 0.018236833999253577
+    },
+    {
+      "exit_code": 0,
+      "name": "permissions",
+      "seconds": 0.003246760999900289
+    }
+  ],
+  "payload_members": 101,
+  "prebuild_metadata_describes_future_recipe_invocation": true,
+  "private_qualification_assets_included": false,
+  "production_source_parent_version": 636,
+  "public_recipe_reference_version": 629,
+  "runtime_members": 96,
+  "schema": "hepta.public637.actual-build-reuse.v1",
+  "signed_apk": {
+    "bytes": 80293828,
+    "sha256": "f856ccfcff71ae9bf355fd8e52d60c2967959e3a238f4750ce55fe5f9ea8c4d3"
+  },
+  "source_files": 857,
+  "source_manifest": {
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
+  },
+  "unsigned_apk": {
+    "bytes": 80275870,
+    "sha256": "34458b015c1f79fc4c7df9fb43fc8a0a854abfbe444280eec9440411ca4fe538"
+  },
+  "version_code": 637
+}

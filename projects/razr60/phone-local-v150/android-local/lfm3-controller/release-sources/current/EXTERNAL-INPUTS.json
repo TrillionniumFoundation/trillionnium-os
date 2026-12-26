@@ -47,7 +47,7 @@
   "expected_java_source_count": 568,
   "expected_public_identity": {
     "bytes": 130129,
-    "sha256": "93c54ff8f173eeb744222bf91f831e52c144f7c0e345457106b353ed41eb83b9"
+    "sha256": "1ea1ce7aa9024c7212dec87956019b67b42a2b9f8eaefaf5686948015f9f8cf1"
   },
   "expected_source_count": 857,
   "installed": false,
@@ -471,8 +471,8 @@
   "schema": "hepta.successor-prebuild-inputs.v1",
   "signed": false,
   "source_manifest": {
-    "bytes": 157554,
-    "sha256": "938e831d9fdf2b02aa955e6f25e804e491d7bbb640b7ba0a062917bee0a127bc"
+    "bytes": 157555,
+    "sha256": "b2038912bacb0b83302628b2cf6798a9bf94ed1cfe34bd8b5c687e9336b33841"
   },
   "source_parent_version": 629,
   "tool_runtime_libraries": {
@@ -503,6 +503,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 632,
-  "version_name": "0.632.0-local-bg-litert"
+  "version_code": 637,
+  "version_name": "0.637.0-local-bg-litert"
 }
