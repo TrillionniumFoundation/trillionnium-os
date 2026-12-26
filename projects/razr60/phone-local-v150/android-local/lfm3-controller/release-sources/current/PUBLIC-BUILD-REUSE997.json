@@ -1,0 +1,131 @@
+{
+  "application_classes": 2577,
+  "business_qualified": false,
+  "changed_class_producer": "GeneralAppObservation.java",
+  "class_delta_counts": {
+    "added": 0,
+    "changed": 33,
+    "removed": 0,
+    "same": 2544
+  },
+  "compiled_app": {
+    "bytes": 7686234,
+    "sha256": "3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741"
+  },
+  "exact_compiler_inner_renames": 0,
+  "independent_public_rebuild": false,
+  "installation_facts": "ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json",
+  "native_added": 0,
+  "native_members": 77,
+  "native_removed": 0,
+  "native_replaced": 0,
+  "new_builds_for_publication": 0,
+  "new_qualification_replays": 0,
+  "new_signatures_for_publication": 0,
+  "original_build_job": "1a2b3cf2cf5-d253-33209",
+  "original_build_passed": true,
+  "original_build_result": {
+    "bytes": 7455,
+    "sha256": "29394f5a36a356ee18fc00d57606800043328556674f6010fd709865287355b6"
+  },
+  "original_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_sign_commands": [
+    {
+      "exit_code": 0,
+      "name": "unsigned-alignment"
+    },
+    {
+      "exit_code": 0,
+      "name": "unsigned-badging"
+    },
+    {
+      "exit_code": 0,
+      "name": "unsigned-permissions"
+    },
+    {
+      "exit_code": 0,
+      "name": "key-certificate"
+    },
+    {
+      "exit_code": 0,
+      "name": "sign-once"
+    },
+    {
+      "exit_code": 0,
+      "name": "signed-certificate"
+    },
+    {
+      "exit_code": 0,
+      "name": "signed-alignment"
+    }
+  ],
+  "original_sign_result": {
+    "bytes": 4976,
+    "sha256": "fa420d50eb70de5653efdf1c839c8749dc2b8f7b9b492136d031758b2d54e623"
+  },
+  "original_signed_apk": {
+    "bytes": 80519384,
+    "sha256": "107a8b54c11672181898143d6fd04932fa272e21811f728e04f1545b8e67e885"
+  },
+  "original_signer_invocations": 1,
+  "original_steps": [
+    {
+      "exit_code": 0,
+      "name": "javac",
+      "stderr_bytes": 336
+    },
+    {
+      "exit_code": 0,
+      "name": "d8",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-compile",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-link",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "zipalign",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "alignment",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "badging",
+      "stderr_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "permissions",
+      "stderr_bytes": 0
+    }
+  ],
+  "phone_installation_verified_for997": true,
+  "phone_operations": 0,
+  "production_java_sources": 571,
+  "runtime_members": 99,
+  "schema": "hepta.public-original-build-reuse997.v1",
+  "source_files": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+  },
+  "source_parent_version": 996,
+  "unsigned_apk": {
+    "bytes": 80502296,
+    "sha256": "c32bdba3aa8995c8317133bcdee4a620c15afbdab82f8bf9c62e46ea96b3352e"
+  },
+  "version_code": 997
+}
