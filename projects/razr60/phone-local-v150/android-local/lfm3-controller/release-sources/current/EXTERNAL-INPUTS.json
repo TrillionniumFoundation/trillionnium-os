@@ -50,26 +50,26 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "complete_owner_build_bound": true,
-  "current_native_added": 1,
-  "current_native_parent_version": 990,
+  "current_native_added": 0,
+  "current_native_parent_version": 991,
   "current_native_replaced": 0,
-  "current_native_retained": 76,
+  "current_native_retained": 77,
   "expected_application_classes": {
-    "bytes": 458371,
-    "sha256": "b8c6bdceb6017e2358ee0e567bb3dbcd1d68d2b93a6dcf838f33641d4c41d82e"
+    "bytes": 458558,
+    "sha256": "07f9b9a7721a8e2764d3f94d0c5c6bde8aa78ceb03fa79f32264cf07de26f9fb"
   },
   "expected_application_dex": {
-    "bytes": 8218184,
-    "sha256": "f518d5d6d8a6be05a603bb2bf8d8cb4a966ffd2ec18df1eb16e51a907b0e4d2a"
+    "bytes": 8220272,
+    "sha256": "f73d11651a5336ca429080730b0aa931dea4d09e00dce870579e2bcd7c842ec4"
   },
   "expected_public_identity": {
     "bytes": 130581,
-    "sha256": "61c5c9335088d595e35b5b5b3565489ce4876aa3a48c766704cd0d2da9fb1171"
+    "sha256": "9c9b40fde6465e293325f44b736148ef5c68d7c42ef6ee9588fdbc124e9f0cfa"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "9ac9ea78aeddcf425a1b0240aa23c1412dce0db7c9bb67edb0770c68bfcaeb39"
+      "sha256": "faed1b771f225f6198c931effc9e68351bb62e539613ef8cf20c3e2b46102d93"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -80,28 +80,42 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "native_addition_members": {
+  "historical991_native_addition_members": {
     "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
       "bytes": 137848,
       "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
     }
   },
-  "native_parent_manifest": "NATIVE-RUNTIME990.json",
+  "native_addition_members": {},
+  "native_closure_manifest": "NATIVE-RUNTIME-CLOSURE993.json",
+  "native_closure_manifest_pin": {
+    "bytes": 25190,
+    "sha256": "774b44f50faef9613d609e9a28333c86a13693a82e3f8aab434c069b563b64ac"
+  },
+  "native_parent_manifest": "NATIVE-RUNTIME991.json",
+  "native_parent_manifest_pin": {
+    "bytes": 12466,
+    "sha256": "06949cd3b2e1f4345eebf72c4b4d205a791ebef241766d6dcec99a8a82561158"
+  },
+  "owner_complete_build_outputs": {
+    "bytes": 17676,
+    "sha256": "5b9a36082c92e0868ae930a79d646f3c9480a3dacc85e05a3037cfa429f5997e"
+  },
   "owner_complete_jar": {
-    "bytes": 7650898,
-    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+    "bytes": 7653140,
+    "sha256": "4da09b9690cb2b0ce77e811d99f99fbd25a1207bf697b61aea8f9fc7b70ce73e"
   },
   "owner_complete_unsigned_apk": {
-    "bytes": 80484511,
-    "sha256": "ad3c4714a0b9e9f511c6d0c1b1b50be838f4a69408f71662b3b816e1c055432f"
+    "bytes": 80485373,
+    "sha256": "a698ab38740841bf22c1167a057cbf2b00e43be1e2c353dec84ed114d5fe3299"
   },
   "owner_payload_count": 104,
   "private_benchmark_corpus_included": false,
   "private_packaging_performed": false,
-  "production_source_parent_version": 990,
-  "public_metadata_bound_to_actual991": true,
+  "production_source_parent_version": 991,
+  "public_metadata_bound_to_actual993": true,
   "public_payload_count": 104,
-  "public_projection_parent_version": 640,
+  "public_projection_parent_version": 991,
   "public_runtime_member_count": 99,
   "repository_build_entry_reexecuted_for_this_projection": false,
   "runtime_members": {
@@ -505,9 +519,9 @@
   "schema": "hepta.public-successor.external-inputs.v1",
   "source_manifest": {
     "bytes": 158109,
-    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+    "sha256": "04348696f5ade76390977432d1fac9953d93f5b937d9c78db9decd22226a8996"
   },
-  "source_parent_version": 990,
+  "source_parent_version": 991,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -536,6 +550,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 991,
-  "version_name": "0.991.0-local-bg-litert"
+  "version_code": 993,
+  "version_name": "0.993.0-local-bg-litert"
 }

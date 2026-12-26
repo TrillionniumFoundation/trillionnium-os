@@ -70,6 +70,7 @@ def build(args):
     lock = load(root / "EXTERNAL-INPUTS.json")
     need(lock.get("complete_owner_build_bound") is True, "successor owner build pins are pending; do not build this draft")
     version_code, version_name = manifest["version_code"], manifest["version_name"]
+    need(version_code == 993 and version_name == "0.993.0-local-bg-litert", "exact public 993 release")
     need(lock["schema"] == "hepta.public-successor.external-inputs.v1"
          and lock["version_code"] == version_code and lock["version_name"] == version_name, "external manifest version")
     config = load(args.config)
@@ -91,11 +92,18 @@ def build(args):
         checked(args.runtime_root / name, row)
     native = {n: row for n, row in runtime.items() if n.endswith(".so")}
     additions = lock["native_addition_members"]
-    need(additions == ADDITIONS991, "exact isolated GDN1 OPLOWER0 diagnostic worker")
-    parent_native = load(root / "NATIVE-RUNTIME990.json")
-    need(parent_native["schema"] == "hepta.public990.retained-native76.v1"
-         and parent_native["version_code"] == 990 and len(parent_native["native_members"]) == 76
-         and native == dict(parent_native["native_members"], **additions), "original76 native bytes plus exact1")
+    need(additions == {}, "993 has no added native member")
+    parent_manifest = checked(root / "NATIVE-RUNTIME991.json", lock["native_parent_manifest_pin"])
+    need(lock["native_parent_manifest"] == "NATIVE-RUNTIME991.json", "exact direct native parent")
+    parent_native = load(parent_manifest)
+    need(parent_native["schema"] == "hepta.public991.retained-native77.v1"
+         and parent_native["version_code"] == 991 and len(parent_native["native_members"]) == 77
+         and native == parent_native["native_members"], "direct991 complete77 native bytes retained")
+    need({n: native.get(n) for n in ADDITIONS991} == ADDITIONS991,
+         "historical isolated GDN1 OPLOWER0 diagnostic worker unchanged")
+    need(lock["current_native_parent_version"] == 991 and lock["current_native_retained"] == 77
+         and lock["current_native_added"] == 0 and lock["current_native_replaced"] == 0,
+         "993 direct native inheritance metadata")
     need(len(native) == 77 and sum(n.startswith("lib/") for n in native) == 73
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",
@@ -111,7 +119,7 @@ def build(args):
     expected_public = pin(root / "PUBLIC-SOURCE-MANIFEST.json")
     metadata = [root / "PUBLIC-SOURCE-MANIFEST.json", root / "EXTERNAL-INPUTS.json",
                 root / "EXPECTED-APPLICATION-CLASSES.json", root / "EXPECTED-PUBLIC-BUILD-IDENTITY.json", Path(__file__).resolve(),
-                Path(__file__).resolve().parent / "verify_public_source.py"]
+                Path(__file__).resolve().parent / "verify_public_source.py", parent_manifest]
     input_refs = {str(p): pin(p) for p in [*metadata, *tools.values(), *tool_runtime.values(), *deps.values(), *(args.runtime_root / n for n in runtime)]}
     out = args.out.absolute()
     need(not out.exists() and root not in out.parents and out not in root.parents, "fresh output outside source required")

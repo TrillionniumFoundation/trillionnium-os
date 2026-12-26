@@ -1,18 +1,24 @@
-# 构建 991 源码
+# 构建 993 源码
 
-本版本完整采用 990 源码，再加入独立 GDN1/OPLOWER0 诊断、京东查询提示和 stale-action 元数据。860 份文本源码、571 份 Java、2560 个类；完整八步构建与原七步签名均已实际成功。
+993直接承接991完整源码，只改AndroidManifest.xml和三个Java文件：GeneralAppObservation、GeneralAppAxTargetContinuity、GeneralAppReadTaskResult。完整清单为860份源码、571份Java；实际构建产生2561个类，相对991为2526个类逐字相同、34个类变化、1个类新增，无类删除。
 
-[实际构建／签名摘要](PUBLIC-BUILD-RESULT991.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS991.json) · [实际 HOST 资格](PUBLIC-QUALIFICATION991.json)。这些是 HOST 证据，不能代替手机安装、业务结果或 CPU/HTP 数值比较。
+[实际构建与签名摘要](PUBLIC-BUILD-RESULT993.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS993.json) · [实际HOST资格](PUBLIC-QUALIFICATION993.json) · [源码差分](SOURCE-DELTA993.json) · [原生库继承](NATIVE-RUNTIME-CLOSURE993.json)
 
-提供 EXTERNAL-INPUTS.json 指定的五个编译工具、八个依赖和99个 runtime 文件后，在新目录执行：
+## 本次修复与边界
 
-```sh
-python3 -I -B build/verify_public_source.py --root .
-python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public991-output
-```
+携程动作校验在同一次完整图比较中复用已计算的索引，减少重复工作；原2500毫秒动作时效、owner与window身份、完整图、currentness及权限条件保持。京东搜索提示明确零输入初始状态的下一步，并只提示当前已允许的关闭登录页动作；没有新增认证、输入或成交权限。HOST回归保留2499毫秒允许、2500与实际失败2508毫秒拒绝，不能把HOST计算量变化当作Android现场耗时已经通过。
 
-公开入口按完整源码、JAR、DEX、资源与 build identity 检查真实991输出。仅更新77个 native 的闭包：990原76件逐字保留，新增1件固定诊断 worker；普通runner和原GDN1/GDN2 worker完全不变。公开入口本身未再次执行，不能把这一元数据投影写成新一轮构建。原八条构建命令保持。
+实际八步构建和七步签名均成功。完整JAR的8个资格角色记录1219次用例调用、3036项检查；这些调用含重叠旧用例及31项此前已执行的原生HOST合同检查，不是1219种独立业务。新增针对性套件为31案、130检查。公开包不包含真实AX、截图、用户指令或私有测试夹具。
 
-相对本分支原640公开源码，共33个路径变化，包含990的全部新增能力；相对直接源码父990只改Manifest和5个Java源。完整清单由PUBLIC-SOURCE-MANIFEST.json定义。历史629工具来源与直接990源码父分开。
+## 按公开入口构建
 
-新增OPLOWER0只用于独立诊断worker、在首次backend初始化前严格设置并回读；它不等于全部F32或禁用全部HMX，也不放宽六个数值门。旧9个诊断枚举次序、普通模型默认配置、权限和后台资源守卫保持。新的诊断仍需要独立新CPU参考与HTP配对实测。
+提供EXTERNAL-INPUTS.json固定的五个工具、八个编译依赖和99个运行时文件，然后在全新输出目录执行：
+
+    python3 -I -B build/verify_public_source.py --root .
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public993-output
+
+公开入口绑定实际993的完整类清单、JAR、DEX、资源与构建身份；其八条工具命令与991入口相同。本次只做源码与元数据投影，没有重新执行公开入口。构建工具的历史来源629与直接源码父991分开记录。
+
+991的77个原生文件全部逐字继承，新增、替换、删除均为零；73件位于lib，4件为LiteRT资产。普通生产worker和既有GDN诊断worker保持原字节。OPLOWER0仍只是已继承的独立诊断选项，不等于全F32，也不放宽六个数值门。模型权重、APK、私有采集和凭据不随Git源码发布。
+
+991的历史构建、资格和诊断材料保留原文件名。本页只证明993的HOST构建、资格及签名；993实际安装、京东/携程业务复测、49应用首页检查和新的数值比较必须分别引用其真实设备结果。
