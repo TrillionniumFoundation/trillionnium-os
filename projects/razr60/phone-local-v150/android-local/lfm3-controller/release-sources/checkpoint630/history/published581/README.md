@@ -1,8 +1,10 @@
 # Hepta 581：手机本地模型与后台应用操作
 
+> 历史摘录：本目录是 581 revision 3 的部分归档，包含原 579 手机记录，并非可独立重建的完整目录。本页的配置、版本和验收结论只描述当时状态；另存的研究及辅助说明已标明归档版本。
+
 本目录保存 **581 revision 3** 的完整公开源码和构建锁：744 件源码与审计文本、543 件生产 Java、2,442 个应用类。完整 owner 构建采用 1,884 件输入，包含 73 个 native 成员。原证书签名、受影响完整 JAR 验证和一次独立公开重建均已完成。
 
-**本次源码发布时，手机最后核实的安装版本仍为 579；581 尚未安装或完成真机业务验收。** 当前先恢复旧通讯录任务留下的后台状态，再按普通保留数据升级流程安装已签名的 581。签名产物为 80,326,735 字节，SHA256 为 `989851141864c3ba6adc928515395c4a75878ed87b1086999c1f58c5be050ca8`。[签名事实](SIGNING581-FACTS.json) · [当前状态](STATUS.json)
+**本次源码发布时，手机最后核实的安装版本仍为 579；581 尚未安装或完成真机业务验收。** 当前先恢复旧通讯录任务留下的后台状态，再按普通保留数据升级流程安装已签名的 581。签名产物为 80,326,735 字节，SHA256 为 `989851141864c3ba6adc928515395c4a75878ed87b1086999c1f58c5be050ca8`。[签名事实](../../SIGNING581-FACTS.json) · [当前状态](STATUS.json)
 
 ## 当前方案
 
@@ -24,7 +26,7 @@
 
 ## 已验证的手机业务
 
-原 579 已完成两个完整本地 Qwen NPU 工作流：Notally 新建、保存、返回列表、重开逐字读回，以及计算器 123+456 的真实结果核对。两者均核对模型退出、App 后台资源清理和外层释放，物理显示输入为零。这些历史成功按 579 保留，581 升级后重新验证。[备忘录事实](NOTE579-QWEN-FACTS.json) · [计算器事实](CALCULATOR579-QWEN-FACTS.json)
+原 579 已完成两个完整本地 Qwen NPU 工作流：Notally 新建、保存、返回列表、重开逐字读回，以及计算器 123+456 的真实结果核对。两者均核对模型退出、App 后台资源清理和外层释放，物理显示输入为零。这些历史成功按 579 保留，581 升级后重新验证。[备忘录事实](../../NOTE579-QWEN-FACTS.json) · [计算器事实](../../CALCULATOR579-QWEN-FACTS.json)
 
 579 商品查询停在加载结果，携程查询到达本机号码登录页，通讯录原任务未完成；它们不能计为成功。53 项 App 回归清单已准备，目录出现、单字段读取、完整业务和实际下单分开验收。
 
@@ -39,6 +41,6 @@ Android 的 display 参数本身不足以隔离任务；还须保持独立用户
 独立公开构建完成原八个步骤，其完整 JAR、2,442 个 class、DEX、资源和 94 个 runtime 成员与 owner 一致。公开 APK 使用公共身份并排除三件旧私有资格资产，属于未签名构建产物；实际升级使用原证书签名包。[构建](BUILD.md) · [依赖](DEPENDENCIES.zh.md) · [构建结果](PUBLIC-BUILD-RESULT.json) · [成员比较](PUBLIC-BUILD-COMPARISON.json)
 
 - [使用说明](USER-GUIDE_ZH.md)与[逐版本验收](VALIDATION.md)。
-- [模型选择与 Hexagon](MODELS.zh.md)、[较大 MoE](MOBILE-MOE-RESEARCH.zh.md)和[最新 GUI 模型研究](MOBILE-GUI-MODEL-RESEARCH.zh.md)。
+- [模型选择与 Hexagon（586 归档研究资料）](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MODELS.zh.md)、[较大 MoE（586 归档研究资料）](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MOBILE-MOE-RESEARCH.zh.md)和[GUI 模型研究（586 归档研究资料）](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MOBILE-GUI-MODEL-RESEARCH.zh.md)。
 
-已实际删除的两批 HOST 冗余合计 14,499 个文件、3,103,943,376 字节逻辑内容。手机 74 件未选中模型候选共 28,126,473,329 字节，仍待新鲜完整占用检查及精确删除；保留选中 Qwen。候选大小与实际回收分别记录，尚未声明最终清理完成。[清理事实](CLEANUP579-PROGRESS-FACTS.json)
+已实际删除的两批 HOST 冗余合计 14,499 个文件、3,103,943,376 字节逻辑内容。手机 74 件未选中模型候选共 28,126,473,329 字节，仍待新鲜完整占用检查及精确删除；保留选中 Qwen。候选大小与实际回收分别记录，尚未声明最终清理完成。[清理事实](../../CLEANUP579-PROGRESS-FACTS.json)

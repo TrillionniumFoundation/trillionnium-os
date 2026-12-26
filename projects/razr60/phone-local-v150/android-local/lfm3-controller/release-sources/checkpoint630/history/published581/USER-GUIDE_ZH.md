@@ -1,12 +1,14 @@
 # Hepta 手机本地任务使用说明
 
-推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192上下文 / 手机CPU侧4线程**。本目录对应579源码；原owner签名APK已从570正常升级到579，并保留该Qwen配置与完整选中模型。公开unsigned重建包未安装。安装事实见 [INSTALLATION579-FACTS.json](INSTALLATION579-FACTS.json)，本版已核验一项 Notally 保存、列表重开和逐字读回任务，以及计算器 123+456 的真实结果读回和退出；其余业务继续逐项验收，当前状态见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
+> 历史摘录：本目录是 581 revision 3 的部分归档，包含原 579 手机记录，并非可独立重建的完整目录。本页的配置、版本和验收结论只描述当时状态；另存的研究及辅助说明已标明归档版本。
+
+推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192上下文 / 手机CPU侧4线程**。本目录对应579源码；原owner签名APK已从570正常升级到579，并保留该Qwen配置与完整选中模型。公开unsigned重建包未安装。安装事实见 [INSTALLATION579-FACTS.json](../../INSTALLATION579-FACTS.json)，本版已核验一项 Notally 保存、列表重开和逐字读回任务，以及计算器 123+456 的真实结果读回和退出；其余业务继续逐项验收，当前状态见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
 
 ## 正确入口
 
 使用 **Hepta 本地助手**，包名 org.trillionnium.hepta.local；无障碍服务名称为 **Hepta 手机助手**。旧实验安装可能名称相近，不能仅凭图标判断版本。
 
-首页应显示 Qwen 3.5 4B、Hexagon NPU、本地模型已导入和无障碍已启用。缺模型时，通过“选择本地模型”或“导入模型文件”恢复完整文件。579 在选择、保存和开始时检查缺件。模型约 2.406 GiB，完整身份见 [MODELS.zh.md](MODELS.zh.md)。
+首页应显示 Qwen 3.5 4B、Hexagon NPU、本地模型已导入和无障碍已启用。缺模型时，通过“选择本地模型”或“导入模型文件”恢复完整文件。579 在选择、保存和开始时检查缺件。模型约 2.406 GiB，完整身份见 [模型选择与 Hexagon（586 归档研究资料）](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MODELS.zh.md)。
 
 ## 开始任务
 

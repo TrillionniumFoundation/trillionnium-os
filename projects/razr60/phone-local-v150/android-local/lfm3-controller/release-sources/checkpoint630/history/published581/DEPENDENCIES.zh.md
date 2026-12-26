@@ -1,5 +1,7 @@
 # Hepta 581 revision 3 的构建与运行依赖
 
+> 历史摘录：本目录是 581 revision 3 的部分归档，包含原 579 手机记录，并非可独立重建的完整目录。本页的配置、版本和验收结论只描述当时状态；另存的研究及辅助说明已标明归档版本。
+
 本目录保留最终源码、显式依赖锁和独立重建方法。完整生产构建、HOST资格及独立公开重建已通过；签名、安装和业务状态分别以 [STATUS.json](STATUS.json) 为准。
 
 | 用途 | 必要内容 |
@@ -15,7 +17,7 @@
 
 现有完整离线构建输入包含350个普通文件、569,299,547字节，以及完整JDK内部的208个相对符号链接。350件是349件初始输入加HOST zipalign所需的1,058,992字节 `lib64/libc++.so`。该HOST库不计入App的73个native成员。
 
-94件runtime合计181,900,531字节，8个编译库合计29,789,914字节；5个锁定工具文件合计24,026,641字节，后者不包含完整JDK的其它文件。逐文件值以 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 为准。runtime已经进入APK，重建目录的大小不能再计为手机额外模型内存。
+94件runtime合计181,900,531字节，8个编译库合计29,789,914字节；5个锁定工具文件合计24,026,641字节，后者不包含完整JDK的其它文件。逐文件值以 `EXTERNAL-INPUTS.json`（这份 581 revision 3 精确锁文件未随本归档保留，不能由其他版本同名文件替代；现存来源记录见 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)） 为准。runtime已经进入APK，重建目录的大小不能再计为手机额外模型内存。
 
 需要完整JDK17.0.21+9、R8/D8 8.7.18、aapt2和zipalign；相同主版本或两个Java启动程序不能替代完整锁定输入。Git不分发这些二进制，重建者须取得合法且匹配锁值的输入。
 
@@ -38,7 +40,7 @@ runtime-root使用APK相对路径，包含73个.so、依赖DEX、OCR配置/ONNX�
 
 本配方打包固定native字节；从NDK和所有上游源重编每个native库属于另一范围。公开输出是unsigned diagnostic APK，使用公开build identity并排除三件私有资格资产，与签名owner包分别记账。
 
-可选 [acceptance-helper](acceptance-helper/README.md) 仍需其固定baseline和十个DEX工具库。六件组合源码不等于原helper全部Java。普通手机GUI运行不依赖HOST验收helper。
+可选 [acceptance-helper（586 归档辅助说明）](https://github.com/TrillionniumFoundation/trillionnium-os/blob/2e5d8c6e4ef697497117434eb6eefdf2c34a5174/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/acceptance-helper/README.md) 仍需其固定baseline和十个DEX工具库。六件组合源码不等于原helper全部Java。普通手机GUI运行不依赖HOST验收helper。
 
 ## 保留与清理
 
