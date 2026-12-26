@@ -1,6 +1,6 @@
-# Hepta user guide — installed 995
+# Hepta user guide — installed 996
 
-**The published source matches the normally installed 995 package, and its matching controller is published. Mini5 import and private-file verification passed on 994. On 995, the cleanup UI reported completion; independent cleanup verification and App business validation remain pending.** [Recorded state](STATUS.json) · [Versioned facts](ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json)
+**The published source matches the normally installed 996 package. Mini5 import passed on 994; the 995 cleanup journal and all private model files have since passed independent verification. App business validation on 996 remains pending. Use the controller bound to the exact installed version.** [Recorded state](STATUS.json) · [Versioned facts](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json)
 
 ## Start from the ordinary Phone page
 
@@ -10,17 +10,17 @@ Initial permission or owner selection can require a visible page. After handoff,
 
 ## Check the saved model
 
-The 995 installation preserved **Qwen NPU / 8192 / 4**. A later reviewed ordinary UI save selected **Qwen GPU / 8192 / 4**. Always check the actual saved value in the Phone UI; preserved settings are not a model recommendation.
+The normal 995→996 installation preserved **Qwen GPU / 8192 / 4** byte-for-byte. Always check the actual saved value in the Phone UI; preserved settings are not a model recommendation.
 
 | Route | Practical starting point | Recorded limit |
 | --- | --- | --- |
 | LFM3 / NPU / 8192 / 4 | First candidate for a carefully checked Note task | Notally passed on 994; Calculator, Ctrip and Xiaomi did not complete their 994 tasks |
 | Mini5 15B MoE | Larger local candidate after import and verification | Notally passed on 994; Calculator failed on 994 |
 | Gemma4 E2B / GPU / 4096 / 4 | Alternative checked per workflow | Note passed on 637; generic Calculator failed on 640. The typed Calculator route requires explicit manual App selection |
-| Qwen3.5 / GPU / 8192 / 4 | The ordinary Notally origin repair is included in 995 | A fresh 995 task was blocked before starting by another controller; no 995 business pass yet |
+| Qwen3.5 / GPU / 8192 / 4 | The 995 ordinary Notally origin repair is retained in 996 | The 995 attempt was blocked before starting; a started 996 task still needs independent saved-note readback |
 | Qwen3.5 / NPU | Experimental route | Original CPU/HTP numerical gates and strict generated-object checks failed |
 
-[Versioned Note and failure evidence](ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json) · [Original Qwen metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
+[Versioned Note and failure evidence](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json) · [Original Qwen metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
 
 MTP is off in the audited Gemma route. Model size, MoE architecture and valid JSON do not establish an App result.
 
@@ -30,9 +30,9 @@ For a fresh setup, keep a usable runtime selected while the normal Receiver flow
 
 The original 29 staging receipts closed under 990/991. The quiet-interval defect that blocked the 991 import was repaired in 994; ordinary UI import and independent private29 verification then completed on 994.
 
-995 adds **“清理 MiniCPM5 传入副本”** (clean Mini5 transferred copies). After the task has ended and its background space has been released, choose this button and confirm **“核验并清理”**. The product first verifies all 29 imported private files, then verifies and removes only the fixed transferred duplicates. Private model files and the selected runtime are retained. A missing or mismatched member, busy import/worker state or failed record prevents a clean-completion claim. The Receiver does not automatically delete all completed staging payloads.
+The cleanup added in 995 remains available in 996: **“清理 MiniCPM5 传入副本”** (clean Mini5 transferred copies). After the task has ended and its background space has been released, choose this button and confirm **“核验并清理”**. The product first verifies all 29 imported private files, then verifies and removes only the fixed transferred duplicates. Private model files and the selected runtime are retained. A missing or mismatched member, busy import/worker state or failed record prevents a clean-completion claim. The Receiver does not automatically delete all completed staging payloads.
 
-The observed 995 UI reported 29 deleted and zero already absent. Independent journal and postcleanup private-file verification remain pending in this snapshot. Do not treat cleanup completion as model or App acceptance.
+The 995 UI reported 29 deleted and zero already absent. The independent readonly postcheck authenticated that journal and all 29 private files, totaling 6,825,993,673 bytes, with preferences/runtime preserved. Current external-file absence and net disk-space gain remain unknown; neither is inferred from the journal. Do not treat cleanup completion as model or App acceptance.
 
 ## Describe an observable result
 
@@ -40,7 +40,7 @@ Include the App, full content or query fields, required readback and operation l
 
 - **Notes:** use a unique title and complete body; require save, leave, reopen and literal readback.
 - **Calculator:** explicitly choose Calculator, provide the full expression, such as `137 × 24`, and require independent result readback. Gemma's typed route applies to manual Calculator selection; automatic selection retains its separate route.
-- **Flights:** specify date, departure/arrival, passengers and cabin, and request real query results only. Natural wording caused a recorded 994 failure; a completed current-version flight query is still required.
+- **Flights:** specify date, departure/arrival, passengers and cabin, and request real query results only. 996 adds the narrowly qualified natural-wording parser repair. A completed actual996 query and real flight/price readback are still required.
 - **Products:** retain the complete query and request actual name, price and visible labeled specifications, with browsing-only limits. A search card, model number or marketing phrase is not a specification result.
 
 Specialized tools differ by model. Selecting Mini5, LFM3 or Gemma does not grant all Qwen-only routes. The frozen note target-set automatic-selection route remains Qwen-only. Generic actions retain their observation, ownership and action gates.

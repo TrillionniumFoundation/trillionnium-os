@@ -1,0 +1,90 @@
+{
+  "application_classes": 2577,
+  "business_qualified": false,
+  "class_delta_counts": {
+    "added": 6,
+    "changed": 63,
+    "removed": 1,
+    "same": 2508
+  },
+  "compiled_app": {
+    "bytes": 7685791,
+    "sha256": "816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f"
+  },
+  "compiler_inner_rename_scope": "One fixed917-byte GeneralAppObservation anonymous inner class changes only its generated name and three LineNumberTable entries; method Code bytes remain identical. Other deletions remain rejected.",
+  "exact_compiler_inner_renames": 1,
+  "independent_public_rebuild": false,
+  "installation_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
+  "native_added": 0,
+  "native_members": 77,
+  "native_removed": 0,
+  "native_replaced": 0,
+  "new_builds_for_publication": 0,
+  "new_qualification_replays": 0,
+  "new_signatures_for_publication": 0,
+  "original_build_job": "1a2b3968c8b-d253-32816",
+  "original_build_passed": true,
+  "original_build_r1_failed": "The first build rejected the removed anonymous class. Its failed record remains historical; final r2 admits only the fixed source-attributed compiler rename.",
+  "original_build_result": {
+    "bytes": 7454,
+    "sha256": "6758ac6f04409c480307e4702fb3699cc6551a0cf250fec45ae7a85334c1a4dd"
+  },
+  "original_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_sign_job": "1a2b3ae172b-d253-32c60",
+  "original_signed_apk": {
+    "bytes": 80519384,
+    "sha256": "1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0"
+  },
+  "original_steps": [
+    {
+      "exit_code": 0,
+      "name": "javac"
+    },
+    {
+      "exit_code": 0,
+      "name": "d8"
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-compile"
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-link"
+    },
+    {
+      "exit_code": 0,
+      "name": "zipalign"
+    },
+    {
+      "exit_code": 0,
+      "name": "alignment"
+    },
+    {
+      "exit_code": 0,
+      "name": "badging"
+    },
+    {
+      "exit_code": 0,
+      "name": "permissions"
+    }
+  ],
+  "phone_installation_verified_for996": true,
+  "phone_operations": 0,
+  "production_java_sources": 571,
+  "runtime_members": 99,
+  "schema": "hepta.public-original-build-reuse996.v1",
+  "source_files": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
+  },
+  "source_parent_version": 995,
+  "unsigned_apk": {
+    "bytes": 80501923,
+    "sha256": "3b76246492e9c983b2a577179244b1607aea63484e26ff26301829b67c8144c5"
+  },
+  "version_code": 996
+}

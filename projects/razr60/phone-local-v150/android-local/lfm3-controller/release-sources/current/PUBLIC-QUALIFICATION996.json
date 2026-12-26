@@ -1,0 +1,89 @@
+{
+  "business_phone_qualified": false,
+  "case_counting": "38 Flight owner inputs counted once across Java/paired checks, plus29 Calculator Java,12 paired and21 Xiaomi",
+  "cases": 100,
+  "checks": 748,
+  "compiled_app": {
+    "bytes": 7685791,
+    "sha256": "816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f"
+  },
+  "formal_qualification": {
+    "bytes": 14318,
+    "sha256": "b55d2baa855e8cf84a7f3c03ac4d1f96fa381841378b487a9611d6f24ceb6577"
+  },
+  "historical_wide_suites_reexecuted": false,
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "production_source_recompilation_for_qualification": false,
+  "schema": "hepta.public996.narrow-fulljar-qualification.v1",
+  "scope_notes": [
+    "Flight:38 owner inputs are counted once across271 Java and296 paired-parser checks. The complete HOST consumer was imported; full receipt acceptance and Phone navigation were not newly tested.",
+    "Calculator:29 Java cases/34 checks plus12 paired cases/12 checks use the two retained actual frames and binding/currentness refusals. Production classes come from the complete996 JAR.",
+    "Xiaomi:21 cases/135 checks use explicit authored node/clock fixtures. Actual83 production members come from the final complete996 JAR; no candidate production JAR is on the classpath.",
+    "Original995 Qwen create-origin and Mini5 cleanup qualification remain historical; their production fixes are inherited but not counted as new996 tests."
+  ],
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
+  },
+  "source_parent_version": 995,
+  "suites": [
+    {
+      "cases": 38,
+      "checks": 567,
+      "exit_code": 0,
+      "original_job": "1a2b39d9be0-d253-32956",
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 9200,
+        "sha256": "a9faa2bc8ccf39de7d67223b7d2c7fa1d5fae708a653ae550d573ab25c0ce54b"
+      },
+      "role": "flight_readable_owner",
+      "runner": {
+        "bytes": 10262,
+        "sha256": "12cbaa38f03badff87cbad879805c3bc8bc0d89501aebd428414643fe8cc8d08"
+      }
+    },
+    {
+      "cases": 41,
+      "checks": 46,
+      "exit_code": 0,
+      "original_job": "1a2b39db8ab-d253-32962",
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 12757,
+        "sha256": "e859c3288fc21ee5e353f8bcd9253f0c0026eba0a5c843186ec7603837bf7f9e"
+      },
+      "role": "calculator_current_window",
+      "runner": {
+        "bytes": 17148,
+        "sha256": "93a455f6e0f281324730957ff7abfa357515f53b65d6e8737cc3b237df1d953b"
+      }
+    },
+    {
+      "cases": 21,
+      "checks": 135,
+      "exit_code": 0,
+      "original_job": "1a2b39b899b-d253-328e6",
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 12643,
+        "sha256": "8a9b78124583497c70d19e49796fde2cbf26a29d9ddc08c2ba4bd8a4cedc552c"
+      },
+      "role": "xiaomi_initial_content",
+      "runner": {
+        "bytes": 14254,
+        "sha256": "6e8a015456c1b6797b7160617dd74ad4129eba6e97c31eae2ea0f87b31d2ec87"
+      }
+    }
+  ],
+  "version_code": 996
+}

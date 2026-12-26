@@ -961,7 +961,95 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}
-    static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}
+    static final int MAX_INITIAL_PRODUCT_CAPTURES=4;
+    static GeneralAppObservation captureForModel(final GeneralAppSession.Run run)throws Exception{
+        final long originalWorkDeadline=run.workDeadline();
+        return awaitInitialProductContent(new InitialProductReads<GeneralAppObservation>(){
+            public long now(){return SystemClock.elapsedRealtime();}
+            public long workDeadline(){return run.workDeadline();}
+            public void requireCurrent()throws Exception{run.requireCurrent();run.resource.requireReadActive();}
+            public GeneralAppObservation read()throws Exception{return capture(run,true);}
+            public boolean pending(Exception failure,int cycle,boolean continuing)throws Exception{
+                if(!(failure instanceof InitialProductPending))return false;
+                InitialProductPending pending=(InitialProductPending)failure;pending.consume(run);
+                pending.audit.put("independent_capture_index",cycle)
+                        .put("maximum_independent_captures",MAX_INITIAL_PRODUCT_CAPTURES)
+                        .put("fresh_capture_will_be_attempted",continuing)
+                        .put("original_work_deadline_elapsed_ms",originalWorkDeadline);
+                run.initialProductContentPending(cycle,continuing);return true;
+            }
+            public void pause(long millis)throws Exception{Thread.sleep(millis);}
+        },originalWorkDeadline);
+    }
+    /** Only a completed, closed initial product read may schedule another capture.
+     * The next call allocates its own normal capture deadline, never edits the old
+     * one, and returns no old frame to a model or input dispatcher. */
+    interface InitialProductReads<T>{
+        long now();long workDeadline();void requireCurrent()throws Exception;
+        T read()throws Exception;
+        boolean pending(Exception failure,int cycle,boolean continuing)throws Exception;
+        void pause(long millis)throws Exception;
+    }
+    static <T>T awaitInitialProductContent(InitialProductReads<T> reader,long originalWorkDeadline)throws Exception{
+        long previous=reader.now();
+        for(int cycle=1;cycle<=MAX_INITIAL_PRODUCT_CAPTURES;cycle++){
+            reader.requireCurrent();long before=reader.now();
+            need(before>=0&&before>=previous&&before<originalWorkDeadline
+                    &&reader.workDeadline()==originalWorkDeadline,"GENERAL_PRODUCT_INITIAL_READ_BUDGET");
+            try{return reader.read();}
+            catch(Exception failure){
+                reader.requireCurrent();long after=reader.now();
+                need(after>=before&&reader.workDeadline()==originalWorkDeadline,"GENERAL_PRODUCT_INITIAL_READ_CLOCK");
+                boolean continuing=cycle<MAX_INITIAL_PRODUCT_CAPTURES&&after<originalWorkDeadline-1000;
+                if(!reader.pending(failure,cycle,continuing))throw failure;
+                if(!continuing)throw new IllegalStateException("GENERAL_PRODUCT_INITIAL_CONTENT_NOT_READY",failure);
+                previous=after;reader.pause(Math.min(125,originalWorkDeadline-after));
+            }
+        }
+        throw new IllegalStateException("GENERAL_PRODUCT_INITIAL_READ_LIMIT");
+    }
+    static boolean initialProductPendingFailure(boolean modelInput,boolean image,boolean actionPreparation,
+            int modelRounds,int actions,boolean attemptsEmpty,boolean completeProductPending,Exception failure){
+        return modelInput&&!image&&!actionPreparation&&modelRounds==0&&actions==0&&attemptsEmpty
+                &&completeProductPending&&(failure instanceof CaptureReadDeadline||failure instanceof ModelContentNotReady);
+    }
+    private static final class CaptureReadDeadline extends IllegalStateException{
+        CaptureReadDeadline(){super("GENERAL_APP_COMPLETE_GRAPH_DEADLINE");}
+    }
+    private static final class ModelContentNotReady extends IllegalStateException{
+        ModelContentNotReady(Throwable cause){super("GENERAL_APP_MODEL_CONTENT_NOT_READY",cause);}
+    }
+    static void requireGraphReadBudget(long now,long deadline,boolean prepared){
+        if(!(now<deadline-(prepared?0:1000)))throw new CaptureReadDeadline();
+    }
+    private static final class InitialProductPending extends IllegalStateException{
+        final GeneralAppSession.Run owner;final GeneralAppResource resource;final long workDeadline;
+        final String task,generation,ownerSha,targetSha;final JSONObject audit;boolean consumed;
+        InitialProductPending(GeneralAppSession.Run run,ObservationReadAudit original,Exception cause)throws Exception{
+            super("GENERAL_PRODUCT_INITIAL_HOME_PENDING",cause);
+            owner=run;resource=run.resource;workDeadline=run.workDeadline();task=run.task;
+            generation=resource.generation;ownerSha=run.intent.ownerSha256;targetSha=resource.target().sha256;
+            audit=original.evidence;
+            need(original.pendingProductId!=null&&original.pendingProductGraph!=null,
+                    "GENERAL_PRODUCT_INITIAL_COMPLETE_PENDING_REQUIRED");
+            audit.put("initial_product_read_only_pending",true)
+                    .put("last_complete_pending_observation_id",original.pendingProductId)
+                    .put("last_complete_pending_graph_sha256",original.pendingProductGraph)
+                    .put("original_capture_failure_code",initialWindowFailureCode(cause))
+                    .put("pending_owner","original_run_initial_model_read")
+                    .put("frame_handles_closed",true).put("pending_frame_grants_input_authority",false)
+                    .put("model_started_by_wait",false).put("launch_replayed",false);
+        }
+        void consume(GeneralAppSession.Run current)throws Exception{
+            current.requireCurrent();current.resource.requireReadActive();
+            need(!consumed&&current==owner&&current.resource==resource&&current.workDeadline()==workDeadline
+                    &&task.equals(current.task)&&generation.equals(resource.generation)
+                    &&ownerSha.equals(current.intent.ownerSha256)&&targetSha.equals(resource.target().sha256)
+                    &&current.modelRounds==0&&current.actions==0&&current.consumedAttempts.isEmpty()
+                    &&current.round==null&&!current.inModelCall,"GENERAL_PRODUCT_INITIAL_ORIGINAL_RUN_REQUIRED");
+            consumed=true;
+        }
+    }
     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput)throws Exception{
         return capture(run,modelInput,false,Long.MAX_VALUE,"GENERAL_APP_CAPTURE");
     }
@@ -992,6 +1080,7 @@ final class GeneralAppObservation implements AutoCloseable {
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
                             :productModelInitial||modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
                                     ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
+                    audit.productPending(productModelInitial&&run.modelRounds==0?value:null);
                     if(pending){
                         if(productInitial||productModelInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
                         audit.loading(value);
@@ -1013,8 +1102,13 @@ final class GeneralAppObservation implements AutoCloseable {
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
             },deadline);
             audit.ready=!result.productHomeReadOnlyPending;return result;
-        }catch(Exception failure){audit.failed(failure);throw failure;}
-        finally{audit.finish();}
+        }catch(Exception failure){
+            audit.failed(failure);
+            if(initialProductPendingFailure(modelInput,image,actionPreparation,run.modelRounds,run.actions,
+                    run.consumedAttempts.isEmpty(),audit.pendingProductId!=null,failure))
+                throw new InitialProductPending(run,audit,failure);
+            throw failure;
+        }finally{audit.finish();}
     }
     /** Every retry starts a complete new observation with all graph and ownership reads.
      * Only the original capture/action deadline bounds this read-only settling.
@@ -1038,7 +1132,7 @@ final class GeneralAppObservation implements AutoCloseable {
             long before=reader.now();
             if(before<previous)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
             if(before>=originalDeadline){
-                if(latestLoading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",latest);
+                if(latestLoading)throw new ModelContentNotReady(latest);
                 throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
             }
             if(latest!=null&&before>=settleDeadline)throw latest;
@@ -1049,7 +1143,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     reader.requireCurrent();long after=reader.now();
                     if(after<before)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
                     if(after>=originalDeadline){
-                        if(latestLoading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",latest);
+                        if(latestLoading)throw new ModelContentNotReady(latest);
                         throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
                     }
                     if(value==null)throw new IllegalStateException("GENERAL_APP_OBSERVATION_RESULT_UNKNOWN");
@@ -1069,7 +1163,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 reader.rejected(changed,++rejected);
                 long remaining=settleDeadline-after;
                 if(remaining<=0||rejected>=32){
-                    if(loading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",changed);
+                    if(loading)throw new ModelContentNotReady(changed);
                     throw changed;
                 }
                 previous=after;latest=changed;latestLoading=loading;
@@ -1158,7 +1252,7 @@ final class GeneralAppObservation implements AutoCloseable {
 
     private static final class ObservationReadAudit{
         final GeneralAppSession.Run run;final JSONObject evidence;final CaptureReadTiming timing;
-        boolean recorded,ready;int rejected,loadingOnly;
+        boolean recorded,ready;int rejected,loadingOnly;String pendingProductId,pendingProductGraph;
         ObservationReadAudit(GeneralAppSession.Run run,long start,long deadline)throws Exception{
             this.run=run;timing=new CaptureReadTiming(start,deadline);evidence=new JSONObject().put("schema","hepta.general-app-observation-readiness.v1")
                     .put("started_elapsed_ms",start).put("original_capture_deadline_elapsed_ms",deadline)
@@ -1176,8 +1270,12 @@ final class GeneralAppObservation implements AutoCloseable {
         void loading(GeneralAppObservation value)throws Exception{
             evidence.put("last_loading_observation_id",value.id).put("last_loading_graph_sha256",value.graph.sha256);
         }
+        void productPending(GeneralAppObservation value){
+            pendingProductId=value==null?null:value.id;pendingProductGraph=value==null?null:value.graph.sha256;
+        }
         void rejected(StaleFrame failure,int count)throws Exception{
             if("GENERAL_APP_MODEL_LOADING_ONLY".equals(failure.getMessage()))loadingOnly++;
+            else productPending(null);
             rejected=count;failed(failure);
         }
         void failed(Exception failure)throws Exception{
@@ -3344,8 +3442,8 @@ final class GeneralAppObservation implements AutoCloseable {
             final Graph g=new Graph(run,Window.read(run,null,noPrefetch));ArrayDeque<Entry> queue=new ArrayDeque<>();
             try{queue.add(new Entry(AccessibilityNodeInfo.obtain(g.window.root),"0",""));
                 while(!queue.isEmpty()){
-                    run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline-(prepared==null?1000:0)
-                            &&g.nodes.size()<MAX_NODES,"GENERAL_APP_COMPLETE_GRAPH_BOUND");
+                    run.requireCurrent();requireGraphReadBudget(SystemClock.elapsedRealtime(),deadline,prepared!=null);
+                    need(g.nodes.size()<MAX_NODES,"GENERAL_APP_COMPLETE_GRAPH_BOUND");
                     Entry entry=queue.remove();AccessibilityNodeInfo raw=entry.node;Node node=null;
                     try{node=new Node("n"+(g.nodes.size()+1),entry.path,entry.parent,raw,run.resource.target().packageName,g.window.id);
                         g.nodes.put(node.id,node);raw=null;

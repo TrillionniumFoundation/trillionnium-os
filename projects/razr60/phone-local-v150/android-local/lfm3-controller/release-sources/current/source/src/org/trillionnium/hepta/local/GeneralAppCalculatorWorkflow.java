@@ -21,7 +21,7 @@ final class GeneralAppCalculatorWorkflow {
 
     static final class Binding {
         final Object origin;final String task,owner,ownerSha,generation,target,authorization,modelRun,modelRecordSha;
-        final String token,windowSet;final int display,window,androidTask,parent,user,serial,uid;
+        final String token,windowSet,windowIdentity;final int display,window,androidTask,parent,user,serial,uid;
         final long deadline;
         Binding(Object origin,String owner,String modelRun,String modelRecordSha,long deadline,JSONObject original)throws Exception {
             need(origin!=null&&owner!=null&&hex(modelRun,32)&&hex(modelRecordSha,64)&&deadline>0,"BINDING");
@@ -29,6 +29,7 @@ final class GeneralAppCalculatorWorkflow {
             task=original.getString("task_id");generation=original.getString("generation");target=original.getString("target_sha256");
             authorization=original.getString("authorization_sha256");display=original.getInt("display_id");
             window=original.getInt("window_id");androidTask=original.getInt("task_id_android");windowSet=original.getString("window_set_sha256");
+            windowIdentity=windowIdentity(original.getJSONArray("window_set"));
             JSONObject w=original.getJSONObject("window_after");token=w.getString("task_token_id");parent=w.getInt("parent_task_id");
             user=w.getInt("user_id");serial=w.getInt("user_serial");uid=w.getInt("full_uid");this.deadline=deadline;
             need(hex(task,32)&&hex(target,64)&&hex(authorization,64)&&hex(windowSet,64)&&uuid(token)
@@ -40,9 +41,9 @@ final class GeneralAppCalculatorWorkflow {
             need(now>=0&&now<deadline&&"hepta.general-app-observation.v1".equals(value.getString("schema"))
                     &&Boolean.TRUE.equals(value.get("complete"))&&GeneralAppCalculatorResult.PACKAGE.equals(value.getString("package"))
                     &&hex(value.getString("observation_id"),32)&&hex(value.getString("graph_sha256"),64),"CURRENT_OBSERVATION");
-            for(String k:new String[]{"task_id","owner_sha256","generation","target_sha256","authorization_sha256","window_set_sha256"}) {
+            for(String k:new String[]{"task_id","owner_sha256","generation","target_sha256","authorization_sha256"}) {
                 String wanted=k.equals("task_id")?task:k.equals("owner_sha256")?ownerSha:k.equals("generation")?generation:
-                        k.equals("target_sha256")?target:k.equals("authorization_sha256")?authorization:windowSet;
+                        k.equals("target_sha256")?target:authorization;
                 need(wanted.equals(value.getString(k)),"CURRENT_"+k);
             }
             need(display==value.getInt("display_id")&&window==value.getInt("window_id")&&androidTask==value.getInt("task_id_android"),"CURRENT_WINDOW");
@@ -53,7 +54,26 @@ final class GeneralAppCalculatorWorkflow {
             need(w.getInt("id")==window&&w.getInt("display")==display&&w.getInt("task")==androidTask
                     &&w.getInt("root_window")==window&&w.getInt("type")==1&&Boolean.TRUE.equals(w.get("root_refreshed"))
                     &&GeneralAppCalculatorResult.PACKAGE.equals(w.getString("package")),"WINDOW_SET_IDENTITY");
+            // The proposal contains an expression, not a location. A newly captured
+            // frame may have new bounds, but no other window metadata or owner.
+            GeneralAppWindowSet.checked(all,display,GeneralAppCalculatorResult.PACKAGE);
+            need(hash(all.toString()).equals(value.getString("window_set_sha256")),"CURRENT_WINDOW_SET_HASH");
+            need(windowIdentity.equals(windowIdentity(all)),"CURRENT_WINDOW_IDENTITY");
             need(GeneralAppCalculatorResult.toolPage(value),"UNSUPPORTED_PAGE");
+        }
+        private static String windowIdentity(JSONArray rows)throws Exception {
+            need(rows!=null&&rows.length()==1,"WINDOW_SET");
+            JSONObject w=rows.getJSONObject(0);
+            need(w.length()==12,"WINDOW_SET_FIELDS");
+            String bounds=w.getString("bounds");
+            need(bounds.matches("-?[0-9]{1,10} -?[0-9]{1,10} -?[0-9]{1,10} -?[0-9]{1,10}"),"WINDOW_BOUNDS");
+            String[] parts=bounds.split(" ",-1);int left=Integer.parseInt(parts[0]),top=Integer.parseInt(parts[1]),
+                    right=Integer.parseInt(parts[2]),bottom=Integer.parseInt(parts[3]);
+            need(right>left&&bottom>top,"WINDOW_BOUNDS");
+            return new JSONArray().put(w.getInt("id")).put(w.getInt("display")).put(w.getInt("task"))
+                    .put(w.getInt("type")).put(w.getInt("layer")).put(w.getBoolean("active")).put(w.getBoolean("focused"))
+                    .put(w.getString("title")).put(w.getString("package")).put(w.getBoolean("root_refreshed"))
+                    .put(w.getInt("root_window")).toString();
         }
         void requireWindow(JSONObject w,long now)throws Exception {
             need("hepta.profile-window-ownership.v1".equals(w.getString("schema"))
@@ -188,7 +208,7 @@ final class GeneralAppCalculatorWorkflow {
         need(b.modelRun.equals(receipt.getString("model_run_id"))&&step.node.equals(receipt.getString("node_id"))
                 &&step.node.equals(receipt.getString("proposed_node_id"))&&step.path.equals(receipt.getString("node_path"))
                 &&before.getString("graph_sha256").equals(receipt.getString("source_graph_sha256"))
-                &&b.windowSet.equals(receipt.getString("source_window_set_sha256"))
+                &&before.getString("window_set_sha256").equals(receipt.getString("source_window_set_sha256"))
                 &&"unchanged_complete_graph".equals(receipt.getString("target_continuity"))
                 &&receipt.getInt("text_utf8_bytes")==0&&receipt.isNull("text_sha256")
                 &&b.display==receipt.getInt("display_id")&&b.window==receipt.getInt("window_id")
@@ -204,7 +224,7 @@ final class GeneralAppCalculatorWorkflow {
                 &&last.getLong("read_deadline_elapsed_ms")>end&&last.getLong("read_deadline_elapsed_ms")<=b.deadline
                 &&last.getLong("read_deadline_elapsed_ms")<=last.getLong("original_preparation_deadline_elapsed_ms"),"FINAL_READ_REQUIRED");
         for(String k:new String[]{"graph_sha256","expected_graph_sha256"})need(before.getString("graph_sha256").equals(last.getString(k)),"FINAL_GRAPH");
-        for(String k:new String[]{"window_set_sha256","expected_window_set_sha256"})need(b.windowSet.equals(last.getString(k)),"FINAL_WINDOW_SET");
+        for(String k:new String[]{"window_set_sha256","expected_window_set_sha256"})need(before.getString("window_set_sha256").equals(last.getString(k)),"FINAL_WINDOW_SET");
         need(last.getInt("display_id")==b.display&&last.getInt("window_id")==b.window&&last.getInt("task_id_android")==b.androidTask,"FINAL_WINDOW");
         b.requireWindow(last.getJSONObject("original_window_ownership"),end);b.requireWindow(receipt.getJSONObject("window_ownership"),end);
         need("tool_workflow".equals(receipt.getString("actor_kind"))&&Boolean.FALSE.equals(receipt.get("model_issued"))

@@ -1,114 +1,103 @@
 {
-  "actual993_source_changes_retained": true,
-  "actual994_bounded_quiet_sampling_retained": true,
+  "actual993_source_changes_and994_quiet_fix_retained": true,
+  "actual995_qwen_origin_and_mini5_cleanup_retained": true,
   "changes": [
     {
       "after": {
         "bytes": 4884,
-        "sha256": "3235ec88139474bc74b0221b86a4ce7454752eadc2595ccc100bb9759e4c17b2"
+        "sha256": "4d5a3eed52cb76c240ed2839f73f434afac5288617b9dac692e6de6c83adace6"
       },
       "before": {
         "bytes": 4884,
-        "sha256": "e11236031ee8d7ad4419aa481910d121569860f193df676eaf4713e237f94a39"
+        "sha256": "3235ec88139474bc74b0221b86a4ce7454752eadc2595ccc100bb9759e4c17b2"
       },
       "path": "AndroidManifest.xml"
     },
     {
       "after": {
-        "bytes": 13856,
-        "sha256": "b13875b4420528f380c41d65e54fb9a7dc8fb168f1eb66f7f9304f57b855f7e7"
+        "bytes": 22060,
+        "sha256": "47384cde3865334f3667ccbc2b9a4ff407276b86d13e8e41552826565b96418f"
       },
       "before": {
-        "bytes": 13283,
-        "sha256": "21b8ff55fb9c9b6b83856e2ce5c9bd0c531d6c55d626e7c7e7228b311dbe82dd"
+        "bytes": 20452,
+        "sha256": "dffadb709a9216bbf1e1354d62c1b868505ce77d173f96ba00da917df9136b95"
       },
-      "path": "src/org/trillionnium/hepta/local/GeneralAppNotallyEditOrigin.java"
+      "path": "src/org/trillionnium/hepta/local/GeneralAppCalculatorWorkflow.java"
     },
     {
       "after": {
-        "bytes": 276516,
-        "sha256": "6b2a3ff8ec54989258d3f79dcec0d836ce1a6b761c8908f9a31f25e475f56520"
+        "bytes": 74411,
+        "sha256": "3852810ab2fa9c9a3c17cc226aea7d6a16a0efb4770f5cc715b6bbb13baf1b41"
       },
       "before": {
-        "bytes": 276508,
-        "sha256": "4a65053d02d9fde90486fcb28af31c130b601a29678115abac86c764ddb04597"
+        "bytes": 71285,
+        "sha256": "5caa1d245fdccfbec30abfa153ac47807d036acb758a09219e9645748d252748"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+    },
+    {
+      "after": {
+        "bytes": 283300,
+        "sha256": "a1780ab2f99d90a0c1836f73259b39429611ae4c92c41f6127186b81db2e0a74"
+      },
+      "before": {
+        "bytes": 276516,
+        "sha256": "6b2a3ff8ec54989258d3f79dcec0d836ce1a6b761c8908f9a31f25e475f56520"
       },
       "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
     },
     {
       "after": {
-        "bytes": 17794,
-        "sha256": "f5ad0146676c19ebd2547eb69c6617936532c7480797d79ee9ca58a929bc4b02"
+        "bytes": 210941,
+        "sha256": "c2e477787b0ee6056ddaa4ce4c40e85689fe961c59d92ed879fca1eb5da331ad"
       },
       "before": {
-        "bytes": 13075,
-        "sha256": "301068fd5d27c4ffe95855a7a33a4c75e5e9b71b655e63e2c73bd0dfca65371e"
+        "bytes": 210278,
+        "sha256": "5d8ac26ab31b3af13e07de08913f857a06b5cf37815a4c8a056b9be748385348"
       },
-      "path": "src/org/trillionnium/hepta/local/LocalModelImport.java"
-    },
-    {
-      "after": {
-        "bytes": 56989,
-        "sha256": "1e8c0eea6444ff43cf60dfac55371e8fe762b34a925a1e16dafe9363bb432816"
-      },
-      "before": {
-        "bytes": 20452,
-        "sha256": "dcf52efa4eafa3bd368a13ea3d39888d2f8fa52130b674590e60aff2cf19b13e"
-      },
-      "path": "src/org/trillionnium/hepta/local/LocalModelStagedSource.java"
-    },
-    {
-      "after": {
-        "bytes": 230184,
-        "sha256": "1ab050b6264990f89b0d155e0c22943fb1065e39e6731002e928bdfb56a45829"
-      },
-      "before": {
-        "bytes": 228575,
-        "sha256": "dd05e4b3e0603d811873b4bd5405ef4254abe0d286c324c1baabfa7fc6058035"
-      },
-      "path": "src/org/trillionnium/hepta/local/MainActivity.java"
+      "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java"
     }
   ],
   "compiled_app": {
-    "bytes": 7678099,
-    "sha256": "a8eb905e636967bfba2c2931158c40bed4c2925b6e28a03a5ebe06ca4043d912"
+    "bytes": 7685791,
+    "sha256": "816e8f52052917c30aad0654e0210bb34586546ad4a85c63bbea140253bf339f"
   },
   "exact_original_source_bytes": true,
-  "installation_facts": "ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json",
+  "installation_facts": "ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json",
   "java_source_count": 571,
   "new_builds": 0,
   "new_qualification_replays": 0,
   "new_signatures": 0,
-  "original_build_result": "ORIGINAL-BUILD-RESULT995.json",
-  "original_build_reuse": "PUBLIC-BUILD-REUSE995.json",
+  "original_build_result": "ORIGINAL-BUILD-RESULT996.json",
+  "original_build_reuse": "PUBLIC-BUILD-REUSE996.json",
   "phone_operations": 0,
   "production_source_modified_for_publication": false,
-  "public_predecessor_version": 994,
+  "public_predecessor_version": 995,
   "public_projection_check": {
-    "bytes": 3241,
-    "sha256": "a45374a26eb228968d42d241828562cdb9e1510e89a59f3fb331d9b40b700c52"
+    "bytes": 4242,
+    "sha256": "2fca0c94fb27ccc186180e91822add8e6432d8c993fb92146a785a9e43337d41"
   },
-  "qualification": "PUBLIC-QUALIFICATION995.json",
-  "recipe_projection": "PUBLIC-RECIPE-COMPARISON995.json",
-  "schema": "hepta.actual995.public-source-provenance.v1",
+  "qualification": "PUBLIC-QUALIFICATION996.json",
+  "recipe_projection": "PUBLIC-RECIPE-COMPARISON996.json",
+  "schema": "hepta.actual996.public-source-provenance.v1",
   "signed_apk": {
-    "bytes": 80515288,
-    "sha256": "34e29e471f73a6ad6cf56c93d7a9372f7dc550a442327f90f6b161a5d5179360"
+    "bytes": 80519384,
+    "sha256": "1ed46bb5116824957d9e1f12366935d2abffe712737ef8df3c83fec99cd296d0"
   },
   "source_added": [],
   "source_assembly_record": {
-    "bytes": 5733,
-    "sha256": "80000b3bb522e8b31589852adb6341196bc7f942b03dea4303b60e4606ff18b2"
+    "bytes": 4103,
+    "sha256": "79adba1ad14ef55d96627367f9456b584adc5173bcbb8be6cdda3e425b79e07b"
   },
-  "source_changed": 6,
+  "source_changed": 5,
   "source_count": 860,
   "source_manifest": {
     "bytes": 158109,
-    "sha256": "6e1fd3c82fde5cb357e5053d35e9526acfb9510cfae215547816fa85936e4f5c"
+    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
   },
-  "source_parent_version": 994,
+  "source_parent_version": 995,
   "source_removed": [],
-  "source_unchanged": 854,
-  "version_code": 995,
-  "version_name": "0.995.0-local-bg-litert"
+  "source_unchanged": 855,
+  "version_code": 996,
+  "version_name": "0.996.0-local-bg-litert"
 }
