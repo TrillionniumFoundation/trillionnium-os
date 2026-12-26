@@ -1,0 +1,15 @@
+{
+  "current_live_identity_claimed": false,
+  "phone_operations": 0,
+  "schema": "hepta.reserved995.actual994-source-parent.v1",
+  "source_parent_manifest": {
+    "bytes": 158109,
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
+  },
+  "source_parent_version": 994,
+  "version_code": 995,
+  "version_reservation": {
+    "bytes": 1307,
+    "sha256": "cf52d2a3a9c720e47f8357255c944d3d70785d8e0912bf3282fa45f142d0f3ba"
+  }
+}

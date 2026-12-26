@@ -1,0 +1,268 @@
+{
+  "actual995_business_pass": false,
+  "all_app_business_pass": false,
+  "compiled_app": {
+    "bytes": 7678099,
+    "sha256": "a8eb905e636967bfba2c2931158c40bed4c2925b6e28a03a5ebe06ca4043d912"
+  },
+  "controller": {
+    "actual_delivery": {
+      "bytes": 4247,
+      "record": "controller-preparation-r1/ready-r2/ACTUAL-DELIVERY.json",
+      "sha256": "40211ba89011cb818e86a75af735e1797e5e5f81472f68c486dd1915bec1bae6"
+    },
+    "actual_install_join": {
+      "bytes": 22732,
+      "sha256": "d3a13e241df3f8630b3e18343ddd772b743757e3903c5467bc1fe11751788f36"
+    },
+    "binding": {
+      "bytes": 61514,
+      "sha256": "a4d72a31a8b731d938347d3d8657e00d9ce47238ec27f11e4117d488230e458b"
+    },
+    "create": {
+      "bytes": 5573,
+      "sha256": "00f6fbc4faac69056b058fa894b9d26b642a00b92a44bf3c2411d86fa8d7ffb3"
+    },
+    "dependency_closure": {
+      "bytes": 20050,
+      "sha256": "d420ef9da1797e1911e2f8b043ef847923b0d6f6e57fcd8689d031343598eb87"
+    },
+    "exit_code": 0,
+    "freeze_files": 34,
+    "nested_dependencies": 9,
+    "original_job": "1a2b38a2605-d253-32626",
+    "output_complete": true,
+    "output_durable": true,
+    "phone_operations": 0,
+    "publication": {
+      "bytes": 35507,
+      "sha256": "b31c276a272b605c437fca08beeeffa16497d943aa246297ef2dac0e088c7b6e"
+    },
+    "published": true,
+    "review_start": {
+      "bytes": 13714,
+      "sha256": "06959d8440c6f5e443d02d04e4a4c715962b5d9a959c6fa59b73484b057a0499"
+    },
+    "runtime_dependencies": 23,
+    "sources": 31,
+    "supervisor_entry": {
+      "bytes": 14875,
+      "sha256": "f6081f598c9758ad3f6950d77924096aba6fcc56af5699c2200fa4dbdab7ee7f"
+    }
+  },
+  "current_live_idle_claimed": false,
+  "historical994": {
+    "calculator_lfm3": {
+      "passed": false,
+      "reason": "Original window bounds changed while other recorded identity fields remained equal; subsequent separate candidate qualification does not change this failure.",
+      "terminal": {
+        "bytes": 20851,
+        "sha256": "6985a053d7a6ddbc1bbe728abbf01b74fa8115b64ae6c65794edeb52f1065c9b"
+      }
+    },
+    "calculator_mini5": {
+      "accepted_clicks": 7,
+      "capture": {
+        "bytes": 2318707,
+        "sha256": "1da27e5760586a69ec43ee50a405828989acffa33fd52dfd7e72d0da61b5e0ba"
+      },
+      "cleanup": true,
+      "clear_clicks": 6,
+      "digit_clicks": 1,
+      "error": "REQUESTED_EXPRESSION_NOT_OBSERVED",
+      "model_rounds": 8,
+      "native_exit": 0,
+      "passed": false
+    },
+    "ctrip_lfm3": {
+      "accepted_app_actions": 5,
+      "error": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED",
+      "final_unlabelled_click_rejected_by_owner": true,
+      "model_rounds": 7,
+      "passed": false,
+      "terminal": {
+        "bytes": 74587,
+        "sha256": "67c85fb78ac94547a374aac7b632aed80fd9d5929171ed8f0e7f67de49a8d151"
+      }
+    },
+    "notally_lfm3": {
+      "accepted_background_children": 5,
+      "cleanup": true,
+      "independent_leave_reopen_exact_title_body": true,
+      "model_calls": 1,
+      "original_release_job_suffix": "31b94",
+      "passed": true,
+      "raw_source_reviewed_by": "Root"
+    },
+    "notally_mini5": {
+      "accepted_background_children": 5,
+      "benchmark_limit": "One original task; not a controlled cross-model benchmark, process RSS, memory peak or proof that every operation ran on HTP.",
+      "capture": {
+        "bytes": 2314373,
+        "sha256": "c2ea05803d47be27ccb6e49c61b92f22751c24f2a287f57ebe03fed2c0f0774a"
+      },
+      "cleanup": true,
+      "external_model_used": false,
+      "independent_leave_reopen_exact_title_body": true,
+      "native_exit": 0,
+      "passed": true,
+      "proposal_count": 1,
+      "timing": {
+        "decode_seconds": 2.642164,
+        "generated_tokens": 40,
+        "prefill_seconds": 3.258229,
+        "prepare_seconds": 11.911,
+        "prompt_tokens": 234,
+        "time_to_first_token_seconds": 3.265,
+        "workflow_seconds": 10.297
+      }
+    },
+    "notally_qwen_gpu": {
+      "cleanup_known": true,
+      "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+      "fix_in995_not_phone_verified": true,
+      "native_exit": 0,
+      "passed": false,
+      "terminal": {
+        "bytes": 41131,
+        "sha256": "ec7c72945dafd0cbf8217771b2159c56bb49d309f7dc8fe14a1d591569e75d47"
+      }
+    },
+    "scope": "Root-verified original994 cases, retained as historical outcomes; not promoted to995.",
+    "xiaomi_lfm3": {
+      "error": "GRAPH_BOUND",
+      "model_rounds": 0,
+      "passed": false,
+      "phone_inputs": 0,
+      "reason": "Initial complete empty-home observation exhausted the original read budget; not a successful search.",
+      "terminal": {
+        "bytes": 16659,
+        "sha256": "fe22003dda572c813702158f0be17ed06fe8e90c9de30dd13dcbba24d08ab8ef"
+      }
+    }
+  },
+  "independent_public_rebuild_proven": false,
+  "later_ordinary_UI_saved_runtime": {
+    "compute": "gpu",
+    "context_tokens": 8192,
+    "evidence_scope": "Root-reviewed ordinary995 Phone UI save after installation; separate from original installed NPU value.",
+    "model_profile": "qwen3.5-4b-q4_0",
+    "preservation_is_recommendation": false,
+    "raw_configuration": {
+      "bytes": 140,
+      "sha256": "3183745bb5fa44037951053be782a4f6384a7942f9a7fb5bb66d45bfba1d33b1"
+    },
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "mini5_import_history": {
+    "is995_business_acceptance": false,
+    "ordinary_UI_import_completed": true,
+    "private29_count": 29,
+    "private29_verification_completed": true,
+    "private_import_version": 994,
+    "root_verified_original_private29_job_suffix": "314dc",
+    "staging_original_receipts_complete": true,
+    "staging_versions": [
+      990,
+      991
+    ]
+  },
+  "mini5_staging_cleanup995": {
+    "business_pass": false,
+    "independent_journal_and_terminal_proof": "PENDING",
+    "independent_postcleanup_private29_verification": "PENDING",
+    "scope": "Ordinary995 UI cleanup for the fixed Mini5 transferred duplicates; private model data is outside the cleanup target.",
+    "ui_already_absent_members": 0,
+    "ui_deleted_members": 29,
+    "ui_reported_complete": true
+  },
+  "new_builds_for_this_publication": 0,
+  "new_qualification_replays": 0,
+  "new_signatures_for_this_publication": 0,
+  "normal_install": {
+    "actual_predecessor": 994,
+    "allowed_absence_commands": 135,
+    "archives": {
+      "directories": 4810,
+      "files": 43470,
+      "objects_equal": true,
+      "roots": 7
+    },
+    "current_live_idle_claimed": false,
+    "error": null,
+    "exit_code": 0,
+    "history": {
+      "digest_only": 8,
+      "records": 749
+    },
+    "installed": true,
+    "installed_apk_sha256": "34e29e471f73a6ad6cf56c93d7a9372f7dc550a442327f90f6b161a5d5179360",
+    "job_id": "1a2b3740288-d253-321dd",
+    "model_readiness_is_business_acceptance": false,
+    "model_ready": true,
+    "native_members": 77,
+    "original_commands": 3264,
+    "output_complete": true,
+    "output_durable": true,
+    "passed": true,
+    "phone_cover_inputs": 0,
+    "phone_main_inputs": 0,
+    "result": {
+      "bytes": 58362316,
+      "record": "normal-from994-preparation-r1/deploy-ready-r1/install-r1/RESULT.json",
+      "sha256": "43e6cee899564a7908d478cc0435f7afdd4d0dfad654bc487583a38729286cea"
+    },
+    "runtime_preservation_contracts": 9,
+    "runtime_preserved": true,
+    "runtime_raw": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "selected_runtime": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "stderr_bytes": 0,
+    "target": 995,
+    "terminal_publication_confirmed": true,
+    "version_name": "0.995.0-local-bg-litert"
+  },
+  "phone_operations_for_this_publication": 0,
+  "private_phone_records_distributed": false,
+  "qualification": "PUBLIC-QUALIFICATION995.json",
+  "qwen_gpu_notally995": {
+    "business_failure": false,
+    "business_pass": false,
+    "business_started": false,
+    "config_outer_release_job_suffix": "3283d",
+    "create_exit_code": 2,
+    "model_started": false,
+    "original_job_suffix": "32877",
+    "own_new_virtual_display_created": false,
+    "reason": "Another workflow still had a controller; original admission refused before own VD creation.",
+    "status": "PRECREATE_REFUSED_FOREIGN_CONTROLLER"
+  },
+  "remaining": [
+    "Independent995 cleanup journal and private-file preservation check",
+    "A started995 or successor Qwen GPU Notally task with independent saved-note readback",
+    "Calculator, Flight and Product results on the exact tested version",
+    "Other Apps, real simultaneous main-screen use, USB-disconnection and audio/focus isolation"
+  ],
+  "schema": "hepta.actual995.installation-controller-and-acceptance.v1",
+  "signed_apk": {
+    "bytes": 80515288,
+    "sha256": "34e29e471f73a6ad6cf56c93d7a9372f7dc550a442327f90f6b161a5d5179360"
+  },
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "6e1fd3c82fde5cb357e5053d35e9526acfb9510cfae215547816fa85936e4f5c"
+  },
+  "source_parent_version": 994,
+  "task_identifiers_and_App_content_omitted": true,
+  "version_code": 995,
+  "version_name": "0.995.0-local-bg-litert"
+}

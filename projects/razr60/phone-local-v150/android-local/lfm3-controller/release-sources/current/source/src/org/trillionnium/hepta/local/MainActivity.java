@@ -45,7 +45,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private LocalModelEngine engine;
     private LocalModelSettings modelSettings;
     private LocalModelImport modelImport;
-    private Button importLocalModel,importStagedModel,cancelModelImport;
+    private Button importLocalModel,importStagedModel,cancelModelImport,cleanupMini5Staging;
     private TextView localModelImportState;
     private String pendingImportAsset;
     private static final int MODEL_FILE_REQUEST=8461;
@@ -263,6 +263,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         cancelModelImport.setOnClickListener(v -> modelImport.cancel());
         importStagedModel=button("导入已传入模型");page.addView(importStagedModel);
         importStagedModel.setOnClickListener(v -> chooseStagedModelFromOwnerButton());
+        cleanupMini5Staging=button("清理 MiniCPM5 传入副本");page.addView(cleanupMini5Staging);
+        cleanupMini5Staging.setOnClickListener(v -> cleanupMini5StagingFromOwnerButton());
         localModelImportState=text("",12);page.addView(localModelImportState);
         localModelSettingsState=text("",12);page.addView(localModelSettingsState);
         generalAppMode=checkBox();generalAppMode.setText("通用任务 · 本机模型操作所选工作资料应用");
@@ -812,6 +814,21 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             intent.removeExtra("auto_run");diagnostics.setVisibility(View.VISIBLE);
             probePrompt.post(() -> runProbe(image,max));
         }
+    }
+    private void cleanupMini5StagingFromOwnerButton(){
+        if(recoveryOnlyMode)return;
+        LocalProbeApplication app=(LocalProbeApplication)getApplication();
+        if(!hasWindowFocus()||isFinishing()||isDestroyed()||pendingImportAsset!=null
+                ||profileCatalogueLoading||!app.canImportLocalModel()){
+            localModelImportState.setText("请先等待任务结束，并清理上次后台空间。");return;
+        }
+        new AlertDialog.Builder(this).setTitle("清理 MiniCPM5 传入副本")
+                .setMessage("先完整核验已导入的 29 个模型文件，再逐个核验并清理传入副本。已导入模型和当前模型选择将保留。")
+                .setPositiveButton("核验并清理",(dialog,which)->{
+                    if(!controlUiCurrent()||pendingImportAsset!=null||profileCatalogueLoading||!app.canImportLocalModel())return;
+                    try{modelImport.startMini5StagingCleanup();refresh();}
+                    catch(Exception failure){localModelImportState.setText("清理未开始："+HeptaAccessibilityService.message(failure));}
+                }).setNegativeButton("取消",null).show();
     }
     private void chooseStagedModelFromOwnerButton(){
         if(recoveryOnlyMode)return;
@@ -2580,6 +2597,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         viewXiaomiHome.setEnabled(!recoveryOnlyMode&&generalUiIdle(false,false));
         importLocalModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
         importStagedModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
+        cleanupMini5Staging.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
+        cancelModelImport.setText(modelImport.isStagingCleanup()?"取消清理":"取消导入");
         cancelModelImport.setVisibility(modelImport.isBusy()?View.VISIBLE:View.GONE);
         cancelModelImport.setEnabled(modelImport.isBusy());localModelImportState.setText(modelImport.state());
         chooseLocalModel.setEnabled(!profileCatalogueLoading&&modelApp.canChangeLocalModelSettings(false));

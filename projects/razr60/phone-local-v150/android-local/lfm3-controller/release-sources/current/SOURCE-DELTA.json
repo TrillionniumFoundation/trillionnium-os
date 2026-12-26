@@ -2,18 +2,22 @@
   "added_sources": [],
   "changed_sources": [
     "AndroidManifest.xml",
-    "src/org/trillionnium/hepta/local/LocalModelImport.java"
+    "src/org/trillionnium/hepta/local/GeneralAppNotallyEditOrigin.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "src/org/trillionnium/hepta/local/LocalModelImport.java",
+    "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
+    "src/org/trillionnium/hepta/local/MainActivity.java"
   ],
   "parent_source_manifest": {
     "bytes": 158109,
-    "sha256": "04348696f5ade76390977432d1fac9953d93f5b937d9c78db9decd22226a8996"
-  },
-  "removed_sources": [],
-  "schema": "hepta.actual993-to994.approved-source-delta.v1",
-  "source_manifest": {
-    "bytes": 158109,
     "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
   },
-  "source_parent_version": 993,
-  "version_code": 994
+  "removed_sources": [],
+  "schema": "hepta.actual994-to995.approved-source-delta.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "6e1fd3c82fde5cb357e5053d35e9526acfb9510cfae215547816fa85936e4f5c"
+  },
+  "source_parent_version": 994,
+  "version_code": 995
 }

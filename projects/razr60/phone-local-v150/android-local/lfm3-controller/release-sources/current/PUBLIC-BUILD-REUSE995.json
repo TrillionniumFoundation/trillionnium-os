@@ -1,0 +1,87 @@
+{
+  "application_classes": 2572,
+  "business_qualified": false,
+  "class_delta_counts": {
+    "added": 11,
+    "changed": 20,
+    "removed": 0,
+    "same": 2541
+  },
+  "compiled_app": {
+    "bytes": 7678099,
+    "sha256": "a8eb905e636967bfba2c2931158c40bed4c2925b6e28a03a5ebe06ca4043d912"
+  },
+  "independent_public_rebuild": false,
+  "installation_facts": "ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json",
+  "native_added": 0,
+  "native_members": 77,
+  "native_removed": 0,
+  "native_replaced": 0,
+  "new_builds_for_publication": 0,
+  "new_qualification_replays": 0,
+  "new_signatures_for_publication": 0,
+  "original_build_job": "1a2b357bb9e-d253-31c2e",
+  "original_build_passed": true,
+  "original_build_result": {
+    "bytes": 7451,
+    "sha256": "91ffc70820b99668684e16137f3e2570ad217160e12c9f0bf06a92ae506b5c2f"
+  },
+  "original_exit_code": 0,
+  "original_output_complete": true,
+  "original_output_durable": true,
+  "original_sign_job": "1a2b36936e9-d253-31fd7",
+  "original_signed_apk": {
+    "bytes": 80515288,
+    "sha256": "34e29e471f73a6ad6cf56c93d7a9372f7dc550a442327f90f6b161a5d5179360"
+  },
+  "original_steps": [
+    {
+      "exit_code": 0,
+      "name": "javac"
+    },
+    {
+      "exit_code": 0,
+      "name": "d8"
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-compile"
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-link"
+    },
+    {
+      "exit_code": 0,
+      "name": "zipalign"
+    },
+    {
+      "exit_code": 0,
+      "name": "alignment"
+    },
+    {
+      "exit_code": 0,
+      "name": "badging"
+    },
+    {
+      "exit_code": 0,
+      "name": "permissions"
+    }
+  ],
+  "phone_installation_verified_for995": true,
+  "phone_operations": 0,
+  "production_java_sources": 571,
+  "runtime_members": 99,
+  "schema": "hepta.public-original-build-reuse995.v1",
+  "source_files": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "6e1fd3c82fde5cb357e5053d35e9526acfb9510cfae215547816fa85936e4f5c"
+  },
+  "source_parent_version": 994,
+  "unsigned_apk": {
+    "bytes": 80497825,
+    "sha256": "572b967819586bcba103dd3905ece4edc43df6e0e2878d78d23ea3dc40e3ce6d"
+  },
+  "version_code": 995
+}

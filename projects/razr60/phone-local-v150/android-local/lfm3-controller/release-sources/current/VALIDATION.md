@@ -1,29 +1,52 @@
-# Validation scope — exact 994 source / successful normal installation
+# Validation scope — exact 995 source, installation and controller
 
-[Recorded project state](STATUS.json) records exact public994 source and the successful original normal 993→994 installation as separate events. Controller publication, corrected Mini5 UI import, private29 verification and business acceptance remain pending.
+[Recorded project state](STATUS.json) separates the exact public source, original build/signature, normal installation, controller publication, ordinary UI observations and App acceptance. No 995 business success is recorded in this checkpoint.
 
 ## Complete source and original build
 
-The public tree contains860 exact source files and571 production Java files. Relative to published991,855 files are unchanged; the five changed leaves preserve actual 993's three Java changes and add the 994 import fix. Relative to actual 993,858 files are unchanged and only Manifest/LocalModelImport change. The original full build produced2,561 classes:2,560 unchanged and one changed, with no additions/removals. All 77 native /99 runtime members remain identical. [Provenance](SOURCE-PROVENANCE994.json) · [Original build](PUBLIC-BUILD-REUSE994.json)
+The public source contains 860 exact files and 571 production Java files. Relative to actual 994, 854 files are unchanged and five Java files plus Manifest change. Earlier 993 changes and the 994 quiet-interval import repair remain intact. The original build produced 2,572 classes: 2,541 unchanged, 20 changed and 11 added, all within the approved Java producers. All 77 native / 99 runtime members remain identical. [Provenance](SOURCE-PROVENANCE995.json) · [Original build](PUBLIC-BUILD-REUSE995.json)
 
-Publication verifies the source projection and metadata links. It does not run another full build, replay old suites, sign again or operate the Phone.
+Publication checks the source projection and metadata links. It does not run another full build, replay historical suites, sign again or operate the Phone.
 
-## Narrow full-JAR qualification
+## Focused complete-JAR qualification
 
-The original 994 qualification passed **42 cases /1,387 checks** on the complete production JAR, without production overlays. The count includes1,386 case-row checks and one harness argument check. The formal seal preserves that distinction. [Exact scope](PUBLIC-QUALIFICATION994.json)
+The actual production JAR passed **61 cases / 838 checks**, with production CodeSource/member checks and no production overlay:
 
-The repair keeps the original3-sample minimum,8-sample maximum and1,500 ms quiet interval. It validates the existing list before evicting an interior sample, preserves the initial anchor and recent observations, checks the new sample before commit, and rejects invalid UID/PID/start-ticks, incomplete snapshots, other workers or non-increasing time. The29-member flow is covered by the focused HOST harness. It does not prove continuous process monitoring or a successful actual import.
+| Scope | Cases | Checks | Boundary |
+| --- | ---: | ---: | --- |
+| Qwen GPU ordinary Notally create→first-type origin | 38 | 113 | Tests the accepted-origin handoff and unrelated/foreign/no-origin refusals |
+| Fixed Mini5 staging cleanup | 23 | 725 | Authored small 29-member filesystem data, real POSIX operations and test-only Android/JNI adapters |
 
-## Phone state and remaining work
+The cleanup qualification does not rehash the actual 6.8 GB model or delete Phone files. The original 994 quiet-interval qualification remains historical at 42 cases / 1,387 checks; it was not rerun or added to 995. [Exact 995 scope](PUBLIC-QUALIFICATION995.json) · [Historical 994 scope](PUBLIC-QUALIFICATION994.json)
 
-The original993 installation history retains42,788 files,4,756 directories and7 roots in its own evidence domain. The new original normal 993→994 installation passed: job `1a2b2fd937f-d253-30ac1` returned zero with complete durable output and confirmed terminal publication; its 57,469,089-byte RESULT has SHA-256 `7ee67447123a5b9e41547a020e5ade637ae36fd53f105aa06288fc26c7a4ed6a`. The original result reports passed, installed, model-ready and runtime-preserved true. It preserves Qwen GPU /8192/4 under the original eight contracts plus the exact independent GPU ninth contract. These are installation and preservation facts; model readiness is not business acceptance. C/U994 binding remains pending. [Original evidence pins](ACTUAL993-CANDIDATE994-FACTS.json)
+## Normal installation and controller publication
 
-All 29 Mini5 staging receipts have closed in their original990/991 domains. The ordinary 991 UI import stopped with “incomplete quiet interval.” Full private29 verification and subsequent model/business acceptance are still pending. No earlier Note success is promoted to993/994.
+Original job `1a2b3740288-d253-321dd` returned zero with complete durable output, confirmed terminal publication and no stderr. Its 58,362,316-byte RESULT has SHA-256 `43e6cee899564a7908d478cc0435f7afdd4d0dfad654bc487583a38729286cea`. Passed, installed, model-ready and runtime-preserved are true. The preservation proof covers 43,470 files, 4,810 directories and seven roots, nine runtime contracts, 77 native members and the original history. Main/cover inputs were zero. Model readiness is an installation condition, not business acceptance.
 
-## Historical outcomes stay versioned
+The original installation preserved Qwen NPU / 8192 / 4. Later ordinary UI saved Qwen GPU / 8192 / 4. C/U995 is published with 31 source files, 23 dependencies, nine nested dependencies and 34 freeze files. These records do not assert current global device idleness. [Original evidence pins](ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json)
 
-The original 637 Gemma/LFM3 Notally successes,640 incomplete Ctrip query and Calculator failure, and632 CPU/HTP numerical/format failures remain as recorded. Installation, source verification, valid JSON, model exit zero, cleanup and HOME inventory do not replace independent business readback.
+## Phone outcomes at this checkpoint
 
-[637 Note comparison](NOTALLY637-MODEL-COMPARISON.md) · [640 evidence](FINAL-EVIDENCE640.md) · [Original numerical metrics](QWEN632-FOUR-CONTEXT-METRICS.json) · [Previous versioned validation text](https://github.com/TrillionniumFoundation/trillionnium-os/blob/642899b635c3c2e567f269142781a02c4d4f4292/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/VALIDATION.md)
+All original Mini5 staging receipts closed under 990/991. Corrected ordinary UI import and independent private29 verification completed on 994. The 995 ordinary cleanup UI subsequently reported **29 transferred members deleted, zero already absent**. Independent cleanup-journal and postcleanup private-file verification remain pending.
 
-The source supports a Phone-local ordinary Main entry and session survival after initial visible handoff. Concurrent-human, USB-disconnection, audio-route and focus isolation acceptance remains separate and has not been demonstrated by this checkpoint.
+The attempted 995 Qwen GPU Notally task was refused before its own VD or model was created because another workflow still held a controller. This is an admission result, not a business pass or a model failure.
+
+| Actual version | Workflow | Original result |
+| --- | --- | --- |
+| 994 | Mini5 Notally | Passed: one proposal, five accepted background children, exact leave/reopen title/body readback |
+| 994 | LFM3 Notally | Passed: one model call, five accepted background children, exact leave/reopen readback |
+| 994 | Qwen GPU Notally | Failed at `NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD`; the 995 repair still needs Phone validation |
+| 994 | Mini5 Calculator | Failed: requested expression not observed |
+| 994 | LFM3 Calculator | Failed after a window-bounds change; no success inferred from later HOST work |
+| 994 | LFM3 Ctrip | Failed: natural-language owner was not recognized; no completed query |
+| 994 | LFM3 Xiaomi | Failed before model/input: initial empty-home read budget exhausted |
+
+[Versioned outcomes and exact pins](ACTUAL995-INSTALLATION-CONTROLLER-FACTS.json) retain the original failures. The one Mini5 Note timing sample is not a controlled cross-model benchmark, a memory measurement or proof that every operation ran on HTP.
+
+## Other evidence and unfinished boundaries
+
+The original 637 Note successes, 640 failures and 632 CPU/HTP numerical/format failures remain historical. Valid JSON, model exit zero, HOME visibility, installation and cleanup alone do not replace independent business readback. [637 Note comparison](NOTALLY637-MODEL-COMPARISON.md) · [640 evidence](FINAL-EVIDENCE640.md) · [Original numerical metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
+
+Ordinary Main startup and post-handoff session survival are source-supported. This checkpoint does not establish simultaneous human main-screen use, USB-disconnection behavior, wireless reconnection or audio-route/focus isolation. Hepta's inference permission boundary and target Apps' network access remain distinct; a receipt's external-model flag is not whole-device air-gap proof.
+
+HOST cleanup is also versioned in STATUS: the latest exact-duplicate batch removed 346,775,552 allocated bytes, while concurrent writes produced an observed free-space change of **−195,563,520 bytes**. Removed allocation must not be reported as net disk space gained.

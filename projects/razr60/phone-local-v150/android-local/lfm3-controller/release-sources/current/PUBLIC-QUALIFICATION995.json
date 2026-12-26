@@ -1,0 +1,59 @@
+{
+  "business_phone_qualified": false,
+  "cases": 61,
+  "checks": 838,
+  "compiled_app": {
+    "bytes": 7678099,
+    "sha256": "a8eb905e636967bfba2c2931158c40bed4c2925b6e28a03a5ebe06ca4043d912"
+  },
+  "formal_qualification": {
+    "bytes": 11145,
+    "sha256": "5d80cd94b9d55edb192b180c1a559927c6ed8758a4beb871c8b5257b0d0b27a7"
+  },
+  "historical_wide_suites_reexecuted": false,
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "production_source_recompilation_for_qualification": false,
+  "schema": "hepta.public995.narrow-fulljar-qualification.v1",
+  "scope_notes": [
+    "Qwen GPU origin qualification exercises ordinary accepted new-note click to first text entry and binding/staleness refusal; it does not add a typed Qwen GPU tool route.",
+    "Cleanup qualification uses the complete production JAR with real small POSIX files and explicit test-only Android/29-member metadata/JNI shims. It does not rehash the real6.8GB model or perform Phone cleanup.",
+    "Original994 quiet-sampling and wider historical qualifications remain historical, not new995 checks."
+  ],
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "6e1fd3c82fde5cb357e5053d35e9526acfb9510cfae215547816fa85936e4f5c"
+  },
+  "source_parent_version": 994,
+  "suites": [
+    {
+      "cases": 38,
+      "checks": 113,
+      "exit_code": 0,
+      "original_job": "1a2b35eafb3-d253-31dc5",
+      "output_complete": true,
+      "output_durable": true,
+      "result": {
+        "bytes": 7322,
+        "sha256": "363e47eac5c4ed28bc23dd4018a5af4bf48e97064b9c821a25e95b4cf4df1193"
+      },
+      "role": "qwen_gpu_notally_live_origin"
+    },
+    {
+      "cases": 23,
+      "checks": 725,
+      "exit_code": 0,
+      "original_job": "1a2b35f95d6-d253-31deb",
+      "output_complete": true,
+      "output_durable": true,
+      "result": {
+        "bytes": 27173,
+        "sha256": "b6ec56fe01d972f8883242b5d11a913cf2ea0fd1f851d42b0b3edb14c6afbc71"
+      },
+      "role": "mini5_fixed_staging_cleanup"
+    }
+  ],
+  "version_code": 995
+}

@@ -1876,7 +1876,7 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
             GeneralAppNotes.Meaning returnedMeaning=fresh.notes.meaning(selected.id);
-            if(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
+            if(GeneralAppNotallyEditOrigin.ordinaryConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
                     &&fresh.notes.notally&&fresh.notes.home&&"click".equals(action.action)
                     &&returnedMeaning!=null&&GeneralAppNotes.CREATE.equals(returnedMeaning.role))
                 run.notes.ordinaryNotallyCreate=GeneralAppNotallyEditOrigin.returned(run,run.notes,run.task,
@@ -1893,7 +1893,7 @@ final class GeneralAppObservation implements AutoCloseable {
     private GeneralAppNotallyEditOrigin ordinaryNotallyOrigin(GeneralAppObservation fresh,ActionDecision action)throws Exception {
         if(action.toolChildOrigin!=null)return null;
         GeneralAppNotallyEditOrigin original=run.notes.ordinaryNotallyCreate;if(original==null)return null;
-        need(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration()),"NOTALLY_EDIT_COMMIT_ORDINARY_RUNTIME");
+        need(GeneralAppNotallyEditOrigin.ordinaryConfiguration(run.runtime.configuration()),"NOTALLY_EDIT_COMMIT_ORDINARY_RUNTIME");
         original.requireEdit(run,run.notes,run.task,run.resource.generation,run.authorization.sha256,run.runtime.id,
                 fresh.notes,action,new JSONObject(fresh.after.evidence()));
         return original;
