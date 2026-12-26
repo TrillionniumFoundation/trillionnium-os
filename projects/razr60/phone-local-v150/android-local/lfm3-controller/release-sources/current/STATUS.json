@@ -5,7 +5,7 @@
   "version_code": 632,
   "version_name": "0.632.0-local-bg-litert",
   "public_source_snapshot_version": 632,
-  "last_verified_phone_version": 632,
+  "last_verified_phone_version": 633,
   "build_source_parent_version": 629,
   "actual_installation_predecessor_version": 630,
   "installation": "PASSED_ORIGINAL630_TO632",
@@ -55,13 +55,15 @@
   "live_runtime_at_publication": "NOT_INFERRED: original installation retained LFM3; peer business tasks individually verified Qwen",
   "default_model_ranking_proved": false,
   "successor_preparation": {
-    "version": 634,
-    "source_parent": 632,
-    "scope": "fixed Gemma receiver plus reviewed LFM3 flight/product search; Calendar unchanged",
+    "version": 637,
+    "source_parent": 636,
+    "actual_predecessor": 633,
+    "signed": true,
     "installed": false,
     "actual_identity_bound": false,
-    "source_not_mixed_into_current632": true,
-    "frozen633_not_installed": true
+    "controller_published": false,
+    "facts": "ACTUAL633-PREPARED637-FACTS.json",
+    "source_not_mixed_into_current632": true
   },
   "private_inputs_distributed": false,
   "no_global_device_reservation_claimed": true,
@@ -69,5 +71,45 @@
   "final_all_redundancy_removed": false,
   "final_evidence_index": "FINAL-EVIDENCE630-632.md",
   "build_reuse": "PUBLIC-BUILD-REUSE632.json",
-  "source_provenance": "SOURCE-PROVENANCE632.json"
+  "source_provenance": "SOURCE-PROVENANCE632.json",
+  "last_verified_phone_version_name": "0.633.0-local-bg-litert",
+  "actual_phone": {
+    "version_code": 633,
+    "version_name": "0.633.0-local-bg-litert",
+    "apk_sha256": "0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b",
+    "origin": "independently reconciled peer d21 release; not the separate own frozen633 artifact",
+    "original_normal_result": {
+      "bytes": 55020132,
+      "sha256": "5d6ea1e3b7ecf3e9ff5ef65b3a36c6eb62e0b7c8e492f57bf0248f994d374826"
+    },
+    "history_archive_files": 40850,
+    "history_archive_directories": 4616,
+    "latest_identity_checked_by": "original637 install-r1 admission before its nonphysical-display refusal",
+    "current_idle_claimed": false,
+    "current_selected_runtime_inferred": false
+  },
+  "existing_installation_and_controller_fields_scope": "HISTORICAL632: public production source snapshot and original installation/controller; not the latest Phone identity",
+  "prior_successor_preparation634": {
+    "version": 634,
+    "source_parent": 632,
+    "scope": "fixed Gemma receiver plus reviewed LFM3 flight/product search; Calendar unchanged",
+    "installed": false,
+    "actual_identity_bound": false,
+    "source_not_mixed_into_current632": true,
+    "frozen633_not_installed": true,
+    "scope_note": "Historical preparation; never installed by this group. Its own frozen633 artifact differs from actual peer633."
+  },
+  "four_context_numerical_review": {
+    "inference_version": 632,
+    "cpu2_retrieval_version": 633,
+    "backend_self_repeatability": "PASS_BYTE_IDENTICAL",
+    "cross_backend_gates": "FAIL_ALL_FOUR_PAIRS",
+    "generation_format": "FAIL_ALL_FOUR_RUNS",
+    "historical_five_case_gate": "NOT_REPRODUCED",
+    "facts": "QWEN632-FOUR-CONTEXT-METRICS.json"
+  },
+  "latest_model_selection_review": "RAZR-LOCAL-MODEL-SELECTION.md",
+  "latest_source_review": "GENERAL637-LOCAL-EXECUTION-SOURCE-REVIEW.md",
+  "latest_versioned_facts": "ACTUAL633-PREPARED637-FACTS.json",
+  "production_source_changed_by_this_facts_update": false
 }

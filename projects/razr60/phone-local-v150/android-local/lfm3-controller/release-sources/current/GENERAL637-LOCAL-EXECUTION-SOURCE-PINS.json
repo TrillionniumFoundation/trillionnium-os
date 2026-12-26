@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.public.general637.local-execution-source-pins.v1",
+  "source_snapshot_version": 637,
+  "public_source_snapshot_version": 632,
+  "source_review_only": true,
+  "phone_operations": 0,
+  "concurrent_physical_use_tested": false,
+  "original_report": {
+    "bytes": 5955,
+    "sha256": "7e82526c4ef1083406bbf1ec71635eb321289a6e2f6f01ad4acc269351743e80"
+  },
+  "sources": [
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/PublicOwnGroupFramework.java",
+      "bytes": 19592,
+      "sha256": "6b565cde8d0983ee6ebed13e7f1c2f53264729c7d2da84f856a14966c6aded7a",
+      "reviewed_line_ranges": [
+        [
+          85,
+          143
+        ],
+        [
+          212,
+          229
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/PublicOwnGroupPolicy.java",
+      "bytes": 18999,
+      "sha256": "8e051145b7b6a23aca34a8a3b8a6cb098c9ba75f20f7ea37931f78233d579394",
+      "reviewed_line_ranges": [
+        [
+          83,
+          145
+        ],
+        [
+          179,
+          184
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/PermissionWindowObservation.java",
+      "bytes": 19643,
+      "sha256": "19d379b323d5b7469613a7eb32409e1a5e5d169de69bbc373f5c1ae7797bb67a",
+      "reviewed_line_ranges": [
+        [
+          19,
+          81
+        ],
+        [
+          181,
+          201
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+      "bytes": 40210,
+      "sha256": "a50ff6588faede83f30bfa3d7271bcd189e27d5d37b1bb8d9b689e9927ea7572",
+      "reviewed_line_ranges": []
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "bytes": 389325,
+      "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb",
+      "reviewed_line_ranges": [
+        [
+          940,
+          991
+        ],
+        [
+          1049,
+          1107
+        ],
+        [
+          1108,
+          1131
+        ],
+        [
+          2248,
+          2267
+        ],
+        [
+          4155,
+          4173
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 96379,
+      "sha256": "8055bd1d8cf97d707d98c312d6e49d05b6483fab5396afe0b092a73a772ba02b",
+      "reviewed_line_ranges": [
+        [
+          105,
+          151
+        ],
+        [
+          291,
+          320
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "bytes": 205210,
+      "sha256": "b56537a77a87273a712284e375582cb4ad5077fe5d4332cc240fa812f6dd9cdf",
+      "reviewed_line_ranges": [
+        [
+          209,
+          275
+        ],
+        [
+          1140,
+          1180
+        ],
+        [
+          1208,
+          1323
+        ],
+        [
+          1770,
+          1782
+        ],
+        [
+          1850,
+          1862
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/MainActivity.java",
+      "bytes": 220056,
+      "sha256": "b97654c9270887465448e597314db617ca283238db53ce9415bfdf91e7a8067d",
+      "reviewed_line_ranges": [
+        [
+          1174,
+          1206
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 256716,
+      "sha256": "9192887d0d71d00d479b083e5971b6994dcd91a5d254523ebdbd3add9dc8a06b",
+      "reviewed_line_ranges": [
+        [
+          1570,
+          1604
+        ],
+        [
+          1715,
+          1752
+        ],
+        [
+          1855,
+          1890
+        ]
+      ]
+    },
+    {
+      "production_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppOwnerPreselection.java",
+      "bytes": 13776,
+      "sha256": "50fe07e750955d76f35ddc785b9e81756f243d46b822095215310649c6771e61",
+      "reviewed_line_ranges": [
+        [
+          44,
+          65
+        ]
+      ]
+    }
+  ],
+  "note": "Paths identify the sealed637 production source snapshot, not the current632 public tree."
+}

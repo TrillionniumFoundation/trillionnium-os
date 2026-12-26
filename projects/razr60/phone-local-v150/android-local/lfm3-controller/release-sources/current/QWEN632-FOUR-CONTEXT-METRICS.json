@@ -1,0 +1,623 @@
+{
+  "actual_configuration": {
+    "actual_n_batch": 2048,
+    "actual_n_ubatch": 1024,
+    "context_tokens": 8192,
+    "hexagon_engine_config": {
+      "configured_before_plugin": true,
+      "device_execution_proven_by_readback": false,
+      "fa_select": 2,
+      "get_rc": 0,
+      "mm_fwht": 0,
+      "mm_select": 2,
+      "schema": "hepta.geniex013.engine-readback.v1",
+      "set_rc": 0
+    },
+    "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+    "max_tokens": 64,
+    "model_bytes": 2583221408,
+    "model_sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+    "runner_sha256": "d00e92e4b7c742e22a7fdc5dae35413e0d86d088e403f372cd001f29324dcbb3",
+    "sampler_requested": {
+      "repetition_penalty": 1,
+      "seed": 42,
+      "set_fields": 255,
+      "temperature": 0,
+      "top_k": 1,
+      "top_p": 1
+    },
+    "saved_runtime_sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7",
+    "sdk_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+    "template_bytes": 7816,
+    "template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+    "threads": 4,
+    "timeout_ms": 120000
+  },
+  "comparator_revision": "r3",
+  "comparisons": [
+    {
+      "candidate": "CPU2",
+      "exact_logit_bytes_equal": true,
+      "label": "CPU repeatability",
+      "metrics": {
+        "centered_rmse": 0,
+        "cosine_similarity": 1,
+        "exact_values_equal": true,
+        "jensen_shannon": 0,
+        "kl_candidate_to_cpu": 0,
+        "kl_cpu_to_candidate": 0,
+        "max_abs": 0,
+        "mean_abs": 0,
+        "mean_signed_error": 0,
+        "relative_rmse": 0,
+        "rmse": 0,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "CPU1",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": true,
+          "js": true,
+          "max_abs": true,
+          "relative_rmse": true,
+          "top1": true,
+          "top10": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "candidate": "HTP2",
+      "exact_logit_bytes_equal": true,
+      "label": "HTP repeatability",
+      "metrics": {
+        "centered_rmse": 0,
+        "cosine_similarity": 1,
+        "exact_values_equal": true,
+        "jensen_shannon": 0,
+        "kl_candidate_to_cpu": 0,
+        "kl_cpu_to_candidate": 0,
+        "max_abs": 0,
+        "mean_abs": 0,
+        "mean_signed_error": 0,
+        "relative_rmse": 0,
+        "rmse": 0,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "HTP1",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": true,
+          "js": true,
+          "max_abs": true,
+          "relative_rmse": true,
+          "top1": true,
+          "top10": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "candidate": "HTP1",
+      "exact_logit_bytes_equal": false,
+      "label": "CPU1 to HTP1",
+      "metrics": {
+        "centered_rmse": 0.3427068539421146,
+        "cosine_similarity": 0.9794264701014702,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.008553157617571328,
+        "kl_candidate_to_cpu": 0.050056310732359686,
+        "kl_cpu_to_candidate": 0.027998572994885416,
+        "max_abs": 1.8758840560913086,
+        "mean_abs": 0.3262233181321526,
+        "mean_signed_error": -0.21951910624658594,
+        "relative_rmse": 0.20188938917176705,
+        "rmse": 0.4069847979300968,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "CPU1",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      }
+    },
+    {
+      "candidate": "HTP2",
+      "exact_logit_bytes_equal": false,
+      "label": "CPU1 to HTP2",
+      "metrics": {
+        "centered_rmse": 0.3427068539421146,
+        "cosine_similarity": 0.9794264701014702,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.008553157617571328,
+        "kl_candidate_to_cpu": 0.050056310732359686,
+        "kl_cpu_to_candidate": 0.027998572994885416,
+        "max_abs": 1.8758840560913086,
+        "mean_abs": 0.3262233181321526,
+        "mean_signed_error": -0.21951910624658594,
+        "relative_rmse": 0.20188938917176705,
+        "rmse": 0.4069847979300968,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "CPU1",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      }
+    },
+    {
+      "candidate": "HTP1",
+      "exact_logit_bytes_equal": false,
+      "label": "CPU2 to HTP1",
+      "metrics": {
+        "centered_rmse": 0.3427068539421146,
+        "cosine_similarity": 0.9794264701014702,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.008553157617571328,
+        "kl_candidate_to_cpu": 0.050056310732359686,
+        "kl_cpu_to_candidate": 0.027998572994885416,
+        "max_abs": 1.8758840560913086,
+        "mean_abs": 0.3262233181321526,
+        "mean_signed_error": -0.21951910624658594,
+        "relative_rmse": 0.20188938917176705,
+        "rmse": 0.4069847979300968,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "CPU2",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      }
+    },
+    {
+      "candidate": "HTP2",
+      "exact_logit_bytes_equal": false,
+      "label": "CPU2 to HTP2",
+      "metrics": {
+        "centered_rmse": 0.3427068539421146,
+        "cosine_similarity": 0.9794264701014702,
+        "exact_values_equal": false,
+        "jensen_shannon": 0.008553157617571328,
+        "kl_candidate_to_cpu": 0.050056310732359686,
+        "kl_cpu_to_candidate": 0.027998572994885416,
+        "max_abs": 1.8758840560913086,
+        "mean_abs": 0.3262233181321526,
+        "mean_signed_error": -0.21951910624658594,
+        "relative_rmse": 0.20188938917176705,
+        "rmse": 0.4069847979300968,
+        "top10_candidate": [
+          4754,
+          90,
+          71093,
+          13724,
+          248068,
+          62070,
+          99147,
+          13215,
+          34521,
+          97996
+        ],
+        "top10_cpu": [
+          4754,
+          90,
+          71093,
+          13724,
+          62070,
+          248068,
+          34521,
+          13215,
+          97996,
+          99147
+        ],
+        "top10_overlap_count": 10,
+        "top10_overlap_fraction": 1,
+        "top1_candidate": 4754,
+        "top1_cpu": 4754,
+        "top1_equal": true,
+        "vocabulary": 248320
+      },
+      "reference": "CPU2",
+      "supplied_original_policy_gate": {
+        "checks": {
+          "cosine": false,
+          "js": false,
+          "max_abs": false,
+          "relative_rmse": false,
+          "top1": true,
+          "top10": true
+        },
+        "passed": false
+      }
+    }
+  ],
+  "complete_actual_input_admission": true,
+  "cpu2_read_version": 633,
+  "experiment_version": 632,
+  "four_context_gate": {
+    "evaluated": true,
+    "passed": false,
+    "requires": "admission AND six numeric gates AND four exact requested objects"
+  },
+  "generation_format": {
+    "evaluated": true,
+    "expected_key": "value",
+    "expected_value": 42,
+    "passed": false,
+    "runs": [
+      {
+        "label": "CPU1",
+        "result": {
+          "exact_requested_object": false,
+          "observed_keys": [
+            "total"
+          ],
+          "strict_json": true
+        }
+      },
+      {
+        "label": "HTP1",
+        "result": {
+          "exact_requested_object": false,
+          "observed_keys": [
+            "total"
+          ],
+          "strict_json": true
+        }
+      },
+      {
+        "label": "HTP2",
+        "result": {
+          "exact_requested_object": false,
+          "observed_keys": [
+            "total"
+          ],
+          "strict_json": true
+        }
+      },
+      {
+        "label": "CPU2",
+        "result": {
+          "exact_requested_object": false,
+          "observed_keys": [
+            "total"
+          ],
+          "strict_json": true
+        }
+      }
+    ]
+  },
+  "input_pins": {
+    "formatted-input-ids.le32": {
+      "bytes": 496,
+      "sha256": "0b5264cff273af45dcaa20ddd5241395b6b6c04d1a95f0e8297000a59f1ccf63"
+    },
+    "formatted-prompt.txt": {
+      "bytes": 592,
+      "sha256": "1b87306dc9601f2c3f96c76c531d2a8deaaff3c6c2d271d48c05ec5880844895"
+    },
+    "prompt.txt": {
+      "bytes": 355,
+      "sha256": "2f358704dbfbee62d9d19abbb7e231119808dd4c985be985944438bbdb7f2e61"
+    },
+    "system.txt": {
+      "bytes": 138,
+      "sha256": "f7dfae0cc0b01a085f34b7cc1d6d44a924e0cdb381bdff3e24181cad7dd8729b"
+    }
+  },
+  "limits": [
+    "Results are one fixed 124-token input and one forward context per original run, not application accuracy.",
+    "App elapsed milliseconds include preparation; they are not token throughput or a benchmark ranking.",
+    "CPU and HTP are each byte-repeatable here; the experiment does not identify the mechanism of the cross-backend difference.",
+    "Native planned exit and App-observed process exit are distinct; original status fields remain unchanged.",
+    "No physical accelerator count, PMU counters, resident memory, or total device energy is inferred.",
+    "The historical five-case overrides are not mixed into these four original runs."
+  ],
+  "numeric_gates": {
+    "cpu_repeatability": {
+      "checks": {
+        "cosine": true,
+        "js": true,
+        "max_abs": true,
+        "relative_rmse": true,
+        "top1": true,
+        "top10": true
+      },
+      "passed": true
+    },
+    "cross_backend": [
+      {
+        "gate": {
+          "checks": {
+            "cosine": false,
+            "js": false,
+            "max_abs": false,
+            "relative_rmse": false,
+            "top1": true,
+            "top10": true
+          },
+          "passed": false
+        },
+        "label": "CPU1 to HTP1"
+      },
+      {
+        "gate": {
+          "checks": {
+            "cosine": false,
+            "js": false,
+            "max_abs": false,
+            "relative_rmse": false,
+            "top1": true,
+            "top10": true
+          },
+          "passed": false
+        },
+        "label": "CPU1 to HTP2"
+      },
+      {
+        "gate": {
+          "checks": {
+            "cosine": false,
+            "js": false,
+            "max_abs": false,
+            "relative_rmse": false,
+            "top1": true,
+            "top10": true
+          },
+          "passed": false
+        },
+        "label": "CPU2 to HTP1"
+      },
+      {
+        "gate": {
+          "checks": {
+            "cosine": false,
+            "js": false,
+            "max_abs": false,
+            "relative_rmse": false,
+            "top1": true,
+            "top10": true
+          },
+          "passed": false
+        },
+        "label": "CPU2 to HTP2"
+      }
+    ],
+    "evaluated": true,
+    "htp_repeatability": {
+      "checks": {
+        "cosine": true,
+        "js": true,
+        "max_abs": true,
+        "relative_rmse": true,
+        "top1": true,
+        "top10": true
+      },
+      "passed": true
+    },
+    "passed": false
+  },
+  "original_gate_unchanged": true,
+  "original_overall_gate": {
+    "historical_input_kind": "original_exports",
+    "historical_result_fields": {
+      "all_generation_answers_exact_value_42": false,
+      "all_requested_batch_controls_observed": true,
+      "fixed_prompt_engineering_gate_passed": false
+    },
+    "historical_result_pin": {
+      "bytes": 20827,
+      "sha256": "46e3a7943e356fc23d54d9cfd286e653f3394e84c9b67fb3d309f9d8cea134f2"
+    },
+    "missing_requested_override_cases": [
+      "htp16",
+      "htp31",
+      "htp32"
+    ],
+    "original_predicate": "all five exact {'value':42} answers AND htp16/htp31/htp32 requested overrides observed AND all four HTP numeric gates",
+    "passed": null,
+    "reason": "CPU1/HTP-default1/HTP-default2/CPU2 does not reproduce the historical five-case experiment; historical controls are never spliced into this run",
+    "status": "not_reproduced"
+  },
+  "phone_model_requests_during_review": 0,
+  "runs": [
+    {
+      "app_elapsed_ms": 19632,
+      "completed": true,
+      "label": "CPU1",
+      "logits_sha256": "ed584f655500d1a024236a9812148cacb554daa7c7584e469f6d258451ba5ba3",
+      "process_exit_code": 0,
+      "process_exit_observed": true
+    },
+    {
+      "app_elapsed_ms": 11793,
+      "completed": true,
+      "label": "HTP1",
+      "logits_sha256": "0530624723cf1380cdfec28dadbb539a8e967b090e9bd5aa695926c0ddbfa50d",
+      "process_exit_code": 0,
+      "process_exit_observed": true
+    },
+    {
+      "app_elapsed_ms": 11583,
+      "completed": true,
+      "label": "HTP2",
+      "logits_sha256": "0530624723cf1380cdfec28dadbb539a8e967b090e9bd5aa695926c0ddbfa50d",
+      "process_exit_code": 0,
+      "process_exit_observed": true
+    },
+    {
+      "app_elapsed_ms": 18804,
+      "completed": true,
+      "label": "CPU2",
+      "logits_sha256": "ed584f655500d1a024236a9812148cacb554daa7c7584e469f6d258451ba5ba3",
+      "process_exit_code": 0,
+      "process_exit_observed": true
+    }
+  ],
+  "schema": "hepta.actual632.four-context-public-metrics.v1"
+}

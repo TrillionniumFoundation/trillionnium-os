@@ -1,0 +1,90 @@
+{
+  "actual_installation_pending": true,
+  "cores": [
+    {
+      "complete_reconstruction_equal": true,
+      "core": "NORMAL",
+      "current_sha256": "2b045c485f9bdd0df7e6d0331c0ed1b5b954c7587eefd95034f1db52a7d09fa5",
+      "hunks": 5,
+      "parent_sha256": "e3da0c886be6396f5fe2500f548f9a600835b1924f1156dafdd203bea8c40bd2",
+      "patch_sha256": "bb5019b578d3ae07fc2c7447b60d77180ee327da9486dabbc08c30b51b2eab87"
+    },
+    {
+      "complete_reconstruction_equal": true,
+      "core": "PREFLIGHT",
+      "current_sha256": "00edd3a5c888404f386939611078aa3e2157cfa6038fcf453587c66ea83a1779",
+      "hunks": 6,
+      "parent_sha256": "6e833c4ba11dcae671255c38deff81d511fc41bbb38465d8182848697dbe6b07",
+      "patch_sha256": "d03bc3c60bc41b551e865826feba16e4358488fcc05f907924465f933fcbc526"
+    },
+    {
+      "complete_reconstruction_equal": true,
+      "core": "COMMON",
+      "current_sha256": "bbaaf56a82077b0e27aa0f5bc5bc627f50689145dc028ec7dfbd6126e87ae612",
+      "hunks": 3,
+      "parent_sha256": "bd18e2881210d847c9c2c616cc96530904ba97db2a30e50cd58e6ef645e2a699",
+      "patch_sha256": "f48822e27754dd82d0b70c67349450e30c488bf2731d21055702cb3d2ef9d3d1"
+    },
+    {
+      "complete_reconstruction_equal": true,
+      "core": "TARGET",
+      "current_sha256": "5a4305c258cf861eac5f6f17a391bedad0f24d69655c2a6fbb89c86660b4e7c8",
+      "hunks": 1,
+      "parent_sha256": "d2492c33a5465e8bbc685b55b492527f1fa40aac175e079cc82fa1b58a49cc15",
+      "patch_sha256": "c906806531c7ceaab2663952a2dcc9553f5d93cbf2b2ff9d1b4227bc459e1119"
+    },
+    {
+      "complete_reconstruction_equal": true,
+      "core": "WRAPPER",
+      "current_sha256": "68f2abb1516a6589ce8e59fb14398a492527d11eaf9a2e2db234863e53fd34a8",
+      "hunks": 2,
+      "parent_sha256": "17872be57be314692c02ab7904213b5ab78fc9919028089e8f8975e877aacf10",
+      "patch_sha256": "b03132fe32061347433008cee5ae016a2711739512c127c266deb01922fa7c6f"
+    }
+  ],
+  "current_idle_inferred": false,
+  "no_suite_or_phone_execution": true,
+  "original_host_read_job": "1a2b114175f-d253-2d0ca",
+  "original_host_result": {
+    "filename": "normal637/deploy-ready-r2/host-check-r1/RESULT.json",
+    "bytes": 203592,
+    "sha256": "73c8ec2ee385f8a1eeff0dc89d3ed3cca3ea96579c580411cf800f3ca48905c0"
+  },
+  "original_phone_lock_functions_unchanged": [
+    "digest",
+    "lockcheck",
+    "call",
+    "progress"
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "r1_revision_exact": true,
+  "r2_changed_functions": [
+    "check_fast_archive_release"
+  ],
+  "review_kind": "complete source and exact patch reconstruction; no installer or suite execution",
+  "schema": "hepta.normal637.independent-source-review.v1",
+  "publication_scope": "SOURCE REVIEW ONLY; actual637 is not installed or published",
+  "private_review_original": {
+    "filename": "NORMAL-INDEPENDENT-REVIEW.json",
+    "bytes": 2737,
+    "sha256": "56c7c7f06efd75d4310676b3915d0e069e16be274420f0124c4edab36a0bd4b1"
+  },
+  "r2_exact_tool_migration": {
+    "fixed_paths": 3,
+    "content_bytes_and_sha256_identical": true,
+    "required_exactly_three_matches": true,
+    "complete_jdk_proof_entries": 542,
+    "migration": {
+      "bytes": 10936,
+      "sha256": "1338c66e302ae211df8b6ae07bfdc3cc3cbec255f73250ef5aea9e930663a933"
+    }
+  },
+  "actual_predecessor": 633,
+  "source_parent": 636,
+  "target": 637,
+  "runtime_contracts": 8,
+  "native_members_unchanged": 74,
+  "original_archive_files": 40850,
+  "original_archive_directories": 4616
+}

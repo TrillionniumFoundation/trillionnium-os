@@ -1,16 +1,28 @@
 # Phone results by actual installed version
 
-## Latest installed identity: 632
+## Latest verified identity: peer 633; signed 637 remains uninstalled
+
+The current reconciled Phone is peer 633 / `0.633.0-local-bg-litert`, APK SHA-256 `0015596da1426f3d575fdd9d3d148f3b441b37b32ccb962e06be732cf7f9262b`. Its original installation result and archive are independently bound. It is distinct from the separately prepared, never-installed own 633 artifact. The public production source below remains the 632 snapshot.
+
+Target 637 has a complete build, signed APK and original 213-case / 1,035-check HOST qualification. Its first normal installation attempt verified actual 633, then rejected a nonphysical display during the read-only census. It did not enter installation and recorded zero private writes. C637/U637 remain prepared with actual installation identity, join and publication unset. No 637 business outcome is claimed. [Latest facts](ACTUAL633-PREPARED637-FACTS.json) · [Normal source review](NORMAL637-SOURCE-REVIEW.md)
+
+## Actual 632 four-context numerical comparison: repeatable, cross-backend FAIL
+
+CPU1 and CPU2 matched exactly; HTP1 and HTP2 matched exactly. Every CPU/HTP pair had cosine about 0.97942647, maximum absolute difference 1.875884, relative RMSE 0.201889 and Jensen–Shannon divergence 0.00855316. All four comparisons failed the original fixed engineering gates. Top-1 and top-10 agreement passed, while each generated answer failed the requested object format by using `total` instead of `value`. The historical five-case overall gate was not reproduced by this four-run comparison.
+
+The inference runs occurred on actual 632. CPU2's already-completed original files were recovered read-only under actual 633 with full identity and file checks; no inference was replayed. These measurements do not establish application accuracy, broad model ranking or a 637 Phone pass. [Exact formal metrics and provenance](QWEN632-FOUR-CONTEXT-METRICS.json) · [Model-selection review](RAZR-LOCAL-MODEL-SELECTION.md)
+
+## Historical installation identity: 632
 
 After the completed 630 Note case and release, a C630 HOME pilot encountered a different installed APK at its first identity check. It created no virtual display, dispatched no Start and issued no input. The replacement was then reconciled to actual 632 / `0.632.0-local-bg-litert`, APK SHA-256 `b03dd56588e2f305bb7ea86225677c4829384bd8e3d67e9830de94367dfe88d4`. The original normal installation preserved LFM3/NPU/8192/4 and the active model. C632/U632 are separately bound. This is no HOME or business pass. [632 installation/controller facts](INSTALLATION632-CONTROLLER-FACTS.json)
 
 ## Actual 632: three audited peer business cases
 
-The complete public source is now the installed 632 tree. Three original peer tasks were independently audited without a new Root run: Notally passed save/leave/reopen/literal readback; Ctrip stopped on its second calendar read before query; Xiaomi accepted three search children but returned an App data-error page. All three proved inner cleanup and a separate owned outer release. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
+The complete public source preserves the tree used by the historical 632 installation. Three original peer tasks were independently audited without a new Root run: Notally passed save/leave/reopen/literal readback; Ctrip stopped on its second calendar read before query; Xiaomi accepted three search children but returned an App data-error page. All three proved inner cleanup and a separate owned outer release. [Note](PHONE-NOTALLY632-QWEN-PEER-FACTS.json) · [Flight](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product](PHONE-PRODUCT632-QWEN-PEER-FACTS.json)
 
 The Notally task used Qwen NPU / 8192 / 4, one local proposal and five automatic children, with no human confirmation. Its request reported 218 prompt / 49 generated tokens, 16.8911 decode tokens/s, 380.089 ms SDK TTFT and 14,371 ms App time. Ctrip used two model rounds and Xiaomi one. Those counts do not make their failed business results passes.
 
-Ctrip began two complete reads and consumed one shared reobservation. Read 0 was refused because of a price-update toast. Read 1 threw `DATE_AUXILIARY_OVERLAP_UNSUPPORTED` before `ReadSequence.record`; only read 0 was exported. This publication has no raw read-1 image and does not reconstruct overlap from read-0 coordinates. No date input, query or flight/fare result is proved.
+Ctrip began two complete reads and consumed one shared reobservation. Read 0 was refused because of a price-update toast. Read 1 threw `DATE_AUXILIARY_OVERLAP_UNSUPPORTED` before `ReadSequence.record`; only read 0 appeared in that original sequence export. A later bounded read-only export recovered the actual original read-1 OCR and image: date 20 has box [576,1185,644,1236], and fare ¥395 has box [572,1235,653,1272], a one-pixel vertical overlap. The original date center (610,1210) is 25 pixels above the fare box. This explains the rejected observation without reconstructing its missing sequence record or deriving it from read 0. No date input, query or flight/fare result is proved.
 
 Xiaomi read back the exact query, accepted normal search and observed 16 `RESULTS_PENDING` samples, then `APP_DATA_ERROR` about 13.386 s after submission. The error AX contains only a FrameLayout and “数据错误，请检查网络是否正常”; it has no HTTP/TLS/DNS cause. No model/task timeout, model/input replay, deadline extension or price/detail proof is inferred.
 
