@@ -32,7 +32,45 @@
     "date_selected_and_read_back": false,
     "query_submitted": false,
     "flight_or_fare_verified": false,
-    "deadline_extended": false
+    "deadline_extended": false,
+    "later_readonly_original_export": {
+      "actor": "Root read-only export of the existing original read1; HOST audit only",
+      "phone_commands": 12,
+      "phone_input_count": 0,
+      "settings_or_app_data_writes": 0,
+      "new_model_requests": 0,
+      "same_actual632_apk_before_and_after": true,
+      "original_raw": {
+        "bytes": 78060,
+        "sha256": "b14fd1cd393a11f2c722a123314be1b73989357c90973c09b8548f82af31ec8e"
+      },
+      "original_image": {
+        "bytes": 262508,
+        "sha256": "f96f6ef3e74b69e5b4b9564b4a118f230fcc896be7197ecb9f16762c80cb11c9"
+      },
+      "date_glyph_bounds_ltrb": [
+        576,
+        1185,
+        644,
+        1236
+      ],
+      "lower_auxiliary_bounds_ltrb": [
+        572,
+        1235,
+        653,
+        1272
+      ],
+      "vertical_box_overlap_pixels": 1,
+      "date_glyph_center_xy": [
+        610,
+        1210
+      ],
+      "date_center_above_auxiliary_top_pixels": 25,
+      "observations_projected_from_read0": false,
+      "missing_read_sequence_entry_reconstructed": false,
+      "original_business_failure_unchanged": true,
+      "private_raw_or_image_distributed": false
+    }
   },
   "confirmation_decision_by_root": false,
   "physical_input_count": 0,

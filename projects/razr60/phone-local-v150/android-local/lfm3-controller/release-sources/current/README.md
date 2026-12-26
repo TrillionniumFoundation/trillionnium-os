@@ -19,7 +19,7 @@ The separate **Root-executed LFM3 Notally task on 630** also passed that complet
 | JD632 | General confirmation policy is present | No new632 business outcome; JD629 confirmation-expiry failure remains |
 | Calculator632 and remaining Apps | Per-App admission and result proof still required | No blanket current-version business PASS |
 
-The632 Ctrip and Xiaomi tasks were also peer executions whose complete original records were independently read and hashed. Both owned outer windows were released normally. Ctrip's second read failed before its sequence record was saved; the exported first-read coordinates must not be used to invent the missing overlap. Xiaomi's error AX supplies no HTTP, TLS or DNS diagnosis. [Flight facts](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product facts](PHONE-PRODUCT632-QWEN-PEER-FACTS.json) · [Full versioned matrix](APP-COVERAGE.md)
+The632 Ctrip and Xiaomi tasks were also peer executions whose complete original records were independently read and hashed. Both owned outer windows were released normally. Ctrip's second read failed before its sequence record was saved. A later read-only export recovered that original second OCR/image: its date and lower-fare boxes overlap by one pixel, while the original date center is 25 pixels above the fare box. This adds diagnosis, not a successful date click, and does not reconstruct the missing sequence record. Xiaomi's error AX supplies no HTTP, TLS or DNS diagnosis. [Flight facts](PHONE-FLIGHT632-QWEN-PEER-FACTS.json) · [Product facts](PHONE-PRODUCT632-QWEN-PEER-FACTS.json) · [Full versioned matrix](APP-COVERAGE.md)
 
 HOME, source qualification, model JSON and installation each prove a narrower fact than business completion. The old47-App plan and 61-package inventory remain historical scopes, not current business-pass counts.
 
@@ -28,6 +28,8 @@ HOME, source qualification, model JSON and installation each prove a narrower fa
 The ordinary task runs the local model and tool loop on the phone. Typed Notally's five children require no HOST-selected business inputs. In632, typed flight, product and Moto routes retain their eligible Qwen configuration gates; other profiles use their existing admitted General routes. An independently reviewed LFM3 flight/product successor is being prepared as634 and is not part of this632 source.
 
 Known nonfinancial navigation and search may proceed automatically. Unknown or consequential actions require the ordinary task's specific confirmation; sensitive password/OTP/bank-ID text is denied. A human confirmation is not counted as autonomous model completion. The shopping implementation also contains a constrained, explicitly confirmed order-submission route, but no successful order or payment is claimed here. See the exact scope in [autonomy and shopping](AUTONOMY-AND-SHOPPING632.md).
+
+The source-grounded [local inference and network audit](LOCAL-INFERENCE-AND-NETWORK632.md) separates Phone native/Binder execution, target-App Internet, and the HOST deployment/test harness. The no-INTERNET Hepta manifest and local worker path support the local-inference finding; they are not an air-gap or unplugged-operation test.
 
 ## Source, build and lineage
 
