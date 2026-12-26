@@ -1,0 +1,387 @@
+{
+  "additional_calcclear_provenance_checks": 5,
+  "business_phone_qualified": false,
+  "case_counting": "Authored case invocations across fifteen roles; suites overlap. Flight38 owners counted once across Java and paired checks. Other roles retain their original counting; additional five CalcClear provenance checks are separate.",
+  "cases": 1460,
+  "checks": 6151,
+  "compiled_app": {
+    "bytes": 7686234,
+    "sha256": "3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741"
+  },
+  "formal_qualification": {
+    "bytes": 36386,
+    "sha256": "151410b11d3c54befaa427ef634ad4c715dee4e4c6c47f9dbc4939b969743c6a"
+  },
+  "independent_behavior_count_claimed": false,
+  "model_executions": 0,
+  "new_qualification_replays_for_publication": 0,
+  "numerical_equivalence_proven": false,
+  "original_all_fifteen_roles_reexecuted": true,
+  "original_authored_roles": 15,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlay": false,
+  "production_source_recompilation_for_qualification": false,
+  "reported_suite_checks": 6146,
+  "schema": "hepta.public997.original-fulljar-qualification.v1",
+  "scope_notes": [
+    "These are original 997 complete-JAR qualification events. This publication reuses their authenticated results and does not run them again.",
+    "The fifteen roles overlap. The 1460 figure counts authored case invocations rather than 1460 independent product capabilities.",
+    "Reported suite checks total 6146; five separate Calculator clear-guidance provenance checks make 6151.",
+    "Authored Android/node/clock and small-file fixtures retain their original limits. Full Phone business behavior, model numerical consistency and large model-file hashing are not established by these HOST results.",
+    "The original 996 GPU Notally deadline failure remains historical and is not converted to a 997 business pass."
+  ],
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+  },
+  "source_parent_version": 996,
+  "suites": [
+    {
+      "additional_provenance_checks": 0,
+      "cases": 239,
+      "checks": 414,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 14892,
+        "sha256": "085c23c860977b3970ae834fcb3c3d319b0931044a3b8204c05da49177dbe501"
+      },
+      "role": "engine_oplower0",
+      "runner": {
+        "bytes": 8930,
+        "sha256": "c6812125782c5d7e6b37e98bd140a676ccf58bab376841180635503471c88de6"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 14,
+      "checks": 76,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 10927,
+        "sha256": "5388b52710af5946e170a2fe64557f4e8d8bb46ed951388d32e212a5ed8dcf36"
+      },
+      "role": "jd_query_guidance",
+      "runner": {
+        "bytes": 8930,
+        "sha256": "c6812125782c5d7e6b37e98bd140a676ccf58bab376841180635503471c88de6"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 22,
+      "checks": 152,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 11722,
+        "sha256": "e6492df59f4a805fb2fbba383cafb6036bd313a9a62006c3ce7c38575679e1de"
+      },
+      "role": "stale_observability",
+      "runner": {
+        "bytes": 8930,
+        "sha256": "c6812125782c5d7e6b37e98bd140a676ccf58bab376841180635503471c88de6"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 31,
+      "checks": 130,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 12201,
+        "sha256": "63b7372f9f51d2f79faf80adf0c18afb2955d201d560674f2b695b5d0d2b9529"
+      },
+      "role": "targeted_business",
+      "runner": {
+        "bytes": 8930,
+        "sha256": "c6812125782c5d7e6b37e98bd140a676ccf58bab376841180635503471c88de6"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 177,
+      "checks": 277,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 6439,
+        "sha256": "f6e63d54dd3092059bd964268396b999075a918c049c2e8665bb07ce9c695892"
+      },
+      "role": "typed_flight_query",
+      "runner": {
+        "bytes": 7368,
+        "sha256": "cd823f1b07f4052aca67a3a0d22c1ab627220d47cb75ad5d3d1208279631a0e6"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 116,
+      "checks": 118,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 9019,
+        "sha256": "635a68f47d67f4e587e1223df3fa397caec587fea1c8aa81efc1ebb4a33e71c7"
+      },
+      "role": "typed_flight_pair",
+      "runner": {
+        "bytes": 19416,
+        "sha256": "6c7ad6e14ccd4e9180c97b3f33ef7f24e4529bca2ea6713eaabdcba2aae00ca7"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 183,
+      "checks": 350,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 51637,
+        "sha256": "7c5135aa115450678e15efe11b74f4231b6378451b778c9818c507b27f70e06c"
+      },
+      "role": "gemma_calculator",
+      "runner": {
+        "bytes": 13085,
+        "sha256": "d9d6a393c90ea9edbc012d119b5ff26c57ecccca6b6ff6cbbd7a1c7860f9ddde"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 437,
+      "checks": 1519,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 27743,
+        "sha256": "854fb7b946a73895ed924417b6baa57302e339507716471ddc72251222aec37d"
+      },
+      "role": "mini_xiaomi",
+      "runner": {
+        "bytes": 11526,
+        "sha256": "29a3927fd3f5864865b19207a95ddf09028e1fd07c486d68f56b0d86f0875eb5"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 42,
+      "checks": 1387,
+      "exit_code": 0,
+      "original_job": "1a2b3dc83ec-d253-3346c",
+      "original_status": {
+        "bytes": 732,
+        "sha256": "6b1648d20412023ad25c3ec8ad94118c47deaaa175e9b053e683b64181cca001"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 20513,
+        "sha256": "9af1f05bc7312842aa0e2dbaed7d6aea624ff1c520ea3c0f632c785a3686742a"
+      },
+      "role": "mini5_import_quiet_window",
+      "runner": {
+        "bytes": 8061,
+        "sha256": "e07908006d8a1bb66b29db191fb1645fda76ae5bec22e74e5dcea1593789286f"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 38,
+      "checks": 113,
+      "exit_code": 0,
+      "original_job": "1a2b3d9520f-d253-333ca",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "3aca3cde9ec9774335adcb121785eda97eb2b24294d24ba32e17062bac918d54"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 7572,
+        "sha256": "a15808549346fd83761878b7e84666dfe469537320273b7066203c728ce83cce"
+      },
+      "role": "qwen_gpu_notally_live_origin",
+      "runner": {
+        "bytes": 7634,
+        "sha256": "06899cd368d92a7f05ff6083b15e76b4a8177367bc4af7cf096f37ebfe67701c"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 23,
+      "checks": 725,
+      "exit_code": 0,
+      "original_job": "1a2b3d956b5-d253-333cc",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "eba4897946e9401eaa2f7d015eb517570d6b446e2641bd0bd8bed876bbf79391"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 27369,
+        "sha256": "18f6ad83c2ff8042ffb5cacc2fdd74bfb03b1cd26144ac74a5b7bde5912a3551"
+      },
+      "role": "mini5_fixed_staging_cleanup",
+      "runner": {
+        "bytes": 9895,
+        "sha256": "fac315e4ad28b53b4998a8c3633730dcccf82782275ff715153a6a949052ea53"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 38,
+      "checks": 567,
+      "exit_code": 0,
+      "original_job": "1a2b3d62f2d-d253-33370",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "7de3960c23b9f3f8a3f886c8ede901ec66c9d484bbf14bd145d24db9bed109d9"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 9480,
+        "sha256": "7cb4cf495f45af3951df77df5e1b54c8713a30352c1ffd9b2e700bfe7cf782c1"
+      },
+      "role": "flight_readable_owner",
+      "runner": {
+        "bytes": 10290,
+        "sha256": "e70f5ed11a38785561b9cc972fede2a34bb517d50640504a1a22d064e19d18f0"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 41,
+      "checks": 46,
+      "exit_code": 0,
+      "original_job": "1a2b3d67456-d253-3337f",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "d5bb733b81d8da30040ad3d26a3e281ad14b5cf3f7968e248ece7ea23cc3a5b9"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 13205,
+        "sha256": "2592fefe6bd6dd71f3ed5e11350ec7b33233d419cefd6ab44e97e305b3b41d13"
+      },
+      "role": "calculator_current_window",
+      "runner": {
+        "bytes": 17188,
+        "sha256": "8a87fd57f94b270cae8ac9ca2008db1cb86b6c570245ce4484090c1583e35fe4"
+      }
+    },
+    {
+      "additional_provenance_checks": 0,
+      "cases": 21,
+      "checks": 135,
+      "exit_code": 0,
+      "original_job": "1a2b3d6d300-d253-3338c",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "ca386c2ec3d28ac15c6bffc80c5eadb6c859722fd7e6ef3137063a3beb1b4dd1"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 14102,
+        "sha256": "65b9a37614736f8efde438a5ba90a5b04855c655328dffe5b54a6be2e3b2b003"
+      },
+      "role": "xiaomi_initial_content",
+      "runner": {
+        "bytes": 15532,
+        "sha256": "87a2d78519b3b4e09021d47d4764ddc3154f384f12e0a8abbdb253336f18abde"
+      }
+    },
+    {
+      "additional_provenance_checks": 5,
+      "cases": 38,
+      "checks": 137,
+      "exit_code": 0,
+      "original_job": "1a2b3d253f3-d253-332a8",
+      "original_status": {
+        "bytes": 730,
+        "sha256": "99fa8504e8e3d3edf753fca449ce83e9e015e1613d9977a2f392243da011e72c"
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "production_overlay": false,
+      "result": {
+        "bytes": 8595,
+        "sha256": "959adc90c74face6f465eae75d1b65833e1267f5686cef495dce0804717afe57"
+      },
+      "role": "calculator_clear_guidance",
+      "runner": {
+        "bytes": 9019,
+        "sha256": "5d05a35931c0885b1ae0bfe9e66a2a451ce490c63c67f2a77148a868421664de"
+      }
+    }
+  ],
+  "version_code": 997
+}
