@@ -1,0 +1,628 @@
+{
+  "schema": "hepta.flight-current-form-prompt.boundaries.v1",
+  "actual_fixture_source": {
+    "path": "/home/qq/hepta-razr-568758292343/controller997-r1/controller/source/sessions/root568997_lfm3_ctrip_main_r1/entry-1798320160782839138-capture/after-capture-general-04.json",
+    "bytes": 195115,
+    "sha256": "9d33ce0949445fe557ec4300f9f92406b73ba49cec54a7034b359d9e8866c381",
+    "full_original_sha_verified": true,
+    "json_pointer": "/result_proof"
+  },
+  "base": {
+    "schema": "hepta.general-flight-result.v1",
+    "supported": true,
+    "verified": false,
+    "reason": "NEW_MATCHING_FORM_AND_QUERY_REQUIRED",
+    "request": {
+      "from": "上海",
+      "to": "北京",
+      "departure_date": "2027-01-15",
+      "trip": "one_way",
+      "cabin": "economy",
+      "adults": 1,
+      "children": 0,
+      "infants": 0,
+      "maximum_visible_cards": 3,
+      "price_scope": "exact_displayed_card_with_explicit_tax_status_or_unknown",
+      "stay_on_results": true,
+      "booking_or_passenger_selection_authorized": false,
+      "order_submission_authorized": false,
+      "query_parameter_sources": {
+        "from": "original_owner_literal",
+        "to": "original_owner_literal",
+        "departure_date": "original_owner_literal",
+        "trip": "original_owner_literal",
+        "adults": "query_only_default_1_adult",
+        "cabin": "query_only_default_economy",
+        "children": "query_only_default_0",
+        "infants": "query_only_default_0",
+        "maximum_visible_cards": "bounded_query_result_default_3",
+        "actual_form_values_still_required": true,
+        "creates_order_or_payment_authority": false
+      }
+    },
+    "page_phase": "form",
+    "layout_supported": true,
+    "form_parameters_match": false,
+    "full_form_date_proven": false,
+    "proved_form_date": null,
+    "calendar_year_read": false,
+    "actual_query_accepted": false,
+    "form": {
+      "same_form_path": "0/0",
+      "from": {
+        "node_id": "n52",
+        "node_path": "0/0/2/3",
+        "resource": "ctrip.android.view:id/tv_depart_city",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "北京",
+        "bounds": [
+          79,
+          767,
+          528,
+          911
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "to": {
+        "node_id": "n55",
+        "node_path": "0/0/2/6",
+        "resource": "ctrip.android.view:id/tv_arrival_city",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "上海",
+        "bounds": [
+          696,
+          767,
+          1145,
+          911
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "departure_date": {
+        "node_id": "n56",
+        "node_path": "0/0/2/7",
+        "resource": "ctrip.android.view:id/tv_depart_date",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "1月20日周三",
+        "bounds": [
+          79,
+          913,
+          395,
+          1057
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "adults": {
+        "node_id": "n60",
+        "node_path": "0/0/2/11",
+        "resource": "ctrip.android.view:id/tv_adult_count",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "1成人",
+        "bounds": [
+          749,
+          1095,
+          841,
+          1191
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "children": {
+        "node_id": "n61",
+        "node_path": "0/0/2/12",
+        "resource": "ctrip.android.view:id/tv_child_count",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "0儿童",
+        "bounds": [
+          841,
+          1095,
+          957,
+          1191
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "infants": {
+        "node_id": "n62",
+        "node_path": "0/0/2/13",
+        "resource": "ctrip.android.view:id/tv_baby_count",
+        "class": "android.widget.TextView",
+        "property": "text",
+        "raw": "0婴儿",
+        "bounds": [
+          957,
+          1095,
+          1073,
+          1191
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "trip": {
+        "node_id": "n157",
+        "node_path": "0/0/2/0/0",
+        "resource": "",
+        "class": "android.widget.LinearLayout",
+        "property": "description",
+        "raw": "单程",
+        "bounds": [
+          79,
+          521,
+          434,
+          617
+        ],
+        "selected": true,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "cabin": {
+        "node_id": "n161",
+        "node_path": "0/0/2/10/0",
+        "resource": "",
+        "class": "android.widget.LinearLayout",
+        "property": "description",
+        "raw": "经济舱",
+        "bounds": [
+          79,
+          1095,
+          244,
+          1191
+        ],
+        "selected": true,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "query_control": {
+        "node_id": "n64",
+        "node_path": "0/0/2/15",
+        "resource": "ctrip.android.view:id/bt_submit_inquire",
+        "class": "android.widget.Button",
+        "property": "text",
+        "raw": "查 询",
+        "bounds": [
+          79,
+          1251,
+          1145,
+          1383
+        ],
+        "selected": false,
+        "checkable": false,
+        "checked": false,
+        "source": "literal_accessibility_node_fields"
+      },
+      "year_observed_in_form": false
+    }
+  },
+  "cases": [
+    {
+      "id": "actual_e525_reversed_route",
+      "expect_guidance": true,
+      "changes": []
+    },
+    {
+      "id": "only_origin_wrong",
+      "expect_guidance": true,
+      "changes": [
+        [
+          "form.to.raw",
+          "北京"
+        ]
+      ]
+    },
+    {
+      "id": "only_destination_wrong",
+      "expect_guidance": true,
+      "changes": [
+        [
+          "form.from.raw",
+          "上海"
+        ]
+      ]
+    },
+    {
+      "id": "matching_route_keeps_original_prompt",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.raw",
+          "上海"
+        ],
+        [
+          "form.to.raw",
+          "北京"
+        ]
+      ]
+    },
+    {
+      "id": "accepted_query",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "actual_query_accepted",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "matched_form",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form_parameters_match",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "verified",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "verified",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "unsupported",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "supported",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "different_reason",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "reason",
+          "READ_NEW_QUERY_RESULT_REQUIRED"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_schema",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "schema",
+          "hepta.other.v1"
+        ]
+      ]
+    },
+    {
+      "id": "unsupported_layout",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "layout_supported",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "phase_calendar",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "page_phase",
+          "calendar"
+        ]
+      ]
+    },
+    {
+      "id": "phase_results",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "page_phase",
+          "results"
+        ]
+      ]
+    },
+    {
+      "id": "phase_authentication",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "page_phase",
+          "authentication"
+        ]
+      ]
+    },
+    {
+      "id": "phase_unknown",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "page_phase",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "strict_boolean_supported",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "supported",
+          "true"
+        ]
+      ]
+    },
+    {
+      "id": "strict_boolean_verified",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "verified",
+          "false"
+        ]
+      ]
+    },
+    {
+      "id": "strict_boolean_layout_supported",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "layout_supported",
+          "true"
+        ]
+      ]
+    },
+    {
+      "id": "strict_boolean_form_parameters_match",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form_parameters_match",
+          "false"
+        ]
+      ]
+    },
+    {
+      "id": "strict_boolean_actual_query_accepted",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "actual_query_accepted",
+          "false"
+        ]
+      ]
+    },
+    {
+      "id": "missing_form",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "missing_request",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "request",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "missing_form_from",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "missing_form_to",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.to",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "missing_form_departure_date",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "nonstring_origin",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.raw",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "nonstring_destination",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.to.raw",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "nonstring_date",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date.raw",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "nonstring_requested_origin",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "request.from",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "nonstring_requested_destination",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "request.to",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "empty_origin",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.raw",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "empty_destination",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.to.raw",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "empty_date",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date.raw",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "origin_over_bound",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.raw",
+          "城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城"
+        ]
+      ]
+    },
+    {
+      "id": "date_over_bound",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date.raw",
+          "日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_source_from",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.source",
+          "model_output"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_resource_from",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.from.resource",
+          "unrelated:id/value"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_source_to",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.to.source",
+          "model_output"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_resource_to",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.to.resource",
+          "unrelated:id/value"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_source_departure_date",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date.source",
+          "model_output"
+        ]
+      ]
+    },
+    {
+      "id": "wrong_resource_departure_date",
+      "expect_guidance": false,
+      "changes": [
+        [
+          "form.departure_date.resource",
+          "unrelated:id/value"
+        ]
+      ]
+    }
+  ]
+}

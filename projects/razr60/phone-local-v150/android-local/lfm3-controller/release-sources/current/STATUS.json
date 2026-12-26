@@ -1,63 +1,93 @@
 {
+  "schema": "hepta.public1000.source-build-device-status.v1",
+  "version_code": 1000,
+  "version_name": "0.1000.0-local-bg-litert",
+  "source": {
+    "source_count": 860,
+    "production_java_files": 571,
+    "application_classes": 2577,
+    "manifest": "PUBLIC-SOURCE-MANIFEST.json",
+    "source_map": "SOURCE-MAP.json",
+    "changed_files": 6,
+    "unchanged_files": 854
+  },
   "build": {
-    "command_count": 8,
-    "compiled_app": {
-      "bytes": 7594591,
-      "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
-    },
     "passed": true,
-    "repository_entry_rerun_for_this_projection": false,
-    "result": "PUBLIC-BUILD-RESULT640.json"
+    "steps": 8,
+    "compiled_app_sha256": "cbef4f48846a2bee83b0a5ac9488a7ab9bfd85734e84e575e5e7e97195a4bd13",
+    "unsigned_apk": {
+      "bytes": 80505050,
+      "name": "hepta-local-0.1000.0-local-bg-litert-candidate-unsigned.apk",
+      "sha256": "db01498e25d0a27cc67441842a3a6c5bf9b2cf39f470db01e0b5f883c8c0d7a5"
+    }
   },
-  "controller_binding": {
-    "evidence_source": "Root-confirmed failed original binding attempt; no new HOST task run by this projection",
-    "failure": "product consumer retained a633 version constant",
-    "original_attempt": "r1",
-    "original_failure_preserved": true,
-    "passed": false,
-    "phone_commands": 0,
-    "published_success_claimed": false,
-    "successor": "r2 product constant adaptation preparing"
-  },
-  "controller_binding_status": "failed_original_preserved_successor_preparing",
-  "diagnostic_phone_execution_included": false,
-  "historical_phone_evidence": "Existing versioned632/older records remain historical and are not transferred to640.",
-  "installation": {
-    "current_live_configuration_claimed": false,
-    "durable": true,
-    "evidence_source": "Root-confirmed original installation result and terminal command output; no new device read by this publication projection",
-    "exit_code": 0,
-    "installed": true,
-    "model_ready": true,
-    "original_job_id": "1a2b150531f-d253-2d8c0",
-    "original_result": {
-      "bytes": 55484841,
-      "sha256": "362d875d95f2a18d86f1bcb3721776a5a7d007521c9e1637a8e723d0dda1e19e"
-    },
+  "qualification": {
     "passed": true,
-    "runtime_preserved": true,
-    "signed_artifact_summary": "PUBLIC-SIGNING640.json",
-    "stderr_bytes": 0,
-    "stdout_complete": true,
-    "synced": true
+    "roles": 18,
+    "cases": 1590,
+    "suite_checks": 6950,
+    "provenance_checks": 5,
+    "total_checks": 6955,
+    "production_overlay": false,
+    "summary": "PUBLIC-QUALIFICATION1000.json"
   },
-  "installation_evidence_included": true,
-  "installation_status": "passed",
+  "signing": {
+    "passed": true,
+    "summary": "PUBLIC-QUALIFICATION1000.json",
+    "signed_apk": {
+      "bytes": 80523480,
+      "name": "hepta-local-0.1000.0-local-bg-litert.apk",
+      "sha256": "4ad00650f9d28f30666e1d20516c2d2014c46aa422857eb2d4b691c48f1acb80"
+    },
+    "same_certificate_as_997": true
+  },
   "native": {
-    "additional_isolated_workers": 2,
-    "normal_and_warm_runner_unchanged": true,
-    "original637_retained": 74,
-    "total": 76
+    "total": 77,
+    "runtime_members": 99,
+    "compiler_dependencies": 8
+  },
+  "installation_status": "waiting_for_other_virtual_display_release",
+  "installation": {
+    "target_version": 1000,
+    "last_verified_installed_version": 997,
+    "installer_exec_attempts": 0,
+    "actual_installation_result": null
+  },
+  "controller_binding_status": "preparing_actual1000_binding",
+  "phone_business_execution_included": false,
+  "phone_execution_scope": "historical997_business_only; actual1000_pending",
+  "actual1000_business_results": [],
+  "historical_phone_evidence": {
+    "version": 997,
+    "notally_lfm3": "PASS_CLEAN",
+    "ctrip_lfm3": "FAIL_CLEAN",
+    "jd_lfm3": "FAIL_CLEAN",
+    "mini5_generic_calculator": "NOT_STARTED",
+    "catalogue_homes": {
+      "planned": 49,
+      "passed": 0,
+      "first_case": "stopped_before_business_start",
+      "remaining_not_executed": 48
+    },
+    "summary": "MODEL-DECISION-MEASUREMENT997-R1.zh.md"
+  },
+  "default_runtime_when_missing": {
+    "profile": "lfm3-1.7b-qad-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "existing_saved_configuration_preserved": true
   },
   "numeric_equivalence_proven": false,
   "pending": [
-    "corrected controller binding and publication",
-    "four controlled CPU/HTP numerical runs",
-    "actual640 business acceptance"
+    "actual1000 installation and readback",
+    "actual1000 controller binding",
+    "ordinary-home automatic app selection and LFM3 task acceptance",
+    "MiniCPM5 generic calculator task acceptance",
+    "49 App home inventory acceptance",
+    "independent unplug, lockscreen, fold, reboot, process-recovery and thermal acceptance",
+    "final dependency-aware experiment cleanup"
   ],
-  "phone_business_execution_included": false,
-  "phone_execution_included": true,
-  "phone_execution_scope": "installation result summary only",
   "public_privacy": {
     "credentials": false,
     "device_identifiers": false,
@@ -65,32 +95,5 @@
     "private_host_paths": false,
     "private_prompts": false,
     "raw_phone_captures": false
-  },
-  "qualification": {
-    "cases": 288,
-    "checks": 711,
-    "passed": true,
-    "production_overlay": false,
-    "roles": [
-      "gdn_engine",
-      "gdn_presentation",
-      "jd_null_child_recovery",
-      "main_startup_ui"
-    ],
-    "summary": "PUBLIC-QUALIFICATION640.json"
-  },
-  "schema": "hepta.public640.source-build-status.v1",
-  "signing": {
-    "passed": true,
-    "summary": "PUBLIC-SIGNING640.json"
-  },
-  "source": {
-    "application_classes": 2547,
-    "manifest": "PUBLIC-SOURCE-MANIFEST.json",
-    "production_java_files": 568,
-    "projection": "SOURCE-PROJECTION640.json",
-    "source_count": 857
-  },
-  "version_code": 640,
-  "version_name": "0.640.0-local-bg-litert"
+  }
 }

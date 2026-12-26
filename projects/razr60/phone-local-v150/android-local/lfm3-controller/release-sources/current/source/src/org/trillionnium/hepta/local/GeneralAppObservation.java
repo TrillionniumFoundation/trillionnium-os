@@ -742,6 +742,7 @@ final class GeneralAppObservation implements AutoCloseable {
         if(run.shoppingPreview.matched())prompt.put("shopping_preview",GeneralAppShoppingPreview.prompt(shoppingPreviewResult));
         if(shoppingSkuRead!=null)prompt.put("current_sku_read",shoppingSkuRead.evidence());
         if(run.lastGroundingRejection!=null)appendGroundingFeedback(prompt,run.lastGroundingRejection,evidence);
+        GeneralAppSession.appendStaleTargetFeedback(prompt,run.lastStaleTargetFeedback,evidence);
         GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         appendCompletionGuidance(prompt,goalProof,grammar());

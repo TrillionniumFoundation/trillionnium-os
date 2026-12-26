@@ -1,20 +1,39 @@
-# 本地模型选择 — 632
+# 手机本地模型选择 — 1000
 
-**当前独立读回为Qwen3.5 4B Q4_0 / NPU / 8192上下文 / 4线程。** 正常升级保留LFM3-1.7B QAD Q4_0，之后通过普通设置界面保存Qwen，配置会话已释放。推荐、保存配置和某次任务实际使用的模型分别核验。[状态](STATUS.json)
+**首选配置为 LFM3-1.7B QAD / NPU / 8192 上下文 / 4 线程。** 这是按本机已有工具执行结果、资源占用和可靠性作出的配置选择；它不是所有公开排行榜上的统一最优模型。1000 只在配置缺失时设置这个默认值，普通升级保留原保存设置。手机实际版本及业务验收见 [STATUS.json](STATUS.json)。
 
-| 路线 | 已有范围与限制 |
-| --- | --- |
-| Qwen3.5 4B Q4_0 / NPU / 8192 / 4 | 本轮结构化工具建议；Moto专用笔记、商品和航班查询的资格条件。Notally632已有真实保存重开通过，不能外推其他业务 |
-| LFM3-1.7B QAD Q4_0 | 一般模型循环及独立历史任务结果；不是当前保存值，也不自动获得Qwen专用流程资格 |
-| Sico GUI等视觉配置 | 独立图像输入、模型与projector路线；当前未选择，不能把文本AX观察称为截图理解 |
-| 更大MoE、MiniCPM等 | 保留各自合同、研究和历史测量；未实测的当前配置与业务不写成已完成方案 |
+## 选择依据
 
-菜单选中名称不表示文件已存在。保存会检查实际模型与资源，等“当前配置”读回再开始新任务；旧任务先按正常停止／恢复流程结束。[指南](USER-GUIDE_ZH.md)
+| 路线 | 已有本机证据 | 当前用途 |
+| --- | --- | --- |
+| LFM3-1.7B QAD | 997 的 NotallyX 任务完成本地模型调用、保存、离开和重开逐字核验；该轮携程及京东任务未完成。模型文件约 1.05 GB。 | 默认工具模型；1000 仍须独立完成各 App 验收 |
+| MiniCPM5-15B-A2.5B | 本机资产 29 份、约 6.83 GB。历史笔记任务记录约 15.14 token/s；不能当作通用 GUI 的质量或稳定速度。 | 较大 MoE 候选，通用计算器必须走实际模型循环验证 |
+| Qwen3.5 4B Q4_0 / NPU | 保留的 CPU/HTP 固定输入对照未通过原数值门；能够输出工具 JSON 不能消除数值差异。 | 不作为本轮默认配置 |
+| Qwen3.5 / GPU | 993 的 OpenCL 短文本实验识别 Adreno 并卸载 33 层；总耗时约 82.95 秒，含较长初始化，只有 2 个生成 token。 | 后端可用性证据，不是持续推理性能结论 |
+| LFM2.5 MoE、MiniCPM-V、Qwen4 等 | 各自保留资产、研究或历史测量。尚未完成当前版本的同范围端到端验收。 | 候选，不自动获得已验证标记 |
 
-App启动本机worker。一般循环基于真实观察选择工具，文本路线读取受约束AX／页面信息；专用笔记、商品与航班流程从模型提案进入固定合同，不代表任意调用底层动作。HOST资格不执行模型；选择NPU／HTP和禁止自动CPU回退也不能单独证明每个算子都在NPU。Notally632的native收尾尚未独立读取。[验证范围](VALIDATION.md)
+各数字的原始记录、哈希和测量范围见 [997 实测报告](MODEL-DECISION-MEASUREMENT997-R1.zh.md)。1000 的 [构建与资格摘要](PUBLIC-QUALIFICATION1000.json) 只证明源码、HOST 测试及签名，不能继承 997 的手机业务通过。
 
-保留的CPU／HTP固定提示比较未通过工程数值等价门，五组输出还存在请求字段与输出字段不一致。采集完成、正常退出或较高token/s不能写成数值通过。[原数值记录](NUMERICAL624-626-FACTS.json)
+## Snapdragon 8 Elite 与 Hexagon
 
-准备时间、首请求、暖请求、TTFT、生成速率与完整工具任务时长不同。Hexagon v79加载记录不能代替当前业务验证；MoE激活参数也不等于完整权重、内存与I/O成本。历史测量和研究分别保留：[模型证据](MODEL-EVIDENCE.public.json) · [MoE](MOBILE-MOE-RESEARCH.zh.md) · [GUI模型](MOBILE-GUI-MODEL-RESEARCH.zh.md)。
+高通的 Snapdragon 8 Elite 产品资料列出 Hexagon scalar、vector、tensor 加速及 INT4/INT8/INT16、FP16 等精度。官方“45% 性能提升”是相对上一代的比较，不是“45 TOPS”。[高通产品资料](https://docs.qualcomm.com/doc/87-A0668-1/87-A0668-1_REV_A_Snapdragon_8_Elite__SM8750-3-AB__Product_Brief.pdf)
 
-断USB、锁屏、重启后无外部主机自举和持续热控仍有未验收边界。详细旧比较见[固定模型检查点](https://github.com/TrillionniumFoundation/trillionnium-os/blob/8fff8a61ddba99e92ae127fb41131a931f4d1a48/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/MODELS.zh.md)。
+本机记录对应 SM8750、Hexagon v79 与 Adreno 830，系统内存约 14.82 GiB。配置选择 NPU、运行日志出现 HTP，或者记录了 HVX/HMX 数量，都不能单独证明整张模型图的全部算子在 NPU。实际 worker 的分层卸载、CPU 参与、上下文缓存及运行时回执需要一起核对；本轮没有将硬件计数器测量写成已完成。
+
+LFM3 的官方模型卡描述的是面向设备的混合架构及 agent 能力；模型卡性能属于发布方数据。[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)
+
+## 更大 MoE 的边界
+
+MiniCPM5-15B-A2.5B 的总参数约 15B、每 token 活跃参数约 2.5B。专家稀疏激活能减少一次推理参与的计算，但模型权重仍需存放，专家调入也会产生带宽及延迟成本。官方结构、上下文上限与本机可用上下文是不同条件。[MiniCPM5 模型卡](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
+
+当前 MiniCPM5 路线使用 CPU 与 HTP 分工及专家缓存。资产约 6.36 GiB，不能据此推断整个进程峰值内存；历史记录中最低可用系统内存约 2.66 GiB，仍需要更长任务和多轮输入验证余量。
+
+Qwen3-30B-A3B 的约 18.6 GB Q4_K_M 权重已经超过本机系统内存。Qwen4 所研究的 57B 总参数即使按每参数 2 bit 粗略计算，原始权重也约 14.25 GB，尚未计入量化元数据、KV cache、运行时、Android 和目标 App。把“活跃参数较少”当成“整模型能常驻”的依据并不成立。
+
+因此较大模型的实际候选仍是能够放入内存、并已有手机 worker 路线的 MiniCPM5。专家按需加载、缓存、低比特量化、投机解码和 CPU/GPU/NPU 分工均需以同一业务的质量、首 token、持续速度、内存和热控共同验收。
+
+## 本地运行与网络
+
+Hepta 1000 APK 没有 INTERNET 权限，模型推理由手机 worker 执行。航班与商品内容由目标 App 使用其自身正常网络获取。模型权重、tokenizer、运行库和后台执行权限必须先在手机中准备好；这不等于已经验证断开 USB、关闭调试或重启后的自主启动。
+
+研究检索截止 2026-12-22。原设备记录保留原始时间标记；较晚发布的软件版本没有计入这一截止日的技术选择。

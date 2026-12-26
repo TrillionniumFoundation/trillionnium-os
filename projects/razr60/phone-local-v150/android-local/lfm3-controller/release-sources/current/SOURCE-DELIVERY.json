@@ -1,0 +1,75 @@
+{
+  "build_executed": false,
+  "build_source": {
+    "bytes": 31692,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/build/build_successor.py",
+    "sha256": "0c9fc2f93ede8d645269d10d8adb06c48e8fb05bc49cb8d06094bdc1e94fbc48"
+  },
+  "external_inputs": {
+    "bytes": 21621,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/EXTERNAL-INPUTS.json",
+    "sha256": "6b54d892b463d57cc4bde6396ba475a01744d8ae2eefc82f6bcc30e1b2bae223"
+  },
+  "installed": false,
+  "namespace_admission": {
+    "bytes": 250,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/NAMESPACE-ADMISSION.json",
+    "sha256": "27fdc90d2f15c4902099ad5138c31e91a45b3dd4e4d5d511d1637f6a53c744b6"
+  },
+  "original_build_argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/build/build_successor.py",
+    "--config",
+    "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/BUILD-CONFIG.json",
+    "--parent-build-root",
+    "/home/qq/hepta-razr-568758292343-final997-r1/build-r1",
+    "--runtime-root",
+    "/home/qq/hepta-razr-568758292343-final640-r1/runtime640",
+    "--out",
+    "/home/qq/hepta-razr-568758292343-final1000-r1/build-r1"
+  ],
+  "phone_operations": 0,
+  "prepared": true,
+  "schema": "hepta.actual997-to1000.source-delivery.v1",
+  "signed": false,
+  "source_delta": {
+    "bytes": 811,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/SOURCE-DELTA.json",
+    "sha256": "043906517a312f0700ed788bd421e0f46c19a18d07b9b5e7cf0a96efe7324c3b"
+  },
+  "source_inputs": {
+    "bytes": 12242,
+    "path": "/home/qq/hepta-razr-568758292343/successor1000-build-preparation-r1/SOURCE-INPUTS.json",
+    "sha256": "1e9ee403f4d1a397f19aa4b4fd9172d9794101f660fdb4b180cd31ef00ae7cbe"
+  },
+  "source_manifest": {
+    "bytes": 158111,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/PUBLIC-SOURCE-MANIFEST.json",
+    "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
+  },
+  "source_map": {
+    "bytes": 8353,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/SOURCE-MAP.json",
+    "sha256": "8c80478d49c8fd74844d626d253b84811c9ff6aa75872e21a7faf829048c7348"
+  },
+  "source_patch": {
+    "bytes": 18560,
+    "path": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/SOURCE.patch",
+    "sha256": "56f728b1e3bd01960886bd977496efe4ebf9beae14052b4054f2d5270dcb1cfa"
+  },
+  "source_root": "/home/qq/hepta-razr-568758292343-final1000-r1/candidate1000-r1/source",
+  "source_verification": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 571,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 860,
+    "source_verified": true,
+    "version_code": 1000
+  }
+}

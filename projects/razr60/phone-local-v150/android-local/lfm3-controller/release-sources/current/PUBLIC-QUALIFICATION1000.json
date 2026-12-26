@@ -1,0 +1,306 @@
+{
+  "build": {
+    "application_classes": 2577,
+    "class_added": 0,
+    "class_changed": 71,
+    "class_removed": 0,
+    "class_same": 2506,
+    "compiled_app": {
+      "bytes": 7689746,
+      "name": "compiled-app.jar",
+      "sha256": "cbef4f48846a2bee83b0a5ac9488a7ab9bfd85734e84e575e5e7e97195a4bd13"
+    },
+    "original_commands_all_exit_zero": true,
+    "packaged_internet_permission": false,
+    "passed": true,
+    "result": {
+      "bytes": 7458,
+      "name": "RESULT.json",
+      "sha256": "4460cbd7f72b6b99a6e84363afce344e0485a18d0a61df9479b642fb37ca9800"
+    },
+    "source_internet_permission": false,
+    "steps": 8,
+    "unsigned_apk": {
+      "bytes": 80505050,
+      "name": "hepta-local-0.1000.0-local-bg-litert-candidate-unsigned.apk",
+      "sha256": "db01498e25d0a27cc67441842a3a6c5bf9b2cf39f470db01e0b5f883c8c0d7a5"
+    }
+  },
+  "qualification": {
+    "additional_calcclear_provenance_checks": 5,
+    "all_eighteen_roles_executed_against_actual1000_full_jar": true,
+    "authored_case_invocations": 1590,
+    "counting_note": "Suites overlap. These are authored test invocations and checks, not distinct capability counts. Historical native-contract cases are not added.",
+    "independent_behavior_count_claimed": false,
+    "main_structural_proof": {
+      "android_ui_executed": false,
+      "changed_method": "MainActivity.onCreate",
+      "counted_as_additional_cases": false,
+      "family_classes": 14,
+      "new_view_instances": 0,
+      "unchanged_methods": 345
+    },
+    "new_behavior_result": {
+      "bytes": 29519,
+      "name": "RESULT.json",
+      "sha256": "8c200367dc087aa425eb406330c8d040bab678fc32c93745ade2ae9bafb68e6b"
+    },
+    "passed": true,
+    "production_overlay": false,
+    "result": {
+      "bytes": 62812,
+      "name": "QUALIFICATION1000.json",
+      "sha256": "85354802412c605b87a64cada2c716bb1d39bc128c8d00b1c9aa9a834cbc3dc4"
+    },
+    "role_count": 18,
+    "roles": [
+      {
+        "cases": 239,
+        "checks": 414,
+        "role": "engine_oplower0"
+      },
+      {
+        "cases": 14,
+        "checks": 76,
+        "role": "jd_query_guidance"
+      },
+      {
+        "cases": 22,
+        "checks": 152,
+        "role": "stale_observability"
+      },
+      {
+        "cases": 31,
+        "checks": 130,
+        "role": "targeted_business"
+      },
+      {
+        "cases": 177,
+        "checks": 277,
+        "role": "typed_flight_query"
+      },
+      {
+        "cases": 116,
+        "checks": 118,
+        "role": "typed_flight_pair"
+      },
+      {
+        "cases": 183,
+        "checks": 350,
+        "role": "gemma_calculator"
+      },
+      {
+        "cases": 437,
+        "checks": 1519,
+        "role": "mini_xiaomi"
+      },
+      {
+        "cases": 42,
+        "checks": 1387,
+        "role": "mini5_import_quiet_window"
+      },
+      {
+        "cases": 38,
+        "checks": 113,
+        "role": "qwen_gpu_notally_live_origin"
+      },
+      {
+        "cases": 23,
+        "checks": 725,
+        "role": "mini5_fixed_staging_cleanup"
+      },
+      {
+        "cases": 38,
+        "checks": 567,
+        "role": "flight_readable_owner"
+      },
+      {
+        "cases": 41,
+        "checks": 46,
+        "role": "calculator_current_window"
+      },
+      {
+        "cases": 21,
+        "checks": 135,
+        "role": "xiaomi_initial_content"
+      },
+      {
+        "additional_provenance_checks": 5,
+        "cases": 38,
+        "checks": 137,
+        "role": "calculator_clear_guidance"
+      },
+      {
+        "cases": 40,
+        "checks": 210,
+        "role": "missing_config_lfm3_default"
+      },
+      {
+        "cases": 41,
+        "checks": 237,
+        "role": "flight_current_form_guidance"
+      },
+      {
+        "cases": 49,
+        "checks": 357,
+        "role": "rejected_target_feedback"
+      }
+    ],
+    "suite_checks": 6950,
+    "tests_reexecuted_by_aggregator": false,
+    "total_checks": 6955,
+    "verifier": {
+      "bytes": 72779,
+      "name": "qualification1000_verify.py",
+      "sha256": "beca28fe4bb39582fdf0e8c1fc3472f6b6997d350908222b9ce6d288d0783f31"
+    }
+  },
+  "retained_components": {
+    "closure": {
+      "bytes": 25480,
+      "name": "NATIVE-RUNTIME-CLOSURE1000.json",
+      "sha256": "22aff91787098d0aa2732396b70adc4773568ca575a987473adbc305bcac350c"
+    },
+    "compiler_dependencies": 8,
+    "native_added": 0,
+    "native_changed": 0,
+    "native_members": 77,
+    "native_removed": 0,
+    "runtime_members": 99,
+    "runtime_members_changed": 0
+  },
+  "schema": "hepta.public1000.qualification-and-signing.v1",
+  "scope": {
+    "actual1000_business_phone_qualified": false,
+    "actual1000_installation_verified": false,
+    "device_speed_or_layout_proven": false,
+    "model_inferences_by_qualification": 0,
+    "numerical_equivalence_proven": false,
+    "phone_operations_by_build_and_qualification": 0,
+    "saved_runtime_configuration_modified_by_default_patch": false
+  },
+  "signing": {
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "commands": [
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "unsigned-alignment",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "unsigned-badging",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "unsigned-permissions",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "key-certificate",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "sign-once",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "signed-certificate",
+        "network_disabled": true
+      },
+      {
+        "credential_values_exported": false,
+        "exit_code": 0,
+        "name": "signed-alignment",
+        "network_disabled": true
+      }
+    ],
+    "native_added": 0,
+    "native_preserved": 77,
+    "no_internet_permission": true,
+    "original_product_payload_unchanged": true,
+    "original_standard_steps": 7,
+    "passed": true,
+    "phone_operations": 0,
+    "result": {
+      "bytes": 4988,
+      "name": "RESULT.json",
+      "sha256": "85d3cc9a1462200016ee1e1d67cc2b61f78a78706852c5421abfe5d3c2962a39"
+    },
+    "same_certificate_as_997": true,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 80523480,
+      "name": "hepta-local-0.1000.0-local-bg-litert.apk",
+      "sha256": "4ad00650f9d28f30666e1d20516c2d2014c46aa422857eb2d4b691c48f1acb80"
+    },
+    "signer_invocations": 1
+  },
+  "source": {
+    "added": 0,
+    "changed": 6,
+    "changed_paths": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+      "src/org/trillionnium/hepta/local/MainActivity.java"
+    ],
+    "files": 860,
+    "fresh_runtime_default": {
+      "applies_only_when_configuration_is_missing": true,
+      "compute": "npu",
+      "context_tokens": 8192,
+      "existing_saved_configuration_decoder_and_migration_changed": false,
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "threads": 4
+    },
+    "java_files": 571,
+    "manifest": {
+      "bytes": 158111,
+      "name": "PUBLIC-SOURCE-MANIFEST.json",
+      "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
+    },
+    "materialization_snapshot": {
+      "bytes": 2895,
+      "name": "SOURCE-DELIVERY.json",
+      "sha256": "0ed398db5a44e37b8c55a96025f33286d5c5cdce4ceaf496fb9b4fe2b9833e0b"
+    },
+    "materialization_snapshot_explanation": "The original SOURCE-DELIVERY is an immutable source-preparation snapshot. Its build_executed=false, signed=false, and installed=false describe that earlier stage. Later build, qualification and signing receipts are separate evidence and do not rewrite the snapshot.",
+    "removed": 0,
+    "same": 854,
+    "source_map": {
+      "bytes": 8353,
+      "name": "SOURCE-MAP.json",
+      "sha256": "8c80478d49c8fd74844d626d253b84811c9ff6aa75872e21a7faf829048c7348"
+    },
+    "source_patch": {
+      "bytes": 18560,
+      "name": "SOURCE.patch",
+      "sha256": "56f728b1e3bd01960886bd977496efe4ebf9beae14052b4054f2d5270dcb1cfa"
+    }
+  },
+  "stage_interpretation": {
+    "device_acceptance": "No actual1000 business or numerical success is claimed.",
+    "installation": "Not asserted by this qualification/signing summary. Requires a separate actual installation receipt.",
+    "qualification": "Completed actual1000 HOST tests against the exact complete compiled-app JAR; qualification receipt was produced before signing.",
+    "signing": "Completed once after qualification; unsigned payload retained except signatures.",
+    "source_delivery": "Original prebuild source materialization snapshot; preserved as recorded."
+  },
+  "version": {
+    "code": 1000,
+    "name": "0.1000.0-local-bg-litert",
+    "source_parent_code": 997
+  }
+}
