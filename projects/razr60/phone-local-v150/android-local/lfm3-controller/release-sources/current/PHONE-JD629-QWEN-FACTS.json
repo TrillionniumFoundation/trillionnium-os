@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.public629.jd-confirmation-expiry-original-phone-case.v1",
+  "actual_version": 629,
+  "version_name": "0.629.0-local-bg-litert",
+  "entry": "ordinary Main on owned virtual display",
+  "business_result": "FAILED_CONFIRMATION_EXPIRED",
+  "original_terminal": {
+    "bytes": 17053,
+    "sha256": "b67a3acd238aad5d59289e666c3244b55afcecfe7f3c1ae57742a05f2031600c",
+    "complete_original_readback_by_coordinator": true,
+    "independent_complete_readback_after_connection_recovery": true
+  },
+  "original_resource": {
+    "bytes": 6702,
+    "sha256": "24527ebea6999d872202cc0df3c3d27aa11582294a37b27c004c2d255d260c31"
+  },
+  "original_journal": {
+    "bytes": 13235,
+    "sha256": "0c7459a60c04ede27b0d25c85088be9482b67cd5f4b25bcdb6166eac206ecad9"
+  },
+  "original_start_stdout": {
+    "bytes": 420938,
+    "sha256": "27beeebe63186a7ce104f5ddf03b90cc6228635789a5e6310085a652fdfd66e9"
+  },
+  "capture_job": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "model_rounds": 2,
+  "action_attempts": 0,
+  "goal_verified": false,
+  "model_reported_complete": false,
+  "tool_workflow_complete": false,
+  "physical_input_count": 0,
+  "external_model_used": false,
+  "confirmation": {
+    "requested_action": "获取验证码",
+    "resolution": "expired_naturally",
+    "operator_approved": false,
+    "operator_rejected": false,
+    "sms_send_action_executed": false
+  },
+  "error": "操作确认已到期，本次任务停止。",
+  "model_exit_code": 0,
+  "model_receipt_valid": true,
+  "cleanup_known": true,
+  "outer_release": {
+    "original_job_terminal_known": true,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stderr_bytes": 0,
+    "stdout_bytes": 4962,
+    "stdout_sha256": "457c9be92b7a99da28e1b5296872f6470615a09651df4f10cab748295b9ea79c",
+    "stdout_body_read_back": true,
+    "owned_release_verified_from_body": true,
+    "other_tasks_modified_from_body": false,
+    "boundary": "The original 4962-byte stdout and original state were read in full after SSH recovery, without replaying release. Owned release is verified; this cleanup result does not change the failed business terminal.",
+    "main_screen_inputs": 0,
+    "cover_screen_inputs": 0,
+    "business_app_inputs": 0,
+    "original_state": {
+      "bytes": 23901,
+      "sha256": "8beb67213e2c6112285067c8e5db1ba9bd54d8227ba2f630d84427f2e49610de"
+    },
+    "body_temporarily_unread_during_connection_outage": true
+  },
+  "earlier_create_attempt": {
+    "refused_before_start": true,
+    "reason": "existing foreign background controller",
+    "business_started": false,
+    "counted_as_completed_business_case": false
+  },
+  "notally629": {
+    "scope_created_at_jd_outage_checkpoint": false,
+    "start_dispatched_at_jd_outage_checkpoint": false,
+    "business_cases_in_this_publication": 0,
+    "subsequent_work": "NEW_SCOPE_STARTED_AFTER_HOST_AND_ADB_RECOVERY; ORIGINAL_BUSINESS_AND_RESOURCE_RESULTS_PENDING",
+    "result_inferred_from_start": false
+  },
+  "automatic_retry": false,
+  "jobs_replayed_during_connection_outage": 0,
+  "historical_failures_relabelled": false,
+  "private_owner_device_identity_and_raw_phone_files_distributed": false,
+  "interpretation": "The task reached a verification-code confirmation that expired naturally without approval or rejection. No SMS-send action was executed; zero action attempts and false goal/model/workflow completion remain. Known model cleanup does not make the business pass.",
+  "configured_model_profile": "qwen3.5-4b-q4_0"
+}

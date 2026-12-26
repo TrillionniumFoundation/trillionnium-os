@@ -1,10 +1,12 @@
 # Hepta local Android source — 629
 
-本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和当前连接阻塞，不新增手机业务通过声明。
+本轮中文总览：[本机模型、后台虚拟屏、真实测试与剩余阻塞](TECHNICAL-AND-PHONE-REVIEW.zh.md)。该报告区分实际安装 629、尚未部署的 Moto 回执候选、历史模型数据和连接中断与恢复，不新增手机业务通过声明。
 
-**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
+**629 is installed, and its controller and supervisor are bound and published.** The original normal **627→629** upgrade preserved the complete data archives, the 140-byte Qwen3.5 4B / NPU / 8192 / 4 configuration and both optional Sico files. The first actual Moto task failed with `No value for replay_allowed` while processing the body-replacement attempt; save-and-reopen is not proved. A later JD task stopped when the verification-code confirmation expired naturally, without approval, rejection or an SMS-send action. The two recorded 629 business tasks both failed; Notally629 had not been created at the JD/outage checkpoint. The two earlier attempts against the previous 626 identity remain preinstallation refusals. [Current state](STATUS.json) · [629 installation facts](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json) · [627 checkpoint](README627.md)
 
 629 retains the complete **626 source** and adds a narrow Moto Notes literal-body repair. It does not import 627's bounded extra-LF acceptance or its rejection of user bodies ending in CR/LF. The actual 627 source review found only those two Notes changes and the Manifest version; all 74 native members remain equal. The original 627 source, installation, publication and qualification remain as history. [Source projection](SOURCE-PROJECTION629.json)
+
+After recovery, the coordinator restored local ADB and rechecked the same 629 identity. A new Notally629 scope has started; its original business and resource results are pending and no pass is inferred.
 
 ## Restore the original Moto body, then prove save and reopen
 
@@ -25,13 +27,15 @@ Typed Moto, flight and product workflows still require eligible **Qwen3.5 4B / N
 | Independent public rebuild | Eight commands passed; whole production JAR, DEX, resources and fixed native payload reproduced |
 | Owner signing | Established seven-command chain passed with the original certificate |
 | Normal upgrade and C/U publication | Original 627→629 installation passed; actual C629/U629 published with 31 sources and 23 direct dependencies |
-| 629 phone business | First Moto task failed during body-replacement receipt processing; model and owned outer resources exited |
+| 629 phone business | Two terminal cases, zero passes: Moto receipt failure; JD confirmation expired with zero actions. Notally not created at the JD/outage checkpoint |
 
-The complete production/public JAR is `a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab`, 7,555, 907 bytes. The public projection has 856 text files. Its unsigned APK uses public identity and synthetic corpus and excludes 3 private qualification assets; it was neither signed nor installed. [Build](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON629.json)
+The complete production/public JAR is `a3b1a31ed60909011f3b3b7f5d2d91b436bf13f6bb5166e4a927db70b07493ab`, 7,555,907 bytes. The public projection has 856 text files. Its unsigned APK uses public identity and synthetic corpus and excludes 3 private qualification assets; it was neither signed nor installed. [Build](BUILD.md) · [Public comparison](PUBLIC-BUILD-COMPARISON629.json)
 
 ## Actual phone and numerical results remain versioned
 
 629's first ordinary Main Moto task completed one model round and two action attempts. Public sharing was accepted and the exact initial 40-LF condition was recognized. The workflow then recorded `body_replacement_attempted=true`, `body_replacement_accepted=false` and `No value for replay_allowed`; there was no final body readback, list transition or reopen. Those flags do not establish that the accessibility action had no effect. Model exit was 0 with a valid receipt, and owned outer release succeeded. The case remains **FAIL**. [Original 629 case](PHONE-MOTO629-QWEN-FACTS.json)
+
+JD629 completed two model rounds and zero action attempts. “获取验证码” was not approved or rejected; confirmation expired naturally and no SMS-send action executed. Model cleanup was known. The original outer release body was temporarily unread during an SSH interruption. After recovery, its full 4,962-byte stdout and original state verified owned release, no other-task modification and zero main/cover/business inputs. Release was not replayed. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection boundary](HOST-CONNECTION629-FACTS.json)
 
 The 626 Qwen cohort has **3 completed tasks and 0 business passes**: Ctrip required authentication after a real query; Moto rejected the extra-LF editor body; Xiaomi reported an App data error after real search inputs. All 3 have independent model/inner cleanup and owned outer release. Earlier 623 LFM3 Calculator success and Sico failures retain their original scope. [Phone results](PHONE-RESULTS.md)
 

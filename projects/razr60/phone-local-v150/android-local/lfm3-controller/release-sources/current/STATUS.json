@@ -44,7 +44,7 @@
     "sha256": "be4181a805a7b6be2785fe66a04dfd7887815dbd9cd51a2f0b537132d225e2cd"
   },
   "current_version_business_passes_in_this_publication": 0,
-  "phone_business_acceptance": "MOTO_FIRST_CASE_FAILED_RECEIPT_FIELD; SAVE_REOPEN_NOT_PROVED",
+  "phone_business_acceptance": "MOTO_RECEIPT_FIELD_FAILURE; JD_CONFIRMATION_EXPIRED_ZERO_ACTIONS",
   "historical_failures_relabelled": false,
   "evidence_scope": {
     "production_source_files": 1995,
@@ -125,6 +125,27 @@
     "sha256": "b465630a80040e3f66a3b3bc7584ea0d62524cfddc666be30446c87714a2c947"
   },
   "latest_phone_business_result_not_inferred_from_installation": true,
-  "current_version_completed_business_cases_in_this_publication": 1,
-  "phone_case_facts": "PHONE-MOTO629-QWEN-FACTS.json"
+  "current_version_completed_business_cases_in_this_publication": 2,
+  "phone_case_facts": "PHONE-MOTO629-QWEN-FACTS.json",
+  "current_version_terminal_business_cases_in_this_publication": 2,
+  "phone_case_fact_files": [
+    "PHONE-MOTO629-QWEN-FACTS.json",
+    "PHONE-JD629-QWEN-FACTS.json"
+  ],
+  "notally629": {
+    "scope_created_at_jd_outage_checkpoint": false,
+    "start_dispatched_at_jd_outage_checkpoint": false,
+    "subsequent_work": "NEW_SCOPE_STARTED_AFTER_HOST_AND_ADB_RECOVERY; ORIGINAL_BUSINESS_AND_RESOURCE_RESULTS_PENDING",
+    "business_cases_in_this_publication": 0,
+    "result_inferred_from_start": false
+  },
+  "host_connection": {
+    "facts": "HOST-CONNECTION629-FACTS.json",
+    "status": "RECOVERED_AFTER_SSH_BANNER_INTERRUPTION",
+    "phone_work_paused_due_to_this_outage": false,
+    "original_jobs_replayed": false,
+    "local_adb_recovered_by_coordinator": true
+  },
+  "jd_release_body_read_back": true,
+  "latest_fact_update_base_commit": "02c3627e8bd437630d405ea687ebbba0757489fa"
 }

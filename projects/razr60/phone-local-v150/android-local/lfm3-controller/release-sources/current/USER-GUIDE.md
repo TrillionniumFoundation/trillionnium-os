@@ -4,6 +4,10 @@ Open the phone's **“Hepta 本地助手”** launcher, select an available loca
 
 The last verified phone installation is 629 / `0.629.0-local-bg-litert`. Its normal 627→629 upgrade and C/U publication completed, preserving Qwen NPU / 8192 / 4 at installation time. The controls below are unchanged. The first repaired Moto task failed with `No value for replay_allowed`; a saved-and-reopened exact note is not yet proved. The versioned 626 cohort retains three Qwen tasks and zero business passes. [Current status](STATUS.json) · [629 installation](INSTALLATION629-FACTS.json) · [Controller publication](CONTROLLER629-FACTS.json)
 
+The later JD629 task reached a verification-code confirmation and expired naturally with neither approval nor rejection. No SMS-send action executed; zero action attempts and false business completion remain. Notally629 had not been created at that checkpoint. The build-host SSH connection then stopped returning a banner and later recovered. The original JD release body and state were read after recovery and verify owned release; no task was replayed. Subsequent Phone work requires its own original result. [JD facts](PHONE-JD629-QWEN-FACTS.json) · [Connection facts](HOST-CONNECTION629-FACTS.json)
+
+After recovery, the coordinator restored local ADB and rechecked the same 629 identity. A new Notally629 scope has started; its original business and resource results are pending and no pass is inferred.
+
 ## Prepare and choose Qwen NPU
 
 If Start is disabled, tap **“查看下一步”** and follow the current reason. Requirements include a connected accessibility service, permitted local root access, complete model files, available memory, an enabled and unlocked work profile, and no unresolved original task or cleanup. The UI provides **“启用无障碍”**, **“打开 Magisk 管理器”**, **“核验后台执行权限”** and, when appropriate, **“清理上一次通用任务”**.

@@ -1,0 +1,78 @@
+--- a/producer/MotoNotesWriteWorkflow.java
++++ b/producer/MotoNotesWriteWorkflow.java
+@@ -151,10 +151,35 @@
+         active=new Step(this,f,++issued,action,node,label);return active;
+     }
+     private void current(Step step,long now){live(now);need(active==step&&step.workflow==this,"FOREIGN_CHILD");}
++    /** Receipt data never authorizes a replay. The live Step has already entered
++     * through the original Run claim. Ordinary AX records the no-replay contract
++     * in its exact child evidence; direct SEND/system Back also publish it at the
++     * top level. A present top-level value must always be the Boolean false. */
++    private void requireReturnedChild(Step step,JSONObject receipt)throws Exception{
++        JSONObject expected=step.evidence(),actual=receipt.getJSONObject("tool_workflow");
++        need(actual.length()==expected.length(),"RETURN_CHILD_SHAPE");
++        for(java.util.Iterator<String> keys=expected.keys();keys.hasNext();){
++            String key=keys.next();
++            need(java.util.Objects.equals(expected.get(key),actual.get(key)),"RETURN_CHILD_BINDING");
++        }
++        need("tool_workflow".equals(receipt.getString("actor_kind"))
++                &&Boolean.FALSE.equals(receipt.get("model_issued"))
++                &&binding.modelRun.equals(receipt.getString("parent_model_run_id"))
++                &&binding.modelReceiptSha.equals(receipt.getString("model_receipt_sha256")),"RETURN_CHILD_PARENT");
++        if(receipt.has("replay_allowed")){
++            need(Boolean.FALSE.equals(receipt.get("replay_allowed")),"RETURN_REPLAY_NOT_FORBIDDEN");
++        }else{
++            need(("type".equals(step.action)||"click".equals(step.action)||"back".equals(step.action))
++                    &&!receipt.has("input_route")&&!receipt.has("window_set_sha256")&&!receipt.has("image_sha256")
++                    &&"unchanged_complete_graph".equals(receipt.getString("target_continuity"))
++                    &&step.source.graph.equals(receipt.getString("source_graph_sha256"))
++                    &&step.source.windowSet.equals(receipt.getString("source_window_set_sha256")),"RETURN_ORDINARY_AX_CHILD_REQUIRED");
++        }
++    }
+     private void returned(Step step,JSONObject receipt,long now)throws Exception{
+         current(step,now);need(step.entered&&!step.finished&&receipt!=null,"RETURN_WITHOUT_ORIGINAL_ENTRY");
+         need(Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
+-                &&Boolean.FALSE.equals(receipt.get("physical_input"))&&Boolean.FALSE.equals(receipt.get("replay_allowed"))
++                &&Boolean.FALSE.equals(receipt.get("physical_input"))
+                 &&binding.task.equals(receipt.getString("task_id"))&&binding.generation.equals(receipt.getString("generation"))
+                 &&binding.ownerSha.equals(receipt.getString("owner_sha256"))
+                 &&binding.authorizationSha.equals(receipt.getString("authorization_sha256"))
+@@ -163,6 +188,7 @@
+                 &&step.source.id.equals(receipt.getString("observation_id"))
+                 &&step.action.equals(receipt.getString("action"))&&receipt.getInt("display_id")==binding.display
+                 &&receipt.getInt("task_id_android")==anchorTask,"RETURN_BINDING_OR_EFFECT_UNCONFIRMED");
++        requireReturnedChild(step,receipt);
+         if(CREATE.equals(step.action)){
+             need(receipt.has("root_notes_receipt")&&receipt.getJSONObject("root_notes_receipt").getBoolean("validated")
+                     &&!receipt.getJSONObject("root_notes_receipt").getBoolean("saved_note_verified"),"DRAFT_RECEIPT_REQUIRED");
+--- a/consumer/ordinary_moto_notes.py
++++ b/consumer/ordinary_moto_notes.py
+@@ -679,7 +679,7 @@
+         need(all(k in e and same_json(v,e[k]) for k,v in ac.items() if k not in ('dispatch_attempted','accepted')),'ACTION_CLAIM_UNCHANGED')
+         exact(e,{'schema':'hepta.general-app-action-attempt.v1','attempt_id':aid,'model_run_id':mid,
+             'parent_model_run_id':mid,'model_receipt_sha256':b['model_receipt_sha256'],'observation_id':oid,'action':action,
+-            'accepted':True,'dispatch_attempted':True,'physical_input':False,'replay_allowed':False,
++            'accepted':True,'dispatch_attempted':True,'physical_input':False,
+             'requires_human_confirmation':False,'confirmation_nonce':None,'actor_kind':'tool_workflow',
+             'model_issued':False,'tool_workflow':child},'ACTUAL_ACCEPTED_EFFECT')
+         need('error' not in e and 'image_sha256' not in e and digest(e.get('action_sha256')),'NO_FAILED_OR_VISUAL_ACTION')
+@@ -690,12 +690,18 @@
+         # ordinary AX has the sealed source set and a complete-graph proof.
+         direct_set=(action=='notes.create' or action=='back' and e.get('input_route')=='general_app_back_v6')
+         if literal and not direct_set:
++            # The exact original child above carries replay_allowed=False. Ordinary
++            # AX does not publish a top-level value; a present value must still be
++            # the Boolean False. Direct and legacy receipts keep their old contract.
++            need('replay_allowed' not in e or e['replay_allowed'] is False,'ORDINARY_AX_REPLAY_CONTRACT')
+             need('input_route' not in e and 'window_set_sha256' not in e,'ORDINARY_AX_RECEIPT_SHAPE')
+             exact(e,{'source_graph_sha256':source['graph_sha256'],
+                 'source_window_set_sha256':source['window_set_sha256'],
+                 'target_continuity':'unchanged_complete_graph'},'AX_COMPLETE_SOURCE_FRAME')
+             effect_set=e['source_window_set_sha256']
+-        else:effect_set=e.get('window_set_sha256')
++        else:
++            exact(e,{'replay_allowed':False},'DIRECT_OR_LEGACY_REPLAY_CONTRACT')
++            effect_set=e.get('window_set_sha256')
+         need(last_return<=source['started_elapsed_ms']<=source['finished_elapsed_ms']<=fresh['started_elapsed_ms']
+              and all(source[k]==fresh[k]==e[k] for k in ('display_id','window_id','task_id_android'))
+              and e['graph_sha256']==fresh['graph_sha256'] and effect_set==fresh['window_set_sha256']

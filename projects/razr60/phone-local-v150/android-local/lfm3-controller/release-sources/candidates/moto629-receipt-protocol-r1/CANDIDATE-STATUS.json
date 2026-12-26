@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.public629.moto-receipt-interface-candidate.v1",
+  "status": "SOURCE_PRESERVED_NOT_RELEASED",
+  "version_assigned": null,
+  "current_installed_version_last_verified": 629,
+  "current_release_source_modified": false,
+  "current_controller_modified": false,
+  "producer": {
+    "path": "producer/MotoNotesWriteWorkflow.java",
+    "bytes": 23639,
+    "sha256": "18d0f499e0ee5c9e1a3741e670917af64d309b7b84b0cb8edb804c8c33ab66b1",
+    "parent_bytes": 21796,
+    "parent_sha256": "c40cbb0627a88582c3ff4798cd48e1c0d2f214b263cf0a48c531bdfcbf759227"
+  },
+  "consumer": {
+    "path": "consumer/ordinary_moto_notes.py",
+    "bytes": 59845,
+    "sha256": "d71afe88057b2c5d4855aeb933f5ef1fa993da097a6137aef5269b6aa5fe0db7",
+    "parent_bytes": 59416,
+    "parent_sha256": "00c1f86551f43c038a815648a3ae57262edacd7f0292b748cbdc3c7f8e260239"
+  },
+  "original_private_patch": {
+    "bytes": 6492,
+    "sha256": "cc0eabe6016ab9b0be4d1b8b332a06b9c0245249f478da7248bd2e373fbcc5dd"
+  },
+  "public_patch": {
+    "path": "SOURCE.public.patch",
+    "transformation": "Only four file-header paths made relative; all hunk bytes retained.",
+    "claims_same_full_file_bytes_as_private_patch": false
+  },
+  "original_unknown_preparation_replayed": false,
+  "source_preservation_ran_qualification": false,
+  "passing_candidate_qualification_claimed": true,
+  "complete_successor_build_confirmed": false,
+  "new_signature_confirmed": false,
+  "installed_fix": false,
+  "phone_business_passes_claimed": 0,
+  "peer_one_line_producer_candidate_preserved": true,
+  "private_fixtures_and_raw_phone_files_distributed": false,
+  "host_interface": {
+    "passed": true,
+    "java_cases": 186,
+    "java_checks": 1118,
+    "paired_cases": 58,
+    "production_overlay": true,
+    "android_dispatch_executed": false,
+    "phone_operations": 0,
+    "full_successor_jar_replay_pending": true,
+    "original_629_baseline_expected_failures": 2,
+    "java_result": {
+      "bytes": 20566,
+      "sha256": "4a4a8fed6cbef533a6cf2244f763477ca769691dc36a3c3870fa6534838d1c39"
+    },
+    "paired_result": {
+      "bytes": 61802,
+      "sha256": "9a5616c91da653146b387e06eec4a7124cd9213459c0e38f4f0faf51106a86e7"
+    },
+    "review": {
+      "bytes": 7413,
+      "sha256": "60a0f09b00eb86fc97a612d1473ab86f32e3e462cf42578136943f6bfe7d3aea"
+    },
+    "final_delivery": {
+      "bytes": 3671,
+      "sha256": "0ba91a82f937f8cf8bbeced600b2de30181fcde06d4207ad2902699ec926b0d0"
+    },
+    "initial_fixture_failure_retained": true,
+    "production_source_changed_after_fixture_failure": false
+  }
+}
