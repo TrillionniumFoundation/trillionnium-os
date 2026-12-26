@@ -1,0 +1,78 @@
+{
+  "actual996_calculator_window_flight_suffix_xiaomi_readiness_retained": true,
+  "all77_native_and99_runtime_members_equal_actual996": true,
+  "changes": [
+    {
+      "after": {
+        "bytes": 4884,
+        "sha256": "541077f856349e388959e5ea28aa90e78f223b2aaea6989f247fa6624d03032e"
+      },
+      "before": {
+        "bytes": 4884,
+        "sha256": "4d5a3eed52cb76c240ed2839f73f434afac5288617b9dac692e6de6c83adace6"
+      },
+      "path": "AndroidManifest.xml"
+    },
+    {
+      "after": {
+        "bytes": 284958,
+        "sha256": "5c0268a4f1c9924d7669ef032575e5e55c0190f83a2db21e6a801baf0607a370"
+      },
+      "before": {
+        "bytes": 283300,
+        "sha256": "a1780ab2f99d90a0c1836f73259b39429611ae4c92c41f6127186b81db2e0a74"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    }
+  ],
+  "compiled_app": {
+    "bytes": 7686234,
+    "sha256": "3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741"
+  },
+  "earlier_qwen_origin_mini5_import_and_cleanup_retained": true,
+  "exact_original_source_bytes": true,
+  "independent_source_audit": {
+    "original_job": "1a2b4071659-d253-33d12",
+    "result": {
+      "bytes": 13106,
+      "sha256": "82912381003debc3b459098ad82decd42394add8615438b329c7125e89660b09"
+    }
+  },
+  "installation_facts": "ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json",
+  "java_source_count": 571,
+  "new_builds": 0,
+  "new_qualification_replays": 0,
+  "new_signatures": 0,
+  "original_build_result": "ORIGINAL-BUILD-RESULT997.json",
+  "original_build_reuse": "PUBLIC-BUILD-REUSE997.json",
+  "original_source_patch": {
+    "bytes": 3508,
+    "sha256": "e1ea93ed92039f1b8fef46edbd5eeb98d6236f2ff946ac4e0ed6a0710f41ce67"
+  },
+  "phone_operations": 0,
+  "production_source_modified_for_publication": false,
+  "public_predecessor_version": 996,
+  "qualification": "PUBLIC-QUALIFICATION997.json",
+  "recipe_projection": "PUBLIC-RECIPE-COMPARISON997.json",
+  "schema": "hepta.actual997.public-source-provenance.v1",
+  "signed_apk": {
+    "bytes": 80519384,
+    "sha256": "107a8b54c11672181898143d6fd04932fa272e21811f728e04f1545b8e67e885"
+  },
+  "source_added": [],
+  "source_assembly_record": {
+    "bytes": 2475,
+    "sha256": "f041b372fbd4a65463d083a0f1fb2eb2ea6920f9e6a9c96db62fd326bf21ac7b"
+  },
+  "source_changed": 2,
+  "source_count": 860,
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+  },
+  "source_parent_version": 996,
+  "source_removed": [],
+  "source_unchanged": 858,
+  "version_code": 997,
+  "version_name": "0.997.0-local-bg-litert"
+}
