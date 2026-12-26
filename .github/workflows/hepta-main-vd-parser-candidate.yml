@@ -1,0 +1,37 @@
+name: Hepta Main VD omitted Visible parser candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact workflow revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch the immutable production source ancestor
+        run: git fetch --no-tags --depth=1 origin efd4ad0a0a1e5b26942428a30363acc4a836230b
+      - name: Compile real source closure and run authored parser fixtures
+        env:
+          QUALIFICATION_OUT: ${{ runner.temp }}/hepta-main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 -I projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/candidates/main-vd-omitted-visible630-r1/ci/run_parser.py "$QUALIFICATION_OUT"
+      - name: Retain complete compiler and replay results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}/*.json
+            ${{ runner.temp }}/hepta-main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}/*.stdout
+            ${{ runner.temp }}/hepta-main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}/*.stderr
+            ${{ runner.temp }}/hepta-main-vd-parser-${{ github.run_id }}-${{ github.run_attempt }}/fixtures/
+          if-no-files-found: warn
+          retention-days: 14
