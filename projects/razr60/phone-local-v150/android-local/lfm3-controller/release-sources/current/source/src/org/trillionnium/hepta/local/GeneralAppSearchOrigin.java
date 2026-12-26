@@ -14,7 +14,7 @@ final class GeneralAppSearchOrigin {
     private final LiteRtInferenceAdapter.SearchProposal liteProposal;
     private final GeneralAppNativeSearchProposal.Request nativeRequest;
     private final GeneralAppNativeSearchProposal.Proposal nativeProposal;
-    private boolean calendarClaimed;
+    private boolean calendarClaimed,flightQueryClaimed;
 
     private GeneralAppSearchOrigin(GeneralAppSession.Run run,LiteRtInferenceAdapter.SearchRequest request,
             LiteRtInferenceAdapter.SearchProposal proposal)throws Exception {
@@ -85,6 +85,11 @@ final class GeneralAppSearchOrigin {
     }
     synchronized void claimCalendar()throws Exception {
         requireCurrent();need(!calendarClaimed,"CALENDAR_ORIGIN_ALREADY_CONSUMED");calendarClaimed=true;
+    }
+    synchronized boolean flightQueryClaimed(){return flightQueryClaimed;}
+    synchronized void claimFlightQuery()throws Exception {
+        requireCurrent();need(calendarClaimed&&!flightQueryClaimed,"ONE_QUERY_AFTER_ORIGINAL_CALENDAR");
+        flightQueryClaimed=true;
     }
     JSONObject fields()throws Exception {requireCurrent();return spec.parseProposal(rawText);}
     void requireLiteRt(LiteRtInferenceAdapter.SearchRequest request,LiteRtInferenceAdapter.SearchProposal proposal)throws Exception {

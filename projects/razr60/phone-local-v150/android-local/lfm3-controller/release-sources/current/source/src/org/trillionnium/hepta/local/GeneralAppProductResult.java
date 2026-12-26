@@ -47,6 +47,8 @@ final class GeneralAppProductResult {
         result.put("owner_sha256",goal.ownerSha256);result.put("goal_contract_sha256",goal.contractSha256);
         result.put("recognition",goal.recognition);
         if(goal.detailRequired){result.put("detail_required",true);result.put("search_component_verified",false);}
+        if(goal.specificationsRequired){result.put("specifications_required",true);result.put("visible_specification_fields_verified",false);
+            result.put("complete_specification_catalog_verified",false);}
         if(!goal.legacy){result.put("query_parameter_sources",goal.evidence());result.put("search_result_fact_verified",false);
             result.put("verification_scope","this task typed, read back and submitted the literal query; current search-card titles and displayed prices or explicit empty results");}
         if(!validContext(goal,context))return finish(result,"current_general_window_binding_required");
@@ -59,12 +61,21 @@ final class GeneralAppProductResult {
         if(goal.detailRequired&&detail!=null&&detail.hasAccepted()){
             Map<String,Object> actual=detail.facts(context,nodes,now,cancelled);
             if(actual==null)return finish(result,"selected_current_detail_title_price_and_text_required");
+            if(goal.specificationsRequired){
+                Map<String,Object> specifications=ProductSpecificationFields.inspect(actual);
+                if(specifications==null)return finish(result,"selected_current_detail_visible_specification_fields_required");
+                result.put("visible_specification_fields",specifications);result.put("visible_specification_fields_verified",true);
+            }
             result.put("result_fields",actual);result.put("observed_apk_version",VERSION);result.put("observed_base_apk_sha256",BASE_APK);
             result.put("displayed_price_fact_verified",true);result.put("this_task_submitted_query_verified",true);
             result.put("search_component_verified",true);result.put("detail_page_verified",true);
             result.put("detail_selection",detail.proof());result.put("query_provenance",detail.query());
-            result.put("verification_scope","this task submitted the literal query; one model-selected result card; current same-title detail display price and visible detail text");
-            result.put("verified",true);return finish(result,"this_task_selected_current_detail_independently_verified");
+            result.put("verification_scope",goal.specificationsRequired
+                    ?"this task submitted the literal query; one model-selected result card; current same-title detail price and visible labeled specification fields; selected SKU and complete catalogue not verified"
+                    :"this task submitted the literal query; one model-selected result card; current same-title detail display price and visible detail text");
+            result.put("verified",true);return finish(result,goal.specificationsRequired
+                    ?"this_task_selected_current_detail_and_visible_specifications_independently_verified"
+                    :"this_task_selected_current_detail_independently_verified");
         }
         Map<String,Object> facts=goal.legacy?XiaomiSearchCardFacts.inspect(nodes,pkg,number(context,"window_id").intValue(),bounds)
                 :XiaomiProductSearchResults.inspect(nodes,pkg,number(context,"window_id").intValue(),bounds,goal.query);
@@ -103,12 +114,16 @@ final class GeneralAppProductResult {
         value.put("scope",result.get("verification_scope"));value.put("reason",result.get("reason"));
         value.put("this_task_submitted_query_verified",result.get("this_task_submitted_query_verified"));
         value.put("query_rule",(ProductRequest.RECOGNITION.equals(result.get("recognition"))
-                ||ProductRequest.DETAIL_RECOGNITION.equals(result.get("recognition")))
+                ||ProductRequest.DETAIL_RECOGNITION.equals(result.get("recognition"))||ProductRequest.SPECIFICATION_RECOGNITION.equals(result.get("recognition")))
                 ?"Type the exact original query into the offered search editor, reobserve its text, then use the normal search control (not the mode toggle). A preexisting result card is not proof of this task."
                 :"Type the exact original model into the offered search editor, reobserve its text, then use the normal search control (not the mode toggle). A preexisting result card is not proof of this task.");
         if(Boolean.TRUE.equals(result.get("detail_required"))){
             value.put("detail_required",true);value.put("detail_page_verified",result.get("detail_page_verified"));
             value.put("next_requirement","The search component alone is incomplete. Choose one actual offered result card whose title contains the exact original query literal. Only that card can be opened. No address, SKU, cart, order or payment action is offered; current detail facts must be independently read after the accepted click.");
+        }
+        if(Boolean.TRUE.equals(result.get("specifications_required"))){
+            value.put("specifications_required",true);value.put("visible_specification_fields_verified",result.get("visible_specification_fields_verified"));
+            value.put("specification_requirement","Current same-product visible labeled parameter fields must be independently read. A model name, marketing text, search-card price or choose-SKU control is insufficient. No SKU, cart, order or payment action is offered.");
         }
         if(Boolean.TRUE.equals(result.get("verified"))||Boolean.TRUE.equals(result.get("search_component_verified"))){
             Map<?,?> facts=(Map<?,?>)result.get("result_fields");

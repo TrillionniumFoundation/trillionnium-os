@@ -18,6 +18,9 @@ final class ProductRequest {
     static final String DETAIL_SCHEMA="hepta.product-readonly-detail-request.v1";
     static final String DETAIL_RECOGNITION="complete_literal_xiaomi_search_current_detail.v1";
     static final String DETAIL_SCOPE="read_only_search_select_one_current_card_and_product_detail";
+    static final String SPECIFICATION_SCHEMA="hepta.product-readonly-specification-request.v1";
+    static final String SPECIFICATION_RECOGNITION="complete_literal_xiaomi_search_current_specifications.v1";
+    static final String SPECIFICATION_SCOPE="read_only_search_select_one_current_card_and_visible_specification_fields";
     static final String DETAIL_OWNER="在小米商城搜索小米手环，查看真实商品名称、价格和商品详情。不加入购物车，不提交订单，不支付。";
     private static final String PREFIX="(?:请)?(?:帮我)?(?:(?:在|用)小米商城(?:APP|App|app|应用)?(?:里|中|上)?|打开小米商城(?:APP|App|app|应用)?[，,]?[ ]*)(?:搜索|查询|查找)(?:一下)?[ ]*";
     private static final String RESTRICTIONS="只查询[，,]不购买[、，,]不提交订单[、，,]不支付[。.]?";
@@ -29,19 +32,24 @@ final class ProductRequest {
     private static final String DETAIL_SUFFIX="[，,][ ]*查看真实商品名称[、，,]价格和商品详情[。.]不加入购物车[，,]不提交订单[，,]不支付[。.]";
     private static final Pattern DETAIL_OWNER_PATTERN=Pattern.compile(PREFIX+"(?:“([^”\\r\\n]+)”|\"([^\"\\r\\n]+)\"|([^“”\"，,。；;\\r\\n]+?))"+DETAIL_SUFFIX);
     private static final Pattern OWNER=Pattern.compile(PREFIX+"(?:“([^”\\r\\n]+)”|\"([^\"\\r\\n]+)\"|([^“”\"，,。；;\\r\\n]+?))"+SUFFIX);
+    private static final Pattern BROWSE_OWNER=Pattern.compile(PREFIX+"(?:“([^”\\r\\n]+)”|\"([^\"\\r\\n]+)\"|([^“”\"，,。；;\\r\\n]+?))[，,][ ]*([^\\r\\n]+)");
     final String owner,ownerSha256,packageName,query,recognition,contractSha256;
     final int queryStartUtf16,queryEndUtf16;
-    final boolean legacy,readOnlyToolsEligible,detailRequired;
+    final boolean legacy,readOnlyToolsEligible,detailRequired,specificationsRequired;
     private ProductRequest(String owner,String pkg,String query,int start,int end,NativeAppGoal prior){
         this(owner,pkg,query,start,end,prior,false);
     }
     private ProductRequest(String owner,String pkg,String query,int start,int end,NativeAppGoal prior,boolean detail){
+        this(owner,pkg,query,start,end,prior,detail,false);
+    }
+    private ProductRequest(String owner,String pkg,String query,int start,int end,NativeAppGoal prior,boolean detail,boolean specifications){
         this.owner=owner;ownerSha256=sha(owner);packageName=pkg;this.query=query;
         queryStartUtf16=start;queryEndUtf16=end;legacy=prior!=null;
         detailRequired=!legacy&&detail&&NativeAppGoal.XIAOMI_PACKAGE.equals(pkg);
-        recognition=legacy?prior.recognition:detailRequired?DETAIL_RECOGNITION:RECOGNITION;
+        specificationsRequired=detailRequired&&specifications;
+        recognition=legacy?prior.recognition:specificationsRequired?SPECIFICATION_RECOGNITION:detailRequired?DETAIL_RECOGNITION:RECOGNITION;
         readOnlyToolsEligible=!legacy||GeneralAppProductResult.READ_ONLY_RECOGNITION.equals(prior.recognition);
-        contractSha256=legacy?prior.contractSha256:sha((detailRequired?DETAIL_SCHEMA:SCHEMA)+"\n"+ownerSha256+"\n"+pkg+"\n"+start+"\n"+end+"\n"+sha(query));
+        contractSha256=legacy?prior.contractSha256:sha((specificationsRequired?SPECIFICATION_SCHEMA:detailRequired?DETAIL_SCHEMA:SCHEMA)+"\n"+ownerSha256+"\n"+pkg+"\n"+start+"\n"+end+"\n"+sha(query));
     }
     static ProductRequest parse(String owner,String pkg){
         if(owner==null||!NativeAppGoal.XIAOMI_PACKAGE.equals(pkg))return null;
@@ -55,6 +63,15 @@ final class ProductRequest {
             if(!literal(query)||g==3&&query.matches("(?s).*(?:然后|并且|接着|再帮|并帮|提交订单|下单|付款|支付|购买|登录|发送|删除|加入购物车).*"))return null;
             return new ProductRequest(owner,pkg,query,detail.start(g),detail.end(g),null,true);
         }
+        Matcher browse=BROWSE_OWNER.matcher(owner);
+        if(browse.matches()){
+            int requirements=browseRequirements(browse.group(4));
+            if(requirements!=0){
+                int g=browse.group(1)!=null?1:browse.group(2)!=null?2:3;String query=browse.group(g);
+                if(!literal(query)||g==3&&query.matches("(?s).*(?:然后|并且|接着|再帮|并帮|提交订单|下单|付款|支付|购买|登录|发送|删除|加入购物车).*"))return null;
+                return new ProductRequest(owner,pkg,query,browse.start(g),browse.end(g),null,true,requirements==2);
+            }
+        }
         Matcher m=OWNER.matcher(owner);if(!m.matches())return null;
         int group=m.group(1)!=null?1:m.group(2)!=null?2:3;
         String query=m.group(group);
@@ -64,6 +81,42 @@ final class ProductRequest {
         if(group==3&&(query.matches("(?s).*(?:然后|并且|接着|再帮|并帮|提交订单|下单|付款|支付|购买|登录|发送|删除|加入购物车).*")
                 ||query.indexOf('；')>=0||query.indexOf(';')>=0))return null;
         return new ProductRequest(owner,pkg,query,m.start(group),m.end(group),null);
+    }
+    /** Complete bounded requirement/restriction clauses, in any listed order.
+     * Unknown clauses are never dropped. Query text remains the original span. */
+    static int browseRequirements(String tail){
+        if(tail==null||tail.isEmpty()||tail.length()>800)return 0;
+        for(int i=0;i<tail.length();i++)if(Character.isISOControl(tail.charAt(i))
+                ||Character.getType(tail.charAt(i))==Character.FORMAT)return 0;
+        String[] chunks=tail.split("[、，,。.;；]",-1);if(chunks.length>18)return 0;
+        java.util.Set<String> fields=new java.util.HashSet<>(),restrictions=new java.util.HashSet<>();
+        boolean reading=false;
+        for(int i=0;i<chunks.length;i++){
+            String part=chunks[i].trim();
+            if(part.isEmpty()){if(i==chunks.length-1)continue;return 0;}
+            String restriction=null;
+            if(part.matches("只浏览|仅浏览|只做浏览|仅做浏览|只查看|仅查看|只做搜索与预览|只做搜索和预览|只搜索与浏览|只搜索和浏览"))restriction="browse";
+            else if(part.matches("不加入购物车|不加购物车|不要加入购物车|不要加购物车"))restriction="cart";
+            else if(part.matches("不提交订单|不下单|不要提交订单|不要下单"))restriction="order";
+            else if(part.matches("不支付|不付款|不要支付|不要付款"))restriction="payment";
+            else if(part.matches("不购买|不要购买"))restriction="purchase";
+            if(restriction!=null){if(!restrictions.add(restriction))return 0;continue;}
+            if(part.startsWith("查看")||part.startsWith("读取")){
+                if(reading)return 0;reading=true;part=part.substring(2).trim();
+            }
+            if(!reading||part.isEmpty())return 0;
+            for(String item:part.split("[和及与]",-1)){
+                String field=null,value=item.trim();
+                if(value.matches("真实商品名称|实际商品名称|商品名称|商品名|名称"))field="name";
+                else if(value.matches("真实价格|当前价格|页面价格|展示价格|价格|售价"))field="price";
+                else if(value.matches("商品规格|产品规格|规格参数|产品参数|规格|参数"))field="specifications";
+                else if(value.matches("商品详情|产品详情|详情|商品说明"))field="detail";
+                if(field==null||!fields.add(field))return 0;
+            }
+        }
+        if(!reading||!fields.contains("name")||!fields.contains("price")
+                ||!restrictions.contains("cart")||!restrictions.contains("order")||!restrictions.contains("payment"))return 0;
+        return fields.contains("specifications")?2:fields.contains("detail")?1:0;
     }
     static boolean literal(String query){
         if(query==null||query.isEmpty()||query.length()>MAX_QUERY_UTF16||!query.equals(query.trim())
@@ -76,11 +129,12 @@ final class ProductRequest {
     }
     Map<String,Object> evidence(){
         Map<String,Object> v=new LinkedHashMap<>();
-        v.put("schema",detailRequired?DETAIL_SCHEMA:SCHEMA);v.put("recognition",recognition);v.put("package",packageName);
+        v.put("schema",specificationsRequired?SPECIFICATION_SCHEMA:detailRequired?DETAIL_SCHEMA:SCHEMA);v.put("recognition",recognition);v.put("package",packageName);
         v.put("owner_sha256",ownerSha256);v.put("query_start_utf16",queryStartUtf16);v.put("query_end_utf16",queryEndUtf16);
         v.put("query_literal",query);v.put("query_sha256",sha(query));v.put("query_utf8_bytes",query.getBytes(StandardCharsets.UTF_8).length);
-        v.put("query_limit_utf16",MAX_QUERY_UTF16);v.put("permission_scope",detailRequired?DETAIL_SCOPE:"read_only_search_and_current_results");
+        v.put("query_limit_utf16",MAX_QUERY_UTF16);v.put("permission_scope",specificationsRequired?SPECIFICATION_SCOPE:detailRequired?DETAIL_SCOPE:"read_only_search_and_current_results");
         if(detailRequired)v.put("detail_required",true);
+        if(specificationsRequired){v.put("specifications_required",true);v.put("specifications_scope","current_visible_labeled_fields_only");}
         v.put("source","complete_original_owner_literal_span");v.put("contract_sha256",contractSha256);
         v.put("grants_action_authority",false);return Collections.unmodifiableMap(v);
     }

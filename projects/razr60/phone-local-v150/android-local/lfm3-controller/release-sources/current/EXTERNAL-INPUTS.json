@@ -50,26 +50,26 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "complete_owner_build_bound": true,
-  "current_native_added": 2,
-  "current_native_parent_version": 637,
+  "current_native_added": 1,
+  "current_native_parent_version": 990,
   "current_native_replaced": 0,
-  "current_native_retained": 74,
+  "current_native_retained": 76,
   "expected_application_classes": {
-    "bytes": 456020,
-    "sha256": "5b22ecbf3eb5814e20c1debb2c264cc07b8ac0d992c0cb2037bb45eccf705984"
+    "bytes": 458371,
+    "sha256": "b8c6bdceb6017e2358ee0e567bb3dbcd1d68d2b93a6dcf838f33641d4c41d82e"
   },
   "expected_application_dex": {
-    "bytes": 8153940,
-    "sha256": "369bacf6e5a527b9cfe8cbb4b7bbe6b6e7b06ab48979683dbd85950848d0bd82"
+    "bytes": 8218184,
+    "sha256": "f518d5d6d8a6be05a603bb2bf8d8cb4a966ffd2ec18df1eb16e51a907b0e4d2a"
   },
   "expected_public_identity": {
-    "bytes": 130129,
-    "sha256": "daf853765b77ce18205e067e85939b215cf8946af2603d2c17a4e3851175f366"
+    "bytes": 130581,
+    "sha256": "61c5c9335088d595e35b5b5b3565489ce4876aa3a48c766704cd0d2da9fb1171"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "f66a8cb5a6d7a31e7fca9c6e9ba697a9a2326b8710367f9b4338955c2e320d6d"
+      "sha256": "9ac9ea78aeddcf425a1b0240aa23c1412dce0db7c9bb67edb0770c68bfcaeb39"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -81,32 +81,28 @@
     }
   },
   "native_addition_members": {
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
-      "bytes": 136776,
-      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
-    },
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
-      "bytes": 136776,
-      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
     }
   },
-  "native_parent_manifest": "NATIVE-RUNTIME637.json",
+  "native_parent_manifest": "NATIVE-RUNTIME990.json",
   "owner_complete_jar": {
-    "bytes": 7594591,
-    "sha256": "ebc3c939e6118e51c0990b2baf024ae06dbada87375f05046a777f32ca9cf5eb"
+    "bytes": 7650898,
+    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
   },
   "owner_complete_unsigned_apk": {
-    "bytes": 80397061,
-    "sha256": "4f1d6b8c46adcd80a19ca792b4911161fabf736dc390bb514cec1463845ad43c"
+    "bytes": 80484511,
+    "sha256": "ad3c4714a0b9e9f511c6d0c1b1b50be838f4a69408f71662b3b816e1c055432f"
   },
-  "owner_payload_count": 103,
+  "owner_payload_count": 104,
   "private_benchmark_corpus_included": false,
   "private_packaging_performed": false,
-  "production_source_parent_version": 637,
-  "public_metadata_bound_to_actual640": true,
-  "public_payload_count": 103,
-  "public_projection_parent_version": 635,
-  "public_runtime_member_count": 98,
+  "production_source_parent_version": 990,
+  "public_metadata_bound_to_actual991": true,
+  "public_payload_count": 104,
+  "public_projection_parent_version": 640,
+  "public_runtime_member_count": 99,
   "repository_build_entry_reexecuted_for_this_projection": false,
   "runtime_members": {
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
@@ -256,6 +252,10 @@
     "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
       "bytes": 136776,
       "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
+    },
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
     },
     "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
       "bytes": 136776,
@@ -504,10 +504,10 @@
   },
   "schema": "hepta.public-successor.external-inputs.v1",
   "source_manifest": {
-    "bytes": 157555,
-    "sha256": "0819c3d86c8eb39064b93df5678bfb1d39013ddb443abeb307d74687d484814f"
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
   },
-  "source_parent_version": 637,
+  "source_parent_version": 990,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -536,6 +536,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 640,
-  "version_name": "0.640.0-local-bg-litert"
+  "version_code": 991,
+  "version_name": "0.991.0-local-bg-litert"
 }

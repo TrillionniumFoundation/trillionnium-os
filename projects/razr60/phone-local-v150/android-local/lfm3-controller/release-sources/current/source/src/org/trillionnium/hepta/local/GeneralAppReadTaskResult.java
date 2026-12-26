@@ -359,10 +359,16 @@ final class GeneralAppReadTaskResult {
     static JSONObject prompt(JSONObject proof)throws Exception{
         need(proof!=null&&SCHEMA.equals(s(proof,"schema"))&&yes(proof,"supported"),"GENERAL_READ_PROMPT");
         JSONObject intent=proof.getJSONObject("intent");
-        return new JSONObject().put("kind",s(intent,"kind")).put("literal",s(intent,"literal"))
+        JSONObject presented=new JSONObject().put("kind",s(intent,"kind")).put("literal",s(intent,"literal"))
                 .put("verified",yes(proof,"verified")).put("reason",s(proof,"reason"))
                 .put("grants_action_authority",false)
                 .put("scope","Use only currently offered tools. Preserve the original literal. History, suggestions and model reports do not prove results. If reason is empty_result_stability_pending, use an offered wait for another independent observation; do not introduce extra input.");
+        // Presentation only. This does not add an offered node, accept an input,
+        // retry a stopped task, or change the independent completion proof.
+        if("search".equals(s(intent,"kind"))&&!yes(proof,"verified")
+                &&"no_accepted_literal_query_edit".equals(s(proof,"reason")))
+            presented.put("next_requirement","本次原词尚未输入。先用当前允许的搜索入口进入编辑页，在新AX允许后原样输入literal，再用当前允许的提交控件查询并读回。滚动首页或推荐不算搜索；无可用入口则如实partial/failure。");
+        return presented;
     }
     private static boolean id(String s){return s!=null&&s.matches("[0-9a-f]{32}");}
     private static boolean uuid(String s){return s!=null&&s.matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");}

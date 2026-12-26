@@ -1,0 +1,97 @@
+{
+  "business_phone_qualified": false,
+  "case_invocations": 1188,
+  "checks": 2906,
+  "limitations": [
+    "Invocations include overlapping legacy suites and31 previously executed native HOST contracts.",
+    "No Phone business, live Binder, SDK/model execution, or numerical equivalence is certified.",
+    "Controller publication and installed-current admission remain separate.",
+    "Mini/Xiaomi retains its original396-case subtotal and adds41 newly executed nested-editor cases; paired assertions overlap other legacy cases."
+  ],
+  "model_executions": 0,
+  "native_contract_cases_previously_executed": 31,
+  "numerical_equivalence_proven": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_fixture_bytes_distributed": false,
+  "production_jar": {
+    "bytes": 7650898,
+    "sha256": "05f10ff66a541f0f5189214cc94e56dabda5d8b1e2f1f91688385ec115d46a18"
+  },
+  "production_overlay": false,
+  "production_sources_recompiled": false,
+  "qualification_receipt": {
+    "bytes": 64381,
+    "sha256": "55449ec2a81d45b950dfc43bc9e938fc548a5ec8dd41a983c58d2504dfd479f1"
+  },
+  "schema": "hepta.public991.fulljar-qualification-summary.v1",
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "f716301673e07ce4be042f1c74df3416d727906808f385ccaf924087628615be"
+  },
+  "suites": [
+    {
+      "case_count": 239,
+      "checks": 414,
+      "result": {
+        "bytes": 12456,
+        "sha256": "22d4ddc68771439cff80e5cca3a3435e53e4726ce4d81970b23ec4d39613067f"
+      },
+      "role": "engine_oplower0"
+    },
+    {
+      "case_count": 14,
+      "checks": 76,
+      "result": {
+        "bytes": 8512,
+        "sha256": "a62cd1ad28e64c0e0c66b6ccc3f1589e43a254b85e96af56759d10434b058fa3"
+      },
+      "role": "jd_query_guidance"
+    },
+    {
+      "case_count": 22,
+      "checks": 152,
+      "result": {
+        "bytes": 8948,
+        "sha256": "7e8a56cd70f9508c54c7795f147f00df7a80198eb882830f2c2d1f0400842441"
+      },
+      "role": "stale_observability"
+    },
+    {
+      "case_count": 177,
+      "checks": 277,
+      "result": {
+        "bytes": 5917,
+        "sha256": "f9c7c0378f3dfa701a4e734b1779e517e9afc487c05c61390c8958a8a9c4a159"
+      },
+      "role": "typed_flight_query"
+    },
+    {
+      "case_count": 116,
+      "checks": 118,
+      "result": {
+        "bytes": 8910,
+        "sha256": "21b3659a22dd660a0a8bb92f77df031c24af3f2b4e86e5dc4b7b416fa78266bd"
+      },
+      "role": "typed_flight_pair"
+    },
+    {
+      "case_count": 183,
+      "checks": 350,
+      "result": {
+        "bytes": 50535,
+        "sha256": "b7dedb0d04987294472daeba02aa1c979fd72a9b26d3d78d209cbdc6aaa9591b"
+      },
+      "role": "gemma_calculator"
+    },
+    {
+      "case_count": 437,
+      "checks": 1519,
+      "result": {
+        "bytes": 27013,
+        "sha256": "056ae8804d3f61a86ca15a9c57108bfbfeae2d18119afcff7a09ba4f21fd1ad0"
+      },
+      "role": "mini_xiaomi"
+    }
+  ]
+}

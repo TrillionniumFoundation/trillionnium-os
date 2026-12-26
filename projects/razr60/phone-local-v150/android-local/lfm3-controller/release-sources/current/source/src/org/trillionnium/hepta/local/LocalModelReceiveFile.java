@@ -41,8 +41,10 @@ final class LocalModelReceiveFile implements AutoCloseable {
         if(ASSET.bundle||ASSET.pin==null||ASSET.pin.bytes!=BYTES||!SHA256.equals(ASSET.pin.sha256)
                 ||!FILENAME.equals(ASSET.pin.filename))throw new IllegalStateException("fixed receiver asset differs");
     }
-    /** Eleven exact staged assets; callers supply no paths, sizes, digests or profile overrides. */
+    /** Eleven retained single assets and 29 fixed Mini5 members; no caller-supplied pins. */
     static LocalModelImportAsset fixedAsset(String id){
+        LocalModelImportAsset mini5=Mini5StagedImportBundle.memberById(id);
+        if(mini5!=null){Mini5StagedImportBundle.requireMemberPins(mini5);return mini5;}
         ModelProfile profile;boolean projector=false;
         if((ModelProfile.LFM3.id+"/model").equals(id))profile=ModelProfile.LFM3;
         else if((ModelProfile.LFM25_8B_A1B.id+"/model").equals(id))profile=ModelProfile.LFM25_8B_A1B;

@@ -1,0 +1,7 @@
+# GDN1 / OPLOWER0 隔离诊断
+
+这里保留实际编译使用的两份新增／修改native源码和两份合成HOST测试源码。完整worker其余40份源码、SDK、NDK与链接依赖仍须按原构建来源提供；没有将私有fixture、模型或二进制资产放入本目录。
+
+新增worker固定137848字节，SHA-256为8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651；只新增此成员，不替换正常生产worker。GGML_HEXAGON_OPLOWER=0仅关闭对应root lowering，仍可能调用接受F16的内核。
+
+C测试只验证环境设置／拒绝／回读边界；Java测试在真实完整991 JAR上验证枚举、worker与receipt身份。它们不是设备数值验收。保持原六项CPU/HTP阈值；HOST通过不表示修复Qwen数值差异。

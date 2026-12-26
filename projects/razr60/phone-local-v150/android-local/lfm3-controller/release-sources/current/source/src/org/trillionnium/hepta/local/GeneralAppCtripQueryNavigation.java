@@ -6,17 +6,18 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Presentation for three actually observed pinned Ctrip pages. It only names
- * one current node and removes choices from the already bounded menu. No node,
- * input permit, native Frame, model response or business result is made. The
- * original policy, model selection, live AX continuity and final reads remain
- * mandatory. Phone/account contents never identify or authorize navigation. */
+/** Exact navigation roles for observed pinned Ctrip pages. The SMS branch
+ * additionally classifies its one title-bar resource after a complete layout
+ * match; other controls and DENY remain unchanged. No node, live input permit,
+ * native Frame, model response or business result is made. Model selection,
+ * original restrictions, full AX continuity and final reads stay mandatory.
+ * Account text and input hints never identify or authorize SMS navigation. */
 final class GeneralAppCtripQueryNavigation {
     static final String PACKAGE="ctrip.android.view",PREFIX=PACKAGE+":id/";
     static final long VERSION=1779L;
     static final String APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
     private static final String[] TILES={"hotel","flight","train","travel","strategy","apartment","package","bus","tickets","food","hotel_booking","airport_transfer","car","visa","finance"};
-    private static final String[] OTHER_FLIGHT={"bt_submit_inquire","tv_depart_city","tv_arrival_city","tv_depart_date","calendar_list","calendar_month_title_left_tv","tvLoginTitle","tvDoLogin"};
+    private static final String[] OTHER_FLIGHT={"bt_submit_inquire","tv_depart_city","tv_arrival_city","tv_depart_date","calendar_list","calendar_month_title_left_tv"};
     private static final String[] RESULT_ROLES={"单程列表页","列表页头部重新搜索","单程TripSwitcherCity","单程TripSwitcherDate"};
     private GeneralAppCtripQueryNavigation(){}
 
@@ -32,8 +33,9 @@ final class GeneralAppCtripQueryNavigation {
             for(CtripFlightFields.Node node:tree.nodes)
                 for(String role:RESULT_ROLES)need(!role.equals(node.resource)&&!role.equals(node.description));
             boolean home=tree.has(PREFIX+"home_grid_flight_widget"),search=tree.has(PREFIX+"search_main_input2"),login=tree.has(PREFIX+"bLoginBtn");
-            need((home?1:0)+(search?1:0)+(login?1:0)==1);
-            return home?home(tree,raw):search?search(tree,raw):login(tree,raw);
+            boolean sms=tree.has(PREFIX+"llLogin")||tree.has(PREFIX+"tvLoginTitle")||tree.has(PREFIX+"tvDoLogin");
+            need((home?1:0)+(search?1:0)+(login?1:0)+(sms?1:0)==1);
+            return home?home(tree,raw):search?search(tree,raw):sms?sms(tree,raw):login(tree,raw);
         }catch(Exception unrecognized){return null;}
     }
 
@@ -106,6 +108,61 @@ final class GeneralAppCtripQueryNavigation {
                 "当前是登录页，原任务只查询航班。请用现有返回离开登录；不选择登录、注册或协议。没有可用查询路线时报告partial，不能声称完成。");
     }
 
+    /** Exact structure of the observed SMS page in the pinned installation.
+     * The known title-bar resource supplies the navigation role; no unseen
+     * arrow, account value or screenshot is inferred. All other controls stay
+     * outside the offered menu. Live query custody is checked separately. */
+    private static Match sms(CtripFlightFields.Tree tree,Map<String,JSONObject> raw)throws Exception{
+        String[][] layout={
+            {"0","FrameLayout",""},{"0/0","FrameLayout",""},{"0/0/0","VideoView","vvLoginBG"},
+            {"0/0/1","LinearLayout","llLogin"},{"0/0/1/0","ImageView","ivTitleBarLeftBtn"},
+            {"0/0/1/1","TextView","tvTitleBarRightBtn"},{"0/0/1/2","TextView","tvLoginTitle"},
+            {"0/0/1/3","TextView","tvLoginSubTitle"},{"0/0/1/4","LinearLayout","llCountryCode"},
+            {"0/0/1/5","EditText",""},{"0/0/1/6","TextView","tvDoLogin"},
+            {"0/0/1/7","TextView","tvLeftBtn"},{"0/0/1/8","TextView","tvRightBtn"},
+            {"0/0/1/9","ImageView","ivLoginWechat"},{"0/0/1/10","ImageView","ivLoginQQ"},
+            {"0/0/1/11","ImageView","ivLoginMore"},{"0/0/1/12","RelativeLayout","rlSelectIcon"},
+            {"0/0/1/13","TextView","tvServiceProtocolRemark"},{"0/0/1/14","TextView","tvServiceProtocol"},
+            {"0/0/1/15","TextView",""},{"0/0/1/16","TextView","tvServicePolicy"},
+            {"0/0/1/4/0","TextView","tvCountryCode"},{"0/0/1/12/0","ImageView","ivSelectIcon"}};
+        need(tree.nodes.size()==layout.length);
+        CtripFlightFields.Node root=tree.path("0"),container=tree.id(PREFIX+"llLogin");
+        for(String[] role:layout){
+            CtripFlightFields.Node n=tree.byPath.get(role[0]);
+            need(n!=null&&("android.widget."+role[1]).equals(n.clazz)
+                    &&(role[2].isEmpty()?"":PREFIX+role[2]).equals(n.resource)
+                    &&n.visible&&!n.password&&!n.scrollable&&!n.checkable&&!n.checked&&!n.selected
+                    &&n.left>=root.left&&n.top>=root.top&&n.right<=root.right&&n.bottom<=root.bottom
+                    &&n.right>n.left&&n.bottom>n.top
+                    &&(n.enabled||"tvDoLogin".equals(role[2]))
+                    &&n.editable=="0/0/1/5".equals(n.path));
+            JSONObject row=raw.get(n.id);
+            for(String key:new String[]{"visible","enabled","clickable","editable","password","scrollable","focused",
+                    "selected","checkable","checked","heading","collection","showing_hint_text"})need(row.get(key) instanceof Boolean);
+            need(Boolean.FALSE.equals(row.get("heading"))&&Boolean.FALSE.equals(row.get("collection")));
+            if(!"0".equals(n.path)){
+                CtripFlightFields.Node parent=tree.byId.get(n.parent);
+                need(parent!=null&&n.left>=parent.left&&n.top>=parent.top
+                        &&n.right<=parent.right&&n.bottom<=parent.bottom);
+            }
+        }
+        need(container.left==root.left&&container.top==root.top&&container.right==root.right&&container.bottom==root.bottom);
+        CtripFlightFields.Node back=tree.id(PREFIX+"ivTitleBarLeftBtn"),title=tree.id(PREFIX+"tvLoginTitle");
+        CtripFlightFields.Node phone=tree.path("0/0/1/5"),submit=tree.byPath.get("0/0/1/6");
+        CtripFlightFields.Node agreement=tree.id(PREFIX+"tvServiceProtocolRemark");
+        need(back.click()&&back.children==0&&back.text.isEmpty()&&back.description.isEmpty()
+                &&raw.get(back.id).getString("hint").isEmpty()
+                &&title.usable()&&!title.clickable&&title.children==0&&"手机验证码登录".equals(title.text)
+                &&title.description.isEmpty()&&raw.get(title.id).getString("hint").isEmpty()
+                &&phone.children==0
+                &&submit.children==0&&submit.clickable&&"获取验证码".equals(submit.text)
+                &&agreement.usable()&&!agreement.clickable&&"阅读并同意携程的".equals(agreement.text)
+                &&back.bottom<title.top&&title.bottom<=phone.top&&phone.bottom<=submit.top&&submit.bottom<agreement.top);
+        neutral(raw.get(back.id),true,false,false);
+        return new Match("login_detour",back,"返回",
+                "当前是短信登录页；原任务仅查询航班。仅可选择已核对的现有标题栏返回控件一次，不输入账号、不获取验证码、不登录或同意协议。返回不保证出现游客结果；返回表单或再次登录即报告partial，不能重新查询或声称完成。",true);
+    }
+
     private static void neutral(JSONObject raw,boolean click,boolean scroll,boolean edit)throws Exception{
         need(Boolean.TRUE.equals(raw.get("visible"))&&Boolean.TRUE.equals(raw.get("enabled"))
                 &&Boolean.valueOf(click).equals(raw.get("clickable"))&&Boolean.valueOf(scroll).equals(raw.get("scrollable"))
@@ -119,8 +176,22 @@ final class GeneralAppCtripQueryNavigation {
 
     static final class Match {
         final String phase,nodeId,label,guidance;
+        private final boolean smsBack;
         private Match(String phase,CtripFlightFields.Node node,String label,String guidance){
-            this.phase=phase;nodeId=node.id;this.label=label;this.guidance=guidance;
+            this(phase,node,label,guidance,false);
+        }
+        private Match(String phase,CtripFlightFields.Node node,String label,String guidance,boolean smsBack){
+            this.phase=phase;nodeId=node.id;this.label=label;this.guidance=guidance;this.smsBack=smsBack;
+        }
+        boolean loginBack(CtripFlightFields.Node node){
+            return "login_detour".equals(phase)&&node!=null&&nodeId.equals(node.id)&&node.click()
+                    &&(PREFIX+"ivTitleBarLeftBtn").equals(node.resource)&&"android.widget.ImageView".equals(node.clazz)
+                    &&node.text.isEmpty()&&(smsBack?node.description.isEmpty():"返回".equals(node.description));
+        }
+        GeneralAppActionPolicy.Verdict policy(String id,String action,GeneralAppActionPolicy.Verdict original){
+            return smsBack&&nodeId.equals(id)&&"click".equals(action)
+                    &&(original==GeneralAppActionPolicy.Verdict.ALLOW||original==GeneralAppActionPolicy.Verdict.CONFIRM)
+                    ?GeneralAppActionPolicy.Verdict.ALLOW:original;
         }
         String label(String id,String original){return nodeId.equals(id)?label:original;}
         JSONObject prompt(Set<String> actuallyOffered)throws Exception{

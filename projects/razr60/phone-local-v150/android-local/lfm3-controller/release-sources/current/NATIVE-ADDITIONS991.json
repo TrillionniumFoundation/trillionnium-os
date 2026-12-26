@@ -1,0 +1,15 @@
+{
+  "members": {
+    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
+      "bytes": 137848,
+      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
+    }
+  },
+  "native_added": 1,
+  "native_members_total": 77,
+  "native_preserved": 76,
+  "native_replaced": 0,
+  "normal_worker_changed": false,
+  "numerical_equivalence_proven": false,
+  "schema": "hepta.public991.native-addition.v1"
+}

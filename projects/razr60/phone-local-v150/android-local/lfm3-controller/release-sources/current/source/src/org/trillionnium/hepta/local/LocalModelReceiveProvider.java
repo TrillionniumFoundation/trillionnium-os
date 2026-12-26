@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 import org.json.JSONObject;
 
-/** One authorized receiver for eleven fixed files in ordinary App staging storage. */
+/** One authorized receiver for eleven retained files and 29 fixed Mini5 staging members. */
 public final class LocalModelReceiveProvider extends ContentProvider {
     static final String AUTHORITY="org.trillionnium.hepta.local.model-receive";
     private final Object gate=new Object();
@@ -171,7 +171,7 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if("begin_sico4b_model_v1".equals(method))return fixedAsset("sico4b-model");
         if("begin_sico4b_projector_v1".equals(method))return fixedAsset("sico4b-projector");
         if("begin_gemma4_e2b_litert021_v1".equals(method))return fixedAsset("gemma4-e2b-litert021-model");
-        return null;
+        return Mini5StagedImportBundle.memberByBeginMethod(method);
     }
     private static LocalModelImportAsset fixedAsset(String route){
         if("lfm3".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.LFM3.id+"/model");
@@ -185,6 +185,8 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if("sico4b-model".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.SICO_GUI_4B.id+"/model");
         if("sico4b-projector".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.SICO_GUI_4B.id+"/projector");
         if("gemma4-e2b-litert021-model".equals(route))return LocalModelReceiveFile.fixedAsset(ModelProfile.GEMMA4_E2B_LITERT021.id+"/model");
+        LocalModelImportAsset mini5=Mini5StagedImportBundle.memberByRoute(route);
+        if(mini5!=null)return LocalModelReceiveFile.fixedAsset(mini5.id);
         throw new IllegalArgumentException("fixed receive model route required");
     }
     private static String route(LocalModelImportAsset asset){
@@ -200,6 +202,8 @@ public final class LocalModelReceiveProvider extends ContentProvider {
         if(asset==fixedAsset("sico4b-model"))return "sico4b-model";
         if(asset==fixedAsset("sico4b-projector"))return "sico4b-projector";
         if(asset==fixedAsset("gemma4-e2b-litert021-model"))return "gemma4-e2b-litert021-model";
+        String mini5=Mini5StagedImportBundle.routeOf(asset);
+        if(mini5!=null)return mini5;
         throw new IllegalArgumentException("fixed receive model route required");
     }
     private static void requireAsset(Session session,LocalModelImportAsset asset){

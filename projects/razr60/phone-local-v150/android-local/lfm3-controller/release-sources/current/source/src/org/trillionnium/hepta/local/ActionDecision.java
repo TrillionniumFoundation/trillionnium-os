@@ -199,6 +199,17 @@ public final class ActionDecision {
                 -1,-1,0,null,0,origin);
     }
 
+    /** Only the retained typed Flight child's observed query can use this factory. */
+    static ActionDecision flightQueryWorkflowChild(GeneralAppFlightQueryTool.Child origin,String observation,String node,String label){
+        if(origin==null||observation==null||!OBSERVATION_ID.matcher(observation).matches()
+                ||node==null||!NODE_ID.matcher(node).matches()||!"查询机票".equals(label))
+            throw new IllegalArgumentException("invalid live typed flight query child");
+        ObservedTargetLabels.requireProjectedLabel(label);
+        return new ActionDecision("click",observation,CtripFlightFields.PACKAGE,null,GENERAL_APP_ACTION_SCHEMA,
+                node,label,null,null,null,null,"Original search_flights query child; not another model decision",
+                -1,-1,0,null,0,origin);
+    }
+
     static ActionDecision calendarWorkflowNode(GeneralAppCalendarDateTool.Child origin,String observation,String node,String label){
         if(origin==null||origin.point||observation==null||!OBSERVATION_ID.matcher(observation).matches()
                 ||node==null||!NODE_ID.matcher(node).matches()||label==null||label.isEmpty())

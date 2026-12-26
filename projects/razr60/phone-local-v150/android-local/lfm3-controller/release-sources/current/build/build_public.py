@@ -60,7 +60,7 @@ def put(z, name, raw):
     z.writestr(item, raw, compress_type=(zipfile.ZIP_STORED if name == "resources.arsc" else zipfile.ZIP_DEFLATED), compresslevel=9)
 
 
-ADDITIONS640 = {'lib/arm64-v8a/libhepta_diag_prefill_gdn1.so': {'bytes': 136776, 'sha256': '3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3'}, 'lib/arm64-v8a/libhepta_diag_prefill_gdn2.so': {'bytes': 136776, 'sha256': 'a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b'}}
+ADDITIONS991 = {'lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so': {'bytes': 137848, 'sha256': '8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651'}}
 
 
 def build(args):
@@ -91,15 +91,15 @@ def build(args):
         checked(args.runtime_root / name, row)
     native = {n: row for n, row in runtime.items() if n.endswith(".so")}
     additions = lock["native_addition_members"]
-    need(additions == ADDITIONS640, "exact two isolated GDN diagnostic workers")
-    parent_native = load(root / "NATIVE-RUNTIME637.json")
-    need(parent_native["schema"] == "hepta.public637.retained-native74.v1"
-         and parent_native["version_code"] == 637 and len(parent_native["native_members"]) == 74
-         and native == dict(parent_native["native_members"], **additions), "original74 native bytes plus exact2")
-    need(len(native) == 76 and sum(n.startswith("lib/") for n in native) == 72
+    need(additions == ADDITIONS991, "exact isolated GDN1 OPLOWER0 diagnostic worker")
+    parent_native = load(root / "NATIVE-RUNTIME990.json")
+    need(parent_native["schema"] == "hepta.public990.retained-native76.v1"
+         and parent_native["version_code"] == 990 and len(parent_native["native_members"]) == 76
+         and native == dict(parent_native["native_members"], **additions), "original76 native bytes plus exact1")
+    need(len(native) == 77 and sum(n.startswith("lib/") for n in native) == 73
          and set(n for n in native if n.startswith("assets/")) == {
              "assets/litert021/native/libLiteRt.so", "assets/litert021/native/libLiteRtClGlAccelerator.so",
-             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete72 lib plus4 LiteRT native cohort")
+             "assets/litert021/native/liblitert_jni.so", "assets/litert021/native/liblitertlm_jni.so"}, "complete73 lib plus4 LiteRT native cohort")
     need({n: native.get(n) for n in (
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so", "lib/arm64-v8a/libhepta_mini47_retire.so")} == {
              "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {"bytes": 33480, "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"},
@@ -206,7 +206,7 @@ def build(args):
         need(all(pin(Path(path)) == row for path, row in input_refs.items()), "external input changed during build")
         report.update(passed=True, production_classes_equal=True, application_dex_equal=True,
                       compiled_app=pin(jar), unsigned_apk=pin(apk), public_identity_sha256=hashlib.sha256(identity_raw).hexdigest(),
-                      native_member_count=74, native_lib_member_count=70, native_asset_member_count=4, dependency_dex_equal=True)
+                      native_member_count=77, native_lib_member_count=73, native_asset_member_count=4, dependency_dex_equal=True)
     except Exception as exc:
         report["error"] = type(exc).__name__ + ": " + str(exc)
     dump(out / "RESULT.json", report)

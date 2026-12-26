@@ -159,6 +159,193 @@ final class GeneralAppActionPolicy {
         private static int integer(JSONObject n,String key)throws Exception{Object v=n.get(key);require(v instanceof Integer,"INTEGER_"+key);return (Integer)v;}
         private static void require(boolean value,String code){if(!value)throw new IllegalArgumentException("GENERAL_READ_ONLY_LOGIN_"+code);}
     }
+    /** A restriction on ordinary model input, independent of task/result grammar.
+     * Stable AX roles and a complete same-form authentication context are required.
+     * This class grants no manual-login authority and never reads an editor value
+     * to decide its role. The separate visible ManualCtripLogin path is unchanged. */
+    static final class AuthenticationSurface {
+        final boolean active;
+        private final String owner,task,generation,authorization,target,pkg,graph,windows;
+        private final int user,uid,display,window,androidTask;
+        private final Set<String> fields,forms,dismiss;
+        private AuthenticationSurface(boolean active,String owner,String task,String generation,String authorization,
+                org.trillionnium.hepta.background.ProfileInstallation installation,int display,int window,int androidTask,
+                String graph,String windows,Set<String> fields,Set<String> forms,Set<String> dismiss){
+            this.active=active;this.owner=owner;this.task=task;this.generation=generation;this.authorization=authorization;
+            target=installation.sha256;pkg=installation.packageName;user=installation.profile.userId;uid=installation.fullUid;
+            this.display=display;this.window=window;this.androidTask=androidTask;this.graph=graph;this.windows=windows;
+            this.fields=Collections.unmodifiableSet(new TreeSet<>(fields));this.forms=Collections.unmodifiableSet(new TreeSet<>(forms));
+            this.dismiss=Collections.unmodifiableSet(new TreeSet<>(dismiss));
+        }
+        static AuthenticationSurface inspect(String originalOwner,String ownerSha,String task,String generation,String authorization,
+                org.trillionnium.hepta.background.ProfileInstallation target,int display,int window,int androidTask,
+                JSONArray windowRows,JSONArray nodes,String graphSha)throws Exception{
+            require(originalOwner!=null&&hash(ownerSha)&&ownerSha.equals(GeneralAppContract.sha(originalOwner.getBytes(StandardCharsets.UTF_8))),"OWNER");
+            require(task!=null&&task.matches("[0-9a-f]{32}")&&generation!=null
+                    &&generation.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                    &&hash(authorization)&&target!=null&&target.profile.userId>0&&target.fullUid/100000==target.profile.userId
+                    &&hash(target.sha256),"LIVE_DOMAIN");
+            GeneralAppWindowSet checked=GeneralAppWindowSet.checked(windowRows,display,target.packageName);
+            require(checked.selectedId==window&&checked.task==androidTask&&nodes!=null&&nodes.length()>0&&nodes.length()<=512
+                    &&hash(graphSha)&&graphSha.equals(GeneralAppContract.sha((checked.canonical+"\n"+nodes.toString()).getBytes(StandardCharsets.UTF_8))),"COMPLETE_OWNED_GRAPH");
+            Map<String,JSONObject> byId=new LinkedHashMap<>(),byPath=new LinkedHashMap<>();
+            Set<String> fields=new TreeSet<>(),forms=new TreeSet<>(),close=new TreeSet<>();
+            for(int i=0;i<nodes.length();i++){
+                JSONObject n=nodes.getJSONObject(i);String id=string(n,"id"),path=string(n,"path");
+                require(id.matches("n[0-9]{1,5}")&&path.matches("0(?:/(?:0|[1-9][0-9]{0,5})){0,127}")
+                        &&byId.put(id,n)==null&&byPath.put(path,n)==null&&integer(n,"window")==window,"NODE_IDENTITY");
+                for(String k:new String[]{"parent","class","text","description","hint","resource"})string(n,k);
+                for(String k:new String[]{"visible","enabled","clickable","editable","password","scrollable","selected","checkable","checked"})flag(n,k);
+                int children=integer(n,"children");require(children>=0&&children<=512,"CHILD_BOUND");
+                JSONArray bounds=n.getJSONArray("bounds");require(bounds.length()==4,"BOUNDS");
+                for(int j=0;j<4;j++)require(bounds.get(j) instanceof Integer,"BOUNDS_TYPE");
+                action(n,16); // Validate the entire action set, not just the offered subset.
+            }
+            require(byPath.containsKey("0")&&string(byPath.get("0"),"parent").isEmpty(),"SINGLE_ROOT");
+            for(JSONObject n:byId.values()){
+                String path=string(n,"path"),id=string(n,"id"),parent=string(n,"parent");
+                if(!"0".equals(path)){
+                    JSONObject p=byId.get(parent);int slash=path.lastIndexOf('/');
+                    require(p!=null&&path.substring(0,slash).equals(string(p,"path"))
+                            &&Integer.parseInt(path.substring(slash+1))<integer(p,"children"),"PARENT");
+                }
+                for(int i=0;i<integer(n,"children");i++){
+                    JSONObject c=byPath.get(path+"/"+i);require(c!=null&&id.equals(string(c,"parent")),"COMPLETE_CHILDREN");
+                }
+            }
+            for(JSONObject field:byId.values()){
+                if(!usable(field)||!flag(field,"editable")||searchRole(field)||!identityRole(field))continue;
+                for(JSONObject control:byId.values()){
+                    if(!flag(control,"visible")||flag(control,"editable")||!authControl(control))continue;
+                    String form=commonParent(string(field,"path"),string(control,"path"));
+                    if(form==null)continue;
+                    boolean module=authAncestor(field,form,byId);
+                    boolean credential=flag(field,"password")||credentialRole(field);
+                    // A phone/address field and an unrelated login link are not
+                    // an authentication form. A real auth namespace, code action,
+                    // credential role, or same non-root login heading is needed.
+                    boolean siblings=parent(string(field,"path")).equals(form)&&parent(string(control,"path")).equals(form);
+                    boolean directForm=!"0".equals(form)&&siblings;
+                    boolean soleRootCodeForm="0".equals(form)&&siblings&&byId.size()==3
+                            &&integer(byPath.get("0"),"children")==2&&codeControl(control);
+                    // A flat root with a strong password/OTP field and its
+                    // authentication control is still a form. Plain phone plus
+                    // an unrelated root login link does not gain this predicate.
+                    if(module||credential&&(!"0".equals(form)||siblings)||soleRootCodeForm
+                            ||directForm&&(codeControl(control)||loginHeading(form,byId))){
+                        fields.add(string(field,"id"));forms.add(form);break;
+                    }
+                }
+            }
+            boolean active=!fields.isEmpty();
+            if(active){
+                for(JSONObject n:byId.values())if(usable(n)&&!flag(n,"editable")&&!flag(n,"password")&&!flag(n,"checkable")
+                        &&flag(n,"clickable")&&action(n,16)&&ReadOnlyLogin.dismissFields(normalize(string(n,"text")),
+                        normalize(string(n,"description")),normalize(string(n,"hint"))))close.add(string(n,"id"));
+                // Re-derive the existing pinned query-return role from this same
+                // complete graph and actual installation. Resource/model strings
+                // cannot supply this exception. policy() still preserves DENY and
+                // CONFIRM; the live one-use query/fresh/final gates stay elsewhere.
+                GeneralAppCtripQueryNavigation.Match navigation=GeneralAppCtripQueryNavigation.inspect(originalOwner,target.packageName,
+                        target.profile.userId,target.versionCode,target.apkHashes.get("base"),nodes,window);
+                if(navigation!=null&&"login_detour".equals(navigation.phase)){
+                    CtripFlightFields.Tree tree=new CtripFlightFields.Tree(nodes,window);
+                    if(navigation.loginBack(tree.byId.get(navigation.nodeId)))close.add(navigation.nodeId);
+                }
+            }
+            return new AuthenticationSurface(active,ownerSha,task,generation,authorization,target,display,window,androidTask,
+                    graphSha,checked.sha256,fields,forms,close);
+        }
+        Verdict policy(String id,String action,Verdict original){
+            if(original==Verdict.DENY||!active)return original;
+            return "click".equals(action)&&dismiss.contains(id)&&original==Verdict.ALLOW?original:Verdict.DENY;
+        }
+        void requireCoordinatesAbsent(){require(!active,"AX_DISMISS_ONLY");}
+        void requireTargetContinuity(AuthenticationSurface current){
+            require(current!=null&&owner.equals(current.owner)&&task.equals(current.task)&&generation.equals(current.generation)
+                    &&authorization.equals(current.authorization)&&target.equals(current.target)&&pkg.equals(current.pkg)
+                    &&user==current.user&&uid==current.uid&&display==current.display&&window==current.window&&androidTask==current.androidTask,"CURRENT_DOMAIN");
+            require(!active&&!current.active,"TARGET_ONLY_AUTHENTICATION_CHANGED");
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema","hepta.ordinary-authentication-surface-restriction.v1").put("authentication_page",active)
+                    .put("owner_sha256",owner).put("task_id",task).put("generation",generation).put("authorization_sha256",authorization)
+                    .put("target_sha256",target).put("package",pkg).put("profile_user_id",user).put("full_uid",uid)
+                    .put("display_id",display).put("window_id",window).put("task_id_android",androidTask)
+                    .put("graph_sha256",graph).put("window_set_sha256",windows).put("identity_nodes",new JSONArray(fields))
+                    .put("authentication_form_paths",new JSONArray(forms)).put("observed_dismiss_nodes",new JSONArray(dismiss))
+                    .put("typed_read_only_grammar_required",false).put("current_input_text_supplies_role",false)
+                    .put("owner_or_model_supplies_manual_authority",false).put("grants_action_authority",false);
+        }
+        private static boolean usable(JSONObject n)throws Exception{
+            JSONArray b=n.getJSONArray("bounds");return flag(n,"visible")&&flag(n,"enabled")&&b.getInt(2)>b.getInt(0)&&b.getInt(3)>b.getInt(1);
+        }
+        private static String resourceWords(JSONObject n)throws Exception{
+            return normalize(string(n,"resource").replaceAll("([a-z])([A-Z])","$1_$2"));
+        }
+        private static boolean token(String value,String alternatives){return value.matches(".*(?:^|[._:/-])(?:"+alternatives+")(?:[._:/-].*|$)");}
+        private static boolean searchRole(JSONObject n)throws Exception{
+            String hint=normalize(string(n,"hint")),description=normalize(string(n,"description"));
+            if(flag(n,"password")||credentialRole(n))return false;
+            String resource=resourceWords(n);
+            if(token(resource,"search|query|filter|lookup"))return true;
+            if(ReadOnlyLogin.identityHint(hint)||ReadOnlyLogin.identityHint(description)
+                    ||token(resource,"login|log_in|signin|sign_in|passport|authentication|auth"))return false;
+            return hint.matches("(?:搜索|查找|查询|search|find|filter|lookup).*")
+                    ||description.matches("(?:搜索|查找|查询|search|find|filter|lookup).*");
+        }
+        private static boolean identityRole(JSONObject n)throws Exception{
+            return flag(n,"password")||ReadOnlyLogin.identityHint(normalize(string(n,"hint")))
+                    ||ReadOnlyLogin.identityHint(normalize(string(n,"description")))
+                    ||token(resourceWords(n),"phone|mobile|email|username|account|password|passcode|otp|captcha|verification_code")
+                    ||token(resourceWords(n),"login|log_in|signin|sign_in|passport|authentication|auth");
+        }
+        private static boolean credentialRole(JSONObject n)throws Exception{
+            String stable=normalize(string(n,"hint")+" "+string(n,"description"));
+            return stable.matches(".*(?:密码|验证码|password|passcode|verification code|one.time code).*")
+                    ||token(resourceWords(n),"password|passcode|otp|captcha|verification_code");
+        }
+        private static boolean authControl(JSONObject n)throws Exception{
+            if(!flag(n,"clickable")&&!action(n,16))return false;
+            return authenticationLabel(normalize(string(n,"text")))||authenticationLabel(normalize(string(n,"description")))
+                    ||authenticationLabel(normalize(string(n,"hint")));
+        }
+        private static boolean authenticationLabel(String s){return s.matches("(?:.*(?:登录|登陆|注册)|(?:获取|发送|重发|验证|校验)(?:短信)?验证码(?:.*))")
+                ||s.matches("(?:log ?in|sign ?in|sign ?up|register|create account|(?:get|send|request|verify) (?:verification |one.time )?code)(?: button)?");}
+        private static boolean codeControl(JSONObject n)throws Exception{
+            for(String k:new String[]{"text","description","hint"}){
+                String s=normalize(string(n,k));if(s.matches("(?:获取|发送|重发|验证|校验)(?:短信)?验证码(?:.*)")
+                        ||s.matches("(?:get|send|request|verify) (?:verification |one.time )?code(?:.*)"))return true;
+            }return false;
+        }
+        private static String parent(String path){int i=path.lastIndexOf('/');return i<0?"":path.substring(0,i);}
+        private static String commonParent(String a,String b){
+            String p=parent(a);while(!p.isEmpty()){
+                if(b.startsWith(p+"/"))return p;int i=p.lastIndexOf('/');if(i<0)break;p=p.substring(0,i);
+            }return null;
+        }
+        private static boolean authAncestor(JSONObject n,String form,Map<String,JSONObject> byId)throws Exception{
+            for(JSONObject at=n;at!=null;at=byId.get(string(at,"parent"))){
+                if(token(resourceWords(at),"login|log_in|signin|sign_in|passport|authentication|auth"))return true;
+                if(form.equals(string(at,"path")))break;
+            }return false;
+        }
+        private static boolean loginHeading(String form,Map<String,JSONObject> rows)throws Exception{
+            for(JSONObject n:rows.values())if(flag(n,"visible")&&!flag(n,"editable")&&!flag(n,"clickable")
+                    &&parent(string(n,"path")).equals(form)&&(normalize(string(n,"text")).matches("(?:登录|登陆|注册|log ?in|sign ?in|sign ?up|register)")
+                    ||normalize(string(n,"description")).matches("(?:登录|登陆|注册|log ?in|sign ?in|sign ?up|register)")))return true;
+            return false;
+        }
+        private static boolean hash(String v){return v!=null&&v.matches("[0-9a-f]{64}");}
+        private static String string(JSONObject n,String k)throws Exception{Object v=n.get(k);require(v instanceof String,"STRING_"+k);return (String)v;}
+        private static boolean flag(JSONObject n,String k)throws Exception{Object v=n.get(k);require(v instanceof Boolean,"FLAG_"+k);return (Boolean)v;}
+        private static int integer(JSONObject n,String k)throws Exception{Object v=n.get(k);require(v instanceof Integer,"INTEGER_"+k);return (Integer)v;}
+        private static boolean action(JSONObject n,int wanted)throws Exception{
+            JSONArray a=n.getJSONArray("actions");boolean found=false;Set<Integer> seen=new TreeSet<>();
+            for(int i=0;i<a.length();i++){Object v=a.get(i);require(v instanceof Integer&&seen.add((Integer)v),"ACTION_SET");found|=(Integer)v==wanted;}return found;
+        }
+        private static void require(boolean v,String c){if(!v)throw new IllegalArgumentException("GENERAL_AUTHENTICATION_SURFACE_"+c);}
+    }
     private static boolean confirmationDetails(String details){return details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*");}
     static String normalize(String text){return text==null?"":text.trim().replaceAll("\\s+"," ").toLowerCase(Locale.ROOT);}
 }
