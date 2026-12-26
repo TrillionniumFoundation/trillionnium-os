@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4884,
-      "sha256": "b52f8e990136c16755b095383cd430003d5df92f56842b44c233ed4315247330"
+      "sha256": "e11236031ee8d7ad4419aa481910d121569860f193df676eaf4713e237f94a39"
     },
     "assets/local-tool-benchmark/corpus.json": {
       "bytes": 1060,
@@ -2301,8 +2301,8 @@
       "sha256": "262442c3af187c800bbb89ef3422da442861caea0bbdcd034a8ef25e9dd805ed"
     },
     "src/org/trillionnium/hepta/local/LocalModelImport.java": {
-      "bytes": 12577,
-      "sha256": "c65cb7fdf223ebc503eac40f79c1d46ddde10942897e087f1cb203078cc54707"
+      "bytes": 13075,
+      "sha256": "301068fd5d27c4ffe95855a7a33a4c75e5e9b71b655e63e2c73bd0dfca65371e"
     },
     "src/org/trillionnium/hepta/local/LocalModelImportAsset.java": {
       "bytes": 4259,
@@ -3446,6 +3446,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 860,
-  "version_code": 993,
-  "version_name": "0.993.0-local-bg-litert"
+  "version_code": 994,
+  "version_name": "0.994.0-local-bg-litert"
 }

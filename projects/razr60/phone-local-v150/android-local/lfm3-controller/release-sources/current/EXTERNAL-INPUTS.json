@@ -51,25 +51,25 @@
   ],
   "complete_owner_build_bound": true,
   "current_native_added": 0,
-  "current_native_parent_version": 991,
+  "current_native_parent_version": 993,
   "current_native_replaced": 0,
   "current_native_retained": 77,
   "expected_application_classes": {
     "bytes": 458558,
-    "sha256": "07f9b9a7721a8e2764d3f94d0c5c6bde8aa78ceb03fa79f32264cf07de26f9fb"
+    "sha256": "e3d7d1b6cd020f81205df0bf27f46f4e1fb6aade6046933c7749b5d664dec5dd"
   },
   "expected_application_dex": {
-    "bytes": 8220272,
-    "sha256": "f73d11651a5336ca429080730b0aa931dea4d09e00dce870579e2bcd7c842ec4"
+    "bytes": 8220472,
+    "sha256": "d4dd5576b905d2c1d849e6a208463a28c8483fc1327578b7037d3680a76f5bec"
   },
   "expected_public_identity": {
     "bytes": 130581,
-    "sha256": "9c9b40fde6465e293325f44b736148ef5c68d7c42ef6ee9588fdbc124e9f0cfa"
+    "sha256": "f89b32ddd70ae4831e40511e32462702e0ec8dcdd9392143f78f0a9f058fb0f9"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "faed1b771f225f6198c931effc9e68351bb62e539613ef8cf20c3e2b46102d93"
+      "sha256": "7dd905be43ed670c6a952a82d30a77d026704cb209f1cd0ea3047be5cf5d5e34"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -87,35 +87,35 @@
     }
   },
   "native_addition_members": {},
-  "native_closure_manifest": "NATIVE-RUNTIME-CLOSURE993.json",
+  "native_closure_manifest": "NATIVE-RUNTIME-CLOSURE994.json",
   "native_closure_manifest_pin": {
+    "bytes": 25375,
+    "sha256": "44692b7805fb9b4996fc7fd0b1ee9f56aaffbb79961f55f1f17609a7021969e3"
+  },
+  "native_parent_manifest": "NATIVE-RUNTIME-CLOSURE993.json",
+  "native_parent_manifest_pin": {
     "bytes": 25190,
     "sha256": "774b44f50faef9613d609e9a28333c86a13693a82e3f8aab434c069b563b64ac"
   },
-  "native_parent_manifest": "NATIVE-RUNTIME991.json",
-  "native_parent_manifest_pin": {
-    "bytes": 12466,
-    "sha256": "06949cd3b2e1f4345eebf72c4b4d205a791ebef241766d6dcec99a8a82561158"
-  },
   "owner_complete_build_outputs": {
     "bytes": 17676,
-    "sha256": "5b9a36082c92e0868ae930a79d646f3c9480a3dacc85e05a3037cfa429f5997e"
+    "sha256": "1b7552c82d5a28a2e02d9964716f8b1a605c54ebeae7b0c8fc05e0f84308439e"
   },
   "owner_complete_jar": {
-    "bytes": 7653140,
-    "sha256": "4da09b9690cb2b0ce77e811d99f99fbd25a1207bf697b61aea8f9fc7b70ce73e"
+    "bytes": 7653335,
+    "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
   },
   "owner_complete_unsigned_apk": {
-    "bytes": 80485373,
-    "sha256": "a698ab38740841bf22c1167a057cbf2b00e43be1e2c353dec84ed114d5fe3299"
+    "bytes": 80485292,
+    "sha256": "0f693357a7065fc317e4d118f5637c5c701b1512148ad343ca165585bd3719ba"
   },
   "owner_payload_count": 104,
   "private_benchmark_corpus_included": false,
   "private_packaging_performed": false,
-  "production_source_parent_version": 991,
-  "public_metadata_bound_to_actual993": true,
+  "production_source_parent_version": 993,
+  "public_metadata_bound_to_actual994": true,
   "public_payload_count": 104,
-  "public_projection_parent_version": 991,
+  "public_projection_parent_version": 993,
   "public_runtime_member_count": 99,
   "repository_build_entry_reexecuted_for_this_projection": false,
   "runtime_members": {
@@ -519,9 +519,9 @@
   "schema": "hepta.public-successor.external-inputs.v1",
   "source_manifest": {
     "bytes": 158109,
-    "sha256": "04348696f5ade76390977432d1fac9953d93f5b937d9c78db9decd22226a8996"
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
   },
-  "source_parent_version": 991,
+  "source_parent_version": 993,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -550,6 +550,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 993,
-  "version_name": "0.993.0-local-bg-litert"
+  "version_code": 994,
+  "version_name": "0.994.0-local-bg-litert"
 }

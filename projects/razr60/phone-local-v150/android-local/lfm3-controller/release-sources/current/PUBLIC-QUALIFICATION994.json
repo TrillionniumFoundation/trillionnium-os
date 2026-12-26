@@ -1,0 +1,178 @@
+{
+  "all_original_command_stderr_empty": true,
+  "all_original_commands_exit_zero": true,
+  "build_result": {
+    "bytes": 7454,
+    "sha256": "f228f714691a605c7206d7bfd820e3148849e0d6553ccacf6076a22cb1b72d34"
+  },
+  "business_phone_qualified": false,
+  "case_invocations": 1261,
+  "checks": 4423,
+  "complete": true,
+  "independent_behavior_count_claimed": false,
+  "limitations": [
+    "Case invocations include overlapping HOST boundary tests and do not count independent Android business behaviors.",
+    "The 31 previously executed native contract cases are historical metadata; this run did not execute the ARM native workers or a model.",
+    "The nine original commands include test preparation and a data-only pair binder; the nine qualification roles are listed separately.",
+    "The complete-JAR regression chain was executed after the original signing qualification; the original signing receipt is unchanged.",
+    "No Android device I/O, GPU/NPU inference, numerical-equivalence acceptance or phone business acceptance is established by this record."
+  ],
+  "model_executions": 0,
+  "native_contract_cases_previously_executed": 31,
+  "native_worker_executed_in_this_run": false,
+  "numerical_equivalence_proven": false,
+  "original_command_count": 9,
+  "passed": true,
+  "phone_operations": 0,
+  "private_fixture_bytes_distributed": false,
+  "production_jar": {
+    "bytes": 7653335,
+    "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+  },
+  "production_overlay": false,
+  "production_sources_recompiled": false,
+  "qualification_receipt": {
+    "bytes": 26481,
+    "sha256": "83e0939c8217e63913d9c7f20e5e83687ff9365fee5935f2989bbbf447dd64e9"
+  },
+  "schema": "hepta.public994.fulljar-qualification-summary.v1",
+  "signing_time_qualification_receipt": {
+    "bytes": 8771,
+    "sha256": "5841b22512bb9ec547ab45cf4e674487e830cf77810c799eaaa6940157abd510"
+  },
+  "source_manifest": {
+    "bytes": 158109,
+    "sha256": "8b9b300aa0a3df6857f6f3af53b92aceccca7ac27ba295b0dd02355f1711254f"
+  },
+  "suites": [
+    {
+      "case_count": 239,
+      "checks": 414,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 14572,
+        "sha256": "2ed7cbf244b80bdc63f57c57bf26582f5071c7e430206bf5e44f6fdfcf223e4c"
+      },
+      "role": "engine_oplower0"
+    },
+    {
+      "case_count": 14,
+      "checks": 76,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 10608,
+        "sha256": "04c0c12a8b1a357ea5b6f2408992696bf5a896430ea20279455c26195337d73b"
+      },
+      "role": "jd_query_guidance"
+    },
+    {
+      "case_count": 22,
+      "checks": 152,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 11345,
+        "sha256": "9eec0e5ae1bc666989cff70ec37d355e06bd07785c3c29a5d1dfd66fffd1308b"
+      },
+      "role": "stale_observability"
+    },
+    {
+      "case_count": 31,
+      "checks": 130,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 11824,
+        "sha256": "4ac32fe70de4b4976101434e259f94fad673ba187053558a72731451c545974e"
+      },
+      "role": "targeted_business"
+    },
+    {
+      "case_count": 177,
+      "checks": 277,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 5916,
+        "sha256": "770f71417b89329438eb188b887d8a67d9e0ee42168b411478807b250301845d"
+      },
+      "role": "typed_flight_query"
+    },
+    {
+      "case_count": 116,
+      "checks": 118,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 8910,
+        "sha256": "50e7072a04e99ff20e9d0e37db292b9c42cb53c9626ee9bbf5463c61c8e3d83b"
+      },
+      "role": "typed_flight_pair"
+    },
+    {
+      "case_count": 183,
+      "checks": 350,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 50535,
+        "sha256": "ce7d90b37c51662aaa79a3fdfb72dfa3fe8fd5895c2667d54238c37028011564"
+      },
+      "role": "gemma_calculator"
+    },
+    {
+      "case_count": 437,
+      "checks": 1519,
+      "extra_nested_pair": {
+        "case_count": 41,
+        "checks": 119,
+        "result": {
+          "bytes": 5453,
+          "sha256": "5ad9e2813622b619eb4c7f7a16560d34cbc7c5165a05b8a1b107913eb4ff6979"
+        }
+      },
+      "primary_case_count": 396,
+      "primary_checks": 1400,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 27048,
+        "sha256": "54d415733eca138b89d28b16af6c40d564b5570437aedc3eba6d608d83188966"
+      },
+      "role": "mini_xiaomi"
+    },
+    {
+      "case_count": 42,
+      "checks": 1387,
+      "production_jar": {
+        "bytes": 7653335,
+        "sha256": "c5cf19e6fc131a5366b8e4933c4f4333b8c023ff6583fd2cc873beb84796d9dd"
+      },
+      "result": {
+        "bytes": 19428,
+        "sha256": "b466f821baf4facb84282878847bb0be1d9fbbbd94a102380503bf3fd8a9fbe5"
+      },
+      "role": "mini5_import_quiet_window"
+    }
+  ],
+  "version_code": 994,
+  "version_name": "0.994.0-local-bg-litert"
+}

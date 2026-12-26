@@ -1,24 +1,42 @@
-# 构建 993 源码
+# 构建 994 源码
 
-993直接承接991完整源码，只改AndroidManifest.xml和三个Java文件：GeneralAppObservation、GeneralAppAxTargetContinuity、GeneralAppReadTaskResult。完整清单为860份源码、571份Java；实际构建产生2561个类，相对991为2526个类逐字相同、34个类变化、1个类新增，无类删除。
+994 直接承接 993 完整源码。860 份源码、571 份 Java 中，858 份逐字保持；只更新 AndroidManifest.xml 的版本和 LocalModelImport 的安静窗口样本保留。实际完整构建产生 2561 个类，相对 993 有 2560 个类逐字相同，只有 LocalModelImport.class 变化，没有类新增或删除。
 
-[实际构建与签名摘要](PUBLIC-BUILD-RESULT993.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS993.json) · [实际HOST资格](PUBLIC-QUALIFICATION993.json) · [源码差分](SOURCE-DELTA993.json) · [原生库继承](NATIVE-RUNTIME-CLOSURE993.json)
+[实际构建与签名摘要](PUBLIC-BUILD-RESULT994.json) · [完整输出哈希](EXPECTED-BUILD-OUTPUTS994.json) · [当前完整 HOST 回归](PUBLIC-QUALIFICATION994.json) · [源码差分](SOURCE-DELTA994.json) · [原生库继承](NATIVE-RUNTIME-CLOSURE994.json)
 
-## 本次修复与边界
+## 本次变化与保留边界
 
-携程动作校验在同一次完整图比较中复用已计算的索引，减少重复工作；原2500毫秒动作时效、owner与window身份、完整图、currentness及权限条件保持。京东搜索提示明确零输入初始状态的下一步，并只提示当前已允许的关闭登录页动作；没有新增认证、输入或成交权限。HOST回归保留2499毫秒允许、2500与实际失败2508毫秒拒绝，不能把HOST计算量变化当作Android现场耗时已经通过。
+LocalModelImport 在最多八个安静期样本中保留第一个时间锚点，并淘汰中间旧样本，使有界样本窗口仍覆盖原规定安静期。修改前先验证输入；owner、设置 lease、journal、完整 hash、复制、发布和 abort 要求保持。本改动没有更换模型、GPU/NPU 加载路径或原生 worker。
 
-实际八步构建和七步签名均成功。完整JAR的8个资格角色记录1219次用例调用、3036项检查；这些调用含重叠旧用例及31项此前已执行的原生HOST合同检查，不是1219种独立业务。新增针对性套件为31案、130检查。公开包不包含真实AX、截图、用户指令或私有测试夹具。
+993 的三个业务修复全部保留：携程完整图比较复用同次计算的索引，京东查询与已允许的关闭登录页提示保持。原 2500 毫秒动作时效、完整图、节点和 owner/window 身份、授权、900/120 秒控制器期限及业务预算均未放宽。HOST 边界回归不能替代 Android 现场耗时或业务完成证明。
+
+## 已有实际资格
+
+实际八步构建和原七步签名成功；原签名输入、签名时资格与签名回执保持原件。之后对同一 994 完整 JAR 执行九条原 HOST 命令，所有返回码为零。九个资格角色合计 1261 次用例调用、4423 项检查：
+
+| 角色 | 用例调用 | 检查 |
+| --- | ---: | ---: |
+| Engine / OPLOWER0 | 239 | 414 |
+| 京东查询提示 | 14 | 76 |
+| 过期动作可观察性 | 22 | 152 |
+| 业务针对性边界 | 31 | 130 |
+| 航班 Java 与短信页 | 177 | 277 |
+| 航班 Python 配对与短信页 | 116 | 118 |
+| Gemma 计算器合同 | 183 | 350 |
+| Mini5 / Xiaomi 与嵌套输入配对 | 437 | 1519 |
+| Mini5 导入安静窗口 | 42 | 1387 |
+
+这些是含重叠边界的套件用例调用，不是 1261 种独立业务。测试只编译 harness，生产类来自同一完整 JAR，没有 production overlay、生产重编译、手机操作或模型推理。另列的 31 项先前原生合同是历史记录，本轮没有执行 ARM worker，不额外计入此总数。此次补齐的完整回归发生在原签名之后，不回写原签名时资格。
 
 ## 按公开入口构建
 
-提供EXTERNAL-INPUTS.json固定的五个工具、八个编译依赖和99个运行时文件，然后在全新输出目录执行：
+提供 EXTERNAL-INPUTS.json 固定的五个工具、八个编译依赖和 99 个运行时文件，在全新输出目录执行：
 
     python3 -I -B build/verify_public_source.py --root .
-    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public993-output
+    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/offline-runtime --out /absolute/fresh-public994-output
 
-公开入口绑定实际993的完整类清单、JAR、DEX、资源与构建身份；其八条工具命令与991入口相同。本次只做源码与元数据投影，没有重新执行公开入口。构建工具的历史来源629与直接源码父991分开记录。
+公开入口绑定实际 994 完整类清单、JAR、DEX、资源和构建身份；原八条工具命令保持。直接原生父合同复用已公开的 NATIVE-RUNTIME-CLOSURE993.json，并核对固定完整文件哈希、明确 schema、993 版本和全部 77 成员；当前 994 闭包与父源码、JAR、unsigned APK 及当前输出分别绑定。本次只生成和核验公开投影，没有重新运行公开构建入口。
 
-991的77个原生文件全部逐字继承，新增、替换、删除均为零；73件位于lib，4件为LiteRT资产。普通生产worker和既有GDN诊断worker保持原字节。OPLOWER0仍只是已继承的独立诊断选项，不等于全F32，也不放宽六个数值门。模型权重、APK、私有采集和凭据不随Git源码发布。
+全部 77 个原生文件逐字继承，新增、替换和删除均为零；其中 73 件在 lib、4 件是 LiteRT 资产。普通 worker 和既有 GDN 诊断 worker 不变；OPLOWER0 仍仅为隔离诊断选项，不表示全 F32，也不放宽六项数值门。
 
-991的历史构建、资格和诊断材料保留原文件名。本页只证明993的HOST构建、资格及签名；993实际安装、京东/携程业务复测、49应用首页检查和新的数值比较必须分别引用其真实设备结果。
+991/993 的版本化历史证据继续保留。公开包不含模型权重、APK、用户指令、AX、截图、私有测试夹具或凭据。994 安装、京东/携程/便签业务、49 应用首页检查及新的数值比较须分别引用真实设备结果；本页与上述 HOST 回归不声称这些设备验收已经通过。
