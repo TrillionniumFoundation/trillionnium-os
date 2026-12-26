@@ -1,6 +1,6 @@
 {
   "schema": "hepta.public.main-vd-omitted-visible630.candidate.v1",
-  "status": "source_candidate_not_compiled_not_installed",
+  "status": "integrated_full630_host_qualified_signed_not_installed",
   "intended_successor_version": 630,
   "current_product_unchanged": 629,
   "parent": {
@@ -35,13 +35,25 @@
     "lease_extended": false
   },
   "verification": {
-    "compile_executed": false,
-    "complete_jar_replay_executed": false,
-    "original_phone_capture_replay_executed": false,
-    "signed": false,
+    "compile_executed": true,
+    "complete_jar_replay_executed": true,
+    "original_phone_capture_replay_executed": true,
+    "qualification_artifact_version": 630,
+    "production_overlay": false,
+    "integrated630_signed": true,
     "installed": false,
     "phone_operations": 0,
-    "business_success_inferred": false
+    "business_success_inferred": false,
+    "complete_jar": {
+      "bytes": 7556905,
+      "sha256": "8559f8e8c6fc1fbeb5a87d5fbfc2feb01ea80b463cacc2b15fdd01c92839c9f1"
+    },
+    "fence_cases": 78,
+    "fence_checks": 716,
+    "fence_result": {
+      "bytes": 9689,
+      "sha256": "1ca500395ef44615a1f5a48089def8cb55d77e0b65495b29d86f7590d7cbb46e"
+    }
   },
   "evidence_boundary": {
     "original_capture_bytes_included": false,
@@ -55,5 +67,28 @@
     "moto_receipt_candidate_merged": false,
     "jd_prompt_candidate_merged": false,
     "recovery_only_host_controller_included": false
+  },
+  "initial_source_review_verification": {
+    "compile_executed": false,
+    "complete_jar_replay_executed": false,
+    "original_phone_capture_replay_executed": false,
+    "signed": false,
+    "installed": false,
+    "phone_operations": 0,
+    "business_success_inferred": false
+  },
+  "subsequent_integrated_release_facts": "../production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json",
+  "public_ci": {
+    "original_run": 51879987385,
+    "conclusion": "failure",
+    "phase": "baseline compilation",
+    "reason": "Three android.os.SystemClock references could not resolve because the Android API JAR was absent from the CI classpath.",
+    "original_compile_stderr": {
+      "bytes": 44753,
+      "sha256": "7a311fb5b992647e8df5a60bf7346b5ea6640abaf8e4d48d4d885ec11a7e3548"
+    },
+    "original_fixture_replays_executed": false,
+    "correction": "Add official API36 revision2 signatures matching the production compiler input byte for byte.",
+    "corrected_run": "PENDING"
   }
 }

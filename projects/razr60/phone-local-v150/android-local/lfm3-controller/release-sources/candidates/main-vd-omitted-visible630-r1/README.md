@@ -1,6 +1,6 @@
 # Ordinary Main VD omitted-recents candidate
 
-Status: source review only. This isolated candidate targets a possible 630 successor. It has not been compiled, replayed against the complete production JAR, signed, installed, or tested on the phone. The published current629 source and its failed Notally result remain unchanged.
+Status: this exact leaf has now been integrated into the complete 630 source, built and qualified on the actual complete 630 JAR (78 cases / 716 assertions). The integrated 630 APK is signed, but installation and phone acceptance remain pending. The published current 629 source and its original failed Notally result remain unchanged. [Complete 630 build, signing and qualification facts](../production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json)
 
 ## Problem and narrow change
 
@@ -12,8 +12,10 @@ The candidate adds one presentation-only branch in omittedVisibleRow. It require
 
 The complete 163,765-byte parent was read from immutable commit efd4ad0a0a1e5b26942428a30363acc4a836230b. Applying the exact 2,301-byte patch produced the 164,396-byte candidate and matched the author's full SHA-256. The surrounding parser and the original single-controller call site were reviewed. All other parent bytes are retained. Exact file pins are in CANDIDATE-STATUS.json.
 
-## Verification still required
+## Verification and evidence boundaries
 
-The existing full parser must be replayed with the complete original captures and targeted rejecting variants before integration. The original capture bytes remain in their authorized evidence store and were not available through the healthy Git channel at this checkpoint. No projected row has been reconstructed or published as an original fixture. Static source review is not a parser test result or a phone recovery result.
+The original source-only checkpoint is retained in CANDIDATE-STATUS.json. After HOST access recovered, the complete original captures and targeted rejecting variants were replayed, first against the original 629 baseline and the isolated leaf, then against the actual full 630 JAR. The full630 result is 78 cases / 716 assertions with production classes loaded from that complete JAR and no overlay. The original capture bytes remain in the authorized evidence store; no projected row has been reconstructed or published as an original fixture. These HOST parser results establish no current absence, Android ownership, input authority or phone business success.
 
-Integration must retain the full installed baseline and separately reviewed Moto receipt and JD prompt candidates. This directory does not merge the independent one-line GeneralAppObservation proposal, change current629, or implement a HOST recovery controller. Any recovery must still use the existing exact-task App UI and its original cleanup/absence checks; publishing this candidate does not authorize a recovery operation.
+The separate public CI run 51879987385 failed during baseline compilation because its classpath omitted Android API signatures for android.os.SystemClock (three compiler errors). No baseline or candidate fixture replay ran in that failed CI. The corrected runner adds the official Google API36 revision2 archive and verifies its complete SHA-256 and android.jar member; that member is byte-identical to the production compiler input. The authored fixture corpus and production sources are unchanged. A later CI result must be read independently; the private complete-JAR pass does not relabel the failed public run. See CI-ANDROID-API.json.
+
+The separate integrated630 source retains the complete629 baseline and includes the separately reviewed Moto receipt and JD prompt changes. This directory does not merge the independent one-line GeneralAppObservation proposal, change current 629, or implement a HOST recovery controller. Any recovery must still use the existing exact-task App UI and its original cleanup/absence checks; publishing this candidate does not authorize a recovery operation.

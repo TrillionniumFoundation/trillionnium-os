@@ -8,6 +8,10 @@
 
 After local ADB recovery and a fresh check of the same 629 identity, one new ordinary Main Notally Start failed before business launch with “后台 socket 尚不可连接”. The existing App recovery page was then opened in a new owned outer window, and “仅恢复此原任务” was pressed once. The original App recovery result and current-absence proof verified resource recovery; the new outer window was released separately. The original error and false goal remain, so this is no saved-note or model-performance pass. [Notally recovery facts](PHONE-NOTALLY629-RECOVERY-FACTS.json)
 
+## Prepared 630 successor
+
+630 now has a complete build, actual full-JAR qualification and owner signing. It retains 629 and changes the Moto replay receipt handling, the ordinary Main VD omitted-recents parser branch, the default General optional-login guidance and the Manifest. The focused result is 322 HOST cases / 1,834 counted assertions; the JD wording has source review only. Its 31-source/23-dependency controller is qualified on HOST. Normal installation and actual C630/U630 publication are pending, so current 629 and all its phone failures remain authoritative. The normal 630 preparation preserves the original seven runtime contracts and adds the fixed LFM2.5 NPU contract without overwriting the selected profile. [Prepared 630 evidence](../candidates/production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json)
+
 ## Restore the original Moto body, then prove save and reopen
 
 The original 626 task accepted public text sharing but read the requested body followed by 40 LF characters. It stopped before leaving and reopening, and remains a failed task. The new workflow handles that precise initial-draft condition with one owned, freshly observed accessibility `ACTION_SET_TEXT` carrying the original literal body. It then requires a fresh exact readback, transition to the list, unique-title reopen and two fresh final observations.

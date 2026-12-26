@@ -160,5 +160,17 @@
   "current_version_started_general_tasks_in_this_publication": 3,
   "current_version_recovered_prelaunch_failures_in_this_publication": 1,
   "host_cleanup_facts": "HOST-CLEANUP629-NINE-GROUPS-FACTS.json",
-  "final_all_redundancy_removed": false
+  "final_all_redundancy_removed": false,
+  "successor_preparation": {
+    "version": 630,
+    "build": "PASSED",
+    "qualification": "ACTUAL_FULL_JAR_322_CASES_1834_COUNTED_ASSERTIONS",
+    "signing": "PASSED",
+    "controller_functional": "HOST_31_SOURCES_23_DEPENDENCIES_PASSED",
+    "installation": "PENDING",
+    "actual_controller_publication": "PENDING",
+    "facts": "../candidates/production630-prepared-r1/BUILD-SIGN-QUALIFICATION.json",
+    "current629_source_unchanged": true,
+    "phone_improvement_not_inferred": true
+  }
 }

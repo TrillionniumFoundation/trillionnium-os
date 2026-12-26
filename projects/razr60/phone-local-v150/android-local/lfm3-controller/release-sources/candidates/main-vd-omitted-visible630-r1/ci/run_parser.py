@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pure-Java parser qualification only; no APK, native, Phone, or recovery authorization."""
-import hashlib, io, json, os, pathlib, shutil, subprocess, sys, tarfile, traceback, urllib.request
+import hashlib, io, json, os, pathlib, shutil, subprocess, sys, tarfile, traceback, urllib.request, zipfile
 P=pathlib.Path
 BASE="efd4ad0a0a1e5b26942428a30363acc4a836230b"
 PREFIX="projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/source/src"
@@ -10,6 +10,11 @@ OLD="e7b9674f11fe46e4c874820000bb0fc393cb2f80601e1c3efdfabcb6cfa64080"
 NEW="8976c3e96027b383718aab8648ed351953c9c188ae136cd42f3e7653808641b1"
 JSON_URL="https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar"
 JSON_SHA="3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+ANDROID_URL="https://dl.google.com/android/repository/platform-36_r02.zip"
+ANDROID_ARCHIVE_BYTES=65878410
+ANDROID_ARCHIVE_SHA="37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e"
+ANDROID_JAR_BYTES=27768026
+ANDROID_JAR_SHA="d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
 MAIN="org.trillionnium.hepta.local/.MainActivity"
 BG="org.trillionnium.hepta.local/.BackgroundControlActivity"
 NON="PHYSICAL_OMITTED_VISIBLE_NON_HOME"
@@ -115,6 +120,21 @@ def main():
         with urllib.request.urlopen(JSON_URL,timeout=30) as r:b=r.read(78333)
         assert len(b)==78332 and digest(b)==JSON_SHA,"JSON dependency pin"
         dep.write_bytes(b);result["json_dependency"]=pin(dep)
+        # Official API 36 revision 2 signatures, byte-identical to the production
+        # compiler input. No authored Android class or service implementation.
+        with urllib.request.urlopen(ANDROID_URL,timeout=45) as r:b=r.read(ANDROID_ARCHIVE_BYTES+1)
+        assert len(b)==ANDROID_ARCHIVE_BYTES and digest(b)==ANDROID_ARCHIVE_SHA,"Android SDK archive pin"
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            entry=z.getinfo("android-36/android.jar")
+            assert entry.file_size==ANDROID_JAR_BYTES,"Android API member size"
+            api=z.read(entry)
+        assert len(api)==ANDROID_JAR_BYTES and digest(api)==ANDROID_JAR_SHA,"production Android API pin"
+        android=work/"android-api36-r2.jar";android.write_bytes(api)
+        result["android_api_dependency"]=pin(android)
+        result["android_api_archive"]={"url":ANDROID_URL,"bytes":ANDROID_ARCHIVE_BYTES,"sha256":ANDROID_ARCHIVE_SHA}
+        result["android_api_byte_identical_to_production_compiler"]=True
+        result["authored_android_stubs_used"]=False
+        del b,api
         jaroot=P(os.environ["JAVA_HOME_17_X64"]);java=str(jaroot/"bin/java");javac=str(jaroot/"bin/javac")
         for n,exe in (("java",java),("javac",javac)):
             cmd=execute(out,n+"-version",[exe,"-version"]);result["commands"].append(cmd);assert cmd["exit_code"]==0
@@ -123,12 +143,12 @@ def main():
         for phase,source in (("baseline",src),("candidate",cand)):
             classes=work/(phase+"-classes");classes.mkdir()
             cmd=execute(out,phase+"-compile",[javac,"-J-Xmx768m","-encoding","UTF-8","-source","17","-target","17",
-               "-proc:none","-verbose","-cp",str(dep),"-sourcepath",str(source),"-d",str(classes),str(source/FENCE),str(harness)])
+               "-proc:none","-verbose","-cp",os.pathsep.join((str(dep),str(android))),"-sourcepath",str(source),"-d",str(classes),str(source/FENCE),str(harness)])
             result["commands"].append(cmd)
             assert cmd["exit_code"]==0,phase+" real-source closure compilation failed; no substitute dependencies"
             save(out/(phase+"-CLASS-MANIFEST.json"),[pin(p) for p in sorted(classes.rglob("*.class"))])
             rp=out/(phase+"-RESULT.json")
-            cmd=execute(out,phase+"-replay",[java,"-Xmx768m","-cp",os.pathsep.join((str(classes),str(dep))),
+            cmd=execute(out,phase+"-replay",[java,"-Xmx768m","-cp",os.pathsep.join((str(classes),str(dep),str(android))),
                 "org.trillionnium.hepta.background.MainVdOmittedVisibleReplay",phase,str(manifest),str(rp),
                 str(classes),str(classes),str(out/"fixtures")])
             result["commands"].append(cmd)

@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.public630.prepared-build-sign-qualification.v1",
+  "record_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 630,
+  "version_name": "0.630.0-local-bg-litert",
+  "source_parent_version": 629,
+  "recorded_build_time_installed_predecessor_version": 629,
+  "status": "COMPLETE_BUILD_FULL_JAR_QUALIFICATION_AND_SIGNING_PASSED; ACTUAL_INSTALLATION_AND_PUBLICATION_PENDING",
+  "last_verified_installed_version": 629,
+  "actual630_installation": null,
+  "actual630_controller_publication": null,
+  "phone_success_claimed": false,
+  "source_scope": {
+    "source_files": 1995,
+    "java_sources": 567,
+    "unchanged_files": 1991,
+    "changed_files": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "src/org/trillionnium/hepta/local/MotoNotesWriteWorkflow.java"
+    ],
+    "unreviewed_peer_single_line_observation_change_included": false,
+    "source_manifest": {
+      "bytes": 369862,
+      "sha256": "9b892ebbe52114c19739a570bcbb85d0dd201a96d200760251939812cc45718a"
+    },
+    "source_delta": {
+      "bytes": 1587,
+      "sha256": "09720f885d7a24584ecab4dfe06497563bc192a663ba843df6c876126ae0b666"
+    },
+    "integration_patch": {
+      "bytes": 11801,
+      "sha256": "c68c5d7795e9c7e819372abeca871439141256c08278f41327c95dc65d9e75c9"
+    }
+  },
+  "complete_build": {
+    "passed": true,
+    "original_job": "1a2b0199499-d253-2b37a",
+    "result": {
+      "bytes": 5042,
+      "sha256": "846085e975d9fd807466111e90ae0e87425390d821a95359908ff34813dcb285"
+    },
+    "production_overlay": false,
+    "java_classes": 2537,
+    "whole_class_unchanged": 2534,
+    "whole_class_modified": 3,
+    "whole_class_added": 0,
+    "whole_class_removed": 0,
+    "compiled_app": {
+      "bytes": 7556905,
+      "sha256": "8559f8e8c6fc1fbeb5a87d5fbfc2feb01ea80b463cacc2b15fdd01c92839c9f1"
+    },
+    "unsigned_apk": {
+      "bytes": 80522112,
+      "sha256": "6c272f2724fef27202f55e0ad48aa146cb6d3cfc6cdfb6052cfdd98c18ee580c"
+    },
+    "class_delta": {
+      "bytes": 1880,
+      "sha256": "365a673a70cc23e4a237afbafa7be9103560a374acfc88d12fa86d4de43a00b1"
+    }
+  },
+  "qualification": {
+    "passed": true,
+    "original_job": "1a2b025416c-d253-2b42c",
+    "result": {
+      "bytes": 12495,
+      "sha256": "03232879a09dd084a2d46eb17265b04d68fb4a00aacb58e2ea8d45dddfa2116c"
+    },
+    "actual_complete_jar_used": true,
+    "production_overlay": false,
+    "fence": {
+      "cases": 78,
+      "assertions": 716,
+      "result": {
+        "bytes": 9689,
+        "sha256": "1ca500395ef44615a1f5a48089def8cb55d77e0b65495b29d86f7590d7cbb46e"
+      }
+    },
+    "moto_java": {
+      "cases": 186,
+      "assertions": 1118,
+      "result": {
+        "bytes": 20475,
+        "sha256": "8fd8d19481bc3ea73e90b4653193a2c8b9a5c3cc122c4fffd76e4af86cfcae29"
+      }
+    },
+    "moto_paired_reader": {
+      "cases": 58,
+      "assertions": null,
+      "result": {
+        "bytes": 63193,
+        "sha256": "2acbbe4247689f268fcfc9b5f0ef23919f0cdb9bfffc83755d6e049bad3d3261"
+      }
+    },
+    "total_cases": 322,
+    "counted_assertions": 1834,
+    "paired_assertions_invented": false,
+    "parent_tests_reexecuted": false,
+    "parent_historical_cases": 128,
+    "parent_historical_counted_assertions": 590,
+    "jd_prompt_scope": {
+      "authentication_if_necessary_remains_blocked": true,
+      "device_effect_verified": false,
+      "no_sms_or_login_authorization_inferred": true,
+      "observed_close_or_back_required": true,
+      "only_default_general_system_paragraph_changed": true,
+      "policy_and_confirmation_changed": false
+    },
+    "phone_operations": 0
+  },
+  "signing": {
+    "passed": true,
+    "original_job": "1a2b0348b86-d253-2b5bc",
+    "result": {
+      "bytes": 4687,
+      "sha256": "c99a8573319a6f1ca0c5ac01de315f34b3a092299ba8a6182da4237c9fa6b559"
+    },
+    "signed_apk": {
+      "bytes": 80539895,
+      "sha256": "e00f117beaae33dcac2a35b5c47867ddd379d53b195426bd369cc7e21a17d290"
+    },
+    "original_certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "complete_native_members": 74,
+    "native_members_changed": 0,
+    "native_execution": false
+  },
+  "controller_functional": {
+    "passed": true,
+    "original_job": "1a2b0360121-d253-2b5e2",
+    "delivery": {
+      "bytes": 26118,
+      "sha256": "19a4888b0bb7fb89a1e21633a0236a61d719673b66e8012e5a262e838d915c3a"
+    },
+    "source_count": 31,
+    "runtime_dependencies": 23,
+    "ordinary_loaders": 20,
+    "web_loader": 1,
+    "phone_operations": 0,
+    "actual_identity": null,
+    "mini_unbound_refusal_preserved": true,
+    "driver_functions_unchanged": true,
+    "inherited_xiaomi_syntax_warnings": 2,
+    "math_member_byte_bridge": 21,
+    "mini_member_byte_bridge": 51,
+    "xiaomi_member_byte_bridge": 27,
+    "web_member_byte_bridge": 68,
+    "preselection_members": {
+      "unchanged": 121,
+      "changed": 1,
+      "changed_member": "GeneralAppSession$Run",
+      "effect_qualification": "JD paragraph source scope only"
+    },
+    "final_factory_status": "PENDING_NORMAL_EIGHT_CONTRACT_INPUTS"
+  },
+  "native": {
+    "from_source629": {
+      "retained": 74,
+      "replaced": 0,
+      "added": 0,
+      "removed": 0
+    },
+    "from_recorded_current629": {
+      "retained": 74,
+      "replaced": 0,
+      "added": 0,
+      "removed": 0
+    },
+    "closure": {
+      "bytes": 38642,
+      "sha256": "1a8494dde73821f271804293b4adc5e11c6f4618bb2eccb50db635980402a6bf"
+    }
+  },
+  "runtime_upgrade_preparation": {
+    "historical_original629_contracts": 7,
+    "normal630_contracts_planned": 8,
+    "original_seven_preserved": true,
+    "eighth_profile": "lfm2.5-8b-a1b-q4_0",
+    "eighth_compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "selected_configuration_requires_fresh_locked_before_after_verification": true,
+    "no_default_profile_overwrite": true
+  },
+  "public_boundaries": {
+    "current629_source_unchanged": true,
+    "current629_failures_preserved": true,
+    "independent_public630_rebuild": "PENDING",
+    "public_parser_ci": "ORIGINAL_RUN_FAILED_MISSING_ANDROID_API; FIXED_DEPENDENCY_RUN_PENDING",
+    "private_owners_or_phone_fixtures_distributed": false,
+    "credentials_distributed": false,
+    "models_or_apks_distributed": false
+  }
+}
