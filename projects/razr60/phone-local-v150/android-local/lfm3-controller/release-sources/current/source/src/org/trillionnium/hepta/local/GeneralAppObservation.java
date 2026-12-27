@@ -873,6 +873,7 @@ final class GeneralAppObservation implements AutoCloseable {
                                    Map<String,Node> nodes,Set<String> offered,boolean visual)throws Exception{
         prompt.put("untrusted_screen_content_omitted",0);
         history.appendPrompt(prompt,MAX_PROMPT_UTF8,current);
+        GeneralAppFlightCityPickerProgress.append(prompt,current,MAX_PROMPT_UTF8);
         JSONArray readable=prompt.getJSONArray("untrusted_screen_content");
         int candidates=0;
         // Current values and editable text precede duplicate control labels.

@@ -2,481 +2,217 @@
 +++ b/source/AndroidManifest.xml
 @@ -1,5 +1,5 @@
  <?xml version="1.0" encoding="utf-8"?>
--<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="1006" android:versionName="0.1006.0-local-bg-litert">
-+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568758294" android:versionName="0.568758294.0-local-bg-litert">
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568758294" android:versionName="0.568758294.0-local-bg-litert">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568759343" android:versionName="0.568759343.0-local-bg-litert">
      <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
      <uses-permission android:name="org.trillionnium.hepta.webhelper.permission.BIND_EVIDENCE" />
      <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
---- a/source/src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java
-@@ -346,6 +346,11 @@
-         }
-         private static void require(boolean v,String c){if(!v)throw new IllegalArgumentException("GENERAL_AUTHENTICATION_SURFACE_"+c);}
-     }
-+    /** Restriction-only query of the unchanged consequential/consent vocabulary.
-+     * A caller cannot obtain input authority from this predicate. */
-+    static boolean confirmationRequiredFields(String label,String hint,String resource){
-+        return confirmationDetails(normalize(label+" "+hint+" "+resource));
-+    }
-     private static boolean confirmationDetails(String details){return details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*");}
-     static String normalize(String text){return text==null?"":text.trim().replaceAll("\\s+"," ").toLowerCase(Locale.ROOT);}
- }
---- a/source/src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java
-@@ -272,7 +272,7 @@
-         if(java.util.regex.Pattern.compile("^"+java.util.regex.Pattern.quote(label)
-                 +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]",flags).matcher(owner).find())return true;
-         return java.util.regex.Pattern.compile("^(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+java.util.regex.Pattern.quote(label)
--                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)",flags).matcher(owner).find();
-+                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订|关闭)",flags).matcher(owner).find();
-     }
-     private GeneralAppAutoSelection(){}
- }
---- a/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
-@@ -93,7 +93,7 @@
-         shoppingPreviewPage=run.shoppingPreview.page(graph.json(),graph.window.id);
-         productResult=readOnlyProductResult();
-         productDetailOffer=run.productDetail.offer(graph.json(),graph.window.id,productResult);
--        systemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
-+        final boolean candidateSystemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
-         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
-         for(Node node:graph.nodes.values()){
-             if(!node.visible||!node.enabled||node.password)continue;
-@@ -154,7 +154,18 @@
-         }
-         if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
-         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
--        back=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
-+        final Node candidateBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
-+        // Keep a bound form with an offered unmet city field on field navigation.
-+        // This only narrows the final menu; live click validation is unchanged.
-+        final boolean flightCityOffered=flightFormNavigation.requiresCityStep(clicks.keySet());
-+        if(flightCityOffered){
-+            edits.clear();scrollNodes.clear();scrolls.clear();
-+            projected.keySet().retainAll(clicks.keySet());
-+        }
-+        // A complete pinned query form already offers a grounded unmet city step.
-+        // Keep that step in scope instead of allowing Back to leave the form.
-+        systemBack=candidateSystemBack&&!flightCityOffered;
-+        back=flightCityOffered?null:candidateBack;
-         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
-         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
-         evidence=new JSONObject().put("schema","hepta.general-app-observation.v1").put("observation_id",id)
-@@ -451,6 +462,8 @@
-                 JSONObject node,String resource)throws Exception{
-             CtripFlightFields.Node parent=tree.byId.get(city.parent);
-             if(!resource.equals(city.resource)||!"android.widget.TextView".equals(city.clazz)
-+                    ||!city.text.matches("[\\p{IsHan}]{2,12}")
-+                    ||GeneralAppActionPolicy.confirmationRequiredFields(city.text,node.getString("hint"),city.resource)
-                     ||!city.click()||city.text.isEmpty()||!city.description.isEmpty()
-                     ||!node.getString("hint").isEmpty()||city.scrollable||city.selected||city.checkable||city.checked
-                     ||city.children!=0||parent==null||!"android.widget.LinearLayout".equals(parent.clazz)
-@@ -472,6 +485,10 @@
-             for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
-         }
-         boolean offersCity(String id){return active&&cityIds.contains(id);}
-+        boolean requiresCityStep(Set<String> offeredClicks){
-+            if(active)for(String id:cityIds)if(offeredClicks.contains(id))return true;
-+            return false;
-+        }
-         boolean offersQuery(String id){return active&&"查询机票".equals(labels.get(id));}
-         /** A data-only form projection. It never substitutes for the live
-          * root/query identities checked at both subsequent input reads. */
-@@ -512,13 +529,17 @@
-     void requireFlightAuthentication()throws Exception{
-         run.requireCurrent();run.flight.requireAuthenticationTransition(evidence,flightResult,ctripQueryNavigation,SystemClock.elapsedRealtime());
-     }
-+    boolean backOffered(){
-+        return !flightFormNavigation.requiresCityStep(clicks.keySet())&&(back!=null||systemBack);
-+    }
-+    void requireBackOffered()throws Exception{need(backOffered(),"GENERAL_APP_BACK_NOT_OFFERED");}
-     DecisionGrammar grammar(){
-         if(singleReadOffer!=null)return singleReadOffer.grammar;
-         if(flightLoginDetour||flightLoginReadback)return DecisionGrammar.createGeneralFlightReturn(
-                 id,run.resource.target().packageName,clicks.keySet(),labels,apps,run.gate.frame(),
-                 flightLoginReadback,completionSuccessEligible(goalProof));
-         DecisionGrammar ax=DecisionGrammar.createGeneralApp(id,run.resource.target().packageName,clicks.keySet(),edits.keySet(),scrolls,
--                labels,apps,run.gate.frame(),back!=null||systemBack,completionSuccessEligible(goalProof));
-+                labels,apps,run.gate.frame(),backOffered(),completionSuccessEligible(goalProof));
-         // Only the Sico profile with a checked same-frame image-point adapter
-         // joins this protocol; the other Sico transport keeps its AX domain.
-         LocalRuntimeConfig config=run.runtime.configuration();
-@@ -755,7 +776,7 @@
-                 .put("observation_id",id).put("package",run.resource.target().packageName).put("target_labels",new JSONObject(labels.labels))
-                 .put("allowed_click",new JSONArray(clicks.keySet())).put("editable_nodes",new JSONArray(edits.keySet()))
-                 .put("click_policy",new JSONObject(risks))
--                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",back!=null||systemBack)
-+                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",backOffered())
-                 .put("local_note_progress",notes.evidence()).put("local_note_readback_verified",notes.verified())
-                 .put("editing_rule",notes.supported?"Use type directly on the offered edit node. The title field and body are separate. After saving with Back, reopen the unique requested title and read the editor again; do not create another note.":"Use only offered actions on the selected App. Reobserve after each action and verify the requested result.")
-                 .put("completion_rule","Only report success when the observed page shows the requested result. A model report is not independent verification.")
-@@ -1111,11 +1132,42 @@
-         boolean image=modelInput&&run.inference.acceptsObservedImage();
-         run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalActionDeadline);
-         final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline);
-+        // This read-only admission precedes creation of the first title child.
-+        // It does not change action preparation or any original input fence.
-+        final boolean notallyNewEditor=!modelInput&&!actionPreparation
-+                &&"GENERAL_APP_CAPTURE".equals(preparationCode)&&run.notallyWriteGrant!=null
-+                &&run.notes.localWrite&&!run.notes.writeForbidden&&run.notes.created&&run.actions==1
-+                &&!run.notes.titleTyped&&!run.notes.bodyTyped&&!run.notes.leftEditor&&!run.notes.reopenAccepted
-+                &&GeneralAppNotallyNotes.supports(run.resource.target());
-+        final GeneralAppNotallyWriteTool.Grant notallyGrant=notallyNewEditor?run.notallyWriteGrant:null;
-+        final NotallyNewEditorReadiness notallyReadiness=notallyNewEditor?new NotallyNewEditorReadiness(deadline):null;
-         try{
-             GeneralAppObservation result=settleObservation(new Readiness<GeneralAppObservation>(){
-                 public long now(){return SystemClock.elapsedRealtime();}
--                public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
--                public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
-+                public void requireCurrent()throws Exception{
-+                    run.requireCurrent();run.resource.requireReadActive();
-+                    if(notallyGrant!=null)notallyGrant.requireCurrent();
+--- a/source/src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java
++++ b/source/src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java
+@@ -297,6 +297,29 @@
+             // If an inspected PID is omitted at a boundary it cannot fill a later incarnation.
+             for(int pid:rows.keySet())if(!closing.contains(pid))vanished.add(pid);
+             rows.keySet().retainAll(closing);
++            // Fully inspect new PIDs from this closing boundary now. Waiting for a
++            // globally unchanged PID set can exhaust every wave on unrelated births.
++            // No UID or command is exempt: each new row uses the original complete
++            // identity/command checks, the same total bound and the same deadline.
++            boolean closingDisappeared=false;
++            for(int pid:closing){
++                check(proc,request);if(rows.containsKey(pid))continue;
++                need(!vanished.contains(pid),"RECOVERY_PROC_IDENTITY_CHANGED");
++                need(++examined<=MAX_PROCESSES,"RECOVERY_PROC_ENUMERATION");
++                try{
++                    VerifiedRow row=verifyRow(proc,pid,request);
++                    if(pid==self)requireSelf(row,selfPin);
++                    rows.put(pid,row);
++                }catch(ProcessGone gone){
++                    confirmVanished(proc,pid,self,gone,vanished,request);
++                    closingDisappeared=true;
 +                }
-+                public GeneralAppObservation read()throws Exception{
-+                    audit.timing.beginRead();final GeneralAppObservation value;
-+                    try{value=captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
-+                    catch(Exception failure){if(notallyReadiness!=null)notallyReadiness.readFailed();throw failure;}
-+                    if(notallyReadiness==null)return value;
-+                    boolean returned=false;
-+                    try{
-+                        value.requireNotallyWorkflowSource();
-+                        // Preserve the original workflow rejection of a non-editor or
-+                        // a nonempty note. Never wait for existing content to disappear.
-+                        if(!value.notes.editor||!value.notes.titleText.isEmpty()||!value.notes.bodyText.isEmpty()){
-+                            notallyReadiness.readFailed();returned=true;return value;
-+                        }
-+                        if(!notallyReadiness.observe(value.id,value.graph.sha256,value.graph.window.set.sha256,
-+                                    value.graph.window.display,value.graph.window.id,value.graph.window.task,
-+                                    value.after.taskTokenId,value.after.parentTaskId,value.completed,SystemClock.elapsedRealtime()))
-+                            throw new StaleFrame("GENERAL_APP_NOTALLY_NEW_EDITOR_STABILITY_PENDING");
-+                        returned=true;return value;
-+                    }finally{if(!returned)value.close();}
-+                }
-                 public boolean contentPending(GeneralAppObservation value)throws Exception{
-                     boolean productInitial=!modelInput&&!actionPreparation
-                             &&"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
-@@ -1741,6 +1793,7 @@
-                 .put("goal_verified",goalVerified).put("model_reported_complete","success".equals(action.status));
-         need(SystemClock.elapsedRealtime()-started<90000,"GENERAL_APP_PLANNING_FRAME_EXPIRED");
-         if(action.visualPoint())return dispatchVisualPoint(action,modelRunId);
-+        if("back".equals(action.action))requireBackOffered();
-         if("back".equals(action.action)&&back==null&&systemBack)return dispatchSystemBack(action,modelRunId);
-         Node proposed="back".equals(action.action)?back:graph.nodes.get(action.nodeId);
-         need(proposed!=null,"GENERAL_APP_NODE_MISSING");
-@@ -2584,6 +2637,7 @@
-     }
- 
-     private JSONObject dispatchSystemBack(ActionDecision action,String modelRunId)throws Exception{
-+        requireBackOffered();
-         need(systemBack,"GENERAL_APP_SYSTEM_BACK_NOT_OFFERED");
-         final GeneralAppProductSearchTool.Child productBack=action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child
-                 &&((GeneralAppProductSearchTool.Child)action.toolChildOrigin).initialBack()
---- /dev/null
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppReadOnlySearchHint.java
-@@ -0,0 +1,84 @@
++            }
++            if(closingDisappeared){
++                // A positive disappearance still needs a fresh boundary; a reused
++                // PID, an unknown read, or an exhausted wave budget still refuses.
++                current=listedPids(proc,request);continue;
++            }
+             if(rows.size()==closing.size()){
+                 boolean complete=true;
+                 for(int pid:closing){
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
+@@ -0,0 +1,164 @@
 +package org.trillionnium.hepta.local;
 +
-+import java.util.Collection;
++import java.nio.charset.StandardCharsets;
++import java.security.MessageDigest;
++import java.util.HashMap;
 +import java.util.HashSet;
 +import java.util.Map;
 +import java.util.Set;
 +import org.json.JSONArray;
 +import org.json.JSONObject;
 +
-+/** Presentation and ordering of one already offered JD search control.
-+ * No node, action, policy exception, input authority or result proof is added.
-+ * Each subsequent action retains the original live Android validation. */
-+final class GeneralAppReadOnlySearchHint {
-+    private GeneralAppReadOnlySearchHint(){}
++/** Model presentation of one current destination picker. No offered action,
++ * policy, live identity, deadline or result proof is created or changed. */
++final class GeneralAppFlightCityPickerProgress {
++    private static final String PACKAGE="ctrip.android.view",PREFIX=PACKAGE+":id/";
++    private static final String SEARCH="搜索城市/国家中英文或拼音";
++    private GeneralAppFlightCityPickerProgress(){}
 +
-+    static String describe(String original,String currentPackage,String observationId,
-+            Collection<String> actions,Map<String,String> currentLabels,JSONObject prompt){
-+        if(original==null)return null;
-+        String id=search(currentPackage,observationId,actions,currentLabels,prompt);
-+        if(id==null)return original;
-+        return "本次原词尚未输入，当前菜单已有可用搜索控件。下一步在 hepta_action 选择 click：node_id="
-+                +id+"，node_label=搜索。点击后重新观察；仅在新菜单提供编辑框时原样输入 literal，再按新观察提交查询。"
-+                +"现在滚动首页、分类或推荐不能完成原词搜索；此搜索点击本身也不是完成证据。"
-+                +"尚未输入并读回真实查询结果时不要报告成功；若新页面要求认证或没有可用编辑控件，如实报告限制。 "
-+                +original;
-+    }
-+
-+    /** Move an existing item to the front of its own enum. Never mutate the
-+     * prompt, change the set or reorder unrelated packages/profile dialects. */
-+    static JSONArray orderedClicks(String currentPackage,String observationId,
-+            Collection<String> actions,Map<String,String> currentLabels,JSONObject prompt,JSONArray original){
-+        String id=search(currentPackage,observationId,actions,currentLabels,prompt);
-+        if(id==null||original==null)return original;
++    static void append(JSONObject prompt,JSONObject current,int maximumUtf8){
 +        try{
-+            JSONArray offered=prompt.getJSONArray("allowed_click");
-+            if(!offered.toString().equals(original.toString()))return original;
-+            JSONArray ordered=new JSONArray().put(id);
-+            for(int i=0;i<original.length();i++)if(!id.equals(original.getString(i)))ordered.put(original.getString(i));
-+            return ordered.length()==original.length()?ordered:original;
-+        }catch(Exception unsupported){return original;}
-+    }
-+
-+    private static String search(String currentPackage,String observationId,
-+            Collection<String> actions,Map<String,String> currentLabels,JSONObject prompt){
-+        try{
-+            if(!"com.jingdong.app.mall".equals(currentPackage)||observationId==null
-+                    ||!observationId.matches("[0-9a-f]{32}")||actions==null||!actions.contains("click")
-+                    ||currentLabels==null||prompt==null
-+                    ||!"hepta.general-app-task.v1".equals(prompt.get("task_schema"))
-+                    ||!currentPackage.equals(prompt.get("package"))
-+                    ||!observationId.equals(prompt.get("observation_id"))
++            if(maximumUtf8!=10000||prompt==null||current==null
++                    ||!"hepta.general-app-task.v1".equals(prompt.opt("task_schema"))
++                    ||!"hepta.general-app-observation.v1".equals(current.opt("schema"))
++                    ||!PACKAGE.equals(prompt.opt("package"))||!PACKAGE.equals(current.opt("package"))
++                    ||!Boolean.TRUE.equals(current.opt("complete"))
++                    ||current.getInt("display_id")<=1||current.getInt("window_id")<0
++                    ||current.getInt("task_id_android")<=0
++                    ||!Integer.valueOf(0).equals(current.opt("physical_input_count"))
++                    ||!Boolean.FALSE.equals(current.opt("observation_alone_grants_input"))
++                    ||!current.getString("observation_id").equals(prompt.get("observation_id"))
 +                    ||prompt.has("read_only_authentication_restriction")
-+                    ||prompt.has("ordinary_authentication_surface_restriction")
-+                    ||prompt.has("read_only_search_proposal")
-+                    ||prompt.getJSONArray("editable_nodes").length()!=0)return null;
-+            JSONObject read=prompt.getJSONObject("literal_read_task");
-+            if(!"search".equals(read.get("kind"))||!Boolean.FALSE.equals(read.get("verified"))
-+                    ||!Boolean.FALSE.equals(read.get("grants_action_authority")))return null;
-+            String literal=read.getString("literal"),reason=read.getString("reason");
-+            if(literal.isEmpty()||literal.codePointCount(0,literal.length())>80
-+                    ||!("no_accepted_literal_query_edit".equals(reason)
-+                        ||"no_current_observation_after_accepted_input".equals(reason))
-+                    ||!read.getString("next_requirement").startsWith("本次原词尚未输入。")
-+                    ||!("在京东搜索“"+literal+"”，只查看搜索结果。").equals(prompt.get("owner")))return null;
-+            for(int i=0;i<literal.length();i++)if(Character.isISOControl(literal.charAt(i)))return null;
-+            JSONArray offered=prompt.getJSONArray("allowed_click");
-+            JSONObject labels=prompt.getJSONObject("target_labels"),policies=prompt.getJSONObject("click_policy");
-+            Set<String> seen=new HashSet<>();String selected=null;
-+            for(int i=0;i<offered.length();i++){
-+                String id=offered.getString(i);
-+                if(!id.matches("n[0-9]{1,6}")||!seen.add(id)||!currentLabels.containsKey(id)
-+                        ||!currentLabels.get(id).equals(labels.getString(id)))return null;
-+                if(!"搜索".equals(labels.getString(id)))continue;
-+                // MobiPromptProjection removes allowed ordinary entries and
-+                // records this exact default. Absence without it is unknown.
-+                boolean ordinary=policies.has(id)?"ordinary_local_navigation".equals(policies.get(id)):
-+                        "ordinary_local_navigation for allowed_click only".equals(prompt.opt("click_policy_default"));
-+                if(selected!=null||!ordinary)return null;
-+                selected=id;
++                    ||prompt.has("ordinary_authentication_surface_restriction"))return;
++            String owner=prompt.getString("owner");
++            if(owner.getBytes(StandardCharsets.UTF_8).length>1600
++                    ||!sha(owner).equals(current.get("owner_sha256")))return;
++            JSONObject result=current.getJSONObject("flight_result"),progress=prompt.getJSONObject("flight_progress");
++            if(!"hepta.general-flight-result.v1".equals(result.opt("schema"))
++                    ||!Boolean.TRUE.equals(result.opt("supported"))||!Boolean.FALSE.equals(result.opt("verified"))
++                    ||!Boolean.TRUE.equals(result.opt("read_only"))
++                    ||!Boolean.FALSE.equals(result.opt("grants_action_authority"))
++                    ||!Boolean.FALSE.equals(result.opt("actual_query_accepted"))
++                    ||!"UNRECOGNIZED_LAYOUT".equals(result.opt("reason"))
++                    ||!"unavailable".equals(result.opt("page_phase"))
++                    ||!Boolean.FALSE.equals(result.opt("layout_supported"))
++                    ||!Boolean.TRUE.equals(progress.opt("supported"))||!Boolean.FALSE.equals(progress.opt("verified"))
++                    ||!"UNRECOGNIZED_LAYOUT".equals(progress.opt("reason"))
++                    ||!"unavailable".equals(progress.opt("page_phase"))
++                    ||!Boolean.FALSE.equals(progress.opt("actual_query_accepted"))||progress.has("city_picker"))return;
++            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
++                    "package","observation_id","graph_sha256","window_set_sha256","display_id","window_id","task_id_android"})
++                if(!current.get(key).equals(result.get(key)))return;
++            JSONObject request=result.getJSONObject("request");
++            if(!request.toString().equals(progress.getJSONObject("request").toString())
++                    ||!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt("to"))
++                    ||!Boolean.FALSE.equals(request.opt("booking_or_passenger_selection_authorized"))
++                    ||!Boolean.FALSE.equals(request.opt("order_submission_authorized")))return;
++            String wanted=request.getString("to");
++            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
++            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
++            JSONObject authentication=current.getJSONObject("ordinary_authentication_surface_restriction");
++            if(!Boolean.FALSE.equals(authentication.opt("authentication_page"))
++                    ||authentication.getInt("profile_user_id")!=10
++                    ||authentication.getInt("full_uid")<1000000||authentication.getInt("full_uid")>=1100000)return;
++            JSONArray rows=current.getJSONArray("nodes");
++            if(rows.length()==0||rows.length()>512)return;
++            Map<String,JSONObject> nodes=new HashMap<>();Set<String> paths=new HashSet<>();
++            int window=current.getInt("window_id");
++            for(int i=0;i<rows.length();i++){
++                JSONObject node=rows.getJSONObject(i);String id=node.getString("id"),path=node.getString("path");
++                if(!id.matches("n[0-9]{1,4}")||!path.matches("0(?:/(?:0|[1-9][0-9]{0,5})){0,127}")
++                        ||node.getInt("window")!=window||nodes.put(id,node)!=null||!paths.add(path))return;
 +            }
-+            return selected;
-+        }catch(Exception unsupported){return null;}
++            for(JSONObject node:nodes.values())if(!"0".equals(node.get("path"))){
++                JSONObject parent=nodes.get(node.getString("parent"));String path=node.getString("path");
++                if(parent==null||!parent.getString("path").equals(path.substring(0,path.lastIndexOf('/'))))return;
++            }
++            JSONObject container=unique(rows,PREFIX+"city_list_content_container"),title=unique(rows,PREFIX+"city_list_main_title");
++            JSONObject search=unique(rows,PREFIX+"et_input"),list=unique(rows,PREFIX+"flight_city_list_view");
++            if(!usable(container)||!usable(title)||!usable(search)||!usable(list)
++                    ||!"android.view.ViewGroup".equals(container.get("class"))
++                    ||!"android.widget.TextView".equals(title.get("class"))
++                    ||!"选择目的地".equals(title.get("text"))||!literalLeaf(title)
++                    ||title.getBoolean("clickable")||title.getBoolean("editable")||title.getBoolean("scrollable")
++                    ||!within(title,container)||!within(search,container)||!within(list,container)
++                    ||!"android.widget.ListView".equals(list.get("class"))||!list.getBoolean("scrollable")
++                    ||list.getBoolean("editable")||list.getBoolean("clickable")
++                    ||!"android.widget.EditText".equals(search.get("class"))||!search.getBoolean("editable")
++                    ||!search.getString("description").isEmpty()||!SEARCH.equals(search.get("hint"))
++                    ||search.getInt("children")!=0||search.getBoolean("scrollable")||!hasAction(search,2097152))return;
++            Set<String> clicks=ids(prompt.getJSONArray("allowed_click")),edits=ids(prompt.getJSONArray("editable_nodes"));
++            if(!clicks.equals(ids(current.getJSONArray("click_nodes")))
++                    ||!edits.equals(ids(current.getJSONArray("editable_nodes"))))return;
++            JSONObject labels=prompt.getJSONObject("target_labels"),policies=prompt.getJSONObject("click_policy");
++            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;
++            for(String id:clicks){
++                JSONObject node=nodes.get(id);
++                if(node==null||!wanted.equals(labels.opt(id))||!wanted.equals(node.opt("text")))continue;
++                if(!usable(node)||!literalLeaf(node)||!"android.widget.TextView".equals(node.get("class"))
++                        ||!node.getBoolean("clickable")||node.getBoolean("editable")||node.getBoolean("scrollable")
++                        ||!within(node,list)||!hasAction(node,16))continue;
++                boolean ordinary="ordinary_local_navigation".equals(policies.opt(id))
++                        ||!policies.has(id)&&"ordinary_local_navigation for allowed_click only".equals(prompt.opt("click_policy_default"));
++                if(!ordinary||!"ordinary_local_navigation".equals(actualPolicies.opt(id)))continue;
++                if(choice!=null)return;choice=id;
++            }
++            String editId=search.getString("id");
++            boolean emptySearch=Boolean.TRUE.equals(search.opt("showing_hint_text"))&&SEARCH.equals(search.opt("text"));
++            boolean offeredSearch=emptySearch&&edits.contains(editId)&&SEARCH.equals(labels.opt(editId));
++            if(choice==null&&!offeredSearch)return;
++            JSONObject picker=new JSONObject().put("observation_id",current.get("observation_id"))
++                    .put("title_node_id",title.get("id")).put("title","选择目的地")
++                    .put("requested_destination",wanted).put("grants_action_authority",false)
++                    .put("form_or_result_verified",false);
++            if(choice!=null){
++                picker.put("current_offered_city",new JSONObject().put("node_id",choice).put("node_label",wanted))
++                        .put("next_requirement","当前正在选择目的地，原指令目的地已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
++            }else{
++                picker.put("current_offered_search",new JSONObject().put("node_id",editId).put("node_label",labels.get(editId))
++                        .put("text",wanted).put("action","type"))
++                        .put("next_requirement","本帧没有提供同名目的地的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令目的地，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
++            }
++            // Keep the same 32-byte reserve as the original optional-row loop.
++            // At most 512 current nodes make the omitted count grow by two bytes.
++            // If this reserve cannot hold, preserve the entire original prompt.
++            JSONObject trial=new JSONObject(prompt.toString());trial.getJSONObject("flight_progress").put("city_picker",picker);
++            if(trial.toString().getBytes(StandardCharsets.UTF_8).length<=maximumUtf8-32)progress.put("city_picker",picker);
++        }catch(Exception unsupported){/* No hint is safer than an unbound hint. */}
++    }
++    private static JSONObject unique(JSONArray rows,String resource)throws Exception{
++        JSONObject found=null;
++        for(int i=0;i<rows.length();i++)if(resource.equals(rows.getJSONObject(i).getString("resource"))){
++            if(found!=null)throw new IllegalArgumentException("ambiguous picker field");found=rows.getJSONObject(i);
++        }
++        return found;
++    }
++    private static boolean usable(JSONObject node)throws Exception{
++        if(node==null||!Boolean.TRUE.equals(node.opt("visible"))||!Boolean.TRUE.equals(node.opt("enabled"))
++                ||!Boolean.FALSE.equals(node.opt("password")))return false;
++        JSONArray b=node.getJSONArray("bounds");return b.length()==4&&b.getInt(0)>=0&&b.getInt(1)>=0
++                &&b.getInt(2)>b.getInt(0)&&b.getInt(3)>b.getInt(1);
++    }
++    private static boolean literalLeaf(JSONObject node)throws Exception{
++        return node.getInt("children")==0&&node.getString("description").isEmpty()&&node.getString("hint").isEmpty()
++                &&!node.getBoolean("checkable")&&!node.getBoolean("checked")&&!node.getBoolean("selected");
++    }
++    private static boolean within(JSONObject node,JSONObject parent)throws Exception{
++        if(!node.getString("path").startsWith(parent.getString("path")+"/"))return false;
++        JSONArray a=node.getJSONArray("bounds"),b=parent.getJSONArray("bounds");
++        return a.getInt(0)>=b.getInt(0)&&a.getInt(1)>=b.getInt(1)&&a.getInt(2)<=b.getInt(2)&&a.getInt(3)<=b.getInt(3);
++    }
++    private static boolean hasAction(JSONObject node,int action)throws Exception{
++        JSONArray values=node.getJSONArray("actions");for(int i=0;i<values.length();i++)if(values.getInt(i)==action)return true;return false;
++    }
++    private static Set<String> ids(JSONArray values)throws Exception{
++        if(values.length()>40)throw new IllegalArgumentException("menu bound");Set<String> out=new HashSet<>();
++        for(int i=0;i<values.length();i++){String id=values.getString(i);
++            if(!id.matches("n[0-9]{1,4}")||!out.add(id))throw new IllegalArgumentException("menu identity");}
++        return out;
++    }
++    private static String sha(String value)throws Exception{
++        byte[] digest=MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));
++        StringBuilder out=new StringBuilder(64);for(byte b:digest)out.append(String.format(java.util.Locale.ROOT,"%02x",b&255));return out.toString();
 +    }
 +}
---- a/source/src/org/trillionnium/hepta/local/GeneralAppSession.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppSession.java
-@@ -376,7 +376,18 @@
-             return inference.generateBound(prompt,system,observation,grammar,maximum,timeout,callback);
-         }
-         if(observation!=null)throw new IllegalStateException("GENERAL_APP_UNEXPECTED_TEXT_BINDING");
--        return inference.generateObserved(prompt,system,image,grammar,maximum,timeout,callback);
-+        try{return inference.generateObserved(prompt,system,image,grammar,maximum,timeout,callback);}
-+        catch(IllegalArgumentException invalid){
-+            // VlmInferenceAdapter wraps its synchronous CurrentFrame check before
-+            // creating a native round. Preserve only the real failed-root-refresh
-+            // type so the existing bounded loop discards this unused observation.
-+            // Error text, other adapters and other failures never grant a retry.
-+            Throwable cause=invalid.getCause();
-+            if(inference instanceof VlmInferenceAdapter&&image!=null
-+                    &&GeneralAppObservation.initialRootRefreshStale(cause))
-+                throw (GeneralAppObservation.StaleFrame)cause;
-+            throw invalid;
-+        }
-     }
-     private synchronized void begin(Operation operation){if(active!=null||pendingCatalogueRun!=null||operation==null||operation.stopped())throw new IllegalStateException("所选应用任务尚未空闲");active=operation;}
-     private synchronized void beginWithStartEvidence(Run operation,GeneralAppStartAttempt attempt){
---- a/source/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java
-@@ -285,6 +285,9 @@
-             if("click".equals(action)||"type".equals(action)||"scroll".equals(action)){
-                 JSONArray ids="scroll".equals(action)?new JSONArray(policy.scrollDirections.keySet())
-                         :prompt.getJSONArray("click".equals(action)?"allowed_click":"editable_nodes");
-+                if(dialect==LFM_DIALECT&&"click".equals(action))
-+                    ids=GeneralAppReadOnlySearchHint.orderedClicks(policy.currentPackage,policy.observationId,
-+                            policy.actions,policy.targets.labels,prompt,ids);
-                 JSONArray labels=new JSONArray();for(int i=0;i<ids.length();i++){
-                     String id=ids.getString(i),label=policy.targets.labels.get(id);need(label!=null);labels.put(label);
-                 }
-@@ -314,6 +317,8 @@
-         String description="Propose one action for the currently observed owned background App. The runtime checks the original policy, current page and user permission before any effect. Returned acceptance alone is not business completion.";
-         if(dialect==LFM_DIALECT)description=GeneralAppReadOnlyDismissHint.describe(description,
-                 policy.currentPackage,policy.observationId,policy.actions,policy.targets.labels,prompt);
-+        if(dialect==LFM_DIALECT)description=GeneralAppReadOnlySearchHint.describe(description,
-+                policy.currentPackage,policy.observationId,policy.actions,policy.targets.labels,prompt);
-         String value=new JSONArray().put(new JSONObject().put("type","function").put("function",new JSONObject().put("name",FUNCTION)
-                 .put("description",description)
-                 .put("parameters",parameters))).toString();need(utf8(value).length<=24576);return value;
---- a/source/src/org/trillionnium/hepta/local/MainActivity.java
-+++ b/source/src/org/trillionnium/hepta/local/MainActivity.java
-@@ -638,6 +638,10 @@
-         // Keep existing task choices next to the composer, before long status/model details.
-         // Move the same views only; their listeners, visibility and admission remain unchanged.
-         int primaryEntryIndex=page.indexOfChild(taskInput)+1;
-+        // Keep the existing model chooser reachable beside the task composer.
-+        // Its original idle checks, selection mapping and configuration transaction still apply.
-+        modelImportButtons.removeView(chooseLocalModel);
-+        page.addView(chooseLocalModel,primaryEntryIndex++);
-         for(View control:new View[]{generalAppMode,chooseGeneralApp,chooseGeneralBudget,generalAppSelection,
-                 explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,explicitAppState}){
-             page.removeView(control);page.addView(control,primaryEntryIndex++);
-@@ -2539,11 +2543,13 @@
-         refreshProfilePermission();
-         boolean available=HeptaAccessibilityService.connected()!=null;
-         String device,modelName="本地模型",modelState;
--        boolean configurationReady=false,visualProfile=false,visualObserve=false;
-+        boolean configurationReady=false,visualProfile=false,visualObserve=false,boundTextProfile=false;
-         LocalRuntimeConfig readinessConfiguration=null;
-         try {
-             LocalRuntimeConfig configuration=engine.configuration();readinessConfiguration=configuration;
-             visualProfile=configuration.profile.visual();visualObserve=configuration.visualObservationOnly;
-+            boundTextProfile=configuration.profile.mini5Moe()||configuration.profile.mobi047()
-+                    ||configuration.profile.litert021()||configuration.profile.qwen4CompactV2();
-             device="npu".equals(configuration.compute)?"Hexagon NPU":"Adreno GPU";modelName=configuration.profile.displayName;
-             if(visualProfile)device="Hexagon NPU + Adreno GPU视觉";
-             if(inspectModelFile||configuration.profile.mobi047()||configuration.profile.qwen4CompactV2())
-@@ -2565,7 +2571,8 @@
-                 :automaticPresentation?"已保存配置：":"当前模型：")+modelName+" · "+device);
-         String configurationPrefix=automaticPresentation&&!tasks.isRunning()?"已保存配置 "+modelName+" · ":"";
-         modelInfo.setText(configurationPrefix+modelState+" · "+(available?"无障碍已启用":"请启用无障碍"));
--        modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型");
-+        modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型"
-+                +(configurationReady&&boundTextProfile?"\n此模型不支持独立文本推理；请用“通用任务”选择应用、输入指令并点击“开始任务”。":""));
-         LocalProbeApplication modelApp=(LocalProbeApplication)getApplication();
-         if(explicitAgent!=null){
-             boolean explicitModelSupported=readinessConfiguration!=null&&ExplicitAgentSession.supportsConfiguration(readinessConfiguration);
-@@ -2657,7 +2664,7 @@
-                 ?(backgroundPackages.isEmpty()?"选择后台应用范围":"后台范围："+backgroundPackages.size()+" 个应用（更改）")
-                 :"后台应用范围（需重新确认）");
-         stopTask.setEnabled(!(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))&&(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy())));
--        runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
-+        runText.setEnabled(configurationReady&&!visualProfile&&!boundTextProfile&&!busy&&!tasks.isBlocked());
-         updatePrefillDiagnosticButtons(busy,tasks.isBlocked());
-         runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartMobi048Diagnostic());
-         acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
---- /dev/null
-+++ b/source/src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java
-@@ -0,0 +1,47 @@
-+package org.trillionnium.hepta.local;
-+
-+/** Read-only stability admission for one original Notally editor capture.
-+ * Inputs are hashes of complete, independently owned observations. This object
-+ * supplies no node, action, task ownership or deadline extension. */
-+final class NotallyNewEditorReadiness {
-+    private final long originalDeadline;
-+    private final Thread thread=Thread.currentThread();
-+    private boolean bound,returned;
-+    private int display,window,task,parent;
-+    private String token,previousId,previousGraph,previousWindowSet;
-+    private long lastCompleted=-1;
-+
-+    NotallyNewEditorReadiness(long originalDeadline){
-+        need(originalDeadline>0,"DEADLINE");this.originalDeadline=originalDeadline;
-+    }
-+
-+    boolean observe(String observationId,String graph,String windowSet,int display,int window,int task,
-+            String token,int parent,long completed,long now){
-+        current();
-+        need(hex(observationId,32)&&hex(graph,64)&&hex(windowSet,64),"IDENTIFIERS");
-+        need(display>1&&window>=0&&task>0&&parent>0&&token!=null&&!token.isEmpty(),"OWNER_FIELDS");
-+        need(completed>=0&&now>=completed&&now<originalDeadline,"ORIGINAL_DEADLINE");
-+        need(lastCompleted<completed&&!observationId.equals(previousId),"NEW_COMPLETE_OBSERVATION");
-+        if(!bound){
-+            this.display=display;this.window=window;this.task=task;this.parent=parent;this.token=token;bound=true;
-+        }else need(this.display==display&&this.window==window&&this.task==task&&this.parent==parent
-+                &&this.token.equals(token),"OWNER_CHANGED");
-+        boolean stable=graph.equals(previousGraph)&&windowSet.equals(previousWindowSet);
-+        previousId=observationId;previousGraph=graph;previousWindowSet=windowSet;lastCompleted=completed;
-+        if(stable)returned=true;
-+        return stable;
-+    }
-+
-+    /** A failed intervening complete read cannot count toward a stable pair. */
-+    void readFailed(){current();previousGraph=null;previousWindowSet=null;}
-+
-+    private void current(){need(Thread.currentThread()==thread&&!returned,"CUSTODY_OR_REUSE");}
-+    private static boolean hex(String value,int length){
-+        if(value==null||value.length()!=length)return false;
-+        for(int i=0;i<value.length();i++){char c=value.charAt(i);if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return false;}
-+        return true;
-+    }
-+    private static void need(boolean value,String code){
-+        if(!value)throw new IllegalStateException("GENERAL_APP_NOTALLY_NEW_EDITOR_"+code);
-+    }
-+}
---- a/source/src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java
-+++ b/source/src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java
-@@ -192,18 +192,20 @@
- 
-     JSONObject execute(IO runtime)throws Failure{
-         synchronized(this){need(!used&&!retired&&runtime!=null&&Thread.currentThread()==thread,"WORKFLOW_REPLAY_OR_THREAD");used=true;io=runtime;}
-+        String phase="workflow_preparation";
-         try{
-             requireCurrent();
-             for(int index=0;index<INPUTS;index++){
--                requireCurrent();
-+                phase="child_source_capture";requireCurrent();
-                 try(Frame frame=runtime.capture(binding)){
--                    requireFrame(frame);
-+                    phase="child_preparation";requireFrame(frame);
-                     Step step=choose(index,frame);
-                     active=step;
--                    runtime.publishClaim(step,frame);
--                    requireStep(step);
-+                    phase="child_claim_publication";runtime.publishClaim(step,frame);
-+                    phase="child_currentness";requireStep(step);
-                     dispatched++;
--                    Returned response=runtime.dispatch(step,frame);
-+                    phase="child_dispatch";Returned response=runtime.dispatch(step,frame);
-+                    phase="child_return_validation";
-                     need(response!=null&&response.step==step,"FOREIGN_CHILD_RETURN");
-                     step.requireEntered();
-                     validateReturned(step,response.receipt);
-@@ -211,23 +213,27 @@
-                     children.put(new JSONObject().put("child",step.evidence()).put("source",frame.evidence())
-                             .put("returned_receipt_sha256",hash(response.receipt.toString()))
-                             .put("returned_receipt",response.receipt));
--                    active=null;
-+                    active=null;phase="child_source_close";
-                 }
-             }
-             JSONObject result;
-+            phase="final_source_capture";
-             try(Frame finalFrame=runtime.capture(binding)){
--                requireFrame(finalFrame);requireFinal(finalFrame);
-+                phase="final_validation";requireFrame(finalFrame);requireFinal(finalFrame);
-                 result=result(true,null).put("final_observation",finalFrame.evidence())
-                         .put("verification_scope","fresh owned Notally AX after this workflow created, edited, left and reopened the unique title")
-                         .put("database_byte_equality_claimed",false);
-+                phase="final_source_close";
-             }
--            requireCurrent();
-+            phase="terminal_publication";requireCurrent();
-             runtime.publishTerminal(result);
-             return result;
-         }catch(Exception failure){
-             JSONObject result;
-             try{result=result(false,code(failure));}
-             catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);result=new JSONObject();}
-+            try{result.put("failure_diagnostic",failureDiagnostic(failure,phase,active));}
-+            catch(Exception diagnosticUnavailable){failure.addSuppressed(diagnosticUnavailable);}
-             try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
-             throw new Failure("NOTALLY_WORKFLOW_STOPPED_"+code(failure),failure,result);
-         }finally{retired=true;active=null;io=null;}
-@@ -370,6 +376,21 @@
-             else need(!Character.isLowSurrogate(c),"PLAN_UNPAIRED_SURROGATE");
-         }
-     }
-+    /** Diagnostic only. A typed stale code is not evidence of zero effects. */
-+    private static JSONObject failureDiagnostic(Exception failure,String phase,Step pending)throws Exception{
-+        String originalCode=null;
-+        if(failure instanceof GeneralAppObservation.StaleFrame){
-+            String value=failure.getMessage();
-+            if(value!=null&&value.matches("GENERAL_APP_[A-Z0-9_]{1,100}"))originalCode=value;
-+        }
-+        return new JSONObject().put("schema","hepta.notally-workflow-failure-diagnostic.v1")
-+                .put("phase",phase).put("exception_class",failure.getClass().getName())
-+                .put("original_stale_code",nil(originalCode))
-+                .put("pending_child_id",pending==null?JSONObject.NULL:pending.id)
-+                .put("pending_child_index",pending==null?JSONObject.NULL:pending.ordinal)
-+                .put("source_observation_id",pending==null?JSONObject.NULL:pending.source.id)
-+                .put("input_effects_classified",false).put("grants_action_authority",false);
-+    }
-     private static String code(Exception failure){
-         String message=failure.getMessage();
-         return message!=null&&message.matches("NOTALLY_WORKFLOW_[A-Z0-9_]{1,100}")?message:failure.getClass().getSimpleName();
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
+@@ -873,6 +873,7 @@
+                                    Map<String,Node> nodes,Set<String> offered,boolean visual)throws Exception{
+         prompt.put("untrusted_screen_content_omitted",0);
+         history.appendPrompt(prompt,MAX_PROMPT_UTF8,current);
++        GeneralAppFlightCityPickerProgress.append(prompt,current,MAX_PROMPT_UTF8);
+         JSONArray readable=prompt.getJSONArray("untrusted_screen_content");
+         int candidates=0;
+         // Current values and editable text precede duplicate control labels.

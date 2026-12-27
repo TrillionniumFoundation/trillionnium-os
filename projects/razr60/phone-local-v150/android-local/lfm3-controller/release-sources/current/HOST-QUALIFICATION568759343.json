@@ -1,0 +1,160 @@
+{
+  "actual_qualification_commands": 18,
+  "actual_qualification_result_refs": 13,
+  "all_original_build_steps_exit_zero": true,
+  "all_original_qualification_commands_exit_zero": true,
+  "application_class_count": 2584,
+  "build_comparison_source_parent_version": 1002,
+  "build_passed": true,
+  "build_result": {
+    "bytes": 7699,
+    "sha256": "736a31e51c7a2bf497ff3ef6672408ae198a911c780940170b207e731e3d02d4"
+  },
+  "compiled_app": {
+    "bytes": 7709784,
+    "sha256": "c92e25f4df933863bd93a3625dbc40e75a1f047559581ba919979b7b497d0c83"
+  },
+  "host_regression_passed": true,
+  "inherited_runtime_members_equal": true,
+  "install_attempted": false,
+  "installation_status": "PENDING",
+  "installed": false,
+  "native_added": 0,
+  "native_closure": {
+    "bytes": 25510,
+    "sha256": "ff36f608a162cf38d62e3b89220812ac76f7e533e2f20131ae62bc07693bd07f"
+  },
+  "native_preserved": 77,
+  "new_device_business_success_claimed": false,
+  "no_internet_permission": true,
+  "numerical_equivalence_proven": false,
+  "original_build_steps": 8,
+  "phone_qualification": false,
+  "prior_qualification_scores_relabelled": false,
+  "production_java_count": 576,
+  "qualification_status": "ACTUAL_WHOLE_JAR_PASSED",
+  "qualifier_model_executions": 0,
+  "qualifier_phone_operations": 0,
+  "qualifier_production_classes_recompiled": false,
+  "regression_result": {
+    "bytes": 73213,
+    "sha256": "a9102ba1aa08446888d86245a764b1cc73c220e50738426c36e21aa75215270b"
+  },
+  "runtime_member_count": 99,
+  "schema": "hepta.public-host-qualification-summary.v1",
+  "scope": [
+    "Actual original eight-step build and eighteen-command regression on the exact complete 343 production JAR.",
+    "Thirteen role results; authored case invocations are not independent capabilities.",
+    "Historical negative controls remain separately reported; the city runner has no scalar check count.",
+    "Notes readiness and picker/recovery checks load real complete-JAR classes; source/AST checks remain distinct.",
+    "No production overlay compilation, local model execution or Phone operation by the qualification.",
+    "Signing, installation and ordinary Phone task acceptance remain pending at this checkpoint."
+  ],
+  "semantic_source_parent_version": 568758294,
+  "sign_result": null,
+  "signed": false,
+  "signed_apk": null,
+  "signer_invocations": 0,
+  "source_count": 865,
+  "source_manifest": {
+    "bytes": 159065,
+    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
+  },
+  "source_materialization": {
+    "bytes": 15475,
+    "sha256": "1dec5d19c5068414498103d6eed0ef922453da1595e14ae80c39e56763d22fcd"
+  },
+  "suite_results": {
+    "city_confirmation": {
+      "bytes": 16640,
+      "sha256": "9e40781cab9cbdc4b686a65e24dc5c37333647df8a9c0f1f0fa9a80e093a4b77"
+    },
+    "jd_ctrip": {
+      "bytes": 39502,
+      "sha256": "450af153514929680724a5b87d8a8f806afec8a87269b2709987b2e14ed3ae69"
+    },
+    "main_source_ast": {
+      "bytes": 223,
+      "sha256": "05c5a521ee27e434312cd970ce01db15ba556192a067b12c5639576b5b6ab887"
+    },
+    "main_source_control_flow": {
+      "bytes": 3236,
+      "sha256": "daef5e6609ae3a57dd64f8a7832d7945775f16e5b6079071f5a8ac39fffde3aa"
+    },
+    "moe_routing": {
+      "bytes": 21159,
+      "sha256": "da803f6dcc9f6b4788fe73d87106d15fa85394b14c9aa8f6b05770351e49406f"
+    },
+    "notes_failure_diagnostic": {
+      "bytes": 10539,
+      "sha256": "d430e26b133b2a9a0658296089664c18c9e2e9da5a4ae41e7f581e16dc174e9d"
+    },
+    "notes_readiness": {
+      "bytes": 277,
+      "sha256": "dfa6c0c73c23e7c8d79c967bf7b6ce9472578ea7fab9dc63c0065645682614ea"
+    },
+    "notes_source_ast": {
+      "bytes": 222,
+      "sha256": "403fbfd3a6ebb61d661da57c508283e5a5a4974cb1f000893c0d9e0d796fdd78"
+    },
+    "picker_budget": {
+      "bytes": 1110,
+      "sha256": "d1369a256769b6fd7c18de7276c1eb73e0ec3cb5a2d09f4ebbc3c17ed57cebbe"
+    },
+    "picker_progress": {
+      "bytes": 12819,
+      "sha256": "3f551d61f0603ca157a9af5896bfa1b3c60be07eb1918c47e5df21f2ca86e65f"
+    },
+    "picker_source_ast": {
+      "bytes": 220,
+      "sha256": "3e67075143363710c9ae6ef8211c42376940da38c19bf49d92be74797baaa337"
+    },
+    "recovery_process_boundary": {
+      "bytes": 7696,
+      "sha256": "023ddd619917e9c14f42c8f4fed7fbb4ade387d740308c5bb1cf5bffc6334687"
+    },
+    "sico_current_frame": {
+      "bytes": 12371,
+      "sha256": "bce92b6f4682ee52441d5e3256222bc77fcaeba26ddabb31663fda0245930ce4"
+    }
+  },
+  "summary": {
+    "candidate_case_invocations": 323,
+    "city_baseline_roles": 2,
+    "city_candidate_cases": 29,
+    "city_cases_each_baseline": 29,
+    "city_check_count_not_reported_by_original_runner": true,
+    "city_checks": null,
+    "counts_are_authored_test_invocations_not_independent_capabilities": true,
+    "inherited294_candidate_case_invocations": 230,
+    "legacy_candidate_cases": 135,
+    "legacy_candidate_checks": 921,
+    "main_and_notes_source_ast_checks_reported_separately": true,
+    "notes_candidate_cases": 32,
+    "notes_diagnostic_baseline_cases": 18,
+    "notes_diagnostic_baseline_checks": 489,
+    "notes_diagnostic_candidate_cases": 18,
+    "notes_diagnostic_candidate_checks": 579,
+    "notes_provenance_checks": 18,
+    "notes_semantic_checks": 52,
+    "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true,
+    "picker_candidate_cases": 59,
+    "picker_checks_including_provenance": 269,
+    "recovery_candidate_cases": 34,
+    "recovery_checks_including_provenance": 130,
+    "reported_candidate_checks_including_notes_provenance_excluding_city": 1698,
+    "reported_candidate_semantic_checks_excluding_city": 1680,
+    "sico_candidate_cases": 16,
+    "sico_candidate_checks": 128,
+    "sico_cases_each_negative_control": 16,
+    "sico_checks_each_negative_control": 128,
+    "sico_historical_negative_controls": 3,
+    "total_reported_checks_including_notes_provenance_excluding_city": 2097,
+    "transport_comparisons": 36
+  },
+  "unsigned_apk": {
+    "bytes": 80512656,
+    "sha256": "e326d6732bd71f0fc2f17909e91643cdc06d986c576e0645352de148958bdc78"
+  },
+  "version_code": 568759343
+}
