@@ -1,6 +1,6 @@
 # Hepta Razr phone-local agent — 568766005
 
-**568766005 is built, regression-qualified and signed. It has not been installed, and its four new App acceptance tasks have not started.** The last confirmed phone version is 568759696.
+**568766005 is built, regression-qualified, signed and normally installed. Its four new App acceptance tasks have not started.** The current confirmed phone version is 568766005; the matching C005 controller is not yet published.
 
 This directory contains the exact **872 source files / 583 Java sources** used to produce the **2,608-class** application JAR. All eight build steps and all 30 required-regression commands passed. The standard signer ran once; all seven signing steps passed.
 
@@ -14,8 +14,8 @@ The direct source parent is **568759696**. Comparison parent **1002**, compiler 
 
 ## Next acceptance run
 
-After normal installation and a controller bound to the installed 005 package, the planned configuration is **LFM3-1.7B QAD Q4_0 / NPU / 8192 context / 4 threads**, with **5 minutes / 20 rounds**. The last saved phone configuration is still Qwen3.5-4B / NPU / 8192 / 4, with 10 minutes / 40 rounds.
+Once C005 is bound to the installed 005 package, validated and published, the planned configuration is **LFM3-1.7B QAD Q4_0 / NPU / 8192 context / 4 threads**, with **5 minutes / 20 rounds**. The last saved phone configuration is still Qwen3.5-4B / NPU / 8192 / 4, with 10 minutes / 40 rounds.
 
-The next tasks will check Notes save-and-reopen, Calculator readback, JD search results, and Ctrip flight results. HOST tests and a signed APK do not supply those App outcomes.
+The next tasks will check Notes save-and-reopen, Calculator readback, JD search results, and Ctrip flight results. [Normal installation](ACTUAL-INSTALL-SUMMARY568766005.json) succeeded; HOST tests and installation do not supply those App outcomes.
 
 [Status](STATUS.md) · [Validation](VALIDATION.md) · [Build recipe](BUILD.md) · [中文使用说明](USER-GUIDE_ZH.md) · [Model research](MODELS.zh.md) · [Source provenance](SOURCE-PROVENANCE.json)

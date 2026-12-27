@@ -371,7 +371,7 @@
     "sha256": "7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12"
   },
   "signed": true,
-  "installed": false,
+  "installed": true,
   "signing_result": {
     "path": "ACTUAL-SIGN-RESULT568766005.json",
     "git_blob": "47728b037a67e558554f2858b0f4d5571fe2a188",
@@ -429,10 +429,39 @@
     "build_installed": false,
     "host_release_check_signed": false,
     "signing_result_signed": true,
-    "note": "Original stage records are kept byte-for-byte. Later signing success does not rewrite earlier stage flags."
+    "note": "Original stage records are kept byte-for-byte. Later signing and installation success does not rewrite earlier stage flags."
   },
   "publication_only_builds": 0,
   "publication_only_phone_operations": 0,
-  "latest_observed_phone_version": 568759696,
-  "latest_observed_phone_is_this_source": false
+  "latest_observed_phone_version": 568766005,
+  "latest_observed_phone_is_this_source": true,
+  "normal_installation": {
+    "summary": {
+      "path": "ACTUAL-INSTALL-SUMMARY568766005.json",
+      "git_blob": "876a48f8a99297a142576ad933c6cc1bde41b643",
+      "bytes": 1344,
+      "sha256": "17f698781b313aad9e62b1c85b9320b7e878bf648092e3177907ef7a35fc19f9"
+    },
+    "original_report": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/install568766005-r2/INSTALL-RESULT.json",
+      "bytes": 199927,
+      "sha256": "5887ee5d6acd29d7aa5f144eeeab40e2f002df553d9f3290ae5d5c8309713671"
+    },
+    "original_job": "1a2b7ada941-d253-3def1",
+    "actual_preinstall_version": 568759696,
+    "version_code": 568766005,
+    "passed": true,
+    "installed": true,
+    "install_outcome": "PACKAGE_IDENTITY_OBSERVED",
+    "standard_install_invocations": 1,
+    "original_signed_apk_matches": true,
+    "persistent_data_preserved": true,
+    "history_preserved": true,
+    "preferences_preserved": true,
+    "active_model_preserved": true,
+    "runtime_preserved": true,
+    "phone_input_sent": false,
+    "no_extra_virtual_displays_before_after": true,
+    "physical_hardware_identity_preserved": true
+  }
 }

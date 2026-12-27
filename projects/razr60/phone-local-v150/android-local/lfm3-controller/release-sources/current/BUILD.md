@@ -27,7 +27,7 @@ The original candidate is `/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/ca
 
 The original eight steps—javac, d8, aapt compile/link, zipalign, alignment, badging and permissions—each returned zero. javac retained 348 bytes of warnings. Relative to 1002, the JAR contains 2,435 equal, 145 changed, 28 added and zero removed classes. Relative to the direct 696 parent, 48 classes changed, 10 were added and none were removed; unchanged-source classes remained byte-identical.
 
-The native closure retains 73 library members and 4 asset members, for 77 native members total, plus all 99 runtime members. The standard signer ran once; all seven steps passed and the product payload remained unchanged. Installation has not occurred.
+The native closure retains 73 library members and 4 asset members, for 77 native members total, plus all 99 runtime members. The standard signer ran once; all seven steps passed and the product payload remained unchanged. [Normal installation](ACTUAL-INSTALL-SUMMARY568766005.json) subsequently succeeded; its original result is recorded separately from the build and signing records.
 
 ## Original records
 

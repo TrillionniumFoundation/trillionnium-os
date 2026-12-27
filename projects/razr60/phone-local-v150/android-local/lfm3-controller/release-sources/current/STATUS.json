@@ -173,11 +173,37 @@
     "no_internet_permission": true,
     "phone_operations": 0
   },
-  "installed": false,
+  "installed": true,
   "installation": {
-    "status": "NOT_INSTALLED",
-    "result": null,
-    "fresh_predecessor_and_idle_checks_required": true
+    "status": "PACKAGE_IDENTITY_OBSERVED",
+    "passed": true,
+    "installed": true,
+    "actual_preinstall_version": 568759696,
+    "summary": {
+      "path": "ACTUAL-INSTALL-SUMMARY568766005.json",
+      "git_blob": "876a48f8a99297a142576ad933c6cc1bde41b643",
+      "bytes": 1344,
+      "sha256": "17f698781b313aad9e62b1c85b9320b7e878bf648092e3177907ef7a35fc19f9"
+    },
+    "original_report": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/install568766005-r2/INSTALL-RESULT.json",
+      "bytes": 199927,
+      "sha256": "5887ee5d6acd29d7aa5f144eeeab40e2f002df553d9f3290ae5d5c8309713671"
+    },
+    "original_job": "1a2b7ada941-d253-3def1",
+    "recorded_commands": 240,
+    "standard_install_invocations": 1,
+    "all_install_commands_zero": true,
+    "canonical_shared_lock_held_throughout": true,
+    "phone_input_sent": false,
+    "persistent_data_preserved": true,
+    "history_preserved": true,
+    "preferences_preserved": true,
+    "active_model_preserved": true,
+    "runtime_preserved": true,
+    "accessibility_settings_preserved": true,
+    "no_extra_virtual_displays_before_after": true,
+    "physical_hardware_identity_preserved": true
   },
   "native_runtime": {
     "native_members": 77,
@@ -192,16 +218,17 @@
     }
   },
   "actual_phone": {
-    "observation_scope": "latest operator handoff; not a new observation by this documentation task",
-    "version_code": 568759696,
-    "version_name": "0.568759696.0-local-bg-litert",
-    "apk_sha256": "efc0edf18c7c4aa35e0d6176ca46ab566330b49e69739e8f1c6ffd69ee1f7c62",
-    "is_current_candidate": false,
+    "observation_scope": "successful normal installation before/after observations; matching controller and new App acceptance remain pending",
+    "version_code": 568766005,
+    "version_name": "0.568766005.0-local-bg-litert",
+    "apk_sha256": "7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12",
+    "is_current_candidate": true,
     "runtime": {
-      "model": "Qwen3.5-4B",
+      "model": "Qwen3.5-4B Q4_0",
       "compute": "npu",
       "context_tokens": 8192,
-      "threads": 4
+      "threads": 4,
+      "model_profile": "qwen3.5-4b-q4_0"
     },
     "task_budget": {
       "profile": "extended_10m_40r",
@@ -212,10 +239,16 @@
       "current_absence_verified": true,
       "journal_retired": true
     },
-    "separate_controller_last_observed": {
-      "display_id": 896,
-      "role": "BackgroundControlActivity",
-      "new_installation_admission_required": true
+    "installation_census": {
+      "no_extra_virtual_displays_before_after": true,
+      "physical_hardware_identity_preserved": true,
+      "evidence": {
+        "path": "ACTUAL-INSTALL-SUMMARY568766005.json",
+        "git_blob": "876a48f8a99297a142576ad933c6cc1bde41b643",
+        "bytes": 1344,
+        "sha256": "17f698781b313aad9e62b1c85b9320b7e878bf648092e3177907ef7a35fc19f9"
+      },
+      "supersedes_prior_VD896_observation": true
     }
   },
   "planned_acceptance_runtime": {
@@ -229,11 +262,11 @@
       "milliseconds": 300000,
       "model_rounds": 20
     },
-    "status": "requires ordinary UI save and independent runtime readback after 005 installation"
+    "status": "ordinary UI save and independent runtime readback pending validated and published C005"
   },
   "matching_controller": {
     "version_code": 568766005,
-    "status": "awaiting actual installation binding and validation",
+    "status": "actual 005 JAR binding and HOST gate checks in progress; not yet published",
     "policy_audit_io_fix_required": true,
     "live_sample_freshness_proved": false
   },
@@ -278,7 +311,7 @@
     "phone_freshness_passed": false
   },
   "limitations": [
-    "005 is signed but not installed; new App acceptance has not started.",
+    "005 is normally installed; C005 is not yet published and new App acceptance has not started.",
     "JD result-page recognition awaits original post-submit AX; query/submission progress is not result or detail success.",
     "Historical zero main/cover input counts do not establish continuous simultaneous human operation, audio-focus coexistence or long USB-disconnected operation.",
     "Purchase, booking and payment are outside this acceptance run.",

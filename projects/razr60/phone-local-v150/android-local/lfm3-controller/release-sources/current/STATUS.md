@@ -1,4 +1,4 @@
-# Status — 568766005 signed; installation pending
+# Status — 568766005 installed; controller and App acceptance pending
 
 Documentation date: **2026-12-22, America/New_York**. Original execution records retain their own timestamps.
 
@@ -14,19 +14,21 @@ Documentation date: **2026-12-22, America/New_York**. Original execution records
 | Native / runtime closure | 77 / 99 retained |
 | Signing | 1 signer invocation; all 7 steps passed |
 | Signed APK | 80,572,632 bytes; original product payload unchanged |
-| Installed / new App acceptance | Not installed / not started |
+| Installed / new App acceptance | Normally installed / not started |
 
 The original 29-case city runner does not report a separate check count. Its cases are included in the invocation total; no check count is invented. [Validation](VALIDATION.md) gives the domain breakdown.
 
-Exact original records: [build](ORIGINAL-BUILD-RESULT568766005.json), [qualification](QUALIFICATION568766005.json), [release check](HOST-RELEASE-CHECK568766005.json), and [signing](ACTUAL-SIGN-RESULT568766005.json). [Source provenance](SOURCE-PROVENANCE.json) records their full pins.
+Exact original records: [build](ORIGINAL-BUILD-RESULT568766005.json), [qualification](QUALIFICATION568766005.json), [release check](HOST-RELEASE-CHECK568766005.json), [signing](ACTUAL-SIGN-RESULT568766005.json), and [installation summary](ACTUAL-INSTALL-SUMMARY568766005.json). [Source provenance](SOURCE-PROVENANCE.json) records their full pins.
 
 ## Phone and configuration
 
-The last confirmed installed version is **568759696**, with **Qwen3.5-4B / NPU / 8192 context / 4 threads** and **10 minutes / 40 rounds**.
+The normal upgrade **568759696 → 568766005** completed with `PACKAGE_IDENTITY_OBSERVED`. Original job `1a2b7ada941-d253-3def1` completed successfully with 240 recorded commands and one standard installation. The full original result is pinned by the [installation summary](ACTUAL-INSTALL-SUMMARY568766005.json).
 
-The previously retained Ctrip task has completed its normal recovery: current absence was verified and its journal was retired. A separate controller was subsequently observed on VD 896. These are preparation observations, not an installation result; the next normal installer must obtain the shared lock and pass fresh identity and idle checks.
+The installer held the canonical shared lock throughout. Persistent data, history, preferences, the active model/runtime and accessibility settings were preserved. It sent no Phone input, preserved physical hardware identity, and observed no extra virtual displays before or after installation. Those fresh installation censuses supersede the earlier VD 896 observation.
 
-The intended sequence is normal 005 installation, validation of a matching C005 controller with the policy audit-I/O fix, then ordinary UI selection and independent readback of **LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 / 5 minutes / 20 rounds**. Saving or reading that configuration is separate from completing a business task.
+The installed runtime remains **Qwen3.5-4B Q4_0 / NPU / 8192 context / 4 threads**, with **10 minutes / 40 rounds**. LFM3 has not been saved.
+
+C005 is being bound to the actual 005 JAR and checked through its existing HOST gates; it is not yet published. The next step is to validate and publish that matching controller with the policy audit-I/O fix, then use the ordinary UI and independent runtime readback for **LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 / 5 minutes / 20 rounds**. Configuration and business completion remain separate acceptance steps.
 
 ## Historical Root acceptance — version 568761
 

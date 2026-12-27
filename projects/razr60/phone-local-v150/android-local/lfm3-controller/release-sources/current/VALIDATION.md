@@ -43,4 +43,4 @@ The separate policy audit-persistence controller change has a prior 16-case / 13
 
 [Standard signing](ACTUAL-SIGN-RESULT568766005.json) passed once with seven successful steps. Certificate identity and alignment were checked, the original product payload was unchanged, and the APK has no INTERNET permission. Target Apps retain their own network behavior.
 
-005 is not installed. Notes save/reopen, Calculator readback, JD results and Ctrip results must still pass on the installed package with the selected runtime. See [STATUS.md](STATUS.md).
+[Normal 005 installation](ACTUAL-INSTALL-SUMMARY568766005.json) succeeded with data/runtime preservation and no Phone input. C005 is not yet published. Notes save/reopen, Calculator readback, JD results and Ctrip results have not started and must still pass with the selected runtime. See [STATUS.md](STATUS.md).

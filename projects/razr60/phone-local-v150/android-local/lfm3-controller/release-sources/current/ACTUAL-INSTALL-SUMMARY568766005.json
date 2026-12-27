@@ -1,0 +1,37 @@
+{
+  "schema": "hepta568766005.actual-install-summary.v1",
+  "passed": true,
+  "version_code": 568766005,
+  "installed": true,
+  "install_outcome": "PACKAGE_IDENTITY_OBSERVED",
+  "actual_preinstall_version": 568759696,
+  "actual_signed_apk": {
+    "bytes": 80572632,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/sign-r1/hepta-local-0.568766005.0-local-bg-litert.apk",
+    "sha256": "7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12"
+  },
+  "original_report": {
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/install568766005-r2/INSTALL-RESULT.json",
+    "bytes": 199927,
+    "sha256": "5887ee5d6acd29d7aa5f144eeeab40e2f002df553d9f3290ae5d5c8309713671"
+  },
+  "original_job": "1a2b7ada941-d253-3def1",
+  "standard_install_invocations": 1,
+  "all_install_commands_zero": true,
+  "persistent_data_preserved": true,
+  "history_preserved": true,
+  "preferences_preserved": true,
+  "active_model_preserved": true,
+  "runtime_preserved": true,
+  "runtime_before": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "no_extra_virtual_displays_before_after": true,
+  "physical_hardware_identity_preserved": true,
+  "phone_input_sent": false,
+  "controller_and_business_acceptance_pending": true
+}
