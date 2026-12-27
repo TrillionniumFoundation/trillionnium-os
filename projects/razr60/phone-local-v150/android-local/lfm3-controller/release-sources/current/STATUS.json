@@ -58,7 +58,8 @@
     "No actual568766 phone acceptance has run yet",
     "JD result-page adapter still requires a fresh real result-page observation",
     "No final purchase or payment was requested or executed",
-    "USB-disconnected continuous human main-screen use is not claimed"
+    "USB-disconnected continuous human main-screen use is not claimed",
+    "Integrated568766001 fails the original SICO cause-identity assertion; no signing or installation admitted"
   ],
   "main_screen_input_policy": "all acceptance tasks on owned background virtual displays",
   "external_model_inference": false,
@@ -124,7 +125,8 @@
       "threads": 4
     },
     "current_version_phone_business_qualified": false,
-    "installed_source_is_this_candidate": false
+    "installed_source_is_this_candidate": false,
+    "observation_scope": "Last fully verified installation; the latest fresh identity read was refused before Phone commands because another operation held the lock"
   },
   "current_business_pass_claimed": false,
   "qualifications_total": {
@@ -247,19 +249,21 @@
   "integration_pending": {
     "source_base_version": 568759343,
     "retained_candidate_version": 568766,
-    "proposed_successor_version": 568759344,
+    "proposed_successor_version": 568766002,
     "successor_reserved": false,
-    "reason": "Preserve installed-source Notes/city progress/process cleanup/UI fixes and integrate 568766 JD navigation/query evidence, visible destination and visual input diagnostics",
-    "source_diff": {
-      "job": "1a2b6728c08-d253-3b667",
-      "bytes": 114591,
-      "sha256": "28cf1313c44d07402276fdd4cf18efc0109e02f073db2e0e49885063e4107483"
-    },
-    "same_source_files": 855,
-    "changed": 9,
-    "only_installed_source": 1,
-    "only_candidate_source": 4,
-    "integration_built": false,
-    "integration_installed": false
+    "integration_built": true,
+    "integration_installed": false,
+    "latest_built_version": 568766001,
+    "latest_build_passed": true,
+    "latest_qualification_passed": false,
+    "checkpoint": "INTEGRATION568766001.json",
+    "reason": "Restore original CURRENT_FRAME cause identity while retaining bounded diagnostic rendering and the original typed recovery checks"
+  },
+  "last_phone_identity_attempt": {
+    "job": "1a2b69b7e22-d253-3be3e",
+    "passed": false,
+    "canonical_lock_acquired": false,
+    "phone_operations": 0,
+    "error": "Canonical operation lock occupied; no Phone command dispatched"
   }
 }

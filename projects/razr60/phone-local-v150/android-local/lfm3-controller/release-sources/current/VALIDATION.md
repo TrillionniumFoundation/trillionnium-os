@@ -30,3 +30,9 @@ Earlier JD-HOME harness-only failures and the first signing-preparation count mi
 The standard signer executed once, verified the existing certificate and compared every unsigned payload member after signing. The resulting APK is 80,548,056 bytes / SHA-256 `4f43920521f558cb2fedc125035e776e64c30e612f093018ebcef7b54bf29899`. APK permissions contain no INTERNET permission. The build remains debuggable.
 
 Actual installation and App acceptance remain incomplete; see [STATUS.md](STATUS.md).
+
+## Subsequent integrated 568766001 qualification failure
+
+The complete new 869-source / 580-Java build passed, producing 7,752,711 bytes / SHA-256 `773fef45ff7901daff634f11f42ae02024ead97e4fd4d234956c5e8eea67c01a` and 2,594 application classes. Its separate full-JAR regression failed at the original SICO unknown-cause identity assertion. This is an actual failed run, not a new qualification PASS or a replacement for the historical 568766 results above. The original SICO 16-case test remains unchanged. The bounded-diagnostic tests additionally prohibit private cause text in printed stack traces, so the repair must satisfy both contracts.
+
+The complete failed original run is recorded in [INTEGRATION568766001.json](INTEGRATION568766001.json). No 001 signing, installation or Phone App acceptance has occurred.

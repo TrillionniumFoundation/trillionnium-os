@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.razr.actual568766001.integration-checkpoint.v1",
+  "version_code": 568766001,
+  "source_parent_version": 568759343,
+  "comparison_parent_version": 1002,
+  "compile_lineage_parent_version": 629,
+  "source_files": 869,
+  "java_sources": 580,
+  "application_classes": 2594,
+  "source_manifest": {
+    "bytes": 159805,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766001-r1/candidate568766001-r1/PUBLIC-SOURCE-MANIFEST.json",
+    "sha256": "bc11772d88e29fcf1d4fe7d509d23592b96a1de319e5ed0a2e2db6261614e9d5"
+  },
+  "materialization_job": "1a2b6927fce-d253-3bc59",
+  "build_job": "1a2b69684c3-d253-3bd0b",
+  "build_result": {
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766001-r1/build-r1/RESULT.json",
+    "bytes": 7699,
+    "sha256": "fc617a8137d279f86123b5e53393318ccf97ecc63aaa561c5b88c2ca5aaa3fbf"
+  },
+  "build_passed": true,
+  "original_eight_steps_passed": true,
+  "compiled_app": {
+    "bytes": 7752711,
+    "sha256": "773fef45ff7901daff634f11f42ae02024ead97e4fd4d234956c5e8eea67c01a"
+  },
+  "unsigned_apk": {
+    "bytes": 80533252,
+    "sha256": "32c0e633b4323e303823aa61fa53d74fc29f7dc71b5b213b2a6e0067f42497ea"
+  },
+  "native_members_unchanged": 77,
+  "runtime_members_unchanged": 99,
+  "qualification": {
+    "job": "1a2b6989b28-d253-3bd9e",
+    "passed": false,
+    "result": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766001-r1/qualification-required-r1/RESULT.json",
+      "bytes": 55606,
+      "sha256": "2e936bf7f762a2ec03629f142f80a387955422ccd708276d8390e650c971fa94"
+    },
+    "error": "RuntimeError: sico-current-frame returned 2",
+    "passed_suites": [
+      "jd_ctrip",
+      "moe_routing",
+      "notes_readiness",
+      "notes_source_ast",
+      "main_source_control_flow",
+      "main_source_ast"
+    ],
+    "failure": "SICO original unknown-cause object identity assertion",
+    "sico_result": {
+      "bytes": 8715,
+      "sha256": "559f3ce2db424baadcf4a75d9fdfcec4ae3f8543cf226386f7002b662ce28dae"
+    },
+    "candidate_stderr": {
+      "bytes": 639,
+      "sha256": "3cade1810d3369f5ff882f575ac51611ee2f5e0ca59e99c1b74ab40bb63c7060"
+    },
+    "original_failure_preserved": true,
+    "full_original_output": true,
+    "terminal_publication_confirmed": true
+  },
+  "signed": false,
+  "installed": false,
+  "current_business_pass_claimed": false,
+  "next_target": {
+    "version_code": 568766002,
+    "reserved": false,
+    "built": false,
+    "reason": "Restore original CURRENT_FRAME cause identity while retaining bounded diagnostic rendering and the original typed recovery checks"
+  },
+  "latest_phone_identity_attempt": {
+    "job": "1a2b69b7e22-d253-3be3e",
+    "passed": false,
+    "canonical_lock_acquired": false,
+    "phone_operations": 0,
+    "error": "Canonical operation lock occupied; no Phone command dispatched"
+  },
+  "public_source_directory_version": 568766,
+  "public_source_changed_by_this_checkpoint": false
+}

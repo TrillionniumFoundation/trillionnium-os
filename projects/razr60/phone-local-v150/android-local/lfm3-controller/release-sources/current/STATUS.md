@@ -1,4 +1,4 @@
-# Current status — installed 568759343, source candidate 568766 under integration
+# Current status — last verified phone 568759343; integration 568766001 failed qualification
 
 ## Verified phone installation
 
@@ -34,7 +34,13 @@ The independently read installed-source candidate has 865 files and 576 Java sou
 | JD | Restore566's three typed HOME/navigation classes, ordinary policy connection and literal query-entry/readback/submission tracking |
 | Visual input | Restore566's stage-specific input diagnostic |
 
-The proposed next source version is 568759344, **not yet reserved or built at this checkpoint**. Its materialization must recheck the known namespace and use an exclusive owned release. No global reservation or global absence is claimed. No downgrade to candidate566 is planned.
+The proposed 568759344 namespace was occupied by another release and the original materialization refused before any candidate write. Root then materialized **568766001** from the complete 343 source plus the reviewed JD, destination-selection and diagnostic changes. The complete 869-file / 580-Java source built successfully into a 2,594-class JAR; all eight original build steps passed and all 77 native / 99 runtime members were retained.
+
+The actual new full-JAR regression **failed**, at the original SICO assertion `unknown original cause identity must remain`. The diagnostic wrapper discarded the direct cause for unknown current-frame failures. JD/Ctrip, MoE, Notes readiness and Main source tests completed successfully before this failure; later suites were not executed. No total qualification PASS is claimed. Original job `1a2b6989b28-d253-3bd9e` and its complete failed result are preserved. See [the exact integration checkpoint](INTEGRATION568766001.json).
+
+**568766001 is unsigned and uninstalled.** The next proposed target 568766002 will restore the original current-frame cause identity while retaining bounded diagnostic output and the original typed recovery conditions. It has not yet been reserved or built at this checkpoint.
+
+The latest normal read-only identity attempt was refused by the occupied canonical operation lock before any Phone command. Thus 568759343 remains the last fully verified installation, not a fresh claim that no other workflow has since changed it.
 
 ## Earlier Ctrip preparation and recovery history
 
