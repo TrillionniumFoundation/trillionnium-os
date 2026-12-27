@@ -4,6 +4,12 @@
 
 This directory contains the exact **872 source files / 583 Java sources** used to produce the **2,608-class** application JAR. All eight build steps and all 30 required-regression commands passed. The standard signer ran once; all seven signing steps passed.
 
+## Connection blocker
+
+The existing H connection is unavailable: the tunnel client did not poll after a request was enqueued, and small-file/result reads are timing out. A subsequent read reported `Tunnel-client has not been seen for 300 seconds`. **C005 has not been published; its publication request has not been invoked.** The last confirmed phone configuration remains Qwen3.5-4B / NPU / 8192 / 4 / 10 minutes / 40 rounds. No new App acceptance has started. Cleanup is inventory-only, with no deletions in this round.
+
+[Resume from the retained original job and reviewed entries](operator/RESUME005.md). This connection error does not establish that the host is powered off.
+
 ## What changed
 
 Compared with the published 568766004 source, only `AndroidManifest.xml` and `GeneralAppFlightResult.java` changed. This preserves 568759696's flight-owner parser correction; the other 870 source files are identical.

@@ -266,9 +266,53 @@
   },
   "matching_controller": {
     "version_code": 568766005,
-    "status": "actual 005 JAR binding and HOST gate checks in progress; not yet published",
+    "status": "BLOCKED_ON_EXISTING_H_TUNNEL",
     "policy_audit_io_fix_required": true,
-    "live_sample_freshness_proved": false
+    "live_sample_freshness_proved": false,
+    "published": false,
+    "publication_request_invoked": false,
+    "unresolved_publication_write_job": false,
+    "retained_host_qualification": {
+      "original_job": "1a2b7bfe4b4-d253-3e174",
+      "observed_job_status": {
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true
+      },
+      "original_stdout": {
+        "expected_bytes": 283,
+        "retrieved": false,
+        "pin": null
+      },
+      "full_result": {
+        "expected_path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/controller-preparation-r1/retained-host-r2/RESULT.json",
+        "retrieved": false,
+        "pin": null
+      },
+      "original_groups": [
+        {
+          "role": "quiet",
+          "case_count": 51,
+          "checks": 204,
+          "original_fully_read": true
+        },
+        {
+          "role": "runtime-handoff",
+          "case_count": 60,
+          "checks": 60,
+          "original_fully_read": false,
+          "evidence_status": "AGGREGATE_EXIT_ZERO_ONLY_PENDING_PIPELINE_VERIFICATION"
+        },
+        {
+          "role": "history",
+          "case_count": 38,
+          "checks": 61,
+          "original_fully_read": false,
+          "evidence_status": "AGGREGATE_EXIT_ZERO_ONLY_PENDING_PIPELINE_VERIFICATION"
+        }
+      ],
+      "publication_proved": false
+    }
   },
   "current_app_acceptance": {
     "version_code": 568766005,
@@ -312,11 +356,74 @@
   },
   "limitations": [
     "005 is normally installed; C005 is not yet published and new App acceptance has not started.",
+    "The existing H tunnel blocks evidence retrieval and C005 publication; its request has not been invoked. Retained-r2 aggregate exit zero is not a complete artifact or publication proof.",
     "JD result-page recognition awaits original post-submit AX; query/submission progress is not result or detail success.",
     "Historical zero main/cover input counts do not establish continuous simultaneous human operation, audio-focus coexistence or long USB-disconnected operation.",
     "Purchase, booking and payment are outside this acceptance run.",
     "Direct diagnostic renderer checks do not prove arbitrary nested Throwable chains are sanitized."
   ],
   "source_provenance": "SOURCE-PROVENANCE.json",
-  "model_research_document": "MODELS.zh.md"
+  "model_research_document": "MODELS.zh.md",
+  "connection": {
+    "status": "BLOCKED",
+    "channel": "existing H tunnel",
+    "reported_error": "Tunnel-client did not poll after this request was enqueued",
+    "affected_reads": [
+      "small-file reads",
+      "original process-output reads"
+    ],
+    "host_power_state": "UNDETERMINED",
+    "existing_connection_restoration_requested": true,
+    "new_plugin_required": false,
+    "unrelated_workflow_required": false,
+    "latest_reported_error": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected."
+  },
+  "current_round_cleanup": {
+    "status": "INVENTORY_ONLY",
+    "deletions_performed": false
+  },
+  "operator_resumption": {
+    "instructions": "operator/RESUME005.md",
+    "publication_idempotency_key": "diagnostic005-current696-controller-prepare-publish-once-r1",
+    "entries": {
+      "CONTROLLER005-PREPARE-PUBLISH-REQUEST.json": {
+        "path": "operator/CONTROLLER005-PREPARE-PUBLISH-REQUEST.json",
+        "git_blob": "b11588006c100bd49c9a067e266c48f7e5b36cf8",
+        "bytes": 109630,
+        "sha256": "25e97865d2ed05766b40aff415ab576a96f1985026ffca231a4afc31ab7a8763"
+      },
+      "CONFIGURE005-PREPARER.py": {
+        "path": "operator/CONFIGURE005-PREPARER.py",
+        "git_blob": "89c217b80a479eb01eb455e9b617535dadd457f6",
+        "bytes": 19765,
+        "sha256": "7e82ebb4d5b5bb673aa21fdb2c5c06b624962b1f48d5e7e51b4a3aae5f272afa"
+      },
+      "APP-ACCEPTANCE005.json": {
+        "path": "operator/APP-ACCEPTANCE005.json",
+        "git_blob": "a7bafb42aa8c6057b3892fd8bae8006d49bed947",
+        "bytes": 14577,
+        "sha256": "4c6e8029f9c65762aa62361fe2d4c87b8d331fe1ae134c736a42bbc42fef4e96"
+      },
+      "RETAIN_ORIGINAL005.py": {
+        "path": "operator/RETAIN_ORIGINAL005.py",
+        "git_blob": "8e4eb4659e7c0a9187d0cfea9933926597213e8b",
+        "bytes": 16854,
+        "sha256": "16b70bf6c31d683acb9968a1dd7f2240d2cdce2805d7f075a36468d1468880ed"
+      }
+    },
+    "original_retainer": {
+      "review_status": "ROOT_STATIC_REVIEW_COMPLETED",
+      "host_executed": false,
+      "host_syntax_checked": false
+    },
+    "sequence": [
+      "restore existing H tunnel",
+      "reconcile the original retained-r2 job and retrieve its complete evidence",
+      "verify current installed package through the existing locked read-only path",
+      "original HOST validation, prepare and publish using the fixed request",
+      "ordinary UI configuration and independent runtime/budget readback",
+      "four App acceptance using the bound existing entries"
+    ],
+    "unknown_request_outcome": "reconcile the same original job/key; do not replay the effect"
+  }
 }

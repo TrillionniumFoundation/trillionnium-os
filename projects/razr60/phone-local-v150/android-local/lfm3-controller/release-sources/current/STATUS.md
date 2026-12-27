@@ -1,4 +1,4 @@
-# Status — 568766005 installed; controller and App acceptance pending
+# Status — 568766005 installed; connection blocked
 
 Documentation date: **2026-12-22, America/New_York**. Original execution records retain their own timestamps.
 
@@ -15,6 +15,9 @@ Documentation date: **2026-12-22, America/New_York**. Original execution records
 | Signing | 1 signer invocation; all 7 steps passed |
 | Signed APK | 80,572,632 bytes; original product payload unchanged |
 | Installed / new App acceptance | Normally installed / not started |
+| Matching controller C005 | Not published; publication request not invoked |
+| Current blocker | Existing H tunnel unavailable |
+| Cleanup in this round | Inventory only; no deletions |
 
 The original 29-case city runner does not report a separate check count. Its cases are included in the invocation total; no check count is invented. [Validation](VALIDATION.md) gives the domain breakdown.
 
@@ -28,7 +31,15 @@ The installer held the canonical shared lock throughout. Persistent data, histor
 
 The installed runtime remains **Qwen3.5-4B Q4_0 / NPU / 8192 context / 4 threads**, with **10 minutes / 40 rounds**. LFM3 has not been saved.
 
-C005 is being bound to the actual 005 JAR and checked through its existing HOST gates; it is not yet published. The next step is to validate and publish that matching controller with the policy audit-I/O fix, then use the ordinary UI and independent runtime readback for **LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 / 5 minutes / 20 rounds**. Configuration and business completion remain separate acceptance steps.
+C005 remains unpublished. Its fixed HOST preparation/publication request has not been invoked, and there is no unresolved publication write job. After the existing H connection is restored, the retained evidence and current package must be checked before the original HOST validation → prepare → publish sequence. Ordinary UI configuration and independent runtime readback will then establish **LFM3-1.7B QAD Q4_0 / NPU / 8192 / 4 / 5 minutes / 20 rounds** before the four App tasks.
+
+## Connection and retained HOST evidence
+
+H reported `Tunnel-client did not poll after this request was enqueued`; small-file reads and original process-output reads are timing out. A subsequent read reported `Tunnel-client has not been seen for 300 seconds`. Host power state is undetermined.
+
+Original retained-r2 job `1a2b7bfe4b4-d253-3e174` was observed at exit 0 with complete, durable output. Its **283-byte original stdout and full RESULT have not been successfully retrieved**, so neither a result pin nor controller-publication success is recorded. The quiet group’s 51 cases / 204 checks were fully read. Runtime handoff 60 / 60 and history 38 / 61 have only the aggregate exit-zero observation so far; the fixed pipeline must still verify their original artifacts.
+
+[Resume instructions and exact reviewed entry points](operator/RESUME005.md) preserve that original job and the unused publication request. Cleanup remains inventory-only; no deletion was performed in this round.
 
 ## Historical Root acceptance — version 568761
 

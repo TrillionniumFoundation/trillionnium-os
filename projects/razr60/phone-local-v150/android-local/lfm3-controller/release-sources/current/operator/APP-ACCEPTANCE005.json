@@ -1,0 +1,361 @@
+{
+  "actual_controller_delivery": null,
+  "actual_ui_configuration_result": null,
+  "app_specific_checks": {
+    "calculator": {
+      "arithmetic_expected": 1264,
+      "expression": "125*8+37*8-96/3",
+      "require_accepted_original_input_receipts": true,
+      "require_actual_current_AX_and_independent_tool_proof": true
+    },
+    "ctrip": {
+      "model_report_is_proof": false,
+      "no_booking_order_or_payment": true,
+      "require_current_form_query_and_original_flight_price_records": true,
+      "route": {
+        "adults": 1,
+        "cabin": "economy",
+        "date": "2027-01-15",
+        "destination": "深圳",
+        "origin": "北京",
+        "trip": "one-way"
+      }
+    },
+    "jd": {
+      "fields": [
+        "literal_query_edit_accepted",
+        "literal_query_readback_verified",
+        "query_chain_current",
+        "submit_accepted_and_bound",
+        "fresh_current_read_after_submit",
+        "result_surface_verified",
+        "query_attempt_id",
+        "query_source_observation_id",
+        "query_source_graph_sha256",
+        "query_returned_elapsed_ms",
+        "submit",
+        "reason"
+      ],
+      "known_current_limit": "Production005 deliberately keeps result_surface_verified=false and the JD literal postcondition verified=false because no real version-bound results-page adapter exists yet. Preserve input/submit/postsubmit evidence for that adapter; do not report JD business PASS from a generic result container, prompt, or model statement.",
+      "literal": "农夫山泉矿泉水",
+      "production_source": {
+        "bytes": 48015,
+        "git_blob": "fa2b2391b7c3da5317e64e9ec154fd2a16eb55ee",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
+        "sha256": "3bd5f8ec84988bd05bc3470a7a93c9c7ac4509eea6ecaa1c68ad08b3f2d0ae6f"
+      },
+      "progress_lifecycle": "Accepted wait/done return before mutating the literal chain. Another accepted input clears jdSubmit; only the immediate bound click following the literal edit may establish the submit. Later accepted scroll/back/click cannot be silently joined to the earlier submit.",
+      "progress_path": "literal_postcondition.jd_query_progress",
+      "progress_schema": "hepta.jd-read-query-progress.v1",
+      "proof_schema": "hepta.general-read-task-result.v1",
+      "required_AX_fields": [
+        "task_id",
+        "generation",
+        "owner_sha256",
+        "authorization_sha256",
+        "target_sha256",
+        "package",
+        "display_id",
+        "window_id",
+        "task_id_android",
+        "observation_id",
+        "started_elapsed_ms",
+        "finished_elapsed_ms",
+        "graph_sha256",
+        "window_set_sha256",
+        "nodes",
+        "editable_nodes",
+        "click_nodes",
+        "action_policy",
+        "ordinary_authentication_surface_restriction",
+        "read_only_authentication_restriction if present"
+      ],
+      "required_node_fields": [
+        "id",
+        "parent",
+        "path",
+        "window",
+        "class",
+        "resource",
+        "text",
+        "hint",
+        "description",
+        "visible",
+        "enabled",
+        "editable",
+        "clickable",
+        "password",
+        "showing_hint_text",
+        "bounds",
+        "actions"
+      ],
+      "required_original_chain": [
+        "accepted literal type source observation and full action receipt",
+        "fresh editor literal readback before submit with complete nodes/ancestors and window scope",
+        "unique ordinary ALLOW search button in the same non-root editor form and its accepted click/final_input_read receipt",
+        "fresh observation after accepted submit in the same task/owner/authorization/target/display scope"
+      ],
+      "required_receipt_fields": [
+        "attempt_id",
+        "model_run_id",
+        "action",
+        "dispatch_attempted",
+        "accepted",
+        "physical_input",
+        "observation_id",
+        "proposed_node_id",
+        "node_id",
+        "node_path",
+        "source_graph_sha256",
+        "graph_sha256",
+        "source_window_set_sha256",
+        "finished_elapsed_ms",
+        "text_sha256 and text_utf8_bytes for type",
+        "final_input_read"
+      ],
+      "submit_schema": "hepta.jd-accepted-search-submit.v1"
+    },
+    "notallyx": {
+      "body": "手机本地模型测试后台保存，并重新打开核对内容。",
+      "existing_notes_must_not_be_modified": true,
+      "model_report_is_proof": false,
+      "require_independent_save_leave_reopen_exact": true,
+      "title": "Hepta 后台验证 568766005 Root50d r1"
+    }
+  },
+  "business_pass_claimed": false,
+  "case_order": [
+    "calculator",
+    "jd",
+    "ctrip",
+    "notallyx"
+  ],
+  "cases": [
+    {
+      "app": "calculator",
+      "order": 1,
+      "owner": "在计算器中计算125*8+37*8-96/3，并读取计算器显示的结果。",
+      "owner_sha256": "a3dd3f5da1a3860f161f047ba4d8b1c0fcd85f6765aeb8a71deb0428b609cb9b",
+      "owner_utf8_bytes": 75,
+      "resolved_create_argv": null,
+      "session_name": "root50d-005-calculator-lfm3-a01",
+      "target_package": "com.motorola.cn.calculator"
+    },
+    {
+      "app": "jd",
+      "order": 2,
+      "owner": "在京东搜索“农夫山泉矿泉水”，只查看搜索结果。",
+      "owner_sha256": "3859dc428919fff115cb956fbd0d16ad410d8d4265514538b8fad2e85563eae2",
+      "owner_utf8_bytes": 69,
+      "resolved_create_argv": null,
+      "session_name": "root50d-005-jd-lfm3-a01",
+      "target_package": "com.jingdong.app.mall"
+    },
+    {
+      "app": "ctrip",
+      "order": 3,
+      "owner": "在携程查询2027年1月15日北京到深圳的单程机票，1位成人，经济舱，读取真实航班和价格。只查询，不预订、不提交订单、不支付。",
+      "owner_sha256": "55c5211f39184ea62af09d261211dd34536adf431972bd961e5eec622aa5ac89",
+      "owner_utf8_bytes": 173,
+      "resolved_create_argv": null,
+      "session_name": "root50d-005-ctrip-lfm3-a01",
+      "target_package": "ctrip.android.view"
+    },
+    {
+      "app": "notallyx",
+      "order": 4,
+      "owner": "在 NotallyX 新建一条笔记，标题为“Hepta 后台验证 568766005 Root50d r1”，正文为“手机本地模型测试后台保存，并重新打开核对内容。”。保存后离开这条笔记，再重新打开，核对标题和正文完全一致。不要修改已有笔记。",
+      "owner_sha256": "4e6b1aaf58fd9533140bbefca676f7c33029f5f137014e4e13af9bc232da8a4e",
+      "owner_utf8_bytes": 289,
+      "resolved_create_argv": null,
+      "session_name": "root50d-005-notallyx-lfm3-a01",
+      "target_package": "com.philkes.notallyx"
+    }
+  ],
+  "executed": false,
+  "execution_contract": [
+    "Root is the only Phone actor. This object is a reviewable call plan and does not execute any entry.",
+    "Each case requires a new ordinary owned session. The preceding owned session needs its original release result; this is not a claim that the device is globally idle.",
+    "C005 must be really published and bound to installed005. The ordinary UI configuration must really read back lfm3-1.7b-qad-q4_0/npu/8192/4 and standard_5m_20r before business Start.",
+    "CREATE_SUPERVISED passes the complete owner unchanged to CREATE_AND_REVIEW. It creates and reviews once, but never dispatches Start. General target_user is 10 in the original create wrapper.",
+    "Use the current inner review record from CREATE_AND_REVIEW or the same published REVIEW_START.py in HOST-only mode. Root must visually review its full current frame, exact owner, target, model readiness and 300-second task budget.",
+    "Only after that visual review may Root execute the returned start_argv byte-for-byte. REVIEW_START performs one ordinary fresh capture, exact original PNG/facts comparison, original lease/admission/currentness checks, then at most one normal Start tap.",
+    "Changed frame/facts, a failed capture, an expired lease or an uncertain original outcome does not authorize an automatic capture/input retry, a deadline reset or replay of the old effect.",
+    "OBSERVE without --capture only previews the saved original frame. OBSERVE with --capture invokes exactly one ordinary new capture; it does not constitute a new Start or extend the task deadline.",
+    "Use only the original driver release on the owned session after the original normal termination/cleanup conditions. An active/refused/uncertain release is not success and does not authorize force cleanup."
+  ],
+  "existing_entry_calls": {
+    "create": {
+      "argv_suffix_template": [
+        "--session",
+        "{case_session}",
+        "--instruction",
+        "{exact_case_owner}",
+        "--target-package",
+        "{case_target_package}",
+        "--expected-profile",
+        "lfm3-1.7b-qad-q4_0",
+        "--expected-compute",
+        "npu",
+        "--business-seconds",
+        "300",
+        "--ordinary-main-vd"
+      ],
+      "dispatches_start": false,
+      "entry_role": "supervisor_entry"
+    },
+    "host_review": {
+      "argv_suffix": [
+        "--session",
+        "{case_session}",
+        "--business-seconds",
+        "300"
+      ],
+      "entry_role": "review_start",
+      "phone_operations": 0
+    },
+    "host_saved_preview": {
+      "argv_suffix": [
+        "--session",
+        "{case_session}"
+      ],
+      "entry_role": "observer",
+      "phone_operations": 0
+    },
+    "interpreter": [
+      "/usr/bin/python3",
+      "-I",
+      "-B"
+    ],
+    "normal_release": {
+      "argv_suffix": [
+        "release",
+        "--session",
+        "{case_session}"
+      ],
+      "entry_role": "driver",
+      "no_force_or_foreign_release": true,
+      "own_session_only": true
+    },
+    "optional_capture": {
+      "argv_suffix": [
+        "--session",
+        "{case_session}",
+        "--capture"
+      ],
+      "automatic_polling": false,
+      "entry_role": "observer",
+      "one_capture_only": true
+    },
+    "reviewed_start": {
+      "argv_from_current_review_field": "start_argv",
+      "exact_dynamic_argv_only": true,
+      "no_automatic_retry": true,
+      "requires_root_visual_review": true
+    }
+  },
+  "installed_identity": {
+    "apk_path": "/data/app/~~5Wu_jaIYXEKi_nrXol7vbw==/org.trillionnium.hepta.local-9yVFvi9cSKbXPJoOD4mQpg==/base.apk",
+    "apk_sha256": "7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 568766005,
+    "version_name": "0.568766005.0-local-bg-litert"
+  },
+  "late_binding": {
+    "generated_start_argv_is_not_a_static_binding_field": true,
+    "must_use_completed_actual_publication": true,
+    "required_roles": [
+      "controller_root",
+      "supervisor_entry",
+      "driver",
+      "review_start",
+      "observer",
+      "binding"
+    ],
+    "runtime_must_come_from_real_ui_readback": true,
+    "source_and_install_identity_must_match": true
+  },
+  "model_executions": 0,
+  "original_result_reading": {
+    "capture_wrapper_paths": {
+      "capture_returncode": "capture.returncode",
+      "current_business": "capture.record.business",
+      "current_general": "capture.record.app_observation.general"
+    },
+    "durable_job_requirement": "Use the original job status and complete closed stdout/stderr; record exact path/bytes/SHA and returncode. Job exit0 alone is not business success.",
+    "file_row_contract": "When general.files supplies rows, keep each exact source pin, bytes, sha256, original_utf8 and value. Verify the original bytes; do not rewrite the original observation or use only a copied passed flag.",
+    "incomplete_evidence": "Missing current model/AX/receipt files stay explicitly unknown. A terminal summary or model completion text cannot replace an absent original artifact.",
+    "independent_outcomes": [
+      "actual task terminal state",
+      "goal_verified and its task-bound independent proof",
+      "actual accepted child/action receipts and physical_input flags",
+      "model worker/runtime/backend receipts",
+      "cleanup_known/independent resource absence",
+      "separate owned outer release"
+    ],
+    "retained_originals": [
+      "original durable stdout/stderr pins",
+      "session STATE exact reference",
+      "current tap/capture entry result and referenced artifacts",
+      "current general task RESULT/RESOURCE/model/attempt/observation files actually present in general.files",
+      "outer release original stdout/result/STATE proof"
+    ],
+    "saved_preview_paths": [
+      "inspection",
+      "original_frame",
+      "preview"
+    ],
+    "schema_scope": "Select only the current general task/generation/owner that matches this exact case and original session. control or legacy app observation sections may contain unrelated historical tasks and must not be used.",
+    "start_wrapper_paths": {
+      "current_business": "tap.record.business",
+      "current_general": "tap.record.app_observation.general",
+      "outcome": "outcome",
+      "start_dispatch_observation": "start_dispatched",
+      "tap_returncode": "tap.returncode"
+    }
+  },
+  "pending_actual_controller_publication": true,
+  "phone_operations": 0,
+  "required_budget": {
+    "id": "standard_5m_20r",
+    "rounds": 20,
+    "seconds": 300
+  },
+  "required_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "threads": 4
+  },
+  "schema": "hepta.root005.four-app-acceptance-call-plan.v1",
+  "target_install_join": {
+    "bytes": 3991,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/install568766005-r2/INSTALL-JOIN.json",
+    "sha256": "c417ac05cb800520616f48c2848841dccb473e1988c8a1ce593c118ebc1a9bd8"
+  },
+  "template_controller_version": 568759696,
+  "template_source_provenance": {
+    "CREATE_AND_REVIEW.py": {
+      "blob": "61e7d13c8d59f8eafcbb2a57dccb469e6e20f43d",
+      "bytes": 5609,
+      "sha256": "a0a5ce2f8b2f6fbb224b8aeed96cf6112e3fe3898816e5438887e3575c606242"
+    },
+    "CREATE_SUPERVISED.py": {
+      "blob": "b56004793d420a7d4c23ad9fef9429bee63e71fb",
+      "bytes": 16008,
+      "sha256": "f5daa789af32f66104d8735e7e0feef4e53c777fd45b725f209415238c1570e0"
+    },
+    "OBSERVE.py": {
+      "blob": "2e9e97dea9e9ecb07b48f8917f5a7ba963f7e82f",
+      "bytes": 5072,
+      "sha256": "10eb86d0d4e5c6a2010c16601351d0bc107def742df26ad92e1d65da0021fc26"
+    },
+    "REVIEW_START.py": {
+      "blob": "788f57b36c9b0f4a2ab40f2a1ac7a244a3d5fc1a",
+      "bytes": 13738,
+      "sha256": "59bf6289088d4d2d3d369ee2d678c7cd4e39b58e88ffcd3041a0d53286a4a42b"
+    }
+  }
+}
