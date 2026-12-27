@@ -1,59 +1,35 @@
-# Current status — actual 1003
+# Current status — source 568766, installed 568763
 
-## Installed identity and provenance
+## Release state
 
-| Field | Current recorded value |
+| Item | Verified result |
 | --- | --- |
-| Version | `1003 / 0.1003.0-local-bg-litert` |
-| Signed APK SHA-256 | `af0a0be752d80727bc6a80a32d1b427f0d52dc6996dbd86f24a235701c8cb8e7` |
-| Source/build parent | 997 |
-| Source baseline | 998 |
-| Actual normal upgrade | 1002 → 1003 |
-| Source / Java / classes | 862 / 573 / 2,581 |
-| Native / runtime members | 77 / 99 |
-| Matching C/U1003 | Published; original HOST job `37c42` |
+| Exact candidate source | 868 files, 579 Java sources |
+| Original complete build | PASS; 8 commands; 2,595 application classes |
+| Native / runtime members | 77 / 99 retained unchanged |
+| HOST regression | 907 cases, 3,776 semantic checks; 36 transport comparisons |
+| Signature | PASS; same application certificate; unchanged signed payload |
+| Normal upgrade | NOT_ATTEMPTED: existing Ctrip task has unconfirmed cleanup |
+| Last directly observed installed version | 568763 |
+| New 568766 App acceptance | Not run |
 
-The original normal upgrade and preservation evidence were accepted independently from source and build provenance. A controller publication establishes its binding, not an App business result or a fresh idle observation.
+The original upgrade task `1a2b61b42f4-d253-3a9ab` finished with exit 1 and complete durable output. Its result explicitly says `install_attempted:false`, `installed:false`, `phone_input_sent:false`. It performed read-only preflight operations and stopped at the existing user-0 general-task marker. That marker remained unchanged in current read `1a2b62214f4-d253-3ab1e`; the model process had not started.
 
-## Business status
+The task's first recorded failure is `PublicProfileRecentHistory.Snapshot.sameProtectedHistory` during `PREPARE_DONE_SAMPLE`. Cleanup remains unknown. The original controller's subsequent ordinary cleanup click did not restore the session. The root cause and a recovery preserving unrelated tasks require resolution before normal installation.
 
-| Version and route | Result | Meaning |
+## Last completed Root phone acceptance, version 568761
+
+| App | Observed outcome | Scope |
 | --- | --- | --- |
-| 1002, LFM3 1.7B Q4_0 NPU, Notally | Passed | Local note creation and required readback were verified |
-| 1002, same model, Calculator | Passed | The requested calculation and independent result were verified |
-| 1002, Ctrip | Not passed | Flight workflow remained incomplete |
-| 1002, JD | Not passed | Search/navigation reached an unsuitable promotion route; no completed requested product result |
-| 1003, Notally | Passed | One local model proposal, five workflow inputs, exact title/body readback after leaving and reopening |
-| 1003, Ctrip | Not passed | 15 model rounds / one accepted input; city/date not corrected; confirmation expired |
-| 1003, JD read-only search | Not passed | Seven model rounds / three accepted inputs; no accepted literal query edit or result readback |
-| 1003, additional Root Ctrip attempt | Not started | Original create `37c76` refused another controller's VD828 before its own VD or input |
-| 1003, Calculator | Not independently re-reviewed for this publication | The earlier 1002 pass remains historical |
-| Historical Mini5 15B MoE | Note passed; Calculator failed | Backup only; not an all-App result |
+| Motorola Calculator | PASS: `125*8+37*8-96/3` produced **1264** | One local-model round; 17 accepted clear/key/equals actions; result read from the App |
+| NotallyX | FAIL before TITLE claim | CREATE accepted; editor graph changed before text entry |
+| JD | FAIL before query entry | Login dismissed; five HOME scrolls followed; no query or results |
+| Ctrip | FAIL before flight query | Native form and destination picker reached; model scrolled away from visible Shenzhen |
 
-The archived 1003 task results and the separate Root admission refusal are different events. The Ctrip model saw a single offered arrival-city click, marked as requiring confirmation, and repeatedly proposed Back. The JD test requested search results only; its failure does not establish a completed product-details workflow. All three reviewed archived tasks reported cleanup and zero physical-screen input. Another workflow's display is not taken over.
+Those Root tasks used background virtual displays, recorded **zero main-screen and cover-screen input events**, and were released. This does not establish continuous simultaneous-human-use performance, audio isolation or USB-disconnected operation, and it does not qualify the newer candidate.
 
-## Default runtime and performance scope
+## Remaining acceptance work
 
-Default acceptance selection: **LFM3 1.7B Q4_0 / NPU / context 8192 / four threads**. Confirm the actual saved UI configuration before each task.
+Resolve the existing Ctrip cleanup state; perform a data-preserving normal upgrade; restore and verify the selected local runtime; then run fresh Notes save/reopen, Calculator, JD search and Ctrip flight-query tasks. JD needs a results-page adapter derived from actual observed result content. No purchase, booking or payment has been performed.
 
-The recorded **1002** decode rates were **43.630 tokens/s for Notes** and **37.050 tokens/s for Calculator**. These do not report overall task latency, continuous main-screen concurrency or 1003 performance. Runtime “HTP0” reporting is not independent hardware-counter proof.
-
-The preserved 1003 snapshot contains complete, full-SHA-matching Sico-GUI4B and LFM3-VL2B asset pairs; Sico-GUI2B and GUI-Owl2B-Q8 contain empty directories only. None has a newly verified end-to-end business pass in this acceptance work.
-
-## Build and qualification state
-
-The original 1003 build succeeded, producing the complete 2,581-class JAR and candidate unsigned APK. Its eight build commands returned zero; javac emitted 338 bytes of warnings. Build-time `signed:false`, `installed:false` and `business_qualified:false` remain the original pre-sign/install facts.
-
-Signature and the actual 1002 → 1003 upgrade are separate completed events. This source publication does not replay the original HOST qualification or turn it into Phone business acceptance. No new aggregate case count is manufactured from older suites.
-
-**1005 is built, focused-HOST-qualified and signed, but uninstalled.** Its 1002-parent installer stopped before an install attempt when the Phone already had 1003. The 1005 artifacts remain a separate candidate, not the installed identity.
-
-## Scope and housekeeping
-
-The target uses managed user 10 and an independent background virtual display. Main-screen human concurrency, USB disconnection, full-App coverage and audio/focus isolation remain unaccepted.
-
-The latest nine-group HOST cleanup removed **317,689,840 logical bytes**; measured available space increased by **292,954,112 bytes**. Required source, build outputs, model assets and original evidence were retained.
-
-This is the concise current status page. The current [STATUS.json](STATUS.json) provides the matching compact facts and original evidence pins. Earlier detailed checkpoints remain available through Git history.
-
-[README](README.md) · [Validation](VALIDATION.md) · [Build](BUILD.md)
+[Machine-readable status](STATUS.json) · [Validation](VALIDATION.md)

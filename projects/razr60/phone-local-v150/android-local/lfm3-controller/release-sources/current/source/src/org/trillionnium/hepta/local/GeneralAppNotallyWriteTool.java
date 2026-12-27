@@ -242,12 +242,67 @@ final class GeneralAppNotallyWriteTool {
             need(original==grant.binding&&original.authority==grant,"FOREIGN_BINDING");grant.requireCurrent();
         }
         public NotallyWriteWorkflow.Frame capture(NotallyWriteWorkflow.Binding original)throws Exception{
-            requireCurrent(original);GeneralAppObservation view=GeneralAppObservation.capture(grant.run);
+            requireCurrent(original);final long began=now();
+            need(began>=0&&began<=Long.MAX_VALUE-NotallyNewEditorReadiness.MAX_READ_MS,
+                    "ORIGINAL_EDITOR_READ_CLOCK");
+            final long deadline=Math.min(Math.min(grant.workflow.deadline,original.workDeadline),
+                    Math.min(grant.resource.expires,began+NotallyNewEditorReadiness.MAX_READ_MS));
+            GeneralAppObservation view=GeneralAppObservation.captureNotallyWriteWorkflow(grant.run,deadline);
             boolean returned=false;
             try{
                 requireCurrent(original);view.requireNotallyWorkflowSource();
+                if(newBlankEditor(view)){
+                    // No Step, claim or Child exists yet. Transfer ownership so
+                    // every discarded frame is closed exactly once on all exits.
+                    GeneralAppObservation first=view;view=null;
+                    view=stableNewEditor(original,first,began,deadline);
+                }
                 RuntimeFrame frame=new RuntimeFrame(grant,view);returned=true;return frame;
-            }finally{if(!returned)view.close();}
+            }finally{if(!returned&&view!=null)view.close();}
+        }
+        private boolean newBlankEditor(GeneralAppObservation view){
+            GeneralAppNotes.Progress progress=view.notes.progress;
+            return NotallyNewEditorReadiness.newBlankEditor(grant.run.actions,view.notes.editor,view.notes.home,
+                    progress.created,progress.newEditorObserved,progress.titleTyped,progress.bodyTyped,
+                    progress.titleCommitted,progress.leftEditor,progress.reopenAccepted,view.notes.titleText,view.notes.bodyText);
+        }
+        private GeneralAppObservation stableNewEditor(final NotallyWriteWorkflow.Binding original,
+                final GeneralAppObservation first,long began,long deadline)throws Exception{
+            final int originalWindow=first.graph.window.id,originalTask=first.graph.window.task;
+            final String originalToken=first.after.taskTokenId;
+            final int originalParent=first.after.parentTaskId;
+            return NotallyNewEditorReadiness.retain(new NotallyNewEditorReadiness.Port<GeneralAppObservation>(){
+                public long now(){return RuntimeIO.this.now();}
+                public void requireCurrent()throws Exception{RuntimeIO.this.requireCurrent(original);}
+                public GeneralAppObservation read(long originalDeadline)throws Exception{
+                    return GeneralAppObservation.captureNotallyWriteWorkflow(grant.run,originalDeadline);
+                }
+                public void requireCandidate(GeneralAppObservation view)throws Exception{
+                    requireCurrent();view.requireNotallyWorkflowSource();
+                    need(view.run==grant.run&&view.graph.window.display==original.displayId
+                            &&view.graph.window.id==originalWindow&&view.graph.window.task==originalTask
+                            &&originalToken.equals(view.after.taskTokenId)&&view.after.parentTaskId==originalParent,
+                            "NEW_EDITOR_SUBJECT_CHANGED");
+                    need(newBlankEditor(view),"NEW_EDITOR_CONTENT_OR_PROGRESS_CHANGED");
+                    editorRoles(view);
+                }
+                public boolean sameComplete(GeneralAppObservation before,GeneralAppObservation after)throws Exception{
+                    return before.graph.sha256.equals(after.graph.sha256)
+                            &&before.graph.window.same(after.graph.window)
+                            &&before.graph.window.set.sha256.equals(after.graph.window.set.sha256)
+                            &&editorRoles(before).equals(editorRoles(after));
+                }
+            },first,began,deadline);
+        }
+        private Map<String,String> editorRoles(GeneralAppObservation view){
+            Map<String,String> result=new TreeMap<>();
+            for(NotallyWriteWorkflow.Choice choice:RuntimeFrame.choices(view)){
+                need(choice.role==NotallyWriteWorkflow.Role.TITLE||choice.role==NotallyWriteWorkflow.Role.BODY,
+                        "NEW_EDITOR_OTHER_ROLE");
+                need(result.put(choice.role.name(),choice.node+"\n"+choice.label)==null,"NEW_EDITOR_ROLE_AMBIGUOUS");
+            }
+            need(result.size()==2&&result.containsKey("TITLE")&&result.containsKey("BODY"),"NEW_EDITOR_ROLES_REQUIRED");
+            return result;
         }
         public void publishClaim(NotallyWriteWorkflow.Step step,NotallyWriteWorkflow.Frame frame)throws Exception{
             RuntimeFrame actual=frame(frame);requireCurrent(step.binding());actual.requireOpen();

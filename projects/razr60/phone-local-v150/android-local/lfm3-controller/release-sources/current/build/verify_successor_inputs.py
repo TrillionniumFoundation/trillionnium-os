@@ -8,12 +8,13 @@ import re
 import stat
 import zipfile
 
-BASELINE_MANIFEST = {"bytes": 158109, "sha256": "0898778522cea20cf7148098810b5257b67885968e5bb43ada7710ae89d05f1b"}
-BASELINE_EXTERNAL = {"bytes": 21620, "sha256": "518d61159eb1bfe40faf11d6d5307048331019efcc6166ba1ec58608976f6fef"}
-BASELINE_DELTA = {"bytes": 549, "sha256": "197df7bfb0076d8cc8348976e7f96fe9de1e5e7def060cb70e1f42adeecb39c1"}
-BASELINE_BUILDER = {"bytes": 31223, "sha256": "a3fa50f27d4c29b5d009d4d996f6c11e2d47382354402ee9e4e3a4b60da3656d"}
-BASELINE_VERIFIER = {"bytes": 4656, "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"}
-BASELINE_CONFIG = {"bytes": 1472, "sha256": "2694858788a2a5464a72757cc041405a1ab6b63ffa2ae87b055a08b669ad03db"}
+BASELINE_MANIFEST = {"bytes":158302,"sha256":"d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"}
+BASELINE_EXTERNAL = {"bytes":22921,"sha256":"a130cdb67c0e3feead40455c24c27a7227af3acfd9a0915f573c043b92405f4e"}
+BASELINE_DELTA = {"bytes":1240,"sha256":"34123a83a6bb30527678edbc28b1fece6ad6f8fded357c7fa40b70f79cf989a6"}
+BASELINE_BUILDER = {"bytes":28563,"sha256":"e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"}
+BASELINE_VERIFIER = {"bytes":4656,"sha256":"7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"}
+BASELINE_CONFIG = {"bytes":1472,"sha256":"2694858788a2a5464a72757cc041405a1ab6b63ffa2ae87b055a08b669ad03db"}
+APPROVED_SOURCE_SCOPE = {'added_sources': ['src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java', 'src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java', 'src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java', 'src/org/trillionnium/hepta/local/GeneralAppReadOnlyDismissHint.java', 'src/org/trillionnium/hepta/local/GeneralAppReadOnlySearchHint.java', 'src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java', 'src/org/trillionnium/hepta/local/VlmInputDiagnostic.java'], 'changed_sources': ['src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java', 'src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java', 'src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java', 'src/org/trillionnium/hepta/local/GeneralAppObservation.java', 'src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java', 'src/org/trillionnium/hepta/local/GeneralAppSession.java', 'src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java', 'src/org/trillionnium/hepta/local/MainActivity.java', 'src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java', 'src/org/trillionnium/hepta/local/VlmInferenceAdapter.java'], 'schema': 'hepta.successor-source-scope.v1'}
 LOCAL_JAVA = re.compile(r"src/org/trillionnium/hepta/local/[A-Za-z_$][A-Za-z0-9_$]*\.java\Z")
 
 def need(ok, why):
@@ -79,55 +80,61 @@ def check_scope(scope):
     return scope
 
 def validate_inherited_lock(lock, baseline):
-    mutable = {"version_code", "version_name", "source_manifest", "expected_source_count", "expected_java_source_count",
-               "expected_public_identity", "version_reservation", "source_parent_binding", "approved_source_delta"}
-    extra = {"source_delta", "source_baseline_version", "source_baseline_manifest", "source_baseline_external_inputs",
-             "source_baseline_delta", "source_change_set", "builder_derivation", "build_implementation", "namespace_binding"}
-    need(set(lock) == (set(baseline) - {"approved_source_delta"}) | extra, "closed successor external-input fields")
-    need(all(lock.get(key) == value for key, value in baseline.items() if key not in mutable),
-         "inherited parent, runtime, compiler or native metadata changed")
-    need(lock["source_parent_version"] == 997 and lock["source_baseline_version"] == 998, "actual997 build and frozen998 source")
-    need(lock["source_baseline_manifest"] == BASELINE_MANIFEST and lock["source_baseline_external_inputs"] == BASELINE_EXTERNAL
-         and lock["source_baseline_delta"] == BASELINE_DELTA, "frozen998 source anchors")
+    mutable = {"version_code", "version_name", "source_manifest", "expected_source_count",
+        "expected_java_source_count", "expected_public_identity", "version_reservation",
+        "source_parent_binding", "source_parent_version", "source_baseline_version",
+        "source_baseline_manifest", "source_baseline_external_inputs", "source_baseline_delta",
+        "direct_parent_source_manifest", "direct_parent_build_result",
+        "direct_parent_external_inputs", "direct_parent_output_pins", "source_delta",
+        "source_change_set", "builder_derivation", "build_implementation", "namespace_binding"}
+    need(set(lock) == set(baseline), "closed actual1002 successor external-input fields")
+    need(all(lock[key] == value for key, value in baseline.items() if key not in mutable),
+         "inherited compiler, runtime, resources or native metadata changed")
+    need(lock["source_parent_version"] == lock["source_baseline_version"] == 1002,
+         "actual1002 direct build and full source baseline required")
+    need(lock["source_baseline_manifest"] == lock["direct_parent_source_manifest"] == BASELINE_MANIFEST
+         and lock["source_baseline_external_inputs"] == lock["direct_parent_external_inputs"] == BASELINE_EXTERNAL
+         and lock["source_baseline_delta"] == BASELINE_DELTA, "frozen actual1002 anchors")
 
 def verify_source_inputs(root, lock, manifest):
     root = Path(root).resolve(strict=True)
-    base = load(root / "baseline998/PUBLIC-SOURCE-MANIFEST.json", BASELINE_MANIFEST)
-    inherited = load(root / "baseline998/EXTERNAL-INPUTS.json", BASELINE_EXTERNAL)
-    base_delta = load(root / "baseline998/SOURCE-DELTA.json", BASELINE_DELTA)
+    base = load(root / "baseline1002/PUBLIC-SOURCE-MANIFEST.json", BASELINE_MANIFEST)
+    inherited = load(root / "baseline1002/EXTERNAL-INPUTS.json", BASELINE_EXTERNAL)
+    base_delta = load(root / "baseline1002/SOURCE-DELTA.json", BASELINE_DELTA)
     validate_inherited_lock(lock, inherited)
-    need(base["version_code"] == 998 and base["source_count"] == 860 and base["java_source_count"] == 571, "fixed complete998 baseline")
-    before = load(root / "parent997/PUBLIC-SOURCE-MANIFEST.json", lock["direct_parent_source_manifest"])
-    need(before["version_code"] == 997, "actual997 source parent")
-    inherited_delta = source_delta(before["files"], base["files"])
-    need(all(base_delta[k] == v for k, v in inherited_delta.items())
-         and inherited_delta == {"changed_sources": ["AndroidManifest.xml", "src/org/trillionnium/hepta/local/ProductRequest.java"],
-                                 "added_sources": [], "removed_sources": []}, "frozen998 inherited ProductRequest delta")
+    need(base["version_code"] == 1002 and base["source_count"] == 861 and base["java_source_count"] == 572, "fixed complete1002 baseline")
+    before = load(root / "parent1002/PUBLIC-SOURCE-MANIFEST.json", lock["direct_parent_source_manifest"])
+    need(before["version_code"] == 1002, "actual1002 source parent")
+    need(before == base and base_delta["version_code"] == 1002
+         and base_delta["source_manifest"] == BASELINE_MANIFEST,
+         "actual1002 complete source baseline and direct parent agree")
     version = manifest["version_code"]
-    need(type(version) is int and 998 < version < 2100000000
+    need(type(version) is int and 1002 < version < 2100000000
          and manifest["version_name"] == "0." + str(version) + ".0-local-bg-litert", "independent successor version")
     reservation_raw = read(root / "VERSION-RESERVATION.json", lock["version_reservation"])
     reservation = json.loads(reservation_raw, object_pairs_hook=unique)
     namespace = load(root / "NAMESPACE-BINDING.json", lock["namespace_binding"])
     need(reservation["schema"] == "hepta.release-namespace.v1" and reservation["version_code"] == version
-         and reservation["source_basis"] == 998 and reservation["source_parent_build"] == 997
+         and reservation["source_basis"] == 1002 and reservation["source_parent_build"] == 1002
          and reservation["owner"] == namespace["owner"] and reservation["global_lock_claimed"] is False,
          "root namespace reservation")
     need(namespace["schema"] == "hepta.successor-namespace-binding.v1"
-         and namespace["version_code"] == version and namespace["source_parent_version"] == 997
-         and namespace["source_baseline_version"] == 998 and namespace["reservation_pin"] == rawpin(reservation_raw)
+         and namespace["version_code"] == version and namespace["source_parent_version"] == 1002
+         and namespace["source_baseline_version"] == 1002 and namespace["reservation_pin"] == rawpin(reservation_raw)
          and namespace["release_root"] == str(root.parent) and namespace["candidate_root"] == str(root)
          and namespace["candidate_exclusive_create"] is True and namespace["global_lock_claimed"] is False
          and namespace["global_absence_claimed"] is False, "owned independent namespace binding")
     read(root.parent / "VERSION-RESERVATION.json", lock["version_reservation"])
     binding = load(root / "SOURCE-PARENT-BINDING.json", lock["source_parent_binding"])
-    need(binding == {"schema": "hepta.successor-source-parent.v2", "source_parent_version": 997, "source_baseline_version": 998,
+    need(binding == {"schema": "hepta.successor-source-parent.v2", "source_parent_version": 1002, "source_baseline_version": 1002,
                      "version_code": version, "source_parent_manifest": lock["direct_parent_source_manifest"],
                      "source_baseline_manifest": BASELINE_MANIFEST, "version_reservation": lock["version_reservation"],
                      "namespace_binding": lock["namespace_binding"], "current_live_identity_claimed": False}, "exact parent/baseline binding")
     delta = load(root / "SOURCE-DELTA.json", lock["source_delta"])
     change_set = load(root / "SOURCE-CHANGE-SET.json", lock["source_change_set"])
     scope = check_scope(change_set["scope"])
+    need(APPROVED_SOURCE_SCOPE is not None and scope == APPROVED_SOURCE_SCOPE,
+         "final Root-reviewed568766 source scope remains unbound")
     current = source_delta(base["files"], manifest["files"])
     parent_delta = source_delta(before["files"], manifest["files"])
     need(current == {"changed_sources": sorted(["AndroidManifest.xml"] + scope["changed_sources"]),
@@ -139,8 +146,8 @@ def verify_source_inputs(root, lock, manifest):
     changes = {n: {"before": base["files"].get(n), "after": manifest["files"][n]}
                for n in current["changed_sources"] + current["added_sources"]}
     need(change_set["changes"] == changes, "exact baseline/new source pins")
-    expected_delta = {"schema": "hepta.successor-observed-source-delta.v1", "source_parent_version": 997,
-                      "source_baseline_version": 998, "version_code": version,
+    expected_delta = {"schema": "hepta.successor-observed-source-delta.v1", "source_parent_version": 1002,
+                      "source_baseline_version": 1002, "version_code": version,
                       "parent_source_manifest": lock["direct_parent_source_manifest"], "source_baseline_manifest": BASELINE_MANIFEST,
                       "source_manifest": lock["source_manifest"], "source_change_set": lock["source_change_set"],
                       **parent_delta, "delta_from_source_baseline": current, "historical_approval_reused": False}
@@ -160,10 +167,12 @@ def verify_source_inputs(root, lock, manifest):
          and derivation["non_build_functions_unchanged"] is True
          and derivation["compiler_and_packaging_calls_unchanged"] is True
          and derivation["native_runtime_validation_unchanged"] is True, "recorded builder derivation")
-    metadata = [root / "baseline998" / n for n in ("PUBLIC-SOURCE-MANIFEST.json", "EXTERNAL-INPUTS.json", "SOURCE-DELTA.json")]
+    metadata = [root / "baseline1002" / n for n in ("PUBLIC-SOURCE-MANIFEST.json", "EXTERNAL-INPUTS.json", "SOURCE-DELTA.json")]
     metadata += [root / n for n in ("SOURCE-CHANGE-SET.json", "BUILDER-DERIVATION.json", "NAMESPACE-BINDING.json")]
-    metadata += [root / "build/verify_successor_inputs.py", root.parent / "VERSION-RESERVATION.json"]
-    return {"changed_java": sorted(allowed_java), "metadata_paths": metadata, "source_baseline_version": 998,
+    read(root / "producer1002/build_successor.py", BASELINE_BUILDER)
+    metadata += [root / "build/verify_successor_inputs.py", root.parent / "VERSION-RESERVATION.json",
+                 root / "producer1002/build_successor.py"]
+    return {"changed_java": sorted(allowed_java), "metadata_paths": metadata, "source_baseline_version": 1002,
             "source_delta": parent_delta}
 
 def classify_classes(archive_path, classes, source_files, class_source):
@@ -188,7 +197,7 @@ def verify_class_delta(current_jar, parent_jar, actual, parent, before_sources, 
     need(allowed_java == expected_java and actual_delta["removed_sources"] == [], "class provenance uses actual source delta")
     old_owner = classify_classes(parent_jar, parent, before_sources, class_source)
     new_owner = classify_classes(current_jar, actual, after_sources, class_source)
-    delta = {"source_parent_version": 997, "version_code": version_code,
+    delta = {"source_parent_version": 1002, "version_code": version_code,
              "same": sorted(n for n in actual if actual[n] == parent.get(n)),
              "changed": sorted(n for n in actual.keys() & parent.keys() if actual[n] != parent[n]),
              "added": sorted(actual.keys() - parent.keys()), "removed": sorted(parent.keys() - actual.keys())}
@@ -205,7 +214,7 @@ def verify_class_delta(current_jar, parent_jar, actual, parent, before_sources, 
     need(old_unchanged == new_unchanged, "unchanged-source class membership or bytes changed")
     need(all(old_owner[n] == new_owner[n] for n in delta["same"]), "unchanged class owner differs")
     attribution = {n: new_owner[n] for n in delta["changed"] + delta["added"]}
-    proof = {"schema": "hepta.successor-class-source-proof.v1", "passed": True, "source_parent_version": 997,
+    proof = {"schema": "hepta.successor-class-source-proof.v1", "passed": True, "source_parent_version": 1002,
              "version_code": version_code, "parent_class_count": len(parent), "application_class_count": len(actual),
              "changed_java_sources": sorted(allowed_java), "unchanged_java_source_count": len(unchanged_sources),
              "unchanged_source_class_count": len(old_unchanged), "unchanged_source_classes_byte_equal": True,

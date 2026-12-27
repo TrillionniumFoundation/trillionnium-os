@@ -272,7 +272,7 @@ final class GeneralAppAutoSelection {
         if(java.util.regex.Pattern.compile("^"+java.util.regex.Pattern.quote(label)
                 +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]",flags).matcher(owner).find())return true;
         return java.util.regex.Pattern.compile("^(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+java.util.regex.Pattern.quote(label)
-                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)",flags).matcher(owner).find();
+                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订|关闭)",flags).matcher(owner).find();
     }
     private GeneralAppAutoSelection(){}
 }

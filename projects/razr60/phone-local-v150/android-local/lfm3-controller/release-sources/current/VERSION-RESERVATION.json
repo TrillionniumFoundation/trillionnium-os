@@ -1,12 +1,10 @@
 {
-  "created_unix_ns": 1798328560765015409,
-  "existing_same_version_namespaces": [],
+  "created_host_unix_ns": 1798349783623862542,
+  "global_absence_claimed": false,
   "global_lock_claimed": false,
-  "installed": false,
-  "owner": "f555c7f2aaeb/root",
-  "phone_operations": 0,
+  "owner": "root50d46e4dab9a",
   "schema": "hepta.release-namespace.v1",
-  "source_basis": 998,
-  "source_parent_build": 997,
-  "version_code": 1003
+  "source_basis": 1002,
+  "source_parent_build": 1002,
+  "version_code": 568766
 }

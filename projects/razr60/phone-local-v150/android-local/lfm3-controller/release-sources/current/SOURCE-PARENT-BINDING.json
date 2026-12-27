@@ -1,23 +1,23 @@
 {
   "current_live_identity_claimed": false,
   "namespace_binding": {
-    "bytes": 562,
-    "sha256": "e667805f2b0d5451ef2e530d8776887e4414d7c021f64eec8940df6eee95df52"
+    "bytes": 571,
+    "sha256": "f556fd11710236aad7a11ea1cfcecec88b57ea77bad509ff7665ceab106c1f02"
   },
   "schema": "hepta.successor-source-parent.v2",
   "source_baseline_manifest": {
-    "bytes": 158109,
-    "sha256": "0898778522cea20cf7148098810b5257b67885968e5bb43ada7710ae89d05f1b"
+    "bytes": 158302,
+    "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
   },
-  "source_baseline_version": 998,
+  "source_baseline_version": 1002,
   "source_parent_manifest": {
-    "bytes": 158109,
-    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+    "bytes": 158302,
+    "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
   },
-  "source_parent_version": 997,
-  "version_code": 1003,
+  "source_parent_version": 1002,
+  "version_code": 568766,
   "version_reservation": {
-    "bytes": 317,
-    "sha256": "3649f2469bf69e154803f6aa109a9610c61db4b6ff5009a8a91a015b8ff543c6"
+    "bytes": 271,
+    "sha256": "24e084216ec0c9056ab14ff535d43e75e142c62a247cdc9b71b363d93bf1a637"
   }
 }

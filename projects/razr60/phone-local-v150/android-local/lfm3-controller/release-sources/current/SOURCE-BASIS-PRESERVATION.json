@@ -1,0 +1,141 @@
+{
+  "build_parent_version": 1002,
+  "complete_source_membership_preserved": true,
+  "delta_from_actual568765": {
+    "added_sources": [
+      "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
+      "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
+      "src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java"
+    ],
+    "changed_sources": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
+      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java"
+    ],
+    "removed_sources": []
+  },
+  "merge_bundle": {
+    "bytes": 435146,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-observed568761-r1/integration568766-input-r1/MERGED-SOURCE.json",
+    "sha256": "5d62da0403f47ebcc164293a44fbe5016d43d7dd8ac241837ddec058c562b1ae"
+  },
+  "original_build_output_pins": {
+    "bytes": 17682,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/build-r1/BUILD-OUTPUT-PINS.json",
+    "sha256": "a1ba59c355cf1d20ca132c3e5e13ae88a03c4119ee92094db81c85bcc990c0f9"
+  },
+  "original_build_result": {
+    "bytes": 7683,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/build-r1/RESULT.json",
+    "sha256": "dc07c4faee9a4f60f696e68f5a310b95ca6823769229e18d5361da5caf3498ff"
+  },
+  "original_builder": {
+    "bytes": 28563,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/build/build_successor.py",
+    "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
+  },
+  "original_input_verifier": {
+    "bytes": 16675,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/build/verify_successor_inputs.py",
+    "sha256": "d680ab2484003a9fb6489a253958025e96e107efc3dc6afbc7ae87d5835c066a"
+  },
+  "original_manifest": {
+    "bytes": 159043,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/PUBLIC-SOURCE-MANIFEST.json",
+    "sha256": "37a5bc430885fae46ab86077af69fb24cc0be2c58e62e72b942c9bb6914f3749"
+  },
+  "original_source_count": 865,
+  "patch_domains": {
+    "ctrip_city_picker": {
+      "bytes": 21706,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-observed568761-r1/integration568766-input-r1/ctrip_city_picker.json",
+      "sha256": "d8dcbe9dff29e21e5e5ad36f9b860a9cb2713f96b1500b4828637c42ec7da4bd"
+    },
+    "jd_completion": {
+      "bytes": 10038,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-observed568761-r1/integration568766-input-r1/jd_completion.json",
+      "sha256": "7da08c5495c1f0cdf70adc70faf2f9bc2ed352bca40c4f8d793b81ec929a8e1e"
+    },
+    "jd_home_entry": {
+      "bytes": 11078,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-observed568761-r1/integration568766-input-r1/jd_home_entry.json",
+      "sha256": "92484fd804b0c119dde155dc93fe3469a2a9d63137d3e0d870dcaf3bbb2dda11"
+    }
+  },
+  "phone_operations": 0,
+  "preserved_original_source_count": 861,
+  "production_compilation_executed": false,
+  "schema": "hepta.actual568765.reviewed-source-integration.v1",
+  "source_baseline_version": 1002,
+  "source_borrowed565": {
+    "build_result": {
+      "bytes": 7683,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/build-r1/RESULT.json",
+      "sha256": "dc07c4faee9a4f60f696e68f5a310b95ca6823769229e18d5361da5caf3498ff"
+    },
+    "java_source_count": 576,
+    "notes_readiness_sources": {
+      "src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java": {
+        "after": {
+          "bytes": 32419,
+          "sha256": "a7338dd25c465bcd01fdbef709b0f3a445165ade589747730071dab466f49a2c"
+        },
+        "before": {
+          "bytes": 32419,
+          "sha256": "a7338dd25c465bcd01fdbef709b0f3a445165ade589747730071dab466f49a2c"
+        },
+        "preserved": true
+      },
+      "src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java": {
+        "after": {
+          "bytes": 3409,
+          "sha256": "78112406c689cc7c477b47975d5b74f73beeca0cb14cc6c87bb1d275bcafd778"
+        },
+        "before": {
+          "bytes": 3409,
+          "sha256": "78112406c689cc7c477b47975d5b74f73beeca0cb14cc6c87bb1d275bcafd778"
+        },
+        "preserved": true
+      },
+      "src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java": {
+        "after": {
+          "bytes": 27002,
+          "sha256": "2c6d96a754da7ded77db766b841147514bf28e5f9cc02ffb5014c04688811bb8"
+        },
+        "before": {
+          "bytes": 27002,
+          "sha256": "2c6d96a754da7ded77db766b841147514bf28e5f9cc02ffb5014c04688811bb8"
+        },
+        "preserved": true
+      }
+    },
+    "phone_installation_claimed": false,
+    "source_change_set": {
+      "bytes": 5735,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/SOURCE-CHANGE-SET.json",
+      "sha256": "5c7ce6faeaea41c9aa8153e5786f0e7a3a5b6416a663f971e55503502d280126"
+    },
+    "source_count": 865,
+    "source_delta": {
+      "bytes": 2772,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/SOURCE-DELTA.json",
+      "sha256": "5750a3eb0ec38d949b9873cbe2902cffd938e4cf64e65826b78bfaa396e93efb"
+    },
+    "source_manifest": {
+      "bytes": 159043,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568765-r1/candidate568765-r1/PUBLIC-SOURCE-MANIFEST.json",
+      "sha256": "37a5bc430885fae46ab86077af69fb24cc0be2c58e62e72b942c9bb6914f3749"
+    }
+  },
+  "source_integration_version": 568765,
+  "source_inverse": {
+    "bytes": 81411,
+    "sha256": "c0a16728495a9b5ded6fc1caa4b6bc9c184335ebdc4d87e77b2377872354a96c"
+  },
+  "source_patch": {
+    "bytes": 81417,
+    "sha256": "05782ee81c73e32fc81ea27c7bdb2d8b39522cffbbeaef6cd15b739f6ecd0ba1"
+  },
+  "version_code": 568766
+}

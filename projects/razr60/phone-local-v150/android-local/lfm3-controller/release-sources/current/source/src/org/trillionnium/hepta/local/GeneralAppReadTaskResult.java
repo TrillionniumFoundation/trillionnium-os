@@ -23,6 +23,8 @@ final class GeneralAppReadTaskResult {
         private String lastAttempt,lastObservation,lastGraph,queryAttempt,blocked;
         private org.trillionnium.hepta.background.ProfileInstallation fileSearchInstallation;
         private JSONObject fileSearchBefore,fileSearchQueryReturn,fileSearchFirst;
+        private JSONObject jdQuerySource,jdQueryReturn,jdSubmit;
+        private String jdReason;
         private final Set<String> attempts=new LinkedHashSet<>();
         Progress(String task,String originalOwner,String ownerSha){
             need(id(task)&&hash(ownerSha)&&ownerSha.equals(sha(originalOwner)),"GENERAL_READ_ORIGINAL_OWNER");
@@ -82,6 +84,7 @@ final class GeneralAppReadTaskResult {
                     fileSearchBefore=new JSONObject(source.toString());fileSearchQueryReturn=new JSONObject(receipt.toString());
                 }
             }
+            if(jdSearch())acceptedJdSearch(source,receipt,action);
             attempts.add(attempt);lastAttempt=attempt;lastObservation=s(source,"observation_id");
             lastGraph=s(source,"graph_sha256");lastReturned=returned;
         }
@@ -95,6 +98,7 @@ final class GeneralAppReadTaskResult {
                     &&!s(current,"observation_id").equals(lastObservation);
             JSONObject result=ExplicitReadTaskResult.verify(intent,current.getJSONArray("nodes"),
                     after&&fresh&&blocked==null,queryAttempt!=null,lastGraph,s(current,"graph_sha256"));
+            if(jdSearch())result=restrictJdSearch(result,current,fresh,after);
             if(!yes(result,"verified")&&after&&fresh&&blocked==null&&queryAttempt!=null&&queryAttempt.equals(lastAttempt)){
                 JSONObject empty=FileManagerEmpty.verify(fileSearchInstallation,intent,fileSearchBefore,fileSearchQueryReturn,current);
                 if(empty!=null){
@@ -124,6 +128,60 @@ final class GeneralAppReadTaskResult {
                     "当前目录标题与内容容器已核验："+intent.literal:
                     "已核验本次原词查询及当前结果或明确空结果："+intent.literal);
             return proof;
+        }
+
+        private boolean jdSearch(){return "com.jingdong.app.mall".equals(pkg)&&intent!=null&&"search".equals(intent.kind);}
+        /** Evidence only. Never dispatches, repairs a receipt or extends a deadline. */
+        private void acceptedJdSearch(JSONObject source,JSONObject receipt,String action)throws Exception{
+            jdSubmit=null;
+            if("type".equals(action)){
+                jdQuerySource=null;jdQueryReturn=null;jdReason="jd_query_edit_evidence_unbound";
+                if(queryAttempt==null)return;
+                try{
+                    JdSearch.queryEdit(source,receipt);
+                    jdQuerySource=new JSONObject(source.toString());jdQueryReturn=new JSONObject(receipt.toString());
+                    jdReason="jd_accepted_submit_required";
+                }catch(Exception unbound){/* An accepted input is not automatically a bound search edit. */}
+                return;
+            }
+            jdReason=jdQueryReturn==null?"jd_accepted_literal_query_edit_required":"jd_query_chain_interrupted";
+            if(!"click".equals(action)||jdQueryReturn==null||!s(jdQueryReturn,"attempt_id").equals(lastAttempt))return;
+            try{
+                jdSubmit=JdSearch.submit(originalOwner,intent.literal,jdQuerySource,jdQueryReturn,source,receipt);
+                jdReason="jd_result_surface_unestablished";
+            }catch(Exception unbound){jdReason="jd_submit_evidence_unbound";}
+        }
+        private JSONObject restrictJdSearch(JSONObject generic,JSONObject current,boolean fresh,boolean after)throws Exception{
+            boolean edit=jdQueryReturn!=null,submitted=jdSubmit!=null;
+            boolean chain=edit&&(s(jdQueryReturn,"attempt_id").equals(lastAttempt)
+                    ||submitted&&s(jdSubmit,"attempt_id").equals(lastAttempt));
+            boolean readback=submitted,postSubmit=false;
+            if(edit&&chain&&fresh&&after&&!submitted)try{
+                JdSearch.readback(jdQuerySource,jdQueryReturn,current,intent.literal);readback=true;
+            }catch(Exception unbound){/* Keep the original query return, but do not claim a readback. */}
+            if(submitted&&chain&&fresh&&after)try{
+                JdSearch.scope(jdQuerySource,current);
+                JdSearch.authClear(current);
+                postSubmit=n(current,"started_elapsed_ms")>=n(jdSubmit,"returned_elapsed_ms")
+                        &&!s(current,"observation_id").equals(s(jdSubmit,"source_observation_id"));
+            }catch(Exception unbound){/* A new page needs the original owned scope. */}
+            String reason=jdReason==null?"jd_accepted_literal_query_edit_required":jdReason;
+            if(submitted&&!postSubmit)reason="jd_current_result_read_unbound";
+            JSONObject progress=new JSONObject().put("schema","hepta.jd-read-query-progress.v1")
+                    .put("literal_query_edit_accepted",edit).put("literal_query_readback_verified",readback)
+                    .put("query_chain_current",chain).put("submit_accepted_and_bound",submitted)
+                    .put("fresh_current_read_after_submit",postSubmit).put("result_surface_verified",false)
+                    .put("query_attempt_id",edit?s(jdQueryReturn,"attempt_id"):JSONObject.NULL)
+                    .put("query_source_observation_id",edit?s(jdQuerySource,"observation_id"):JSONObject.NULL)
+                    .put("query_source_graph_sha256",edit?s(jdQuerySource,"graph_sha256"):JSONObject.NULL)
+                    .put("query_returned_elapsed_ms",edit?n(jdQueryReturn,"finished_elapsed_ms"):JSONObject.NULL)
+                    .put("submit",submitted?new JSONObject(jdSubmit.toString()):JSONObject.NULL)
+                    .put("reason",reason).put("model_report_is_proof",false).put("grants_action_authority",false);
+            // There is no observed, version-bound JD results-page adapter yet.
+            // The generic result-container heuristic cannot fill that missing evidence.
+            return new JSONObject(generic.toString()).put("verified",false).put("positive_node_ids",new JSONArray())
+                    .put("generic_candidate_verified",yes(generic,"verified")).put("generic_candidate_reason",s(generic,"reason"))
+                    .put("jd_query_progress",progress).put("reason",reason);
         }
 
         /** The first empty page is provisional. Keep the original resource,
@@ -180,6 +238,178 @@ final class GeneralAppReadTaskResult {
                     &&windows.sha256.equals(s(j,"window_set_sha256"))
                     &&sha(windows.canonical+"\n"+j.getJSONArray("nodes").toString()).equals(s(j,"graph_sha256")),
                     "GENERAL_READ_COMPLETE_GRAPH");
+        }
+    }
+
+    /** JD-only conservative evidence consumer. No guessed editor/result resources. */
+    private static final class JdSearch {
+        static void scope(JSONObject a,JSONObject b)throws Exception{
+            for(String k:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package"})
+                need(s(a,k).equals(s(b,k)),"JD_QUERY_SCOPE_"+k);
+            for(String k:new String[]{"display_id","task_id_android"})need(n(a,k)==n(b,k),"JD_QUERY_SCOPE_"+k);
+        }
+        static void authClear(JSONObject source)throws Exception{
+            JSONObject auth=source.getJSONObject("ordinary_authentication_surface_restriction");
+            need("hepta.ordinary-authentication-surface-restriction.v1".equals(s(auth,"schema"))
+                    &&!yes(auth,"authentication_page"),"JD_QUERY_AUTHENTICATION_SURFACE");
+            for(String k:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package",
+                    "graph_sha256","window_set_sha256"})need(s(auth,k).equals(s(source,k)),"JD_QUERY_AUTH_SCOPE_"+k);
+            for(String k:new String[]{"display_id","window_id","task_id_android"})
+                need(n(auth,k)==n(source,k),"JD_QUERY_AUTH_SCOPE_"+k);
+            if(source.has("read_only_authentication_restriction")){
+                JSONObject read=source.getJSONObject("read_only_authentication_restriction");
+                need("hepta.read-only-authentication-restriction.v1".equals(s(read,"schema"))
+                        &&!yes(read,"authentication_page")&&s(read,"owner_sha256").equals(s(source,"owner_sha256"))
+                        &&s(read,"graph_sha256").equals(s(source,"graph_sha256"))
+                        &&s(read,"window_set_sha256").equals(s(source,"window_set_sha256")),"JD_QUERY_READ_AUTH");
+            }
+        }
+        static java.util.Map<String,JSONObject> rows(JSONObject source)throws Exception{
+            JSONArray nodes=source.getJSONArray("nodes");need(nodes.length()>0&&nodes.length()<=512,"JD_QUERY_NODES");
+            java.util.Map<String,JSONObject> rows=new java.util.LinkedHashMap<>();
+            Set<String> paths=new LinkedHashSet<>();
+            for(int i=0;i<nodes.length();i++){
+                JSONObject row=nodes.getJSONObject(i);
+                need(s(row,"id").matches("n[1-9][0-9]{0,4}")&&s(row,"path").matches("0(?:/[0-9]+)*")
+                        &&paths.add(s(row,"path"))&&rows.put(s(row,"id"),row)==null
+                        &&n(row,"window")==n(source,"window_id"),"JD_QUERY_NODE_IDENTITY");
+            }
+            for(JSONObject row:rows.values()){
+                JSONObject cursor=row;Set<String> seen=new LinkedHashSet<>();
+                while(!s(cursor,"parent").isEmpty()){
+                    need(seen.add(s(cursor,"id"))&&seen.size()<=64,"JD_QUERY_ANCESTOR_CYCLE");
+                    JSONObject parent=rows.get(s(cursor,"parent"));need(parent!=null,"JD_QUERY_ANCESTOR_ABSENT");
+                    String path=s(cursor,"path");int at=path.lastIndexOf('/');
+                    need(at>0&&s(parent,"path").equals(path.substring(0,at)),"JD_QUERY_ANCESTOR_PATH");
+                    cursor=parent;
+                }
+                need("0".equals(s(cursor,"path")),"JD_QUERY_ROOT");
+            }
+            return rows;
+        }
+        static boolean offered(JSONArray ids,String id)throws Exception{
+            for(int i=0;i<ids.length();i++)if(id.equals(ids.getString(i)))return true;return false;
+        }
+        static boolean action(JSONObject row,int action)throws Exception{
+            JSONArray values=row.getJSONArray("actions");
+            for(int i=0;i<values.length();i++)if(values.getInt(i)==action)return true;return false;
+        }
+        static boolean usable(JSONObject row)throws Exception{
+            if(row==null)return false;
+            JSONArray bounds=row.getJSONArray("bounds");
+            return yes(row,"visible")&&yes(row,"enabled")&&!yes(row,"password")&&bounds.length()==4
+                    &&bounds.getInt(2)>bounds.getInt(0)&&bounds.getInt(3)>bounds.getInt(1);
+        }
+        static boolean query(JSONObject row)throws Exception{
+            return usable(row)&&yes(row,"editable")&&action(row,2097152)
+                    &&(ExplicitReadTaskIntent.searchLabel(s(row,"hint"))
+                       ||ExplicitReadTaskIntent.searchLabel(s(row,"description"))
+                       ||s(row,"resource").toLowerCase(java.util.Locale.ROOT).matches(".*(?:search|query).*"));
+        }
+        static JSONObject path(java.util.Map<String,JSONObject> rows,String path)throws Exception{
+            for(JSONObject row:rows.values())if(path.equals(s(row,"path")))return row;return null;
+        }
+        static JSONObject returnedNode(JSONObject source,JSONObject receipt)throws Exception{
+            authClear(source);
+            java.util.Map<String,JSONObject> nodes=rows(source);
+            JSONObject node=nodes.get(s(receipt,"proposed_node_id"));
+            need(usable(node)&&s(node,"id").equals(s(receipt,"node_id"))
+                    &&s(node,"path").equals(s(receipt,"node_path"))
+                    &&!yes(receipt,"requires_human_confirmation")&&!receipt.has("image_sha256")
+                    &&s(source,"graph_sha256").equals(s(receipt,"source_graph_sha256"))
+                    &&s(source,"graph_sha256").equals(s(receipt,"graph_sha256"))
+                    &&s(source,"window_set_sha256").equals(s(receipt,"source_window_set_sha256")),"JD_QUERY_RETURN_GRAPH");
+            JSONObject read=receipt.getJSONObject("final_input_read");
+            need("hepta.general-app-final-input-read.v1".equals(s(read,"schema"))&&yes(read,"complete")
+                    &&!yes(read,"proof_renewed")&&!yes(read,"input_or_model_replayed")
+                    &&n(read,"graph_reads")==1
+                    &&s(source,"graph_sha256").equals(s(read,"expected_graph_sha256"))
+                    &&s(source,"graph_sha256").equals(s(read,"graph_sha256"))
+                    &&s(source,"window_set_sha256").equals(s(read,"expected_window_set_sha256"))
+                    &&s(source,"window_set_sha256").equals(s(read,"window_set_sha256"))
+                    &&s(node,"id").equals(s(read,"prepared_node_id"))&&s(node,"id").equals(s(read,"current_node_id"))
+                    &&s(node,"path").equals(s(read,"current_node_path"))
+                    &&n(read,"started_elapsed_ms")>=n(source,"finished_elapsed_ms")
+                    &&n(read,"finished_elapsed_ms")>=n(read,"started_elapsed_ms")
+                    &&n(read,"finished_elapsed_ms")<n(read,"read_deadline_elapsed_ms")
+                    &&n(read,"finished_elapsed_ms")<=n(receipt,"finished_elapsed_ms"),"JD_QUERY_FINAL_INPUT_READ");
+            for(String k:new String[]{"display_id","window_id","task_id_android"})
+                need(n(source,k)==n(receipt,k)&&n(source,k)==n(read,k),"JD_QUERY_FINAL_INPUT_SCOPE");
+            return node;
+        }
+        static void queryEdit(JSONObject source,JSONObject receipt)throws Exception{
+            JSONObject node=returnedNode(source,receipt);
+            need("type".equals(s(receipt,"action"))&&query(node)
+                    &&offered(source.getJSONArray("editable_nodes"),s(node,"id")),"JD_QUERY_OFFERED_EDIT");
+        }
+        static JSONObject readback(JSONObject before,JSONObject returned,JSONObject current,String literal)throws Exception{
+            scope(before,current);authClear(current);
+            need(n(current,"started_elapsed_ms")>=n(returned,"finished_elapsed_ms")
+                    &&!s(before,"observation_id").equals(s(current,"observation_id"))
+                    &&s(before,"window_set_sha256").equals(s(current,"window_set_sha256")),"JD_QUERY_READBACK_ORDER");
+            java.util.Map<String,JSONObject> old=rows(before),now=rows(current);
+            JSONObject a=old.get(s(returned,"node_id")),b=path(now,s(a,"path"));
+            need(query(a)&&query(b)&&!yes(b,"showing_hint_text")&&literal.equals(s(b,"text")),"JD_QUERY_EXACT_READBACK");
+            JSONObject x=a,y=b;
+            while(true){
+                for(String k:new String[]{"path","class","resource","hint","description"})
+                    need(s(x,k).equals(s(y,k)),"JD_QUERY_EDITOR_CONTINUITY_"+k);
+                String xp=s(x,"parent"),yp=s(y,"parent");need(xp.isEmpty()==yp.isEmpty(),"JD_QUERY_EDITOR_ROOT");
+                if(xp.isEmpty())break;x=old.get(xp);y=now.get(yp);
+                need(x!=null&&y!=null,"JD_QUERY_EDITOR_ANCESTOR");
+            }
+            int queries=0;
+            for(JSONObject row:now.values())if(query(row))queries++;
+            need(queries==1,"JD_QUERY_EDITOR_AMBIGUOUS");
+            return b;
+        }
+        static boolean descendant(JSONObject row,JSONObject parent)throws Exception{
+            return s(row,"path").startsWith(s(parent,"path")+"/");
+        }
+        static JSONObject container(java.util.Map<String,JSONObject> nodes,JSONObject query,JSONObject button)throws Exception{
+            JSONObject parent=nodes.get(s(query,"parent"));
+            while(parent!=null&&!s(parent,"parent").isEmpty()){
+                if(descendant(button,parent))return parent;
+                parent=nodes.get(s(parent,"parent"));
+            }
+            return null;
+        }
+        static boolean searchButton(JSONObject row)throws Exception{
+            if(!usable(row)||yes(row,"editable")||!yes(row,"clickable")||!action(row,16))return false;
+            String text=s(row,"text"),description=s(row,"description");
+            return (!text.isEmpty()||!description.isEmpty())
+                    &&(text.isEmpty()||ExplicitReadTaskIntent.searchLabel(text))
+                    &&(description.isEmpty()||ExplicitReadTaskIntent.searchLabel(description));
+        }
+        static JSONObject submit(String owner,String literal,JSONObject before,JSONObject typed,
+                JSONObject source,JSONObject receipt)throws Exception{
+            JSONObject editor=readback(before,typed,source,literal),button=returnedNode(source,receipt);
+            need("click".equals(s(receipt,"action"))&&searchButton(button)
+                    &&offered(source.getJSONArray("click_nodes"),s(button,"id"))
+                    &&"ordinary_local_navigation".equals(s(source.getJSONObject("action_policy"),s(button,"id")))
+                    &&GeneralAppActionPolicy.classify(owner,s(source,"package"),"click",
+                        s(button,"description").isEmpty()?s(button,"text"):s(button,"description"),s(button,"hint"),s(button,"resource"),false)
+                        ==GeneralAppActionPolicy.Verdict.ALLOW,"JD_QUERY_ORDINARY_SUBMIT");
+            java.util.Map<String,JSONObject> nodes=rows(source);
+            JSONObject group=container(nodes,editor,button);
+            need(group!=null&&usable(group),"JD_QUERY_NONROOT_FORM_CONTAINER");
+            int buttons=0;
+            for(JSONObject row:nodes.values())if(descendant(row,group)&&usable(row)){
+                if(searchButton(row))buttons++;
+                if((yes(row,"editable")||yes(row,"clickable"))&&!s(row,"id").equals(s(editor,"id"))
+                        &&!s(row,"id").equals(s(button,"id")))
+                    need(descendant(row,editor)||descendant(row,button),"JD_QUERY_OTHER_FORM_CONTROL");
+            }
+            need(buttons==1,"JD_QUERY_SUBMIT_AMBIGUOUS");
+            return new JSONObject().put("schema","hepta.jd-accepted-search-submit.v1")
+                    .put("query_attempt_id",s(typed,"attempt_id")).put("attempt_id",s(receipt,"attempt_id"))
+                    .put("source_observation_id",s(source,"observation_id")).put("source_graph_sha256",s(source,"graph_sha256"))
+                    .put("source_window_set_sha256",s(source,"window_set_sha256"))
+                    .put("query_node_id",s(editor,"id")).put("query_node_path",s(editor,"path"))
+                    .put("submit_node_id",s(button,"id")).put("submit_node_path",s(button,"path"))
+                    .put("nonroot_form_path",s(group,"path")).put("returned_elapsed_ms",n(receipt,"finished_elapsed_ms"))
+                    .put("final_input_read",new JSONObject(receipt.getJSONObject("final_input_read").toString()))
+                    .put("result_surface_verified",false).put("grants_action_authority",false);
         }
     }
 

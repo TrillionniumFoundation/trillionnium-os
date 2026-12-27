@@ -1,164 +1,129 @@
 {
-  "schema": "hepta.actual1003.current-status.v1",
-  "version_code": 1003,
-  "version_name": "0.1003.0-local-bg-litert",
-  "installed_apk_sha256": "af0a0be752d80727bc6a80a32d1b427f0d52dc6996dbd86f24a235701c8cb8e7",
-  "source_parent_version": 997,
-  "source_baseline_version": 998,
-  "actual_installation_predecessor_version": 1002,
-  "source_files": 862,
-  "java_sources": 573,
-  "application_classes": 2581,
-  "native_members": 77,
-  "runtime_members": 99,
-  "source_provenance": "SOURCE-PROVENANCE.json",
-  "build_record": "ORIGINAL-BUILD-RESULT1003.json",
-  "status_page": "STATUS.md",
+  "schema": "hepta.razr.phone-local.current-status.v2",
+  "version_code": 568766,
+  "version_name": "0.568766.0-local-bg-litert",
+  "source_integration_version": 568765,
+  "source_parent_version": 1002,
+  "source_baseline_version": 1002,
+  "compile_lineage_parent_version": 629,
+  "source_files": 868,
+  "java_sources": 579,
+  "application_classes": 2595,
+  "compiled_app": {
+    "bytes": 7749447,
+    "sha256": "b38718e9bdf48367e7037cf0e24d90084bc672f2e46ceb1e2a92e7731ff0a9be"
+  },
+  "build_passed": true,
+  "signed": true,
+  "installed": false,
+  "last_observed_installed_version": 568763,
+  "last_observed_installed_apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
+  "qualification": {
+    "inherited": {
+      "passed": true,
+      "cases": 847,
+      "checks": 3407,
+      "transport_comparisons": 36
+    },
+    "city_stage": {
+      "passed": true,
+      "cases": 19,
+      "checks": 156
+    },
+    "jd_completion": {
+      "passed": true,
+      "cases": 23,
+      "checks": 87
+    },
+    "jd_home_stage": {
+      "passed": true,
+      "cases": 18,
+      "checks": 126
+    },
+    "phone_business": {
+      "notes": null,
+      "calculator": null,
+      "jd": null,
+      "ctrip": null
+    }
+  },
   "default_acceptance_runtime": {
     "profile": "lfm3-1.7b-qad-q4_0",
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4,
-    "configuration_bytes": 143,
-    "configuration_sha256": "21c5f91c7858ad7c7444f5d472b87d06916858a5bc6f9f9c80718b6cb16f7961",
-    "hardware_counter_validation": false,
-    "current_saved_ui_remains_authority": true
+    "status": "planned 568766 acceptance configuration; not a fresh read of current 568763 UI settings"
   },
-  "business": {
-    "notally1003": {
-      "passed": true,
-      "task_id": "ac918aa016954e1bbce98bcca60fcfed",
-      "model_calls": 1,
-      "accepted_workflow_inputs": 5,
-      "proof": "hepta.general-notes-saved-reopened-ax.v1",
-      "exact_title_body": true,
-      "leave_and_reopen": true,
-      "model_report_is_proof": false,
-      "database_bytes_claimed": false,
-      "physical_input_count": 0,
-      "external_model_used": false,
-      "cleanup_known": true,
-      "original_terminal": {
-        "bytes": 235459,
-        "sha256": "3cc71f7808400563ffbbec30dee321ee5d4c3b7ae8d250214799ad7d68c73269"
-      }
-    },
-    "ctrip1003": {
-      "passed": false,
-      "task_id": "de6414fada4849d8b7ad7155f0e526ef",
-      "model_rounds": 15,
-      "accepted_inputs": 1,
-      "requested_route": "Beijing to Shenzhen, 2027-01-15, one adult, one way, economy",
-      "actual_query_accepted": false,
-      "accepted_city_click": false,
-      "reason": "confirmation_expired_after_repeated_back_proposals",
-      "original_terminal": {
-        "bytes": 138655,
-        "sha256": "2ad75dce9e2aaf501cfbe684b5e7b39e751afc1641cd2ea994dbe16316b73175"
-      },
-      "original_prompt_step2": {
-        "bytes": 7975,
-        "sha256": "9349fd5e195186c003dd44213b43539a320a15315ce6746826d326a29fa83233"
-      },
-      "original_prompt_step12": {
-        "bytes": 8372,
-        "sha256": "39db6ba9741e9483cb73a87288fc55c68cce7f1ac2c96cf10766fedea9d874f0"
-      },
-      "physical_input_count": 0,
-      "external_model_used": false,
-      "cleanup_known": true
-    },
-    "jd1003": {
-      "passed": false,
-      "task_id": "039fee25c35241a9b7d52944d2dc6ab8",
-      "scope": "read-only search results; not the full product-detail request",
-      "model_rounds": 7,
-      "accepted_inputs": 3,
-      "reason": "no_accepted_literal_query_edit",
-      "editor_reached": false,
-      "original_terminal": {
-        "bytes": 83948,
-        "sha256": "10bbdecf38984e7cb3d3a269942a13ba483ab748b5c322011322c3a6c9ba0e08"
-      },
-      "physical_input_count": 0,
-      "external_model_used": false,
-      "cleanup_known": true
-    },
-    "additional_root_ctrip1003": {
-      "status": "PRECREATE_REFUSED_OTHER_CONTROLLER",
-      "original_job": "1a2b5330257-d253-37c76",
-      "own_virtual_display_created": false,
-      "input_count": 0,
-      "model_started": false
-    },
-    "calculator1003": {
-      "status": "NOT_INDEPENDENTLY_RE_REVIEWED_FOR_THIS_PUBLICATION",
-      "passed": null
-    },
-    "historical1002": {
-      "notally_passed": true,
-      "calculator_passed": true,
-      "ctrip_passed": false,
-      "jd_full_product_task_passed": false,
-      "decode_tokens_per_second": {
-        "notally": 43.63,
-        "calculator": 37.05
-      },
-      "metrics_are_task_specific": true
-    },
-    "historical_mini5_15b_a2_5b": {
-      "notally_passed": true,
-      "calculator_passed": false
-    }
+  "limitations": [
+    "No actual568766 phone acceptance has run yet",
+    "JD result-page adapter still requires a fresh real result-page observation",
+    "No final purchase or payment was requested or executed",
+    "USB-disconnected continuous human main-screen use is not claimed"
+  ],
+  "main_screen_input_policy": "all acceptance tasks on owned background virtual displays",
+  "external_model_inference": false,
+  "signed_apk": {
+    "bytes": 80548056,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/sign-r1/hepta-local-0.568766.0-local-bg-litert.apk",
+    "sha256": "4f43920521f558cb2fedc125035e776e64c30e612f093018ebcef7b54bf29899"
   },
-  "visual_assets_preserved_snapshot": {
-    "sico_gui_4b": {
-      "complete": true,
-      "bytes": 3306760416
-    },
-    "lfm3_vl_2b": {
-      "complete": true,
-      "bytes": 1428611680
-    },
-    "sico_gui_2b": {
-      "complete": false,
-      "state": "empty_directory"
-    },
-    "gui_owl_2b_q8": {
-      "complete": false,
-      "state": "empty_directory"
-    },
-    "asset_hashes_verified": true,
-    "end_to_end_pass_newly_verified": false
+  "signature_result": {
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/sign-r1/RESULT.json",
+    "bytes": 5025,
+    "sha256": "bc8bee4a303d74a66328cf274fa5c6fd22956a7046a5e5d2b73ffb0de904e2b2"
   },
-  "candidate1005": {
-    "built": true,
-    "focused_host_qualification": true,
-    "signed": true,
+  "installation": {
+    "candidate_version": 568766,
     "installed": false,
     "install_attempted": false,
-    "reason": "installed identity changed to 1003"
-  },
-  "latest_host_cleanup": {
-    "groups": 9,
-    "files_removed": 7722,
-    "directories_removed": 39,
-    "logical_bytes_deleted": 317689840,
-    "observed_net_free_delta_bytes": 292954112,
-    "concurrent_effects_excluded": false,
-    "original_result": {
-      "bytes": 9260,
-      "sha256": "47f7d088aa734f91d0007ca3cdc0f950c1d06478218d06782813b86b332d8f3f"
+    "outcome": "NOT_ATTEMPTED",
+    "original_job": "1a2b61b42f4-d253-3a9ab",
+    "result": {
+      "bytes": 21923,
+      "sha256": "e0893ca7f8440b9f707a6691797b004e0d586add1c0aa06416e59e878c4af4df"
     },
-    "all_redundancy_removed": false
+    "reason": "Existing 568763 Ctrip task is CLEANUP_UNKNOWN; normal upgrade stopped before PM install",
+    "phone_input_sent": false
   },
-  "scope": {
-    "all_app_business_pass": false,
-    "managed_user": 10,
-    "background_virtual_display": true,
-    "physical_human_concurrency_accepted": false,
-    "usb_disconnection_accepted": false,
-    "audio_focus_isolation_accepted": false,
-    "phone_operations_for_this_source_publication": 0
+  "actual_phone": {
+    "version_code": 568763,
+    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
+    "identity_read_job": "1a2b62214f4-d253-3ab1e",
+    "active_marker_state": "CLEANUP_UNKNOWN",
+    "active_target": "ctrip.android.view",
+    "active_marker_sha256": "9f74ad6251a6e62b5611f7d5d43763f65e44ee31eae957ec131664d424f5c66f",
+    "model_process_started": false,
+    "cleanup_known": false
+  },
+  "current_business_pass_claimed": false,
+  "qualifications_total": {
+    "cases": 907,
+    "semantic_checks": 3776,
+    "transport_comparisons": 36,
+    "phone_operations": 0
+  },
+  "historical_phone_acceptance": {
+    "version_code": 568761,
+    "calculator": {
+      "outcome": "PASS",
+      "expression": "125*8+37*8-96/3",
+      "observed_result": "1264",
+      "model_rounds": 1,
+      "accepted_actions": 17
+    },
+    "notes": {
+      "outcome": "FAIL",
+      "reason": "Fresh editor changed before TITLE claim; only CREATE accepted"
+    },
+    "jd": {
+      "outcome": "FAIL",
+      "reason": "Login dismissed, then HOME scroll loop; query not entered or submitted"
+    },
+    "ctrip": {
+      "outcome": "FAIL",
+      "reason": "Destination picker reached, then scrolled away from visible Shenzhen; no flight query"
+    },
+    "main_and_cover_screen_input_events": 0,
+    "current_candidate_qualification": false
   }
 }

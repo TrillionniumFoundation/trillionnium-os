@@ -1,49 +1,32 @@
-# Validation scope — actual 1003
+# Validation of the actual 568766 complete JAR
 
-Source integrity, original build, HOST qualification, signature, normal installation, controller binding and App business completion are separate claims. [Current status](STATUS.md) records their current boundaries.
+The original build generated a **7,749,447-byte** complete application JAR with SHA-256 `b38718e9bdf48367e7037cf0e24d90084bc672f2e46ceb1e2a92e7731ff0a9be`. Qualification executed against that JAR, without replacing production classes with an overlay.
 
-## Source membership and original build
+| Domain | Cases | Semantic checks |
+| --- | ---: | ---: |
+| Inherited App, Notes, routing, stale-frame and preselection suites | 847 | 3,407 |
+| Current Ctrip destination-city stage | 19 | 156 |
+| JD literal-query completion evidence | 23 | 87 |
+| JD HOME search-entry stage | 18 | 126 |
+| **Total** | **907** | **3,776** |
 
-The actual source manifest contains **862 files / 573 Java sources**. Comparison with the published 997 source finds **849 byte-identical Git blobs, 11 replacements, 2 additions and no removals**. The source/build parent is 997; baseline998 supplies a separate frozen source reference. The actual installation predecessor was 1002.
+The inherited suite also contains **36 transport comparisons**. Source, class-origin and preparation checks are recorded separately. City-stage and JD-HOME shared checks are counted once. All 8 original build steps returned zero; javac's 342 bytes of warnings remain in the evidence.
 
-The original complete application JAR has **2,581 classes**. Relative to the original parent JAR, **2,497 are equal, 80 changed, 4 added and none removed**. The original class/source proof attributes changed classes to changed Java sources; unchanged-source classes remain byte-identical. The 77 native and 99 runtime member records retain their original complete pins.
+## Evidence and scope
 
-All eight original build commands returned zero. The original javac warning stream is 338 bytes; “build succeeded” does not mean every internal stderr stream was empty.
-
-| Original record | Bytes | SHA-256 |
+| Original job | Result bytes | Result SHA-256 |
 | --- | ---: | --- |
-| Source manifest | 158,490 | `485e690488f3643e27df06b5e940de426142dc40e08e2b0e432c68ab6dd9b6cd` |
-| Build RESULT | 7,671 | `9645e6bca41614da95519f1a3d6f87e8e8f058961febbba84e6be8c1ac069ad0` |
-| Class/source proof | 22,927 | `cf4425a599b3f4b5c7231e25013515bb4938efb88d53ae381d1aededb22541ab` |
-| Native/runtime closure | 25,480 | `dadef0565fb98f35a30e1d6f3a1deff82158fc2decc4992a70a539cb22e6a004` |
+| Inherited: `1a2b603b362-d253-3a4bf` | 9,307 | `01e7e387ba335a6d472983279a76af7c642ced830463775d8fe127d29b77b7fb` |
+| Ctrip city: `1a2b6036d88-d253-3a4ab` | 12,651 | `805983e00aacb0db791824c83d0ee14f63e0240240b43fd6c2dd23952dff1493` |
+| JD completion: `1a2b6077180-d253-3a583` | 11,719 | `a0a37bb7ab43a0566861a2c88044c34317b1a1e281701376f4ac95af943e7e0a` |
+| JD HOME: `1a2b60dde9b-d253-3a6c7` | 9,583 | `c8005d7e52c7b7a4f9d277b13b5bd3acb268a520a6fcc374a8a06c59941364ff` |
 
-[Provenance](SOURCE-PROVENANCE.json) · [Recipe and input boundary](BUILD.md)
+Original build job: `1a2b600bb93-d253-3a426`; [complete result](ORIGINAL-BUILD-RESULT568766.json).
 
-## HOST qualification and installation
+City and JD-HOME suites include original complete observed UI graphs. JD completion uses authored complete UI/receipt fixtures; it does not prove that a real JD editor or results page was reached, and does not exercise the production selection parser. No HOST suite executed a phone input or a model.
 
-Original HOST qualification belongs to its original JAR, fixtures and scope. This publication does not replay it, add old counts together, or claim that HOST fixtures prove an App outcome. The separate 1005 city/menu qualification does not become a 1003 result: the implementations and private test interfaces differ.
+Earlier JD-HOME harness-only failures and the first signing-preparation count mismatch were retained. Their corrected reruns did not change production source. They are not phone results.
 
-The normal **1002 → 1003** installation and data/runtime preservation were completed. The signed APK SHA-256 is `af0a0be752d80727bc6a80a32d1b427f0d52dc6996dbd86f24a235701c8cb8e7`. Matching C/U1003 publication completed through HOST job `37c42`, with no Phone operation in that publication step. Neither event is a fresh idle claim.
+The standard signer executed once, verified the existing certificate and compared every unsigned payload member after signing. The resulting APK is 80,548,056 bytes / SHA-256 `4f43920521f558cb2fedc125035e776e64c30e612f093018ebcef7b54bf29899`. APK permissions contain no INTERNET permission. The build remains debuggable.
 
-The current Ctrip create `37c76` refused an existing controller's VD828 before its own VD, input or task start. There is therefore no 1003 Ctrip model or business success from that additional Root attempt. Separately reviewed archived 1003 tasks include a Notally pass and unsuccessful Ctrip/JD workflows, as recorded in STATUS.json.
-
-## Demonstrated business and metrics
-
-The archived **1003** Notally task passed with one model proposal and five workflow inputs. Its independent proof verified title and body exactly after leaving the editor and reopening the unique title; model completion alone was not the proof. The 1003 Ctrip and JD tasks remained incomplete.
-
-On **1002**, LFM3 1.7B Q4_0 with NPU, context 8192 and four threads passed Notally and Calculator. Ctrip and JD did not pass their requested workflows. Earlier Mini5 15B MoE evidence contains a Note pass and a Calculator failure; it is a backup with a narrower demonstrated scope.
-
-The historical 1002 decode rates are **43.630 tokens/s (Notes)** and **37.050 tokens/s (Calculator)**. They are not end-to-end task duration, results for 1003, or proof of a particular peak hardware capability. “HTP0” came from runtime reporting, not an independently collected hardware counter.
-
-A valid action proposal, model exit0, visible HOME page, saved model profile or successful cleanup is insufficient for a business pass. A Note needs the requested save/reopen readback; Calculator needs independent expression/result verification; flights need an actual submitted query and requested result readback; products need the requested real detail/specification evidence.
-
-## Remaining acceptance boundaries
-
-- No all-App acceptance is claimed.
-- Managed user10 and an independent background VD do not by themselves prove concurrent human main-screen use, USB-disconnected operation or audio/focus isolation.
-- Model asset presence does not establish successful inference or a workflow result.
-- Native/runtime content preservation does not repair a model's historical numerical or generated-format failures.
-- The signed but uninstalled 1005 candidate remains separate.
-- Public source does not include model weights, private Phone records, signing credentials or production binaries, and arbitrary-checkout reproducibility is not established.
-
-[English guide](USER-GUIDE.md) · [中文指南](USER-GUIDE_ZH.md) · [Public boundary](PUBLIC-SOURCE-BOUNDARY.json)
+Actual installation and App acceptance remain incomplete; see [STATUS.md](STATUS.md).

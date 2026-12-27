@@ -21,6 +21,10 @@ final class GeneralAppActionPolicy {
     /** The flag is produced from a real current AX collection ancestor, never
      * from model JSON. Consequential labels above still require confirmation. */
     static Verdict classify(String owner,String pkg,String action,String label,String hint,String resource,boolean password,boolean observedEntityRow){
+        return classify(owner,pkg,action,label,hint,resource,password,observedEntityRow,null);
+    }
+    static Verdict classify(String owner,String pkg,String action,String label,String hint,String resource,boolean password,
+            boolean observedEntityRow,GeneralAppJdSearchBarNavigation jdNavigation){
         if(pkg==null||pkg.startsWith("org.trillionnium.hepta")||password)return Verdict.DENY;
         String s=normalize(label),details=normalize(label+" "+hint+" "+resource);
         boolean notes="com.motorola.stylus".equals(pkg);
@@ -55,6 +59,9 @@ final class GeneralAppActionPolicy {
         if(s.matches("(?:搜索|搜索「所有设备」文件|搜索文件|搜索文件和文件夹|查找|search|search files|search files and folders|search flights|查询|查询机票|机票|航班|火车票|酒店|单程|往返|出发|到达|日期|筛选|排序|下载|文档|图片|视频|音乐|最近|内部存储|内部存储空间|文件|文件夹|首页|发现|查看详情|下一页|上一页|展开|收起|添加笔记|新建笔记|创建笔记|新增笔记|新建|添加|create note|new note|add note|new|add|downloads|documents|pictures|videos|music|recent|internal storage|files|folders|home|details|next page|previous page|expand|collapse)"))return Verdict.ALLOW;
         if(s.matches("[0-9０-９.,，。＋+−\\-×*/÷=()%％√≤≥πe]{1,12}")||s.matches("(?:ac|ce|c|del|清除|退格)"))return Verdict.ALLOW;
         if(observedEntityRow&&label!=null&&label.length()>=2&&label.length()<=160&&owner!=null&&owner.contains(label))return Verdict.ALLOW;
+        // A complete current JD HOME role may resolve only this unknown navigation.
+        // All DENY, consequential CONFIRM and explicit rules above retain precedence.
+        if(jdNavigation!=null&&jdNavigation.allows(owner,pkg,action,label,hint,resource,password))return Verdict.ALLOW;
         return Verdict.CONFIRM;
     }
     /** A refusal to dispatch, never an input permit. A resource name alone is
@@ -345,6 +352,11 @@ final class GeneralAppActionPolicy {
             for(int i=0;i<a.length();i++){Object v=a.get(i);require(v instanceof Integer&&seen.add((Integer)v),"ACTION_SET");found|=(Integer)v==wanted;}return found;
         }
         private static void require(boolean v,String c){if(!v)throw new IllegalArgumentException("GENERAL_AUTHENTICATION_SURFACE_"+c);}
+    }
+    /** Restriction-only query of the unchanged consequential/consent vocabulary.
+     * A caller cannot obtain input authority from this predicate. */
+    static boolean confirmationRequiredFields(String label,String hint,String resource){
+        return confirmationDetails(normalize(label+" "+hint+" "+resource));
     }
     private static boolean confirmationDetails(String details){return details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*");}
     static String normalize(String text){return text==null?"":text.trim().replaceAll("\\s+"," ").toLowerCase(Locale.ROOT);}

@@ -41,6 +41,10 @@ final class GeneralAppObservation implements AutoCloseable {
     final WindowOwnership before,after;
     final GeneralAppPageReadResult.Offer singleReadOffer;
     final FlightFormNavigation flightFormNavigation;
+    final FlightDestinationSelection flightDestinationSelection;
+    final GeneralAppJdHomeProjection jdHomeProjection;
+    private final GeneralAppJdSearchBarNavigation jdSearchBarNavigation;
+    private final boolean jdSearchBarRoleApplied,jdSearchEntryNavigation;
     final GeneralAppActionPolicy.ReadOnlyLogin readOnlyLogin;
     final GeneralAppActionPolicy.AuthenticationSurface authenticationSurface;
     final JSONObject evidence;
@@ -93,7 +97,7 @@ final class GeneralAppObservation implements AutoCloseable {
         shoppingPreviewPage=run.shoppingPreview.page(graph.json(),graph.window.id);
         productResult=readOnlyProductResult();
         productDetailOffer=run.productDetail.offer(graph.json(),graph.window.id,productResult);
-        systemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
+        final boolean candidateSystemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
         for(Node node:graph.nodes.values()){
             if(!node.visible||!node.enabled||node.password)continue;
@@ -106,7 +110,9 @@ final class GeneralAppObservation implements AutoCloseable {
         // unavailable. Full graph evidence and dispatch checks remain complete.
         boolean confirmationText=hasConfirmationContextText(graph.nodes.values());
         List<Node> candidates=new ArrayList<>(graph.nodes.values());
-        Collections.sort(candidates,(a,b)->Integer.compare(a.editable||a.scrollable?0:1,b.editable||b.scrollable?0:1));
+        Collections.sort(candidates,(a,b)->Integer.compare(
+                flightFormNavigation.priority(a.id,a.editable||a.scrollable),
+                flightFormNavigation.priority(b.id,b.editable||b.scrollable)));
         for(Node node:candidates){
             if(!node.visible||!node.enabled||node.password||projected.size()>=MAX_TARGETS)continue;
             String semantic=notes.label(node.id,node.semantic(graph.nodes));Map<String,Integer> directions=node.scrollActions();
@@ -150,11 +156,63 @@ final class GeneralAppObservation implements AutoCloseable {
             edits.clear();scrollNodes.clear();scrolls.clear();
             projected.keySet().retainAll(clicks.keySet());
         }
-        flightFormNavigation.narrowMenus(clicks.keySet(),edits.keySet(),scrollNodes.keySet(),
-                scrolls.keySet(),risks.keySet(),projected.keySet());
         if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
+        // Narrow only an already-allowed literal destination on this native picker.
+        FlightDestinationSelection destinationCandidate=!readOnlyLogin.active&&!authenticationSurface.active
+                &&!flightLoginDetour&&!flightLoginReadback&&!notes.supported
+                ?FlightDestinationSelection.inspect(run,graph):null;
+        Node destinationNode=destinationCandidate==null?null:clicks.get(destinationCandidate.nodeId);
+        flightDestinationSelection=destinationNode!=null
+                &&"ordinary_local_navigation".equals(risks.get(destinationNode.id))
+                &&axPolicy(destinationNode,"click")==GeneralAppActionPolicy.Verdict.ALLOW
+                ?destinationCandidate:null;
+        if(flightDestinationSelection!=null){
+            clicks.keySet().retainAll(Collections.singleton(flightDestinationSelection.nodeId));
+            risks.keySet().retainAll(clicks.keySet());
+            edits.clear();scrollNodes.clear();scrolls.clear();projected.keySet().retainAll(clicks.keySet());
+        }
         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
-        back=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        final Node candidateBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        // Keep a bound form with an offered unmet city field on field navigation.
+        // This only narrows the final menu; live click validation is unchanged.
+        final boolean flightCityOffered=flightFormNavigation.requiresCityStep(clicks.keySet())||flightDestinationSelection!=null;
+        if(flightCityOffered){
+            edits.clear();scrollNodes.clear();scrolls.clear();
+            projected.keySet().retainAll(clicks.keySet());
+        }
+        // Presentation only, after the complete original menu/policy filters.
+        jdHomeProjection=readOnlyLogin.active||authenticationSurface.active?null:
+                GeneralAppJdHomeProjection.inspect(run.intent.owner,run.resource.target(),graph.json(),graph.window.id,clicks.keySet());
+        if(jdHomeProjection!=null)jdHomeProjection.project(projected);
+        // Reclassify only a still-offered role from this complete current graph.
+        jdSearchBarNavigation=readOnlyLogin.active||authenticationSurface.active?null:
+                GeneralAppJdSearchBarNavigation.inspect(run,graph,clicks.keySet());
+        jdSearchBarRoleApplied=jdSearchBarNavigation!=null
+                &&"human_confirmation_required".equals(risks.get(jdSearchBarNavigation.nodeId))
+                &&axPolicy(clicks.get(jdSearchBarNavigation.nodeId),"click")==GeneralAppActionPolicy.Verdict.ALLOW;
+        if(jdSearchBarRoleApplied)risks.put(jdSearchBarNavigation.nodeId,"ordinary_local_navigation");
+        // A typed HOME entry narrows only the final, already-offered menu.
+        // The displayed recommendation is not an entered query or a result proof.
+        jdSearchEntryNavigation=jdHomeProjection!=null&&jdSearchBarNavigation!=null
+                &&!readOnlyLogin.active&&!authenticationSurface.active
+                &&!run.pageRead.matched()&&!run.productDetail.active()
+                &&!run.shopping.matched()&&!run.shoppingPreview.matched()
+                &&edits.isEmpty()&&run.currentTypedSearchProposal()==null
+                &&run.gate.frame().allows("click")
+                &&jdHomeProjection.textId.equals(jdSearchBarNavigation.nodeId)
+                &&"ordinary_local_navigation".equals(risks.get(jdSearchBarNavigation.nodeId))
+                &&jdSearchBarNavigation.current(run,graph,clicks.get(jdSearchBarNavigation.nodeId))!=null
+                &&axPolicy(clicks.get(jdSearchBarNavigation.nodeId),"click")==GeneralAppActionPolicy.Verdict.ALLOW;
+        if(jdSearchEntryNavigation){
+            clicks.keySet().retainAll(Collections.singleton(jdSearchBarNavigation.nodeId));
+            risks.keySet().retainAll(clicks.keySet());
+            edits.clear();scrollNodes.clear();scrolls.clear();
+            projected.keySet().retainAll(clicks.keySet());
+        }
+        // A complete pinned query form already offers a grounded unmet city step.
+        // Keep that step in scope instead of allowing Back to leave the form.
+        systemBack=candidateSystemBack&&!flightCityOffered&&!jdSearchEntryNavigation;
+        back=flightCityOffered||jdSearchEntryNavigation?null:candidateBack;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
         evidence=new JSONObject().put("schema","hepta.general-app-observation.v1").put("observation_id",id)
@@ -171,8 +229,16 @@ final class GeneralAppObservation implements AutoCloseable {
         run.productDetail.observed(evidence,SystemClock.elapsedRealtime());
         if(readOnlyLogin.readOnly)evidence.put("read_only_authentication_restriction",readOnlyLogin.evidence());
         evidence.put("ordinary_authentication_surface_restriction",authenticationSurface.evidence());
+        if(flightDestinationSelection!=null)evidence.put("flight_destination_selection",flightDestinationSelection.evidence());
         if(ctripAdDismiss!=null)evidence.put("ctrip_ad_dismiss",ctripAdDismiss.evidence());
         if(productHomeEntry!=null)evidence.put("product_home_entry",productHomeEntry.homeEvidence());
+        if(jdHomeProjection!=null)evidence.put("jd_home_observed_roles",jdHomeProjection.evidence());
+        if(jdSearchBarRoleApplied||jdSearchEntryNavigation)evidence.put("jd_home_text_navigation",jdSearchBarNavigation.evidence());
+        if(jdSearchEntryNavigation)evidence.put("jd_search_entry_menu",new JSONObject()
+                .put("schema","hepta.jd-read-only-search-entry-menu.v1")
+                .put("node_id",jdSearchBarNavigation.nodeId).put("ordinary_policy_required",true)
+                .put("only_existing_offered_entry",true).put("editor_destination_verified",false)
+                .put("query_input_or_submission_proved_by_menu",false).put("business_verified_by_menu",false));
         calculatorResult=run.calculator.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
         flightResult=run.flight.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
         readResult=run.readTask.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
@@ -300,6 +366,15 @@ final class GeneralAppObservation implements AutoCloseable {
         run.requireCurrent();run.resource.requireReadActive();
     }
 
+    /** Read-only Notally preparation retains one caller-owned absolute deadline.
+     * Model input and actionPreparation stay false, including the original
+     * complete-graph read reserve. This method grants no input authority. */
+    static GeneralAppObservation captureNotallyWriteWorkflow(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
+        need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline()
+                &&originalReadDeadline<=run.resource.expires,"GENERAL_NOTALLY_ORIGINAL_READ_DEADLINE");
+        return capture(run,false,false,originalReadDeadline,"GENERAL_NOTALLY_WRITE_WORKFLOW");
+    }
+
     void requireNotallyWorkflowSource()throws Exception {
         need(!closed&&notes.supported&&notes.notally&&notes.progress==run.notes
                 &&GeneralAppNotallyNotes.supports(run.resource.target())
@@ -380,13 +455,134 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         if(GeneralAppCalculatorKeys.allows(run.resource.target(),action,node))return GeneralAppActionPolicy.Verdict.ALLOW;
         GeneralAppActionPolicy.Verdict original=GeneralAppActionPolicy.classify(run.intent.owner,run.resource.target().packageName,action,node.semantic(graph.nodes),node.hint,node.resource,node.password,
-                "click".equals(action)&&observedEntityRow(node));
+                "click".equals(action)&&observedEntityRow(node),
+                jdSearchBarNavigation==null?null:jdSearchBarNavigation.current(run,graph,node));
         original=flightFormNavigation.policy(node.id,action,original);
         // Only the complete pinned SMS layout can identify its otherwise
         // unlabeled title-bar return. ReadOnlyLogin still applies in axPolicy;
         // the existing one-use query state and full fresh graph remain required.
         return ctripQueryNavigation==null?original:ctripQueryNavigation.policy(node.id,action,original);
     }
+    /** A data-only selection of one already-allowed destination city.
+     * This does not grant click/type/query authority or recognize results. */
+    static final class FlightDestinationSelection {
+        private static final String PREFIX="ctrip.android.view:id/";
+        private static final String APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
+        private final GeneralAppSession.Run ownerRun;
+        private final GeneralAppResource resource;
+        private final Graph originalGraph;
+        final String nodeId,nodePath,city,binding,roleFingerprint;
+        private FlightDestinationSelection(GeneralAppSession.Run run,Graph graph,String city,
+                Node root,Node title,Node coordinator,Node list,Node parent,Node heading,Node selected)throws Exception{
+            ownerRun=run;resource=run.resource;originalGraph=graph;
+            this.city=city;nodeId=selected.id;nodePath=selected.path;
+            binding=GeneralAppContract.sha(new JSONObject().put("task",run.task)
+                    .put("generation",resource.generation).put("owner",run.intent.ownerSha256)
+                    .put("authorization",run.authorization.sha256).put("target",resource.target().sha256)
+                    .put("uid",resource.target().fullUid).put("display",graph.window.display)
+                    .put("window",graph.window.id).put("android_task",graph.window.task)
+                    .put("window_set",graph.window.set.sha256).put("selection","destination")
+                    .put("city",city).toString().getBytes(StandardCharsets.UTF_8));
+            JSONArray controls=new JSONArray();
+            for(Node node:new Node[]{root,title,coordinator,list,parent,heading,selected}){
+                JSONObject value=node.json();value.remove("id");value.remove("parent");controls.put(value);
+            }
+            roleFingerprint=GeneralAppContract.sha(controls.toString().getBytes(StandardCharsets.UTF_8));
+        }
+        static FlightDestinationSelection inspect(GeneralAppSession.Run run,Graph graph){
+            try{
+                if(run==null||graph==null||graph.closed||graph.run!=run||run.resource==null
+                        ||graph.window.display!=run.resource.display||graph.window.display<=1
+                        ||graph.window.id<0||graph.window.task<=0)return null;
+                org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();
+                if(!CtripFlightFields.PACKAGE.equals(target.packageName)||target.profile.userId!=10
+                        ||target.fullUid!=1010367||target.versionCode!=1779||!APK.equals(target.apkHashes.get("base"))
+                        ||!GeneralAppContract.sha(run.intent.owner.getBytes(StandardCharsets.UTF_8)).equals(run.intent.ownerSha256)
+                        ||run.pageRead.matched()||run.productDetail.active()||run.shopping.matched()
+                        ||run.shoppingPreview.matched()||!run.gate.frame().allows("click"))return null;
+                GeneralAppFlightResult.Spec spec=GeneralAppFlightResult.Spec.parse(run.intent.owner);
+                if(!spec.supported())return null;
+                Node root=uniqueResource(graph,PREFIX+"city_list_content_container");
+                Node title=uniqueResource(graph,PREFIX+"city_list_main_title");
+                Node coordinator=uniqueResource(graph,PREFIX+"coordinator");
+                Node list=uniqueResource(graph,PREFIX+"flight_city_list_view");
+                if(!plain(root,"android.view.ViewGroup")||root.window!=graph.window.id||root.clickable||root.scrollable
+                        ||!plain(title,"android.widget.TextView")||title.clickable||title.scrollable||title.children!=0
+                        ||!"选择目的地".equals(title.text)||!title.description.isEmpty()||!title.hint.isEmpty()
+                        ||!plain(coordinator,"android.view.ViewGroup")||coordinator.clickable||coordinator.scrollable
+                        ||!plain(list,"android.widget.ListView")||list.clickable||!list.scrollable||!list.collection
+                        ||!childOf(title,root)||!childOf(coordinator,root)||!childOf(list,coordinator))return null;
+                Node selected=null;int matches=0;
+                for(Node node:graph.nodes.values())if(node.visible&&spec.to.equals(node.text)){
+                    matches++;selected=node;
+                }
+                if(matches!=1||!plain(selected,"android.widget.TextView")||!selected.clickable
+                        ||selected.children!=0||selected.scrollable||!selected.resource.isEmpty()
+                        ||!selected.description.isEmpty()||!selected.hint.isEmpty()
+                        ||!selected.actions.contains(AccessibilityNodeInfo.ACTION_CLICK)
+                        ||selected.actions.contains(AccessibilityNodeInfo.ACTION_LONG_CLICK)
+                        ||selected.actions.contains(AccessibilityNodeInfo.ACTION_SET_TEXT)
+                        ||selected.actions.contains(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                        ||selected.actions.contains(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD))return null;
+                Node parent=graph.nodes.get(selected.parent);
+                if(!plain(parent,"android.widget.LinearLayout")||parent.scrollable||!parent.resource.isEmpty()
+                        ||!childOf(parent,list)||!childOf(selected,parent))return null;
+                Node heading=null;
+                for(Node node:graph.nodes.values())if((PREFIX+"hot_city_title").equals(node.resource)
+                        &&parent.id.equals(node.parent)){
+                    if(heading!=null)return null;heading=node;
+                }
+                if(!plain(heading,"android.widget.TextView")||heading.clickable||heading.scrollable
+                        ||heading.children!=0||!"热门推荐".equals(heading.text)
+                        ||!heading.description.isEmpty()||!heading.hint.isEmpty()||!childOf(heading,parent))return null;
+                // The retained native ListView proves the same collection-row
+                // predicate used by the unchanged ordinary policy.
+                if(GeneralAppActionPolicy.classify(run.intent.owner,target.packageName,"click",
+                        selected.semantic(graph.nodes),selected.hint,selected.resource,selected.password,true)
+                        !=GeneralAppActionPolicy.Verdict.ALLOW)return null;
+                return new FlightDestinationSelection(run,graph,spec.to,root,title,coordinator,list,parent,heading,selected);
+            }catch(Exception unsupported){return null;}
+        }
+        private static Node uniqueResource(Graph graph,String resource){
+            Node found=null;
+            for(Node node:graph.nodes.values())if(resource.equals(node.resource)){
+                if(found!=null)return null;found=node;
+            }
+            return found;
+        }
+        private static boolean plain(Node node,String clazz){
+            return node!=null&&clazz.equals(node.clazz)&&node.visible&&node.enabled
+                    &&!node.editable&&!node.password&&!node.selected&&!node.checkable&&!node.checked
+                    &&!node.showingHintText&&node.bounds.right>node.bounds.left&&node.bounds.bottom>node.bounds.top;
+        }
+        private static boolean childOf(Node child,Node parent){
+            return child!=null&&parent!=null&&child.window==parent.window
+                    &&child.parent.equals(parent.id)&&child.path.startsWith(parent.path+"/")
+                    &&child.path.substring(parent.path.length()+1).matches("[0-9]+")
+                    &&parent.bounds.left<=child.bounds.left&&parent.bounds.top<=child.bounds.top
+                    &&parent.bounds.right>=child.bounds.right&&parent.bounds.bottom>=child.bounds.bottom;
+        }
+        void requireCurrent(GeneralAppSession.Run run,Graph graph,Node selected,String code)throws Exception{
+            freshNeed(ownerRun==run&&resource==run.resource&&!originalGraph.closed
+                    &&originalGraph.run==run&&graph!=null&&!graph.closed&&graph.run==run
+                    &&selected!=null&&graph.nodes.get(selected.id)==selected,
+                    code+"_LIVE_CUSTODY");
+            FlightDestinationSelection current=inspect(run,graph);
+            freshNeed(current!=null&&current.nodeId.equals(selected.id)&&nodePath.equals(selected.path)
+                    &&city.equals(current.city)&&binding.equals(current.binding)
+                    &&roleFingerprint.equals(current.roleFingerprint),code+"_CURRENT_ROLE");
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema","hepta.ctrip-destination-selection-offer.v1")
+                    .put("selection","destination").put("requested_city",city)
+                    .put("source","original_owner_literal_and_current_owned_city_list")
+                    .put("node_id",nodeId).put("node_path",nodePath)
+                    .put("binding_sha256",binding).put("role_sha256",roleFingerprint)
+                    .put("original_policy_required","ALLOW").put("new_input_authority",false)
+                    .put("city_selection_observed",false).put("query_or_result_verified",false);
+        }
+    }
+
     /** A closed offer for one pinned, complete, original-owner query form.
      * It does not execute an action, produce a calendar grant, prove a year,
      * or certify a query/result. Unknown controls keep their original policy.
@@ -394,14 +590,14 @@ final class GeneralAppObservation implements AutoCloseable {
     static final class FlightFormNavigation {
         private static final String APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
         private static final FlightFormNavigation INACTIVE=new FlightFormNavigation(false,Collections.<String,String>emptyMap());
-        final boolean active;final Map<String,String> labels;
-        private final boolean cityOnly;
+        final boolean active;final Map<String,String> labels;final Set<String> cityIds;
         private FlightFormNavigation(boolean active,Map<String,String> labels){
-            this(active,false,labels);
+            this(active,labels,Collections.<String>emptySet());
         }
-        private FlightFormNavigation(boolean active,boolean cityOnly,Map<String,String> labels){
-            this.cityOnly=cityOnly;
+        private FlightFormNavigation(boolean active,Map<String,String> labels,Set<String> cityIds){
+            if(!labels.keySet().containsAll(cityIds))throw new IllegalArgumentException("unlabelled city role");
             this.active=active;this.labels=Collections.unmodifiableMap(new TreeMap<String,String>(labels));
+            this.cityIds=Collections.unmodifiableSet(new TreeSet<String>(cityIds));
         }
         static FlightFormNavigation inspect(String owner,String pkg,int user,long version,String apk,
                 JSONArray actualRows,int window){
@@ -412,20 +608,23 @@ final class GeneralAppObservation implements AutoCloseable {
                 CtripFlightFields.Page page=CtripFlightFields.inspect(actualRows,window);
                 if(!CtripFlightFields.FORM.equals(page.phase))return INACTIVE;
                 CtripFlightFields.Form form=page.form;
-                // Passenger/cabin controls keep their original contract. A
-                // mismatching route narrows only the existing city click menu;
-                // it never authorizes a new control or changes its live policy.
+                // The complete observed one-way/passenger/cabin form remains
+                // required. A route mismatch offers only its actual city fields;
+                // it does not recognize a picker, select a city or authorize a query.
                 if(!"1成人".equals(form.adults.text)||!"0儿童".equals(form.children.text)
                         ||!"0婴儿".equals(form.infants.text)||!form.trip.selected||!form.economy.selected)return INACTIVE;
                 Map<String,String> labels=new TreeMap<>();
                 if(!spec.from.equals(form.from.text)||!spec.to.equals(form.to.text)){
-                    boolean departure=!spec.from.equals(form.from.text);
-                    CtripFlightFields.Node city=departure?form.from:form.to;
-                    if(literalCityControl(row(actualRows,city.id),departure,city.text))
-                        labels.put(city.id,(departure?"出发城市：":"到达城市：")+city.text);
-                    // Keep the original date/query activation false. The city
-                    // branch owns only a later intersection of existing offers.
-                    return new FlightFormNavigation(false,true,labels);
+                    Set<String> cityIds=new TreeSet<>();
+                    if(!spec.from.equals(form.from.text)&&literalCityControl(page.tree,form.from,
+                            row(actualRows,form.from.id),CtripFlightFields.PREFIX+"tv_depart_city")){
+                        labels.put(form.from.id,"出发城市：当前"+form.from.text+"；原指令目标"+spec.from);cityIds.add(form.from.id);
+                    }
+                    if(!spec.to.equals(form.to.text)&&literalCityControl(page.tree,form.to,
+                            row(actualRows,form.to.id),CtripFlightFields.PREFIX+"tv_arrival_city")){
+                        labels.put(form.to.id,"到达城市：当前"+form.to.text+"；原指令目标"+spec.to);cityIds.add(form.to.id);
+                    }
+                    return new FlightFormNavigation(true,labels,cityIds);
                 }
                 JSONObject date=row(actualRows,form.date.id),query=row(actualRows,form.query.id);
                 if(GeneralAppCalendarDateTool.literalDateControl(date,form.date.text))
@@ -444,16 +643,22 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             if(found==null)throw new IllegalArgumentException("missing form node");return found;
         }
-        private static boolean literalCityControl(JSONObject node,boolean departure,String observedText)throws Exception{
-            if(!(CtripFlightFields.PREFIX+(departure?"tv_depart_city":"tv_arrival_city")).equals(node.getString("resource"))
-                    ||!"android.widget.TextView".equals(node.getString("class"))||!observedText.equals(node.getString("text"))
-                    ||!node.getString("description").isEmpty()||!node.getString("hint").isEmpty()
-                    ||!node.getBoolean("visible")||!node.getBoolean("enabled")||!node.getBoolean("clickable")
-                    ||node.getBoolean("editable")||node.getBoolean("password")||node.getBoolean("scrollable")
-                    ||node.getBoolean("checkable")||node.getBoolean("checked")||node.getInt("children")!=0)return false;
-            JSONArray actions=node.getJSONArray("actions");
-            for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
+        private static boolean literalCityControl(CtripFlightFields.Tree tree,CtripFlightFields.Node city,
+                JSONObject node,String resource)throws Exception{
+            CtripFlightFields.Node parent=tree.byId.get(city.parent);
+            if(!resource.equals(city.resource)||!"android.widget.TextView".equals(city.clazz)
+                    ||!city.text.matches("[\\p{IsHan}]{2,12}")
+                    ||GeneralAppActionPolicy.confirmationRequiredFields(city.text,node.getString("hint"),city.resource)
+                    ||!city.click()||city.text.isEmpty()||!city.description.isEmpty()
+                    ||!node.getString("hint").isEmpty()||city.scrollable||city.selected||city.checkable||city.checked
+                    ||city.children!=0||parent==null||!"android.widget.LinearLayout".equals(parent.clazz)
+                    ||parent.editable||parent.password||parent.scrollable||!city.within(parent))return false;
+            return !city.actions.contains(32)&&!city.actions.contains(2097152)
+                    &&!city.actions.contains(4096)&&!city.actions.contains(8192);
         }
+        /** Reserve the existing bounded menu for validated form roles before
+         * generic edit/scroll rows. Inactive pages retain the original ordering. */
+        int priority(String id,boolean editOrScroll){return active&&labels.containsKey(id)?-1:editOrScroll?0:1;}
         private static boolean literalQueryControl(JSONObject node)throws Exception{
             if(!(CtripFlightFields.PREFIX+"bt_submit_inquire").equals(node.getString("resource"))
                     ||!"android.widget.Button".equals(node.getString("class"))||!"查 询".equals(node.getString("text"))
@@ -463,6 +668,11 @@ final class GeneralAppObservation implements AutoCloseable {
                     ||node.getBoolean("checkable")||node.getBoolean("checked")||node.getInt("children")!=0)return false;
             JSONArray actions=node.getJSONArray("actions");
             for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
+        }
+        boolean offersCity(String id){return active&&cityIds.contains(id);}
+        boolean requiresCityStep(Set<String> offeredClicks){
+            if(active)for(String id:cityIds)if(offeredClicks.contains(id))return true;
+            return false;
         }
         boolean offersQuery(String id){return active&&"查询机票".equals(labels.get(id));}
         /** A data-only form projection. It never substitutes for the live
@@ -483,15 +693,6 @@ final class GeneralAppObservation implements AutoCloseable {
                     throw new StaleFrame("GENERAL_FLIGHT_QUERY_OUTSIDE_OVERLAY");
             return form;
         }
-        /** Intersect the already bounded original offers. Nothing is added or
-         * reclassified; dynamic recommendations cannot displace form editing. */
-        void narrowMenus(Set<String> clicks,Set<String> edits,Set<String> scrollNodes,Set<String> scrolls,
-                Set<String> risks,Set<String> projected){
-            if(!narrowsMenus())return;
-            clicks.retainAll(labels.keySet());edits.clear();scrollNodes.clear();scrolls.clear();
-            risks.retainAll(clicks);projected.retainAll(clicks);
-        }
-        boolean narrowsMenus(){return active||cityOnly;}
         boolean offersClick(String id){return !active||labels.containsKey(id);}
         String label(String id,String original){return labels.containsKey(id)?labels.get(id):original;}
         boolean requiresWholeGraph(String id){return active&&labels.containsKey(id);}
@@ -513,18 +714,22 @@ final class GeneralAppObservation implements AutoCloseable {
     void requireFlightAuthentication()throws Exception{
         run.requireCurrent();run.flight.requireAuthenticationTransition(evidence,flightResult,ctripQueryNavigation,SystemClock.elapsedRealtime());
     }
+    boolean backOffered(){
+        return !jdSearchEntryNavigation&&!flightFormNavigation.requiresCityStep(clicks.keySet())&&(back!=null||systemBack);
+    }
+    void requireBackOffered()throws Exception{need(backOffered(),"GENERAL_APP_BACK_NOT_OFFERED");}
     DecisionGrammar grammar(){
         if(singleReadOffer!=null)return singleReadOffer.grammar;
         if(flightLoginDetour||flightLoginReadback)return DecisionGrammar.createGeneralFlightReturn(
                 id,run.resource.target().packageName,clicks.keySet(),labels,apps,run.gate.frame(),
                 flightLoginReadback,completionSuccessEligible(goalProof));
         DecisionGrammar ax=DecisionGrammar.createGeneralApp(id,run.resource.target().packageName,clicks.keySet(),edits.keySet(),scrolls,
-                labels,apps,run.gate.frame(),back!=null||systemBack,completionSuccessEligible(goalProof));
+                labels,apps,run.gate.frame(),backOffered(),completionSuccessEligible(goalProof)&&!jdSearchEntryNavigation&&flightDestinationSelection==null);
         // Only the Sico profile with a checked same-frame image-point adapter
         // joins this protocol; the other Sico transport keeps its AX domain.
         LocalRuntimeConfig config=run.runtime.configuration();
         boolean sico=config.profile==ModelProfile.SICO_GUI_4B||config.profile==ModelProfile.SICO_GUI_2B;
-        DecisionGrammar result=!run.productDetail.active()&&!run.shopping.matched()&&!run.shoppingPreview.matched()&&visual!=null&&(!sico||GeneralSicoToolProtocol.supportsVisualCoordinates(config))?
+        DecisionGrammar result=flightDestinationSelection==null&&!jdSearchEntryNavigation&&!run.productDetail.active()&&!run.shopping.matched()&&!run.shoppingPreview.matched()&&visual!=null&&(!sico||GeneralSicoToolProtocol.supportsVisualCoordinates(config))?
                 ax.forGeneralVisual(visual.frame.imageSha256,visual.frame.width,visual.frame.height):ax;
         return compactVisualGrammar(config,result);
     }
@@ -750,13 +955,34 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("without_offered_dismiss_report","blocked by authentication")
                 .put("grants_action_authority",false);
     }
+    /** Describes the final typed entry menu, not the removed right-hand button.
+     * The full AX and two-role evidence remain intact. No editor/result is claimed. */
+    private JSONObject jdSearchEntryPrompt()throws Exception{
+        need(jdSearchEntryNavigation&&jdHomeProjection!=null&&jdSearchBarNavigation!=null
+                &&clicks.size()==1&&clicks.containsKey(jdSearchBarNavigation.nodeId)
+                &&"ordinary_local_navigation".equals(risks.get(jdSearchBarNavigation.nodeId)),
+                "GENERAL_JD_SEARCH_ENTRY_PROMPT_DOMAIN");
+        String query=jdHomeProjection.request!=null?jdHomeProjection.request.query:jdHomeProjection.search.query;
+        String querySha=jdHomeProjection.request!=null?jdHomeProjection.request.querySha256:jdHomeProjection.search.querySha256;
+        return new JSONObject().put("schema","hepta.jd-read-only-search-entry-menu.v1")
+                .put("source","complete_current_pinned_JD_HOME_AX")
+                .put("owner_sha256",run.intent.ownerSha256).put("target_sha256",run.resource.target().sha256)
+                .put("text_region_node",jdSearchBarNavigation.nodeId)
+                .put("text_region_policy","ordinary_local_navigation")
+                .put("original_query_literal",query).put("query_sha256",querySha)
+                .put("displayed_search_bar_text",jdHomeProjection.shownText)
+                .put("editable_query_node_observed",false).put("editor_destination_verified",false)
+                .put("query_input_or_submission_proved_by_menu",false).put("business_verified_by_menu",false)
+                .put("grants_action_authority",false)
+                .put("next_requirement","当前只提供已按完整只读指令和实时页面核验的搜索栏文字入口。若继续，选择该click；点击后必须重新观察，只有真实可编辑框被提供时才能输入原查询。当前推荐词、点击或模型描述都不证明原词已输入或搜索成功。此阶段不提供右侧搜索、滚动、Back或输入；可等待或以partial/failure结束。");
+    }
     String prompt()throws Exception{
         if(singleReadOffer!=null)return run.pageRead.prompt(singleReadOffer);
         JSONObject prompt=new JSONObject().put("task_schema","hepta.general-app-task.v1").put("owner",run.intent.owner)
                 .put("observation_id",id).put("package",run.resource.target().packageName).put("target_labels",new JSONObject(labels.labels))
                 .put("allowed_click",new JSONArray(clicks.keySet())).put("editable_nodes",new JSONArray(edits.keySet()))
                 .put("click_policy",new JSONObject(risks))
-                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",back!=null||systemBack)
+                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",backOffered())
                 .put("local_note_progress",notes.evidence()).put("local_note_readback_verified",notes.verified())
                 .put("editing_rule",notes.supported?"Use type directly on the offered edit node. The title field and body are separate. After saving with Back, reopen the unique requested title and read the editor again; do not create another note.":"Use only offered actions on the selected App. Reobserve after each action and verify the requested result.")
                 .put("completion_rule","Only report success when the observed page shows the requested result. A model report is not independent verification.")
@@ -766,12 +992,16 @@ final class GeneralAppObservation implements AutoCloseable {
         if(authenticationSurface.active)prompt.put("ordinary_authentication_surface_restriction",authenticationPrompt(false,clicks.keySet()));
         if(searchProposal!=null)prompt.put("read_only_search_proposal",searchProposal);
         if(ctripQueryNavigation!=null)prompt.put("flight_navigation",ctripQueryNavigation.prompt(clicks.keySet()));
+        if(jdHomeProjection!=null)prompt.put("jd_home_read_only",
+                jdSearchEntryNavigation?jdSearchEntryPrompt():jdHomeProjection.prompt(risks));
         // Unsupported note semantics remain in full evidence, not in another App's model prompt.
         if(!notes.supported){prompt.remove("local_note_progress");prompt.remove("local_note_readback_verified");}
         if(GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName))
             prompt.put("calculator_progress",GeneralAppCalculatorResult.prompt(calculatorResult));
         if(CtripFlightFields.PACKAGE.equals(run.resource.target().packageName))
             prompt.put("flight_progress",GeneralAppFlightResult.prompt(flightResult));
+        if(flightDestinationSelection!=null)prompt.put("flight_destination_selection",flightDestinationSelection.evidence())
+                .put("flight_destination_next_step","当前完整原生页面为选择目的地。原指令目的地已是当前唯一允许点击的城市；选择该城市后重新观察机票表单。此阶段不提供搜索编辑、滚动或返回。城市选中与实际查询结果仍须新页面独立核验；无法继续时如实选择 partial 或 failure。");
         if(run.readTask.matched())prompt.put("literal_read_task",GeneralAppReadTaskResult.prompt(readResult));
         if(run.shopping.matched())prompt.put("shopping_transaction",GeneralAppShoppingTransaction.prompt(shoppingResult));
         if(run.shoppingPreview.matched())prompt.put("shopping_preview",GeneralAppShoppingPreview.prompt(shoppingPreviewResult));
@@ -1707,6 +1937,9 @@ final class GeneralAppObservation implements AutoCloseable {
     JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{
         if(singleReadOffer!=null)return run.pageRead.dispatch(this,action,modelRunId);
         need(!productHomeReadOnlyPending,"GENERAL_PRODUCT_PENDING_FRAME_HAS_NO_INPUT_AUTHORITY");
+        if(flightDestinationSelection!=null)need(action.toolChildOrigin==null&&!action.visualPoint()
+                &&("click".equals(action.action)||"wait".equals(action.action)||"done".equals(action.action)),
+                "GENERAL_FLIGHT_DESTINATION_CLOSED_AX_DOMAIN");
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");
         if(flightLoginDetour||flightLoginReadback)need(action.toolChildOrigin==null&&!action.visualPoint()
@@ -1742,6 +1975,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("goal_verified",goalVerified).put("model_reported_complete","success".equals(action.status));
         need(SystemClock.elapsedRealtime()-started<90000,"GENERAL_APP_PLANNING_FRAME_EXPIRED");
         if(action.visualPoint())return dispatchVisualPoint(action,modelRunId);
+        if("back".equals(action.action))requireBackOffered();
         if("back".equals(action.action)&&back==null&&systemBack)return dispatchSystemBack(action,modelRunId);
         Node proposed="back".equals(action.action)?back:graph.nodes.get(action.nodeId);
         need(proposed!=null,"GENERAL_APP_NODE_MISSING");
@@ -1754,6 +1988,18 @@ final class GeneralAppObservation implements AutoCloseable {
         if(calendarNode!=null)verdict=calendarNode.openPolicy(this,proposed,verdict);
         verdict=authenticationSurface.policy(proposed.id,action.action,verdict);
         need(verdict!=GeneralAppActionPolicy.Verdict.DENY,"GENERAL_APP_ACTION_POLICY_DENIED");
+        final FlightDestinationSelection destinationInput=flightDestinationSelection;
+        if(destinationInput!=null){
+            need("click".equals(action.action)&&verdict==GeneralAppActionPolicy.Verdict.ALLOW
+                    &&clicks.size()==1&&clicks.get(proposed.id)==proposed
+                    &&"ordinary_local_navigation".equals(risks.get(proposed.id)),
+                    "GENERAL_FLIGHT_DESTINATION_SOURCE_ALLOW_REQUIRED");
+            destinationInput.requireCurrent(run,graph,proposed,"GENERAL_FLIGHT_DESTINATION_SOURCE");
+        }
+        final boolean jdRoleTarget=jdSearchBarNavigation!=null&&"click".equals(action.action)
+                &&jdSearchBarNavigation.nodeId.equals(proposed.id)&&verdict==GeneralAppActionPolicy.Verdict.ALLOW;
+        final GeneralAppJdSearchBarNavigation jdNavigation=jdRoleTarget?jdSearchBarNavigation.current(run,graph,proposed):null;
+        if(jdRoleTarget||jdSearchEntryNavigation)need(jdNavigation!=null,"GENERAL_JD_SEARCH_ENTRY_SOURCE_ROLE_REQUIRED");
         // Invalid grounding is not an approvable unknown operation. This is
         // before confirmation, fresh input preparation, reservation or dispatch.
         // Finite tool children and existing Notes/Shopping controllers keep their path.
@@ -1775,16 +2021,22 @@ final class GeneralAppObservation implements AutoCloseable {
         // Confirmation, notes writes and the arithmetic verifier keep the
         // complete graph binding. Other already-allowed AX actions may use a
         // live identity match; a label/resource ID cannot select a new node.
-        // Only an original offered query with independent full-date proof
-        // may use the complete live form instead of unrelated page rows.
-        // The ordinary whole-graph predicate itself remains unchanged.
+        // Original full-date queries and the literal city roles below may
+        // use complete live form continuity instead of unrelated page rows.
+        // Date/query predicates and the ordinary whole-graph rule are unchanged.
+        // Only these new, literal city roles join the existing live target and
+        // complete business-form input context; date/query keep their original path.
+        final boolean flightCity="click".equals(action.action)&&calendarNode==null&&!adDismiss
+                &&approval==null&&!notes.supported&&!run.calculator.requiresWholeGraphInput()
+                &&!run.shopping.matched()&&!run.shoppingPreview.matched()
+                &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersCity(proposed.id);
         final GeneralAppCalendarOpenForm flightQueryForm="click".equals(action.action)&&calendarNode==null
                 &&!adDismiss&&approval==null&&!notes.supported&&!run.calculator.requiresWholeGraphInput()
                 &&!run.shopping.matched()&&!run.shoppingPreview.matched()
                 &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersQuery(proposed.id)
                 &&run.flight.queryPreparationReady(evidence,proposed.id,SystemClock.elapsedRealtime())
                 ?FlightFormNavigation.queryForm(graph.json(),graph.window.id,proposed.id):null;
-        final boolean targetBound=!readOnlyLogin.active&&!authenticationSurface.active&&loginReturn==null&&(flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
+        final boolean targetBound=!readOnlyLogin.active&&!authenticationSurface.active&&loginReturn==null&&(flightCity||flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
                 &&!run.calculator.requiresWholeGraphInput()&&!flightFormNavigation.requiresWholeGraph(proposed.id)
                 &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW));
         try{
@@ -1844,6 +2096,21 @@ final class GeneralAppObservation implements AutoCloseable {
             if(calendarNode!=null)freshVerdict=calendarNode.openPolicy(fresh,selected,freshVerdict);
             freshVerdict=fresh.authenticationSurface.policy(selected.id,action.action,freshVerdict);
             freshNeed(freshVerdict==verdict,"GENERAL_APP_ACTION_SEMANTICS_CHANGED");
+            if(destinationInput!=null){
+                freshNeed(fresh.flightDestinationSelection!=null&&fresh.clicks.size()==1
+                        &&fresh.clicks.get(selected.id)==selected
+                        &&"ordinary_local_navigation".equals(fresh.risks.get(selected.id)),
+                        "GENERAL_FLIGHT_DESTINATION_PREPARED_ALLOW_REQUIRED");
+                destinationInput.requireCurrent(run,fresh.graph,selected,"GENERAL_FLIGHT_DESTINATION_PREPARED");
+            }
+            if(jdNavigation!=null)freshNeed(fresh.jdSearchBarNavigation!=null
+                    &&fresh.jdSearchBarNavigation.current(run,fresh.graph,selected)!=null,
+                    "GENERAL_JD_SEARCH_BAR_CURRENT_ROLE_REQUIRED");
+            if(jdSearchEntryNavigation)freshNeed(fresh.jdSearchEntryNavigation
+                    &&fresh.clicks.size()==1&&fresh.clicks.containsKey(selected.id),
+                    "GENERAL_JD_SEARCH_ENTRY_CURRENT_MENU_REQUIRED");
+            if(flightCity)freshNeed(fresh.flightFormNavigation.offersCity(selected.id),
+                    "GENERAL_FLIGHT_CITY_CURRENT_ROLE_REQUIRED");
             final GeneralAppCalendarOpenForm preparedFlightQueryForm;
             if(flightQueryForm!=null){
                 freshNeed(fresh.flightFormNavigation.offersQuery(selected.id)
@@ -1857,6 +2124,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppFlightResult.InputChanged changed){throw new StaleFrame(changed.getMessage());}
             need(flightQueryForm==null||flightInput!=null,"GENERAL_FLIGHT_QUERY_LIVE_INPUT_CONTEXT_REQUIRED");
+            need(!flightCity||flightInput!=null,"GENERAL_FLIGHT_CITY_LIVE_INPUT_CONTEXT_REQUIRED");
             final GeneralAppProductQuery.InputContext productInput;
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
@@ -1912,6 +2180,17 @@ final class GeneralAppObservation implements AutoCloseable {
                         run.resource.target().packageName,finalRead.graph.window.display,finalRead.graph.window.id,
                         finalRead.graph.window.task,finalRead.graph.window.set.rows,finalRead.graph.json(),
                         finalRead.graph.sha256,target.id,action.action,freshVerdict);
+                if(destinationInput!=null){
+                    destinationInput.requireCurrent(run,finalRead.graph,target,"GENERAL_FLIGHT_DESTINATION_FINAL");
+                    receipt.put("flight_destination_selection",new JSONObject()
+                            .put("schema","hepta.ctrip-destination-selection-input.v1")
+                            .put("source",destinationInput.evidence()).put("prepared",fresh.flightDestinationSelection.evidence())
+                            .put("source_graph_sha256",graph.sha256).put("prepared_graph_sha256",fresh.graph.sha256)
+                            .put("final_graph_sha256",finalRead.graph.sha256)
+                            .put("source_prepared_final_role_verified",true)
+                            .put("city_selection_observed",false).put("query_or_result_verified",false));
+                }
+                if(jdNavigation!=null)fresh.jdSearchBarNavigation.requireFinal(run,fresh.graph,selected,finalRead.graph,target);
                 if(preparedFlightQueryForm!=null){
                     GeneralAppCalendarOpenForm finalForm=FlightFormNavigation.queryForm(
                             finalRead.graph.json(),finalRead.graph.window.id,target.id);
@@ -2576,6 +2855,7 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     private JSONObject dispatchSystemBack(ActionDecision action,String modelRunId)throws Exception{
+        requireBackOffered();
         need(systemBack,"GENERAL_APP_SYSTEM_BACK_NOT_OFFERED");
         final GeneralAppProductSearchTool.Child productBack=action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child
                 &&((GeneralAppProductSearchTool.Child)action.toolChildOrigin).initialBack()

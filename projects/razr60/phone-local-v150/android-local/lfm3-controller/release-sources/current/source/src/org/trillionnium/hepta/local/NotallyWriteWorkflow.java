@@ -192,18 +192,20 @@ final class NotallyWriteWorkflow {
 
     JSONObject execute(IO runtime)throws Failure{
         synchronized(this){need(!used&&!retired&&runtime!=null&&Thread.currentThread()==thread,"WORKFLOW_REPLAY_OR_THREAD");used=true;io=runtime;}
+        String phase="workflow_preparation";
         try{
             requireCurrent();
             for(int index=0;index<INPUTS;index++){
-                requireCurrent();
+                phase="child_source_capture";requireCurrent();
                 try(Frame frame=runtime.capture(binding)){
-                    requireFrame(frame);
+                    phase="child_preparation";requireFrame(frame);
                     Step step=choose(index,frame);
                     active=step;
-                    runtime.publishClaim(step,frame);
-                    requireStep(step);
+                    phase="child_claim_publication";runtime.publishClaim(step,frame);
+                    phase="child_currentness";requireStep(step);
                     dispatched++;
-                    Returned response=runtime.dispatch(step,frame);
+                    phase="child_dispatch";Returned response=runtime.dispatch(step,frame);
+                    phase="child_return_validation";
                     need(response!=null&&response.step==step,"FOREIGN_CHILD_RETURN");
                     step.requireEntered();
                     validateReturned(step,response.receipt);
@@ -211,23 +213,27 @@ final class NotallyWriteWorkflow {
                     children.put(new JSONObject().put("child",step.evidence()).put("source",frame.evidence())
                             .put("returned_receipt_sha256",hash(response.receipt.toString()))
                             .put("returned_receipt",response.receipt));
-                    active=null;
+                    active=null;phase="child_source_close";
                 }
             }
             JSONObject result;
+            phase="final_source_capture";
             try(Frame finalFrame=runtime.capture(binding)){
-                requireFrame(finalFrame);requireFinal(finalFrame);
+                phase="final_validation";requireFrame(finalFrame);requireFinal(finalFrame);
                 result=result(true,null).put("final_observation",finalFrame.evidence())
                         .put("verification_scope","fresh owned Notally AX after this workflow created, edited, left and reopened the unique title")
                         .put("database_byte_equality_claimed",false);
+                phase="final_source_close";
             }
-            requireCurrent();
+            phase="terminal_publication";requireCurrent();
             runtime.publishTerminal(result);
             return result;
         }catch(Exception failure){
             JSONObject result;
             try{result=result(false,code(failure));}
             catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);result=new JSONObject();}
+            try{result.put("failure_diagnostic",failureDiagnostic(failure,phase,active));}
+            catch(Exception diagnosticUnavailable){failure.addSuppressed(diagnosticUnavailable);}
             try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
             throw new Failure("NOTALLY_WORKFLOW_STOPPED_"+code(failure),failure,result);
         }finally{retired=true;active=null;io=null;}
@@ -369,6 +375,21 @@ final class NotallyWriteWorkflow {
             if(Character.isHighSurrogate(c)){need(i+1<value.length()&&Character.isLowSurrogate(value.charAt(i+1)),"PLAN_UNPAIRED_SURROGATE");i++;}
             else need(!Character.isLowSurrogate(c),"PLAN_UNPAIRED_SURROGATE");
         }
+    }
+    /** Diagnostic only. A typed stale code is not evidence of zero effects. */
+    private static JSONObject failureDiagnostic(Exception failure,String phase,Step pending)throws Exception{
+        String originalCode=null;
+        if(failure instanceof GeneralAppObservation.StaleFrame){
+            String value=failure.getMessage();
+            if(value!=null&&value.matches("GENERAL_APP_[A-Z0-9_]{1,100}"))originalCode=value;
+        }
+        return new JSONObject().put("schema","hepta.notally-workflow-failure-diagnostic.v1")
+                .put("phase",phase).put("exception_class",failure.getClass().getName())
+                .put("original_stale_code",nil(originalCode))
+                .put("pending_child_id",pending==null?JSONObject.NULL:pending.id)
+                .put("pending_child_index",pending==null?JSONObject.NULL:pending.ordinal)
+                .put("source_observation_id",pending==null?JSONObject.NULL:pending.source.id)
+                .put("input_effects_classified",false).put("grants_action_authority",false);
     }
     private static String code(Exception failure){
         String message=failure.getMessage();

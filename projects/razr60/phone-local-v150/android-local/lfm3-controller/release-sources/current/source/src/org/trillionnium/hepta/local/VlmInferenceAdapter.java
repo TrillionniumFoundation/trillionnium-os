@@ -529,12 +529,17 @@ public final class VlmInferenceAdapter implements LocalInference {
             throw new IllegalArgumentException("current frame, current grammar and bounded visual request required");
         if(modelOnly!=null)modelOnly.requireRequest(frame,grammar,maximum,timeout);
         final byte[] promptBytes,systemBytes;
+        VlmInputDiagnostic.Stage inputStage=VlmInputDiagnostic.Stage.PROMPT_TEXT;
         try{
-            promptBytes=text(prompt,131072);systemBytes=text(system,65536);
+            promptBytes=text(prompt,131072);
+            inputStage=VlmInputDiagnostic.Stage.SYSTEM_TEXT;
+            systemBytes=text(system,65536);
+            inputStage=VlmInputDiagnostic.Stage.MEDIA_MARKER;
             need(!prompt.contains(VlmResultContract.MEDIA_MARKER)&&!system.contains(VlmResultContract.MEDIA_MARKER),
                     "reserved media marker supplied in original text");
+            inputStage=VlmInputDiagnostic.Stage.CURRENT_FRAME;
             frame.requireCurrent();
-        }catch(Exception invalid){throw new IllegalArgumentException("visual request has no valid current input",invalid);}
+        }catch(Exception invalid){throw VlmInputDiagnostic.rejected(inputStage,invalid);}
         final Task value=task;final Round round;
         if(value==null)throw new IllegalStateException("visual task is not reserved");
         synchronized(value){

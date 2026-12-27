@@ -2,9 +2,9 @@
   "added": {},
   "changed": {},
   "compiled_app": {
-    "bytes": 7695890,
-    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/build-r1/compiled-app.jar",
-    "sha256": "e0058af816d2343f66d8208a11f6c86a7990044539cf8ef52bf1cea80388e9ec"
+    "bytes": 7749447,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/build-r1/compiled-app.jar",
+    "sha256": "b38718e9bdf48367e7037cf0e24d90084bc672f2e46ceb1e2a92e7731ff0a9be"
   },
   "model_executions": 0,
   "native_executed": false,
@@ -320,9 +320,9 @@
     }
   },
   "parent_compiled_app": {
-    "bytes": 7686234,
-    "path": "/home/qq/hepta-razr-568758292343-final997-r1/build-r1/compiled-app.jar",
-    "sha256": "3e596dd7de7c8658e22ce3aaabe656116ca0da867e7d4e0b93663b561bee4741"
+    "bytes": 7693877,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final1002-r1/build-r1/compiled-app.jar",
+    "sha256": "2a5f5723f6875aadcc36061c8c50a4c9033f4b88a55f9027872daa244cfe6184"
   },
   "parent_native_members": {
     "assets/litert021/native/libLiteRt.so": {
@@ -635,28 +635,28 @@
     }
   },
   "parent_source_manifest": {
-    "bytes": 158109,
-    "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
+    "bytes": 158302,
+    "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
   },
   "parent_unsigned_apk": {
-    "bytes": 80502296,
-    "path": "/home/qq/hepta-razr-568758292343-final997-r1/build-r1/hepta-local-0.997.0-local-bg-litert-candidate-unsigned.apk",
-    "sha256": "c32bdba3aa8995c8317133bcdee4a620c15afbdab82f8bf9c62e46ea96b3352e"
+    "bytes": 80506326,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final1002-r1/build-r1/hepta-local-0.1002.0-local-bg-litert-candidate-unsigned.apk",
+    "sha256": "d39da13878b9ebe78821ea380920a1af1971b6a0a36356be7512771e93d8d310"
   },
   "passed": true,
   "phone_operations": 0,
   "removed": {},
   "runtime_member_count": 99,
-  "schema": "hepta.actual997-to1003.native-closure.v1",
+  "schema": "hepta.actual1002-to568766.native-closure.v1",
   "source_manifest": {
-    "bytes": 158490,
-    "sha256": "485e690488f3643e27df06b5e940de426142dc40e08e2b0e432c68ab6dd9b6cd"
+    "bytes": 159605,
+    "sha256": "6351268f4c3ce967eb1c04cab9c147175871890aad0d86208722b7369e6fe9fb"
   },
-  "source_parent_version": 997,
+  "source_parent_version": 1002,
   "unsigned_apk": {
-    "bytes": 80507279,
-    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/build-r1/hepta-local-0.1003.0-local-bg-litert-candidate-unsigned.apk",
-    "sha256": "953b3cec0fba4cd1c4928d1f2f8c29e910183ec31beb8cc1a6df3b6b0f4ce895"
+    "bytes": 80531250,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/build-r1/hepta-local-0.568766.0-local-bg-litert-candidate-unsigned.apk",
+    "sha256": "55c831c654135769a8447aa785fc467d44f2644802abc421ae541a7632abeb24"
   },
-  "version_code": 1003
+  "version_code": 568766
 }

@@ -1,0 +1,20 @@
+--- candidate568766-r1/build/verify_successor_inputs.py
++++ actual568765/build/verify_successor_inputs.py
+@@ -14,7 +14,7 @@
+ BASELINE_BUILDER = {"bytes":28563,"sha256":"e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"}
+ BASELINE_VERIFIER = {"bytes":4656,"sha256":"7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"}
+ BASELINE_CONFIG = {"bytes":1472,"sha256":"2694858788a2a5464a72757cc041405a1ab6b63ffa2ae87b055a08b669ad03db"}
+-APPROVED_SOURCE_SCOPE = {'added_sources': ['src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java', 'src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java', 'src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java', 'src/org/trillionnium/hepta/local/GeneralAppReadOnlyDismissHint.java', 'src/org/trillionnium/hepta/local/GeneralAppReadOnlySearchHint.java', 'src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java', 'src/org/trillionnium/hepta/local/VlmInputDiagnostic.java'], 'changed_sources': ['src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java', 'src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java', 'src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java', 'src/org/trillionnium/hepta/local/GeneralAppObservation.java', 'src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java', 'src/org/trillionnium/hepta/local/GeneralAppSession.java', 'src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java', 'src/org/trillionnium/hepta/local/MainActivity.java', 'src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java', 'src/org/trillionnium/hepta/local/VlmInferenceAdapter.java'], 'schema': 'hepta.successor-source-scope.v1'}
++APPROVED_SOURCE_SCOPE = {'schema': 'hepta.successor-source-scope.v1', 'changed_sources': ['src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java', 'src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java', 'src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java', 'src/org/trillionnium/hepta/local/GeneralAppObservation.java', 'src/org/trillionnium/hepta/local/GeneralAppSession.java', 'src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java', 'src/org/trillionnium/hepta/local/MainActivity.java', 'src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java', 'src/org/trillionnium/hepta/local/VlmInferenceAdapter.java'], 'added_sources': ['src/org/trillionnium/hepta/local/GeneralAppReadOnlyDismissHint.java', 'src/org/trillionnium/hepta/local/GeneralAppReadOnlySearchHint.java', 'src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java', 'src/org/trillionnium/hepta/local/VlmInputDiagnostic.java']}
+ LOCAL_JAVA = re.compile(r"src/org/trillionnium/hepta/local/[A-Za-z_$][A-Za-z0-9_$]*\.java\Z")
+ 
+ def need(ok, why):
+@@ -134,7 +134,7 @@
+     change_set = load(root / "SOURCE-CHANGE-SET.json", lock["source_change_set"])
+     scope = check_scope(change_set["scope"])
+     need(APPROVED_SOURCE_SCOPE is not None and scope == APPROVED_SOURCE_SCOPE,
+-         "final Root-reviewed568766 source scope remains unbound")
++         "final Root-reviewed1005 source scope remains unbound")
+     current = source_delta(base["files"], manifest["files"])
+     parent_delta = source_delta(before["files"], manifest["files"])
+     need(current == {"changed_sources": sorted(["AndroidManifest.xml"] + scope["changed_sources"]),
