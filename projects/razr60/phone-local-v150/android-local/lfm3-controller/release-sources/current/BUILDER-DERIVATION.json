@@ -12,18 +12,18 @@
       "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
     },
     "verify_successor_inputs.py": {
-      "bytes": 27067,
-      "sha256": "570413e3200a6ffd5fc5ff281b2b7a8379304ddbbf0a2d48afa8ef7bf456f8ad"
+      "bytes": 29647,
+      "sha256": "82f525622a69ecba09f294c62a2fb05c09222ab60086447e8363032f15b68540"
     }
   },
-  "current_source_parent_version": 568759344,
+  "current_source_parent_version": 568759695,
   "derived_builder": {
     "bytes": 28563,
     "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
   },
   "derived_successor_verifier": {
-    "bytes": 31835,
-    "sha256": "e35e0200c6329bbff979453d7a346c033939f689f82578343305bf20df2d797b"
+    "bytes": 33186,
+    "sha256": "a4da69eab7d9ea42e7f338d65960d7c4692f741b211f5c34a16ef2d63a94c4a7"
   },
   "inherited_original_derivation": {
     "bytes": 1314,
@@ -37,9 +37,9 @@
     "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
   },
   "original_current_parent_contract": {
-    "bytes": 5789,
-    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/candidate568759344-r1/CURRENT-SOURCE-PARENT.json",
-    "sha256": "b7bd6aabca725869d6322447692d814fc8b4745c7ece83d3a9c78caac2028d32"
+    "bytes": 8090,
+    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/CURRENT-SOURCE-PARENT.json",
+    "sha256": "f22bbda230b98568c9c02687a5fae7d2236b8cbe5062f06552bb9b2a4deffde4"
   },
   "original_successor_verifier": {
     "bytes": 25416,

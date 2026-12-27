@@ -1,133 +1,25 @@
 {
-  "build_implementation": {
-    "build_successor.py": {
-      "bytes": 28563,
-      "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
-    },
-    "verify_public_source.py": {
-      "bytes": 4656,
-      "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
-    },
-    "verify_successor_inputs.py": {
-      "bytes": 25416,
-      "sha256": "631c5f88adea6db2c8c3b0ec3afc4e5a1e9394c9dd83f299375eb66a6c1037f4"
-    }
+  "application_classes": {
+    "bytes": 465295,
+    "sha256": "ce1f20dcd533885838cf54fed013e19d9317c72652be6357812dca3bab5c6750"
   },
-  "builder_derivation": {
-    "bytes": 1314,
-    "sha256": "ef459f71b98d60cbf458a268986dfc86242cdc0c8efe391a7c8a84b05c9370ad"
+  "application_dex": {
+    "bytes": 8337396,
+    "sha256": "b224543d776f4a1162357b5b97cf3989f7f83bb523e162703704b9b71d07dbdb"
   },
-  "compile_lineage_parent_version": 629,
-  "compiler_dependencies": {
-    "android.jar": {
-      "bytes": 27768026,
-      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
-    },
-    "annotations-23.0.0.jar": {
-      "bytes": 29371,
-      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
-    },
-    "compile-only-window-infos.jar": {
-      "bytes": 1477,
-      "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
-    },
-    "json-20240303.jar": {
-      "bytes": 78332,
-      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
-    },
-    "kotlin-stdlib-2.1.0.jar": {
-      "bytes": 1690048,
-      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
-    },
-    "ocr-dex-derived-host-only.jar": {
-      "bytes": 9651,
-      "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
-    },
-    "onnxruntime-android-1.21.1.jar": {
-      "bytes": 110888,
-      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
-    },
-    "opencv-dex-derived-host-only.jar": {
-      "bytes": 102121,
-      "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
-    }
+  "build_identity": {
+    "bytes": 131822,
+    "sha256": "bdedaef0b9bdd8e780b13884a53c439e2d832943f179bf7b6f8c9a25a68a4e7e"
   },
-  "compiler_order": [
-    "json-20240303.jar",
-    "android.jar",
-    "kotlin-stdlib-2.1.0.jar",
-    "annotations-23.0.0.jar",
-    "onnxruntime-android-1.21.1.jar",
-    "compile-only-window-infos.jar",
-    "ocr-dex-derived-host-only.jar",
-    "opencv-dex-derived-host-only.jar"
-  ],
-  "complete_owner_build_bound": false,
-  "direct_parent_build_result": {
-    "bytes": 7674,
-    "sha256": "0ed6d8d99c682ef8721e7348d2be1e6e839f07df7a8d78a5c04e211ac87e881a"
+  "business_qualified": false,
+  "compiled_app": {
+    "bytes": 7758939,
+    "sha256": "f7224619589e5d4ad4b6e4513c5e4c251336d2365d9b38cac1d0f0e7a07317cf"
   },
-  "direct_parent_external_inputs": {
-    "bytes": 22921,
-    "sha256": "a130cdb67c0e3feead40455c24c27a7227af3acfd9a0915f573c043b92405f4e"
-  },
-  "direct_parent_output_pins": {
-    "bytes": 17678,
-    "sha256": "04746161e9c1d8cb83616b85d27027ea0fea5af19007844778d1698db5c71dbc"
-  },
-  "direct_parent_source_manifest": {
-    "bytes": 158302,
-    "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
-  },
-  "expected_java_source_count": 576,
-  "expected_public_identity": {
-    "bytes": 131365,
-    "sha256": "b586549426b3a281cb66f24f0b85b7f644be4a425af565196a92ce6a72d0bdfd"
-  },
-  "expected_source_count": 865,
-  "historical640_native_additions": {
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
-      "bytes": 136776,
-      "sha256": "3a1350b27e992c6ee32a997e9a7099d788540cffc328fceda80a54ed483a49b3"
-    },
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn2.so": {
-      "bytes": 136776,
-      "sha256": "a57fcc44ed1cb80186551a3ad7328a92af6b1c4ba48fe85c7f6ca4a2d462912b"
-    }
-  },
-  "inherited991_diagnostic": {
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
-      "bytes": 137848,
-      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
-    }
-  },
-  "installed": false,
-  "namespace_binding": {
-    "bytes": 759,
-    "sha256": "4f9b97bae7066df1f972ae044ec3a64274bbb3c640670de27f1b1d963d6533fa"
-  },
-  "native_additions": {},
-  "native_additions_manifest": {
-    "bytes": 319,
-    "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726"
-  },
-  "native_members_added": 0,
-  "native_members_inherited": 77,
-  "native_members_total": 77,
-  "output_pins": null,
-  "output_pins_pending_build": true,
-  "parent_application_classes": {
-    "bytes": 454177,
-    "sha256": "86c1b0f48849f6113852e9bb1f4848da5bcea6b36b4ac6873572f98b51a7d5f9"
-  },
-  "parent_external_inputs": {
-    "bytes": 19249,
-    "sha256": "ef34583118f8f47fc85d6b3b1b36b87ed42f56b779f0994dd87ac83cf77f0c00"
-  },
-  "parent_resources": {
+  "compiled_resources": {
     "AndroidManifest.xml": {
-      "bytes": 9428,
-      "sha256": "f91c0ba0b033874cb72d3bbcdaad9b3f5e04bff749fbc2b827aeb42e685e51fd"
+      "bytes": 9440,
+      "sha256": "4f68732ef8001f97e19056112e6716e79b542657ad7bf6d823fd4e7c85e37dbd"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -138,20 +30,26 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "parent_source_manifest": {
-    "bytes": 157368,
-    "sha256": "db03872ca2096420b30ac24bb52f97a2a1be9ea9796e8a181d283c698073e5ca"
+  "installed": false,
+  "schema": "hepta.successor-actual-build-outputs.v1",
+  "signed": false,
+  "source_manifest": {
+    "bytes": 159624,
+    "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
   },
-  "phone_operations": 0,
-  "private_qualification_assets_included": false,
-  "retained_native_source_overrides": {
-    "lib/arm64-v8a/libhepta_diag_prefill_gdn1_oplower0.so": {
-      "bytes": 137848,
-      "path": "/home/qq/hepta-razr-568758292343/gdn1-oplower0-diagnostic-candidate-r1/build-r1/native/payload/libhepta_diag_prefill_gdn1_oplower0.so",
-      "sha256": "8b67fa97c39c0a177583c6cba0e1ce6bfc92990308ad03351a76b633799a8651"
-    }
+  "unsigned_apk": {
+    "bytes": 80536676,
+    "sha256": "9d1370efea27d437a54be5ea2bc17cda0712a0a418ebd06b3a33555d3eddabf3"
   },
-  "runtime_members": {
+  "unsigned_apk_payload": {
+    "AndroidManifest.xml": {
+      "bytes": 9440,
+      "sha256": "4f68732ef8001f97e19056112e6716e79b542657ad7bf6d823fd4e7c85e37dbd"
+    },
+    "assets/hepta-build-identity.json": {
+      "bytes": 131822,
+      "sha256": "bdedaef0b9bdd8e780b13884a53c439e2d832943f179bf7b6f8c9a25a68a4e7e"
+    },
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
       "bytes": 1780590,
       "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
@@ -223,6 +121,10 @@
     "assets/mobi048-notices/licenses/LICENSE-llamacpp": {
       "bytes": 1078,
       "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "classes.dex": {
+      "bytes": 8337396,
+      "sha256": "b224543d776f4a1162357b5b97cf3989f7f83bb523e162703704b9b71d07dbdb"
     },
     "classes2.dex": {
       "bytes": 2733668,
@@ -547,72 +449,16 @@
     "lib/arm64-v8a/libopencv_java4.so": {
       "bytes": 6448864,
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+    },
+    "res/xml/hepta_accessibility_service.xml": {
+      "bytes": 648,
+      "sha256": "9ea231b98439f65a35cdc9077383840fef3c233ca08c82b4c98353aedd858857"
+    },
+    "resources.arsc": {
+      "bytes": 1008,
+      "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "schema": "hepta.successor-prebuild-inputs.v1",
-  "signed": false,
-  "source_baseline_delta": {
-    "bytes": 1240,
-    "sha256": "34123a83a6bb30527678edbc28b1fece6ad6f8fded357c7fa40b70f79cf989a6"
-  },
-  "source_baseline_external_inputs": {
-    "bytes": 22921,
-    "sha256": "a130cdb67c0e3feead40455c24c27a7227af3acfd9a0915f573c043b92405f4e"
-  },
-  "source_baseline_manifest": {
-    "bytes": 158302,
-    "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
-  },
-  "source_baseline_version": 1002,
-  "source_change_set": {
-    "bytes": 5360,
-    "sha256": "ec811da3bbda38d1f375463fe4793a684c71d2d8d682fc6fbf43beb4d87cea1e"
-  },
-  "source_delta": {
-    "bytes": 2681,
-    "sha256": "2ba37bd8a3f836ec1f409512ec00d404dab383af592d256958f39a91878b755f"
-  },
-  "source_manifest": {
-    "bytes": 159065,
-    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
-  },
-  "source_parent_binding": {
-    "bytes": 726,
-    "sha256": "9906aa6f6f45f6e7bec2d3fbb133cc4139ed7ca08c9194f37961634b71546193"
-  },
-  "source_parent_version": 1002,
-  "tool_runtime_libraries": {
-    "lib64/libc++.so": {
-      "bytes": 1058992,
-      "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
-    }
-  },
-  "tools": {
-    "aapt2": {
-      "bytes": 6076216,
-      "sha256": "760aa057e89e3940c3e944e6bec61eda864ade42fd9c0a3113735e329657705f"
-    },
-    "d8": {
-      "bytes": 17650417,
-      "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
-    },
-    "java": {
-      "bytes": 16320,
-      "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
-    },
-    "javac": {
-      "bytes": 16368,
-      "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
-    },
-    "zipalign": {
-      "bytes": 267320,
-      "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
-    }
-  },
-  "version_code": 568759343,
-  "version_name": "0.568759343.0-local-bg-litert",
-  "version_reservation": {
-    "bytes": 229,
-    "sha256": "1bc757f816208808c75b382e13020f2d41a5db0a142cd1d01b3e6bd966c3a00f"
-  }
+  "version_code": 568759695,
+  "version_name": "0.568759695.0-local-bg-litert"
 }

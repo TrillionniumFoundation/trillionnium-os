@@ -1142,7 +1142,7 @@ final class GeneralAppSession {
 
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
-            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
+            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,flightCityWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
@@ -1311,13 +1311,28 @@ final class GeneralAppSession {
                 }else for(int step=0;step<intent.budget.maxRounds&&modelRounds<intent.budget.maxRounds;step++){
                     requireCurrent();if(SystemClock.elapsedRealtime()>workDeadline())throw new IllegalStateException("原任务预算不足以继续本机推理和已知退出");
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
-                    boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
+                    boolean flightCityToolAttempted=false,calendarToolAttempted=false,flightQueryToolAttempted=false;
                     JSONObject staleSource=null;ActionDecision staleAction=null;
                     GeneralAppRejectedActionFeedback.Proposal staleProposal=null;final int claimsBefore=actions;
                     String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
                         view.requireFlightAuthentication();
+                        if(GeneralAppFlightCityTool.ready(this,view)){
+                            flightCityToolAttempted=true;
+                            session.state(this,"正在按原始航班参数选择到达城市并独立读回表单……");
+                            try{
+                                flightCityWorkflowResult=GeneralAppFlightCityTool.execute(this,searchOrigin,view,step+1);
+                            }catch(GeneralAppFlightCityTool.Failure stopped){
+                                flightCityWorkflowResult=stopped.terminal;throw stopped;
+                            }finally{
+                                stepEvidence.put(new JSONObject().put("step",step+1).put("maximum_history_slots",2)
+                                        .put("actor_kind","tool_workflow").put("model_issued",false)
+                                        .put("flight_city_tool",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult));
+                            }
+                            // Two original input/history slots, no new model round.
+                            step++;continue;
+                        }
                         if(GeneralAppCalendarDateTool.ready(this,view)){
                             calendarToolAttempted=true;
                             session.state(this,"正在本机读取当前日历并核对指定日期……");
@@ -1418,7 +1433,7 @@ final class GeneralAppSession {
                         }
                     }catch(Exception changed){
                         // A partially executed finite date tool is never retried as a discarded model round.
-                        if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
+                        if(flightCityToolAttempted||calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
                         stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
                         if(staleSource!=null&&staleAction!=null&&rejectedActionFeedback.discarded(
                                 staleSource.optString("task_id"),staleSource.optString("owner_sha256"),
@@ -1528,6 +1543,7 @@ final class GeneralAppSession {
                             .put("notally_tool_workflow",notallyWorkflowResult==null?JSONObject.NULL:notallyWorkflowResult)
                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
                             .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
+                            .put("flight_city_tool_workflow",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult)
                             .put("calendar_date_tool",calendarDateWorkflowResult==null?JSONObject.NULL:calendarDateWorkflowResult)
                             .put("flight_query_tool_workflow",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult)
                             .put("calendar_read_grant",calendarReadGrant==null?JSONObject.NULL:calendarReadGrant.evidence())

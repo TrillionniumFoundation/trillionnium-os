@@ -1,19 +1,18 @@
-# Hepta Razr phone-local agent — source 568766003
+# Hepta Razr phone-local agent — source 568766004
 
-This directory contains the exact **870 source files / 581 Java sources** used for the **2,596-class** 568766003 application. Its eight build steps and all 29 required-regression commands passed. The existing application certificate signed the actual APK once.
+This directory contains the exact **872 source files / 583 Java sources** used for the **2,608-class** 568766004 application. All eight build steps and all 29 required-regression commands passed against the actual complete application JAR.
 
-**This source checkpoint is not installed. The latest read-only phone observation is 568759695.** The normal003 operation stopped at the shared operation lock before any Phone operation or installation. A later read confirmed the independently updated phone. The695 controller has since created and normally released an own virtual UI, but a budget-button tap was refused by its observation timing check. The saved runtime still reads Qwen3.5-4B/NPU. No new business task started; see the latest status.
+**This source checkpoint is not installed. The latest exact phone identity is568759695.** Its saved runtime still reads Qwen3.5-4B/NPU/8192/4. The selected acceptance baseline is LFM3-1.7B QAD Q4_0/NPU/8192/4, with a five-minute task budget; saving that configuration remains pending.
 
 ## Integrated changes
 
-- Preserve344's complete detached-history and runtime-handoff recovery changes.
-- Retain Notes editor readiness and city-picker progress from the preceding integration.
-- Offer an already-visible Ctrip destination through the ordinary action menu.
-- Expose JD's actual HOME search entry and track the exact query, readback and accepted submission.
-- Preserve the original typed visual-input cause while bounding its three direct diagnostic renderers.
+- Preserve695's departure/arrival city tools and its actual session/action contracts.
+- Combine those changes with JD's observed HOME search entry and exact query, readback and accepted-submission tracking.
+- Preserve344's detached-history and runtime-handoff recovery changes, along with Notes editor readiness and picker progress.
+- Preserve the original typed visual-input cause and bound its three direct diagnostic renderers.
 
-JD product-result verification still requires a real submitted result observation. The host regression did not operate the phone or establish business completion.
+JD product-result verification still requires a real post-submission result observation. HOST regression did not operate the phone or establish business completion.
 
-Selected acceptance configuration: **LFM3-1.7B QAD Q4_0 / phone NPU / 8192 context / four threads**. Current saved settings must be read back. MiniCPM5 15B-A2.5B remains the larger local MoE research option.
+A separately qualified controller change persists the policy sample's two audit streams concurrently while retaining both complete writes before publication. Its16 HOST cases /137 checks passed; original timing limits remain unchanged. Its695 configuration-only publication passed, but the next create stopped at a pre-existing Ctrip cleanup marker before creating a helper or sending UI input. Actual phone freshness and model configuration therefore remain unqualified.
 
 [Status](STATUS.md) · [Validation](VALIDATION.md) · [Build](BUILD.md) · [中文使用说明](USER-GUIDE_ZH.md) · [Model research](MODELS.zh.md) · [Source provenance](SOURCE-PROVENANCE.json)

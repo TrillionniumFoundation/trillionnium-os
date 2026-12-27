@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.actual568766004.root-host-release-check.v1",
+  "version": 568766004,
+  "build": {
+    "passed": true,
+    "result": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/build-r1/RESULT.json",
+      "bytes": 7700,
+      "sha256": "d112b2a6e445744a38915775ad315022a6a724c02579de5f6a57e60051026f59",
+      "blob": "97f1e1f3401cd568e77cd15122db2ceab330e739"
+    },
+    "all_eight_steps": true,
+    "compiled_app": {
+      "bytes": 7796120,
+      "sha256": "1212a6045d511223b3c72adefb50349ffcd48a0e6b54e622bda6ae490f13c808"
+    },
+    "application_classes": 2608,
+    "source": 872,
+    "java": 583,
+    "native": 77,
+    "runtime_preserved": true,
+    "phone_operations": 0
+  },
+  "qualification": {
+    "passed": true,
+    "whole_original_sha_verified": true,
+    "result_sha256": "72d14b2a08e9355874ff62d1fbcb1fcb333a377dfe363a3d6edf4266b0029869",
+    "commands29_all0": true,
+    "source_files872": true,
+    "java583": true,
+    "classes2608": true,
+    "candidate_invocations810": true,
+    "checks_reported4632": true,
+    "original_city29_checks_unknown": true,
+    "phone_operations": 0,
+    "business_qualified": false,
+    "revision_changes_reviewed": true
+  },
+  "signed": false,
+  "installed": false,
+  "phone_business_qualified": false,
+  "actual_phone_version": 568759695,
+  "source_tree_verification_pending": false,
+  "source_tree_verification": {
+    "passed": true,
+    "tree": "3b8f2f6ea697e5481a2e9af1ba4d8b767ef9638c",
+    "actual_blob_count": 872,
+    "manifest_sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197",
+    "all_original_source_bytes": true,
+    "no_source_rewrite_for_publication": true
+  }
+}
