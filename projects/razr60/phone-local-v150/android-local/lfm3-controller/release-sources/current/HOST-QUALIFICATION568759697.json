@@ -1,0 +1,185 @@
+{
+  "actual_qualification_commands": 12,
+  "actual_signing_commands": 7,
+  "all_original_build_steps_exit_zero": true,
+  "all_original_qualification_commands_exit_zero": true,
+  "all_original_signing_commands_exit_zero": true,
+  "application_class_count": 2598,
+  "baseline_suite_results": {
+    "arrival": {
+      "cases": 85,
+      "checks": 720,
+      "result": {
+        "bytes": 10230,
+        "sha256": "f90ec552d791d67982632f761f980b713a35b4d87aedc43ac991892ab5216a1f"
+      }
+    },
+    "entered": {
+      "cases": 86,
+      "checks": 261,
+      "result": {
+        "bytes": 30212,
+        "sha256": "19ae29cb4222b453552148902832373755f20a38314d289a0a80964c99e80479"
+      }
+    },
+    "parser": {
+      "cases": 44,
+      "checks": 257,
+      "result": {
+        "bytes": 49321,
+        "sha256": "7e286d7bfc25fea7a1b358eed7f1e4e451240b391c126ec583c73cab613630e4"
+      }
+    },
+    "partial": {
+      "cases": 9,
+      "checks": 51,
+      "result": {
+        "bytes": 3846,
+        "sha256": "af349cf22ca805c3c91339e5ed633714d3279a9572fb09a29da31511be38b1d8"
+      }
+    }
+  },
+  "baseline_summary": {
+    "cases": 224,
+    "checks": 1289,
+    "suites": 4
+  },
+  "build_comparison_source_parent_version": 568759695,
+  "build_passed": true,
+  "build_result": {
+    "bytes": 9320,
+    "sha256": "721412c58f22bc7142da8de5341278945e1255fa0d2d9c22f0e8006fbcc962ab"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "compiled_app": {
+    "bytes": 7761020,
+    "sha256": "0693ea3329631eeab059725d312a4b0b1c1c337189e81ba1cd0cc397610f09a0"
+  },
+  "historical_unsigned_file_used": false,
+  "host_regression_passed": true,
+  "inherited_runtime_members_equal": true,
+  "install_attempted": false,
+  "installation_admission_phone_input_sent": false,
+  "installation_admission_phone_operations": 78,
+  "installation_admission_receipt_verified": true,
+  "installation_admission_result": {
+    "bytes": 33693,
+    "sha256": "f725d1e4e88091eec89d35eb96722ea8fdde3e62af9b6f54206523efe2017166"
+  },
+  "installation_admission_status": "BLOCKED_NONPHYSICAL_DISPLAY_EXISTS",
+  "installation_receipt_included": false,
+  "installation_status": "NOT_ATTEMPTED",
+  "installed": false,
+  "live_build_input_count": 149,
+  "native_added": 0,
+  "native_closure": {
+    "bytes": 26893,
+    "sha256": "2a15dac147ae37a782c6b9187f18ab9a174f4b8b207feab04058cac06be7fe51"
+  },
+  "native_preserved": 77,
+  "new_device_business_success_claimed": false,
+  "no_internet_permission": true,
+  "numerical_equivalence_proven": false,
+  "observed_preinstall_version": 568759696,
+  "original_build_steps": 8,
+  "package_installer_invoked": false,
+  "phone_qualification": false,
+  "prior_qualification_scores_relabelled": false,
+  "production_java_count": 579,
+  "qualification_status": "ACTUAL_WHOLE_JAR_PASSED",
+  "qualifier_model_executions": 0,
+  "qualifier_phone_operations": 0,
+  "qualifier_production_classes_recompiled": false,
+  "qualifier_production_overlay_created": false,
+  "regression_result": {
+    "bytes": 63342,
+    "sha256": "b7ec0acad9d1821bbb157a69797740b5041e6b4836dbc12e3fe5839ed3d68ccb"
+  },
+  "retained_compiler_lineage_version": 629,
+  "runtime_member_count": 99,
+  "schema": "hepta.public-host-qualification-summary.v1",
+  "scope": [
+    "Actual original eight-step build, four-role complete-production-JAR qualification and seven-step same-certificate signing.",
+    "Original695 baseline execution is separate from697 candidate execution; no production overlay or model execution.",
+    "Eligibility and history serializer tests are dynamic; the Android task-loop connection is source-checked, not a Phone pass.",
+    "Signed695 carrier retains exact104 product members,99 runtime members and77 native members;149 actual build dependencies remain checked.",
+    "Latest install admission refused a nonphysical display before any package install;697 device business acceptance remains pending.",
+    "Historical343 Notes/Calculator passes and Ctrip/JD failures are not relabelled as697 outcomes."
+  ],
+  "semantic_source_parent_version": 568759695,
+  "sign_result": {
+    "bytes": 5150,
+    "sha256": "ea866f734131367b7219e73dfe4d7505600d3ab471595472c70f5ac249c910ea"
+  },
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80556248,
+    "sha256": "0b82e89ecdce8822c81fa2d1a6177f1553ef88d9d3adb6acc8bda815e3572782"
+  },
+  "signer_invocations": 1,
+  "signer_phone_operations": 0,
+  "source_count": 868,
+  "source_manifest": {
+    "bytes": 159624,
+    "sha256": "18002be5c7a05ccf8a58a7d63040c5734ba08475af9557f204d88a1ef462511b"
+  },
+  "source_materialization": {
+    "bytes": 16306,
+    "sha256": "b557a442dd4d4dad484585c4455732a75e751a5a8f3c23f69cd86639299daffe"
+  },
+  "source_parent_carrier_kind": "exact_verified_signed_apk",
+  "suite_results": {
+    "arrival": {
+      "cases": 85,
+      "checks": 720,
+      "production_origin_count": 8,
+      "result": {
+        "bytes": 10070,
+        "sha256": "a9d8dddc9cd63c2fff5918439dc6bff53daf1c70105048990f1a5f0214e08af0"
+      }
+    },
+    "entered": {
+      "cases": 86,
+      "checks": 272,
+      "production_origin_count": 1,
+      "result": {
+        "bytes": 31192,
+        "sha256": "09a60c3ca925e6f125494f766bd58d12aeb2d765412a5bddcf7aec2c91bb1d5a"
+      }
+    },
+    "parser": {
+      "cases": 44,
+      "checks": 299,
+      "production_origin_count": 5,
+      "result": {
+        "bytes": 59677,
+        "sha256": "f70833d78dcca5e836d74e865371de82cee153b9d99f5af999cf6bf57590c24c"
+      }
+    },
+    "partial": {
+      "cases": 60,
+      "checks": 154,
+      "production_origin_count": 8,
+      "result": {
+        "bytes": 8846,
+        "sha256": "cd2b13c623a6fc98b17e2b9a7a1c27df1388b165c6f703b1af8f188b8bdebb8b"
+      }
+    }
+  },
+  "summary": {
+    "cases": 275,
+    "checks": 1445,
+    "suites": 4
+  },
+  "unsigned_apk": {
+    "bytes": 80538447,
+    "sha256": "deb7cb7b1a5fa9a12d712df73262a514473cb94a43162062444bf02e13558fd0"
+  },
+  "version_code": 568759697,
+  "whole_class_delta": {
+    "added": 0,
+    "changed": 40,
+    "removed": 0,
+    "same": 2558
+  }
+}

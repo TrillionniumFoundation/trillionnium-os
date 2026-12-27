@@ -194,6 +194,10 @@ public final class GeneralAppCompletedRecovery {
             flag(row,"live_absent",true);flag(row,"recents_absent",true);expected.add(leaf);expected.add(parent);
         }
         JSONObject h=p.getJSONObject("public_foreign_recent_history");
+        if(PublicProfileRecentHistory.DETACHED_CUSTODY.equals(h.optString("schema"))){
+            need(PublicProfileRecentHistory.DETACHED_SCOPE.equals(s(p,"recents_absence_scope")),"GENERAL_COMPLETED_DETACHED_SCOPE");
+            PublicProfileRecentHistory.requireDetachedHistoryCustody(h,l.target,l.scope,expected,observed);return;
+        }
         GeneralAppContract.keys(h,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved",
                 "history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen",
                 "unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256",
@@ -222,8 +226,14 @@ public final class GeneralAppCompletedRecovery {
         return out;
     }
     static void requirePermission(JSONObject start,JSONObject terminal,GeneralAppContract.Lease l,long observed)throws Exception{
-        need("hepta.general-app-permission-start.v1".equals(s(start,"schema"))
+        boolean handoff="hepta.general-app-permission-start.runtime-handoff.v1".equals(s(start,"schema"))
+                &&"hepta.general-app-permission-terminal.runtime-handoff.v1".equals(s(terminal,"schema"));
+        need(handoff||"hepta.general-app-permission-start.v1".equals(s(start,"schema"))
                 &&"hepta.general-app-permission-terminal.v1".equals(s(terminal,"schema")),"GENERAL_COMPLETED_PERMISSION_DOMAIN");
+        if(!handoff)for(String key:Arrays.asList("controller_runtime_handoff","start_attempt_id","start_attempt_request_sha256",
+                "runtime_handoff_observed","root_handoff_is_pending","serialized_evidence_is_authority",
+                "runtime_handoff_initial","runtime_handoff_latest"))
+            need(!start.has(key)&&!terminal.has(key),"GENERAL_COMPLETED_PERMISSION_MIXED_DOMAIN");
         identity(start,l);identity(terminal,l);
         for(String key:Arrays.asList("owner_sha256","authorization_sha256","owner_goal_sha256","preparation_id"))
             need(s(start,key).equals(s(terminal,key)),"GENERAL_COMPLETED_PERMISSION_IDENTITY");
@@ -238,6 +248,160 @@ public final class GeneralAppCompletedRecovery {
         for(String key:Arrays.asList("permission_grant_supported","business_model_used","business_success_claimed","grants_action_authority"))flag(terminal,key,false);
         flag(start,"permission_grant_supported",false);flag(start,"business_model_used",false);flag(start,"automatic_retry",false);
         flag(start,"controller_locator_is_authority",false);
+        if(handoff)requireRuntimePermission(start,terminal,l,observed);
+    }
+
+    /** Validate the immutable handoff records, not a live controller or an
+     * action permit. Original retirement and independent absence are unchanged. */
+    private static void requireRuntimePermission(JSONObject start,JSONObject terminal,
+            GeneralAppContract.Lease l,long observed)throws Exception{
+        GeneralAppContract.keys(start,"schema","task_id","generation","owner_sha256","authorization_sha256",
+                "owner_goal_sha256","target_sha256","scope_sha256","preparation_id","started_elapsed_ms","deadline_elapsed_ms",
+                "owner_goal","controller_ui_locator","controller_locator_is_authority","business_model_used",
+                "permission_grant_supported","automatic_retry","controller_runtime_handoff","start_attempt_id",
+                "start_attempt_request_sha256","runtime_handoff_observed","root_handoff_is_pending","serialized_evidence_is_authority");
+        GeneralAppContract.keys(terminal,"schema","task_id","generation","owner_sha256","authorization_sha256",
+                "owner_goal_sha256","target_sha256","scope_sha256","preparation_id","started_elapsed_ms","deadline_elapsed_ms",
+                "preparation_completed","worker_admitted","worker_drained","retired","worker","permission_grant_supported",
+                "business_model_used","business_success_claimed","grants_action_authority","error","finished_elapsed_ms",
+                "controller_runtime_handoff","start_attempt_id","start_attempt_request_sha256","runtime_handoff_observed",
+                "runtime_handoff_initial","runtime_handoff_latest","serialized_evidence_is_authority");
+        need(GeneralAppPermissionRequest.RUNTIME_HANDOFF.equals(s(start,"controller_runtime_handoff"))
+                &&s(start,"controller_runtime_handoff").equals(s(terminal,"controller_runtime_handoff"))
+                &&s(start,"start_attempt_id").matches("[0-9a-f]{32}")
+                &&ProfileIdentity.hash(s(start,"start_attempt_request_sha256"))
+                &&s(start,"start_attempt_id").equals(s(terminal,"start_attempt_id"))
+                &&s(start,"start_attempt_request_sha256").equals(s(terminal,"start_attempt_request_sha256")),
+                "GENERAL_COMPLETED_HANDOFF_START_IDENTITY");
+        flag(start,"runtime_handoff_observed",false);flag(start,"root_handoff_is_pending",true);
+        flag(start,"serialized_evidence_is_authority",false);flag(terminal,"serialized_evidence_is_authority",false);
+        flag(terminal,"runtime_handoff_observed",true);
+        need(terminal.get("preparation_completed") instanceof Boolean
+                &&terminal.get("worker_admitted") instanceof Boolean
+                &&(terminal.get("error")==JSONObject.NULL||terminal.get("error") instanceof String),
+                "GENERAL_COMPLETED_HANDOFF_TERMINAL_TYPE");
+        PublicPermissionControllerUi.Locator locator=PublicPermissionControllerUi.Locator.fromWire(s(start,"controller_ui_locator"));
+        need(locator.uid==l.ownerUid&&locator.ownerSha256.equals(l.intent.ownerSha256)
+                &&locator.display!=l.display&&locator.captured<=l.created
+                &&ProfileTarget.CTRIP.equals(l.target.packageName)
+                &&n(start,"deadline_elapsed_ms")<=l.expires-30000,
+                "GENERAL_COMPLETED_HANDOFF_CONTROLLER");
+        JSONObject goal=start.getJSONObject("owner_goal");
+        need("hepta.native-app-owner.v1".equals(s(goal,"schema"))&&"native_flight_results".equals(s(goal,"kind"))
+                &&l.target.packageName.equals(s(goal,"package_name"))&&l.intent.ownerSha256.equals(s(goal,"owner_sha256"))
+                &&s(start,"owner_goal_sha256").equals(s(goal,"contract_sha256")),
+                "GENERAL_COMPLETED_HANDOFF_OWNER_GOAL");
+        for(String key:Arrays.asList("owner_rewritten","grants_tool_authority","query_executed","business_verified"))
+            flag(goal,key,false);
+        if(terminal.getBoolean("worker_admitted")){
+            JSONObject worker=terminal.getJSONObject("worker");
+            GeneralAppContract.keys(worker,"schema","task_id","worker_pending","worker_drained","retired",
+                    "owner_deny_button_requested","attempt_reserved","attempt_result_written","publication_sha256",
+                    "publication_elapsed_ms","owner_visible_choice_registered","deadline_elapsed_ms","business_model_used",
+                    "permission_grant_supported","automatic_retry","visible_pixels_verified","ordinary_ui_state_published",
+                    "initial_window_coordination");
+            need(worker.get("retired") instanceof Boolean&&worker.get("visible_pixels_verified") instanceof Boolean
+                    &&worker.get("ordinary_ui_state_published") instanceof Boolean
+                    &&(worker.get("initial_window_coordination")==JSONObject.NULL||worker.get("initial_window_coordination") instanceof JSONObject),
+                    "GENERAL_COMPLETED_HANDOFF_WORKER_FIELDS");
+            need("hepta.permission-preparation-worker.v1".equals(s(worker,"schema"))
+                    &&l.task.equals(s(worker,"task_id"))&&n(worker,"deadline_elapsed_ms")>n(start,"started_elapsed_ms")
+                    &&n(worker,"deadline_elapsed_ms")<=n(start,"deadline_elapsed_ms"),
+                    "GENERAL_COMPLETED_HANDOFF_WORKER_IDENTITY");
+            flag(worker,"worker_pending",false);flag(worker,"worker_drained",true);
+            for(String key:Arrays.asList("business_model_used","permission_grant_supported","automatic_retry",
+                    "owner_deny_button_requested","attempt_reserved","attempt_result_written","owner_visible_choice_registered"))
+                flag(worker,key,false);
+        }else need(terminal.get("worker")==JSONObject.NULL,"GENERAL_COMPLETED_HANDOFF_UNADMITTED_WORKER");
+        JSONObject first=terminal.getJSONObject("runtime_handoff_initial"),last=terminal.getJSONObject("runtime_handoff_latest");
+        requireRuntimeController(first,start,l,locator,n(terminal,"finished_elapsed_ms"));
+        requireRuntimeController(last,start,l,locator,n(terminal,"finished_elapsed_ms"));
+        for(String key:Arrays.asList("schema","generation","scope_sha256","locator_sha256","owner_uid","owner_pid",
+                "task_id","display_id","owned_display_id","component","start_visible_observed_elapsed_ms",
+                "handoff_elapsed_ms","preparation_id","preparation_deadline_elapsed_ms","controller_runtime_handoff"))
+            need(first.get(key).equals(last.get(key)),"GENERAL_COMPLETED_HANDOFF_PAIR_CHANGED");
+        need(n(last,"observed_elapsed_ms")>=n(first,"observed_elapsed_ms")
+                &&n(last,"observed_elapsed_ms")<=observed,"GENERAL_COMPLETED_HANDOFF_PAIR_CLOCK");
+        if(first.has("owner_preselection"))
+            need(PublicProfileBusinessAbsenceRecovery.same(first.getJSONObject("owner_preselection"),
+                    last.getJSONObject("owner_preselection")),"GENERAL_COMPLETED_HANDOFF_PRESELECTION_CHANGED");
+    }
+    private static void requireRuntimeController(JSONObject proof,JSONObject start,GeneralAppContract.Lease l,
+            PublicPermissionControllerUi.Locator locator,long finished)throws Exception{
+        String schema=s(proof,"schema");
+        boolean preselected="hepta.permission-controller-runtime-preselection-observation.v1".equals(schema);
+        need(preselected||"hepta.permission-controller-runtime-observation.v1".equals(schema),
+                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_DOMAIN");
+        Set<String> fields=new HashSet<String>(Arrays.asList("schema","generation","scope_sha256","locator_sha256",
+                "owner_uid","owner_pid","task_id","display_id","owned_display_id","component","actual_task_token_retained",
+                "observed_elapsed_ms","serialized_locator_grants_authority","physical_input_authorized","observation_valid",
+                "start_visible_observed_elapsed_ms","handoff_elapsed_ms","preparation_id","preparation_deadline_elapsed_ms",
+                "controller_runtime_handoff","start_visibility_required","runtime_visibility_required","controller_currently_visible",
+                "handoff_one_use","user_permission_choice_authorized","serialized_evidence_is_authority"));
+        if(preselected)fields.add("owner_preselection");
+        GeneralAppContract.keys(proof,fields.toArray(new String[0]));
+        need(l.generation.equals(s(proof,"generation"))&&l.scope.sha256.equals(s(proof,"scope_sha256"))
+                &&ProfileIdentity.sha(locator.wire()).equals(s(proof,"locator_sha256"))
+                &&n(proof,"owner_uid")==locator.uid&&n(proof,"owner_pid")==locator.pid
+                &&n(proof,"task_id")==locator.task&&n(proof,"display_id")==locator.display
+                &&n(proof,"owned_display_id")==l.display&&locator.component.equals(s(proof,"component"))
+                &&s(start,"preparation_id").equals(s(proof,"preparation_id"))
+                &&n(start,"deadline_elapsed_ms")==n(proof,"preparation_deadline_elapsed_ms")
+                &&GeneralAppPermissionRequest.RUNTIME_HANDOFF.equals(s(proof,"controller_runtime_handoff")),
+                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_IDENTITY");
+        for(String key:Arrays.asList("actual_task_token_retained","observation_valid","start_visibility_required","handoff_one_use"))
+            flag(proof,key,true);
+        for(String key:Arrays.asList("runtime_visibility_required","user_permission_choice_authorized",
+                "serialized_locator_grants_authority","serialized_evidence_is_authority","physical_input_authorized"))
+            flag(proof,key,false);
+        need(proof.get("controller_currently_visible") instanceof Boolean,"GENERAL_COMPLETED_HANDOFF_VISIBILITY_TYPE");
+        long visible=n(proof,"start_visible_observed_elapsed_ms"),handoff=n(proof,"handoff_elapsed_ms"),at=n(proof,"observed_elapsed_ms");
+        need(visible>=locator.captured&&visible-locator.captured<=15000&&handoff>=visible
+                &&handoff>=n(start,"started_elapsed_ms")&&at>=handoff&&at<n(start,"deadline_elapsed_ms")&&at<=finished,
+                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_CLOCK");
+        if(preselected)requireRuntimePreselection(proof.getJSONObject("owner_preselection"),proof,start,l,locator);
+        else need(visible>=l.created&&handoff-locator.captured<=15000,
+                "GENERAL_COMPLETED_HANDOFF_VISIBLE_BIND_CLOCK");
+    }
+    private static void requireRuntimePreselection(JSONObject owner,JSONObject proof,JSONObject start,
+            GeneralAppContract.Lease l,PublicPermissionControllerUi.Locator locator)throws Exception{
+        GeneralAppContract.keys(owner,"schema","phase","task_id","generation","owner_sha256","authorization_sha256",
+                "owner_goal_sha256","start_attempt_id","start_attempt_request_sha256","owner_uid","owner_pid","boot_count",
+                "locator_sha256","locator_captured_elapsed_ms","preparation_created_elapsed_ms","preparation_deadline_elapsed_ms",
+                "budget_id","budget_sha256","initial_lease_ttl_ms","start_visible_observed_elapsed_ms","observed_elapsed_ms",
+                "target_bound","target_commit_attempted","target_committed_elapsed_ms","target_sha256","display_scope_sha256",
+                "owned_display_id","runtime_handoff_attempted","retired","refused","terminal_reason","actual_task_token_retained",
+                "preselection_created_display","preselection_launched_app","permission_input_authorized","physical_input_authorized",
+                "cleanup_authorized","serialized_evidence_is_authority","target_commit_one_use","runtime_handoff_one_use");
+        need("hepta.general-owner-preselection.v1".equals(s(owner,"schema"))
+                &&"RUNTIME_HANDOFF_CONSUMED".equals(s(owner,"phase"))&&l.task.equals(s(owner,"task_id"))
+                &&l.generation.equals(s(owner,"generation"))&&l.intent.ownerSha256.equals(s(owner,"owner_sha256"))
+                &&l.authorizationSha256.equals(s(owner,"authorization_sha256"))
+                &&s(start,"owner_goal_sha256").equals(s(owner,"owner_goal_sha256"))
+                &&s(start,"start_attempt_id").equals(s(owner,"start_attempt_id"))
+                &&s(start,"start_attempt_request_sha256").equals(s(owner,"start_attempt_request_sha256"))
+                &&n(owner,"owner_uid")==locator.uid&&n(owner,"owner_pid")==locator.pid&&n(owner,"boot_count")==l.boot
+                &&ProfileIdentity.sha(locator.wire()).equals(s(owner,"locator_sha256"))
+                &&n(owner,"locator_captured_elapsed_ms")==locator.captured
+                &&l.intent.budget.id.equals(s(owner,"budget_id"))&&l.intent.budget.sha256.equals(s(owner,"budget_sha256"))
+                &&n(owner,"initial_lease_ttl_ms")==l.intent.budget.ttlMs
+                &&l.target.sha256.equals(s(owner,"target_sha256"))&&l.scope.sha256.equals(s(owner,"display_scope_sha256"))
+                &&n(owner,"owned_display_id")==l.display,"GENERAL_COMPLETED_HANDOFF_PRESELECTION_IDENTITY");
+        for(String key:Arrays.asList("target_bound","target_commit_attempted","runtime_handoff_attempted",
+                "actual_task_token_retained","target_commit_one_use","runtime_handoff_one_use"))flag(owner,key,true);
+        for(String key:Arrays.asList("retired","refused","preselection_created_display","preselection_launched_app",
+                "permission_input_authorized","physical_input_authorized","cleanup_authorized","serialized_evidence_is_authority"))
+            flag(owner,key,false);
+        need(owner.get("terminal_reason")==JSONObject.NULL,"GENERAL_COMPLETED_HANDOFF_PRESELECTION_TERMINAL");
+        long created=n(owner,"preparation_created_elapsed_ms"),deadline=n(owner,"preparation_deadline_elapsed_ms"),
+                visible=n(owner,"start_visible_observed_elapsed_ms"),committed=n(owner,"target_committed_elapsed_ms"),
+                handoff=n(proof,"handoff_elapsed_ms");
+        need(created>=locator.captured&&created<=Long.MAX_VALUE-PublicPermissionControllerUi.PreselectionContext.RUN_PREPARATION_MS
+                &&deadline==created+PublicPermissionControllerUi.PreselectionContext.RUN_PREPARATION_MS
+                &&visible>=created&&visible==n(proof,"start_visible_observed_elapsed_ms")&&l.created>=visible
+                &&committed>=l.created&&committed<=handoff&&handoff<deadline
+                &&n(owner,"observed_elapsed_ms")==handoff,
+                "GENERAL_COMPLETED_HANDOFF_PRESELECTION_CLOCK");
     }
     public static JSONObject requireRecovery(JSONObject proof,GeneralAppContract.Lease lease,Origin origin,String request,int boot,long started,long now)throws Exception{
         need(origin!=null,"GENERAL_COMPLETED_ORIGIN_REQUIRED");origin.requireLease(lease,boot,started);

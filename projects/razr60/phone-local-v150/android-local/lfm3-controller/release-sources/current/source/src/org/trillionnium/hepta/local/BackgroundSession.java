@@ -2124,22 +2124,23 @@ final class BackgroundSession {
                     ||!Boolean.TRUE.equals(task.get("recents_absent")))throw new IOException("profile leaf cleanup differs");
             ownedIds.add(id);ownedIds.add(parent);
         }
-        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched);
+        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched,general!=null);
         return new JSONObject(proof.toString());
     }
     static JSONObject checkedContactsReadOnlyCleanup(JSONObject response,org.trillionnium.hepta.background.ContactsReadOnlyPlan plan,
             PublicOwnGroupPolicy.Scope scope,String generation,int display,boolean launched)throws Exception{
         Set<Integer> owned=org.trillionnium.hepta.background.ContactsReadOnlyEvidence.cleanup(response,plan,scope,generation,display,launched,SystemClock.elapsedRealtime());
         JSONObject proof=response.getJSONObject("profile_cleanup");
-        checkedPublicProfileHistory(response,proof,scope,plan.selected,generation,display,owned,false);
+        checkedPublicProfileHistory(response,proof,scope,plan.selected,generation,display,owned,false,false);
         return new JSONObject(proof.toString());
     }
     /** Consume only the public broker's terminal custody projection. Serialized
      * task IDs do not become removal authority or an independent Binder census.
      * A refused business operation may still carry a confirmed RELEASED cleanup. */
     private static void checkedPublicProfileHistory(JSONObject response,JSONObject proof,PublicOwnGroupPolicy.Scope scope,
-            ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched)throws Exception{
+            ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched,boolean normalGeneral)throws Exception{
         JSONObject history=proof.getJSONObject("public_foreign_recent_history");
+        boolean detachedLoss=org.trillionnium.hepta.background.PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.getString("schema"));
         boolean unassigned=org.trillionnium.hepta.background.SelectedUnassignedRecents.CUSTODY.equals(history.getString("schema"));
         boolean preserved="hepta.public-profile-history-custody.v3".equals(history.getString("schema"));
         boolean concurrent=unassigned||preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
@@ -2148,6 +2149,7 @@ final class BackgroundSession {
         // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
         String expectedScope=("hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))
                 ||"hepta.contacts-readonly-cleanup.v2".equals(proof.getString("schema")))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
+                :detachedLoss?org.trillionnium.hepta.background.PublicProfileRecentHistory.DETACHED_SCOPE
                 :unassigned?"owned_target_only_with_preserved_selected_unassigned_history"
                 :releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
                 :preserved?"owned_target_only_with_preserved_target_dormant_history"
@@ -2175,6 +2177,11 @@ final class BackgroundSession {
                 ||!Boolean.FALSE.equals(response.get("profile_custody_retained"))
                 ||!expectedScope.equals(proof.getString("recents_absence_scope")))
             throw new IOException("public profile cleanup scope differs");
+        if(detachedLoss){
+            if(!normalGeneral||releasedUndispatched||ownedIds.size()<2)throw new IOException("detached history requires original normal General close");
+            org.trillionnium.hepta.background.PublicProfileRecentHistory.requireDetachedHistoryCustody(history,target,scope,ownedIds,SystemClock.elapsedRealtime());
+            return;
+        }
         if(concurrent)requireProfileFields(historyFields,"schema","target_sha256","foreign_dormant_history_preserved","history_refusal_latched",
                 "history_refusal_reason","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
                 "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",

@@ -2,51 +2,54 @@
   "actual_release_status": {
     "build_passed": true,
     "evidence": {
-      "bytes": 6091,
-      "path": "HOST-QUALIFICATION568759343.json",
-      "sha256": "9212d2c14afd27584929dce233aeb8104f190fb35c89d268856d748568b2ea37"
+      "bytes": 6064,
+      "path": "HOST-QUALIFICATION568759697.json",
+      "sha256": "869c1ea278a2a4dd7560ef826bfa87f6b7d189be0310d7aaf8461147c50a062f"
     },
     "host_regression_passed": true,
     "install_attempted": false,
-    "installation_status": "PENDING",
+    "installation_admission_receipt_verified": true,
+    "installation_admission_status": "BLOCKED_NONPHYSICAL_DISPLAY_EXISTS",
+    "installation_receipt_included": false,
+    "installation_status": "NOT_ATTEMPTED",
     "installed": false,
     "new_device_business_success_claimed": false,
     "phone_qualification": false,
     "qualification_status": "ACTUAL_WHOLE_JAR_PASSED",
-    "signed": false
+    "signed": true
   },
-  "all_java_file_count": 581,
+  "all_java_file_count": 584,
   "base_public_version": 1000,
   "base_source_manifest": {
     "bytes": 158111,
     "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
   },
-  "candidate_version": 568759343,
+  "candidate_version": 568759697,
   "counts": {
-    "added": 5,
-    "after": 865,
+    "added": 8,
+    "after": 868,
     "before": 860,
-    "modified": 13,
+    "modified": 23,
     "removed": 0,
-    "unchanged": 847
+    "unchanged": 837
   },
   "current_public_delta": {
-    "added": 1,
-    "baseline_version": 568758294,
-    "modified": 3,
+    "added": 3,
+    "baseline_version": 568759343,
+    "modified": 14,
     "removed": 0,
     "source_patch": "SOURCE.patch",
-    "unchanged": 861
+    "unchanged": 851
   },
-  "direct_build_parent_version": 1002,
+  "direct_build_parent_version": 568759695,
   "files": [
     {
       "after": {
         "bytes": 4896,
-        "git_blob_sha1": "b67276d11a1fe8e0de8935706ba80bd3cb14c38a",
-        "sha256": "af1ef72495cd29ab52cecc22c6ceba1681132276d432fbdc85d8c2491c01a122"
+        "git_blob_sha1": "76149a91bbfdefd08248a4e76b3654f24f06e6bb",
+        "sha256": "f5d357acddcc42ad2c2998061f326d7d165f88b522fe8084d12fa2e99a43516a"
       },
-      "after_origin": "VersionCode and versionName attributes only; actual343 build identity.",
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": {
         "bytes": 4886,
         "git_blob_sha1": "3bc1766e4b8794fb0d46cc48f86b09ff1e854edb",
@@ -54,7 +57,7 @@
       },
       "operation": "modified",
       "origin": "Manifest version attributes only",
-      "origin_scope": "Historical origin preserved; current checkpoint provenance is in after_origin.",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "AndroidManifest.xml",
       "prior_public1006": {
         "after": {
@@ -87,6 +90,58 @@
             "sha256": "5121bd33636f31d3c3af4ff072ac903bd7958cfff9c2fcc0fb134d1744dade4f"
           },
           "operation": "modified"
+        },
+        "repository_relative_path": "source/AndroidManifest.xml"
+      },
+      "prior_public568759343": {
+        "after": {
+          "bytes": 4896,
+          "git_blob_sha1": "b67276d11a1fe8e0de8935706ba80bd3cb14c38a",
+          "sha256": "af1ef72495cd29ab52cecc22c6ceba1681132276d432fbdc85d8c2491c01a122"
+        },
+        "after_origin": "VersionCode and versionName attributes only; actual343 build identity.",
+        "before_public1000": {
+          "bytes": 4886,
+          "git_blob_sha1": "3bc1766e4b8794fb0d46cc48f86b09ff1e854edb",
+          "sha256": "28f1062bb3cb3eb6b643e749e4a613fc67fe3a58cbf17498a7f7a75cc2734ddb"
+        },
+        "operation": "modified",
+        "origin": "Manifest version attributes only",
+        "origin_scope": "Historical origin preserved; current checkpoint provenance is in after_origin.",
+        "path": "AndroidManifest.xml",
+        "prior_public1006": {
+          "after": {
+            "bytes": 4886,
+            "git_blob_sha1": "dccca9454b69c4ad8d383b910290934912ecb384",
+            "sha256": "5121bd33636f31d3c3af4ff072ac903bd7958cfff9c2fcc0fb134d1744dade4f"
+          },
+          "operation": "modified"
+        },
+        "prior_public568758294": {
+          "after": {
+            "bytes": 4896,
+            "git_blob_sha1": "8125fe5d7b62440547d6956933f96c9e323f835d",
+            "sha256": "14e0cbdeb93cba81a2472192298cf3fdb1223a8cdd1a8e289dfa2299fdbb434a"
+          },
+          "after_origin": "Version attributes for 568758294; source body retained from semantic parent568763.",
+          "before_public1000": {
+            "bytes": 4886,
+            "git_blob_sha1": "3bc1766e4b8794fb0d46cc48f86b09ff1e854edb",
+            "sha256": "28f1062bb3cb3eb6b643e749e4a613fc67fe3a58cbf17498a7f7a75cc2734ddb"
+          },
+          "operation": "modified",
+          "origin": "Manifest version attributes only",
+          "origin_scope": "retained historical public1006 origin; current after provenance is in after_origin",
+          "path": "AndroidManifest.xml",
+          "prior_public1006": {
+            "after": {
+              "bytes": 4886,
+              "git_blob_sha1": "dccca9454b69c4ad8d383b910290934912ecb384",
+              "sha256": "5121bd33636f31d3c3af4ff072ac903bd7958cfff9c2fcc0fb134d1744dade4f"
+            },
+            "operation": "modified"
+          },
+          "repository_relative_path": "source/AndroidManifest.xml"
         },
         "repository_relative_path": "source/AndroidManifest.xml"
       },
@@ -4638,18 +4693,36 @@
     },
     {
       "after": {
-        "bytes": 389325,
-        "git_blob_sha1": "7c17a211890ba7f40381c50f91c330ff38791949",
-        "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
+        "bytes": 389756,
+        "git_blob_sha1": "602eb32a41f47d6826ee4ea364766ba49da2a7b0",
+        "sha256": "856ed9e635078d63195e7ee03a38428765f5082a44d967de32f49da97a2a65aa"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 389325,
         "git_blob_sha1": "7c17a211890ba7f40381c50f91c330ff38791949",
         "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 389325,
+          "git_blob_sha1": "7c17a211890ba7f40381c50f91c330ff38791949",
+          "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
+        },
+        "before_public1000": {
+          "bytes": 389325,
+          "git_blob_sha1": "7c17a211890ba7f40381c50f91c330ff38791949",
+          "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
     },
     {
@@ -5182,18 +5255,36 @@
     },
     {
       "after": {
-        "bytes": 23049,
-        "git_blob_sha1": "bc06042ff03672f9b4b62837e1dc033f2ed776bd",
-        "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
+        "bytes": 38496,
+        "git_blob_sha1": "3d578baf1d0a7e864459efe974f09b419069fe89",
+        "sha256": "91fe1d9bce51d1643797667ebf89251a561081ad0fe554787fdec1bf30091c50"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 23049,
         "git_blob_sha1": "bc06042ff03672f9b4b62837e1dc033f2ed776bd",
         "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 23049,
+          "git_blob_sha1": "bc06042ff03672f9b4b62837e1dc033f2ed776bd",
+          "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
+        },
+        "before_public1000": {
+          "bytes": 23049,
+          "git_blob_sha1": "bc06042ff03672f9b4b62837e1dc033f2ed776bd",
+          "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java"
     },
     {
@@ -5902,18 +5993,36 @@
     },
     {
       "after": {
-        "bytes": 276009,
-        "git_blob_sha1": "a483fb740a101124405e14b33100a8c943076921",
-        "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+        "bytes": 276146,
+        "git_blob_sha1": "be8fe28f0ff2c1b3096577d4f77e0c2a0a407285",
+        "sha256": "e19261e55ddf58776ac0932746efb82efe119da05013b97e1d471bf3d31e716d"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 276009,
         "git_blob_sha1": "a483fb740a101124405e14b33100a8c943076921",
         "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 276009,
+          "git_blob_sha1": "a483fb740a101124405e14b33100a8c943076921",
+          "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+        },
+        "before_public1000": {
+          "bytes": 276009,
+          "git_blob_sha1": "a483fb740a101124405e14b33100a8c943076921",
+          "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/background/ProfileOwnedTask.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/background/ProfileOwnedTask.java"
     },
     {
@@ -6173,6 +6282,19 @@
       "origin": "actual1002 exact bytes",
       "path": "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
       "repository_relative_path": "source/src/org/trillionnium/hepta/background/ProfileTaskPolicy.java"
+    },
+    {
+      "after": {
+        "bytes": 13084,
+        "git_blob_sha1": "bc61bd8640d7099b046fbcf7e8209d00db28e5ea",
+        "sha256": "63cc75597b8eb0c66952be5c6105f678b30795785c9eb8ee0951bfaea337ece2"
+      },
+      "before_public1000": null,
+      "introduced_in_publication_version": 568759697,
+      "operation": "added",
+      "origin": "Inherited actual695 production source, newly included in public697 checkpoint.",
+      "path": "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
+      "repository_relative_path": "source/src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java"
     },
     {
       "after": {
@@ -6576,18 +6698,36 @@
     },
     {
       "after": {
-        "bytes": 200687,
-        "git_blob_sha1": "ce5cf01492ccce3a9a683ade4ec042409215bfa8",
-        "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
+        "bytes": 221306,
+        "git_blob_sha1": "4d7ba3930668c7295e4148658b1871390f242dac",
+        "sha256": "2fd4d44b3a47273ea2aac9ee9222174e3872d9d8db683118bcc92592ec403090"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 200687,
         "git_blob_sha1": "ce5cf01492ccce3a9a683ade4ec042409215bfa8",
         "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 200687,
+          "git_blob_sha1": "ce5cf01492ccce3a9a683ade4ec042409215bfa8",
+          "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
+        },
+        "before_public1000": {
+          "bytes": 200687,
+          "git_blob_sha1": "ce5cf01492ccce3a9a683ade4ec042409215bfa8",
+          "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
     },
     {
@@ -6976,18 +7116,36 @@
     },
     {
       "after": {
-        "bytes": 41857,
-        "git_blob_sha1": "fb8b9b472f05ee4b441c9ee02c97d0c4ba85bddf",
-        "sha256": "a7a96f06bc581d3525ee5a2b2e7399a96f2ae4229050d772a9ae73babc2eef31"
+        "bytes": 42690,
+        "git_blob_sha1": "6df60985d7452bda8b25f8c6cae187cd8eee201f",
+        "sha256": "0224e8cc8124242f16dd3cc4f8cbeb07437d1d183d5e048af166b144690b51be"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 41857,
         "git_blob_sha1": "fb8b9b472f05ee4b441c9ee02c97d0c4ba85bddf",
         "sha256": "a7a96f06bc581d3525ee5a2b2e7399a96f2ae4229050d772a9ae73babc2eef31"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/ActionDecision.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 41857,
+          "git_blob_sha1": "fb8b9b472f05ee4b441c9ee02c97d0c4ba85bddf",
+          "sha256": "a7a96f06bc581d3525ee5a2b2e7399a96f2ae4229050d772a9ae73babc2eef31"
+        },
+        "before_public1000": {
+          "bytes": 41857,
+          "git_blob_sha1": "fb8b9b472f05ee4b441c9ee02c97d0c4ba85bddf",
+          "sha256": "a7a96f06bc581d3525ee5a2b2e7399a96f2ae4229050d772a9ae73babc2eef31"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/ActionDecision.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/ActionDecision.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/ActionDecision.java"
     },
     {
@@ -7168,18 +7326,36 @@
     },
     {
       "after": {
-        "bytes": 226886,
-        "git_blob_sha1": "6f15a1063e265cff318805f4ee54479a798520a3",
-        "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
+        "bytes": 227552,
+        "git_blob_sha1": "09edcc16ba96f0777c3d59d2b2dbef0faef19c93",
+        "sha256": "be180655fd0f49ec79a8004a70119f39f959bcdc8bbc84cdb197e6a526b11a3d"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 226886,
         "git_blob_sha1": "6f15a1063e265cff318805f4ee54479a798520a3",
         "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 226886,
+          "git_blob_sha1": "6f15a1063e265cff318805f4ee54479a798520a3",
+          "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
+        },
+        "before_public1000": {
+          "bytes": 226886,
+          "git_blob_sha1": "6f15a1063e265cff318805f4ee54479a798520a3",
+          "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/BackgroundSession.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/BackgroundSession.java"
     },
     {
@@ -7680,18 +7856,49 @@
     },
     {
       "after": {
-        "bytes": 27891,
-        "git_blob_sha1": "7912bd0a7bcdb054ae6e74243436fed7275dc413",
-        "sha256": "025b45352b44d6784db6e657652c804891209806dee83b0356890ab7a3fd5870"
+        "bytes": 22956,
+        "git_blob_sha1": "6742c9b20f468f7592c3d1b52e2a34b183109e39",
+        "sha256": "0b835d4a00fad4977a007500962cf8721cab95432bd9c9e508521d1803ca02d0"
       },
+      "before_public1000": null,
+      "introduced_in_publication_version": 568759697,
+      "operation": "added",
+      "origin": "Inherited actual695 production source, newly included in public697 checkpoint.",
+      "path": "src/org/trillionnium/hepta/local/FlightArrivalCityWorkflow.java",
+      "repository_relative_path": "source/src/org/trillionnium/hepta/local/FlightArrivalCityWorkflow.java"
+    },
+    {
+      "after": {
+        "bytes": 27876,
+        "git_blob_sha1": "eda4d51b0320fd105d6752b812f902664dc41ee0",
+        "sha256": "0af1cfe260035a110c740ed5156a8248e81e1c89352c1d0449f1961c6697a49a"
+      },
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": {
         "bytes": 27891,
         "git_blob_sha1": "7912bd0a7bcdb054ae6e74243436fed7275dc413",
         "sha256": "025b45352b44d6784db6e657652c804891209806dee83b0356890ab7a3fd5870"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppActionHistory.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 27891,
+          "git_blob_sha1": "7912bd0a7bcdb054ae6e74243436fed7275dc413",
+          "sha256": "025b45352b44d6784db6e657652c804891209806dee83b0356890ab7a3fd5870"
+        },
+        "before_public1000": {
+          "bytes": 27891,
+          "git_blob_sha1": "7912bd0a7bcdb054ae6e74243436fed7275dc413",
+          "sha256": "025b45352b44d6784db6e657652c804891209806dee83b0356890ab7a3fd5870"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppActionHistory.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java"
     },
     {
@@ -8036,16 +8243,44 @@
     },
     {
       "after": {
-        "bytes": 13200,
-        "git_blob_sha1": "9761b43776c2a9c1f30ed9e7c2bd43a9d8ff86b5",
-        "sha256": "220e4a7d9a00fa9def47d202596cf5d3a356ad5cd95c9909ccbc12efb8395ee2"
+        "bytes": 14663,
+        "git_blob_sha1": "bc089bf1bcf8021a6a8d4af0fa7df2698d97ed80",
+        "sha256": "0fab5e6c7d40750b07b66560853b7c15042018bdab3c07cc576a8bf292eb3973"
       },
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": null,
       "introduced_in_publication_version": 568759343,
       "operation": "added",
       "origin": "Bounded read-only city-picker progress annotation from already offered same-frame candidates; no new action or success decision.",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 13200,
+          "git_blob_sha1": "9761b43776c2a9c1f30ed9e7c2bd43a9d8ff86b5",
+          "sha256": "220e4a7d9a00fa9def47d202596cf5d3a356ad5cd95c9909ccbc12efb8395ee2"
+        },
+        "before_public1000": null,
+        "introduced_in_publication_version": 568759343,
+        "operation": "added",
+        "origin": "Bounded read-only city-picker progress annotation from already offered same-frame candidates; no new action or success decision.",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java"
+    },
+    {
+      "after": {
+        "bytes": 21412,
+        "git_blob_sha1": "3d81fd8574cb1c1e71c961bdde5e35bc33c7132e",
+        "sha256": "eacd84e0358e37d867c2abeeb1ec8dc5676eb2d8f9e51bd58167829236472188"
+      },
+      "before_public1000": null,
+      "introduced_in_publication_version": 568759697,
+      "operation": "added",
+      "origin": "Inherited actual695 production source, newly included in public697 checkpoint.",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
+      "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java"
     },
     {
       "after": {
@@ -8065,18 +8300,36 @@
     },
     {
       "after": {
-        "bytes": 77518,
-        "git_blob_sha1": "517ccef5285696ee80ea0aaf1bff445fc41941fa",
-        "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+        "bytes": 77593,
+        "git_blob_sha1": "06911de112ffbbef37fa78b70a052744960dac53",
+        "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
       },
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": {
         "bytes": 77518,
         "git_blob_sha1": "517ccef5285696ee80ea0aaf1bff445fc41941fa",
         "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 77518,
+          "git_blob_sha1": "517ccef5285696ee80ea0aaf1bff445fc41941fa",
+          "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+        },
+        "before_public1000": {
+          "bytes": 77518,
+          "git_blob_sha1": "517ccef5285696ee80ea0aaf1bff445fc41941fa",
+          "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
     },
     {
@@ -8369,11 +8622,11 @@
     },
     {
       "after": {
-        "bytes": 294097,
-        "git_blob_sha1": "a74a41c1c6ab47d3c651acc6408c7f70bc01bf9d",
-        "sha256": "4d3e66b7fd5ba3b02d49c9dff131c37c16d82a67e591ccae2f13285409a09a3b"
+        "bytes": 295107,
+        "git_blob_sha1": "bd15cb9547e8f132071617d4196e0190bd7255b4",
+        "sha256": "fbff6a5f695642d63df5b8664f02bea8c471de6669af6229539f32335924689c"
       },
-      "after_origin": "One read-only same-frame picker-progress prompt hook; existing menus, authority, dispatch and prompt bound retained.",
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": {
         "bytes": 285056,
         "git_blob_sha1": "0a1b21ad25235a3c7f8fe891902d02b63dcfa313",
@@ -8381,7 +8634,7 @@
       },
       "operation": "modified",
       "origin": "actual1002 exact bytes",
-      "origin_scope": "Historical origin preserved; current checkpoint provenance is in after_origin.",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
       "prior_public1006": {
         "after": {
@@ -8414,6 +8667,58 @@
             "sha256": "3d3fad9ee1323915013508c20e333f5b9bcdd952125e6621975aa6be77ec61d4"
           },
           "operation": "modified"
+        },
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+      },
+      "prior_public568759343": {
+        "after": {
+          "bytes": 294097,
+          "git_blob_sha1": "a74a41c1c6ab47d3c651acc6408c7f70bc01bf9d",
+          "sha256": "4d3e66b7fd5ba3b02d49c9dff131c37c16d82a67e591ccae2f13285409a09a3b"
+        },
+        "after_origin": "One read-only same-frame picker-progress prompt hook; existing menus, authority, dispatch and prompt bound retained.",
+        "before_public1000": {
+          "bytes": 285056,
+          "git_blob_sha1": "0a1b21ad25235a3c7f8fe891902d02b63dcfa313",
+          "sha256": "9b42f9b9c1713fd648b1ffb68b03061f8f31c529414d8feb31f283df125919c6"
+        },
+        "operation": "modified",
+        "origin": "actual1002 exact bytes",
+        "origin_scope": "Historical origin preserved; current checkpoint provenance is in after_origin.",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+        "prior_public1006": {
+          "after": {
+            "bytes": 290266,
+            "git_blob_sha1": "2d7802f60cf397ea32a5937ffa9ca107c2ecf9d1",
+            "sha256": "3d3fad9ee1323915013508c20e333f5b9bcdd952125e6621975aa6be77ec61d4"
+          },
+          "operation": "modified"
+        },
+        "prior_public568758294": {
+          "after": {
+            "bytes": 294014,
+            "git_blob_sha1": "0df15dcc04639d9c209c0b39e2445088415c2bdb",
+            "sha256": "eca7092b34b47721d56ea6013febeabd14c51ce0f8ed5a1dde6c33636fcc7ed8"
+          },
+          "after_origin": "Semantic-parent568763 city restriction plus reviewed Notes new-editor readiness; complete inverse retained in build evidence.",
+          "before_public1000": {
+            "bytes": 285056,
+            "git_blob_sha1": "0a1b21ad25235a3c7f8fe891902d02b63dcfa313",
+            "sha256": "9b42f9b9c1713fd648b1ffb68b03061f8f31c529414d8feb31f283df125919c6"
+          },
+          "operation": "modified",
+          "origin": "actual1002 exact bytes",
+          "origin_scope": "retained historical public1006 origin; current after provenance is in after_origin",
+          "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+          "prior_public1006": {
+            "after": {
+              "bytes": 290266,
+              "git_blob_sha1": "2d7802f60cf397ea32a5937ffa9ca107c2ecf9d1",
+              "sha256": "3d3fad9ee1323915013508c20e333f5b9bcdd952125e6621975aa6be77ec61d4"
+            },
+            "operation": "modified"
+          },
+          "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
         },
         "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
       },
@@ -8682,18 +8987,36 @@
     },
     {
       "after": {
-        "bytes": 7389,
-        "git_blob_sha1": "2284873746d7825941b6d6219aa547bad4bca4fc",
-        "sha256": "58115b7094d2e9d9a0be4714bad5dfae8787a8e499e385d79534f3eea4408cd1"
+        "bytes": 7701,
+        "git_blob_sha1": "5f46fbb494ee3ee56903f3b95c6295800a6434be",
+        "sha256": "64bf0016c39d3f87391a461abcfdfb29884e3c315bdee0710643a2dbc0e4c1a0"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 7389,
         "git_blob_sha1": "2284873746d7825941b6d6219aa547bad4bca4fc",
         "sha256": "58115b7094d2e9d9a0be4714bad5dfae8787a8e499e385d79534f3eea4408cd1"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 7389,
+          "git_blob_sha1": "2284873746d7825941b6d6219aa547bad4bca4fc",
+          "sha256": "58115b7094d2e9d9a0be4714bad5dfae8787a8e499e385d79534f3eea4408cd1"
+        },
+        "before_public1000": {
+          "bytes": 7389,
+          "git_blob_sha1": "2284873746d7825941b6d6219aa547bad4bca4fc",
+          "sha256": "58115b7094d2e9d9a0be4714bad5dfae8787a8e499e385d79534f3eea4408cd1"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java"
     },
     {
@@ -8714,11 +9037,11 @@
     },
     {
       "after": {
-        "bytes": 213642,
-        "git_blob_sha1": "e6df75567673ed6cf79ab7db22690d9e3ec63a04",
-        "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+        "bytes": 219863,
+        "git_blob_sha1": "c06df50f38164c817484a590759463457dd3fb99",
+        "sha256": "6b91dc470f68b9e9730721b9071a95c9c00681e02a06f5a2b9e33ac84dc62bc9"
       },
-      "after_origin": "Exact semantic-parent568763 SICO current-frame change.",
+      "after_origin": "Actual697 complete source; direct695 approved change.",
       "before_public1000": {
         "bytes": 217811,
         "git_blob_sha1": "a5ce02818b6b47ecd113cffa69ff60653add0cad",
@@ -8726,7 +9049,7 @@
       },
       "operation": "modified",
       "origin": "actual1002 exact bytes",
-      "origin_scope": "retained historical public1006 origin; current after provenance is in after_origin",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
       "prior_public1006": {
         "after": {
@@ -8735,6 +9058,32 @@
           "sha256": "6ecb8048f1d07b375f075209af883bd46902c648ab36094a80b57b7724ebad67"
         },
         "operation": "modified"
+      },
+      "prior_public568759343": {
+        "after": {
+          "bytes": 213642,
+          "git_blob_sha1": "e6df75567673ed6cf79ab7db22690d9e3ec63a04",
+          "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+        },
+        "after_origin": "Exact semantic-parent568763 SICO current-frame change.",
+        "before_public1000": {
+          "bytes": 217811,
+          "git_blob_sha1": "a5ce02818b6b47ecd113cffa69ff60653add0cad",
+          "sha256": "26b0cdd970b659ae17812b007c6250a80a8ccb4f2295fbde609bd222b45cff4a"
+        },
+        "operation": "modified",
+        "origin": "actual1002 exact bytes",
+        "origin_scope": "retained historical public1006 origin; current after provenance is in after_origin",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+        "prior_public1006": {
+          "after": {
+            "bytes": 212964,
+            "git_blob_sha1": "eb99b61ca8caa55f9598e7d2cc2daa60f67553eb",
+            "sha256": "6ecb8048f1d07b375f075209af883bd46902c648ab36094a80b57b7724ebad67"
+          },
+          "operation": "modified"
+        },
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java"
       },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java"
     },
@@ -8884,18 +9233,36 @@
     },
     {
       "after": {
-        "bytes": 2847,
-        "git_blob_sha1": "6958ddef3465f06ebe9a6d1a1534759fe74b4102",
-        "sha256": "16278efc5adb05116ac295390460c0574203db36773e779978daf3382362dd87"
+        "bytes": 3196,
+        "git_blob_sha1": "5b3af37536baf0ed8be434c1e0bb6c40adf73602",
+        "sha256": "50d5b84d82bf9101e98c58ede90f3933ace403263305412ca874d1b1d27d2bbc"
       },
+      "after_origin": "Inherited whole-byte from actual695; additional change since published343.",
       "before_public1000": {
         "bytes": 2847,
         "git_blob_sha1": "6958ddef3465f06ebe9a6d1a1534759fe74b4102",
         "sha256": "16278efc5adb05116ac295390460c0574203db36773e779978daf3382362dd87"
       },
-      "operation": "unchanged",
+      "operation": "modified",
       "origin": "actual1002 exact bytes",
+      "origin_scope": "Historical origin/checkpoints preserved; current provenance is in after_origin.",
       "path": "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
+      "prior_public568759343": {
+        "after": {
+          "bytes": 2847,
+          "git_blob_sha1": "6958ddef3465f06ebe9a6d1a1534759fe74b4102",
+          "sha256": "16278efc5adb05116ac295390460c0574203db36773e779978daf3382362dd87"
+        },
+        "before_public1000": {
+          "bytes": 2847,
+          "git_blob_sha1": "6958ddef3465f06ebe9a6d1a1534759fe74b4102",
+          "sha256": "16278efc5adb05116ac295390460c0574203db36773e779978daf3382362dd87"
+        },
+        "operation": "unchanged",
+        "origin": "actual1002 exact bytes",
+        "path": "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java",
+        "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java"
+      },
       "repository_relative_path": "source/src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java"
     },
     {
@@ -14017,95 +14384,174 @@
   "fresh_git_lease_required": true,
   "git_mutation": false,
   "prior_publication": {
-    "commit": "7c21767b1f417095bd91fb8cf88f04044fb5e573",
+    "commit": "69ef376353109fb0631289ed6fc50287cad0bf0a",
     "metadata": {
       "actual_release_status": {
         "build_passed": true,
         "evidence": {
-          "bytes": 4808,
-          "path": "HOST-QUALIFICATION568758294.json",
-          "sha256": "3e878c12aa8516206b9a1067abaf45d77c1210e93c48fa276ece4caf199c5f65"
+          "bytes": 6091,
+          "path": "HOST-QUALIFICATION568759343.json",
+          "sha256": "9212d2c14afd27584929dce233aeb8104f190fb35c89d268856d748568b2ea37"
         },
         "host_regression_passed": true,
-        "install_admission_status": "BLOCKED_CLEANUP_UNKNOWN",
         "install_attempted": false,
-        "installation_observation_source": "Root report of the original normal install-once admission; raw result not included in this publication packet",
-        "installation_receipt_included": false,
-        "installation_status": "NOT_ATTEMPTED",
+        "installation_status": "PENDING",
         "installed": false,
         "new_device_business_success_claimed": false,
         "phone_qualification": false,
-        "signed": true
+        "qualification_status": "ACTUAL_WHOLE_JAR_PASSED",
+        "signed": false
       },
-      "all_java_file_count": 580,
+      "all_java_file_count": 581,
       "base_public_version": 1000,
       "base_source_manifest": {
         "bytes": 158111,
         "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
       },
-      "candidate_version": 568758294,
+      "candidate_version": 568759343,
       "counts": {
-        "added": 4,
-        "after": 864,
+        "added": 5,
+        "after": 865,
         "before": 860,
-        "modified": 12,
+        "modified": 13,
         "removed": 0,
-        "unchanged": 848
+        "unchanged": 847
       },
       "current_public_delta": {
-        "added": 2,
-        "baseline_version": 1006,
-        "modified": 8,
+        "added": 1,
+        "baseline_version": 568758294,
+        "modified": 3,
         "removed": 0,
         "source_patch": "SOURCE.patch",
-        "unchanged": 854
+        "unchanged": 861
       },
       "direct_build_parent_version": 1002,
       "fresh_git_lease_required": true,
       "git_mutation": false,
       "prior_publication": {
-        "head_reported_by_root": "1bded0103cec67e7ad75b9bef610de9afa074e8f",
+        "commit": "7c21767b1f417095bd91fb8cf88f04044fb5e573",
         "metadata": {
-          "all_java_file_count": 578,
+          "actual_release_status": {
+            "build_passed": true,
+            "evidence": {
+              "bytes": 4808,
+              "path": "HOST-QUALIFICATION568758294.json",
+              "sha256": "3e878c12aa8516206b9a1067abaf45d77c1210e93c48fa276ece4caf199c5f65"
+            },
+            "host_regression_passed": true,
+            "install_admission_status": "BLOCKED_CLEANUP_UNKNOWN",
+            "install_attempted": false,
+            "installation_observation_source": "Root report of the original normal install-once admission; raw result not included in this publication packet",
+            "installation_receipt_included": false,
+            "installation_status": "NOT_ATTEMPTED",
+            "installed": false,
+            "new_device_business_success_claimed": false,
+            "phone_qualification": false,
+            "signed": true
+          },
+          "all_java_file_count": 580,
           "base_public_version": 1000,
           "base_source_manifest": {
             "bytes": 158111,
             "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
           },
-          "candidate_version": 1006,
+          "candidate_version": 568758294,
           "counts": {
-            "added": 2,
-            "after": 862,
+            "added": 4,
+            "after": 864,
             "before": 860,
+            "modified": 12,
+            "removed": 0,
+            "unchanged": 848
+          },
+          "current_public_delta": {
+            "added": 2,
+            "baseline_version": 1006,
             "modified": 8,
             "removed": 0,
-            "unchanged": 852
+            "source_patch": "SOURCE.patch",
+            "unchanged": 854
           },
           "direct_build_parent_version": 1002,
           "fresh_git_lease_required": true,
           "git_mutation": false,
-          "production_java_count": 573,
+          "prior_publication": {
+            "head_reported_by_root": "1bded0103cec67e7ad75b9bef610de9afa074e8f",
+            "metadata": {
+              "all_java_file_count": 578,
+              "base_public_version": 1000,
+              "base_source_manifest": {
+                "bytes": 158111,
+                "sha256": "b4befc9bac55434259f02a3add3250c57359376a2b3fad43381e37bc5b1d760c"
+              },
+              "candidate_version": 1006,
+              "counts": {
+                "added": 2,
+                "after": 862,
+                "before": 860,
+                "modified": 8,
+                "removed": 0,
+                "unchanged": 852
+              },
+              "direct_build_parent_version": 1002,
+              "fresh_git_lease_required": true,
+              "git_mutation": false,
+              "production_java_count": 573,
+              "production_java_scope": "src/**/*.java",
+              "removed": [],
+              "schema": "hepta.public1000-to1006.complete-source-map.v1",
+              "source_manifest": {
+                "bytes": 158490,
+                "sha256": "1fa83ed73afc901989a1bcfd62d4989dbcbdaaa3a6965eaaa1b07f546d81b9fb"
+              }
+            },
+            "public_version": 1006,
+            "source_map": {
+              "bytes": 597006,
+              "git_blob_sha1": "78e8d4891e569a2d2d89b6e1f0415320215a981d",
+              "sha256": "7f0164e58ea0bc1ad156b80ad7db68fb19f07e2bc0e77db98e9e9c97c34c9d99"
+            },
+            "tree_reported_by_root": "772580240a5b78fbada77fdc9543022324769a2c"
+          },
+          "production_java_count": 575,
           "production_java_scope": "src/**/*.java",
           "removed": [],
-          "schema": "hepta.public1000-to1006.complete-source-map.v1",
+          "retained_compiler_lineage_version": 629,
+          "schema": "hepta.public1000-to568758294.complete-source-map.v1",
+          "schema_compatibility": {
+            "files_container": "list",
+            "identifier_updated_to_current_candidate": true,
+            "legacy_row_fields_preserved": [
+              "before_public1000",
+              "origin",
+              "path",
+              "repository_relative_path"
+            ],
+            "operation_scope": "public1000 to candidate_version",
+            "previous_schema": "hepta.public1000-to1006.complete-source-map.v1",
+            "prior_public1006_checkpoint_scope": "Only changed after/operation values are stored; all other prior row fields are unchanged.",
+            "strict_schema_identifier_consumers_require_the_new_version_identifier": true
+          },
+          "semantic_source_parent_version": 568763,
           "source_manifest": {
-            "bytes": 158490,
-            "sha256": "1fa83ed73afc901989a1bcfd62d4989dbcbdaaa3a6965eaaa1b07f546d81b9fb"
-          }
+            "bytes": 158871,
+            "sha256": "93570c5a9cd5c9c11b619860275a7db4825a478c71be93c50a4592c83d01b8f7"
+          },
+          "version_name": "0.568758294.0-local-bg-litert"
         },
-        "public_version": 1006,
+        "public_version": 568758294,
         "source_map": {
-          "bytes": 597006,
-          "git_blob_sha1": "78e8d4891e569a2d2d89b6e1f0415320215a981d",
-          "sha256": "7f0164e58ea0bc1ad156b80ad7db68fb19f07e2bc0e77db98e9e9c97c34c9d99"
+          "bytes": 605143,
+          "git_blob_sha1": "e727ecbf6def7a183bd1b78d24c2fd73e5913b73",
+          "sha256": "82c435f27dc953f1afaa87c39f311b039f207866016fa1a4040f9979fad1b0b3"
         },
-        "tree_reported_by_root": "772580240a5b78fbada77fdc9543022324769a2c"
+        "tree": "bef5514503335f652ad18be01f7b53d9ae7bc2da"
       },
-      "production_java_count": 575,
+      "production_java_count": 576,
       "production_java_scope": "src/**/*.java",
       "removed": [],
       "retained_compiler_lineage_version": 629,
-      "schema": "hepta.public1000-to568758294.complete-source-map.v1",
+      "schema": "hepta.public1000-to568759343.complete-source-map.v1",
       "schema_compatibility": {
         "files_container": "list",
         "identifier_updated_to_current_candidate": true,
@@ -14116,30 +14562,31 @@
           "repository_relative_path"
         ],
         "operation_scope": "public1000 to candidate_version",
-        "previous_schema": "hepta.public1000-to1006.complete-source-map.v1",
+        "previous_schema": "hepta.public1000-to568758294.complete-source-map.v1",
         "prior_public1006_checkpoint_scope": "Only changed after/operation values are stored; all other prior row fields are unchanged.",
+        "prior_public568758294_checkpoint_scope": "Each changed row retains its entire exact prior row. New rows are explicitly marked; all remaining rows are byte-for-byte JSON-equivalent.",
         "strict_schema_identifier_consumers_require_the_new_version_identifier": true
       },
-      "semantic_source_parent_version": 568763,
+      "semantic_source_parent_version": 568758294,
       "source_manifest": {
-        "bytes": 158871,
-        "sha256": "93570c5a9cd5c9c11b619860275a7db4825a478c71be93c50a4592c83d01b8f7"
+        "bytes": 159065,
+        "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
       },
-      "version_name": "0.568758294.0-local-bg-litert"
+      "version_name": "0.568759343.0-local-bg-litert"
     },
-    "public_version": 568758294,
+    "public_version": 568759343,
     "source_map": {
-      "bytes": 605143,
-      "git_blob_sha1": "e727ecbf6def7a183bd1b78d24c2fd73e5913b73",
-      "sha256": "82c435f27dc953f1afaa87c39f311b039f207866016fa1a4040f9979fad1b0b3"
+      "bytes": 612526,
+      "git_blob_sha1": "2c7b4a376b4aebb35cb951dbb021927ea844c1ab",
+      "sha256": "68d442b6b9bb74270da5319ecf7ac5eac6d660a2e1548df375777f96e63c44cf"
     },
-    "tree": "bef5514503335f652ad18be01f7b53d9ae7bc2da"
+    "tree": "2e7056c916197825323b45b94dac26014beb7962"
   },
-  "production_java_count": 576,
+  "production_java_count": 579,
   "production_java_scope": "src/**/*.java",
   "removed": [],
   "retained_compiler_lineage_version": 629,
-  "schema": "hepta.public1000-to568759343.complete-source-map.v1",
+  "schema": "hepta.public1000-to568759697.complete-source-map.v1",
   "schema_compatibility": {
     "files_container": "list",
     "identifier_updated_to_current_candidate": true,
@@ -14150,15 +14597,16 @@
       "repository_relative_path"
     ],
     "operation_scope": "public1000 to candidate_version",
-    "previous_schema": "hepta.public1000-to568758294.complete-source-map.v1",
+    "previous_schema": "hepta.public1000-to568759343.complete-source-map.v1",
     "prior_public1006_checkpoint_scope": "Only changed after/operation values are stored; all other prior row fields are unchanged.",
     "prior_public568758294_checkpoint_scope": "Each changed row retains its entire exact prior row. New rows are explicitly marked; all remaining rows are byte-for-byte JSON-equivalent.",
+    "prior_public568759343_checkpoint_scope": "Each changed row retains its complete prior row. Three new rows are marked. All other prior rows are unchanged.",
     "strict_schema_identifier_consumers_require_the_new_version_identifier": true
   },
-  "semantic_source_parent_version": 568758294,
+  "semantic_source_parent_version": 568759695,
   "source_manifest": {
-    "bytes": 159065,
-    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
+    "bytes": 159624,
+    "sha256": "18002be5c7a05ccf8a58a7d63040c5734ba08475af9557f204d88a1ef462511b"
   },
-  "version_name": "0.568759343.0-local-bg-litert"
+  "version_name": "0.568759697.0-local-bg-litert"
 }

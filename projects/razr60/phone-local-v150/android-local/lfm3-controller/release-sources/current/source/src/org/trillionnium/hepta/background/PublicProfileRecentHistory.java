@@ -23,6 +23,8 @@ import org.json.JSONObject;
  */
 public final class PublicProfileRecentHistory {
     public static final String SCHEMA="hepta.public-profile-preserved-recents.v2";
+    public static final String DETACHED_CUSTODY="hepta.public-profile-detached-loss-custody.v1";
+    public static final String DETACHED_SCOPE="owned_target_only_with_detached_loss_observed";
     private static final String INTERNAL="  Recent tasks:\n",VISIBLE="  Visible recent tasks (most recent first):\n";
     private static final Pattern HEAD=Pattern.compile("(?m)^  \\* Recent #([0-9]+): (Task\\{([0-9a-f]+) #([0-9]+) [^{}\\r\\n]+\\})$");
     private static final Pattern AGE=Pattern.compile("(?m)^    lastActiveTime=(0|[1-9][0-9]*) \\(inactive for (0|[1-9][0-9]*)s\\)$");
@@ -492,6 +494,22 @@ public final class PublicProfileRecentHistory {
                 Row later=after.rows.get(r.fact.task);need(later!=null&&later.lastActive==r.lastActive&&later.age>=r.age
                         &&later.age-r.age<=maxAgeAdvance,"PUBLIC_HISTORY_AGE_REVERSED_OR_JUMPED");}
         }
+        /** A separately proved disappearance is not an owned task. The original
+         * own set still controls physical identity and retained-task checks. */
+        private void sameRemainingHistory(Snapshot after,Set<Integer> own,int absent,long maxAgeAdvance){
+            need(maxAgeAdvance>=0&&after!=null&&target.same(after.target)&&!own.contains(absent),"DETACHED_HISTORY_SCOPE");
+            need(selectedLaunchEvidence.isEmpty()&&after.selectedLaunchEvidence.isEmpty(),"DETACHED_HISTORY_DOMAIN");
+            sameRetained(after);census.requirePhysicalIdentities(after.census,own,target);
+            Set<Integer> beforeExcluded=runtimeExcluded(own),afterExcluded=after.runtimeExcluded(own);
+            beforeExcluded.add(absent);afterExcluded.add(absent);
+            need(history(beforeExcluded,true).equals(after.history(afterExcluded,true)),"PUBLIC_HISTORY_PROTECTED_CHANGED");
+            for(Row r:rows.values())if(!beforeExcluded.contains(r.fact.task)){
+                Row later=after.rows.get(r.fact.task);
+                need(later!=null&&later.lastActive==r.lastActive&&later.age>=r.age&&later.age-r.age<=maxAgeAdvance,
+                        "PUBLIC_HISTORY_AGE_REVERSED_OR_JUMPED");
+            }
+        }
+        private String remainingHistory(Set<Integer> own,int absent){Set<Integer> excluded=runtimeExcluded(own);excluded.add(absent);return history(excluded,true);}
         public void requireSame(Snapshot after){requireSame(after,Long.MAX_VALUE);}
         private void sameRetained(Snapshot after){
             if(census.retainedForeign!=null)census.retainedForeign.same(after.census.retainedForeign);
@@ -1268,6 +1286,137 @@ public final class PublicProfileRecentHistory {
     static DetachedObservation ownedDetachedObservation(ProfileOwnedTask.DetachedRecentRead read)throws Exception{
         need(read!=null,"OWNED_RECENT_TYPED_HISTORY_REQUIRED");return new DetachedObservation(read);
     }
+    private static boolean detachedShape(Snapshot snapshot,Row row,int ownerUid){
+        if(row==null)return false;
+        PublicOwnGroupPhysicalFence.RecentRecord r=row.fact;
+        return r.user==10&&r.uid/100000==10&&r.uid%100000>=10000&&r.uid!=snapshot.target.fullUid&&r.uid!=ownerUid
+                &&r.display==-1&&r.root==r.task&&!row.visible&&!row.hasTask&&!snapshot.census.hiddenLabels.containsKey(r.task)
+                &&"[]".equals(row.activities)
+                &&component(r.base)&&component(r.activity)&&r.base.split("/",2)[0].equals(r.activity.split("/",2)[0])
+                &&!r.base.startsWith(PublicRetiredForeignObservation.OWNER+"/")&&!r.base.startsWith(snapshot.target.packageName+"/")
+                &&optional("^    autoRemoveRecents=([^\\r\\n]*)$",row.body).equals("false isPersistable=true activityType=0")
+                &&optional("^    isTrimmable=([^\\r\\n]*)$",row.body).equals("true isForceHidden=false isForceExcludedFromRecents=false")
+                &&optional("^    mHasBeenVisible=([^\\r\\n]*)$",row.body).equals("false")
+                &&optional("^    isPerceptible=([^\\r\\n]*)$",row.body).equals("false")
+                &&optional("^    hasChildPipActivity=([^\\r\\n]*)$",row.body).equals("false")
+                &&!Pattern.compile("(?m)^\\s*mRootProcess=").matcher(row.body).find();
+    }
+    private static Set<Integer> detachedEligibleIds(Snapshot s,int ownerUid){
+        Set<Integer> ids=new LinkedHashSet<Integer>();for(Row row:s.rows.values())if(detachedShape(s,row,ownerUid))ids.add(row.fact.task);
+        return ids;
+    }
+    /** Future ordinary General sessions only. Unsupported histories keep the
+     * existing strict policy. A failed complete join is not downgraded. */
+    static Baseline ordinaryGeneralBaseline(Snapshot admitted,PublicOwnGroupPolicy.Scope scope,
+            long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
+        need(scope!=null&&clock!=null&&scope.targetSha256.equals(admitted.target.sha256),"DETACHED_HISTORY_GENERAL_SCOPE");
+        Set<Integer> candidates=detachedEligibleIds(admitted,scope.appUid);
+        if(!admitted.dormant.isEmpty()||!admitted.selectedLaunchEvidence.isEmpty()||admitted.census.requiresRetiredRead()
+                ||admitted.census.retainedForeign!=null||candidates.size()!=1)return new Baseline(admitted,clock.getAsLong());
+        int id=candidates.iterator().next();Row row=admitted.rows.get(id);
+        // historyCandidateIds is only the omitted-Visible provisional domain.
+        // A complete Visible section already parses the same detached record.
+        // No other unresolved candidate is admitted by this separate join.
+        if(!Collections.singleton(id).containsAll(admitted.census.historyCandidateIds()))return new Baseline(admitted,clock.getAsLong());
+        if(!detachedShape(admitted,row,scope.appUid))return new Baseline(admitted,clock.getAsLong());
+        PublicDetachedHistoryJoin read=PublicDetachedHistoryJoin.capture(admitted.raw,admitted.target,scope,id,row.fact.token,began,deadline,clock);
+        JSONObject bytes=read.data();long published=clock.getAsLong();
+        need(published>=GeneralAppContract.number(bytes,"finished_elapsed_ms")&&published-began<1500
+                &&published<GeneralAppContract.number(bytes,"deadline_elapsed_ms"),"DETACHED_HISTORY_BASELINE_DEADLINE");
+        Baseline result=new Baseline(admitted,published);
+        result.detachedScope=scope;result.detachedId=id;result.detachedToken=row.fact.token;
+        result.detachedFirst=result.detachedLast=bytes;
+        long ready=clock.getAsLong();need(ready>=published&&ready-began<1500&&ready<GeneralAppContract.number(bytes,"deadline_elapsed_ms"),
+                "DETACHED_HISTORY_BASELINE_DEADLINE");return result;
+    }
+    /** Replay is evidence-only. It does not create a live context, action
+     * capability, owner set, or a recoverable baseline. */
+    private static Snapshot detachedRecorded(JSONObject read,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,
+            int id,String token)throws Exception{
+        Set<Integer> attached=PublicDetachedHistoryJoin.validate(read,target,scope,id,token);
+        String raw=read.getString("recents");
+        HistoryContext context=new HistoryContext(raw,target,attached,null);
+        Snapshot result=new Snapshot(raw,target,null,null,null,null,null,null,context);
+        need(result.dormant.isEmpty()&&result.selectedLaunchEvidence.isEmpty()&&!result.census.requiresRetiredRead()
+                &&result.census.retainedForeign==null,"DETACHED_HISTORY_REPLAY_DOMAIN");return result;
+    }
+    private static Set<Integer> detachedIds(JSONArray a)throws Exception{
+        need(a.length()<=4096,"DETACHED_HISTORY_ID_BOUND");Set<Integer> ids=new LinkedHashSet<Integer>();
+        for(int i=0;i<a.length();i++){Object value=a.get(i);need(value instanceof Integer||value instanceof Long,"DETACHED_HISTORY_ID_TYPE");
+            long id=((Number)value).longValue();need(id>0&&id<=Integer.MAX_VALUE&&ids.add((int)id),"DETACHED_HISTORY_ID");}return ids;
+    }
+    /** Only callers that already validated the original normal-General close
+     * or completed-General origin may use this proof. Independent current
+     * absence, model cleanup, scope retirement and action guards remain separate. */
+    public static void requireDetachedHistoryCustody(JSONObject h,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,
+            Set<Integer> expectedOwned,long observed)throws Exception{
+        GeneralAppContract.keys(h,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved",
+                "history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen",
+                "unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256",
+                "current_protected_history_sha256","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
+                "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
+                "remaining_nonphysical_history_preserved","remaining_protected_history_sha256","current_remaining_protected_history_sha256",
+                "detached_absent_ids","loss_actor","system_trimming_established","agent_causation_established","foreign_removal_authority","detached_loss_archive");
+        need(DETACHED_CUSTODY.equals(h.getString("schema"))&&target.sha256.equals(h.getString("target_sha256"))
+                &&scope.targetSha256.equals(target.sha256)&&expectedOwned!=null&&expectedOwned.size()>=2
+                &&"nonphysical_except_one_proven_detached_loss".equals(h.getString("history_preservation_scope")),"DETACHED_HISTORY_CUSTODY_DOMAIN");
+        for(String key:new String[]{"history_refusal_latched","foreign_dormant_history_preserved","nonphysical_history_preserved","physical_history_frozen",
+                "serialized_task_ids_grant_authority","system_trimming_established","agent_causation_established","foreign_removal_authority"})
+            need(Boolean.FALSE.equals(h.get(key)),"DETACHED_HISTORY_FALSE_CLAIM");
+        for(String key:new String[]{"owned_target_absent","remaining_nonphysical_history_preserved"})need(Boolean.TRUE.equals(h.get(key)),"DETACHED_HISTORY_INCOMPLETE");
+        need(h.get("history_refusal_reason")==JSONObject.NULL&&"unknown".equals(h.getString("loss_actor"))
+                &&h.get("unrelated_physical_history_changes_observed") instanceof Boolean&&h.get("recents_presentation_changes_observed") instanceof Boolean,
+                "DETACHED_HISTORY_FLAGS");
+        Set<Integer> baseline=detachedIds(h.getJSONArray("baseline_task_ids")),own=detachedIds(h.getJSONArray("owned_task_ids")),lost=detachedIds(h.getJSONArray("detached_absent_ids"));
+        need(own.equals(expectedOwned)&&Collections.disjoint(baseline,own)&&lost.size()==1&&baseline.containsAll(lost)
+                &&Collections.disjoint(lost,own),"DETACHED_HISTORY_MEMBERSHIP");int id=lost.iterator().next();
+        JSONObject a=PublicDetachedHistoryJoin.unpack(h.getJSONObject("detached_loss_archive"));
+        GeneralAppContract.keys(a,"schema","detached_task_id","detached_task_token","first","loss_before","loss_after","current");
+        need("hepta.public-detached-history-archive.v1".equals(a.getString("schema"))&&GeneralAppContract.number(a,"detached_task_id")==id,"DETACHED_HISTORY_ARCHIVE_DOMAIN");
+        String token=a.getString("detached_task_token");
+        Snapshot first=detachedRecorded(a.getJSONObject("first"),target,scope,id,token),prior=detachedRecorded(a.getJSONObject("loss_before"),target,scope,id,token),
+                removed=detachedRecorded(a.getJSONObject("loss_after"),target,scope,id,token),current=detachedRecorded(a.getJSONObject("current"),target,scope,id,token);
+        need(first.census.allIds.equals(baseline)&&detachedEligibleIds(first,scope.appUid).equals(Collections.singleton(id))
+                &&detachedEligibleIds(prior,scope.appUid).equals(Collections.singleton(id))
+                &&Collections.singleton(id).containsAll(first.census.historyCandidateIds())
+                &&Collections.singleton(id).containsAll(prior.census.historyCandidateIds())
+                &&detachedShape(first,first.rows.get(id),scope.appUid)&&detachedShape(prior,prior.rows.get(id),scope.appUid)
+                &&first.rows.get(id).fact.token.equals(token)&&prior.rows.get(id).fact.token.equals(token)
+                &&!removed.census.allIds.contains(id)&&!current.census.allIds.contains(id),"DETACHED_HISTORY_SHAPE_OR_REAPPEARANCE");
+        for(Snapshot x:new Snapshot[]{first,prior,removed,current}){
+            x.requireForeign(own);for(Map.Entry<Integer,String> t:x.tokens.entrySet())need(t.getKey()==id||!token.equals(t.getValue()),"DETACHED_HISTORY_TOKEN_REUSED");
+        }
+        long before=GeneralAppContract.number(h,"baseline_elapsed_ms"),after=GeneralAppContract.number(h,"current_elapsed_ms"),
+                firstTime=GeneralAppContract.number(a.getJSONObject("first"),"finished_elapsed_ms"),
+                priorTime=GeneralAppContract.number(a.getJSONObject("loss_before"),"finished_elapsed_ms"),
+                removedTime=GeneralAppContract.number(a.getJSONObject("loss_after"),"finished_elapsed_ms"),
+                currentTime=GeneralAppContract.number(a.getJSONObject("current"),"finished_elapsed_ms");
+        need(before>=firstTime&&before<GeneralAppContract.number(a.getJSONObject("first"),"deadline_elapsed_ms")
+                &&before>=scope.createdElapsedMs&&before<=after&&before<=GeneralAppContract.number(a.getJSONObject("loss_after"),"started_elapsed_ms")
+                &&priorTime>=firstTime&&removedTime>=priorTime&&currentTime>=removedTime&&after>=currentTime
+                &&after<GeneralAppContract.number(a.getJSONObject("current"),"deadline_elapsed_ms")
+                &&after<=observed&&after<scope.expiresElapsedMs,"DETACHED_HISTORY_CLOCK");
+        String[] ordered={"first","loss_before","loss_after","current"};
+        for(int index=1;index<ordered.length;index++){
+            JSONObject previous=a.getJSONObject(ordered[index-1]),next=a.getJSONObject(ordered[index]);
+            if(!canonical(previous).equals(canonical(next)))
+                need(GeneralAppContract.number(previous,"finished_elapsed_ms")<=GeneralAppContract.number(next,"started_elapsed_ms")
+                        &&(index!=1||before<=GeneralAppContract.number(next,"started_elapsed_ms")),"DETACHED_HISTORY_JOIN_ORDER");
+        }
+        first.sameProtectedHistory(prior,own,Baseline.ageBudget(firstTime,priorTime));
+        first.sameRemainingHistory(removed,own,id,Baseline.ageBudget(firstTime,removedTime));
+        prior.sameRemainingHistory(removed,own,id,Baseline.ageBudget(priorTime,removedTime));
+        first.sameRemainingHistory(current,own,id,Baseline.ageBudget(firstTime,currentTime));
+        removed.sameRemainingHistory(current,own,id,Baseline.ageBudget(removedTime,currentTime));
+        for(int owned:own)need(!current.census.allIds.contains(owned),"DETACHED_HISTORY_OWNED_REMAINS");
+        need(first.census.rawSha256.equals(h.getString("baseline_raw_sha256"))&&current.census.rawSha256.equals(h.getString("current_raw_sha256"))
+                &&ProfileIdentity.sha(first.history(own)).equals(h.getString("nonowned_history_sha256"))
+                &&ProfileIdentity.sha(first.protectedHistory(own)).equals(h.getString("protected_history_sha256"))
+                &&ProfileIdentity.sha(current.protectedHistory(own)).equals(h.getString("current_protected_history_sha256"))
+                &&ProfileIdentity.sha(first.remainingHistory(own,id)).equals(h.getString("remaining_protected_history_sha256"))
+                &&ProfileIdentity.sha(current.remainingHistory(own,id)).equals(h.getString("current_remaining_protected_history_sha256"))
+                &&h.getString("remaining_protected_history_sha256").equals(h.getString("current_remaining_protected_history_sha256")),"DETACHED_HISTORY_DIGEST");
+    }
     public static final class Baseline implements ProfileOwnedTask.PublicRecentHistory {
         private final Snapshot first;private Snapshot last;private final Set<Integer> originalIds;
         private final Set<String> originalTokens;private final Map<Integer,String> ownedTokens=new LinkedHashMap<Integer,String>();
@@ -1284,6 +1433,10 @@ public final class PublicProfileRecentHistory {
         private ProfileOwnedTask.PhysicalPresentationReadChanged physicalPending,physicalOffer;
         private boolean physicalReadOffered,physicalReplacementEntered;
         private Map<String,Object> physicalReadDiagnostic=Collections.emptyMap();
+        private PublicOwnGroupPolicy.Scope detachedScope;
+        private int detachedId=-1;private String detachedToken;
+        private JSONObject detachedFirst,detachedLast,detachedLossBefore,detachedLossAfter,detachedArchive;
+        private boolean detachedLost;
         public Baseline(Snapshot admitted,long elapsed){need(admitted!=null&&!admitted.rejectedProjection&&!admitted.recordedSelected&&elapsed>=0,"PUBLIC_HISTORY_BASELINE_MISSING");
             need(admitted.census.historyCandidateIds().isEmpty()&&!admitted.census.requiresRetiredRead()||!admitted.currentReadEvidence.isEmpty(),"PUBLIC_HISTORY_CURRENT_CANDIDATE_READ_REQUIRED");admitted.requireForeign(NONE);first=admitted;last=admitted;firstAt=lastAt=elapsed;
             need(admitted.selectedLaunchEvidence.isEmpty()||admitted.census.allIds.size()<=SelectedUnassignedRecents.MAX_BASELINE_IDS,
@@ -1298,7 +1451,7 @@ public final class PublicProfileRecentHistory {
                     :currentDormantHistory()?currentTargetHistory(raw,target,live,began,deadline,clock)
                     :currentAbsence(raw,target,live,began,deadline,clock);
         }
-        @Override public synchronized boolean requiresCurrentRead(){return preservedSelectedHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
+        @Override public synchronized boolean requiresCurrentRead(){return detachedScope!=null||preservedSelectedHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
         public synchronized Set<Integer> originalIds(){return originalIds;}
         /** Read-only comparison for a never-launched General custodian. Unlike
          * normal observation this cannot clear/advance a failed baseline or
@@ -1482,7 +1635,7 @@ public final class PublicProfileRecentHistory {
                 next=currentUnassignedHistory()?currentSelectedHistory(raw,target,global,began,deadline,clock,first.selectedUnassigned)
                         :currentTargetHistory(raw,target,global,began,deadline,clock);
                 for(int id:retained.keySet())need(!next.census.allIds.contains(id),"PUBLIC_HISTORY_OWNED_TARGET_RECENT_REMAINS");
-                elapsed=clock.getAsLong();observeHistory(next,NONE,elapsed);
+                elapsed=clock.getAsLong();observeDetachedHistory(next,NONE,elapsed,began,deadline,clock);
             }catch(Exception error){latchFirstRefusal(error,raw,target,null,null,-1,elapsed,"require_current_target_absent",next,NONE);throw error;}
         }
         @Override public synchronized void observeCurrentParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,
@@ -1611,7 +1764,7 @@ public final class PublicProfileRecentHistory {
                 need(row.display!=display&&!own.contains(row.root),"PUBLIC_HISTORY_FOREIGN_ON_OWNED_DISPLAY");
             for(Map.Entry<Integer,String> token:next.tokens.entrySet())if(!own.contains(token.getKey()))
                 need(!ownedTokens.containsValue(token.getValue()),"PUBLIC_HISTORY_OWNED_TOKEN_REUSED");
-            diagnosticStage="FOREIGN_POLICY";next.requireForeign(own);observeHistory(next,own,elapsed);
+            diagnosticStage="FOREIGN_POLICY";next.requireForeign(own);observeDetachedHistory(next,own,elapsed,began,deadline,clock);
             if(physicalPending!=null){physicalPending=null;recordPhysicalRead("STRICT_REPLACEMENT_COMPLETED",true);}
             }catch(Exception error){
                 if(!initializationProbe&&!failed&&!physicalReadOffered&&physicalPending==null
@@ -1789,12 +1942,61 @@ public final class PublicProfileRecentHistory {
             last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
         }
         private void observeHistory(Snapshot next,Set<Integer> own,long elapsed){
+            need(detachedScope==null,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
             need(next!=null&&!next.rejectedProjection,"PUBLIC_HISTORY_REJECTED_PROJECTION_NOT_ADMISSION");
             diagnosticStage="BASELINE_COMPARE";first.sameProtectedHistory(next,own,ageBudget(firstAt,elapsed));
             diagnosticStage="LAST_COMPARE";last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
             physicalHistoryChanged|=!last.physicalHistory(own).equals(next.physicalHistory(own));
             presentationChanged|=!last.census.recentsPresentation().equals(next.census.recentsPresentation())||last.hiddenField!=next.hiddenField;
             last=next;lastAt=elapsed;
+        }
+        private void observeDetachedHistory(Snapshot next,Set<Integer> own,long elapsed,long began,long deadline,
+                java.util.function.LongSupplier clock)throws Exception{
+            if(detachedScope==null){observeHistory(next,own,elapsed);return;}
+            need(next!=null&&!next.rejectedProjection&&clock!=null&&began>=0,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
+            PublicDetachedHistoryJoin live=PublicDetachedHistoryJoin.capture(next.raw,first.target,detachedScope,detachedId,detachedToken,began,deadline,clock);
+            compareDetachedHistory(next,own,clock.getAsLong(),live,clock);
+        }
+        private void compareDetachedHistory(Snapshot next,Set<Integer> own,long elapsed,PublicDetachedHistoryJoin live,
+                java.util.function.LongSupplier clock)throws Exception{
+            need(live!=null&&detachedScope!=null,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
+            JSONObject read=live.data();PublicDetachedHistoryJoin.validate(read,first.target,detachedScope,detachedId,detachedToken);
+            need(next.raw.equals(read.getString("recents"))&&elapsed>=GeneralAppContract.number(read,"finished_elapsed_ms")
+                    &&elapsed<GeneralAppContract.number(read,"deadline_elapsed_ms")
+                    &&GeneralAppContract.number(read,"started_elapsed_ms")>=lastAt,"DETACHED_HISTORY_CURRENT_JOIN_REBOUND");
+            requireCurrent(elapsed);
+            boolean absent=!next.census.allIds.contains(detachedId);
+            need(!detachedLost||absent,"DETACHED_HISTORY_REAPPEARED");
+            for(Map.Entry<Integer,String> row:next.tokens.entrySet())need(row.getKey()==detachedId||!detachedToken.equals(row.getValue()),"DETACHED_HISTORY_TOKEN_REUSED");
+            JSONObject archive=null,beforeLoss=detachedLossBefore,afterLoss=detachedLossAfter;
+            if(absent){
+                // Only an actual retained root/leaf pair may enter this new
+                // ordinary General domain. Never admit an unlaunched close.
+                need(retained.size()>=2&&!retained.containsKey(detachedId),"DETACHED_HISTORY_OWNED_PAIR_REQUIRED");
+                if(!detachedLost){
+                    need(detachedShape(last,last.rows.get(detachedId),detachedScope.appUid),"DETACHED_HISTORY_PRIOR_NOT_DETACHED");
+                    beforeLoss=detachedLast;afterLoss=read;
+                }
+                diagnosticStage="BASELINE_COMPARE";first.sameRemainingHistory(next,own,detachedId,ageBudget(firstAt,elapsed));
+                diagnosticStage="LAST_COMPARE";last.sameRemainingHistory(next,own,detachedId,ageBudget(lastAt,elapsed));
+                archive=PublicDetachedHistoryJoin.pack(new JSONObject().put("schema","hepta.public-detached-history-archive.v1")
+                        .put("detached_task_id",detachedId).put("detached_task_token",detachedToken).put("first",detachedFirst)
+                        .put("loss_before",beforeLoss).put("loss_after",afterLoss).put("current",read));
+            }else{
+                need(detachedShape(next,next.rows.get(detachedId),detachedScope.appUid),"DETACHED_HISTORY_NOT_DETACHED");
+                diagnosticStage="BASELINE_COMPARE";first.sameProtectedHistory(next,own,ageBudget(firstAt,elapsed));
+                diagnosticStage="LAST_COMPARE";last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
+            }
+            // Commit only after both original interval comparisons and the
+            // bounded complete evidence encoding succeeded. No latch reset.
+            boolean physicalChanged=!last.physicalHistory(own).equals(next.physicalHistory(own));
+            boolean presentationDelta=!last.census.recentsPresentation().equals(next.census.recentsPresentation())||last.hiddenField!=next.hiddenField;
+            long committed=clock.getAsLong(),started=GeneralAppContract.number(read,"started_elapsed_ms");
+            need(committed>=elapsed&&committed-started<1500&&committed<GeneralAppContract.number(read,"deadline_elapsed_ms"),
+                    "DETACHED_HISTORY_COMMIT_DEADLINE");
+            physicalHistoryChanged|=physicalChanged;presentationChanged|=presentationDelta;
+            last=next;lastAt=committed;detachedLast=read;
+            if(absent){detachedLost=true;detachedLossBefore=beforeLoss;detachedLossAfter=afterLoss;detachedArchive=archive;}
         }
         /** Preserve the rejected initialization sample without committing it or
          * resetting a failed Baseline. This is private diagnostic data only. */
@@ -2139,7 +2341,18 @@ public final class PublicProfileRecentHistory {
             out.put("baseline_raw_sha256",first.census.rawSha256);out.put("current_raw_sha256",last.census.rawSha256);
             out.put("nonowned_history_sha256",ProfileIdentity.sha(first.history(retained.keySet())));
             out.put("baseline_task_ids",new ArrayList<Integer>(originalIds));out.put("owned_task_ids",new ArrayList<Integer>(retained.keySet()));
-            out.put("owned_target_absent",ownedAbsent());out.put("serialized_task_ids_grant_authority",false);return Collections.unmodifiableMap(out);}
+            out.put("owned_target_absent",ownedAbsent());out.put("serialized_task_ids_grant_authority",false);
+            if(detachedLost){
+                out.put("schema",DETACHED_CUSTODY);out.put("foreign_dormant_history_preserved",false);out.put("nonphysical_history_preserved",false);
+                out.put("history_preservation_scope","nonphysical_except_one_proven_detached_loss");out.put("remaining_nonphysical_history_preserved",!failed);
+                out.put("remaining_protected_history_sha256",ProfileIdentity.sha(first.remainingHistory(retained.keySet(),detachedId)));
+                out.put("current_remaining_protected_history_sha256",ProfileIdentity.sha(last.remainingHistory(retained.keySet(),detachedId)));
+                out.put("detached_absent_ids",Collections.singletonList(detachedId));out.put("loss_actor","unknown");
+                out.put("system_trimming_established",false);out.put("agent_causation_established",false);out.put("foreign_removal_authority",false);
+                try{out.put("detached_loss_archive",new JSONObject(detachedArchive.toString()));}
+                catch(Exception error){throw new IllegalArgumentException("DETACHED_HISTORY_ARCHIVE_UNAVAILABLE",error);}
+            }
+            return Collections.unmodifiableMap(out);}
     }
     /** Rejoin every complete current foreign observation to these exact recents
      * bytes. A prior scoped snapshot/serialized receipt cannot stand in for it. */

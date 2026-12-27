@@ -2,217 +2,1669 @@
 +++ b/source/AndroidManifest.xml
 @@ -1,5 +1,5 @@
  <?xml version="1.0" encoding="utf-8"?>
--<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568758294" android:versionName="0.568758294.0-local-bg-litert">
-+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568759343" android:versionName="0.568759343.0-local-bg-litert">
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568759343" android:versionName="0.568759343.0-local-bg-litert">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568759697" android:versionName="0.568759697.0-local-bg-litert">
      <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
      <uses-permission android:name="org.trillionnium.hepta.webhelper.permission.BIND_EVIDENCE" />
      <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
---- a/source/src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java
-+++ b/source/src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java
-@@ -297,6 +297,29 @@
-             // If an inspected PID is omitted at a boundary it cannot fill a later incarnation.
-             for(int pid:rows.keySet())if(!closing.contains(pid))vanished.add(pid);
-             rows.keySet().retainAll(closing);
-+            // Fully inspect new PIDs from this closing boundary now. Waiting for a
-+            // globally unchanged PID set can exhaust every wave on unrelated births.
-+            // No UID or command is exempt: each new row uses the original complete
-+            // identity/command checks, the same total bound and the same deadline.
-+            boolean closingDisappeared=false;
-+            for(int pid:closing){
-+                check(proc,request);if(rows.containsKey(pid))continue;
-+                need(!vanished.contains(pid),"RECOVERY_PROC_IDENTITY_CHANGED");
-+                need(++examined<=MAX_PROCESSES,"RECOVERY_PROC_ENUMERATION");
-+                try{
-+                    VerifiedRow row=verifyRow(proc,pid,request);
-+                    if(pid==self)requireSelf(row,selfPin);
-+                    rows.put(pid,row);
-+                }catch(ProcessGone gone){
-+                    confirmVanished(proc,pid,self,gone,vanished,request);
-+                    closingDisappeared=true;
-+                }
-+            }
-+            if(closingDisappeared){
-+                // A positive disappearance still needs a fresh boundary; a reused
-+                // PID, an unknown read, or an exhausted wave budget still refuses.
-+                current=listedPids(proc,request);continue;
-+            }
-             if(rows.size()==closing.size()){
-                 boolean complete=true;
-                 for(int pid:closing){
---- a/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
-+++ b/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
-@@ -0,0 +1,164 @@
-+package org.trillionnium.hepta.local;
+--- a/source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
++++ b/source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
+@@ -972,13 +972,15 @@
+         long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
+         ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks)
+                 .withResolvedActivity(actual.target,actual.activity);
+-        if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(
++        if(publicProfileHistory==null){PublicProfileRecentHistory.Snapshot admitted=
+                 actual.target instanceof ExplicitProfileTarget
+                         ?(!config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                             ?PublicProfileRecentHistory.currentReadOnlyHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime)
+                             :PublicProfileRecentHistory.currentAbsence(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime))
+-                        :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
+-                SystemClock.elapsedRealtime());
++                        :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
++            publicProfileHistory=config.generalAppLease
++                    ?PublicProfileRecentHistory.ordinaryGeneralBaseline(admitted,config.publicOwnGroupScope,began,deadline,SystemClock::elapsedRealtime)
++                    :new PublicProfileRecentHistory.Baseline(admitted,SystemClock.elapsedRealtime());}
+         else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
+         if(config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION&&ContactsReadOnlyPlan.applies(actual.target)){
+             if(config.generalAppLease)throw new BrokerProtocol.Refusal("CONTACTS_READONLY_DOMAIN_REQUIRED");
+@@ -3175,8 +3177,9 @@
+         out.put("cleanup_known",known);out.put("live_tasks_absent",known);out.put("recents_tasks_absent",known);
+         out.put("foreign_tasks_present",false);out.put("identity_unknown",!known);
+         out.put("owned_tasks",java.util.Collections.emptyList());
+-        if(publicProfileHistory!=null){out.put("public_foreign_recent_history",publicProfileHistory.evidence());
+-            out.put("recents_absence_scope",publicProfileHistory.currentUnassignedHistory()
++        if(publicProfileHistory!=null){java.util.Map<String,Object> history=publicProfileHistory.evidence();out.put("public_foreign_recent_history",history);
++            out.put("recents_absence_scope",PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.get("schema"))
++                    ?PublicProfileRecentHistory.DETACHED_SCOPE:publicProfileHistory.currentUnassignedHistory()
+                     ?"owned_target_only_with_preserved_selected_unassigned_history":publicProfileHistory.currentDormantHistory()
+                     ?"owned_target_only_with_preserved_target_dormant_history":"owned_target_only_with_foreign_history_preserved");}
+         return java.util.Collections.unmodifiableMap(out);
+--- a/source/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java
++++ b/source/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java
+@@ -194,6 +194,10 @@
+             flag(row,"live_absent",true);flag(row,"recents_absent",true);expected.add(leaf);expected.add(parent);
+         }
+         JSONObject h=p.getJSONObject("public_foreign_recent_history");
++        if(PublicProfileRecentHistory.DETACHED_CUSTODY.equals(h.optString("schema"))){
++            need(PublicProfileRecentHistory.DETACHED_SCOPE.equals(s(p,"recents_absence_scope")),"GENERAL_COMPLETED_DETACHED_SCOPE");
++            PublicProfileRecentHistory.requireDetachedHistoryCustody(h,l.target,l.scope,expected,observed);return;
++        }
+         GeneralAppContract.keys(h,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved",
+                 "history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen",
+                 "unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256",
+@@ -222,8 +226,14 @@
+         return out;
+     }
+     static void requirePermission(JSONObject start,JSONObject terminal,GeneralAppContract.Lease l,long observed)throws Exception{
+-        need("hepta.general-app-permission-start.v1".equals(s(start,"schema"))
++        boolean handoff="hepta.general-app-permission-start.runtime-handoff.v1".equals(s(start,"schema"))
++                &&"hepta.general-app-permission-terminal.runtime-handoff.v1".equals(s(terminal,"schema"));
++        need(handoff||"hepta.general-app-permission-start.v1".equals(s(start,"schema"))
+                 &&"hepta.general-app-permission-terminal.v1".equals(s(terminal,"schema")),"GENERAL_COMPLETED_PERMISSION_DOMAIN");
++        if(!handoff)for(String key:Arrays.asList("controller_runtime_handoff","start_attempt_id","start_attempt_request_sha256",
++                "runtime_handoff_observed","root_handoff_is_pending","serialized_evidence_is_authority",
++                "runtime_handoff_initial","runtime_handoff_latest"))
++            need(!start.has(key)&&!terminal.has(key),"GENERAL_COMPLETED_PERMISSION_MIXED_DOMAIN");
+         identity(start,l);identity(terminal,l);
+         for(String key:Arrays.asList("owner_sha256","authorization_sha256","owner_goal_sha256","preparation_id"))
+             need(s(start,key).equals(s(terminal,key)),"GENERAL_COMPLETED_PERMISSION_IDENTITY");
+@@ -238,6 +248,160 @@
+         for(String key:Arrays.asList("permission_grant_supported","business_model_used","business_success_claimed","grants_action_authority"))flag(terminal,key,false);
+         flag(start,"permission_grant_supported",false);flag(start,"business_model_used",false);flag(start,"automatic_retry",false);
+         flag(start,"controller_locator_is_authority",false);
++        if(handoff)requireRuntimePermission(start,terminal,l,observed);
++    }
 +
++    /** Validate the immutable handoff records, not a live controller or an
++     * action permit. Original retirement and independent absence are unchanged. */
++    private static void requireRuntimePermission(JSONObject start,JSONObject terminal,
++            GeneralAppContract.Lease l,long observed)throws Exception{
++        GeneralAppContract.keys(start,"schema","task_id","generation","owner_sha256","authorization_sha256",
++                "owner_goal_sha256","target_sha256","scope_sha256","preparation_id","started_elapsed_ms","deadline_elapsed_ms",
++                "owner_goal","controller_ui_locator","controller_locator_is_authority","business_model_used",
++                "permission_grant_supported","automatic_retry","controller_runtime_handoff","start_attempt_id",
++                "start_attempt_request_sha256","runtime_handoff_observed","root_handoff_is_pending","serialized_evidence_is_authority");
++        GeneralAppContract.keys(terminal,"schema","task_id","generation","owner_sha256","authorization_sha256",
++                "owner_goal_sha256","target_sha256","scope_sha256","preparation_id","started_elapsed_ms","deadline_elapsed_ms",
++                "preparation_completed","worker_admitted","worker_drained","retired","worker","permission_grant_supported",
++                "business_model_used","business_success_claimed","grants_action_authority","error","finished_elapsed_ms",
++                "controller_runtime_handoff","start_attempt_id","start_attempt_request_sha256","runtime_handoff_observed",
++                "runtime_handoff_initial","runtime_handoff_latest","serialized_evidence_is_authority");
++        need(GeneralAppPermissionRequest.RUNTIME_HANDOFF.equals(s(start,"controller_runtime_handoff"))
++                &&s(start,"controller_runtime_handoff").equals(s(terminal,"controller_runtime_handoff"))
++                &&s(start,"start_attempt_id").matches("[0-9a-f]{32}")
++                &&ProfileIdentity.hash(s(start,"start_attempt_request_sha256"))
++                &&s(start,"start_attempt_id").equals(s(terminal,"start_attempt_id"))
++                &&s(start,"start_attempt_request_sha256").equals(s(terminal,"start_attempt_request_sha256")),
++                "GENERAL_COMPLETED_HANDOFF_START_IDENTITY");
++        flag(start,"runtime_handoff_observed",false);flag(start,"root_handoff_is_pending",true);
++        flag(start,"serialized_evidence_is_authority",false);flag(terminal,"serialized_evidence_is_authority",false);
++        flag(terminal,"runtime_handoff_observed",true);
++        need(terminal.get("preparation_completed") instanceof Boolean
++                &&terminal.get("worker_admitted") instanceof Boolean
++                &&(terminal.get("error")==JSONObject.NULL||terminal.get("error") instanceof String),
++                "GENERAL_COMPLETED_HANDOFF_TERMINAL_TYPE");
++        PublicPermissionControllerUi.Locator locator=PublicPermissionControllerUi.Locator.fromWire(s(start,"controller_ui_locator"));
++        need(locator.uid==l.ownerUid&&locator.ownerSha256.equals(l.intent.ownerSha256)
++                &&locator.display!=l.display&&locator.captured<=l.created
++                &&ProfileTarget.CTRIP.equals(l.target.packageName)
++                &&n(start,"deadline_elapsed_ms")<=l.expires-30000,
++                "GENERAL_COMPLETED_HANDOFF_CONTROLLER");
++        JSONObject goal=start.getJSONObject("owner_goal");
++        need("hepta.native-app-owner.v1".equals(s(goal,"schema"))&&"native_flight_results".equals(s(goal,"kind"))
++                &&l.target.packageName.equals(s(goal,"package_name"))&&l.intent.ownerSha256.equals(s(goal,"owner_sha256"))
++                &&s(start,"owner_goal_sha256").equals(s(goal,"contract_sha256")),
++                "GENERAL_COMPLETED_HANDOFF_OWNER_GOAL");
++        for(String key:Arrays.asList("owner_rewritten","grants_tool_authority","query_executed","business_verified"))
++            flag(goal,key,false);
++        if(terminal.getBoolean("worker_admitted")){
++            JSONObject worker=terminal.getJSONObject("worker");
++            GeneralAppContract.keys(worker,"schema","task_id","worker_pending","worker_drained","retired",
++                    "owner_deny_button_requested","attempt_reserved","attempt_result_written","publication_sha256",
++                    "publication_elapsed_ms","owner_visible_choice_registered","deadline_elapsed_ms","business_model_used",
++                    "permission_grant_supported","automatic_retry","visible_pixels_verified","ordinary_ui_state_published",
++                    "initial_window_coordination");
++            need(worker.get("retired") instanceof Boolean&&worker.get("visible_pixels_verified") instanceof Boolean
++                    &&worker.get("ordinary_ui_state_published") instanceof Boolean
++                    &&(worker.get("initial_window_coordination")==JSONObject.NULL||worker.get("initial_window_coordination") instanceof JSONObject),
++                    "GENERAL_COMPLETED_HANDOFF_WORKER_FIELDS");
++            need("hepta.permission-preparation-worker.v1".equals(s(worker,"schema"))
++                    &&l.task.equals(s(worker,"task_id"))&&n(worker,"deadline_elapsed_ms")>n(start,"started_elapsed_ms")
++                    &&n(worker,"deadline_elapsed_ms")<=n(start,"deadline_elapsed_ms"),
++                    "GENERAL_COMPLETED_HANDOFF_WORKER_IDENTITY");
++            flag(worker,"worker_pending",false);flag(worker,"worker_drained",true);
++            for(String key:Arrays.asList("business_model_used","permission_grant_supported","automatic_retry",
++                    "owner_deny_button_requested","attempt_reserved","attempt_result_written","owner_visible_choice_registered"))
++                flag(worker,key,false);
++        }else need(terminal.get("worker")==JSONObject.NULL,"GENERAL_COMPLETED_HANDOFF_UNADMITTED_WORKER");
++        JSONObject first=terminal.getJSONObject("runtime_handoff_initial"),last=terminal.getJSONObject("runtime_handoff_latest");
++        requireRuntimeController(first,start,l,locator,n(terminal,"finished_elapsed_ms"));
++        requireRuntimeController(last,start,l,locator,n(terminal,"finished_elapsed_ms"));
++        for(String key:Arrays.asList("schema","generation","scope_sha256","locator_sha256","owner_uid","owner_pid",
++                "task_id","display_id","owned_display_id","component","start_visible_observed_elapsed_ms",
++                "handoff_elapsed_ms","preparation_id","preparation_deadline_elapsed_ms","controller_runtime_handoff"))
++            need(first.get(key).equals(last.get(key)),"GENERAL_COMPLETED_HANDOFF_PAIR_CHANGED");
++        need(n(last,"observed_elapsed_ms")>=n(first,"observed_elapsed_ms")
++                &&n(last,"observed_elapsed_ms")<=observed,"GENERAL_COMPLETED_HANDOFF_PAIR_CLOCK");
++        if(first.has("owner_preselection"))
++            need(PublicProfileBusinessAbsenceRecovery.same(first.getJSONObject("owner_preselection"),
++                    last.getJSONObject("owner_preselection")),"GENERAL_COMPLETED_HANDOFF_PRESELECTION_CHANGED");
++    }
++    private static void requireRuntimeController(JSONObject proof,JSONObject start,GeneralAppContract.Lease l,
++            PublicPermissionControllerUi.Locator locator,long finished)throws Exception{
++        String schema=s(proof,"schema");
++        boolean preselected="hepta.permission-controller-runtime-preselection-observation.v1".equals(schema);
++        need(preselected||"hepta.permission-controller-runtime-observation.v1".equals(schema),
++                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_DOMAIN");
++        Set<String> fields=new HashSet<String>(Arrays.asList("schema","generation","scope_sha256","locator_sha256",
++                "owner_uid","owner_pid","task_id","display_id","owned_display_id","component","actual_task_token_retained",
++                "observed_elapsed_ms","serialized_locator_grants_authority","physical_input_authorized","observation_valid",
++                "start_visible_observed_elapsed_ms","handoff_elapsed_ms","preparation_id","preparation_deadline_elapsed_ms",
++                "controller_runtime_handoff","start_visibility_required","runtime_visibility_required","controller_currently_visible",
++                "handoff_one_use","user_permission_choice_authorized","serialized_evidence_is_authority"));
++        if(preselected)fields.add("owner_preselection");
++        GeneralAppContract.keys(proof,fields.toArray(new String[0]));
++        need(l.generation.equals(s(proof,"generation"))&&l.scope.sha256.equals(s(proof,"scope_sha256"))
++                &&ProfileIdentity.sha(locator.wire()).equals(s(proof,"locator_sha256"))
++                &&n(proof,"owner_uid")==locator.uid&&n(proof,"owner_pid")==locator.pid
++                &&n(proof,"task_id")==locator.task&&n(proof,"display_id")==locator.display
++                &&n(proof,"owned_display_id")==l.display&&locator.component.equals(s(proof,"component"))
++                &&s(start,"preparation_id").equals(s(proof,"preparation_id"))
++                &&n(start,"deadline_elapsed_ms")==n(proof,"preparation_deadline_elapsed_ms")
++                &&GeneralAppPermissionRequest.RUNTIME_HANDOFF.equals(s(proof,"controller_runtime_handoff")),
++                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_IDENTITY");
++        for(String key:Arrays.asList("actual_task_token_retained","observation_valid","start_visibility_required","handoff_one_use"))
++            flag(proof,key,true);
++        for(String key:Arrays.asList("runtime_visibility_required","user_permission_choice_authorized",
++                "serialized_locator_grants_authority","serialized_evidence_is_authority","physical_input_authorized"))
++            flag(proof,key,false);
++        need(proof.get("controller_currently_visible") instanceof Boolean,"GENERAL_COMPLETED_HANDOFF_VISIBILITY_TYPE");
++        long visible=n(proof,"start_visible_observed_elapsed_ms"),handoff=n(proof,"handoff_elapsed_ms"),at=n(proof,"observed_elapsed_ms");
++        need(visible>=locator.captured&&visible-locator.captured<=15000&&handoff>=visible
++                &&handoff>=n(start,"started_elapsed_ms")&&at>=handoff&&at<n(start,"deadline_elapsed_ms")&&at<=finished,
++                "GENERAL_COMPLETED_HANDOFF_OBSERVATION_CLOCK");
++        if(preselected)requireRuntimePreselection(proof.getJSONObject("owner_preselection"),proof,start,l,locator);
++        else need(visible>=l.created&&handoff-locator.captured<=15000,
++                "GENERAL_COMPLETED_HANDOFF_VISIBLE_BIND_CLOCK");
++    }
++    private static void requireRuntimePreselection(JSONObject owner,JSONObject proof,JSONObject start,
++            GeneralAppContract.Lease l,PublicPermissionControllerUi.Locator locator)throws Exception{
++        GeneralAppContract.keys(owner,"schema","phase","task_id","generation","owner_sha256","authorization_sha256",
++                "owner_goal_sha256","start_attempt_id","start_attempt_request_sha256","owner_uid","owner_pid","boot_count",
++                "locator_sha256","locator_captured_elapsed_ms","preparation_created_elapsed_ms","preparation_deadline_elapsed_ms",
++                "budget_id","budget_sha256","initial_lease_ttl_ms","start_visible_observed_elapsed_ms","observed_elapsed_ms",
++                "target_bound","target_commit_attempted","target_committed_elapsed_ms","target_sha256","display_scope_sha256",
++                "owned_display_id","runtime_handoff_attempted","retired","refused","terminal_reason","actual_task_token_retained",
++                "preselection_created_display","preselection_launched_app","permission_input_authorized","physical_input_authorized",
++                "cleanup_authorized","serialized_evidence_is_authority","target_commit_one_use","runtime_handoff_one_use");
++        need("hepta.general-owner-preselection.v1".equals(s(owner,"schema"))
++                &&"RUNTIME_HANDOFF_CONSUMED".equals(s(owner,"phase"))&&l.task.equals(s(owner,"task_id"))
++                &&l.generation.equals(s(owner,"generation"))&&l.intent.ownerSha256.equals(s(owner,"owner_sha256"))
++                &&l.authorizationSha256.equals(s(owner,"authorization_sha256"))
++                &&s(start,"owner_goal_sha256").equals(s(owner,"owner_goal_sha256"))
++                &&s(start,"start_attempt_id").equals(s(owner,"start_attempt_id"))
++                &&s(start,"start_attempt_request_sha256").equals(s(owner,"start_attempt_request_sha256"))
++                &&n(owner,"owner_uid")==locator.uid&&n(owner,"owner_pid")==locator.pid&&n(owner,"boot_count")==l.boot
++                &&ProfileIdentity.sha(locator.wire()).equals(s(owner,"locator_sha256"))
++                &&n(owner,"locator_captured_elapsed_ms")==locator.captured
++                &&l.intent.budget.id.equals(s(owner,"budget_id"))&&l.intent.budget.sha256.equals(s(owner,"budget_sha256"))
++                &&n(owner,"initial_lease_ttl_ms")==l.intent.budget.ttlMs
++                &&l.target.sha256.equals(s(owner,"target_sha256"))&&l.scope.sha256.equals(s(owner,"display_scope_sha256"))
++                &&n(owner,"owned_display_id")==l.display,"GENERAL_COMPLETED_HANDOFF_PRESELECTION_IDENTITY");
++        for(String key:Arrays.asList("target_bound","target_commit_attempted","runtime_handoff_attempted",
++                "actual_task_token_retained","target_commit_one_use","runtime_handoff_one_use"))flag(owner,key,true);
++        for(String key:Arrays.asList("retired","refused","preselection_created_display","preselection_launched_app",
++                "permission_input_authorized","physical_input_authorized","cleanup_authorized","serialized_evidence_is_authority"))
++            flag(owner,key,false);
++        need(owner.get("terminal_reason")==JSONObject.NULL,"GENERAL_COMPLETED_HANDOFF_PRESELECTION_TERMINAL");
++        long created=n(owner,"preparation_created_elapsed_ms"),deadline=n(owner,"preparation_deadline_elapsed_ms"),
++                visible=n(owner,"start_visible_observed_elapsed_ms"),committed=n(owner,"target_committed_elapsed_ms"),
++                handoff=n(proof,"handoff_elapsed_ms");
++        need(created>=locator.captured&&created<=Long.MAX_VALUE-PublicPermissionControllerUi.PreselectionContext.RUN_PREPARATION_MS
++                &&deadline==created+PublicPermissionControllerUi.PreselectionContext.RUN_PREPARATION_MS
++                &&visible>=created&&visible==n(proof,"start_visible_observed_elapsed_ms")&&l.created>=visible
++                &&committed>=l.created&&committed<=handoff&&handoff<deadline
++                &&n(owner,"observed_elapsed_ms")==handoff,
++                "GENERAL_COMPLETED_HANDOFF_PRESELECTION_CLOCK");
+     }
+     public static JSONObject requireRecovery(JSONObject proof,GeneralAppContract.Lease lease,Origin origin,String request,int boot,long started,long now)throws Exception{
+         need(origin!=null,"GENERAL_COMPLETED_ORIGIN_REQUIRED");origin.requireLease(lease,boot,started);
+--- a/source/src/org/trillionnium/hepta/background/ProfileOwnedTask.java
++++ b/source/src/org/trillionnium/hepta/background/ProfileOwnedTask.java
+@@ -2653,7 +2653,8 @@
+         if(normalCleanupPhase!=null)out.put("normal_cleanup_phase",normalCleanupPhase.evidence());
+         if(returnedLeafRetirementRead!=null)out.put("returned_leaf_retirement_read",returnedLeafRetirementRead.evidence());
+         if(publicHistory!=null){Map<String,Object> history=publicHistory.evidence();out.put("public_foreign_recent_history",history);
+-            out.put("recents_absence_scope",SelectedUnassignedRecents.CUSTODY.equals(history.get("schema"))
++            out.put("recents_absence_scope",PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.get("schema"))
++                    ?PublicProfileRecentHistory.DETACHED_SCOPE:SelectedUnassignedRecents.CUSTODY.equals(history.get("schema"))
+                     ?"owned_target_only_with_preserved_selected_unassigned_history"
+                     :"hepta.public-profile-history-custody.v3".equals(history.get("schema"))
+                     ?"owned_target_only_with_preserved_target_dormant_history"
+--- a/source/src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java
++++ b/source/src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java
+@@ -0,0 +1,159 @@
++package org.trillionnium.hepta.background;
++
++import android.os.IBinder;
++import android.os.IInterface;
++import android.os.SystemClock;
++import android.content.pm.ApplicationInfo;
++import java.nio.ByteBuffer;
++import java.nio.charset.CodingErrorAction;
 +import java.nio.charset.StandardCharsets;
-+import java.security.MessageDigest;
-+import java.util.HashMap;
-+import java.util.HashSet;
-+import java.util.Map;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.LinkedHashSet;
++import java.util.List;
 +import java.util.Set;
++import java.util.function.LongSupplier;
++import java.io.ByteArrayOutputStream;
++import java.util.zip.Deflater;
++import java.util.zip.Inflater;
 +import org.json.JSONArray;
 +import org.json.JSONObject;
 +
-+/** Model presentation of one current destination picker. No offered action,
-+ * policy, live identity, deadline or result proof is created or changed. */
-+final class GeneralAppFlightCityPickerProgress {
-+    private static final String PACKAGE="ctrip.android.view",PREFIX=PACKAGE+":id/";
-+    private static final String SEARCH="搜索城市/国家中英文或拼音";
-+    private GeneralAppFlightCityPickerProgress(){}
-+
-+    static void append(JSONObject prompt,JSONObject current,int maximumUtf8){
-+        try{
-+            if(maximumUtf8!=10000||prompt==null||current==null
-+                    ||!"hepta.general-app-task.v1".equals(prompt.opt("task_schema"))
-+                    ||!"hepta.general-app-observation.v1".equals(current.opt("schema"))
-+                    ||!PACKAGE.equals(prompt.opt("package"))||!PACKAGE.equals(current.opt("package"))
-+                    ||!Boolean.TRUE.equals(current.opt("complete"))
-+                    ||current.getInt("display_id")<=1||current.getInt("window_id")<0
-+                    ||current.getInt("task_id_android")<=0
-+                    ||!Integer.valueOf(0).equals(current.opt("physical_input_count"))
-+                    ||!Boolean.FALSE.equals(current.opt("observation_alone_grants_input"))
-+                    ||!current.getString("observation_id").equals(prompt.get("observation_id"))
-+                    ||prompt.has("read_only_authentication_restriction")
-+                    ||prompt.has("ordinary_authentication_surface_restriction"))return;
-+            String owner=prompt.getString("owner");
-+            if(owner.getBytes(StandardCharsets.UTF_8).length>1600
-+                    ||!sha(owner).equals(current.get("owner_sha256")))return;
-+            JSONObject result=current.getJSONObject("flight_result"),progress=prompt.getJSONObject("flight_progress");
-+            if(!"hepta.general-flight-result.v1".equals(result.opt("schema"))
-+                    ||!Boolean.TRUE.equals(result.opt("supported"))||!Boolean.FALSE.equals(result.opt("verified"))
-+                    ||!Boolean.TRUE.equals(result.opt("read_only"))
-+                    ||!Boolean.FALSE.equals(result.opt("grants_action_authority"))
-+                    ||!Boolean.FALSE.equals(result.opt("actual_query_accepted"))
-+                    ||!"UNRECOGNIZED_LAYOUT".equals(result.opt("reason"))
-+                    ||!"unavailable".equals(result.opt("page_phase"))
-+                    ||!Boolean.FALSE.equals(result.opt("layout_supported"))
-+                    ||!Boolean.TRUE.equals(progress.opt("supported"))||!Boolean.FALSE.equals(progress.opt("verified"))
-+                    ||!"UNRECOGNIZED_LAYOUT".equals(progress.opt("reason"))
-+                    ||!"unavailable".equals(progress.opt("page_phase"))
-+                    ||!Boolean.FALSE.equals(progress.opt("actual_query_accepted"))||progress.has("city_picker"))return;
-+            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
-+                    "package","observation_id","graph_sha256","window_set_sha256","display_id","window_id","task_id_android"})
-+                if(!current.get(key).equals(result.get(key)))return;
-+            JSONObject request=result.getJSONObject("request");
-+            if(!request.toString().equals(progress.getJSONObject("request").toString())
-+                    ||!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt("to"))
-+                    ||!Boolean.FALSE.equals(request.opt("booking_or_passenger_selection_authorized"))
-+                    ||!Boolean.FALSE.equals(request.opt("order_submission_authorized")))return;
-+            String wanted=request.getString("to");
-+            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
-+            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
-+            JSONObject authentication=current.getJSONObject("ordinary_authentication_surface_restriction");
-+            if(!Boolean.FALSE.equals(authentication.opt("authentication_page"))
-+                    ||authentication.getInt("profile_user_id")!=10
-+                    ||authentication.getInt("full_uid")<1000000||authentication.getInt("full_uid")>=1100000)return;
-+            JSONArray rows=current.getJSONArray("nodes");
-+            if(rows.length()==0||rows.length()>512)return;
-+            Map<String,JSONObject> nodes=new HashMap<>();Set<String> paths=new HashSet<>();
-+            int window=current.getInt("window_id");
-+            for(int i=0;i<rows.length();i++){
-+                JSONObject node=rows.getJSONObject(i);String id=node.getString("id"),path=node.getString("path");
-+                if(!id.matches("n[0-9]{1,4}")||!path.matches("0(?:/(?:0|[1-9][0-9]{0,5})){0,127}")
-+                        ||node.getInt("window")!=window||nodes.put(id,node)!=null||!paths.add(path))return;
-+            }
-+            for(JSONObject node:nodes.values())if(!"0".equals(node.get("path"))){
-+                JSONObject parent=nodes.get(node.getString("parent"));String path=node.getString("path");
-+                if(parent==null||!parent.getString("path").equals(path.substring(0,path.lastIndexOf('/'))))return;
-+            }
-+            JSONObject container=unique(rows,PREFIX+"city_list_content_container"),title=unique(rows,PREFIX+"city_list_main_title");
-+            JSONObject search=unique(rows,PREFIX+"et_input"),list=unique(rows,PREFIX+"flight_city_list_view");
-+            if(!usable(container)||!usable(title)||!usable(search)||!usable(list)
-+                    ||!"android.view.ViewGroup".equals(container.get("class"))
-+                    ||!"android.widget.TextView".equals(title.get("class"))
-+                    ||!"选择目的地".equals(title.get("text"))||!literalLeaf(title)
-+                    ||title.getBoolean("clickable")||title.getBoolean("editable")||title.getBoolean("scrollable")
-+                    ||!within(title,container)||!within(search,container)||!within(list,container)
-+                    ||!"android.widget.ListView".equals(list.get("class"))||!list.getBoolean("scrollable")
-+                    ||list.getBoolean("editable")||list.getBoolean("clickable")
-+                    ||!"android.widget.EditText".equals(search.get("class"))||!search.getBoolean("editable")
-+                    ||!search.getString("description").isEmpty()||!SEARCH.equals(search.get("hint"))
-+                    ||search.getInt("children")!=0||search.getBoolean("scrollable")||!hasAction(search,2097152))return;
-+            Set<String> clicks=ids(prompt.getJSONArray("allowed_click")),edits=ids(prompt.getJSONArray("editable_nodes"));
-+            if(!clicks.equals(ids(current.getJSONArray("click_nodes")))
-+                    ||!edits.equals(ids(current.getJSONArray("editable_nodes"))))return;
-+            JSONObject labels=prompt.getJSONObject("target_labels"),policies=prompt.getJSONObject("click_policy");
-+            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;
-+            for(String id:clicks){
-+                JSONObject node=nodes.get(id);
-+                if(node==null||!wanted.equals(labels.opt(id))||!wanted.equals(node.opt("text")))continue;
-+                if(!usable(node)||!literalLeaf(node)||!"android.widget.TextView".equals(node.get("class"))
-+                        ||!node.getBoolean("clickable")||node.getBoolean("editable")||node.getBoolean("scrollable")
-+                        ||!within(node,list)||!hasAction(node,16))continue;
-+                boolean ordinary="ordinary_local_navigation".equals(policies.opt(id))
-+                        ||!policies.has(id)&&"ordinary_local_navigation for allowed_click only".equals(prompt.opt("click_policy_default"));
-+                if(!ordinary||!"ordinary_local_navigation".equals(actualPolicies.opt(id)))continue;
-+                if(choice!=null)return;choice=id;
-+            }
-+            String editId=search.getString("id");
-+            boolean emptySearch=Boolean.TRUE.equals(search.opt("showing_hint_text"))&&SEARCH.equals(search.opt("text"));
-+            boolean offeredSearch=emptySearch&&edits.contains(editId)&&SEARCH.equals(labels.opt(editId));
-+            if(choice==null&&!offeredSearch)return;
-+            JSONObject picker=new JSONObject().put("observation_id",current.get("observation_id"))
-+                    .put("title_node_id",title.get("id")).put("title","选择目的地")
-+                    .put("requested_destination",wanted).put("grants_action_authority",false)
-+                    .put("form_or_result_verified",false);
-+            if(choice!=null){
-+                picker.put("current_offered_city",new JSONObject().put("node_id",choice).put("node_label",wanted))
-+                        .put("next_requirement","当前正在选择目的地，原指令目的地已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
-+            }else{
-+                picker.put("current_offered_search",new JSONObject().put("node_id",editId).put("node_label",labels.get(editId))
-+                        .put("text",wanted).put("action","type"))
-+                        .put("next_requirement","本帧没有提供同名目的地的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令目的地，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
-+            }
-+            // Keep the same 32-byte reserve as the original optional-row loop.
-+            // At most 512 current nodes make the omitted count grow by two bytes.
-+            // If this reserve cannot hold, preserve the entire original prompt.
-+            JSONObject trial=new JSONObject(prompt.toString());trial.getJSONObject("flight_progress").put("city_picker",picker);
-+            if(trial.toString().getBytes(StandardCharsets.UTF_8).length<=maximumUtf8-32)progress.put("city_picker",picker);
-+        }catch(Exception unsupported){/* No hint is safer than an unbound hint. */}
++/** Fixed, complete, read-only join for one detached recent. No task operation,
++ * ownership grant, input endpoint, deadline renewal, or actor attribution. */
++final class PublicDetachedHistoryJoin {
++    static final String SCHEMA="hepta.public-detached-history-join.v1";
++    static final int MAX_ARCHIVE_BYTES=4*1024*1024,MAX_ENCODED_CHARS=32768;
++    private final JSONObject original;
++    private final long thread;
++    private PublicDetachedHistoryJoin(JSONObject original){this.original=original;thread=Thread.currentThread().getId();}
++    JSONObject data()throws Exception{
++        need(thread==Thread.currentThread().getId(),"DETACHED_JOIN_THREAD");
++        return new JSONObject(original.toString());
 +    }
-+    private static JSONObject unique(JSONArray rows,String resource)throws Exception{
-+        JSONObject found=null;
-+        for(int i=0;i<rows.length();i++)if(resource.equals(rows.getJSONObject(i).getString("resource"))){
-+            if(found!=null)throw new IllegalArgumentException("ambiguous picker field");found=rows.getJSONObject(i);
++    static void need(boolean ok,String reason){if(!ok)throw new IllegalArgumentException(reason);}
++    static long n(JSONObject j,String key)throws Exception{return GeneralAppContract.number(j,key);}
++    static String s(JSONObject j,String key)throws Exception{return GeneralAppContract.string(j,key);}
++    private static String json(Object v)throws Exception{
++        if(v==null||v==JSONObject.NULL)return "null";
++        if(v instanceof JSONObject){JSONObject j=(JSONObject)v;List<String> keys=new ArrayList<String>();java.util.Iterator<String> it=j.keys();while(it.hasNext())keys.add(it.next());Collections.sort(keys);StringBuilder out=new StringBuilder("{");for(String key:keys){if(out.length()>1)out.append(',');out.append(JSONObject.quote(key)).append(':').append(json(j.get(key)));}return out.append('}').toString();}
++        if(v instanceof JSONArray){JSONArray a=(JSONArray)v;StringBuilder out=new StringBuilder("[");for(int i=0;i<a.length();i++){if(i>0)out.append(',');out.append(json(a.get(i)));}return out.append(']').toString();}
++        if(v instanceof String)return JSONObject.quote((String)v);
++        need(v instanceof Boolean||v instanceof Integer||v instanceof Long,"DETACHED_ARCHIVE_JSON_TYPE");return v.toString();
++    }
++    static String normalizedRecents(String raw){
++        need(raw!=null,"DETACHED_JOIN_RECENTS_MISSING");
++        return raw.replaceAll("(?m)^(    lastActiveTime=(?:0|[1-9][0-9]*) \\(inactive for )(?:0|[1-9][0-9]*)(s\\))$","$1"+"0$2");
++    }
++    private static void clock(PublicOwnGroupPolicy.Scope scope,long began,long deadline,long now){
++        need(began>=scope.createdElapsedMs&&began<=Long.MAX_VALUE-1500&&deadline>began&&deadline<=began+1500
++                &&deadline<=scope.expiresElapsedMs&&now>=began&&now<deadline&&now-began<1500,
++                "DETACHED_JOIN_ORIGINAL_DEADLINE");
++    }
++    private static int owner()throws Exception{
++        Object pm=Class.forName("android.app.AppGlobals").getMethod("getPackageManager").invoke(null);
++        Object raw=Class.forName("android.content.pm.IPackageManager").getMethod("getApplicationInfo",String.class,long.class,int.class)
++                .invoke(pm,PublicRetiredForeignObservation.OWNER,0L,0);
++        need(raw instanceof ApplicationInfo,"DETACHED_JOIN_OWNER");ApplicationInfo a=(ApplicationInfo)raw;
++        need(PublicRetiredForeignObservation.OWNER.equals(a.packageName)&&a.uid>=10000&&a.uid<90000,"DETACHED_JOIN_OWNER");return a.uid;
++    }
++    private static String dump(Object wm,String command,long deadline)throws Exception{
++        need(wm instanceof IInterface&&("displays".equals(command)||"windows".equals(command)),"DETACHED_JOIN_FIXED_READ");
++        IBinder binder=((IInterface)wm).asBinder();need(binder!=null,"DETACHED_JOIN_WINDOW_BINDER");
++        BoundedFrameworkDump.Result r=BoundedFrameworkDump.read(binder,command,deadline,()->deadline,2*1024*1024,
++                new IllegalArgumentException("DETACHED_JOIN_DUMP_BOUND"),"HeptaDetachedHistoryReadOnly");
++        need(!r.timedOut&&r.failure==null&&SystemClock.elapsedRealtime()<deadline,"DETACHED_JOIN_DUMP_FAILED");
++        return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
++                .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(r.bytes)).toString();
++    }
++    static PublicDetachedHistoryJoin capture(String recents,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,
++            int task,String token,long began,long deadline,LongSupplier now)throws Exception{
++        need(android.os.Process.myUid()==0&&android.os.Build.VERSION.SDK_INT==36&&now!=null,
++                "DETACHED_JOIN_LIVE_ROOT_ONLY");
++        scope.requireConfig(scope.appUid,scope.generation,scope.expiresElapsedMs,target);
++        final long until=Math.min(deadline,began+1500);clock(scope,began,until,now.getAsLong());
++        int uid=owner();need(uid==scope.appUid,"DETACHED_JOIN_OWNER_CHANGED");
++        Object atm=Class.forName("android.app.ActivityTaskManager").getMethod("getService").invoke(null);
++        java.lang.reflect.Method roots=Class.forName("android.app.IActivityTaskManager").getMethod("getAllRootTaskInfos");
++        Object wm=Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowManagerService").invoke(null);
++        List<PublicRetiredForeignObservation.TaskRow> before=PublicRetiredForeignReader.taskRows(roots.invoke(atm));
++        clock(scope,began,until,now.getAsLong());
++        String activities=BackgroundTaskOrganizer.profileActivities(()->until);
++        clock(scope,began,until,now.getAsLong());String displays=dump(wm,"displays",until);
++        clock(scope,began,until,now.getAsLong());String windows=dump(wm,"windows",until);
++        clock(scope,began,until,now.getAsLong());String after=BackgroundTaskOrganizer.profileRecents(()->until);
++        List<PublicRetiredForeignObservation.TaskRow> later=PublicRetiredForeignReader.taskRows(roots.invoke(atm));
++        need(owner()==uid,"DETACHED_JOIN_OWNER_CHANGED");long finished=now.getAsLong();clock(scope,began,until,finished);
++        JSONObject j=new JSONObject().put("schema",SCHEMA).put("task_id",scope.taskId).put("owner_sha256",scope.ownerSha256)
++                .put("generation",scope.generation).put("scope_sha256",scope.sha256).put("target_sha256",target.sha256)
++                .put("boot_count",scope.bootCount).put("owner_uid",uid).put("started_elapsed_ms",began)
++                .put("deadline_elapsed_ms",until).put("finished_elapsed_ms",finished).put("recents",recents)
++                .put("recents_after",after).put("tasks_before",PublicRetiredForeignObservation.rowData(before))
++                .put("tasks_after",PublicRetiredForeignObservation.rowData(later)).put("activities",activities)
++                .put("window_displays",displays).put("window_details",windows);
++        validate(j,target,scope,task,token);clock(scope,began,until,now.getAsLong());return new PublicDetachedHistoryJoin(j);
++    }
++    /** Evidence replay only. Returning IDs is never a current Binder capability. */
++    static Set<Integer> validate(JSONObject j,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,int task,String token)throws Exception{
++        GeneralAppContract.keys(j,"schema","task_id","owner_sha256","generation","scope_sha256","target_sha256","boot_count","owner_uid",
++                "started_elapsed_ms","deadline_elapsed_ms","finished_elapsed_ms","recents","recents_after","tasks_before","tasks_after",
++                "activities","window_displays","window_details");
++        need(SCHEMA.equals(s(j,"schema"))&&scope.taskId.equals(s(j,"task_id"))&&scope.ownerSha256.equals(s(j,"owner_sha256"))
++                &&scope.generation.equals(s(j,"generation"))&&scope.sha256.equals(s(j,"scope_sha256"))
++                &&target.sha256.equals(s(j,"target_sha256"))&&n(j,"boot_count")==scope.bootCount&&n(j,"owner_uid")==scope.appUid,
++                "DETACHED_JOIN_BINDING");
++        clock(scope,n(j,"started_elapsed_ms"),n(j,"deadline_elapsed_ms"),n(j,"finished_elapsed_ms"));
++        need(task>0&&token!=null&&token.matches("[0-9a-f]{1,32}"),"DETACHED_JOIN_IDENTITY");
++        String raw=s(j,"recents"),after=s(j,"recents_after");
++        need(raw.getBytes(StandardCharsets.UTF_8).length<=BackgroundOwnedSingleTask.MAX_DUMP_BYTES
++                &&after.getBytes(StandardCharsets.UTF_8).length<=BackgroundOwnedSingleTask.MAX_DUMP_BYTES
++                &&normalizedRecents(raw).equals(normalizedRecents(after)),"DETACHED_JOIN_RECENTS_UNSTABLE");
++        java.util.regex.Pattern age=java.util.regex.Pattern.compile("(?m)^    lastActiveTime=(0|[1-9][0-9]*) \\(inactive for (0|[1-9][0-9]*)s\\)$");
++        java.util.regex.Matcher a=age.matcher(raw),b=age.matcher(after);
++        while(a.find()){
++            need(b.find()&&a.group(1).equals(b.group(1)),"DETACHED_JOIN_AGE_ROWS");
++            long beforeAge=Long.parseLong(a.group(2)),afterAge=Long.parseLong(b.group(2));
++            need(afterAge>=beforeAge&&afterAge-beforeAge<=2,"DETACHED_JOIN_AGE_INTERVAL");
 +        }
-+        return found;
++        need(!b.find(),"DETACHED_JOIN_AGE_ROWS");
++        Set<Integer> attached=new LinkedHashSet<Integer>();
++        for(String key:new String[]{"tasks_before","tasks_after"}){
++            List<ProfileTaskPolicy.Root> rows=new ArrayList<ProfileTaskPolicy.Root>();
++            for(PublicRetiredForeignObservation.TaskRow row:PublicRetiredForeignObservation.recordedRows(j.getJSONArray(key)))rows.add(row.root);
++            ProfileTaskPolicy.Snapshot complete=new ProfileTaskPolicy.Snapshot(rows);
++            need(!complete.allIds.contains(task),"DETACHED_JOIN_LIVE_TASK_PRESENT");attached.addAll(complete.allIds);
++        }
++        Set<Integer> ids=Collections.singleton(task);Set<String> tokens=Collections.singleton(token);
++        ProfileTaskFragments.requireDetachedAbsent(ProfileTaskFragments.parseComplete(s(j,"activities")),ids,tokens);
++        PublicRetiredForeignWindows.Observation windows=PublicRetiredForeignWindows.observe(s(j,"window_displays"),s(j,"window_details"),
++                Collections.<Integer,List<String>>emptyMap(),Collections.<Integer,List<String>>emptyMap(),
++                target.fullUid,target.packageName,scope.appUid,PublicRetiredForeignObservation.OWNER);
++        windows.requireDetachedHidden(ids,tokens);
++        return Collections.unmodifiableSet(attached);
 +    }
-+    private static boolean usable(JSONObject node)throws Exception{
-+        if(node==null||!Boolean.TRUE.equals(node.opt("visible"))||!Boolean.TRUE.equals(node.opt("enabled"))
-+                ||!Boolean.FALSE.equals(node.opt("password")))return false;
-+        JSONArray b=node.getJSONArray("bounds");return b.length()==4&&b.getInt(0)>=0&&b.getInt(1)>=0
-+                &&b.getInt(2)>b.getInt(0)&&b.getInt(3)>b.getInt(1);
++    static JSONObject pack(JSONObject data)throws Exception{
++        byte[] raw=json(data).getBytes(StandardCharsets.UTF_8);
++        need(raw.length>0&&raw.length<=MAX_ARCHIVE_BYTES,"DETACHED_ARCHIVE_RAW_BOUND");
++        Deflater d=new Deflater(9);d.setInput(raw);d.finish();ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];
++        try{while(!d.finished()){int n=d.deflate(b);need(n>0,"DETACHED_ARCHIVE_ENCODE");out.write(b,0,n);
++                need(out.size()<=MAX_ENCODED_CHARS*3/4,"DETACHED_ARCHIVE_ENCODED_BOUND");}}
++        finally{d.end();}
++        String encoded=java.util.Base64.getEncoder().encodeToString(out.toByteArray());need(encoded.length()<=MAX_ENCODED_CHARS,"DETACHED_ARCHIVE_ENCODED_BOUND");
++        return new JSONObject().put("codec","zlib-deflate-base64.v1").put("raw_bytes",raw.length).put("raw_sha256",ProfileIdentity.sha(raw))
++                .put("encoded",encoded);
 +    }
-+    private static boolean literalLeaf(JSONObject node)throws Exception{
-+        return node.getInt("children")==0&&node.getString("description").isEmpty()&&node.getString("hint").isEmpty()
-+                &&!node.getBoolean("checkable")&&!node.getBoolean("checked")&&!node.getBoolean("selected");
-+    }
-+    private static boolean within(JSONObject node,JSONObject parent)throws Exception{
-+        if(!node.getString("path").startsWith(parent.getString("path")+"/"))return false;
-+        JSONArray a=node.getJSONArray("bounds"),b=parent.getJSONArray("bounds");
-+        return a.getInt(0)>=b.getInt(0)&&a.getInt(1)>=b.getInt(1)&&a.getInt(2)<=b.getInt(2)&&a.getInt(3)<=b.getInt(3);
-+    }
-+    private static boolean hasAction(JSONObject node,int action)throws Exception{
-+        JSONArray values=node.getJSONArray("actions");for(int i=0;i<values.length();i++)if(values.getInt(i)==action)return true;return false;
-+    }
-+    private static Set<String> ids(JSONArray values)throws Exception{
-+        if(values.length()>40)throw new IllegalArgumentException("menu bound");Set<String> out=new HashSet<>();
-+        for(int i=0;i<values.length();i++){String id=values.getString(i);
-+            if(!id.matches("n[0-9]{1,4}")||!out.add(id))throw new IllegalArgumentException("menu identity");}
-+        return out;
-+    }
-+    private static String sha(String value)throws Exception{
-+        byte[] digest=MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));
-+        StringBuilder out=new StringBuilder(64);for(byte b:digest)out.append(String.format(java.util.Locale.ROOT,"%02x",b&255));return out.toString();
++    static JSONObject unpack(JSONObject archive)throws Exception{
++        GeneralAppContract.keys(archive,"codec","raw_bytes","raw_sha256","encoded");String e=s(archive,"encoded");
++        long count=n(archive,"raw_bytes");need("zlib-deflate-base64.v1".equals(s(archive,"codec"))&&count>0&&count<=MAX_ARCHIVE_BYTES
++                &&e.length()>0&&e.length()<=MAX_ENCODED_CHARS&&ProfileIdentity.hash(s(archive,"raw_sha256")),"DETACHED_ARCHIVE_BOUND");
++        byte[] encoded=java.util.Base64.getDecoder().decode(e);need(java.util.Base64.getEncoder().encodeToString(encoded).equals(e),"DETACHED_ARCHIVE_BASE64");
++        Inflater i=new Inflater();i.setInput(encoded);ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];
++        try{while(!i.finished()){int n=i.inflate(b);need(n>0&&!i.needsDictionary(),"DETACHED_ARCHIVE_DECODE");out.write(b,0,n);
++                need(out.size()<=count,"DETACHED_ARCHIVE_DECODE_BOUND");}need(i.getRemaining()==0,"DETACHED_ARCHIVE_TRAILING_BYTES");}
++        finally{i.end();}
++        byte[] raw=out.toByteArray();need(raw.length==count&&ProfileIdentity.sha(raw).equals(s(archive,"raw_sha256")),"DETACHED_ARCHIVE_HASH");
++        String text=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
++                .decode(ByteBuffer.wrap(raw)).toString();JSONObject j=new JSONObject(text);
++        need(json(j).equals(text),"DETACHED_ARCHIVE_CANONICAL");return j;
 +    }
 +}
+--- a/source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java
++++ b/source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java
+@@ -23,6 +23,8 @@
+  */
+ public final class PublicProfileRecentHistory {
+     public static final String SCHEMA="hepta.public-profile-preserved-recents.v2";
++    public static final String DETACHED_CUSTODY="hepta.public-profile-detached-loss-custody.v1";
++    public static final String DETACHED_SCOPE="owned_target_only_with_detached_loss_observed";
+     private static final String INTERNAL="  Recent tasks:\n",VISIBLE="  Visible recent tasks (most recent first):\n";
+     private static final Pattern HEAD=Pattern.compile("(?m)^  \\* Recent #([0-9]+): (Task\\{([0-9a-f]+) #([0-9]+) [^{}\\r\\n]+\\})$");
+     private static final Pattern AGE=Pattern.compile("(?m)^    lastActiveTime=(0|[1-9][0-9]*) \\(inactive for (0|[1-9][0-9]*)s\\)$");
+@@ -492,6 +494,22 @@
+                 Row later=after.rows.get(r.fact.task);need(later!=null&&later.lastActive==r.lastActive&&later.age>=r.age
+                         &&later.age-r.age<=maxAgeAdvance,"PUBLIC_HISTORY_AGE_REVERSED_OR_JUMPED");}
+         }
++        /** A separately proved disappearance is not an owned task. The original
++         * own set still controls physical identity and retained-task checks. */
++        private void sameRemainingHistory(Snapshot after,Set<Integer> own,int absent,long maxAgeAdvance){
++            need(maxAgeAdvance>=0&&after!=null&&target.same(after.target)&&!own.contains(absent),"DETACHED_HISTORY_SCOPE");
++            need(selectedLaunchEvidence.isEmpty()&&after.selectedLaunchEvidence.isEmpty(),"DETACHED_HISTORY_DOMAIN");
++            sameRetained(after);census.requirePhysicalIdentities(after.census,own,target);
++            Set<Integer> beforeExcluded=runtimeExcluded(own),afterExcluded=after.runtimeExcluded(own);
++            beforeExcluded.add(absent);afterExcluded.add(absent);
++            need(history(beforeExcluded,true).equals(after.history(afterExcluded,true)),"PUBLIC_HISTORY_PROTECTED_CHANGED");
++            for(Row r:rows.values())if(!beforeExcluded.contains(r.fact.task)){
++                Row later=after.rows.get(r.fact.task);
++                need(later!=null&&later.lastActive==r.lastActive&&later.age>=r.age&&later.age-r.age<=maxAgeAdvance,
++                        "PUBLIC_HISTORY_AGE_REVERSED_OR_JUMPED");
++            }
++        }
++        private String remainingHistory(Set<Integer> own,int absent){Set<Integer> excluded=runtimeExcluded(own);excluded.add(absent);return history(excluded,true);}
+         public void requireSame(Snapshot after){requireSame(after,Long.MAX_VALUE);}
+         private void sameRetained(Snapshot after){
+             if(census.retainedForeign!=null)census.retainedForeign.same(after.census.retainedForeign);
+@@ -1268,6 +1286,137 @@
+     static DetachedObservation ownedDetachedObservation(ProfileOwnedTask.DetachedRecentRead read)throws Exception{
+         need(read!=null,"OWNED_RECENT_TYPED_HISTORY_REQUIRED");return new DetachedObservation(read);
+     }
++    private static boolean detachedShape(Snapshot snapshot,Row row,int ownerUid){
++        if(row==null)return false;
++        PublicOwnGroupPhysicalFence.RecentRecord r=row.fact;
++        return r.user==10&&r.uid/100000==10&&r.uid%100000>=10000&&r.uid!=snapshot.target.fullUid&&r.uid!=ownerUid
++                &&r.display==-1&&r.root==r.task&&!row.visible&&!row.hasTask&&!snapshot.census.hiddenLabels.containsKey(r.task)
++                &&"[]".equals(row.activities)
++                &&component(r.base)&&component(r.activity)&&r.base.split("/",2)[0].equals(r.activity.split("/",2)[0])
++                &&!r.base.startsWith(PublicRetiredForeignObservation.OWNER+"/")&&!r.base.startsWith(snapshot.target.packageName+"/")
++                &&optional("^    autoRemoveRecents=([^\\r\\n]*)$",row.body).equals("false isPersistable=true activityType=0")
++                &&optional("^    isTrimmable=([^\\r\\n]*)$",row.body).equals("true isForceHidden=false isForceExcludedFromRecents=false")
++                &&optional("^    mHasBeenVisible=([^\\r\\n]*)$",row.body).equals("false")
++                &&optional("^    isPerceptible=([^\\r\\n]*)$",row.body).equals("false")
++                &&optional("^    hasChildPipActivity=([^\\r\\n]*)$",row.body).equals("false")
++                &&!Pattern.compile("(?m)^\\s*mRootProcess=").matcher(row.body).find();
++    }
++    private static Set<Integer> detachedEligibleIds(Snapshot s,int ownerUid){
++        Set<Integer> ids=new LinkedHashSet<Integer>();for(Row row:s.rows.values())if(detachedShape(s,row,ownerUid))ids.add(row.fact.task);
++        return ids;
++    }
++    /** Future ordinary General sessions only. Unsupported histories keep the
++     * existing strict policy. A failed complete join is not downgraded. */
++    static Baseline ordinaryGeneralBaseline(Snapshot admitted,PublicOwnGroupPolicy.Scope scope,
++            long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
++        need(scope!=null&&clock!=null&&scope.targetSha256.equals(admitted.target.sha256),"DETACHED_HISTORY_GENERAL_SCOPE");
++        Set<Integer> candidates=detachedEligibleIds(admitted,scope.appUid);
++        if(!admitted.dormant.isEmpty()||!admitted.selectedLaunchEvidence.isEmpty()||admitted.census.requiresRetiredRead()
++                ||admitted.census.retainedForeign!=null||candidates.size()!=1)return new Baseline(admitted,clock.getAsLong());
++        int id=candidates.iterator().next();Row row=admitted.rows.get(id);
++        // historyCandidateIds is only the omitted-Visible provisional domain.
++        // A complete Visible section already parses the same detached record.
++        // No other unresolved candidate is admitted by this separate join.
++        if(!Collections.singleton(id).containsAll(admitted.census.historyCandidateIds()))return new Baseline(admitted,clock.getAsLong());
++        if(!detachedShape(admitted,row,scope.appUid))return new Baseline(admitted,clock.getAsLong());
++        PublicDetachedHistoryJoin read=PublicDetachedHistoryJoin.capture(admitted.raw,admitted.target,scope,id,row.fact.token,began,deadline,clock);
++        JSONObject bytes=read.data();long published=clock.getAsLong();
++        need(published>=GeneralAppContract.number(bytes,"finished_elapsed_ms")&&published-began<1500
++                &&published<GeneralAppContract.number(bytes,"deadline_elapsed_ms"),"DETACHED_HISTORY_BASELINE_DEADLINE");
++        Baseline result=new Baseline(admitted,published);
++        result.detachedScope=scope;result.detachedId=id;result.detachedToken=row.fact.token;
++        result.detachedFirst=result.detachedLast=bytes;
++        long ready=clock.getAsLong();need(ready>=published&&ready-began<1500&&ready<GeneralAppContract.number(bytes,"deadline_elapsed_ms"),
++                "DETACHED_HISTORY_BASELINE_DEADLINE");return result;
++    }
++    /** Replay is evidence-only. It does not create a live context, action
++     * capability, owner set, or a recoverable baseline. */
++    private static Snapshot detachedRecorded(JSONObject read,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,
++            int id,String token)throws Exception{
++        Set<Integer> attached=PublicDetachedHistoryJoin.validate(read,target,scope,id,token);
++        String raw=read.getString("recents");
++        HistoryContext context=new HistoryContext(raw,target,attached,null);
++        Snapshot result=new Snapshot(raw,target,null,null,null,null,null,null,context);
++        need(result.dormant.isEmpty()&&result.selectedLaunchEvidence.isEmpty()&&!result.census.requiresRetiredRead()
++                &&result.census.retainedForeign==null,"DETACHED_HISTORY_REPLAY_DOMAIN");return result;
++    }
++    private static Set<Integer> detachedIds(JSONArray a)throws Exception{
++        need(a.length()<=4096,"DETACHED_HISTORY_ID_BOUND");Set<Integer> ids=new LinkedHashSet<Integer>();
++        for(int i=0;i<a.length();i++){Object value=a.get(i);need(value instanceof Integer||value instanceof Long,"DETACHED_HISTORY_ID_TYPE");
++            long id=((Number)value).longValue();need(id>0&&id<=Integer.MAX_VALUE&&ids.add((int)id),"DETACHED_HISTORY_ID");}return ids;
++    }
++    /** Only callers that already validated the original normal-General close
++     * or completed-General origin may use this proof. Independent current
++     * absence, model cleanup, scope retirement and action guards remain separate. */
++    public static void requireDetachedHistoryCustody(JSONObject h,ProfileInstallation target,PublicOwnGroupPolicy.Scope scope,
++            Set<Integer> expectedOwned,long observed)throws Exception{
++        GeneralAppContract.keys(h,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved",
++                "history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen",
++                "unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256",
++                "current_protected_history_sha256","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
++                "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
++                "remaining_nonphysical_history_preserved","remaining_protected_history_sha256","current_remaining_protected_history_sha256",
++                "detached_absent_ids","loss_actor","system_trimming_established","agent_causation_established","foreign_removal_authority","detached_loss_archive");
++        need(DETACHED_CUSTODY.equals(h.getString("schema"))&&target.sha256.equals(h.getString("target_sha256"))
++                &&scope.targetSha256.equals(target.sha256)&&expectedOwned!=null&&expectedOwned.size()>=2
++                &&"nonphysical_except_one_proven_detached_loss".equals(h.getString("history_preservation_scope")),"DETACHED_HISTORY_CUSTODY_DOMAIN");
++        for(String key:new String[]{"history_refusal_latched","foreign_dormant_history_preserved","nonphysical_history_preserved","physical_history_frozen",
++                "serialized_task_ids_grant_authority","system_trimming_established","agent_causation_established","foreign_removal_authority"})
++            need(Boolean.FALSE.equals(h.get(key)),"DETACHED_HISTORY_FALSE_CLAIM");
++        for(String key:new String[]{"owned_target_absent","remaining_nonphysical_history_preserved"})need(Boolean.TRUE.equals(h.get(key)),"DETACHED_HISTORY_INCOMPLETE");
++        need(h.get("history_refusal_reason")==JSONObject.NULL&&"unknown".equals(h.getString("loss_actor"))
++                &&h.get("unrelated_physical_history_changes_observed") instanceof Boolean&&h.get("recents_presentation_changes_observed") instanceof Boolean,
++                "DETACHED_HISTORY_FLAGS");
++        Set<Integer> baseline=detachedIds(h.getJSONArray("baseline_task_ids")),own=detachedIds(h.getJSONArray("owned_task_ids")),lost=detachedIds(h.getJSONArray("detached_absent_ids"));
++        need(own.equals(expectedOwned)&&Collections.disjoint(baseline,own)&&lost.size()==1&&baseline.containsAll(lost)
++                &&Collections.disjoint(lost,own),"DETACHED_HISTORY_MEMBERSHIP");int id=lost.iterator().next();
++        JSONObject a=PublicDetachedHistoryJoin.unpack(h.getJSONObject("detached_loss_archive"));
++        GeneralAppContract.keys(a,"schema","detached_task_id","detached_task_token","first","loss_before","loss_after","current");
++        need("hepta.public-detached-history-archive.v1".equals(a.getString("schema"))&&GeneralAppContract.number(a,"detached_task_id")==id,"DETACHED_HISTORY_ARCHIVE_DOMAIN");
++        String token=a.getString("detached_task_token");
++        Snapshot first=detachedRecorded(a.getJSONObject("first"),target,scope,id,token),prior=detachedRecorded(a.getJSONObject("loss_before"),target,scope,id,token),
++                removed=detachedRecorded(a.getJSONObject("loss_after"),target,scope,id,token),current=detachedRecorded(a.getJSONObject("current"),target,scope,id,token);
++        need(first.census.allIds.equals(baseline)&&detachedEligibleIds(first,scope.appUid).equals(Collections.singleton(id))
++                &&detachedEligibleIds(prior,scope.appUid).equals(Collections.singleton(id))
++                &&Collections.singleton(id).containsAll(first.census.historyCandidateIds())
++                &&Collections.singleton(id).containsAll(prior.census.historyCandidateIds())
++                &&detachedShape(first,first.rows.get(id),scope.appUid)&&detachedShape(prior,prior.rows.get(id),scope.appUid)
++                &&first.rows.get(id).fact.token.equals(token)&&prior.rows.get(id).fact.token.equals(token)
++                &&!removed.census.allIds.contains(id)&&!current.census.allIds.contains(id),"DETACHED_HISTORY_SHAPE_OR_REAPPEARANCE");
++        for(Snapshot x:new Snapshot[]{first,prior,removed,current}){
++            x.requireForeign(own);for(Map.Entry<Integer,String> t:x.tokens.entrySet())need(t.getKey()==id||!token.equals(t.getValue()),"DETACHED_HISTORY_TOKEN_REUSED");
++        }
++        long before=GeneralAppContract.number(h,"baseline_elapsed_ms"),after=GeneralAppContract.number(h,"current_elapsed_ms"),
++                firstTime=GeneralAppContract.number(a.getJSONObject("first"),"finished_elapsed_ms"),
++                priorTime=GeneralAppContract.number(a.getJSONObject("loss_before"),"finished_elapsed_ms"),
++                removedTime=GeneralAppContract.number(a.getJSONObject("loss_after"),"finished_elapsed_ms"),
++                currentTime=GeneralAppContract.number(a.getJSONObject("current"),"finished_elapsed_ms");
++        need(before>=firstTime&&before<GeneralAppContract.number(a.getJSONObject("first"),"deadline_elapsed_ms")
++                &&before>=scope.createdElapsedMs&&before<=after&&before<=GeneralAppContract.number(a.getJSONObject("loss_after"),"started_elapsed_ms")
++                &&priorTime>=firstTime&&removedTime>=priorTime&&currentTime>=removedTime&&after>=currentTime
++                &&after<GeneralAppContract.number(a.getJSONObject("current"),"deadline_elapsed_ms")
++                &&after<=observed&&after<scope.expiresElapsedMs,"DETACHED_HISTORY_CLOCK");
++        String[] ordered={"first","loss_before","loss_after","current"};
++        for(int index=1;index<ordered.length;index++){
++            JSONObject previous=a.getJSONObject(ordered[index-1]),next=a.getJSONObject(ordered[index]);
++            if(!canonical(previous).equals(canonical(next)))
++                need(GeneralAppContract.number(previous,"finished_elapsed_ms")<=GeneralAppContract.number(next,"started_elapsed_ms")
++                        &&(index!=1||before<=GeneralAppContract.number(next,"started_elapsed_ms")),"DETACHED_HISTORY_JOIN_ORDER");
++        }
++        first.sameProtectedHistory(prior,own,Baseline.ageBudget(firstTime,priorTime));
++        first.sameRemainingHistory(removed,own,id,Baseline.ageBudget(firstTime,removedTime));
++        prior.sameRemainingHistory(removed,own,id,Baseline.ageBudget(priorTime,removedTime));
++        first.sameRemainingHistory(current,own,id,Baseline.ageBudget(firstTime,currentTime));
++        removed.sameRemainingHistory(current,own,id,Baseline.ageBudget(removedTime,currentTime));
++        for(int owned:own)need(!current.census.allIds.contains(owned),"DETACHED_HISTORY_OWNED_REMAINS");
++        need(first.census.rawSha256.equals(h.getString("baseline_raw_sha256"))&&current.census.rawSha256.equals(h.getString("current_raw_sha256"))
++                &&ProfileIdentity.sha(first.history(own)).equals(h.getString("nonowned_history_sha256"))
++                &&ProfileIdentity.sha(first.protectedHistory(own)).equals(h.getString("protected_history_sha256"))
++                &&ProfileIdentity.sha(current.protectedHistory(own)).equals(h.getString("current_protected_history_sha256"))
++                &&ProfileIdentity.sha(first.remainingHistory(own,id)).equals(h.getString("remaining_protected_history_sha256"))
++                &&ProfileIdentity.sha(current.remainingHistory(own,id)).equals(h.getString("current_remaining_protected_history_sha256"))
++                &&h.getString("remaining_protected_history_sha256").equals(h.getString("current_remaining_protected_history_sha256")),"DETACHED_HISTORY_DIGEST");
++    }
+     public static final class Baseline implements ProfileOwnedTask.PublicRecentHistory {
+         private final Snapshot first;private Snapshot last;private final Set<Integer> originalIds;
+         private final Set<String> originalTokens;private final Map<Integer,String> ownedTokens=new LinkedHashMap<Integer,String>();
+@@ -1284,6 +1433,10 @@
+         private ProfileOwnedTask.PhysicalPresentationReadChanged physicalPending,physicalOffer;
+         private boolean physicalReadOffered,physicalReplacementEntered;
+         private Map<String,Object> physicalReadDiagnostic=Collections.emptyMap();
++        private PublicOwnGroupPolicy.Scope detachedScope;
++        private int detachedId=-1;private String detachedToken;
++        private JSONObject detachedFirst,detachedLast,detachedLossBefore,detachedLossAfter,detachedArchive;
++        private boolean detachedLost;
+         public Baseline(Snapshot admitted,long elapsed){need(admitted!=null&&!admitted.rejectedProjection&&!admitted.recordedSelected&&elapsed>=0,"PUBLIC_HISTORY_BASELINE_MISSING");
+             need(admitted.census.historyCandidateIds().isEmpty()&&!admitted.census.requiresRetiredRead()||!admitted.currentReadEvidence.isEmpty(),"PUBLIC_HISTORY_CURRENT_CANDIDATE_READ_REQUIRED");admitted.requireForeign(NONE);first=admitted;last=admitted;firstAt=lastAt=elapsed;
+             need(admitted.selectedLaunchEvidence.isEmpty()||admitted.census.allIds.size()<=SelectedUnassignedRecents.MAX_BASELINE_IDS,
+@@ -1298,7 +1451,7 @@
+                     :currentDormantHistory()?currentTargetHistory(raw,target,live,began,deadline,clock)
+                     :currentAbsence(raw,target,live,began,deadline,clock);
+         }
+-        @Override public synchronized boolean requiresCurrentRead(){return preservedSelectedHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
++        @Override public synchronized boolean requiresCurrentRead(){return detachedScope!=null||preservedSelectedHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
+         public synchronized Set<Integer> originalIds(){return originalIds;}
+         /** Read-only comparison for a never-launched General custodian. Unlike
+          * normal observation this cannot clear/advance a failed baseline or
+@@ -1482,7 +1635,7 @@
+                 next=currentUnassignedHistory()?currentSelectedHistory(raw,target,global,began,deadline,clock,first.selectedUnassigned)
+                         :currentTargetHistory(raw,target,global,began,deadline,clock);
+                 for(int id:retained.keySet())need(!next.census.allIds.contains(id),"PUBLIC_HISTORY_OWNED_TARGET_RECENT_REMAINS");
+-                elapsed=clock.getAsLong();observeHistory(next,NONE,elapsed);
++                elapsed=clock.getAsLong();observeDetachedHistory(next,NONE,elapsed,began,deadline,clock);
+             }catch(Exception error){latchFirstRefusal(error,raw,target,null,null,-1,elapsed,"require_current_target_absent",next,NONE);throw error;}
+         }
+         @Override public synchronized void observeCurrentParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+@@ -1611,7 +1764,7 @@
+                 need(row.display!=display&&!own.contains(row.root),"PUBLIC_HISTORY_FOREIGN_ON_OWNED_DISPLAY");
+             for(Map.Entry<Integer,String> token:next.tokens.entrySet())if(!own.contains(token.getKey()))
+                 need(!ownedTokens.containsValue(token.getValue()),"PUBLIC_HISTORY_OWNED_TOKEN_REUSED");
+-            diagnosticStage="FOREIGN_POLICY";next.requireForeign(own);observeHistory(next,own,elapsed);
++            diagnosticStage="FOREIGN_POLICY";next.requireForeign(own);observeDetachedHistory(next,own,elapsed,began,deadline,clock);
+             if(physicalPending!=null){physicalPending=null;recordPhysicalRead("STRICT_REPLACEMENT_COMPLETED",true);}
+             }catch(Exception error){
+                 if(!initializationProbe&&!failed&&!physicalReadOffered&&physicalPending==null
+@@ -1789,12 +1942,61 @@
+             last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
+         }
+         private void observeHistory(Snapshot next,Set<Integer> own,long elapsed){
++            need(detachedScope==null,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
+             need(next!=null&&!next.rejectedProjection,"PUBLIC_HISTORY_REJECTED_PROJECTION_NOT_ADMISSION");
+             diagnosticStage="BASELINE_COMPARE";first.sameProtectedHistory(next,own,ageBudget(firstAt,elapsed));
+             diagnosticStage="LAST_COMPARE";last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
+             physicalHistoryChanged|=!last.physicalHistory(own).equals(next.physicalHistory(own));
+             presentationChanged|=!last.census.recentsPresentation().equals(next.census.recentsPresentation())||last.hiddenField!=next.hiddenField;
+             last=next;lastAt=elapsed;
++        }
++        private void observeDetachedHistory(Snapshot next,Set<Integer> own,long elapsed,long began,long deadline,
++                java.util.function.LongSupplier clock)throws Exception{
++            if(detachedScope==null){observeHistory(next,own,elapsed);return;}
++            need(next!=null&&!next.rejectedProjection&&clock!=null&&began>=0,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
++            PublicDetachedHistoryJoin live=PublicDetachedHistoryJoin.capture(next.raw,first.target,detachedScope,detachedId,detachedToken,began,deadline,clock);
++            compareDetachedHistory(next,own,clock.getAsLong(),live,clock);
++        }
++        private void compareDetachedHistory(Snapshot next,Set<Integer> own,long elapsed,PublicDetachedHistoryJoin live,
++                java.util.function.LongSupplier clock)throws Exception{
++            need(live!=null&&detachedScope!=null,"DETACHED_HISTORY_CURRENT_JOIN_REQUIRED");
++            JSONObject read=live.data();PublicDetachedHistoryJoin.validate(read,first.target,detachedScope,detachedId,detachedToken);
++            need(next.raw.equals(read.getString("recents"))&&elapsed>=GeneralAppContract.number(read,"finished_elapsed_ms")
++                    &&elapsed<GeneralAppContract.number(read,"deadline_elapsed_ms")
++                    &&GeneralAppContract.number(read,"started_elapsed_ms")>=lastAt,"DETACHED_HISTORY_CURRENT_JOIN_REBOUND");
++            requireCurrent(elapsed);
++            boolean absent=!next.census.allIds.contains(detachedId);
++            need(!detachedLost||absent,"DETACHED_HISTORY_REAPPEARED");
++            for(Map.Entry<Integer,String> row:next.tokens.entrySet())need(row.getKey()==detachedId||!detachedToken.equals(row.getValue()),"DETACHED_HISTORY_TOKEN_REUSED");
++            JSONObject archive=null,beforeLoss=detachedLossBefore,afterLoss=detachedLossAfter;
++            if(absent){
++                // Only an actual retained root/leaf pair may enter this new
++                // ordinary General domain. Never admit an unlaunched close.
++                need(retained.size()>=2&&!retained.containsKey(detachedId),"DETACHED_HISTORY_OWNED_PAIR_REQUIRED");
++                if(!detachedLost){
++                    need(detachedShape(last,last.rows.get(detachedId),detachedScope.appUid),"DETACHED_HISTORY_PRIOR_NOT_DETACHED");
++                    beforeLoss=detachedLast;afterLoss=read;
++                }
++                diagnosticStage="BASELINE_COMPARE";first.sameRemainingHistory(next,own,detachedId,ageBudget(firstAt,elapsed));
++                diagnosticStage="LAST_COMPARE";last.sameRemainingHistory(next,own,detachedId,ageBudget(lastAt,elapsed));
++                archive=PublicDetachedHistoryJoin.pack(new JSONObject().put("schema","hepta.public-detached-history-archive.v1")
++                        .put("detached_task_id",detachedId).put("detached_task_token",detachedToken).put("first",detachedFirst)
++                        .put("loss_before",beforeLoss).put("loss_after",afterLoss).put("current",read));
++            }else{
++                need(detachedShape(next,next.rows.get(detachedId),detachedScope.appUid),"DETACHED_HISTORY_NOT_DETACHED");
++                diagnosticStage="BASELINE_COMPARE";first.sameProtectedHistory(next,own,ageBudget(firstAt,elapsed));
++                diagnosticStage="LAST_COMPARE";last.sameProtectedHistory(next,own,ageBudget(lastAt,elapsed));
++            }
++            // Commit only after both original interval comparisons and the
++            // bounded complete evidence encoding succeeded. No latch reset.
++            boolean physicalChanged=!last.physicalHistory(own).equals(next.physicalHistory(own));
++            boolean presentationDelta=!last.census.recentsPresentation().equals(next.census.recentsPresentation())||last.hiddenField!=next.hiddenField;
++            long committed=clock.getAsLong(),started=GeneralAppContract.number(read,"started_elapsed_ms");
++            need(committed>=elapsed&&committed-started<1500&&committed<GeneralAppContract.number(read,"deadline_elapsed_ms"),
++                    "DETACHED_HISTORY_COMMIT_DEADLINE");
++            physicalHistoryChanged|=physicalChanged;presentationChanged|=presentationDelta;
++            last=next;lastAt=committed;detachedLast=read;
++            if(absent){detachedLost=true;detachedLossBefore=beforeLoss;detachedLossAfter=afterLoss;detachedArchive=archive;}
+         }
+         /** Preserve the rejected initialization sample without committing it or
+          * resetting a failed Baseline. This is private diagnostic data only. */
+@@ -2139,7 +2341,18 @@
+             out.put("baseline_raw_sha256",first.census.rawSha256);out.put("current_raw_sha256",last.census.rawSha256);
+             out.put("nonowned_history_sha256",ProfileIdentity.sha(first.history(retained.keySet())));
+             out.put("baseline_task_ids",new ArrayList<Integer>(originalIds));out.put("owned_task_ids",new ArrayList<Integer>(retained.keySet()));
+-            out.put("owned_target_absent",ownedAbsent());out.put("serialized_task_ids_grant_authority",false);return Collections.unmodifiableMap(out);}
++            out.put("owned_target_absent",ownedAbsent());out.put("serialized_task_ids_grant_authority",false);
++            if(detachedLost){
++                out.put("schema",DETACHED_CUSTODY);out.put("foreign_dormant_history_preserved",false);out.put("nonphysical_history_preserved",false);
++                out.put("history_preservation_scope","nonphysical_except_one_proven_detached_loss");out.put("remaining_nonphysical_history_preserved",!failed);
++                out.put("remaining_protected_history_sha256",ProfileIdentity.sha(first.remainingHistory(retained.keySet(),detachedId)));
++                out.put("current_remaining_protected_history_sha256",ProfileIdentity.sha(last.remainingHistory(retained.keySet(),detachedId)));
++                out.put("detached_absent_ids",Collections.singletonList(detachedId));out.put("loss_actor","unknown");
++                out.put("system_trimming_established",false);out.put("agent_causation_established",false);out.put("foreign_removal_authority",false);
++                try{out.put("detached_loss_archive",new JSONObject(detachedArchive.toString()));}
++                catch(Exception error){throw new IllegalArgumentException("DETACHED_HISTORY_ARCHIVE_UNAVAILABLE",error);}
++            }
++            return Collections.unmodifiableMap(out);}
+     }
+     /** Rejoin every complete current foreign observation to these exact recents
+      * bytes. A prior scoped snapshot/serialized receipt cannot stand in for it. */
+--- a/source/src/org/trillionnium/hepta/local/ActionDecision.java
++++ b/source/src/org/trillionnium/hepta/local/ActionDecision.java
+@@ -196,6 +196,17 @@
+         ObservedTargetLabels.requireProjectedLabel(label);
+         return new ActionDecision("click",observation,GeneralAppCalculatorResult.PACKAGE,null,GENERAL_APP_ACTION_SCHEMA,
+                 node,label,null,null,null,null,"Authorized calculate key; not a model click",
++                -1,-1,0,null,0,origin);
++    }
++
++    /** Closed original search_flights arrival child; model JSON cannot construct it. */
++    static ActionDecision flightCityWorkflowChild(GeneralAppFlightCityTool.Child origin,String observation,String node,String label){
++        if(origin==null||observation==null||!OBSERVATION_ID.matcher(observation).matches()
++                ||node==null||!NODE_ID.matcher(node).matches()||label==null||label.isEmpty())
++            throw new IllegalArgumentException("invalid live typed flight arrival child");
++        ObservedTargetLabels.requireProjectedLabel(label);
++        return new ActionDecision("click",observation,CtripFlightFields.PACKAGE,null,GENERAL_APP_ACTION_SCHEMA,
++                node,label,null,null,null,null,"Original search_flights arrival child; not another model decision",
+                 -1,-1,0,null,0,origin);
+     }
+ 
+--- a/source/src/org/trillionnium/hepta/local/BackgroundSession.java
++++ b/source/src/org/trillionnium/hepta/local/BackgroundSession.java
+@@ -2124,22 +2124,23 @@
+                     ||!Boolean.TRUE.equals(task.get("recents_absent")))throw new IOException("profile leaf cleanup differs");
+             ownedIds.add(id);ownedIds.add(parent);
+         }
+-        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched);
++        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched,general!=null);
+         return new JSONObject(proof.toString());
+     }
+     static JSONObject checkedContactsReadOnlyCleanup(JSONObject response,org.trillionnium.hepta.background.ContactsReadOnlyPlan plan,
+             PublicOwnGroupPolicy.Scope scope,String generation,int display,boolean launched)throws Exception{
+         Set<Integer> owned=org.trillionnium.hepta.background.ContactsReadOnlyEvidence.cleanup(response,plan,scope,generation,display,launched,SystemClock.elapsedRealtime());
+         JSONObject proof=response.getJSONObject("profile_cleanup");
+-        checkedPublicProfileHistory(response,proof,scope,plan.selected,generation,display,owned,false);
++        checkedPublicProfileHistory(response,proof,scope,plan.selected,generation,display,owned,false,false);
+         return new JSONObject(proof.toString());
+     }
+     /** Consume only the public broker's terminal custody projection. Serialized
+      * task IDs do not become removal authority or an independent Binder census.
+      * A refused business operation may still carry a confirmed RELEASED cleanup. */
+     private static void checkedPublicProfileHistory(JSONObject response,JSONObject proof,PublicOwnGroupPolicy.Scope scope,
+-            ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched)throws Exception{
++            ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched,boolean normalGeneral)throws Exception{
+         JSONObject history=proof.getJSONObject("public_foreign_recent_history");
++        boolean detachedLoss=org.trillionnium.hepta.background.PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.getString("schema"));
+         boolean unassigned=org.trillionnium.hepta.background.SelectedUnassignedRecents.CUSTODY.equals(history.getString("schema"));
+         boolean preserved="hepta.public-profile-history-custody.v3".equals(history.getString("schema"));
+         boolean concurrent=unassigned||preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
+@@ -2148,6 +2149,7 @@
+         // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
+         String expectedScope=("hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))
+                 ||"hepta.contacts-readonly-cleanup.v2".equals(proof.getString("schema")))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
++                :detachedLoss?org.trillionnium.hepta.background.PublicProfileRecentHistory.DETACHED_SCOPE
+                 :unassigned?"owned_target_only_with_preserved_selected_unassigned_history"
+                 :releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
+                 :preserved?"owned_target_only_with_preserved_target_dormant_history"
+@@ -2175,6 +2177,11 @@
+                 ||!Boolean.FALSE.equals(response.get("profile_custody_retained"))
+                 ||!expectedScope.equals(proof.getString("recents_absence_scope")))
+             throw new IOException("public profile cleanup scope differs");
++        if(detachedLoss){
++            if(!normalGeneral||releasedUndispatched||ownedIds.size()<2)throw new IOException("detached history requires original normal General close");
++            org.trillionnium.hepta.background.PublicProfileRecentHistory.requireDetachedHistoryCustody(history,target,scope,ownedIds,SystemClock.elapsedRealtime());
++            return;
++        }
+         if(concurrent)requireProfileFields(historyFields,"schema","target_sha256","foreign_dormant_history_preserved","history_refusal_latched",
+                 "history_refusal_reason","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
+                 "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
+--- a/source/src/org/trillionnium/hepta/local/FlightArrivalCityWorkflow.java
++++ b/source/src/org/trillionnium/hepta/local/FlightArrivalCityWorkflow.java
+@@ -0,0 +1,289 @@
++package org.trillionnium.hepta.local;
++
++import java.util.Arrays;
++import org.json.JSONArray;
++import org.json.JSONObject;
++
++/** Finite arrival-city transition data and sequencing. IO retains every live
++ * capability. JSON, a fixture and a selected label never authorize input.
++ * Only the observed initial domestic destination picker is supported. */
++final class FlightArrivalCityWorkflow {
++    static final String SCHEMA="hepta.flight-arrival-city-workflow.v1";
++    static final int MAX_INPUTS=2,MAX_READS_PER_STAGE=4;
++    static final long MAX_MILLIS=20000;
++    static final String OPEN="open_arrival",SELECT="select_arrival",READBACK="readback";
++    private static final String P=CtripFlightFields.PREFIX;
++    private FlightArrivalCityWorkflow(){}
++
++    interface Frame extends AutoCloseable {
++        JSONObject source();
++        void requireOpen()throws Exception;
++        void close();
++    }
++    interface IO {
++        long now();
++        void requireCurrent()throws Exception;
++        Frame capture()throws Exception;
++        void pause(long millis)throws Exception;
++        JSONObject dispatch(Frame source,Candidate candidate,int ordinal)throws Exception;
++    }
++    static final class Candidate {
++        final String phase,node,label,path;
++        Candidate(String phase,String node,String label,String path){
++            this.phase=phase;this.node=node;this.label=label;this.path=path;
++        }
++        JSONObject evidence()throws Exception{return new JSONObject().put("phase",phase)
++                .put("node_id",node).put("node_path",path).put("node_label",label)
++                .put("serialized_record_grants_authority",false);}
++    }
++    static final class Plan {
++        final String owner;
++        final JSONObject fields,source,before;
++        final Candidate open;
++        private Plan(String owner,JSONObject fields,JSONObject source,JSONObject before,Candidate open)throws Exception{
++            this.owner=owner;this.fields=copy(fields);this.source=copy(source);this.before=copy(before);this.open=open;
++        }
++    }
++    /** Eligibility before the tool starts. Unsupported pages stay in the
++     * unchanged generic loop; no such fallback exists inside execute(). */
++    static Plan initial(String owner,JSONObject fields,JSONObject source)throws Exception{
++        requireFields(owner,fields);requireSource(source);
++        need(GeneralAppSearchProposal.Spec.parse(owner,CtripFlightFields.PACKAGE).ownerSha.equals(source.getString("owner_sha256")),"ORIGINAL_OWNER_HASH");
++        requireRequest(fields,source.getJSONObject("flight_result").getJSONObject("request"));
++        CtripFlightFields.Page page=CtripFlightFields.inspect(source.getJSONArray("nodes"),source.getInt("window_id"));
++        if(!CtripFlightFields.FORM.equals(page.phase)||page.form==null)return null;
++        CtripFlightFields.Form f=page.form;
++        if(!fields.getString("from").equals(f.from.text)||fields.getString("to").equals(f.to.text))return null;
++        requirePassengers(f);complete(page.tree);
++        GeneralAppObservation.FlightFormNavigation nav=GeneralAppObservation.FlightFormNavigation.inspect(
++                owner,CtripFlightFields.PACKAGE,10,GeneralAppCalendarDateTool.CTRIP_VERSION,
++                GeneralAppCalendarDateTool.CTRIP_APK,source.getJSONArray("nodes"),source.getInt("window_id"));
++        if(!nav.offersCity(f.to.id))return null;
++        return new Plan(owner,fields,source,values(f),new Candidate(OPEN,f.to.id,nav.labels.get(f.to.id),f.to.path));
++    }
++    static void requireFields(String owner,JSONObject fields)throws Exception{
++        GeneralAppSearchProposal.Spec spec=GeneralAppSearchProposal.Spec.parse(owner,CtripFlightFields.PACKAGE);
++        need(spec!=null&&"search_flights".equals(spec.tool),"ORIGINAL_FLIGHT_FIELDS");
++        spec.parseProposal(fields.toString());
++    }
++    static Candidate current(Plan plan,String phase,JSONArray nodes,int window)throws Exception{
++        if(OPEN.equals(phase)){
++            CtripFlightFields.Page page=CtripFlightFields.inspect(nodes,window);
++            need(CtripFlightFields.FORM.equals(page.phase)&&page.form!=null,"CURRENT_COMPLETE_FORM");
++            complete(page.tree);requirePassengers(page.form);
++            need(values(page.form).toString().equals(plan.before.toString()),"CURRENT_FORM_VALUES_CHANGED");
++            GeneralAppObservation.FlightFormNavigation nav=GeneralAppObservation.FlightFormNavigation.inspect(
++                    plan.owner,CtripFlightFields.PACKAGE,10,GeneralAppCalendarDateTool.CTRIP_VERSION,
++                    GeneralAppCalendarDateTool.CTRIP_APK,nodes,window);
++            need(nav.offersCity(page.form.to.id),"CURRENT_ARRIVAL_NOT_OFFERED");
++            return new Candidate(OPEN,page.form.to.id,nav.labels.get(page.form.to.id),page.form.to.path);
++        }
++        need(SELECT.equals(phase),"UNKNOWN_PHASE");
++        return picker(nodes,window,plan.fields.getString("to"));
++    }
++    /** Structural role from the retained real destination picker. It neither
++     * recognizes search results nor offers typing, scrolling or another city. */
++    static Candidate picker(JSONArray rows,int window,String city)throws Exception{
++        need(city!=null&&city.matches("[\\p{IsHan}]{2,12}")
++                &&!GeneralAppActionPolicy.confirmationRequiredFields(city,"",""),"LITERAL_CITY_REQUIRED");
++        CtripFlightFields.Tree t=new CtripFlightFields.Tree(rows,window);complete(t);
++        need(!t.has(P+"bt_submit_inquire")&&!t.has(P+"calendar_month_title_left_tv")
++                &&!t.has("单程列表页")&&!t.has(P+"llLogin")&&!t.has(P+"bLoginBtn")
++                &&!t.has(P+"tvDoLogin")&&!t.has(P+"sdk_dis_ad_close")
++                &&!t.has(P+"common_boot_permission_content_tv"),"PICKER_DOMAIN");
++        CtripFlightFields.Node root=t.path("0"),backdrop=t.id(P+"flight_layer_bg_anim_view"),panel=t.id(P+"flight_layer_pull_down_view");
++        CtripFlightFields.Node content=t.id(P+"city_list_content_container"),title=t.id(P+"city_list_main_title");
++        CtripFlightFields.Node input=t.id(P+"et_input"),group=t.id(P+"group_top_multi_city_and_search");
++        CtripFlightFields.Node coordinator=t.id(P+"coordinator"),tabs=t.id(P+"city_list_main_tab"),list=t.id(P+"flight_city_list_view");
++        // The real picker reuses hot_city_title for 热门地区. Bind the
++        // unique literal 热门推荐 header, then its exact direct card.
++        CtripFlightFields.Node hot=null;
++        for(CtripFlightFields.Node n:t.nodes)if((P+"hot_city_title").equals(n.resource)&&"热门推荐".equals(n.text)){
++            need(hot==null,"AMBIGUOUS_HOT_CITY_HEADER");hot=n;
++        }
++        need(hot!=null,"MISSING_HOT_CITY_HEADER");CtripFlightFields.Node card=t.byId.get(hot.parent);
++        need("android.widget.FrameLayout".equals(root.clazz)&&root.parent.isEmpty()&&root.children==2
++                &&root.usable()&&root.id.equals(backdrop.parent)&&root.id.equals(panel.parent)
++                &&"0/0".equals(backdrop.path)&&"0/1".equals(panel.path)
++                &&"android.view.View".equals(backdrop.clazz)&&"android.widget.LinearLayout".equals(panel.clazz)
++                &&panel.children==1&&panel.click()&&backdrop.click()&&panel.within(root)&&backdrop.within(root),"PICKER_ROOT");
++        need(content.parent.equals(panel.id)&&"android.view.ViewGroup".equals(content.clazz)&&content.children==5
++                &&content.within(panel)&&title.parent.equals(content.id)&&title.path.equals(content.path+"/2")
++                &&plain(title,"android.widget.TextView",false)&&"选择目的地".equals(title.text)
++                &&row(rows,title.id).getString("hint").isEmpty(),"DESTINATION_TITLE");
++        need(group.parent.equals(content.id)&&group.path.equals(content.path+"/3")
++                &&"android.widget.FrameLayout".equals(group.clazz)&&group.children==2
++                &&input.parent.equals(group.id)&&input.path.equals(group.path+"/1")
++                &&"android.widget.EditText".equals(input.clazz)&&input.usable()&&input.editable&&!input.password
++                &&input.children==0&&!row(rows,input.id).getBoolean("focused")&&!input.scrollable
++                &&"搜索城市/国家中英文或拼音".equals(input.text)
++                &&"搜索城市/国家中英文或拼音".equals(row(rows,input.id).getString("hint"))
++                &&row(rows,input.id).getBoolean("showing_hint_text"),"UNFILTERED_PICKER_SEARCH");
++        need(coordinator.parent.equals(content.id)&&coordinator.path.equals(content.path+"/4")
++                &&"android.view.ViewGroup".equals(coordinator.clazz)&&coordinator.children==3
++                &&tabs.parent.equals(coordinator.id)&&tabs.path.equals(coordinator.path+"/0")
++                &&"android.widget.HorizontalScrollView".equals(tabs.clazz)&&tabs.children==2
++                &&list.parent.equals(coordinator.id)&&list.path.equals(coordinator.path+"/1")
++                &&"android.widget.ListView".equals(list.clazz)&&list.usable()&&list.scrollable&&!list.editable
++                &&!list.clickable&&list.within(coordinator),"DOMESTIC_CITY_LIST");
++        CtripFlightFields.Node domestic=t.path(tabs.path+"/0"),international=t.path(tabs.path+"/1");
++        need("国内".equals(domestic.description)&&domestic.selected&&!domestic.clickable
++                &&"国际/中国港澳台".equals(international.description)&&!international.selected
++                &&domestic.parent.equals(tabs.id)&&international.parent.equals(tabs.id),"DOMESTIC_TAB");
++        need(card!=null&&card.parent.equals(list.id)&&"android.widget.LinearLayout".equals(card.clazz)
++                &&card.within(list)&&plain(hot,"android.widget.TextView",false)&&"热门推荐".equals(hot.text)
++                &&hot.path.equals(card.path+"/0"),"HOT_CITY_ROLE");
++        CtripFlightFields.Node exact=null;
++        for(CtripFlightFields.Node n:t.nodes){
++            need(!n.password,"PASSWORD_SURFACE");
++            if(n.visible&&city.equals(n.text)){need(exact==null,"AMBIGUOUS_LITERAL_CITY");exact=n;}
++        }
++        need(exact!=null&&plain(exact,"android.widget.TextView",true)&&exact.parent.equals(card.id)
++                &&exact.resource.isEmpty()&&exact.children==0&&exact.within(card)&&exact.within(list)
++                &&row(rows,exact.id).getString("hint").isEmpty()
++                &&!row(rows,exact.id).getBoolean("showing_hint_text")&&!row(rows,exact.id).getBoolean("heading")
++                &&!row(rows,exact.id).getBoolean("collection"),"UNIQUE_CURRENT_CITY_LEAF");
++        return new Candidate(SELECT,exact.id,city,exact.path);
++    }
++    private static boolean plain(CtripFlightFields.Node n,String clazz,boolean click){
++        return n!=null&&n.usable()&&clazz.equals(n.clazz)&&n.clickable==click&&!n.editable&&!n.password
++                &&!n.scrollable&&!n.selected&&!n.checkable&&!n.checked&&n.children==0&&n.description.isEmpty()
++                &&(!click||n.actions.contains(16))&&!n.actions.contains(32)&&!n.actions.contains(2097152)
++                &&!n.actions.contains(4096)&&!n.actions.contains(8192);
++    }
++    static JSONObject readback(Plan plan,JSONObject source)throws Exception{
++        requireSource(source);CtripFlightFields.Page page=CtripFlightFields.inspect(source.getJSONArray("nodes"),source.getInt("window_id"));
++        need(CtripFlightFields.FORM.equals(page.phase)&&page.form!=null,"RETURNED_COMPLETE_FORM");complete(page.tree);requirePassengers(page.form);
++        need(plan.fields.getString("from").equals(page.form.from.text)&&plan.fields.getString("to").equals(page.form.to.text),"RETURNED_ROUTE_DIFFERS");
++        return values(page.form).put("observation_id",source.getString("observation_id"))
++                .put("graph_sha256",source.getString("graph_sha256"));
++    }
++    private static void requirePassengers(CtripFlightFields.Form f){
++        need("1成人".equals(f.adults.text)&&"0儿童".equals(f.children.text)&&"0婴儿".equals(f.infants.text)
++                &&f.trip.selected&&f.economy.selected,"ORIGINAL_PASSENGER_CABIN_TRIP");
++    }
++    private static JSONObject values(CtripFlightFields.Form f)throws Exception{return new JSONObject()
++            .put("from",f.from.text).put("to",f.to.text).put("displayed_date",f.date.text)
++            .put("adults",f.adults.text).put("children",f.children.text).put("infants",f.infants.text)
++            .put("trip",f.trip.description).put("cabin",f.economy.description);}
++    static void requireSource(JSONObject source)throws Exception{
++        need(source!=null&&"hepta.general-app-observation.v1".equals(source.getString("schema"))
++                &&Boolean.TRUE.equals(source.get("complete"))&&CtripFlightFields.PACKAGE.equals(source.getString("package"))
++                &&source.getInt("display_id")>1&&source.getInt("physical_input_count")==0,"OWNED_COMPLETE_SOURCE");
++        JSONObject auth=source.optJSONObject("ordinary_authentication_surface_restriction");
++        need(auth!=null&&Boolean.FALSE.equals(auth.get("authentication_page")),"AUTHENTICATION_SURFACE");
++        JSONObject proof=source.getJSONObject("flight_result");
++        need(proof.getBoolean("supported")&&!"AUTHENTICATION_REQUIRED".equals(proof.optString("reason"))
++                &&!proof.optBoolean("actual_query_accepted"),"ORIGINAL_UNSUBMITTED_FLIGHT");
++        for(String key:Arrays.asList("task_id","generation","owner_sha256","authorization_sha256","target_sha256","package"))
++            need(source.getString(key).equals(proof.getString(key))&&source.getString(key).equals(auth.getString(key)),"SOURCE_PROOF_SCOPE");
++        JSONObject owned=source.getJSONObject("window_after");
++        need(source.getInt("display_id")==proof.getInt("display_id")&&source.getInt("display_id")==owned.getInt("display_id")
++                &&source.getInt("window_id")==owned.getInt("window_id")&&source.getInt("task_id_android")==owned.getInt("task_id")
++                &&owned.getInt("user_id")==10,"SOURCE_PROOF_WINDOW");
++    }
++    static void requireSameScope(JSONObject original,JSONObject current,long returnedAt,long now,long deadline)throws Exception{
++        requireSource(current);
++        for(String key:Arrays.asList("task_id","generation","owner_sha256","authorization_sha256","target_sha256","package"))
++            need(original.getString(key).equals(current.getString(key)),"SCOPE_"+key.toUpperCase(java.util.Locale.ROOT));
++        for(String key:Arrays.asList("display_id","task_id_android"))need(original.getInt(key)==current.getInt(key),"OWNED_TASK_CHANGED");
++        requireRequest(original.getJSONObject("flight_result").getJSONObject("request"),current.getJSONObject("flight_result").getJSONObject("request"));
++        JSONObject a=original.getJSONObject("window_after"),b=current.getJSONObject("window_after");
++        for(String key:Arrays.asList("display_id","task_id","parent_task_id","full_uid","user_id","user_serial"))
++            need(a.getInt(key)==b.getInt(key),"OWNERSHIP_CHANGED");
++        need(b.getInt("user_id")==10&&a.getString("task_token_id").equals(b.getString("task_token_id"))
++                &&!original.getString("observation_id").equals(current.getString("observation_id"))
++                &&current.getLong("started_elapsed_ms")>=returnedAt
++                &&current.getLong("finished_elapsed_ms")>=current.getLong("started_elapsed_ms")
++                &&current.getLong("finished_elapsed_ms")<=now&&now<deadline,"NEW_POST_ACTION_READ");
++    }
++    static JSONObject execute(Plan plan,IO io,Frame initial,long deadline,int firstStep)throws Exception{
++        JSONArray effects=new JSONArray(),reads=new JSONArray();String phase=OPEN;int calls=0;
++        try{
++            io.requireCurrent();initial.requireOpen();need(io.now()<deadline&&firstStep>0,"INITIAL_BUDGET");
++            Candidate first=current(plan,OPEN,initial.source().getJSONArray("nodes"),initial.source().getInt("window_id"));
++            calls++;JSONObject opened=io.dispatch(initial,first,firstStep);requireAccepted(opened);effects.put(opened);
++            phase=SELECT;boolean selected=false;JSONObject selectedReceipt=null,previousPicker=null;
++            Candidate previousCandidate=null;
++            for(int i=0;i<MAX_READS_PER_STAGE;i++){
++                pause(io,deadline);try(Frame frame=io.capture()){
++                    frame.requireOpen();io.requireCurrent();JSONObject source=frame.source();
++                    requireSameScope(plan.source,source,opened.getLong("finished_elapsed_ms"),io.now(),deadline);reads.put(read(source,phase));
++                    CtripFlightFields.Page page=CtripFlightFields.inspect(source.getJSONArray("nodes"),source.getInt("window_id"));
++                    if(CtripFlightFields.FORM.equals(page.phase)){
++                        need(previousPicker==null&&values(page.form).toString().equals(plan.before.toString()),"UNEXPECTED_FORM_AFTER_OPEN");continue;
++                    }
++                    Candidate target=picker(source.getJSONArray("nodes"),source.getInt("window_id"),plan.fields.getString("to"));
++                    if(previousPicker!=null){
++                        need(source.getInt("window_id")==previousPicker.getInt("window_id")
++                                &&target.node.equals(previousCandidate.node)&&target.path.equals(previousCandidate.path)
++                                &&target.label.equals(previousCandidate.label),"PICKER_CANDIDATE_IDENTITY_CHANGED");
++                    }
++                    // Only two consecutive complete graph/window reads may
++                    // prepare a Child. Changed geometry consumes the same four
++                    // read slots; no old candidate or action is rebound.
++                    boolean stable=previousPicker!=null
++                            &&source.getString("graph_sha256").equals(previousPicker.getString("graph_sha256"))
++                            &&source.getString("window_set_sha256").equals(previousPicker.getString("window_set_sha256"));
++                    reads.getJSONObject(reads.length()-1).put("stable_with_previous_complete_picker",stable);
++                    previousPicker=copy(source);previousCandidate=target;
++                    if(!stable)continue;
++                    calls++;selectedReceipt=io.dispatch(frame,target,firstStep+1);requireAccepted(selectedReceipt);effects.put(selectedReceipt);selected=true;break;
++                }
++            }
++            need(selected,"PICKER_NOT_READY_WITHIN_BOUND");phase=READBACK;
++            for(int i=0;i<MAX_READS_PER_STAGE;i++){
++                pause(io,deadline);try(Frame frame=io.capture()){
++                    frame.requireOpen();io.requireCurrent();JSONObject source=frame.source();
++                    requireSameScope(plan.source,source,selectedReceipt.getLong("finished_elapsed_ms"),io.now(),deadline);reads.put(read(source,phase));
++                    CtripFlightFields.Page page=CtripFlightFields.inspect(source.getJSONArray("nodes"),source.getInt("window_id"));
++                    if(CtripFlightFields.FORM.equals(page.phase))return terminal(effects,reads,calls,phase,true,null).put("form_readback",readback(plan,source));
++                    picker(source.getJSONArray("nodes"),source.getInt("window_id"),plan.fields.getString("to"));
++                }
++            }
++            throw new IllegalStateException("FLIGHT_CITY_RETURN_FORM_NOT_READY_WITHIN_BOUND");
++        }catch(Exception error){throw new Failure(error,terminal(effects,reads,calls,phase,false,error));}
++    }
++    static final class Failure extends Exception{
++        final JSONObject terminal;
++        Failure(Exception cause,JSONObject terminal){super("FLIGHT_CITY_WORKFLOW_STOPPED",cause);this.terminal=terminal;}
++    }
++    private static JSONObject terminal(JSONArray effects,JSONArray reads,int calls,String phase,boolean verified,Exception failure)throws Exception{
++        String code=failure==null?null:failure.getMessage();
++        if(code!=null&&!code.matches("FLIGHT_CITY_[A-Z0-9_]{1,120}"))code="FLIGHT_CITY_RUNTIME_REJECTED";
++        return new JSONObject().put("schema",SCHEMA).put("phase",phase).put("route_readback_verified",verified)
++                .put("arrival_only",true).put("departure_selection_supported",false).put("effects",effects).put("reads",reads)
++                .put("dispatch_calls",calls).put("maximum_input_attempts",MAX_INPUTS).put("maximum_reads_per_stage",MAX_READS_PER_STAGE)
++                .put("picker_consecutive_stable_reads_required",2)
++                .put("maximum_duration_ms",MAX_MILLIS).put("error_code",code==null?JSONObject.NULL:code)
++                .put("automatic_retry",false).put("replay_allowed",false).put("query_submitted",false)
++                .put("calendar_date_verified",false).put("business_goal_verified",false).put("model_issued",false)
++                .put("model_coordinates_used",false).put("serialized_record_grants_authority",false);
++    }
++    private static void pause(IO io,long deadline)throws Exception{
++        io.requireCurrent();need(deadline-io.now()>200,"READ_BUDGET_EXPIRED");io.pause(200);io.requireCurrent();need(io.now()<deadline,"READ_BUDGET_EXPIRED");
++    }
++    private static void requireAccepted(JSONObject receipt)throws Exception{
++        need(receipt!=null&&Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
++                &&"click".equals(receipt.getString("action"))&&!receipt.has("error"),"ACCEPTED_CLICK_RETURN");
++    }
++    private static JSONObject read(JSONObject s,String phase)throws Exception{return new JSONObject().put("phase",phase)
++            .put("observation_id",s.getString("observation_id")).put("graph_sha256",s.getString("graph_sha256"))
++            .put("window_set_sha256",s.getString("window_set_sha256")).put("started_elapsed_ms",s.getLong("started_elapsed_ms"))
++            .put("finished_elapsed_ms",s.getLong("finished_elapsed_ms"));}
++    private static void complete(CtripFlightFields.Tree t){
++        for(CtripFlightFields.Node n:t.nodes){int count=0;for(CtripFlightFields.Node c:t.nodes)if(n.id.equals(c.parent))count++;
++            need(n.children>=0&&n.children==count,"COMPLETE_TREE");
++            for(int i=0;i<n.children;i++)need(t.byPath.containsKey(n.path+"/"+i),"COMPLETE_TREE");}
++    }
++    private static JSONObject row(JSONArray rows,String id)throws Exception{
++        for(int i=0;i<rows.length();i++)if(id.equals(rows.getJSONObject(i).getString("id")))return rows.getJSONObject(i);
++        throw new IllegalStateException("FLIGHT_CITY_MISSING_ROW");
++    }
++    private static void requireRequest(JSONObject original,JSONObject current)throws Exception{
++        for(String key:Arrays.asList("from","to","departure_date","trip","cabin"))need(original.getString(key).equals(current.getString(key)),"ORIGINAL_REQUEST_CHANGED");
++        need(original.getInt("adults")==1&&current.getInt("adults")==1,"ORIGINAL_REQUEST_CHANGED");
++    }
++    private static JSONObject copy(JSONObject o)throws Exception{return new JSONObject(o.toString());}
++    private static void need(boolean yes,String code){if(!yes)throw new IllegalStateException("FLIGHT_CITY_"+code);}
++}
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java
+@@ -280,7 +280,7 @@
+                 .put("same_complete_ax_and_window_samples",true).put("consecutive_accepted_waits",count)
+                 .put("total_requested_wait_ms",totalRequested).put("observations_after_wait_returns",true)
+                 .put("historical_data_only",true).put("grants_action_authority",false).put("business_success_verified",false)
+-                .put("interpretation","These complete AX/window samples are equal after accepted waits. Reassess only the current offered actions and their confirmation rules. Waiting may still be appropriate. Equal samples prove neither unchanged pixels nor failed progress. done/partial or done/failure ends this task.");
++                .put("interpretation","These complete AX/window samples are equal after accepted waits. Reassess only the current offered actions and their confirmation rules. Waiting may still be appropriate. Equal samples prove neither unchanged pixels nor failed progress. Apply current done_semantics.");
+     }
+     private static final class ReturnedWaitFact{
+         final int step,requestedMs;final String observation,graph,windows,windowIdentity;
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java
+@@ -9,7 +9,7 @@
+ import org.json.JSONArray;
+ import org.json.JSONObject;
+ 
+-/** Model presentation of one current destination picker. No offered action,
++/** Model presentation of one current literal departure or destination picker. No offered action,
+  * policy, live identity, deadline or result proof is created or changed. */
+ final class GeneralAppFlightCityPickerProgress {
+     private static final String PACKAGE="ctrip.android.view",PREFIX=PACKAGE+":id/";
+@@ -51,12 +51,8 @@
+                 if(!current.get(key).equals(result.get(key)))return;
+             JSONObject request=result.getJSONObject("request");
+             if(!request.toString().equals(progress.getJSONObject("request").toString())
+-                    ||!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt("to"))
+                     ||!Boolean.FALSE.equals(request.opt("booking_or_passenger_selection_authorized"))
+                     ||!Boolean.FALSE.equals(request.opt("order_submission_authorized")))return;
+-            String wanted=request.getString("to");
+-            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
+-            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
+             JSONObject authentication=current.getJSONObject("ordinary_authentication_surface_restriction");
+             if(!Boolean.FALSE.equals(authentication.opt("authentication_page"))
+                     ||authentication.getInt("profile_user_id")!=10
+@@ -79,7 +75,7 @@
+             if(!usable(container)||!usable(title)||!usable(search)||!usable(list)
+                     ||!"android.view.ViewGroup".equals(container.get("class"))
+                     ||!"android.widget.TextView".equals(title.get("class"))
+-                    ||!"选择目的地".equals(title.get("text"))||!literalLeaf(title)
++                    ||!("选择目的地".equals(title.get("text"))||"选择出发地".equals(title.get("text")))||!literalLeaf(title)
+                     ||title.getBoolean("clickable")||title.getBoolean("editable")||title.getBoolean("scrollable")
+                     ||!within(title,container)||!within(search,container)||!within(list,container)
+                     ||!"android.widget.ListView".equals(list.get("class"))||!list.getBoolean("scrollable")
+@@ -87,14 +83,21 @@
+                     ||!"android.widget.EditText".equals(search.get("class"))||!search.getBoolean("editable")
+                     ||!search.getString("description").isEmpty()||!SEARCH.equals(search.get("hint"))
+                     ||search.getInt("children")!=0||search.getBoolean("scrollable")||!hasAction(search,2097152))return;
++            boolean departure="选择出发地".equals(title.get("text"));
++            String requestKey=departure?"from":"to",role=departure?"出发地":"目的地";
++            if(!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt(requestKey)))return;
++            String wanted=request.getString(requestKey);
++            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
++            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
+             Set<String> clicks=ids(prompt.getJSONArray("allowed_click")),edits=ids(prompt.getJSONArray("editable_nodes"));
+             if(!clicks.equals(ids(current.getJSONArray("click_nodes")))
+                     ||!edits.equals(ids(current.getJSONArray("editable_nodes"))))return;
+             JSONObject labels=prompt.getJSONObject("target_labels"),policies=prompt.getJSONObject("click_policy");
+-            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;
++            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;boolean offeredNamedCity=false;
+             for(String id:clicks){
+                 JSONObject node=nodes.get(id);
+                 if(node==null||!wanted.equals(labels.opt(id))||!wanted.equals(node.opt("text")))continue;
++                if("android.widget.TextView".equals(node.opt("class")))offeredNamedCity=true;
+                 if(!usable(node)||!literalLeaf(node)||!"android.widget.TextView".equals(node.get("class"))
+                         ||!node.getBoolean("clickable")||node.getBoolean("editable")||node.getBoolean("scrollable")
+                         ||!within(node,list)||!hasAction(node,16))continue;
+@@ -106,18 +109,24 @@
+             String editId=search.getString("id");
+             boolean emptySearch=Boolean.TRUE.equals(search.opt("showing_hint_text"))&&SEARCH.equals(search.opt("text"));
+             boolean offeredSearch=emptySearch&&edits.contains(editId)&&SEARCH.equals(labels.opt(editId));
+-            if(choice==null&&!offeredSearch)return;
++            boolean enteredSearch=departure&&!offeredNamedCity&&Boolean.FALSE.equals(search.opt("showing_hint_text"))
++                    &&wanted.equals(search.opt("text"))&&edits.contains(editId)&&wanted.equals(labels.opt(editId));
++            if(choice==null&&!offeredSearch&&!enteredSearch)return;
+             JSONObject picker=new JSONObject().put("observation_id",current.get("observation_id"))
+-                    .put("title_node_id",title.get("id")).put("title","选择目的地")
+-                    .put("requested_destination",wanted).put("grants_action_authority",false)
++                    .put("title_node_id",title.get("id")).put("title",title.get("text"))
++                    .put(departure?"requested_departure":"requested_destination",wanted).put("grants_action_authority",false)
+                     .put("form_or_result_verified",false);
+             if(choice!=null){
+                 picker.put("current_offered_city",new JSONObject().put("node_id",choice).put("node_label",wanted))
+-                        .put("next_requirement","当前正在选择目的地，原指令目的地已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
+-            }else{
++                        .put("next_requirement","当前正在选择"+role+"，原指令"+role+"已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
++            }else if(offeredSearch){
+                 picker.put("current_offered_search",new JSONObject().put("node_id",editId).put("node_label",labels.get(editId))
+                         .put("text",wanted).put("action","type"))
+-                        .put("next_requirement","本帧没有提供同名目的地的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令目的地，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
++                        .put("next_requirement","本帧没有提供同名"+role+"的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令"+role+"，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
++            }else{
++                picker.put("current_search_state",new JSONObject().put("node_id",editId).put("node_label",wanted)
++                        .put("text",wanted).put("matches_requested_city",true).put("matching_city_currently_offered",false))
++                        .put("next_requirement","当前正在选择"+role+"，搜索框已经显示原指令城市，但这只证明输入了文字，不证明已选择城市。本帧没有提供该城市的普通点击项；不要重复输入同一文字，也不要把其它城市当作目标。重新核对当前列表和原菜单，只有同名城市真正出现在新帧 allowed_click 且原policy允许时才可选择；城市选择、日期、查询和价格仍需实际核验。不能继续时如实保留 partial/failure。");
+             }
+             // Keep the same 32-byte reserve as the original optional-row loop.
+             // At most 512 current nodes make the omitted count grow by two bytes.
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java
+@@ -0,0 +1,254 @@
++package org.trillionnium.hepta.local;
++
++import android.os.SystemClock;
++import java.io.File;
++import java.nio.charset.StandardCharsets;
++import java.util.Collections;
++import java.util.Iterator;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import java.util.UUID;
++import org.json.JSONArray;
++import org.json.JSONObject;
++
++/** One two-click arrival-city subtool on the original native text proposal.
++ * No grammar, policy allowance, confirmation, coordinates or retry is added.
++ * The original generic loop handles unsupported initial pages and departures. */
++final class GeneralAppFlightCityTool {
++    private GeneralAppFlightCityTool(){}
++    static boolean supports(GeneralAppSession.Run run){
++        return GeneralAppCalendarDateTool.supports(run)
++                &&GeneralAppNativeSearchProposal.configured(run.runtime.configuration())
++                &&!run.inference.acceptsObservedImage();
++    }
++    static boolean ready(GeneralAppSession.Run run,GeneralAppObservation source)throws Exception{
++        if(!supports(run)||run.searchOrigin==null||run.searchOrigin.arrivalCityClaimed()
++                ||run.calendarReadGrant!=null||run.searchOrigin.flightQueryClaimed()
++                ||run.round!=null||source==null||source.run!=run)return false;
++        run.requireCurrent();run.searchOrigin.requireCurrent();source.requireFlightCitySource();
++        FlightArrivalCityWorkflow.Plan plan;
++        try{plan=FlightArrivalCityWorkflow.initial(run.intent.owner,run.searchOrigin.fields(),source.evidence);}
++        catch(IllegalArgumentException|IllegalStateException unsupported){return false;}
++        return plan!=null&&offered(source,plan.open);
++    }
++    private static boolean offered(GeneralAppObservation view,FlightArrivalCityWorkflow.Candidate candidate){
++        return candidate!=null&&view.clicks.containsKey(candidate.node)
++                &&candidate.label.equals(view.labels.labels.get(candidate.node))
++                &&"ordinary_local_navigation".equals(view.risks.get(candidate.node));
++    }
++    static final class Failure extends Exception{
++        final JSONObject terminal;
++        Failure(Exception cause,JSONObject terminal){super("GENERAL_FLIGHT_CITY_WORKFLOW_STOPPED",cause);this.terminal=terminal;}
++    }
++    static JSONObject execute(GeneralAppSession.Run run,GeneralAppSearchOrigin origin,GeneralAppObservation source,int firstStep)throws Exception{
++        need(ready(run,source)&&origin==run.searchOrigin&&firstStep>0&&firstStep+1<=run.intent.budget.maxRounds
++                &&run.actions+FlightArrivalCityWorkflow.MAX_INPUTS<=run.intent.budget.maxRounds,"ORIGINAL_SCOPE_AND_SLOTS");
++        // Consume once before plan persistence or any new read/input. There is
++        // no path from a failed city tool back to generic replay in this Run.
++        origin.claimArrivalCity();
++        Grant grant=new Grant(run,origin,source,firstStep);JSONObject terminal=null;Exception failure=null;
++        try{
++            write(grant,"plan",grant.planEvidence());
++            terminal=FlightArrivalCityWorkflow.execute(grant.plan,grant,new RuntimeFrame(grant,source,false),grant.deadline,firstStep);
++            need(terminal.getBoolean("route_readback_verified")&&grant.completed==2,"ROUTE_READBACK_REQUIRED");
++            return grant.finish(terminal);
++        }catch(FlightArrivalCityWorkflow.Failure stopped){
++            failure=stopped;terminal=grant.finish(stopped.terminal);throw new Failure(stopped,terminal);
++        }catch(Exception stopped){
++            failure=stopped;terminal=grant.finish(new JSONObject().put("schema",FlightArrivalCityWorkflow.SCHEMA)
++                    .put("route_readback_verified",false).put("error_code","FLIGHT_CITY_RUNTIME_REJECTED")
++                    .put("automatic_retry",false).put("replay_allowed",false).put("business_goal_verified",false));
++            throw new Failure(stopped,terminal);
++        }finally{
++            grant.retired=true;
++            if(terminal!=null)try{write(grant,"terminal",terminal);}
++            catch(Exception audit){if(failure!=null)failure.addSuppressed(audit);else throw audit;}
++        }
++    }
++    private static final class Grant implements FlightArrivalCityWorkflow.IO{
++        final GeneralAppSession.Run run;final GeneralAppSearchOrigin origin;final GeneralAppObservation initial;
++        final FlightArrivalCityWorkflow.Plan plan;final Thread ownerThread=Thread.currentThread();
++        final String id=UUID.randomUUID().toString().replace("-","");
++        final long began,deadline;final int initialActions,initialModels,firstStep;
++        int completed,dispatches,reads;boolean retired;
++        Grant(GeneralAppSession.Run run,GeneralAppSearchOrigin origin,GeneralAppObservation source,int firstStep)throws Exception{
++            this.run=run;this.origin=origin;initial=source;this.firstStep=firstStep;
++            began=SystemClock.elapsedRealtime();deadline=Math.min(run.workDeadline(),began+FlightArrivalCityWorkflow.MAX_MILLIS);
++            initialActions=run.actions;initialModels=run.modelRounds;
++            plan=FlightArrivalCityWorkflow.initial(run.intent.owner,origin.fields(),source.evidence);
++            need(plan!=null&&origin.arrivalCityClaimed()&&offered(source,plan.open),"RETAINED_INITIAL_PLAN");requireCurrent();
++        }
++        public long now(){return SystemClock.elapsedRealtime();}
++        public void requireCurrent()throws Exception{
++            need(!retired&&Thread.currentThread()==ownerThread&&run.searchOrigin==origin&&run.round==null
++                    &&run.calendarReadGrant==null&&run.modelRounds==initialModels
++                    &&run.actions>=initialActions&&run.actions<=initialActions+2
++                    &&now()>=began&&now()<deadline&&deadline<=run.workDeadline(),"LIVE_GRANT_SCOPE");
++            run.requireCurrent();run.resource.requireReadActive();origin.requireCurrent();
++            need(supports(run)&&origin.arrivalCityClaimed(),"ORIGINAL_NATIVE_TEXT_RUNTIME");
++        }
++        public FlightArrivalCityWorkflow.Frame capture()throws Exception{
++            requireCurrent();need(reads<2*FlightArrivalCityWorkflow.MAX_READS_PER_STAGE,"READ_COUNT");reads++;
++            GeneralAppObservation view=GeneralAppObservation.captureFlightCityTool(run,deadline);boolean retained=false;
++            try{view.requireFlightCitySource();requireCurrent();retained=true;return new RuntimeFrame(this,view,true);}
++            finally{if(!retained)view.close();}
++        }
++        public void pause(long millis)throws Exception{
++            requireCurrent();need(millis==200&&deadline-now()>millis,"WAIT_BOUND");
++            long end=now()+millis;while(now()<end){requireCurrent();Thread.sleep(Math.min(50,end-now()));}requireCurrent();
++        }
++        public JSONObject dispatch(FlightArrivalCityWorkflow.Frame frame,FlightArrivalCityWorkflow.Candidate candidate,int ordinal)throws Exception{
++            requireCurrent();need(frame instanceof RuntimeFrame&&((RuntimeFrame)frame).grant==this
++                    &&dispatches==completed&&dispatches<2&&ordinal==firstStep+dispatches
++                    &&(dispatches==0?FlightArrivalCityWorkflow.OPEN:FlightArrivalCityWorkflow.SELECT).equals(candidate.phase),"ORDERED_CURRENT_CHILD");
++            RuntimeFrame actual=(RuntimeFrame)frame;actual.requireOpen();
++            need(offered(actual.view,candidate)&&run.actions==initialActions+completed,"CURRENT_ALLOWED_CHILD");
++            Child child=new Child(this,actual.view,candidate,ordinal);dispatches++;
++            ActionDecision action=ActionDecision.flightCityWorkflowChild(child,actual.view.id,candidate.node,candidate.label);
++            child.bind(action);child.enterService(run.task,run.authorization.sha256,origin.modelRunId,actual.view.id);
++            JSONObject result;try{result=actual.view.dispatch(action,origin.modelRunId);}finally{child.dispatchReturned=true;}
++            child.returned(result);
++            GeneralAppCalendarDateTool.recordAccepted(run.actionHistory,run.flight,ordinal,actual.view.evidence,action,origin.modelRunId,result);
++            completed++;return result;
++        }
++        JSONObject planEvidence()throws Exception{return new JSONObject().put("schema","hepta.general-flight-arrival-plan.v1")
++                .put("workflow_id",id).put("task_id",run.task).put("generation",run.resource.generation)
++                .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
++                .put("target_sha256",run.resource.target().sha256).put("display_id",run.resource.display)
++                .put("model_origin",origin.evidence()).put("parameters",origin.fields()).put("open",plan.open.evidence())
++                .put("before_form",plan.before).put("source_observation_id",initial.id).put("source_graph_sha256",initial.graph.sha256)
++                .put("initial_action_attempts",initialActions).put("initial_model_rounds",initialModels)
++                .put("first_history_slot",firstStep).put("maximum_input_attempts",2)
++                .put("original_work_deadline_elapsed_ms",run.workDeadline()).put("read_deadline_elapsed_ms",deadline)
++                .put("arrival_only",true).put("input_authority_from_serialized_record",false);}
++        JSONObject finish(JSONObject value)throws Exception{return value.put("workflow_id",id).put("model_origin",origin.evidence())
++                .put("input_attempts",run.actions-initialActions).put("new_model_rounds",run.modelRounds-initialModels)
++                .put("started_elapsed_ms",began).put("finished_elapsed_ms",now()).put("read_deadline_elapsed_ms",deadline)
++                .put("actor_kind","tool_workflow").put("model_issued",false).put("physical_input_count",0);}
++    }
++    private static final class RuntimeFrame implements FlightArrivalCityWorkflow.Frame{
++        final Grant grant;final GeneralAppObservation view;final boolean owned;boolean closed;
++        RuntimeFrame(Grant grant,GeneralAppObservation view,boolean owned){this.grant=grant;this.view=view;this.owned=owned;}
++        public JSONObject source(){return view.evidence;}
++        public void requireOpen()throws Exception{need(!closed&&view.run==grant.run,"ORIGINAL_OPEN_FRAME");grant.requireCurrent();view.requireFlightCitySource();}
++        public void close(){if(closed)return;closed=true;if(owned)view.close();}
++    }
++    static final class Child implements ActionDecision.ToolChildOrigin{
++        final Grant grant;final GeneralAppObservation source;final FlightArrivalCityWorkflow.Candidate candidate;
++        final int ordinal,initialActions;final JSONObject binding;
++        private ActionDecision action;private String attempt;private boolean entered,finished,dispatchReturned;
++        private Child(Grant grant,GeneralAppObservation source,FlightArrivalCityWorkflow.Candidate candidate,int ordinal)throws Exception{
++            this.grant=grant;this.source=source;this.candidate=candidate;this.ordinal=ordinal;initialActions=grant.run.actions;
++            grant.requireCurrent();source.requireFlightCitySource();need(offered(source,candidate),"ORIGINAL_ALLOWED_CHILD");
++            binding=new JSONObject().put("schema","hepta.general-flight-arrival-child.v1").put("workflow_id",grant.id)
++                    .put("phase",candidate.phase).put("task_id",grant.run.task).put("generation",grant.run.resource.generation)
++                    .put("owner_sha256",grant.run.intent.ownerSha256).put("authorization_sha256",grant.run.authorization.sha256)
++                    .put("target_sha256",grant.run.resource.target().sha256).put("package",CtripFlightFields.PACKAGE)
++                    .put("display_id",source.graph.window.display).put("window_id",source.graph.window.id).put("task_id_android",source.graph.window.task)
++                    .put("parent_model_run_id",grant.origin.modelRunId).put("model_receipt_sha256",grant.origin.modelReceiptSha256)
++                    .put("raw_text_sha256",grant.origin.rawTextSha256).put("source_observation_id",source.id)
++                    .put("source_graph_sha256",source.graph.sha256).put("source_window_set_sha256",source.graph.window.set.sha256)
++                    .put("node_id",candidate.node).put("node_label",candidate.label).put("node_path",candidate.path)
++                    .put("ordinal",ordinal).put("initial_action_attempts",initialActions).put("read_deadline_elapsed_ms",grant.deadline)
++                    .put("actor_kind","local_flight_arrival_city_tool").put("model_issued",false).put("replay_allowed",false)
++                    .put("input_authority_from_serialized_record",false);
++        }
++        void bind(ActionDecision value)throws Exception{
++            grant.requireCurrent();need(action==null&&!entered&&!finished&&value!=null&&value.toolChildOrigin==this
++                    &&"click".equals(value.action)&&!value.visualPoint()&&source.id.equals(value.observationId)
++                    &&candidate.node.equals(value.nodeId)&&candidate.label.equals(value.nodeLabel)
++                    &&CtripFlightFields.PACKAGE.equals(value.packageName),"EXACT_CHILD_BINDING");action=value;
++        }
++        public synchronized void enterService(String task,String authorization,String model,String observation){
++            try{grant.requireCurrent();need(!entered&&!finished&&action!=null&&grant.run.task.equals(task)
++                    &&grant.run.authorization.sha256.equals(authorization)&&grant.origin.modelRunId.equals(model)
++                    &&source.id.equals(observation),"ENTRY_ONCE");entered=true;}
++            catch(Exception e){throw new IllegalStateException("FLIGHT_CITY_ENTRY_REJECTED",e);}
++        }
++        public synchronized void requireDispatch(String task,String authorization,String model,ActionDecision value){
++            try{grant.requireCurrent();source.requireFlightCitySource();
++                need(entered&&!finished&&!dispatchReturned&&action==value&&value.toolChildOrigin==this
++                        &&grant.run.task.equals(task)&&grant.run.authorization.sha256.equals(authorization)
++                        &&grant.origin.modelRunId.equals(model)&&grant.run.actions>=initialActions&&grant.run.actions<=initialActions+1
++                        &&offered(source,candidate),"ACTIVE_EXACT_CHILD");
++                checkPage(source.graph.json(),source.graph.window.id,candidate.node);
++            }catch(Exception e){throw new IllegalStateException("FLIGHT_CITY_DISPATCH_REJECTED",e);}
++        }
++        void requireObservation(GeneralAppObservation view,ActionDecision value,String model){
++            need(view==source&&view.run==grant.run,"EXACT_SOURCE_OBJECT");requireDispatch(grant.run.task,grant.run.authorization.sha256,model,value);
++        }
++        void checkPage(JSONArray nodes,int window,String currentNode)throws Exception{
++            FlightArrivalCityWorkflow.Candidate current=FlightArrivalCityWorkflow.current(grant.plan,candidate.phase,nodes,window);
++            need(currentNode.equals(current.node)&&candidate.path.equals(current.path)&&candidate.label.equals(current.label),"CURRENT_PAGE_ROLE_CHANGED");
++        }
++        synchronized void auditClaim(JSONObject receipt)throws Exception{
++            requireObservation(source,action,grant.origin.modelRunId);
++            need(attempt==null&&source.id.equals(receipt.getString("observation_id"))
++                    &&receipt.getString("attempt_id").matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"),"CLAIM_ONCE");
++            attempt=receipt.getString("attempt_id");
++        }
++        synchronized void returned(JSONObject value)throws Exception{
++            need(entered&&!finished&&dispatchReturned,"RETURN_ONCE");finished=true;grant.requireCurrent();
++            requireReturned(binding,source.evidence,value,attempt,grant.now());
++            need(grant.run.actions==initialActions+1,"ONE_ACCEPTED_INPUT");
++        }
++        public Map<String,Object> evidence(){
++            try{Map<String,Object> out=new LinkedHashMap<>();for(Iterator<String> k=binding.keys();k.hasNext();){String key=k.next();out.put(key,binding.get(key));}return Collections.unmodifiableMap(out);}
++            catch(Exception e){throw new IllegalStateException("FLIGHT_CITY_EVIDENCE_REJECTED",e);}
++        }
++    }
++    static void requireDispatch(GeneralAppObservation source,ActionDecision action,String model){
++        need(action.toolChildOrigin instanceof Child,"CLOSED_CHILD");((Child)action.toolChildOrigin).requireObservation(source,action,model);
++    }
++    /** Extra checks for this new family at the existing fresh and final reads.
++     * Ordinary dispatch guards and all other child families are unchanged. */
++    static void requireCurrentPage(GeneralAppObservation source,ActionDecision action,String model,JSONArray nodes,int window,String node)throws Exception{
++        if(!(action.toolChildOrigin instanceof Child))return;
++        Child child=(Child)action.toolChildOrigin;child.requireObservation(source,action,model);child.checkPage(nodes,window,node);
++    }
++    static void stampClaim(JSONObject receipt,GeneralAppObservation source,ActionDecision action,String model)throws Exception{
++        requireDispatch(source,action,model);Child child=(Child)action.toolChildOrigin;child.auditClaim(receipt);
++        receipt.put("actor_kind","tool_workflow").put("model_issued",false).put("parent_model_run_id",model)
++                .put("model_receipt_sha256",child.grant.origin.modelReceiptSha256)
++                .put("tool_workflow",new JSONObject(child.evidence())).put("model_observed_image",false);
++    }
++    static void requireReturned(JSONObject binding,JSONObject source,JSONObject receipt,String attempt,long now)throws Exception{
++        need(receipt!=null&&"hepta.general-app-action-attempt.v1".equals(receipt.getString("schema"))
++                &&"click".equals(receipt.getString("action"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
++                &&Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.FALSE.equals(receipt.get("physical_input"))
++                &&Boolean.FALSE.equals(receipt.get("replay_allowed"))&&Boolean.FALSE.equals(receipt.get("requires_human_confirmation"))
++                &&receipt.isNull("confirmation_nonce")&&!receipt.has("error")&&attempt!=null
++                &&attempt.equals(receipt.getString("attempt_id")),"ORIGINAL_ACCEPTED_RETURN");
++        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
++            need(binding.getString(key).equals(source.getString(key))&&binding.getString(key).equals(receipt.getString(key)),"RETURN_SCOPE");
++        for(String key:new String[]{"display_id","window_id","task_id_android"})
++            need(binding.getInt(key)==source.getInt(key)&&binding.getInt(key)==receipt.getInt(key),"RETURN_WINDOW");
++        need(binding.getString("parent_model_run_id").equals(receipt.getString("model_run_id"))
++                &&binding.getString("parent_model_run_id").equals(receipt.getString("parent_model_run_id"))
++                &&binding.getString("model_receipt_sha256").equals(receipt.getString("model_receipt_sha256"))
++                &&"tool_workflow".equals(receipt.getString("actor_kind"))&&Boolean.FALSE.equals(receipt.get("model_issued"))
++                &&same(binding,receipt.getJSONObject("tool_workflow")),"RETURN_ORIGIN");
++        need(source.getString("observation_id").equals(receipt.getString("observation_id"))
++                &&source.getString("graph_sha256").equals(receipt.getString("source_graph_sha256"))
++                &&source.getString("window_set_sha256").equals(receipt.getString("source_window_set_sha256"))
++                &&binding.getString("node_id").equals(receipt.getString("proposed_node_id"))
++                &&receipt.getString("fresh_observation_id").matches("[0-9a-f]{32}")
++                &&!source.getString("observation_id").equals(receipt.getString("fresh_observation_id"))
++                &&("same_live_ax_identity_and_subtree".equals(receipt.getString("target_continuity"))
++                    ||"unchanged_complete_graph".equals(receipt.getString("target_continuity"))),"RETURN_SOURCE");
++        JSONObject a=source.getJSONObject("window_after"),b=receipt.getJSONObject("window_ownership");
++        for(String key:new String[]{"display_id","task_id","parent_task_id","full_uid","user_id"})need(a.getInt(key)==b.getInt(key),"RETURN_OWNER");
++        need(b.getInt("user_id")==10&&a.getString("task_token_id").equals(b.getString("task_token_id"))
++                &&receipt.getLong("finished_elapsed_ms")>=source.getLong("finished_elapsed_ms")
++                &&receipt.getLong("finished_elapsed_ms")<=now&&now<binding.getLong("read_deadline_elapsed_ms"),"RETURN_CLOCK");
++    }
++    private static boolean same(JSONObject a,JSONObject b)throws Exception{
++        if(a.length()!=b.length())return false;for(Iterator<String> it=a.keys();it.hasNext();){String k=it.next();if(!b.has(k))return false;
++            Object x=a.get(k),y=b.get(k);if(x instanceof JSONObject&&y instanceof JSONObject){if(!same((JSONObject)x,(JSONObject)y))return false;}
++            else if(!x.equals(y))return false;}return true;
++    }
++    private static void write(Grant grant,String part,JSONObject value)throws Exception{
++        MobiMindPrivateFiles.writeNew(new File(grant.run.resource.directory,"flight-arrival-"+grant.id+"-"+part+".json"),value.toString().getBytes(StandardCharsets.UTF_8));
++    }
++    private static void need(boolean yes,String why){if(!yes)throw new IllegalStateException("FLIGHT_CITY_"+why);}
++}
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppFlightResult.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppFlightResult.java
+@@ -123,8 +123,8 @@
+                 +SPACE+"(?:到|至|飞往)"+SPACE+"(?<to>"+COMMON_SHORT_CITY+")";
+         private static final String PLAIN_QUERY_ADULT="(?:1|一)"+SPACE+"(?:位|名)?"+SPACE+"成人";
+         private static final String PLAIN_QUERY_SUFFIX=SPACE+"(?:的|[，,])?"+SPACE+"单程"+SPACE+"(?:机票|航班)"+SPACE
+-                +"(?:[，,]?"+SPACE+"(?<options>"+PLAIN_QUERY_ADULT+"(?:[，,]?"+SPACE+"经济舱)?"
+-                +"|经济舱(?:[，,]?"+SPACE+PLAIN_QUERY_ADULT+")?))?[。.?？]?"+SPACE;
++                +"(?:[，,、]?"+SPACE+"(?<options>"+PLAIN_QUERY_ADULT+"(?:"+SPACE+"[，,、]?"+SPACE+"经济舱)?"
++                +"|经济舱(?:"+SPACE+"[，,、]?"+SPACE+PLAIN_QUERY_ADULT+")?))?[。.?？]?"+SPACE;
+         private static final Pattern PLAIN_QUERY_DATE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_DATE
+                 +SPACE+"(?:的"+SPACE+")?(?:[，,]"+SPACE+")?"+PLAIN_QUERY_ROUTE+PLAIN_QUERY_SUFFIX);
+         private static final Pattern PLAIN_QUERY_ROUTE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_ROUTE
+@@ -148,7 +148,7 @@
+                 +READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_FROM+")";
+         private static final String READ_REPORT_VISIBLE="(?:列出|返回|查看|读取)"+SPACE
+                 +"(?:(?:页面(?:上)?|结果页(?:中|上)?)(?:实际|当前|明确)?(?:显示|展示)的"
+-                +"|(?:当前|实际)?可见的?|真实)?航班"+READ_REPORT_JOIN+"(?:价格|票价)";
++                +"|(?:当前|实际)?(?:可见|可用)的?|真实)?航班"+READ_REPORT_JOIN+"(?:(?:页面)?(?:显示|展示)的?)?(?:价格|票价)";
+         private static final String READ_REPORT_TRANSACTION="(?:预订|预定|订票|下单|提交订单|付款|支付)";
+         private static final String READ_REPORT_DENY="(?:不|不要)"+READ_REPORT_TRANSACTION
+                 +"(?:(?:或|和|及|、)(?:不|不要)?"+READ_REPORT_TRANSACTION
 --- a/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
 +++ b/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java
-@@ -873,6 +873,7 @@
-                                    Map<String,Node> nodes,Set<String> offered,boolean visual)throws Exception{
-         prompt.put("untrusted_screen_content_omitted",0);
-         history.appendPrompt(prompt,MAX_PROMPT_UTF8,current);
-+        GeneralAppFlightCityPickerProgress.append(prompt,current,MAX_PROMPT_UTF8);
-         JSONArray readable=prompt.getJSONArray("untrusted_screen_content");
-         int candidates=0;
-         // Current values and editable text precede duplicate control labels.
+@@ -219,6 +219,17 @@
+         run.requireCurrent();run.resource.requireReadActive();
+     }
+ 
++    static GeneralAppObservation captureFlightCityTool(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
++        need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline(),
++                "GENERAL_FLIGHT_CITY_ORIGINAL_READ_DEADLINE");
++        return capture(run,false,false,originalReadDeadline,"GENERAL_FLIGHT_CITY_TOOL");
++    }
++    void requireFlightCitySource()throws Exception{
++        need(!closed&&graph!=null&&!graph.closed&&graph.run==run&&GeneralAppFlightCityTool.supports(run)
++                &&graph.window.display==run.resource.display&&graph.window.display>1,"GENERAL_FLIGHT_CITY_SOURCE");
++        run.requireCurrent();run.resource.requireReadActive();
++    }
++
+     static GeneralAppObservation captureFlightQueryTool(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
+         need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline(),
+                 "GENERAL_FLIGHT_QUERY_ORIGINAL_READ_DEADLINE");
+@@ -825,7 +836,7 @@
+         need(prompt!=null&&policy!=null&&policy.observationId.equals(prompt.getString("observation_id"))
+                 &&policy.currentPackage.equals(prompt.getString("package")),"GENERAL_APP_COMPLETION_PROMPT_BINDING");
+         prompt.put("allowed_done_statuses",new JSONArray(policy.doneStatuses));
+-        prompt.put("done_semantics","done with partial or failure ends this task and starts normal final observation/cleanup. It does not request another model round. To continue within the original budget, select a currently offered action; a summary saying continue does not continue the task.");
++        prompt.put("done_semantics","done/failure ends this task. done/partial normally ends it; an unentered literal search may get one fresh observation within the original budget. A repeated partial ends it. No action is replayed or success accepted. Continue only via fresh offered actions.");
+         if(!policy.successAllowed)prompt.put("completion_rule",
+                 "当前控制器尚未允许 success。依据当前观察继续完成原任务；无法继续时诚实选择 partial 或 failure。模型自行计算或声称完成不能替代独立核验。");
+         if(GeneralAppCalculatorResult.SCHEMA.equals(proof.optString("schema"))
+@@ -1913,6 +1924,7 @@
+                 preparedFlightQueryForm=FlightFormNavigation.queryForm(fresh.graph.json(),fresh.graph.window.id,selected.id);
+                 requireFlightQueryContinuity(graph,fresh.graph,flightQueryForm,preparedFlightQueryForm,proposed,selected);
+             }else preparedFlightQueryForm=null;
++            GeneralAppFlightCityTool.requireCurrentPage(this,action,modelRunId,fresh.graph.json(),fresh.graph.window.id,selected.id);
+             final GeneralAppFlightResult.InputContext flightInput;
+             try{flightInput=targetBound?run.flight.prepareInputContext(this.evidence,fresh.evidence,
+                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
+@@ -1970,6 +1982,7 @@
+                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
+                 need(target!=null,"GENERAL_APP_FINAL_AX_TARGET_MISSING");
+                 finalRead.requireNodeCurrent(target);run.requireCurrent();
++                GeneralAppFlightCityTool.requireCurrentPage(this,action,modelRunId,finalRead.graph.json(),finalRead.graph.window.id,target.id);
+                 requireFinalReadOnlyAction(readOnlyLogin.readOnly,run.intent.owner,run.intent.ownerSha256,
+                         run.resource.target().packageName,finalRead.graph.window.display,finalRead.graph.window.id,
+                         finalRead.graph.window.task,finalRead.graph.window.set.rows,finalRead.graph.json(),
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java
+@@ -14,7 +14,7 @@
+     private final LiteRtInferenceAdapter.SearchProposal liteProposal;
+     private final GeneralAppNativeSearchProposal.Request nativeRequest;
+     private final GeneralAppNativeSearchProposal.Proposal nativeProposal;
+-    private boolean calendarClaimed,flightQueryClaimed;
++    private boolean calendarClaimed,flightQueryClaimed,arrivalCityClaimed;
+ 
+     private GeneralAppSearchOrigin(GeneralAppSession.Run run,LiteRtInferenceAdapter.SearchRequest request,
+             LiteRtInferenceAdapter.SearchProposal proposal)throws Exception {
+@@ -86,6 +86,11 @@
+     synchronized void claimCalendar()throws Exception {
+         requireCurrent();need(!calendarClaimed,"CALENDAR_ORIGIN_ALREADY_CONSUMED");calendarClaimed=true;
+     }
++    synchronized boolean arrivalCityClaimed(){return arrivalCityClaimed;}
++    synchronized void claimArrivalCity()throws Exception {
++        requireCurrent();need(!arrivalCityClaimed&&!calendarClaimed&&!flightQueryClaimed,"ONE_ARRIVAL_BEFORE_CALENDAR");
++        arrivalCityClaimed=true;
++    }
+     synchronized boolean flightQueryClaimed(){return flightQueryClaimed;}
+     synchronized void claimFlightQuery()throws Exception {
+         requireCurrent();need(calendarClaimed&&!flightQueryClaimed,"ONE_QUERY_AFTER_ORIGINAL_CALENDAR");
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppSession.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppSession.java
+@@ -39,6 +39,53 @@
+     private static final ThreadLocal<Run> MODEL_CALL=new ThreadLocal<>();
+     private static final ThreadLocal<Run> PREPARING=new ThreadLocal<>();
+     static final int MAX_ROUNDS=20;
++    /** Data-only permission to reobserve, never to replay an action. The source
++     * was complete when inspected; the next original loop must capture afresh. */
++    static boolean shouldReobserveUnenteredRead(String action,String status,JSONObject proof,JSONObject current,
++            boolean feedbackUsed,boolean blocked,boolean offeredEditOrClick,
++            int nextStep,int modelRounds,int maximumRounds,long now,long originalWorkDeadline){
++        try{
++            if(!"done".equals(action)||!"partial".equals(status)||feedbackUsed||blocked||!offeredEditOrClick
++                    ||maximumRounds<1||maximumRounds>MAX_ROUNDS||nextStep<1||nextStep>=maximumRounds
++                    ||modelRounds<1||modelRounds>=maximumRounds||now<0||now>=originalWorkDeadline
++                    ||proof==null||current==null
++                    ||!GeneralAppReadTaskResult.SCHEMA.equals(proof.opt("schema"))
++                    ||!Boolean.TRUE.equals(proof.opt("supported"))||!Boolean.FALSE.equals(proof.opt("verified"))
++                    ||!"no_accepted_literal_query_edit".equals(proof.opt("reason"))
++                    ||!proof.has("query_attempt_id")||!JSONObject.NULL.equals(proof.get("query_attempt_id"))
++                    ||!Boolean.FALSE.equals(proof.opt("model_report_is_proof"))
++                    ||!Boolean.FALSE.equals(proof.opt("grants_action_authority"))
++                    ||!"hepta.general-app-observation.v1".equals(current.opt("schema"))
++                    ||!Boolean.TRUE.equals(current.opt("complete"))||current.getInt("display_id")<=1
++                    ||!Integer.valueOf(0).equals(current.opt("physical_input_count"))
++                    ||!Boolean.FALSE.equals(current.opt("observation_alone_grants_input")))return false;
++            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
++                    "package","observation_id","graph_sha256","window_set_sha256"}){
++                Object value=current.get(key);
++                if(!(value instanceof String)||((String)value).isEmpty()||!value.equals(proof.get(key)))return false;
++            }
++            if(!current.get("display_id").equals(proof.get("display_id")))return false;
++            JSONObject intent=proof.getJSONObject("intent"),post=proof.getJSONObject("literal_postcondition");
++            if(!"hepta.explicit-read-task-intent.v1".equals(intent.opt("schema"))||!"search".equals(intent.opt("kind"))
++                    ||!proof.get("owner_sha256").equals(intent.get("owner_sha256"))
++                    ||!(intent.opt("literal") instanceof String)||intent.getString("literal").isEmpty()
++                    ||!"hepta.explicit-read-task-result.v1".equals(post.opt("schema"))
++                    ||!"search".equals(post.opt("kind"))||!Boolean.FALSE.equals(post.opt("verified"))
++                    ||!"no_accepted_literal_query_edit".equals(post.opt("reason")))return false;
++            for(String key:new String[]{"read_only_authentication_restriction","ordinary_authentication_surface_restriction"}){
++                JSONObject auth=current.getJSONObject(key);
++                if(!Boolean.FALSE.equals(auth.opt("authentication_page"))
++                        ||!Boolean.FALSE.equals(auth.opt("grants_action_authority")))return false;
++                for(String identity:new String[]{"owner_sha256","graph_sha256","window_set_sha256"})
++                    if(!current.get(identity).equals(auth.get(identity)))return false;
++            }
++            Object deadline=proof.get("original_deadline_elapsed_ms"),evaluated=proof.get("evaluated_elapsed_ms"),finished=current.get("finished_elapsed_ms");
++            if(!(deadline instanceof Integer||deadline instanceof Long)||!(evaluated instanceof Integer||evaluated instanceof Long)
++                    ||!(finished instanceof Integer||finished instanceof Long))return false;
++            long end=((Number)finished).longValue(),at=((Number)evaluated).longValue();
++            return ((Number)deadline).longValue()==originalWorkDeadline&&end>=0&&at>=end&&at-end<2500&&now>=at;
++        }catch(Exception unsupported){return false;}
++    }
+     /** Metadata-only startup copy. Never calls requireCurrent, a reader, or an input API. */
+     void noteStartupAccessibilityEvent(HeptaAccessibilityService observedService,int display,int window,int type,
+             String packageName,long eventUptime,long receivedElapsed,long receivedUptime){
+@@ -790,6 +837,7 @@
+         final GeneralAppActionHistory actionHistory;
+         final GeneralAppRejectedActionFeedback rejectedActionFeedback;
+         JSONObject lastGroundingRejection;
++        private boolean incompleteReadReobserved;
+         final JSONArray groundingRejections=new JSONArray();
+         final GeneralAppReadTaskResult.Progress readTask;
+         final GeneralAppPageReadResult.Progress pageRead;
+@@ -1142,7 +1190,7 @@
+ 
+         @Override public void run(){
+             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
+-            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
++            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,flightCityWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
+             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
+             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
+             try{
+@@ -1311,13 +1359,28 @@
+                 }else for(int step=0;step<intent.budget.maxRounds&&modelRounds<intent.budget.maxRounds;step++){
+                     requireCurrent();if(SystemClock.elapsedRealtime()>workDeadline())throw new IllegalStateException("原任务预算不足以继续本机推理和已知退出");
+                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
+-                    boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
++                    boolean flightCityToolAttempted=false,calendarToolAttempted=false,flightQueryToolAttempted=false;
+                     JSONObject staleSource=null;ActionDecision staleAction=null;
+                     GeneralAppRejectedActionFeedback.Proposal staleProposal=null;final int claimsBefore=actions;
+                     String staleModelRunId=null,staleGrammarSha=null;
+                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
+                         observed=view.evidence;
+                         view.requireFlightAuthentication();
++                        if(GeneralAppFlightCityTool.ready(this,view)){
++                            flightCityToolAttempted=true;
++                            session.state(this,"正在按原始航班参数选择到达城市并独立读回表单……");
++                            try{
++                                flightCityWorkflowResult=GeneralAppFlightCityTool.execute(this,searchOrigin,view,step+1);
++                            }catch(GeneralAppFlightCityTool.Failure stopped){
++                                flightCityWorkflowResult=stopped.terminal;throw stopped;
++                            }finally{
++                                stepEvidence.put(new JSONObject().put("step",step+1).put("maximum_history_slots",2)
++                                        .put("actor_kind","tool_workflow").put("model_issued",false)
++                                        .put("flight_city_tool",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult));
++                            }
++                            // Two original input/history slots, no new model round.
++                            step++;continue;
++                        }
+                         if(GeneralAppCalendarDateTool.ready(this,view)){
+                             calendarToolAttempted=true;
+                             session.state(this,"正在本机读取当前日历并核对指定日期……");
+@@ -1389,8 +1452,13 @@
+                         boolean shoppingUnverified=GeneralAppShoppingTransaction.continueUnverifiedSuccess(action.action,action.status,view.shoppingResult);
+                         boolean previewUnverified=GeneralAppShoppingPreview.continueUnverifiedSuccess(action.action,action.status,view.shoppingPreviewResult);
+                         boolean completionUnverified=calculatorUnverified||flightUnverified||readUnverified||shoppingUnverified||previewUnverified;
+-                        if(completionUnverified)effect.put("completion_accepted",false).put("completion_feedback",
+-                                (calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:shoppingUnverified?view.shoppingResult:previewUnverified?view.shoppingPreviewResult:view.readResult).optString("reason"));
++                        boolean incompleteReadReobserve=shouldReobserveUnenteredRead(action.action,action.status,view.readResult,view.evidence,
++                                incompleteReadReobserved,stopped()||confirmation!=null||manualLogin!=null,
++                                grammar.actions.contains("click")||grammar.actions.contains("type"),step+1,modelRounds,
++                                intent.budget.maxRounds,SystemClock.elapsedRealtime(),workDeadline());
++                        if(incompleteReadReobserve){requireCurrent();incompleteReadReobserved=true;}
++                        if(completionUnverified||incompleteReadReobserve)effect.put("completion_accepted",false).put("completion_feedback",
++                                (incompleteReadReobserve?view.readResult:calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:shoppingUnverified?view.shoppingResult:previewUnverified?view.shoppingPreviewResult:view.readResult).optString("reason"));
+                         stepEvidence.put(new JSONObject().put("step",step+1).put("observation_id",view.id)
+                                 .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
+                         if("wait".equals(action.action))actionHistory.recordSynchronousWait(
+@@ -1411,14 +1479,14 @@
+                         }
+                         if("done".equals(action.action)){
+                             modelSummary=action.summary;
+-                            if(completionUnverified){reportedComplete=false;session.state(this,"结果尚未独立核验，正在原任务剩余预算内继续观察和操作……");continue;}
++                            if(completionUnverified||incompleteReadReobserve){reportedComplete=false;session.state(this,"结果尚未独立核验，正在原任务剩余预算内继续观察和操作……");continue;}
+                             reportedComplete="success".equals(action.status);
+                             if(!reportedComplete&&!pageRead.accepted())failure="模型报告任务尚未完成："+action.summary;
+                             break;
+                         }
+                     }catch(Exception changed){
+                         // A partially executed finite date tool is never retried as a discarded model round.
+-                        if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
++                        if(flightCityToolAttempted||calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
+                         stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
+                         if(staleSource!=null&&staleAction!=null&&rejectedActionFeedback.discarded(
+                                 staleSource.optString("task_id"),staleSource.optString("owner_sha256"),
+@@ -1528,6 +1596,7 @@
+                             .put("notally_tool_workflow",notallyWorkflowResult==null?JSONObject.NULL:notallyWorkflowResult)
+                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
+                             .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
++                            .put("flight_city_tool_workflow",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult)
+                             .put("calendar_date_tool",calendarDateWorkflowResult==null?JSONObject.NULL:calendarDateWorkflowResult)
+                             .put("flight_query_tool_workflow",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult)
+                             .put("calendar_read_grant",calendarReadGrant==null?JSONObject.NULL:calendarReadGrant.evidence())
+--- a/source/src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java
++++ b/source/src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java
+@@ -24,6 +24,9 @@
+         if(action.toolChildOrigin instanceof GeneralAppFlightQueryTool.Child){
+             GeneralAppFlightQueryTool.requireDispatch(source,action,modelRun);return;
+         }
++        if(action.toolChildOrigin instanceof GeneralAppFlightCityTool.Child){
++            GeneralAppFlightCityTool.requireDispatch(source,action,modelRun);return;
++        }
+         throw new IllegalStateException("GENERAL_UNKNOWN_TOOL_CHILD");
+     }
+     static void stampClaim(JSONObject receipt,GeneralAppObservation source,ActionDecision action,String modelRun)throws Exception{
+@@ -46,6 +49,9 @@
+         if(action.toolChildOrigin instanceof GeneralAppFlightQueryTool.Child){
+             GeneralAppFlightQueryTool.stampClaim(receipt,source,action,modelRun);return;
+         }
++        if(action.toolChildOrigin instanceof GeneralAppFlightCityTool.Child){
++            GeneralAppFlightCityTool.stampClaim(receipt,source,action,modelRun);return;
++        }
+         throw new IllegalStateException("GENERAL_UNKNOWN_TOOL_CHILD");
+     }
+ }

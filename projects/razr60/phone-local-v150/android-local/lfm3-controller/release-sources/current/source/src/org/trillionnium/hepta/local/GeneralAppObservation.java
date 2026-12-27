@@ -219,6 +219,17 @@ final class GeneralAppObservation implements AutoCloseable {
         run.requireCurrent();run.resource.requireReadActive();
     }
 
+    static GeneralAppObservation captureFlightCityTool(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
+        need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline(),
+                "GENERAL_FLIGHT_CITY_ORIGINAL_READ_DEADLINE");
+        return capture(run,false,false,originalReadDeadline,"GENERAL_FLIGHT_CITY_TOOL");
+    }
+    void requireFlightCitySource()throws Exception{
+        need(!closed&&graph!=null&&!graph.closed&&graph.run==run&&GeneralAppFlightCityTool.supports(run)
+                &&graph.window.display==run.resource.display&&graph.window.display>1,"GENERAL_FLIGHT_CITY_SOURCE");
+        run.requireCurrent();run.resource.requireReadActive();
+    }
+
     static GeneralAppObservation captureFlightQueryTool(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
         need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline(),
                 "GENERAL_FLIGHT_QUERY_ORIGINAL_READ_DEADLINE");
@@ -825,7 +836,7 @@ final class GeneralAppObservation implements AutoCloseable {
         need(prompt!=null&&policy!=null&&policy.observationId.equals(prompt.getString("observation_id"))
                 &&policy.currentPackage.equals(prompt.getString("package")),"GENERAL_APP_COMPLETION_PROMPT_BINDING");
         prompt.put("allowed_done_statuses",new JSONArray(policy.doneStatuses));
-        prompt.put("done_semantics","done with partial or failure ends this task and starts normal final observation/cleanup. It does not request another model round. To continue within the original budget, select a currently offered action; a summary saying continue does not continue the task.");
+        prompt.put("done_semantics","done/failure ends this task. done/partial normally ends it; an unentered literal search may get one fresh observation within the original budget. A repeated partial ends it. No action is replayed or success accepted. Continue only via fresh offered actions.");
         if(!policy.successAllowed)prompt.put("completion_rule",
                 "当前控制器尚未允许 success。依据当前观察继续完成原任务；无法继续时诚实选择 partial 或 failure。模型自行计算或声称完成不能替代独立核验。");
         if(GeneralAppCalculatorResult.SCHEMA.equals(proof.optString("schema"))
@@ -1913,6 +1924,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 preparedFlightQueryForm=FlightFormNavigation.queryForm(fresh.graph.json(),fresh.graph.window.id,selected.id);
                 requireFlightQueryContinuity(graph,fresh.graph,flightQueryForm,preparedFlightQueryForm,proposed,selected);
             }else preparedFlightQueryForm=null;
+            GeneralAppFlightCityTool.requireCurrentPage(this,action,modelRunId,fresh.graph.json(),fresh.graph.window.id,selected.id);
             final GeneralAppFlightResult.InputContext flightInput;
             try{flightInput=targetBound?run.flight.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
@@ -1970,6 +1982,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
                 need(target!=null,"GENERAL_APP_FINAL_AX_TARGET_MISSING");
                 finalRead.requireNodeCurrent(target);run.requireCurrent();
+                GeneralAppFlightCityTool.requireCurrentPage(this,action,modelRunId,finalRead.graph.json(),finalRead.graph.window.id,target.id);
                 requireFinalReadOnlyAction(readOnlyLogin.readOnly,run.intent.owner,run.intent.ownerSha256,
                         run.resource.target().packageName,finalRead.graph.window.display,finalRead.graph.window.id,
                         finalRead.graph.window.task,finalRead.graph.window.set.rows,finalRead.graph.json(),

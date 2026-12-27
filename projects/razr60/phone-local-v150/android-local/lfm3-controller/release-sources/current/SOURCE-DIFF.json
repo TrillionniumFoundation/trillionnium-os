@@ -1,99 +1,244 @@
 {
   "actual_release_status": {
-    "bytes": 6091,
-    "path": "HOST-QUALIFICATION568759343.json",
-    "sha256": "9212d2c14afd27584929dce233aeb8104f190fb35c89d268856d748568b2ea37"
+    "bytes": 6064,
+    "path": "HOST-QUALIFICATION568759697.json",
+    "sha256": "869c1ea278a2a4dd7560ef826bfa87f6b7d189be0310d7aaf8461147c50a062f"
   },
-  "added_source_files": 1,
+  "added_source_files": 3,
   "baseline": {
-    "fresh_git_head_verified": false,
+    "fresh_git_head_reported_by_root": "69ef376353109fb0631289ed6fc50287cad0bf0a",
+    "fresh_git_head_verified_by_local_preparer": false,
     "manifest": {
-      "bytes": 158871,
-      "sha256": "93570c5a9cd5c9c11b619860275a7db4825a478c71be93c50a4592c83d01b8f7"
+      "bytes": 159065,
+      "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
     },
-    "published_commit": "7c21767b1f417095bd91fb8cf88f04044fb5e573",
-    "published_tree": "bef5514503335f652ad18be01f7b53d9ae7bc2da",
+    "published_commit": "69ef376353109fb0631289ed6fc50287cad0bf0a",
+    "published_tree": "2e7056c916197825323b45b94dac26014beb7962",
     "source_map": {
-      "bytes": 605143,
-      "sha256": "82c435f27dc953f1afaa87c39f311b039f207866016fa1a4040f9979fad1b0b3"
+      "bytes": 612526,
+      "sha256": "68d442b6b9bb74270da5319ecf7ac5eac6d660a2e1548df375777f96e63c44cf"
     },
-    "version_code": 568758294
+    "version_code": 568759343
   },
-  "build_comparison_source_version": 1002,
-  "build_direct_source_parent_version": 568758294,
+  "build_comparison_source_version": 568759695,
+  "build_direct_source_parent_version": 568759695,
   "changes": [
     {
       "after": {
         "bytes": 4896,
-        "sha256": "af1ef72495cd29ab52cecc22c6ceba1681132276d432fbdc85d8c2491c01a122"
+        "sha256": "f5d357acddcc42ad2c2998061f326d7d165f88b522fe8084d12fa2e99a43516a"
       },
       "before": {
         "bytes": 4896,
-        "sha256": "14e0cbdeb93cba81a2472192298cf3fdb1223a8cdd1a8e289dfa2299fdbb434a"
+        "sha256": "af1ef72495cd29ab52cecc22c6ceba1681132276d432fbdc85d8c2491c01a122"
       },
       "path": "AndroidManifest.xml"
     },
     {
       "after": {
-        "bytes": 32647,
-        "sha256": "367941603ec6cbbd6aaca6a8627e6dacae1947be7998fed3c641e9b1a16924bf"
+        "bytes": 389756,
+        "sha256": "856ed9e635078d63195e7ee03a38428765f5082a44d967de32f49da97a2a65aa"
       },
       "before": {
-        "bytes": 31348,
-        "sha256": "f87231bf1b92e7054263db12d44adb06bb57cd40d28887b42bec2450563ba53d"
+        "bytes": 389325,
+        "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
       },
-      "path": "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java"
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
     },
     {
       "after": {
+        "bytes": 38496,
+        "sha256": "91fe1d9bce51d1643797667ebf89251a561081ad0fe554787fdec1bf30091c50"
+      },
+      "before": {
+        "bytes": 23049,
+        "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
+      },
+      "path": "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java"
+    },
+    {
+      "after": {
+        "bytes": 276146,
+        "sha256": "e19261e55ddf58776ac0932746efb82efe119da05013b97e1d471bf3d31e716d"
+      },
+      "before": {
+        "bytes": 276009,
+        "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+      },
+      "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java"
+    },
+    {
+      "after": {
+        "bytes": 13084,
+        "sha256": "63cc75597b8eb0c66952be5c6105f678b30795785c9eb8ee0951bfaea337ece2"
+      },
+      "before": null,
+      "path": "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java"
+    },
+    {
+      "after": {
+        "bytes": 221306,
+        "sha256": "2fd4d44b3a47273ea2aac9ee9222174e3872d9d8db683118bcc92592ec403090"
+      },
+      "before": {
+        "bytes": 200687,
+        "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
+      },
+      "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
+    },
+    {
+      "after": {
+        "bytes": 42690,
+        "sha256": "0224e8cc8124242f16dd3cc4f8cbeb07437d1d183d5e048af166b144690b51be"
+      },
+      "before": {
+        "bytes": 41857,
+        "sha256": "a7a96f06bc581d3525ee5a2b2e7399a96f2ae4229050d772a9ae73babc2eef31"
+      },
+      "path": "src/org/trillionnium/hepta/local/ActionDecision.java"
+    },
+    {
+      "after": {
+        "bytes": 227552,
+        "sha256": "be180655fd0f49ec79a8004a70119f39f959bcdc8bbc84cdb197e6a526b11a3d"
+      },
+      "before": {
+        "bytes": 226886,
+        "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
+      },
+      "path": "src/org/trillionnium/hepta/local/BackgroundSession.java"
+    },
+    {
+      "after": {
+        "bytes": 22956,
+        "sha256": "0b835d4a00fad4977a007500962cf8721cab95432bd9c9e508521d1803ca02d0"
+      },
+      "before": null,
+      "path": "src/org/trillionnium/hepta/local/FlightArrivalCityWorkflow.java"
+    },
+    {
+      "after": {
+        "bytes": 27876,
+        "sha256": "0af1cfe260035a110c740ed5156a8248e81e1c89352c1d0449f1961c6697a49a"
+      },
+      "before": {
+        "bytes": 27891,
+        "sha256": "025b45352b44d6784db6e657652c804891209806dee83b0356890ab7a3fd5870"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppActionHistory.java"
+    },
+    {
+      "after": {
+        "bytes": 14663,
+        "sha256": "0fab5e6c7d40750b07b66560853b7c15042018bdab3c07cc576a8bf292eb3973"
+      },
+      "before": {
         "bytes": 13200,
         "sha256": "220e4a7d9a00fa9def47d202596cf5d3a356ad5cd95c9909ccbc12efb8395ee2"
       },
-      "before": null,
       "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java"
     },
     {
       "after": {
+        "bytes": 21412,
+        "sha256": "eacd84e0358e37d867c2abeeb1ec8dc5676eb2d8f9e51bd58167829236472188"
+      },
+      "before": null,
+      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java"
+    },
+    {
+      "after": {
+        "bytes": 77593,
+        "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
+      },
+      "before": {
+        "bytes": 77518,
+        "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+    },
+    {
+      "after": {
+        "bytes": 295107,
+        "sha256": "fbff6a5f695642d63df5b8664f02bea8c471de6669af6229539f32335924689c"
+      },
+      "before": {
         "bytes": 294097,
         "sha256": "4d3e66b7fd5ba3b02d49c9dff131c37c16d82a67e591ccae2f13285409a09a3b"
       },
-      "before": {
-        "bytes": 294014,
-        "sha256": "eca7092b34b47721d56ea6013febeabd14c51ce0f8ed5a1dde6c33636fcc7ed8"
-      },
       "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after": {
+        "bytes": 7701,
+        "sha256": "64bf0016c39d3f87391a461abcfdfb29884e3c315bdee0710643a2dbc0e4c1a0"
+      },
+      "before": {
+        "bytes": 7389,
+        "sha256": "58115b7094d2e9d9a0be4714bad5dfae8787a8e499e385d79534f3eea4408cd1"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java"
+    },
+    {
+      "after": {
+        "bytes": 219863,
+        "sha256": "6b91dc470f68b9e9730721b9071a95c9c00681e02a06f5a2b9e33ac84dc62bc9"
+      },
+      "before": {
+        "bytes": 213642,
+        "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    },
+    {
+      "after": {
+        "bytes": 3196,
+        "sha256": "50d5b84d82bf9101e98c58ede90f3933ace403263305412ca874d1b1d27d2bbc"
+      },
+      "before": {
+        "bytes": 2847,
+        "sha256": "16278efc5adb05116ac295390460c0574203db36773e779978daf3382362dd87"
+      },
+      "path": "src/org/trillionnium/hepta/local/GeneralAppToolWorkflowOrigins.java"
     }
   ],
   "cumulative_public1000_history": {
-    "added": 5,
-    "after": 865,
+    "added": 8,
+    "after": 868,
     "before": 860,
-    "modified": 13,
+    "modified": 23,
     "removed": 0,
-    "unchanged": 847
+    "unchanged": 837
   },
-  "modified_source_files": 3,
+  "direct_build_parent_delta": {
+    "added_source_files": 0,
+    "baseline_version": 568759695,
+    "modified_source_files": 6,
+    "removed_source_files": 0,
+    "unchanged_source_files": 862
+  },
+  "modified_source_files": 14,
   "previous_source_map_exact_bytes_recoverable": true,
   "removed_source_files": 0,
   "retained_compiler_lineage_version": 629,
   "schema": "hepta.public-source-delta.v1",
   "source_map": {
-    "bytes": 612526,
+    "bytes": 634907,
     "path": "SOURCE-MAP.json",
-    "sha256": "68d442b6b9bb74270da5319ecf7ac5eac6d660a2e1548df375777f96e63c44cf"
+    "sha256": "bbd2172a06c5a9f4e54793baae270e845a667e1eb37fc227b80b00f435d24569"
   },
   "source_patch": {
-    "bytes": 16840,
+    "bytes": 148279,
     "path": "SOURCE.patch",
-    "semantics": "Exact published294 to actual343 source difference; every complete before/after body was verified.",
-    "sha256": "2685e7efd9f7c1be5d11860f3401cf767ac80a9abf320d251d937b6d9cfeed42"
+    "semantics": "Exact published343 to actual697 source difference; all17 complete before/after bodies and inverse patches verified.",
+    "sha256": "44d64016f217121f71f1f0a3d641897e2e35c905c90345ae1d926100e88cde5c"
   },
   "target": {
     "manifest": {
-      "bytes": 159065,
-      "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
+      "bytes": 159624,
+      "sha256": "18002be5c7a05ccf8a58a7d63040c5734ba08475af9557f204d88a1ef462511b"
     },
-    "version_code": 568759343
+    "version_code": 568759697
   },
-  "unchanged_source_files": 861
+  "unchanged_source_files": 851
 }

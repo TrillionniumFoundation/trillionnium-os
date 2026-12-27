@@ -9,7 +9,7 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Model presentation of one current destination picker. No offered action,
+/** Model presentation of one current literal departure or destination picker. No offered action,
  * policy, live identity, deadline or result proof is created or changed. */
 final class GeneralAppFlightCityPickerProgress {
     private static final String PACKAGE="ctrip.android.view",PREFIX=PACKAGE+":id/";
@@ -51,12 +51,8 @@ final class GeneralAppFlightCityPickerProgress {
                 if(!current.get(key).equals(result.get(key)))return;
             JSONObject request=result.getJSONObject("request");
             if(!request.toString().equals(progress.getJSONObject("request").toString())
-                    ||!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt("to"))
                     ||!Boolean.FALSE.equals(request.opt("booking_or_passenger_selection_authorized"))
                     ||!Boolean.FALSE.equals(request.opt("order_submission_authorized")))return;
-            String wanted=request.getString("to");
-            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
-            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
             JSONObject authentication=current.getJSONObject("ordinary_authentication_surface_restriction");
             if(!Boolean.FALSE.equals(authentication.opt("authentication_page"))
                     ||authentication.getInt("profile_user_id")!=10
@@ -79,7 +75,7 @@ final class GeneralAppFlightCityPickerProgress {
             if(!usable(container)||!usable(title)||!usable(search)||!usable(list)
                     ||!"android.view.ViewGroup".equals(container.get("class"))
                     ||!"android.widget.TextView".equals(title.get("class"))
-                    ||!"选择目的地".equals(title.get("text"))||!literalLeaf(title)
+                    ||!("选择目的地".equals(title.get("text"))||"选择出发地".equals(title.get("text")))||!literalLeaf(title)
                     ||title.getBoolean("clickable")||title.getBoolean("editable")||title.getBoolean("scrollable")
                     ||!within(title,container)||!within(search,container)||!within(list,container)
                     ||!"android.widget.ListView".equals(list.get("class"))||!list.getBoolean("scrollable")
@@ -87,14 +83,21 @@ final class GeneralAppFlightCityPickerProgress {
                     ||!"android.widget.EditText".equals(search.get("class"))||!search.getBoolean("editable")
                     ||!search.getString("description").isEmpty()||!SEARCH.equals(search.get("hint"))
                     ||search.getInt("children")!=0||search.getBoolean("scrollable")||!hasAction(search,2097152))return;
+            boolean departure="选择出发地".equals(title.get("text"));
+            String requestKey=departure?"from":"to",role=departure?"出发地":"目的地";
+            if(!"original_owner_literal".equals(request.getJSONObject("query_parameter_sources").opt(requestKey)))return;
+            String wanted=request.getString(requestKey);
+            if(wanted.length()<2||wanted.length()>32||!owner.contains(wanted))return;
+            for(int i=0;i<wanted.length();i++)if(Character.isISOControl(wanted.charAt(i)))return;
             Set<String> clicks=ids(prompt.getJSONArray("allowed_click")),edits=ids(prompt.getJSONArray("editable_nodes"));
             if(!clicks.equals(ids(current.getJSONArray("click_nodes")))
                     ||!edits.equals(ids(current.getJSONArray("editable_nodes"))))return;
             JSONObject labels=prompt.getJSONObject("target_labels"),policies=prompt.getJSONObject("click_policy");
-            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;
+            JSONObject actualPolicies=current.getJSONObject("action_policy");String choice=null;boolean offeredNamedCity=false;
             for(String id:clicks){
                 JSONObject node=nodes.get(id);
                 if(node==null||!wanted.equals(labels.opt(id))||!wanted.equals(node.opt("text")))continue;
+                if("android.widget.TextView".equals(node.opt("class")))offeredNamedCity=true;
                 if(!usable(node)||!literalLeaf(node)||!"android.widget.TextView".equals(node.get("class"))
                         ||!node.getBoolean("clickable")||node.getBoolean("editable")||node.getBoolean("scrollable")
                         ||!within(node,list)||!hasAction(node,16))continue;
@@ -106,18 +109,24 @@ final class GeneralAppFlightCityPickerProgress {
             String editId=search.getString("id");
             boolean emptySearch=Boolean.TRUE.equals(search.opt("showing_hint_text"))&&SEARCH.equals(search.opt("text"));
             boolean offeredSearch=emptySearch&&edits.contains(editId)&&SEARCH.equals(labels.opt(editId));
-            if(choice==null&&!offeredSearch)return;
+            boolean enteredSearch=departure&&!offeredNamedCity&&Boolean.FALSE.equals(search.opt("showing_hint_text"))
+                    &&wanted.equals(search.opt("text"))&&edits.contains(editId)&&wanted.equals(labels.opt(editId));
+            if(choice==null&&!offeredSearch&&!enteredSearch)return;
             JSONObject picker=new JSONObject().put("observation_id",current.get("observation_id"))
-                    .put("title_node_id",title.get("id")).put("title","选择目的地")
-                    .put("requested_destination",wanted).put("grants_action_authority",false)
+                    .put("title_node_id",title.get("id")).put("title",title.get("text"))
+                    .put(departure?"requested_departure":"requested_destination",wanted).put("grants_action_authority",false)
                     .put("form_or_result_verified",false);
             if(choice!=null){
                 picker.put("current_offered_city",new JSONObject().put("node_id",choice).put("node_label",wanted))
-                        .put("next_requirement","当前正在选择目的地，原指令目的地已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
-            }else{
+                        .put("next_requirement","当前正在选择"+role+"，原指令"+role+"已在本帧 allowed_click 中。对照 current_offered_city 的当前ID和标签选择该城市，再读取返回表单核对；无需为了寻找已列出的城市继续滚动。不得沿用上一页节点ID。城市选择不等于完成日期、查询或价格核验；仍按原菜单和实际结果决定后续，不能继续时保留 partial/failure。");
+            }else if(offeredSearch){
                 picker.put("current_offered_search",new JSONObject().put("node_id",editId).put("node_label",labels.get(editId))
                         .put("text",wanted).put("action","type"))
-                        .put("next_requirement","本帧没有提供同名目的地的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令目的地，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
+                        .put("next_requirement","本帧没有提供同名"+role+"的普通点击项，但 editable_nodes 已提供空城市搜索框。可直接对 current_offered_search 的当前ID执行原已允许的 type，输入原指令"+role+"，然后重新观察并只选择新菜单中的真实同名结果。type 不要求先点击这个输入框；click 的人工确认规则原样保留。不要把当前截取列表未列出等同城市不存在，也不把输入当作查询成功；不能继续时仍如实 partial/failure。");
+            }else{
+                picker.put("current_search_state",new JSONObject().put("node_id",editId).put("node_label",wanted)
+                        .put("text",wanted).put("matches_requested_city",true).put("matching_city_currently_offered",false))
+                        .put("next_requirement","当前正在选择"+role+"，搜索框已经显示原指令城市，但这只证明输入了文字，不证明已选择城市。本帧没有提供该城市的普通点击项；不要重复输入同一文字，也不要把其它城市当作目标。重新核对当前列表和原菜单，只有同名城市真正出现在新帧 allowed_click 且原policy允许时才可选择；城市选择、日期、查询和价格仍需实际核验。不能继续时如实保留 partial/failure。");
             }
             // Keep the same 32-byte reserve as the original optional-row loop.
             // At most 512 current nodes make the omitted count grow by two bytes.

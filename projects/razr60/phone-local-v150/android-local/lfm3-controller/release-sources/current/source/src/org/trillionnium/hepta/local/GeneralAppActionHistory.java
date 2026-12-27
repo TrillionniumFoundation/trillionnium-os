@@ -280,7 +280,7 @@ final class GeneralAppActionHistory {
                 .put("same_complete_ax_and_window_samples",true).put("consecutive_accepted_waits",count)
                 .put("total_requested_wait_ms",totalRequested).put("observations_after_wait_returns",true)
                 .put("historical_data_only",true).put("grants_action_authority",false).put("business_success_verified",false)
-                .put("interpretation","These complete AX/window samples are equal after accepted waits. Reassess only the current offered actions and their confirmation rules. Waiting may still be appropriate. Equal samples prove neither unchanged pixels nor failed progress. done/partial or done/failure ends this task.");
+                .put("interpretation","These complete AX/window samples are equal after accepted waits. Reassess only the current offered actions and their confirmation rules. Waiting may still be appropriate. Equal samples prove neither unchanged pixels nor failed progress. Apply current done_semantics.");
     }
     private static final class ReturnedWaitFact{
         final int step,requestedMs;final String observation,graph,windows,windowIdentity;

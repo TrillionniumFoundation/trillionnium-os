@@ -39,6 +39,53 @@ final class GeneralAppSession {
     private static final ThreadLocal<Run> MODEL_CALL=new ThreadLocal<>();
     private static final ThreadLocal<Run> PREPARING=new ThreadLocal<>();
     static final int MAX_ROUNDS=20;
+    /** Data-only permission to reobserve, never to replay an action. The source
+     * was complete when inspected; the next original loop must capture afresh. */
+    static boolean shouldReobserveUnenteredRead(String action,String status,JSONObject proof,JSONObject current,
+            boolean feedbackUsed,boolean blocked,boolean offeredEditOrClick,
+            int nextStep,int modelRounds,int maximumRounds,long now,long originalWorkDeadline){
+        try{
+            if(!"done".equals(action)||!"partial".equals(status)||feedbackUsed||blocked||!offeredEditOrClick
+                    ||maximumRounds<1||maximumRounds>MAX_ROUNDS||nextStep<1||nextStep>=maximumRounds
+                    ||modelRounds<1||modelRounds>=maximumRounds||now<0||now>=originalWorkDeadline
+                    ||proof==null||current==null
+                    ||!GeneralAppReadTaskResult.SCHEMA.equals(proof.opt("schema"))
+                    ||!Boolean.TRUE.equals(proof.opt("supported"))||!Boolean.FALSE.equals(proof.opt("verified"))
+                    ||!"no_accepted_literal_query_edit".equals(proof.opt("reason"))
+                    ||!proof.has("query_attempt_id")||!JSONObject.NULL.equals(proof.get("query_attempt_id"))
+                    ||!Boolean.FALSE.equals(proof.opt("model_report_is_proof"))
+                    ||!Boolean.FALSE.equals(proof.opt("grants_action_authority"))
+                    ||!"hepta.general-app-observation.v1".equals(current.opt("schema"))
+                    ||!Boolean.TRUE.equals(current.opt("complete"))||current.getInt("display_id")<=1
+                    ||!Integer.valueOf(0).equals(current.opt("physical_input_count"))
+                    ||!Boolean.FALSE.equals(current.opt("observation_alone_grants_input")))return false;
+            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
+                    "package","observation_id","graph_sha256","window_set_sha256"}){
+                Object value=current.get(key);
+                if(!(value instanceof String)||((String)value).isEmpty()||!value.equals(proof.get(key)))return false;
+            }
+            if(!current.get("display_id").equals(proof.get("display_id")))return false;
+            JSONObject intent=proof.getJSONObject("intent"),post=proof.getJSONObject("literal_postcondition");
+            if(!"hepta.explicit-read-task-intent.v1".equals(intent.opt("schema"))||!"search".equals(intent.opt("kind"))
+                    ||!proof.get("owner_sha256").equals(intent.get("owner_sha256"))
+                    ||!(intent.opt("literal") instanceof String)||intent.getString("literal").isEmpty()
+                    ||!"hepta.explicit-read-task-result.v1".equals(post.opt("schema"))
+                    ||!"search".equals(post.opt("kind"))||!Boolean.FALSE.equals(post.opt("verified"))
+                    ||!"no_accepted_literal_query_edit".equals(post.opt("reason")))return false;
+            for(String key:new String[]{"read_only_authentication_restriction","ordinary_authentication_surface_restriction"}){
+                JSONObject auth=current.getJSONObject(key);
+                if(!Boolean.FALSE.equals(auth.opt("authentication_page"))
+                        ||!Boolean.FALSE.equals(auth.opt("grants_action_authority")))return false;
+                for(String identity:new String[]{"owner_sha256","graph_sha256","window_set_sha256"})
+                    if(!current.get(identity).equals(auth.get(identity)))return false;
+            }
+            Object deadline=proof.get("original_deadline_elapsed_ms"),evaluated=proof.get("evaluated_elapsed_ms"),finished=current.get("finished_elapsed_ms");
+            if(!(deadline instanceof Integer||deadline instanceof Long)||!(evaluated instanceof Integer||evaluated instanceof Long)
+                    ||!(finished instanceof Integer||finished instanceof Long))return false;
+            long end=((Number)finished).longValue(),at=((Number)evaluated).longValue();
+            return ((Number)deadline).longValue()==originalWorkDeadline&&end>=0&&at>=end&&at-end<2500&&now>=at;
+        }catch(Exception unsupported){return false;}
+    }
     /** Metadata-only startup copy. Never calls requireCurrent, a reader, or an input API. */
     void noteStartupAccessibilityEvent(HeptaAccessibilityService observedService,int display,int window,int type,
             String packageName,long eventUptime,long receivedElapsed,long receivedUptime){
@@ -790,6 +837,7 @@ final class GeneralAppSession {
         final GeneralAppActionHistory actionHistory;
         final GeneralAppRejectedActionFeedback rejectedActionFeedback;
         JSONObject lastGroundingRejection;
+        private boolean incompleteReadReobserved;
         final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
         final GeneralAppPageReadResult.Progress pageRead;
@@ -1142,7 +1190,7 @@ final class GeneralAppSession {
 
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
-            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
+            JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,flightCityWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
@@ -1311,13 +1359,28 @@ final class GeneralAppSession {
                 }else for(int step=0;step<intent.budget.maxRounds&&modelRounds<intent.budget.maxRounds;step++){
                     requireCurrent();if(SystemClock.elapsedRealtime()>workDeadline())throw new IllegalStateException("原任务预算不足以继续本机推理和已知退出");
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
-                    boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
+                    boolean flightCityToolAttempted=false,calendarToolAttempted=false,flightQueryToolAttempted=false;
                     JSONObject staleSource=null;ActionDecision staleAction=null;
                     GeneralAppRejectedActionFeedback.Proposal staleProposal=null;final int claimsBefore=actions;
                     String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
                         view.requireFlightAuthentication();
+                        if(GeneralAppFlightCityTool.ready(this,view)){
+                            flightCityToolAttempted=true;
+                            session.state(this,"正在按原始航班参数选择到达城市并独立读回表单……");
+                            try{
+                                flightCityWorkflowResult=GeneralAppFlightCityTool.execute(this,searchOrigin,view,step+1);
+                            }catch(GeneralAppFlightCityTool.Failure stopped){
+                                flightCityWorkflowResult=stopped.terminal;throw stopped;
+                            }finally{
+                                stepEvidence.put(new JSONObject().put("step",step+1).put("maximum_history_slots",2)
+                                        .put("actor_kind","tool_workflow").put("model_issued",false)
+                                        .put("flight_city_tool",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult));
+                            }
+                            // Two original input/history slots, no new model round.
+                            step++;continue;
+                        }
                         if(GeneralAppCalendarDateTool.ready(this,view)){
                             calendarToolAttempted=true;
                             session.state(this,"正在本机读取当前日历并核对指定日期……");
@@ -1389,8 +1452,13 @@ final class GeneralAppSession {
                         boolean shoppingUnverified=GeneralAppShoppingTransaction.continueUnverifiedSuccess(action.action,action.status,view.shoppingResult);
                         boolean previewUnverified=GeneralAppShoppingPreview.continueUnverifiedSuccess(action.action,action.status,view.shoppingPreviewResult);
                         boolean completionUnverified=calculatorUnverified||flightUnverified||readUnverified||shoppingUnverified||previewUnverified;
-                        if(completionUnverified)effect.put("completion_accepted",false).put("completion_feedback",
-                                (calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:shoppingUnverified?view.shoppingResult:previewUnverified?view.shoppingPreviewResult:view.readResult).optString("reason"));
+                        boolean incompleteReadReobserve=shouldReobserveUnenteredRead(action.action,action.status,view.readResult,view.evidence,
+                                incompleteReadReobserved,stopped()||confirmation!=null||manualLogin!=null,
+                                grammar.actions.contains("click")||grammar.actions.contains("type"),step+1,modelRounds,
+                                intent.budget.maxRounds,SystemClock.elapsedRealtime(),workDeadline());
+                        if(incompleteReadReobserve){requireCurrent();incompleteReadReobserved=true;}
+                        if(completionUnverified||incompleteReadReobserve)effect.put("completion_accepted",false).put("completion_feedback",
+                                (incompleteReadReobserve?view.readResult:calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:shoppingUnverified?view.shoppingResult:previewUnverified?view.shoppingPreviewResult:view.readResult).optString("reason"));
                         stepEvidence.put(new JSONObject().put("step",step+1).put("observation_id",view.id)
                                 .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
                         if("wait".equals(action.action))actionHistory.recordSynchronousWait(
@@ -1411,14 +1479,14 @@ final class GeneralAppSession {
                         }
                         if("done".equals(action.action)){
                             modelSummary=action.summary;
-                            if(completionUnverified){reportedComplete=false;session.state(this,"结果尚未独立核验，正在原任务剩余预算内继续观察和操作……");continue;}
+                            if(completionUnverified||incompleteReadReobserve){reportedComplete=false;session.state(this,"结果尚未独立核验，正在原任务剩余预算内继续观察和操作……");continue;}
                             reportedComplete="success".equals(action.status);
                             if(!reportedComplete&&!pageRead.accepted())failure="模型报告任务尚未完成："+action.summary;
                             break;
                         }
                     }catch(Exception changed){
                         // A partially executed finite date tool is never retried as a discarded model round.
-                        if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
+                        if(flightCityToolAttempted||calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
                         stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
                         if(staleSource!=null&&staleAction!=null&&rejectedActionFeedback.discarded(
                                 staleSource.optString("task_id"),staleSource.optString("owner_sha256"),
@@ -1528,6 +1596,7 @@ final class GeneralAppSession {
                             .put("notally_tool_workflow",notallyWorkflowResult==null?JSONObject.NULL:notallyWorkflowResult)
                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
                             .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
+                            .put("flight_city_tool_workflow",flightCityWorkflowResult==null?JSONObject.NULL:flightCityWorkflowResult)
                             .put("calendar_date_tool",calendarDateWorkflowResult==null?JSONObject.NULL:calendarDateWorkflowResult)
                             .put("flight_query_tool_workflow",flightQueryWorkflowResult==null?JSONObject.NULL:flightQueryWorkflowResult)
                             .put("calendar_read_grant",calendarReadGrant==null?JSONObject.NULL:calendarReadGrant.evidence())
