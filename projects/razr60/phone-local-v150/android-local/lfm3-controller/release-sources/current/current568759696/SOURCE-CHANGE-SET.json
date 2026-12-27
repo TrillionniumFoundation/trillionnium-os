@@ -1,0 +1,48 @@
+{
+  "changes": {
+    "AndroidManifest.xml": {
+      "after": {
+        "bytes": 4896,
+        "sha256": "b9bc4c76dd9d0cd27856e57a7be5a18984d067608d6cbf7a0ca91f7f38d12a15"
+      },
+      "before": {
+        "bytes": 4896,
+        "sha256": "568d8f7f519ef1185794a58bf8114c18f030803b83400a5fb28f75b1a9a0b96b"
+      }
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
+      "after": {
+        "bytes": 77593,
+        "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
+      },
+      "before": {
+        "bytes": 77518,
+        "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+      }
+    }
+  },
+  "historical_approval_reused": false,
+  "overlay_pins": {
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
+      "bytes": 77593,
+      "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
+    }
+  },
+  "overlay_root": "/home/qq/hepta-razr-f555c7f2aaeb-preparation-r1/successor568759696-r1/combined-overlay",
+  "schema": "hepta.successor-source-change-set.v1",
+  "scope": {
+    "added_sources": [],
+    "changed_sources": [
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+    ],
+    "schema": "hepta.successor-source-scope.v1"
+  },
+  "source_baseline_manifest": {
+    "bytes": 159624,
+    "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
+  },
+  "source_manifest": {
+    "bytes": 159624,
+    "sha256": "538a6b916543ca04d303198e7fb15ff5df0242bd6467862af60ffdd566d6dccb"
+  }
+}

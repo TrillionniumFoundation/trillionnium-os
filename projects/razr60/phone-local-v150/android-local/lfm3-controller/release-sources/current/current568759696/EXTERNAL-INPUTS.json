@@ -2,20 +2,20 @@
   "build_implementation": {
     "build_successor.py": {
       "bytes": 28693,
-      "sha256": "5d2e8b63376a77ec6cdb5afcde0e9bb69284404d97cd56239e88707047c0934b"
+      "sha256": "230a457c9572b1b6fa277494786921f0159b82bc8e3c7c8791859618a6bb98c1"
     },
     "verify_public_source.py": {
       "bytes": 4656,
       "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
     },
     "verify_successor_inputs.py": {
-      "bytes": 29647,
-      "sha256": "82f525622a69ecba09f294c62a2fb05c09222ab60086447e8363032f15b68540"
+      "bytes": 24687,
+      "sha256": "784ef541479f272e020e7711dfa0cd945b77d15cac215fd075fc68d905c104e8"
     }
   },
   "builder_derivation": {
-    "bytes": 1665,
-    "sha256": "7d9e1aa7bef69d70eda7a8a8aad6473cd5f0fdb43356edef7cd005f0ef2bc0e0"
+    "bytes": 951,
+    "sha256": "a7b7da073675892d70d6fe00679126bd35cfb205d94e6185d21b1e1fdc17c414"
   },
   "compile_lineage_parent_version": 629,
   "compiler_dependencies": {
@@ -64,25 +64,25 @@
   ],
   "complete_owner_build_bound": false,
   "direct_parent_build_result": {
-    "bytes": 7699,
-    "sha256": "736a31e51c7a2bf497ff3ef6672408ae198a911c780940170b207e731e3d02d4"
+    "bytes": 7709,
+    "sha256": "3775aa7ae86edcbab4cade7e95168ab550d2f19405cef7bcacd0a0dc77f452cc"
   },
   "direct_parent_external_inputs": {
-    "bytes": 22931,
-    "sha256": "61f2b703900fe342bfc1d9dbc49c70c2513f88149d14e192825152a53fd7b0ef"
+    "bytes": 22941,
+    "sha256": "3eb7ae9dee2bf497901c5401f323aca5b3e7fc3f7079f3cf83e554b295cdb5ef"
   },
   "direct_parent_output_pins": {
     "bytes": 17688,
-    "sha256": "50a9c05b33237fbcfac8a86546f994b7f5bf7cd91564fb520c2d95389beca38c"
+    "sha256": "4066b28f2476373cb2aec090cc11d8fd70fc5278dc68a878426bbcd3acc4f3f3"
   },
   "direct_parent_source_manifest": {
-    "bytes": 159065,
-    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
+    "bytes": 159624,
+    "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
   },
   "expected_java_source_count": 579,
   "expected_public_identity": {
     "bytes": 131822,
-    "sha256": "bdedaef0b9bdd8e780b13884a53c439e2d832943f179bf7b6f8c9a25a68a4e7e"
+    "sha256": "e95de0b46dc8c227ec2427f389cd6ef19454335d235636f6b0c20e2258df1a71"
   },
   "expected_source_count": 868,
   "historical640_native_additions": {
@@ -103,8 +103,8 @@
   },
   "installed": false,
   "namespace_binding": {
-    "bytes": 681,
-    "sha256": "d70eb9f84f1720a9842adae169f594d09a13fb2612110a95418a836c3a9b18ce"
+    "bytes": 594,
+    "sha256": "16cb6969d829f357f8f7564964669fb68c5fb11105b7c0f1fae7fd3ae66cbff0"
   },
   "native_additions": {},
   "native_additions_manifest": {
@@ -552,35 +552,35 @@
   "schema": "hepta.successor-prebuild-inputs.v1",
   "signed": false,
   "source_baseline_delta": {
-    "bytes": 2681,
-    "sha256": "2ba37bd8a3f836ec1f409512ec00d404dab383af592d256958f39a91878b755f"
-  },
-  "source_baseline_external_inputs": {
-    "bytes": 22931,
-    "sha256": "61f2b703900fe342bfc1d9dbc49c70c2513f88149d14e192825152a53fd7b0ef"
-  },
-  "source_baseline_manifest": {
-    "bytes": 159065,
-    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
-  },
-  "source_baseline_version": 568759343,
-  "source_change_set": {
-    "bytes": 6351,
-    "sha256": "cad7a964405bd9d738201427bcbc32f1cb59b9add62b711d5086ac5301ea033a"
-  },
-  "source_delta": {
     "bytes": 3005,
     "sha256": "c1a854e78492851b8a4450e1776ee29e71a5eba9df4001bf6ff20396cc60ce7f"
   },
-  "source_manifest": {
+  "source_baseline_external_inputs": {
+    "bytes": 22941,
+    "sha256": "3eb7ae9dee2bf497901c5401f323aca5b3e7fc3f7079f3cf83e554b295cdb5ef"
+  },
+  "source_baseline_manifest": {
     "bytes": 159624,
     "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
   },
+  "source_baseline_version": 568759695,
+  "source_change_set": {
+    "bytes": 1539,
+    "sha256": "c72c807d22e442fab5e608461f4c3d6ed07b8b5f364b2ccc2db3cb091d567624"
+  },
+  "source_delta": {
+    "bytes": 1131,
+    "sha256": "286d96e546f1f2801306441ffc48a6d75e6e3861060df80f4d1ed97783a16dbf"
+  },
+  "source_manifest": {
+    "bytes": 159624,
+    "sha256": "538a6b916543ca04d303198e7fb15ff5df0242bd6467862af60ffdd566d6dccb"
+  },
   "source_parent_binding": {
     "bytes": 736,
-    "sha256": "571c56efc29e3680cb78095e3e643c96f382b737eb8273bffbd1691b569835d3"
+    "sha256": "0c8995b7fabedac3c134ae65370cd821258bc4714a15d2a203879e7ea20d4822"
   },
-  "source_parent_version": 568759343,
+  "source_parent_version": 568759695,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -609,10 +609,10 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 568759695,
-  "version_name": "0.568759695.0-local-bg-litert",
+  "version_code": 568759696,
+  "version_name": "0.568759696.0-local-bg-litert",
   "version_reservation": {
-    "bytes": 409,
-    "sha256": "ceebf536e022401df6c8d9ae1448ffad3c8093fb7fc5e0bd7da72efc66d6c9d1"
+    "bytes": 546,
+    "sha256": "bb2b108c8418a9fe93f8b4ba50524b2e5d6cf402a39e1fe89928223c0887a244"
   }
 }

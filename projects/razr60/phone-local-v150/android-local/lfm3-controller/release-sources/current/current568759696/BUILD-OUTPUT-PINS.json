@@ -1,25 +1,25 @@
 {
   "application_classes": {
-    "bytes": 467062,
-    "sha256": "f511608b7e737adebf14d06f6cf7de1faf4fb038f63d38a7161b2d9bb51c915e"
+    "bytes": 465295,
+    "sha256": "ed2a2e80b37943f806b25d14b7d5c4d70f7f37a58939519ae2ceae015a2b2578"
   },
   "application_dex": {
-    "bytes": 8376452,
-    "sha256": "64d3748b225b194cc9b8a6b03ff822b23ccf13cc9ac2fab07dd5d57a594046a8"
+    "bytes": 8337640,
+    "sha256": "9661ccf362897e17ef38c9aedae6575c08a02637790a4827ea590aad30c0f97b"
   },
   "build_identity": {
-    "bytes": 132428,
-    "sha256": "45399b8f13f6a954ba9c53f6b7f8e0e948e63340bdf48e94c2f4e19f1dc15025"
+    "bytes": 131822,
+    "sha256": "e95de0b46dc8c227ec2427f389cd6ef19454335d235636f6b0c20e2258df1a71"
   },
   "business_qualified": false,
   "compiled_app": {
-    "bytes": 7796120,
-    "sha256": "1212a6045d511223b3c72adefb50349ffcd48a0e6b54e622bda6ae490f13c808"
+    "bytes": 7758959,
+    "sha256": "5c808bdd3ba0cef731bed46752be0f22e8718c5a114020ac300a757fb8b8afde"
   },
   "compiled_resources": {
     "AndroidManifest.xml": {
       "bytes": 9440,
-      "sha256": "e5bba98bb990372ae442cddd484b7a4141b422aef2cdf2cc3996c55ab5287313"
+      "sha256": "190e65c25e0bfe1dd0f18e9149ff750685cfcb1578fe28188a516b3ea9c37388"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -34,21 +34,21 @@
   "schema": "hepta.successor-actual-build-outputs.v1",
   "signed": false,
   "source_manifest": {
-    "bytes": 160364,
-    "sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197"
+    "bytes": 159624,
+    "sha256": "538a6b916543ca04d303198e7fb15ff5df0242bd6467862af60ffdd566d6dccb"
   },
   "unsigned_apk": {
-    "bytes": 80554913,
-    "sha256": "ee1062ec0d34a396ff39adb366b33ba45fa9d1479c689b44ea63412998403692"
+    "bytes": 80536578,
+    "sha256": "2abae5d5a49b12457c445e4a43291e0b6fe9ebcb357526b39ec8812ce12ee970"
   },
   "unsigned_apk_payload": {
     "AndroidManifest.xml": {
       "bytes": 9440,
-      "sha256": "e5bba98bb990372ae442cddd484b7a4141b422aef2cdf2cc3996c55ab5287313"
+      "sha256": "190e65c25e0bfe1dd0f18e9149ff750685cfcb1578fe28188a516b3ea9c37388"
     },
     "assets/hepta-build-identity.json": {
-      "bytes": 132428,
-      "sha256": "45399b8f13f6a954ba9c53f6b7f8e0e948e63340bdf48e94c2f4e19f1dc15025"
+      "bytes": 131822,
+      "sha256": "e95de0b46dc8c227ec2427f389cd6ef19454335d235636f6b0c20e2258df1a71"
     },
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
       "bytes": 1780590,
@@ -123,8 +123,8 @@
       "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
     },
     "classes.dex": {
-      "bytes": 8376452,
-      "sha256": "64d3748b225b194cc9b8a6b03ff822b23ccf13cc9ac2fab07dd5d57a594046a8"
+      "bytes": 8337640,
+      "sha256": "9661ccf362897e17ef38c9aedae6575c08a02637790a4827ea590aad30c0f97b"
     },
     "classes2.dex": {
       "bytes": 2733668,
@@ -459,6 +459,6 @@
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
   },
-  "version_code": 568766004,
-  "version_name": "0.568766004.0-local-bg-litert"
+  "version_code": 568759696,
+  "version_name": "0.568759696.0-local-bg-litert"
 }

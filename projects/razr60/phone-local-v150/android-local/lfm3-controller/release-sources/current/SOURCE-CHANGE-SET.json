@@ -3,7 +3,7 @@
     "AndroidManifest.xml": {
       "after": {
         "bytes": 4896,
-        "sha256": "61c93f5282c527a46ca37ea6df2a09bec24b3bc5d1160e8e87d0173e48358baa"
+        "sha256": "b145deba17f10400c538897565621132f527c02eafdcafc8defd3d719ef76ec7"
       },
       "before": {
         "bytes": 4886,
@@ -127,6 +127,16 @@
         "sha256": "eacd84e0358e37d867c2abeeb1ec8dc5676eb2d8f9e51bd58167829236472188"
       },
       "before": null
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
+      "after": {
+        "bytes": 77593,
+        "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
+      },
+      "before": {
+        "bytes": 77518,
+        "sha256": "25b8676bc511206d80c93f2d9219b13dff3c6b9222625574c75492dba7524be5"
+      }
     },
     "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java": {
       "after": {
@@ -293,6 +303,7 @@
       "src/org/trillionnium/hepta/local/BackgroundSession.java",
       "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
       "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
       "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
@@ -311,6 +322,6 @@
   },
   "source_manifest": {
     "bytes": 160364,
-    "sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197"
+    "sha256": "c8863eb09815b1a4a538bb1165bf4eb919fef9fa5a963146ea475eaa8400135e"
   }
 }

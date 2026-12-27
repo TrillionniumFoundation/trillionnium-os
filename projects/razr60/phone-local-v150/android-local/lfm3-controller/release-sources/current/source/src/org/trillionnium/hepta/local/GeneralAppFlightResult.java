@@ -123,8 +123,8 @@ final class GeneralAppFlightResult {
                 +SPACE+"(?:到|至|飞往)"+SPACE+"(?<to>"+COMMON_SHORT_CITY+")";
         private static final String PLAIN_QUERY_ADULT="(?:1|一)"+SPACE+"(?:位|名)?"+SPACE+"成人";
         private static final String PLAIN_QUERY_SUFFIX=SPACE+"(?:的|[，,])?"+SPACE+"单程"+SPACE+"(?:机票|航班)"+SPACE
-                +"(?:[，,]?"+SPACE+"(?<options>"+PLAIN_QUERY_ADULT+"(?:[，,]?"+SPACE+"经济舱)?"
-                +"|经济舱(?:[，,]?"+SPACE+PLAIN_QUERY_ADULT+")?))?[。.?？]?"+SPACE;
+                +"(?:[，,、]?"+SPACE+"(?<options>"+PLAIN_QUERY_ADULT+"(?:"+SPACE+"[，,、]?"+SPACE+"经济舱)?"
+                +"|经济舱(?:"+SPACE+"[，,、]?"+SPACE+PLAIN_QUERY_ADULT+")?))?[。.?？]?"+SPACE;
         private static final Pattern PLAIN_QUERY_DATE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_DATE
                 +SPACE+"(?:的"+SPACE+")?(?:[，,]"+SPACE+")?"+PLAIN_QUERY_ROUTE+PLAIN_QUERY_SUFFIX);
         private static final Pattern PLAIN_QUERY_ROUTE_FIRST=Pattern.compile(PLAIN_QUERY_PREFIX+PLAIN_QUERY_ROUTE
@@ -148,7 +148,7 @@ final class GeneralAppFlightResult {
                 +READ_REPORT_DATE+READ_REPORT_JOIN+READ_REPORT_TO+READ_REPORT_JOIN+READ_REPORT_FROM+")";
         private static final String READ_REPORT_VISIBLE="(?:列出|返回|查看|读取)"+SPACE
                 +"(?:(?:页面(?:上)?|结果页(?:中|上)?)(?:实际|当前|明确)?(?:显示|展示)的"
-                +"|(?:当前|实际)?可见的?|真实)?航班"+READ_REPORT_JOIN+"(?:价格|票价)";
+                +"|(?:当前|实际)?(?:可见|可用)的?|真实)?航班"+READ_REPORT_JOIN+"(?:(?:页面)?(?:显示|展示)的?)?(?:价格|票价)";
         private static final String READ_REPORT_TRANSACTION="(?:预订|预定|订票|下单|提交订单|付款|支付)";
         private static final String READ_REPORT_DENY="(?:不|不要)"+READ_REPORT_TRANSACTION
                 +"(?:(?:或|和|及|、)(?:不|不要)?"+READ_REPORT_TRANSACTION

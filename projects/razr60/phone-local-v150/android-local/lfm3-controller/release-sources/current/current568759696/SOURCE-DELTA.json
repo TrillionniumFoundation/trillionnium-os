@@ -1,0 +1,37 @@
+{
+  "added_sources": [],
+  "changed_sources": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+  ],
+  "delta_from_source_baseline": {
+    "added_sources": [],
+    "changed_sources": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java"
+    ],
+    "removed_sources": []
+  },
+  "historical_approval_reused": false,
+  "parent_source_manifest": {
+    "bytes": 159624,
+    "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
+  },
+  "removed_sources": [],
+  "schema": "hepta.successor-observed-source-delta.v1",
+  "source_baseline_manifest": {
+    "bytes": 159624,
+    "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
+  },
+  "source_baseline_version": 568759695,
+  "source_change_set": {
+    "bytes": 1539,
+    "sha256": "c72c807d22e442fab5e608461f4c3d6ed07b8b5f364b2ccc2db3cb091d567624"
+  },
+  "source_manifest": {
+    "bytes": 159624,
+    "sha256": "538a6b916543ca04d303198e7fb15ff5df0242bd6467862af60ffdd566d6dccb"
+  },
+  "source_parent_version": 568759695,
+  "version_code": 568759696
+}

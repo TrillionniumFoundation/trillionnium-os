@@ -14,6 +14,7 @@
     "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
     "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
     "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java",
@@ -97,6 +98,7 @@
     "org/trillionnium/hepta/local/GeneralAppFlightCityTool$Grant.class": "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
     "org/trillionnium/hepta/local/GeneralAppFlightCityTool$RuntimeFrame.class": "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
     "org/trillionnium/hepta/local/GeneralAppFlightCityTool.class": "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
+    "org/trillionnium/hepta/local/GeneralAppFlightResult$Spec.class": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
     "org/trillionnium/hepta/local/GeneralAppJdHomeProjection.class": "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
     "org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest$1.class": "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
     "org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest$Search.class": "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
@@ -268,12 +270,12 @@
       "org/trillionnium/hepta/local/VlmInferenceAdapter$PixelFacts.class",
       "org/trillionnium/hepta/local/VlmInferenceAdapter.class"
     ],
-    "current_source_parent_version": 568759695,
+    "current_source_parent_version": 568759696,
     "parent_class_count": 2598,
     "removed": [],
     "unchanged_source_class_count": 2536,
     "unchanged_source_classes_byte_equal": true,
-    "version_code": 568766004
+    "version_code": 568766005
   },
   "parent_class_count": 2580,
   "parent_owner_of_changed_classes": {
@@ -327,6 +329,7 @@
     "org/trillionnium/hepta/local/GeneralAppActionPolicy$ReadOnlyLogin.class": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
     "org/trillionnium/hepta/local/GeneralAppActionPolicy.class": "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
     "org/trillionnium/hepta/local/GeneralAppAutoSelection.class": "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+    "org/trillionnium/hepta/local/GeneralAppFlightResult$Spec.class": "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
     "org/trillionnium/hepta/local/GeneralAppObservation$1.class": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
     "org/trillionnium/hepta/local/GeneralAppObservation$2.class": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
     "org/trillionnium/hepta/local/GeneralAppObservation$3.class": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
@@ -426,8 +429,8 @@
   "removed_class_sources": {},
   "schema": "hepta.successor-class-source-proof.v1",
   "source_parent_version": 1002,
-  "unchanged_java_source_count": 554,
-  "unchanged_source_class_count": 2328,
+  "unchanged_java_source_count": 553,
+  "unchanged_source_class_count": 2320,
   "unchanged_source_classes_byte_equal": true,
-  "version_code": 568766004
+  "version_code": 568766005
 }

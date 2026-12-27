@@ -15,48 +15,48 @@
   "complete_merge_inverse_verified": true,
   "current_parent_class_count": 2598,
   "current_source_contract": {
-    "bytes": 9866,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/CURRENT-SOURCE-PARENT.json",
-    "sha256": "da3239526cdb912dc6c1da2b2901ec2a93fbebfb633c83d5d7d5ea7f6e9b83ee"
+    "bytes": 10048,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/CURRENT-SOURCE-PARENT.json",
+    "sha256": "3af044f0ea7f48707b7b45efa44d81d544c0de97fa28d4bcbb3da360939d58d1"
   },
   "external_inputs": {
     "bytes": 22932,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/EXTERNAL-INPUTS.json",
-    "sha256": "7f1f002127b57b8dd904a2b845fa3b9ad227cd98fec5764f1845aa2166686d66"
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/EXTERNAL-INPUTS.json",
+    "sha256": "0c1d8a61badaee93c565c91678217b55eb96446a90567fa62165a7f0746a25db"
   },
   "historical_direct_parent": {
     "build": {
       "bytes": 7709,
-      "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/build-r1/RESULT.json",
-      "sha256": "e8fac1ccfbab93af0383fe940e5102c047e6791c74728bbecf90ac25a4591ee0"
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/build-r1/RESULT.json",
+      "sha256": "3775aa7ae86edcbab4cade7e95168ab550d2f19405cef7bcacd0a0dc77f452cc"
     },
     "external": {
-      "bytes": 22940,
-      "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/candidate568759344-r1/EXTERNAL-INPUTS.json",
-      "sha256": "0fb639b9481136fcb38726607ac52c9e2b2757327c39cfb745feb5a67c046b22"
+      "bytes": 22941,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/EXTERNAL-INPUTS.json",
+      "sha256": "3eb7ae9dee2bf497901c5401f323aca5b3e7fc3f7079f3cf83e554b295cdb5ef"
     },
     "manifest": {
-      "bytes": 159255,
-      "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/candidate568759344-r1/PUBLIC-SOURCE-MANIFEST.json",
-      "sha256": "cb1cb9a19bd11fbe208a89dd0aa73306c748554647b887ba17f07cbf2b3b6b73"
+      "bytes": 159624,
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/PUBLIC-SOURCE-MANIFEST.json",
+      "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
     },
     "outputs": {
       "bytes": 17688,
-      "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/build-r1/BUILD-OUTPUT-PINS.json",
-      "sha256": "233386102d944970ccd1b5c3eea79fa8f5487679fb2ceca9165088e06c19d3bf"
+      "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/build-r1/BUILD-OUTPUT-PINS.json",
+      "sha256": "4066b28f2476373cb2aec090cc11d8fd70fc5278dc68a878426bbcd3acc4f3f3"
     },
-    "version_code": 568759344
+    "version_code": 568759695
   },
   "input": {
-    "bytes": 51004,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-preparation-r1/source-materialization-preparation-r1/source-r1/INPUTS.json",
-    "sha256": "1b883f21549413279479db97ced3144db4580cbc275d4c09e68abcb8fe3f173d"
+    "bytes": 51293,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/source-materialization-preparation-r1/source-r1/INPUTS.json",
+    "sha256": "143886782841e287ba0729914c64a0725e995316f7e5724f565160c32f7c3500"
   },
   "installed": false,
   "integrated_source_delivery": {
-    "bytes": 4902,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-preparation-r1/source-merge-preparation-r1/source-r2/DELIVERY.json",
-    "sha256": "d62fbb8472e5666e4b7678140631a7d4c58e68041482f8bc04d5246ae8abf58c"
+    "bytes": 4176,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/source-merge-preparation-r1/source-r1/DELIVERY.json",
+    "sha256": "c92f98ee8732cb66d5b729714859c9f0e8080b81be91ad632391dbd53764ef9e"
   },
   "integration_basis": {
     "build": {
@@ -85,182 +85,182 @@
   "metadata": {
     "BUILD-CONFIG.json": {
       "bytes": 1472,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/BUILD-CONFIG.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/BUILD-CONFIG.json",
       "sha256": "2694858788a2a5464a72757cc041405a1ab6b63ffa2ae87b055a08b669ad03db"
     },
     "BUILDER-DERIVATION.json": {
-      "bytes": 2071,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/BUILDER-DERIVATION.json",
-      "sha256": "ccb51f7c598cbfab072d90a312915c2d9102867c3bdf99591689e0b1039e2351"
+      "bytes": 2051,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/BUILDER-DERIVATION.json",
+      "sha256": "a66baec576c5e93771d6c6b5229aaaf6e10099a3175837158adf19a34b557bac"
     },
     "CURRENT-SOURCE-PARENT.json": {
-      "bytes": 9866,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/CURRENT-SOURCE-PARENT.json",
-      "sha256": "da3239526cdb912dc6c1da2b2901ec2a93fbebfb633c83d5d7d5ea7f6e9b83ee"
+      "bytes": 10048,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/CURRENT-SOURCE-PARENT.json",
+      "sha256": "3af044f0ea7f48707b7b45efa44d81d544c0de97fa28d4bcbb3da360939d58d1"
     },
     "EXPECTED-PUBLIC-BUILD-IDENTITY.json": {
       "bytes": 132428,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/EXPECTED-PUBLIC-BUILD-IDENTITY.json",
-      "sha256": "45399b8f13f6a954ba9c53f6b7f8e0e948e63340bdf48e94c2f4e19f1dc15025"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/EXPECTED-PUBLIC-BUILD-IDENTITY.json",
+      "sha256": "f38325db06ffc1c3e2cb7c6cfb483096b19cdd9d947f2cfa3e46278cef7b0fe7"
     },
     "EXTERNAL-INPUTS.json": {
       "bytes": 22932,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/EXTERNAL-INPUTS.json",
-      "sha256": "7f1f002127b57b8dd904a2b845fa3b9ad227cd98fec5764f1845aa2166686d66"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/EXTERNAL-INPUTS.json",
+      "sha256": "0c1d8a61badaee93c565c91678217b55eb96446a90567fa62165a7f0746a25db"
     },
     "NAMESPACE-BINDING.json": {
       "bytes": 759,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/NAMESPACE-BINDING.json",
-      "sha256": "6e75d0d204eea7278984ccc97547fd86530984309823927e1246cff3cd3a066d"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/NAMESPACE-BINDING.json",
+      "sha256": "3463fca9a6a860907db96754614912ba19b98d532f05b1b8b61c8786a520a186"
     },
     "NATIVE-ADDITIONS.json": {
       "bytes": 319,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/NATIVE-ADDITIONS.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/NATIVE-ADDITIONS.json",
       "sha256": "68620c4bf7efe3ab43caf849e48acfb619909d83ee9707199dd50a1fbd62c726"
     },
     "PUBLIC-SOURCE-MANIFEST.json": {
       "bytes": 160364,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/PUBLIC-SOURCE-MANIFEST.json",
-      "sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/PUBLIC-SOURCE-MANIFEST.json",
+      "sha256": "c8863eb09815b1a4a538bb1165bf4eb919fef9fa5a963146ea475eaa8400135e"
     },
     "SOURCE-CHANGE-SET.json": {
-      "bytes": 11743,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/SOURCE-CHANGE-SET.json",
-      "sha256": "9a40bd4b8f556a226264c828eff478ee82b893f63afe4163cf7d76240c212370"
+      "bytes": 12160,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/SOURCE-CHANGE-SET.json",
+      "sha256": "53fed2040ea5525731430ec208c3a8bec52eebd3217d6efa454cd8e4f10574ad"
     },
     "SOURCE-DELTA.json": {
-      "bytes": 5116,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/SOURCE-DELTA.json",
-      "sha256": "fa60f3bfbb8a2016eda1654eab99d88022bd9656261c36db1414c27a316e66d8"
+      "bytes": 5254,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/SOURCE-DELTA.json",
+      "sha256": "8d5a326e4b14439aa5fcc4ffc548f4c50f763f1fa3ee15ff03772cf1ef2b1306"
     },
     "SOURCE-PARENT-BINDING.json": {
       "bytes": 726,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/SOURCE-PARENT-BINDING.json",
-      "sha256": "d428655e4e280c3c3d5626233279cbb1e9bd6b21512916f93100478eb60ca2f4"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/SOURCE-PARENT-BINDING.json",
+      "sha256": "ca37587e6454e8cdc68cae04371e5af9a759879603a8e004b8135e3d36a84f18"
     },
     "VERSION-RESERVATION.json": {
       "bytes": 229,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/VERSION-RESERVATION.json",
-      "sha256": "e2712c284fd6742d8751257cc02a28da047564cf6de1826e2ca59335e42ac289"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/VERSION-RESERVATION.json",
+      "sha256": "fea73ddb7d7f92260161794110cb2291a03b7772a35e034ff084b29c3d0b2d70"
     },
     "baseline1002/EXTERNAL-INPUTS.json": {
       "bytes": 22921,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/EXTERNAL-INPUTS.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/EXTERNAL-INPUTS.json",
       "sha256": "a130cdb67c0e3feead40455c24c27a7227af3acfd9a0915f573c043b92405f4e"
     },
     "baseline1002/PUBLIC-SOURCE-MANIFEST.json": {
       "bytes": 158302,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/PUBLIC-SOURCE-MANIFEST.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/PUBLIC-SOURCE-MANIFEST.json",
       "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
     },
     "baseline1002/SOURCE-DELTA.json": {
       "bytes": 1240,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/SOURCE-DELTA.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/SOURCE-DELTA.json",
       "sha256": "34123a83a6bb30527678edbc28b1fece6ad6f8fded357c7fa40b70f79cf989a6"
     },
     "build/build_successor.py": {
       "bytes": 28563,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/build/build_successor.py",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/build/build_successor.py",
       "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
     },
     "build/verify_public_source.py": {
       "bytes": 4656,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/build/verify_public_source.py",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/build/verify_public_source.py",
       "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
     },
     "build/verify_successor_inputs.py": {
-      "bytes": 33186,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/build/verify_successor_inputs.py",
-      "sha256": "a4da69eab7d9ea42e7f338d65960d7c4692f741b211f5c34a16ef2d63a94c4a7"
+      "bytes": 33365,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/build/verify_successor_inputs.py",
+      "sha256": "1f028f0d17428ac4affd4cfc14f6e9a0ec6be26f3a9e7669b25ce2b833609a32"
     },
-    "current568759695/APPLICATION-CLASSES.json": {
+    "current568759696/APPLICATION-CLASSES.json": {
       "bytes": 465295,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/APPLICATION-CLASSES.json",
-      "sha256": "ce1f20dcd533885838cf54fed013e19d9317c72652be6357812dca3bab5c6750"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/APPLICATION-CLASSES.json",
+      "sha256": "ed2a2e80b37943f806b25d14b7d5c4d70f7f37a58939519ae2ceae015a2b2578"
     },
-    "current568759695/BUILD-OUTPUT-PINS.json": {
+    "current568759696/BUILD-OUTPUT-PINS.json": {
       "bytes": 17688,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/BUILD-OUTPUT-PINS.json",
-      "sha256": "4066b28f2476373cb2aec090cc11d8fd70fc5278dc68a878426bbcd3acc4f3f3"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/BUILD-OUTPUT-PINS.json",
+      "sha256": "a7602b3a541f456eb3a0edde5d35c4107cd1afb5d05eeaa63e1b3894d80b0c29"
     },
-    "current568759695/BUILD-RESULT.json": {
-      "bytes": 7709,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/BUILD-RESULT.json",
-      "sha256": "3775aa7ae86edcbab4cade7e95168ab550d2f19405cef7bcacd0a0dc77f452cc"
+    "current568759696/BUILD-RESULT.json": {
+      "bytes": 7706,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/BUILD-RESULT.json",
+      "sha256": "a124ca347baea61f5a04d4c972f263859ae44f29db8a63f1c0dfad5541cd1d85"
     },
-    "current568759695/CURRENT-SOURCE-PARENT.json": {
-      "bytes": 8090,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/CURRENT-SOURCE-PARENT.json",
-      "sha256": "f22bbda230b98568c9c02687a5fae7d2236b8cbe5062f06552bb9b2a4deffde4"
+    "current568759696/CURRENT-SOURCE-PARENT.json": {
+      "bytes": 3315,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/CURRENT-SOURCE-PARENT.json",
+      "sha256": "ee86bcaafa67988fae86a94e6066fabd19bbf841563c24bec42d9a5bd9f4d908"
     },
-    "current568759695/EXTERNAL-INPUTS.json": {
-      "bytes": 22941,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/EXTERNAL-INPUTS.json",
-      "sha256": "3eb7ae9dee2bf497901c5401f323aca5b3e7fc3f7079f3cf83e554b295cdb5ef"
+    "current568759696/EXTERNAL-INPUTS.json": {
+      "bytes": 22940,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/EXTERNAL-INPUTS.json",
+      "sha256": "6725b547c12d7310ef57ced1086b937adb1eb2a8ec0369254298e5339ba95b6b"
     },
-    "current568759695/PUBLIC-SOURCE-MANIFEST.json": {
+    "current568759696/PUBLIC-SOURCE-MANIFEST.json": {
       "bytes": 159624,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/PUBLIC-SOURCE-MANIFEST.json",
-      "sha256": "aa38a024bfe7c2ce9eaa771776e2fbeba38c5637bb6604a2354fd756a642c9a0"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/PUBLIC-SOURCE-MANIFEST.json",
+      "sha256": "538a6b916543ca04d303198e7fb15ff5df0242bd6467862af60ffdd566d6dccb"
     },
-    "current568759695/SOURCE-CHANGE-SET.json": {
-      "bytes": 6351,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/SOURCE-CHANGE-SET.json",
-      "sha256": "cad7a964405bd9d738201427bcbc32f1cb59b9add62b711d5086ac5301ea033a"
+    "current568759696/SOURCE-CHANGE-SET.json": {
+      "bytes": 1539,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/SOURCE-CHANGE-SET.json",
+      "sha256": "c72c807d22e442fab5e608461f4c3d6ed07b8b5f364b2ccc2db3cb091d567624"
     },
-    "current568759695/SOURCE-DELTA.json": {
-      "bytes": 3005,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/SOURCE-DELTA.json",
-      "sha256": "c1a854e78492851b8a4450e1776ee29e71a5eba9df4001bf6ff20396cc60ce7f"
+    "current568759696/SOURCE-DELTA.json": {
+      "bytes": 1131,
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/SOURCE-DELTA.json",
+      "sha256": "286d96e546f1f2801306441ffc48a6d75e6e3861060df80f4d1ed97783a16dbf"
     },
     "inherited568761/BUILDER-DERIVATION.json": {
       "bytes": 1027,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/inherited568761/BUILDER-DERIVATION.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/inherited568761/BUILDER-DERIVATION.json",
       "sha256": "98a229d327cb8c286d4967d1c73b2814f5f011a749069d879a032b8fe9ad4fd3"
     },
     "parent1002/APPLICATION-CLASSES.json": {
       "bytes": 462098,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent1002/APPLICATION-CLASSES.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent1002/APPLICATION-CLASSES.json",
       "sha256": "87c43ba6377db6d12461efdbe0ed900a2b42e248392edabc81bddca69c078f30"
     },
     "parent1002/BUILD-OUTPUT-PINS.json": {
       "bytes": 17678,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent1002/BUILD-OUTPUT-PINS.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent1002/BUILD-OUTPUT-PINS.json",
       "sha256": "04746161e9c1d8cb83616b85d27027ea0fea5af19007844778d1698db5c71dbc"
     },
     "parent1002/BUILD-RESULT.json": {
       "bytes": 7674,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent1002/BUILD-RESULT.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent1002/BUILD-RESULT.json",
       "sha256": "0ed6d8d99c682ef8721e7348d2be1e6e839f07df7a8d78a5c04e211ac87e881a"
     },
     "parent1002/EXTERNAL-INPUTS.json": {
       "bytes": 22921,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent1002/EXTERNAL-INPUTS.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent1002/EXTERNAL-INPUTS.json",
       "sha256": "a130cdb67c0e3feead40455c24c27a7227af3acfd9a0915f573c043b92405f4e"
     },
     "parent1002/PUBLIC-SOURCE-MANIFEST.json": {
       "bytes": 158302,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent1002/PUBLIC-SOURCE-MANIFEST.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent1002/PUBLIC-SOURCE-MANIFEST.json",
       "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
     },
     "parent629/EXPECTED-APPLICATION-CLASSES.json": {
       "bytes": 454177,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent629/EXPECTED-APPLICATION-CLASSES.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent629/EXPECTED-APPLICATION-CLASSES.json",
       "sha256": "86c1b0f48849f6113852e9bb1f4848da5bcea6b36b4ac6873572f98b51a7d5f9"
     },
     "parent629/EXTERNAL-INPUTS.json": {
       "bytes": 19249,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent629/EXTERNAL-INPUTS.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent629/EXTERNAL-INPUTS.json",
       "sha256": "ef34583118f8f47fc85d6b3b1b36b87ed42f56b779f0994dd87ac83cf77f0c00"
     },
     "parent629/PUBLIC-SOURCE-MANIFEST.json": {
       "bytes": 157368,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/parent629/PUBLIC-SOURCE-MANIFEST.json",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/parent629/PUBLIC-SOURCE-MANIFEST.json",
       "sha256": "db03872ca2096420b30ac24bb52f97a2a1be9ea9796e8a181d283c698073e5ca"
     },
     "producer1002/build_successor.py": {
       "bytes": 28563,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/producer1002/build_successor.py",
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/producer1002/build_successor.py",
       "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
     }
   },
@@ -269,35 +269,35 @@
   "normalized_merge_patches": {
     "forward": {
       "bytes": 81930,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-preparation-r1/source-materialization-preparation-r1/source-r1/NORMALIZED-MERGE.patch",
-      "sha256": "158dd25f30c6bef69cec8820ce07a76d30bdaa6b1bef6b6cee5a69e414f04aa5"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/source-materialization-preparation-r1/source-r1/NORMALIZED-MERGE.patch",
+      "sha256": "345738ed2a355f33c8adff41cf959fc9b533ba5662b99f0302cc431ab1f84925"
     },
     "inverse": {
       "bytes": 81924,
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-preparation-r1/source-materialization-preparation-r1/source-r1/NORMALIZED-MERGE-INVERSE.patch",
-      "sha256": "d4e0113bc05b03c1014bdfa1291e5fdba9793215a47fd07c79e62194f9f72d52"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/source-materialization-preparation-r1/source-r1/NORMALIZED-MERGE-INVERSE.patch",
+      "sha256": "e0a31fd21ed2537f1713265b8c98f5a51f66098da2bd95e506ba1cf0f232da95"
     }
   },
   "original_current_parent_changes": {
-    "bytes": 6351,
-    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/SOURCE-CHANGE-SET.json",
-    "sha256": "cad7a964405bd9d738201427bcbc32f1cb59b9add62b711d5086ac5301ea033a"
+    "bytes": 1539,
+    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759696-r1/candidate568759696-r1/SOURCE-CHANGE-SET.json",
+    "sha256": "c72c807d22e442fab5e608461f4c3d6ed07b8b5f364b2ccc2db3cb091d567624"
   },
   "original_current_parent_contract": {
-    "bytes": 8090,
-    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/CURRENT-SOURCE-PARENT.json",
-    "sha256": "f22bbda230b98568c9c02687a5fae7d2236b8cbe5062f06552bb9b2a4deffde4"
+    "bytes": 3315,
+    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759696-r1/candidate568759696-r1/CURRENT-SOURCE-PARENT.json",
+    "sha256": "ee86bcaafa67988fae86a94e6066fabd19bbf841563c24bec42d9a5bd9f4d908"
   },
   "original_current_parent_delta": {
-    "bytes": 3005,
-    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/candidate568759695-r1/SOURCE-DELTA.json",
-    "sha256": "c1a854e78492851b8a4450e1776ee29e71a5eba9df4001bf6ff20396cc60ce7f"
+    "bytes": 1131,
+    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759696-r1/candidate568759696-r1/SOURCE-DELTA.json",
+    "sha256": "286d96e546f1f2801306441ffc48a6d75e6e3861060df80f4d1ed97783a16dbf"
   },
   "original_eight_run_calls_preserved": true,
   "parent_application_classes": {
     "bytes": 465295,
-    "path": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/build-r1/APPLICATION-CLASSES.json",
-    "sha256": "ce1f20dcd533885838cf54fed013e19d9317c72652be6357812dca3bab5c6750"
+    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759696-r1/build-r1/APPLICATION-CLASSES.json",
+    "sha256": "ed2a2e80b37943f806b25d14b7d5c4d70f7f37a58939519ae2ceae015a2b2578"
   },
   "passed": true,
   "phone_operations": 0,
@@ -346,6 +346,10 @@
       "bytes": 21412,
       "sha256": "eacd84e0358e37d867c2abeeb1ec8dc5676eb2d8f9e51bd58167829236472188"
     },
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
+      "bytes": 77593,
+      "sha256": "b197e285bfca3ae6c38b74379429638ffa28b9a95e865efddbbd700d606a7533"
+    },
     "src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java": {
       "bytes": 28387,
       "sha256": "a5e224cb91fc3ab8dc5c542cfa6b1bd54fad3cc1e9af20bb9d125311d77d7c5e"
@@ -389,15 +393,15 @@
   },
   "root_build_argv": {
     "bytes": 644,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/ROOT-BUILD-ARGV.json",
-    "sha256": "d9b38e80c4ce2940b614f6a9a44021c2d2061aa7375dc6d75cf58541dd7c6781"
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/ROOT-BUILD-ARGV.json",
+    "sha256": "e1bc8bd5be7a7e60e051d847beafd4b585875baa5258d4b71ff8c40f6de6c3fc"
   },
   "runtime_count": 99,
-  "schema": "hepta.actual568759695-to568766004.source-delivery.v1",
+  "schema": "hepta.actual568759696-to568766005.source-delivery.v1",
   "selected_class_names": {
-    "bytes": 3417,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-preparation-r1/source-materialization-preparation-r1/source-r1/CLASS-INVENTORY.json",
-    "sha256": "8e624c07cf83fa65439df1f46dd0cc9d85de484bc12e32c3989bc18b2e31f94e"
+    "bytes": 2264,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-preparation-r1/source-materialization-preparation-r1/source-r1/CLASS-INVENTORY.json",
+    "sha256": "fecbb42008ece1f318a0390ee7119beb87bc7e20a42672e150d73629ad762a91"
   },
   "signed": false,
   "source_changes": [
@@ -409,10 +413,10 @@
   ],
   "source_manifest": {
     "bytes": 160364,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/PUBLIC-SOURCE-MANIFEST.json",
-    "sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197"
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/PUBLIC-SOURCE-MANIFEST.json",
+    "sha256": "c8863eb09815b1a4a538bb1165bf4eb919fef9fa5a963146ea475eaa8400135e"
   },
-  "source_parent_version": 568759695,
+  "source_parent_version": 568759696,
   "source_scope": {
     "added_sources": [
       "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
@@ -437,6 +441,7 @@
       "src/org/trillionnium/hepta/local/BackgroundSession.java",
       "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
       "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
       "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
@@ -464,6 +469,7 @@
       "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
       "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
       "src/org/trillionnium/hepta/local/GeneralAppFlightCityTool.java",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java",
@@ -482,25 +488,25 @@
       "src/org/trillionnium/hepta/local/VlmInputDiagnostic.java"
     ],
     "metadata_paths": [
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/PUBLIC-SOURCE-MANIFEST.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/EXTERNAL-INPUTS.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/baseline1002/SOURCE-DELTA.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/SOURCE-CHANGE-SET.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/BUILDER-DERIVATION.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/NAMESPACE-BINDING.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/build/verify_successor_inputs.py",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/VERSION-RESERVATION.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/producer1002/build_successor.py",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/CURRENT-SOURCE-PARENT.json",
-      "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/release/final568759695-r1/build-r1/compiled-app.jar",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/PUBLIC-SOURCE-MANIFEST.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/EXTERNAL-INPUTS.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/BUILD-RESULT.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/BUILD-OUTPUT-PINS.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/APPLICATION-CLASSES.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/CURRENT-SOURCE-PARENT.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/SOURCE-DELTA.json",
-      "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate568766004-r1/current568759695/SOURCE-CHANGE-SET.json"
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/PUBLIC-SOURCE-MANIFEST.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/EXTERNAL-INPUTS.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/baseline1002/SOURCE-DELTA.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/SOURCE-CHANGE-SET.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/BUILDER-DERIVATION.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/NAMESPACE-BINDING.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/build/verify_successor_inputs.py",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/VERSION-RESERVATION.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/producer1002/build_successor.py",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/CURRENT-SOURCE-PARENT.json",
+      "/home/qq/hepta-razr-f555c7f2aaeb-final568759696-r1/build-r1/compiled-app.jar",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/PUBLIC-SOURCE-MANIFEST.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/EXTERNAL-INPUTS.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/BUILD-RESULT.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/BUILD-OUTPUT-PINS.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/APPLICATION-CLASSES.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/CURRENT-SOURCE-PARENT.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/SOURCE-DELTA.json",
+      "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1/current568759696/SOURCE-CHANGE-SET.json"
     ],
     "source_baseline_version": 1002,
     "source_delta": {
@@ -528,6 +534,7 @@
         "src/org/trillionnium/hepta/local/BackgroundSession.java",
         "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
         "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+        "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
         "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
         "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
         "src/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
@@ -551,9 +558,9 @@
     "signed": false,
     "source_count": 872,
     "source_verified": true,
-    "version_code": 568766004
+    "version_code": 568766005
   },
   "transform_whole_inverse_verified": true,
   "unchanged_source_count": 863,
-  "version_code": 568766004
+  "version_code": 568766005
 }

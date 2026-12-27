@@ -1,20 +1,39 @@
-# Original build recipe —568766004
+# Build and signing record — 568766005
 
-The exact candidate contains872 source files and 583 Java sources. Its direct source parent is568759695; comparison parent 1002, compiler lineage 629 and native lineage 640 remain separate.
+The exact candidate has **872 source files / 583 Java sources** and produces **2,608 application classes**.
 
-The original candidate root is `/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/candidate 568766004-r1`. Its original recipe metadata, source manifests, current-parent preservation, class-source proof and external-input pins describe that exact namespace. [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) fixes the toolchain, eight compiler dependencies and runtime inputs. Models and binary dependencies remain external.
+## Lineage and inputs
 
-[ROOT-BUILD-ARGV568766004.json](ROOT-BUILD-ARGV568766004.json) records the actual invocation. Its output already exists; the record is not an instruction to overwrite it. Arbitrary relocation has not been established.
+| Role | Version |
+| --- | ---: |
+| Direct current source parent | 568759696 |
+| Source comparison / baseline | 1002 |
+| Compiler lineage | 629 |
+| Native lineage | 640 |
 
-Original build job `1a2b7296e0a-d253-3d18d` passed all eight steps. javac retained 348 bytes of compiler warnings. Relative to 1002, the complete JAR has2,436 equal,144 changed,28 added and zero removed classes. Relative to the actual 695 source parent,48 classes changed and 10 were added; classes attributed to unchanged source remained byte-identical.
+These roles remain distinct in the original contracts. In particular, the build result's `source_parent_version=1002` is the established comparison lineage; it does not replace the direct source parent recorded in [CURRENT-SOURCE-PARENT.json](CURRENT-SOURCE-PARENT.json).
 
-| Output | Bytes | SHA256 |
+The original candidate is `/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/candidate568766005-r1`. [BUILD-CONFIG.json](BUILD-CONFIG.json), [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json), and the 36-entry recipe index in [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) identify its source, compiler, parent and external dependencies. Model files, binary dependencies and private qualification fixtures are not bundled with the published source.
+
+[ROOT-BUILD-ARGV568766005.json](ROOT-BUILD-ARGV568766005.json) preserves the actual invocation. Its output already exists; this is a reproducibility record, not an instruction to overwrite the original run.
+
+## Actual outputs
+
+| Artifact | Bytes | SHA256 |
 | --- | ---: | --- |
-| Complete JAR | 7796120 | `1212a6045d511223b3c72adefb50349ffcd48a0e6b54e622bda6ae490f13c808` |
-| Unsigned APK | 80554913 | `ee1062ec0d34a396ff39adb366b33ba45fa9d1479c689b44ea63412998403692` |
+| Complete application JAR | 7,796,140 | `ca45868c177bd620dd38913318c75e415311ac792e7e266058f7dc514fe6f53e` |
+| Unsigned APK | 80,554,966 | `91641bcf0bf79c56fb8dc89f02813b99c39251c9ca9520a067ddc218bbf76bd4` |
+| Signed APK | 80,572,632 | `7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12` |
 
-All 77 native and 99 runtime members remain accounted for. Signing and normal installation are pending. Frozen prebuild flags remain unchanged in their original records; actual build/qualification results are separate.
+The original eight steps—javac, d8, aapt compile/link, zipalign, alignment, badging and permissions—each returned zero. javac retained 348 bytes of warnings. Relative to 1002, the JAR contains 2,435 equal, 145 changed, 28 added and zero removed classes. Relative to the direct 696 parent, 48 classes changed, 10 were added and none were removed; unchanged-source classes remained byte-identical.
 
-Initial source materialization stopped before writes because its required original 695 unsigned file was missing. That original file was later found restored at its original path and full hash. The unchanged original materializer then succeeded in a new recorded operation; no substitute unsigned carrier was used.
+The native closure retains 73 library members and 4 asset members, for 77 native members total, plus all 99 runtime members. The standard signer ran once; all seven steps passed and the product payload remained unchanged. Installation has not occurred.
 
-[Validation](VALIDATION.md) describes the complete-JAR qualification. [Status](STATUS.md) identifies the latest observed phone and remaining acceptance work.
+## Original records
+
+- [Source delivery](SOURCE-DELIVERY568766005.json) and [public source manifest](PUBLIC-SOURCE-MANIFEST.json)
+- [Actual build inputs](ACTUAL-BUILD-INPUTS568766005.json) and [original build result](ORIGINAL-BUILD-RESULT568766005.json)
+- [Output pins](ACTUAL-BUILD-OUTPUT-PINS568766005.json), [class-source proof](CLASS-SOURCE-PROOF568766005.json), and [native/runtime closure](NATIVE-RUNTIME-CLOSURE568766005.json)
+- [Required qualification](QUALIFICATION568766005.json), [release check](HOST-RELEASE-CHECK568766005.json), and [signing result](ACTUAL-SIGN-RESULT568766005.json)
+
+The source-delivery, build and release-check documents retain their original stage flags. The later successful signing result does not rewrite those earlier records. [STATUS.json](STATUS.json) gives the combined current state.

@@ -2,9 +2,9 @@
   "added": {},
   "changed": {},
   "compiled_app": {
-    "bytes": 7796120,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/build-r1/compiled-app.jar",
-    "sha256": "1212a6045d511223b3c72adefb50349ffcd48a0e6b54e622bda6ae490f13c808"
+    "bytes": 7796140,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/build-r1/compiled-app.jar",
+    "sha256": "ca45868c177bd620dd38913318c75e415311ac792e7e266058f7dc514fe6f53e"
   },
   "model_executions": 0,
   "native_executed": false,
@@ -647,16 +647,16 @@
   "phone_operations": 0,
   "removed": {},
   "runtime_member_count": 99,
-  "schema": "hepta.actual1002-to568766004.native-closure.v1",
+  "schema": "hepta.actual1002-to568766005.native-closure.v1",
   "source_manifest": {
     "bytes": 160364,
-    "sha256": "606fce9a03e7e3b8bde84b69d7a77404c7dba3318673d42b4a3659200909c197"
+    "sha256": "c8863eb09815b1a4a538bb1165bf4eb919fef9fa5a963146ea475eaa8400135e"
   },
   "source_parent_version": 1002,
   "unsigned_apk": {
-    "bytes": 80554913,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766004-r1/build-r1/hepta-local-0.568766004.0-local-bg-litert-candidate-unsigned.apk",
-    "sha256": "ee1062ec0d34a396ff39adb366b33ba45fa9d1479c689b44ea63412998403692"
+    "bytes": 80554966,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/build-r1/hepta-local-0.568766005.0-local-bg-litert-candidate-unsigned.apk",
+    "sha256": "91641bcf0bf79c56fb8dc89f02813b99c39251c9ca9520a067ddc218bbf76bd4"
   },
-  "version_code": 568766004
+  "version_code": 568766005
 }

@@ -3400,8 +3400,8 @@
     "sha256": "66ab076c573ee7d75320ab285ca5cf8150b6d79bd72a8632a25794ef3b47d0ca"
   },
   "org/trillionnium/hepta/local/GeneralAppFlightResult$Spec.class": {
-    "bytes": 31839,
-    "sha256": "becbf777966196bf814f0ce1190e2d18339d3249311aaaecbce0f35cd9f01496"
+    "bytes": 32082,
+    "sha256": "4488216807c266e101cc4658a7c922fa3c85ae161eeec67e6510ab16bf0e599c"
   },
   "org/trillionnium/hepta/local/GeneralAppFlightResult.class": {
     "bytes": 14408,

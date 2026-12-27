@@ -1,0 +1,132 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80572632,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/sign-r1/hepta-local-0.568766005.0-local-bg-litert.apk",
+    "sha256": "7c21587edac7bed714d928994d74465c9348591c35b7f48af9673eba9dc86b12"
+  },
+  "added_oplower0_control": false,
+  "approved_standard_signing_primitives_reused": true,
+  "automatic_retry": false,
+  "build_result": {
+    "bytes": 7701,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/build-r1/RESULT.json",
+    "sha256": "c766572cc266fe58af27b0770c0f33f8908637a029b26fc18a894d8bc76c18e8"
+  },
+  "business_phone_qualified": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "commands": [
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.009555805008858442,
+      "exit_code": 0,
+      "label": "unsigned-alignment",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.006254898005863652,
+      "exit_code": 0,
+      "label": "unsigned-badging",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1870,
+      "stdout_sha256": "92618c729c804c5113bb1e2e52cd902699a90a26cb0ff8f121b7e16a71c4bf9e"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.004192415013676509,
+      "exit_code": 0,
+      "label": "unsigned-permissions",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 256,
+      "stdout_sha256": "4b709877c113415cb562d7ff2aca381c18bd9799160e392793034be1da3db3d0"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.15478653799800668,
+      "exit_code": 0,
+      "label": "key-certificate",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1073,
+      "stdout_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.806827483989764,
+      "exit_code": 0,
+      "label": "sign-once",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.15537013599532656,
+      "exit_code": 0,
+      "label": "signed-certificate",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 969,
+      "stdout_sha256": "b659b045920b36231d53cc2391b47a753401c5a91f8088862c8a47c405563b53"
+    },
+    {
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.005963469011476263,
+      "exit_code": 0,
+      "label": "signed-alignment",
+      "network_disabled": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_source_parent_version": 568759696,
+  "finished_unix_ns": 1798376693715774330,
+  "full_jar_qualification": {
+    "bytes": 13895,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/signing-preparation-r1/ready-r1/QUALIFICATION568766005.json",
+    "sha256": "a75ddd442ef3bc4c0a9b23ec94dd2f0c362fa5340ef996bf624b82b69fa78fd3"
+  },
+  "inherited_oplower0_control": true,
+  "isolated_gdn_controls": [
+    2,
+    1
+  ],
+  "native_added": 0,
+  "native_payload_additions": {},
+  "native_preserved": 77,
+  "native_runtime_closure": {
+    "bytes": 25510,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/build-r1/NATIVE-RUNTIME-CLOSURE568766005.json",
+    "sha256": "097b8a8ac1527db58e71ed45c32eab0b2442578906ce6541367affb871ee3a92"
+  },
+  "no_internet_permission": true,
+  "numerical_equivalence_proven": false,
+  "original_product_payload_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.reviewed-release-sign.v1",
+  "signed": true,
+  "signer_invocations": 1,
+  "source_parent_version": 1002,
+  "unsigned_apk": {
+    "bytes": 80554966,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766005-r1/build-r1/hepta-local-0.568766005.0-local-bg-litert-candidate-unsigned.apk",
+    "sha256": "91641bcf0bf79c56fb8dc89f02813b99c39251c9ca9520a067ddc218bbf76bd4"
+  },
+  "version_code": 568766005,
+  "version_name": "0.568766005.0-local-bg-litert"
+}
