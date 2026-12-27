@@ -237,7 +237,16 @@
     "identity_read_commands": 6,
     "current_version_phone_business_qualified": false,
     "installed_source_is_this_candidate": false,
-    "current_saved_runtime_verified": false
+    "current_saved_runtime_verified": true,
+    "latest_runtime_observation": {
+      "version_code": 568759695,
+      "profile": "qwen3.5-4b-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4,
+      "observation_job": "1a2b7074742-d253-3cd49",
+      "profile_matches_selected_acceptance_baseline": false
+    }
   },
   "installation": {
     "job": "1a2b6f95fdc-d253-3cb65",
@@ -255,7 +264,7 @@
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4,
-    "status": "selected baseline; verify current saved configuration before acceptance"
+    "status": "not yet saved; observed695 still Qwen3.5-4B/NPU with10-minute task budget"
   },
   "main_screen_input_policy": "all acceptance tasks on owned background virtual displays",
   "external_model_inference": false,
@@ -311,9 +320,47 @@
   ],
   "limitations": [
     "The signed003 source is not installed; current phone is695",
-    "Current695 source and compatible controller are being audited before further phone operations",
+    "Current695 controller creates the own virtual UI, but ordinary budget tap was refused by the unchanged post-request sample deadline; normal release verified",
     "JD product-results verification still requires actual submitted result observations",
     "No purchase, booking or payment performed",
     "No unrestricted simultaneous-human-use or USB-disconnected qualification claimed"
-  ]
+  ],
+  "current_preparation_attempt": {
+    "kind": "host_observation_freshness",
+    "source_version": 568759695,
+    "controller": "/home/qq/hepta-razr-6e5b8fc16353-final-fixes/controller568759695-r1/controller",
+    "create_job": "1a2b700b551-d253-3cc52",
+    "capture_success_jobs": [
+      "1a2b702bb5e-d253-3ccb9",
+      "1a2b7074742-d253-3cd49"
+    ],
+    "capture_failure_job": "1a2b705ab3e-d253-3cd1b",
+    "ui_tap_failure_job": "1a2b7084d57-d253-3cd65",
+    "normal_release_job": "1a2b70b1e93-d253-3cda4",
+    "release_verified": true,
+    "start_attempted": false,
+    "model_started": false,
+    "main_screen_inputs": 0,
+    "cover_screen_inputs": 0,
+    "business_app_inputs": 0,
+    "hepta_ui_inputs": 0,
+    "runtime_observed": {
+      "profile": "qwen3.5-4b-q4_0",
+      "compute": "npu",
+      "context_tokens": 8192,
+      "threads": 4
+    },
+    "saved_task_budget": {
+      "label": "任务时限：10分钟 · 最多40轮",
+      "desired_seconds": 300
+    },
+    "configuration_changed": false,
+    "business_outcome": "NOT_STARTED",
+    "original_scope": "own VD881; CREATE and captures only; budget tap refused before any input",
+    "final_state_sha256": "b928c2a1eae5f364187607493f2592311d648a3b48f409fbe331f9916fef01c4",
+    "normal_release_stdout": {
+      "bytes": 1557,
+      "sha256": "a08b7e6e43d6c74a6a1e86f7e2996c556b728b93eb3ce94cb8d7096d7abbce96"
+    }
+  }
 }

@@ -37,3 +37,13 @@ These older tasks used owned background virtual displays and recorded zero main/
 The695 source and matching controller are now being checked. Real Notes save/reopen, Calculator readback, JD submitted products and Ctrip flights/prices remain the acceptance targets. Purchase, booking, payment, unrestricted simultaneous human use and USB-disconnected operation have not been qualified.
 
 [Machine status](STATUS.json) · [Validation](VALIDATION.md) · [Model research](MODELS.zh.md)
+
+## Current695 preparation observed
+
+Root created its own virtual display881 and read the saved runtime: Qwen3.5-4B/NPU/8192/4. The UI showed10 minutes/40 rounds. Neither setting matches the selected LFM3/5-minute acceptance setup.
+
+Budget tap job `1a2b7084d57-d253-3cd65` stopped at `post-request full sample is stale, incomplete, stopping or outside its original deadline`. STATE remained byte-identical and Hepta UI input count stayed0. An earlier capture had the same refusal; two other captures passed. Start was never dispatched and no model ran.
+
+Release job `1a2b70b1e93-d253-3cda4` completed normally. Its full1557-byte original result has SHA256 `a08b7e6e43d6c74a6a1e86f7e2996c556b728b93eb3ce94cb8d7096d7abbce96`, with `owned_release_verified=true`, `other_tasks_modified=false` and zero main/cover/business inputs. Final STATE has `released=true`, `start_attempted=false`, `hepta_ui_inputs=0` and `OWN_HELPER_DISPLAY_TASK_ABSENCE_VERIFIED`.
+
+This is a preparation failure, not a Calculator business result. No deadline was widened, session renewed or direct preference write used. Observation/dispatch timing is being diagnosed.

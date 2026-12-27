@@ -2,7 +2,7 @@
 
 This directory contains the exact **870 source files / 581 Java sources** used for the **2,596-class** 568766003 application. Its eight build steps and all 29 required-regression commands passed. The existing application certificate signed the actual APK once.
 
-**This source checkpoint is not installed. The latest read-only phone observation is 568759695.** The normal003 operation stopped at the shared operation lock before any Phone operation or installation. A later read confirmed the independently updated phone. Current695 source and its compatible controller are being checked before the next test.
+**This source checkpoint is not installed. The latest read-only phone observation is 568759695.** The normal003 operation stopped at the shared operation lock before any Phone operation or installation. A later read confirmed the independently updated phone. The695 controller has since created and normally released an own virtual UI, but a budget-button tap was refused by its observation timing check. The saved runtime still reads Qwen3.5-4B/NPU. No new business task started; see the latest status.
 
 ## Integrated changes
 
