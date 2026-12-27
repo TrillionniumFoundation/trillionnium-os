@@ -1,62 +1,47 @@
 package org.trillionnium.hepta.local;
 
-/** Read-only qualification before a new editor's first input child exists.
- * No action, retry grant, model call, Android input or serialized authority. */
+/** Read-only stability admission for one original Notally editor capture.
+ * Inputs are hashes of complete, independently owned observations. This object
+ * supplies no node, action, task ownership or deadline extension. */
 final class NotallyNewEditorReadiness {
-    static final int MAX_COMPLETE_READS=4;
-    static final long MAX_READ_MS=16000;
-    private NotallyNewEditorReadiness() {}
+    private final long originalDeadline;
+    private final Thread thread=Thread.currentThread();
+    private boolean bound,returned;
+    private int display,window,task,parent;
+    private String token,previousId,previousGraph,previousWindowSet;
+    private long lastCompleted=-1;
 
-    interface Port<T extends AutoCloseable> {
-        long now();
-        void requireCurrent()throws Exception;
-        T read(long originalDeadline)throws Exception;
-        void requireCandidate(T value)throws Exception;
-        boolean sameComplete(T before,T after)throws Exception;
-    }
-
-    static boolean newBlankEditor(int actions,boolean editor,boolean home,
-            boolean created,boolean blankObserved,boolean titleAccepted,boolean bodyAccepted,
-            boolean titleCommitted,boolean leftAccepted,boolean reopened,String title,String body){
-        return actions==1&&editor&&!home&&created&&blankObserved&&!titleAccepted&&!bodyAccepted
-                &&!titleCommitted&&!leftAccepted&&!reopened&&title!=null&&body!=null
-                &&title.isEmpty()&&body.isEmpty();
+    NotallyNewEditorReadiness(long originalDeadline){
+        need(originalDeadline>0,"DEADLINE");this.originalDeadline=originalDeadline;
     }
 
-    /** Takes ownership of initial, including when qualification fails.
-     * The first complete capture counts towards the four-read limit. Exceptions
-     * propagate; only unequal, otherwise valid complete frames are discarded. */
-    static <T extends AutoCloseable>T retain(Port<T> port,T initial,long began,long originalDeadline)throws Exception{
-        T retained=initial;boolean returned=false;
-        try{
-            need(port!=null&&initial!=null&&began>=0&&originalDeadline>began
-                    &&originalDeadline-began<=MAX_READ_MS,"ORIGINAL_READ_BUDGET");
-            long previous=currentTime(port,began,originalDeadline);
-            port.requireCandidate(retained);
-            for(int completeReads=1;completeReads<MAX_COMPLETE_READS;completeReads++){
-                previous=currentTime(port,previous,originalDeadline);
-                T next=null;
-                try{
-                    next=port.read(originalDeadline);
-                    need(next!=null,"COMPLETE_FRAME_REQUIRED");
-                    if(next==retained){next=null;throw new IllegalStateException("NOTALLY_EDITOR_READINESS_FRAME_REUSED");}
-                    previous=currentTime(port,previous,originalDeadline);
-                    port.requireCandidate(next);
-                    boolean stable=port.sameComplete(retained,next);
-                    previous=currentTime(port,previous,originalDeadline);
-                    T discarded=retained;retained=next;next=null;discarded.close();
-                    previous=currentTime(port,previous,originalDeadline);
-                    if(stable){returned=true;return retained;}
-                }finally{if(next!=null)next.close();}
-            }
-            throw new IllegalStateException("NOTALLY_EDITOR_READINESS_COMPLETE_READ_LIMIT");
-        }finally{if(!returned&&retained!=null)retained.close();}
+    boolean observe(String observationId,String graph,String windowSet,int display,int window,int task,
+            String token,int parent,long completed,long now){
+        current();
+        need(hex(observationId,32)&&hex(graph,64)&&hex(windowSet,64),"IDENTIFIERS");
+        need(display>1&&window>=0&&task>0&&parent>0&&token!=null&&!token.isEmpty(),"OWNER_FIELDS");
+        need(completed>=0&&now>=completed&&now<originalDeadline,"ORIGINAL_DEADLINE");
+        need(lastCompleted<completed&&!observationId.equals(previousId),"NEW_COMPLETE_OBSERVATION");
+        if(!bound){
+            this.display=display;this.window=window;this.task=task;this.parent=parent;this.token=token;bound=true;
+        }else need(this.display==display&&this.window==window&&this.task==task&&this.parent==parent
+                &&this.token.equals(token),"OWNER_CHANGED");
+        boolean stable=graph.equals(previousGraph)&&windowSet.equals(previousWindowSet);
+        previousId=observationId;previousGraph=graph;previousWindowSet=windowSet;lastCompleted=completed;
+        if(stable)returned=true;
+        return stable;
     }
-    private static long currentTime(Port<?> port,long previous,long deadline)throws Exception{
-        port.requireCurrent();long now=port.now();
-        need(now>=previous&&now<deadline,"ORIGINAL_CLOCK_OR_DEADLINE");return now;
+
+    /** A failed intervening complete read cannot count toward a stable pair. */
+    void readFailed(){current();previousGraph=null;previousWindowSet=null;}
+
+    private void current(){need(Thread.currentThread()==thread&&!returned,"CUSTODY_OR_REUSE");}
+    private static boolean hex(String value,int length){
+        if(value==null||value.length()!=length)return false;
+        for(int i=0;i<value.length();i++){char c=value.charAt(i);if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return false;}
+        return true;
     }
-    private static void need(boolean value,String why){
-        if(!value)throw new IllegalStateException("NOTALLY_EDITOR_READINESS_"+why);
+    private static void need(boolean value,String code){
+        if(!value)throw new IllegalStateException("GENERAL_APP_NOTALLY_NEW_EDITOR_"+code);
     }
 }

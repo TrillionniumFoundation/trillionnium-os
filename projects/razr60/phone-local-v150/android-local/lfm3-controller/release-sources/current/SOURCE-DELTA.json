@@ -1,5 +1,6 @@
 {
   "added_sources": [
+    "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java",
@@ -10,9 +11,9 @@
   ],
   "changed_sources": [
     "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
     "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
     "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
-    "src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java",
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
     "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
     "src/org/trillionnium/hepta/local/GeneralAppSession.java",
@@ -23,6 +24,7 @@
   ],
   "delta_from_source_baseline": {
     "added_sources": [
+      "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation.java",
@@ -33,9 +35,9 @@
     ],
     "changed_sources": [
       "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
       "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
       "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
-      "src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java",
       "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
       "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java",
       "src/org/trillionnium/hepta/local/GeneralAppSession.java",
@@ -59,13 +61,13 @@
   },
   "source_baseline_version": 1002,
   "source_change_set": {
-    "bytes": 7099,
-    "sha256": "c1bb413538df6f48a1d4d2da5f54fa0282f23c18a169302aae6e8f8bb79f89c2"
+    "bytes": 7432,
+    "sha256": "670edd0a41c0ca6aa78e8e2989ecf69045617a1ae3166cd1209ecb44f4122506"
   },
   "source_manifest": {
-    "bytes": 159605,
-    "sha256": "6351268f4c3ce967eb1c04cab9c147175871890aad0d86208722b7369e6fe9fb"
+    "bytes": 159805,
+    "sha256": "35fe4ec3b72b735b967b66505408a431b31d6108cc7f89d73aa1509f97963e28"
   },
   "source_parent_version": 1002,
-  "version_code": 568766
+  "version_code": 568766002
 }

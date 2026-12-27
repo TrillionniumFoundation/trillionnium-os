@@ -1,38 +1,41 @@
-# Validation of the actual 568766 complete JAR
+# Validation of the actual 568766002 application JAR
 
-The original build generated a **7,749,447-byte** complete application JAR with SHA-256 `b38718e9bdf48367e7037cf0e24d90084bc672f2e46ceb1e2a92e7731ff0a9be`. Qualification executed against that JAR, without replacing production classes with an overlay.
+The complete source was built from the verified 568759343 parent with the reviewed JD, visible-destination and visual-input changes. The resulting JAR contains **2,595 application classes**, is **7,753,478 bytes**, and has SHA-256 `8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404`. All eight original build steps passed. All 77 native members and 99 inherited runtime members remain accounted for.
 
-| Domain | Cases | Semantic checks |
+## Actual required regression
+
+Original job `1a2b6b301e7-d253-3c1c6` completed with exit 0, complete durable output and confirmed terminal publication. Its 85,623-byte RESULT has SHA-256 `2b1883bb93ac08a9b55d9dd157686a3e0a9b32d6bcfc0f9246df70cb0b1d6aa2`. All 22 commands ran once against this actual complete JAR. Production classes were not replaced or recompiled by qualification.
+
+| Inherited domain | Candidate case invocations | Reported checks |
 | --- | ---: | ---: |
-| Inherited App, Notes, routing, stale-frame and preselection suites | 847 | 3,407 |
-| Current Ctrip destination-city stage | 19 | 156 |
-| JD literal-query completion evidence | 23 | 87 |
-| JD HOME search-entry stage | 18 | 126 |
-| **Total** | **907** | **3,776** |
+| Legacy application and routing | 135 | 921 |
+| Original SICO current-frame contract | 16 | 128 |
+| Notes editor readiness | 32 | 52 semantic + 18 provenance |
+| City confirmation | 29 | Not reported by the original runner |
+| Notes failure diagnostics | 18 | 579 |
+| City-picker progress and budget | 59 | 269, including provenance |
+| Process-recovery boundaries | 34 | 130, including provenance |
 
-The inherited suite also contains **36 transport comparisons**. Source, class-origin and preparation checks are recorded separately. City-stage and JD-HOME shared checks are counted once. All 8 original build steps returned zero; javac's 342 bytes of warnings remain in the evidence.
+These inherited suites contain 323 candidate case invocations and 2,097 reported checks excluding the unreported city checks. There are also 36 transport comparisons. Original negative controls, baseline runs, source AST checks and origin checks are recorded separately. The test-invocation counts are not counts of independent capabilities.
 
-## Evidence and scope
+| Added or restored domain | Candidate case invocations | Reported checks |
+| --- | ---: | ---: |
+| Current visible destination-city selection | 19 | 156 |
+| JD HOME search entry | 18 | 126 |
+| JD literal query and submission evidence | 23 | 87 |
+| Visual-input legacy diagnostics | 128 | 918 |
+| Typed visual-input boundaries | 28 | 249 |
 
-| Original job | Result bytes | Result SHA-256 |
-| --- | ---: | --- |
-| Inherited: `1a2b603b362-d253-3a4bf` | 9,307 | `01e7e387ba335a6d472983279a76af7c642ced830463775d8fe127d29b77b7fb` |
-| Ctrip city: `1a2b6036d88-d253-3a4ab` | 12,651 | `805983e00aacb0db791824c83d0ee14f63e0240240b43fd6c2dd23952dff1493` |
-| JD completion: `1a2b6077180-d253-3a583` | 11,719 | `a0a37bb7ab43a0566861a2c88044c34317b1a1e281701376f4ac95af943e7e0a` |
-| JD HOME: `1a2b60dde9b-d253-3a6c7` | 9,583 | `c8005d7e52c7b7a4f9d277b13b5bd3acb268a520a6fcc374a8a06c59941364ff` |
+The typed suite retains the original 27 cases and adds one case covering all three direct stack-rendering entry points. The city-stage suite also ran three actual-constructor baseline cases.
 
-Original build job: `1a2b600bb93-d253-3a426`; [complete result](ORIGINAL-BUILD-RESULT568766.json).
+## Scope
 
-City and JD-HOME suites include original complete observed UI graphs. JD completion uses authored complete UI/receipt fixtures; it does not prove that a real JD editor or results page was reached, and does not exercise the production selection parser. No HOST suite executed a phone input or a model.
+HOST qualification loads actual production classes from the complete JAR; each helper suite remains a helper-level check. No regression command operated the phone, ran a model, booked a flight, placed an order or proved App business completion. The JD literal-query tests deliberately keep result-page and business-success claims false until fresh actual results are verified.
 
-Earlier JD-HOME harness-only failures and the first signing-preparation count mismatch were retained. Their corrected reruns did not change production source. They are not phone results.
+The original SICO 16-case harness is unchanged. The current-frame diagnostic now preserves the exact original cause identity while all three direct `printStackTrace` entry points print only the bounded wrapper message and its own stack. Recovery still requires the original typed direct cause and private initial-refresh condition. An outer Throwable can traverse the cause through its own renderer; whole Throwable-chain sanitization is not claimed.
 
-The standard signer executed once, verified the existing certificate and compared every unsigned payload member after signing. The resulting APK is 80,548,056 bytes / SHA-256 `4f43920521f558cb2fedc125035e776e64c30e612f093018ebcef7b54bf29899`. APK permissions contain no INTERNET permission. The build remains debuggable.
+## Preserved 568766001 failure
 
-Actual installation and App acceptance remain incomplete; see [STATUS.md](STATUS.md).
+The preceding 568766001 full build passed but its required regression failed at `unknown original cause identity must remain`. Its complete original failed result is retained in [INTEGRATION568766001.json](INTEGRATION568766001.json). It was never signed or installed. The new PASS belongs only to the separately built 568766002 JAR; it does not rewrite the old result.
 
-## Subsequent integrated 568766001 qualification failure
-
-The complete new 869-source / 580-Java build passed, producing 7,752,711 bytes / SHA-256 `773fef45ff7901daff634f11f42ae02024ead97e4fd4d234956c5e8eea67c01a` and 2,594 application classes. Its separate full-JAR regression failed at the original SICO unknown-cause identity assertion. This is an actual failed run, not a new qualification PASS or a replacement for the historical 568766 results above. The original SICO 16-case test remains unchanged. The bounded-diagnostic tests additionally prohibit private cause text in printed stack traces, so the repair must satisfy both contracts.
-
-The complete failed original run is recorded in [INTEGRATION568766001.json](INTEGRATION568766001.json). No 001 signing, installation or Phone App acceptance has occurred.
+Signing, installation, saved runtime and actual background App outcomes are reported in [STATUS.md](STATUS.md) and [STATUS.json](STATUS.json).

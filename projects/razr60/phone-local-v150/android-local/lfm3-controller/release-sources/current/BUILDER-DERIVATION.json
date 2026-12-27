@@ -1,18 +1,24 @@
 {
-  "adaptation": "Complete actual568765 source plus reviewed JD home/entry, JD completion and Ctrip city picker; integrated Notes readiness, actual1002 source/build baseline and all compiler/native/runtime bytes retained.",
+  "comparison_parent_version": 1002,
+  "compile_lineage_parent_version": 629,
   "compiler_and_packaging_calls_unchanged": true,
-  "compiler_call_count": 8,
+  "current_builder_reused_byte_identical": {
+    "bytes": 28563,
+    "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
+  },
+  "current_source_parent_version": 568759343,
   "derived_builder": {
     "bytes": 28563,
     "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
   },
-  "derived_input_verifier": {
-    "bytes": 16953,
-    "sha256": "7c4526f62c3a1c571ccab8e0fe2c1ab0c2cb6211cef59eba86acd56108b109e8"
+  "derived_successor_verifier": {
+    "bytes": 28612,
+    "sha256": "36e37d968651d0db762064d27145b85e2df96e2a8b28b1913dba59e64a000b23"
   },
-  "inverse": {
-    "bytes": 3324,
-    "sha256": "999016bfd090f0ed066e6f4963b4b50940bd00581d66b41fc7e792c703d3b24a"
+  "inherited_original_derivation": {
+    "bytes": 1314,
+    "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/candidate568759343-r1/BUILDER-DERIVATION.json",
+    "sha256": "ef459f71b98d60cbf458a268986dfc86242cdc0c8efe391a7c8a84b05c9370ad"
   },
   "native_runtime_validation_unchanged": true,
   "non_build_functions_unchanged": true,
@@ -20,21 +26,10 @@
     "bytes": 28563,
     "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
   },
-  "original_input_verifier": {
-    "bytes": 15903,
-    "sha256": "75e6444f61f7cbbde3f12ef286b7194b91c79a8ab51c13aabc2ffa644f08dc74"
+  "original_successor_verifier": {
+    "bytes": 25416,
+    "sha256": "631c5f88adea6db2c8c3b0ec3afc4e5a1e9394c9dd83f299375eb66a6c1037f4"
   },
-  "patch": {
-    "bytes": 3324,
-    "sha256": "844c18cbf32146b6bcae59bffb8452e2db4d5819808e4d86e060c9e2b347e9df"
-  },
-  "previous_input_verifier": {
-    "bytes": 16675,
-    "sha256": "d680ab2484003a9fb6489a253958025e96e107efc3dc6afbc7ae87d5835c066a"
-  },
-  "schema": "hepta.successor-builder-derivation.v1",
-  "source_integration": {
-    "bytes": 5918,
-    "sha256": "331505e4cfa43508764d3952469d644121217ef8f91169256a4424c3b30da9be"
-  }
+  "retained_build_implementation_version": 568761,
+  "schema": "hepta.successor-builder-derivation.v1"
 }

@@ -1,10 +1,8 @@
 {
-  "created_host_unix_ns": 1798349783623862542,
-  "global_absence_claimed": false,
   "global_lock_claimed": false,
-  "owner": "root50d46e4dab9a",
+  "owner": "root50d-actual568759343-to568766002-original-build-r1",
   "schema": "hepta.release-namespace.v1",
   "source_basis": 1002,
   "source_parent_build": 1002,
-  "version_code": 568766
+  "version_code": 568766002
 }

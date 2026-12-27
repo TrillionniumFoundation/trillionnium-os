@@ -297,6 +297,29 @@ final class ProfileRecoveryProcesses {
             // If an inspected PID is omitted at a boundary it cannot fill a later incarnation.
             for(int pid:rows.keySet())if(!closing.contains(pid))vanished.add(pid);
             rows.keySet().retainAll(closing);
+            // Fully inspect new PIDs from this closing boundary now. Waiting for a
+            // globally unchanged PID set can exhaust every wave on unrelated births.
+            // No UID or command is exempt: each new row uses the original complete
+            // identity/command checks, the same total bound and the same deadline.
+            boolean closingDisappeared=false;
+            for(int pid:closing){
+                check(proc,request);if(rows.containsKey(pid))continue;
+                need(!vanished.contains(pid),"RECOVERY_PROC_IDENTITY_CHANGED");
+                need(++examined<=MAX_PROCESSES,"RECOVERY_PROC_ENUMERATION");
+                try{
+                    VerifiedRow row=verifyRow(proc,pid,request);
+                    if(pid==self)requireSelf(row,selfPin);
+                    rows.put(pid,row);
+                }catch(ProcessGone gone){
+                    confirmVanished(proc,pid,self,gone,vanished,request);
+                    closingDisappeared=true;
+                }
+            }
+            if(closingDisappeared){
+                // A positive disappearance still needs a fresh boundary; a reused
+                // PID, an unknown read, or an exhausted wave budget still refuses.
+                current=listedPids(proc,request);continue;
+            }
             if(rows.size()==closing.size()){
                 boolean complete=true;
                 for(int pid:closing){

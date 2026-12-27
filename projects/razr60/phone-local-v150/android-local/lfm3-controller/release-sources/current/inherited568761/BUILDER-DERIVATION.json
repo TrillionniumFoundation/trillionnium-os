@@ -1,0 +1,28 @@
+{
+  "adaptation": "Complete actual1005 source with exact reviewed Java overlays; actual1002 build baseline and all compiler/native/runtime bytes retained.",
+  "compiler_and_packaging_calls_unchanged": true,
+  "compiler_call_count": 8,
+  "derived_builder": {
+    "bytes": 28563,
+    "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
+  },
+  "derived_input_verifier": {
+    "bytes": 16234,
+    "sha256": "b16a9bf695b1e4808f2421028ff23ca636132df604ea85f1a140045e4778cd28"
+  },
+  "native_runtime_validation_unchanged": true,
+  "non_build_functions_unchanged": true,
+  "original_builder": {
+    "bytes": 28563,
+    "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
+  },
+  "original_input_verifier": {
+    "bytes": 15903,
+    "sha256": "75e6444f61f7cbbde3f12ef286b7194b91c79a8ab51c13aabc2ffa644f08dc74"
+  },
+  "patch": {
+    "bytes": 1238,
+    "sha256": "13beac4d37f256cbc7477663de66b8b61d2c2d5f89e17659f693fb3e91c058e2"
+  },
+  "schema": "hepta.successor-builder-derivation.v1"
+}

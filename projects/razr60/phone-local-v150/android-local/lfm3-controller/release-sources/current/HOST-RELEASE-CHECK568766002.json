@@ -1,0 +1,102 @@
+{
+  "checked": {
+    "application_class_count": 2595,
+    "business_phone_qualified": false,
+    "credentials_read": false,
+    "current_source_parent_version": 568759343,
+    "installed": false,
+    "java_source_count": 580,
+    "legacy_cases": 135,
+    "legacy_checks": 921,
+    "model_executions": 0,
+    "native_member_count": 77,
+    "passed": true,
+    "phone_operations": 0,
+    "qualification_summary": {
+      "candidate_case_invocations": 323,
+      "city_baseline_roles": 2,
+      "city_candidate_cases": 29,
+      "city_cases_each_baseline": 29,
+      "city_check_count_not_reported_by_original_runner": true,
+      "city_checks": null,
+      "counts_are_authored_test_invocations_not_independent_capabilities": true,
+      "inherited294_candidate_case_invocations": 230,
+      "legacy_candidate_cases": 135,
+      "legacy_candidate_checks": 921,
+      "main_and_notes_source_ast_checks_reported_separately": true,
+      "notes_candidate_cases": 32,
+      "notes_diagnostic_baseline_cases": 18,
+      "notes_diagnostic_baseline_checks": 489,
+      "notes_diagnostic_candidate_cases": 18,
+      "notes_diagnostic_candidate_checks": 579,
+      "notes_provenance_checks": 18,
+      "notes_semantic_checks": 52,
+      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true,
+      "picker_candidate_cases": 59,
+      "picker_checks_including_provenance": 269,
+      "recovery_candidate_cases": 34,
+      "recovery_checks_including_provenance": 130,
+      "reported_candidate_checks_including_notes_provenance_excluding_city": 1698,
+      "reported_candidate_semantic_checks_excluding_city": 1680,
+      "sico_candidate_cases": 16,
+      "sico_candidate_checks": 128,
+      "sico_cases_each_negative_control": 16,
+      "sico_checks_each_negative_control": 128,
+      "sico_historical_negative_controls": 3,
+      "total_reported_checks_including_notes_provenance_excluding_city": 2097,
+      "transport_comparisons": 36
+    },
+    "runtime_member_count": 99,
+    "schema": "hepta.successor-actual-wholejar-release-check.v1",
+    "signed": false,
+    "signing_tools_executed": false,
+    "source_count": 869,
+    "source_parent_version": 1002,
+    "successor_domains": {
+      "jd_home": {
+        "business_proved": false,
+        "cases": 18,
+        "checks": 126
+      },
+      "jd_literal": {
+        "business_proved": false,
+        "cases": 23,
+        "checks": 87,
+        "result_surface_proved": false
+      },
+      "visible_city": {
+        "actual_constructor_baseline_cases": 3,
+        "cases": 19,
+        "checks": 156
+      },
+      "vlm_stage": {
+        "added_candidate_renderer_cases": 1,
+        "direct_stack_renderers": 3,
+        "legacy_candidate_cases": 128,
+        "legacy_candidate_checks": 918,
+        "original_typed_cases_retained": 27,
+        "typed_candidate_cases": 28,
+        "typed_candidate_checks": 249,
+        "whole_throwable_chain_sanitized": false
+      }
+    },
+    "transport_comparisons": 36,
+    "unchanged_source_class_count": 2427,
+    "version_code": 568766002
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "qualification_reexecuted": false,
+  "schema": "hepta.final568766002.host-release-verification.v1",
+  "signed": false,
+  "signing_input": {
+    "bytes": 7787,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/signing-preparation-r1/ready-r2/SIGNING-INPUT568766002.json",
+    "sha256": "7c397cd0ea2c6e171c260269d4425549c3e56b69c3b7619c9220d15ae97e83d8"
+  },
+  "verifier": {
+    "bytes": 123942,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/signing-preparation-r1/source-r2/release568766002_verify.py",
+    "sha256": "058861821855e1e952a6acb321fd542aee8807c974e8f155e44648ad2ddca75a"
+  }
+}

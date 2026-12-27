@@ -366,15 +366,6 @@ final class GeneralAppObservation implements AutoCloseable {
         run.requireCurrent();run.resource.requireReadActive();
     }
 
-    /** Read-only Notally preparation retains one caller-owned absolute deadline.
-     * Model input and actionPreparation stay false, including the original
-     * complete-graph read reserve. This method grants no input authority. */
-    static GeneralAppObservation captureNotallyWriteWorkflow(GeneralAppSession.Run run,long originalReadDeadline)throws Exception{
-        need(originalReadDeadline>SystemClock.elapsedRealtime()&&originalReadDeadline<=run.workDeadline()
-                &&originalReadDeadline<=run.resource.expires,"GENERAL_NOTALLY_ORIGINAL_READ_DEADLINE");
-        return capture(run,false,false,originalReadDeadline,"GENERAL_NOTALLY_WRITE_WORKFLOW");
-    }
-
     void requireNotallyWorkflowSource()throws Exception {
         need(!closed&&notes.supported&&notes.notally&&notes.progress==run.notes
                 &&GeneralAppNotallyNotes.supports(run.resource.target())
@@ -1083,6 +1074,7 @@ final class GeneralAppObservation implements AutoCloseable {
                                    Map<String,Node> nodes,Set<String> offered,boolean visual)throws Exception{
         prompt.put("untrusted_screen_content_omitted",0);
         history.appendPrompt(prompt,MAX_PROMPT_UTF8,current);
+        GeneralAppFlightCityPickerProgress.append(prompt,current,MAX_PROMPT_UTF8);
         JSONArray readable=prompt.getJSONArray("untrusted_screen_content");
         int candidates=0;
         // Current values and editable text precede duplicate control labels.
@@ -1342,11 +1334,42 @@ final class GeneralAppObservation implements AutoCloseable {
         boolean image=modelInput&&run.inference.acceptsObservedImage();
         run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalActionDeadline);
         final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline);
+        // This read-only admission precedes creation of the first title child.
+        // It does not change action preparation or any original input fence.
+        final boolean notallyNewEditor=!modelInput&&!actionPreparation
+                &&"GENERAL_APP_CAPTURE".equals(preparationCode)&&run.notallyWriteGrant!=null
+                &&run.notes.localWrite&&!run.notes.writeForbidden&&run.notes.created&&run.actions==1
+                &&!run.notes.titleTyped&&!run.notes.bodyTyped&&!run.notes.leftEditor&&!run.notes.reopenAccepted
+                &&GeneralAppNotallyNotes.supports(run.resource.target());
+        final GeneralAppNotallyWriteTool.Grant notallyGrant=notallyNewEditor?run.notallyWriteGrant:null;
+        final NotallyNewEditorReadiness notallyReadiness=notallyNewEditor?new NotallyNewEditorReadiness(deadline):null;
         try{
             GeneralAppObservation result=settleObservation(new Readiness<GeneralAppObservation>(){
                 public long now(){return SystemClock.elapsedRealtime();}
-                public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
-                public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
+                public void requireCurrent()throws Exception{
+                    run.requireCurrent();run.resource.requireReadActive();
+                    if(notallyGrant!=null)notallyGrant.requireCurrent();
+                }
+                public GeneralAppObservation read()throws Exception{
+                    audit.timing.beginRead();final GeneralAppObservation value;
+                    try{value=captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
+                    catch(Exception failure){if(notallyReadiness!=null)notallyReadiness.readFailed();throw failure;}
+                    if(notallyReadiness==null)return value;
+                    boolean returned=false;
+                    try{
+                        value.requireNotallyWorkflowSource();
+                        // Preserve the original workflow rejection of a non-editor or
+                        // a nonempty note. Never wait for existing content to disappear.
+                        if(!value.notes.editor||!value.notes.titleText.isEmpty()||!value.notes.bodyText.isEmpty()){
+                            notallyReadiness.readFailed();returned=true;return value;
+                        }
+                        if(!notallyReadiness.observe(value.id,value.graph.sha256,value.graph.window.set.sha256,
+                                    value.graph.window.display,value.graph.window.id,value.graph.window.task,
+                                    value.after.taskTokenId,value.after.parentTaskId,value.completed,SystemClock.elapsedRealtime()))
+                            throw new StaleFrame("GENERAL_APP_NOTALLY_NEW_EDITOR_STABILITY_PENDING");
+                        returned=true;return value;
+                    }finally{if(!returned)value.close();}
+                }
                 public boolean contentPending(GeneralAppObservation value)throws Exception{
                     boolean productInitial=!modelInput&&!actionPreparation
                             &&"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)

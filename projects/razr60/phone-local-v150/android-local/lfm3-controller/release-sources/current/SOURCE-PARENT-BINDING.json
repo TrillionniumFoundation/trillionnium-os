@@ -1,8 +1,8 @@
 {
   "current_live_identity_claimed": false,
   "namespace_binding": {
-    "bytes": 571,
-    "sha256": "f556fd11710236aad7a11ea1cfcecec88b57ea77bad509ff7665ceab106c1f02"
+    "bytes": 759,
+    "sha256": "ac8b741911a7fabffc68f2bd0284324e0b2859c14ee965ac3e3902fb2d7b4dbd"
   },
   "schema": "hepta.successor-source-parent.v2",
   "source_baseline_manifest": {
@@ -15,9 +15,9 @@
     "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
   },
   "source_parent_version": 1002,
-  "version_code": 568766,
+  "version_code": 568766002,
   "version_reservation": {
-    "bytes": 271,
-    "sha256": "24e084216ec0c9056ab14ff535d43e75e142c62a247cdc9b71b363d93bf1a637"
+    "bytes": 229,
+    "sha256": "47cc9605b4064428c0fcb2d11bdeb1ae670df668b63d56564ec4897413918e47"
   }
 }

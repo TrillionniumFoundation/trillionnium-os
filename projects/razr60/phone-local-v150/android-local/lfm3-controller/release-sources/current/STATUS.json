@@ -1,45 +1,102 @@
 {
-  "schema": "hepta.razr.phone-local.current-status.v2",
-  "version_code": 568766,
-  "version_name": "0.568766.0-local-bg-litert",
-  "source_integration_version": 568765,
+  "schema": "hepta.razr.phone-local.current-status.v3",
+  "version_code": 568766002,
+  "version_name": "0.568766002.0-local-bg-litert",
+  "current_source_parent_version": 568759343,
   "source_parent_version": 1002,
   "source_baseline_version": 1002,
   "compile_lineage_parent_version": 629,
-  "source_files": 868,
-  "java_sources": 579,
+  "source_files": 869,
+  "java_sources": 580,
   "application_classes": 2595,
   "compiled_app": {
-    "bytes": 7749447,
-    "sha256": "b38718e9bdf48367e7037cf0e24d90084bc672f2e46ceb1e2a92e7731ff0a9be"
+    "bytes": 7753478,
+    "sha256": "8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404"
   },
   "build_passed": true,
   "signed": true,
   "installed": false,
-  "last_observed_installed_version": 568759343,
-  "last_observed_installed_apk_sha256": "786ac375dce17f27780f18ebec36d9077d979b583446d4b7a4a1a80e48cc9369",
+  "signature_result": {
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/sign-r1/RESULT.json",
+    "bytes": 5103,
+    "sha256": "f803841d85cf5e49d9bea7720cb13af8382d304e83385b75a8c2c8a44923903a"
+  },
+  "signed_apk": {
+    "bytes": 80552152,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/sign-r1/hepta-local-0.568766002.0-local-bg-litert.apk",
+    "sha256": "35af3365165dc4c85bf11e25f2657e598a721a305ab7a1ac5d787643d789407f"
+  },
   "qualification": {
+    "original_job": "1a2b6b301e7-d253-3c1c6",
+    "result": {
+      "bytes": 85623,
+      "sha256": "2b1883bb93ac08a9b55d9dd157686a3e0a9b32d6bcfc0f9246df70cb0b1d6aa2"
+    },
+    "passed": true,
     "inherited": {
-      "passed": true,
-      "cases": 847,
-      "checks": 3407,
-      "transport_comparisons": 36
+      "legacy_candidate_cases": 135,
+      "legacy_candidate_checks": 921,
+      "transport_comparisons": 36,
+      "sico_candidate_cases": 16,
+      "sico_candidate_checks": 128,
+      "sico_historical_negative_controls": 3,
+      "sico_cases_each_negative_control": 16,
+      "sico_checks_each_negative_control": 128,
+      "notes_candidate_cases": 32,
+      "notes_semantic_checks": 52,
+      "notes_provenance_checks": 18,
+      "city_candidate_cases": 29,
+      "city_checks": null,
+      "city_check_count_not_reported_by_original_runner": true,
+      "city_baseline_roles": 2,
+      "city_cases_each_baseline": 29,
+      "notes_diagnostic_candidate_cases": 18,
+      "notes_diagnostic_candidate_checks": 579,
+      "notes_diagnostic_baseline_cases": 18,
+      "notes_diagnostic_baseline_checks": 489,
+      "reported_candidate_semantic_checks_excluding_city": 1680,
+      "reported_candidate_checks_including_notes_provenance_excluding_city": 1698,
+      "main_and_notes_source_ast_checks_reported_separately": true,
+      "counts_are_authored_test_invocations_not_independent_capabilities": true,
+      "inherited294_candidate_case_invocations": 230,
+      "candidate_case_invocations": 323,
+      "picker_candidate_cases": 59,
+      "picker_checks_including_provenance": 269,
+      "recovery_candidate_cases": 34,
+      "recovery_checks_including_provenance": 130,
+      "total_reported_checks_including_notes_provenance_excluding_city": 2097,
+      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true
     },
-    "city_stage": {
-      "passed": true,
-      "cases": 19,
-      "checks": 156
+    "successor_domains": {
+      "visible_city": {
+        "cases": 19,
+        "checks": 156,
+        "actual_constructor_baseline_cases": 3
+      },
+      "jd_home": {
+        "cases": 18,
+        "checks": 126,
+        "business_proved": false
+      },
+      "jd_literal": {
+        "cases": 23,
+        "checks": 87,
+        "result_surface_proved": false,
+        "business_proved": false
+      },
+      "vlm_stage": {
+        "legacy_candidate_cases": 128,
+        "legacy_candidate_checks": 918,
+        "typed_candidate_cases": 28,
+        "typed_candidate_checks": 249,
+        "original_typed_cases_retained": 27,
+        "added_candidate_renderer_cases": 1,
+        "direct_stack_renderers": 3,
+        "whole_throwable_chain_sanitized": false
+      }
     },
-    "jd_completion": {
-      "passed": true,
-      "cases": 23,
-      "checks": 87
-    },
-    "jd_home_stage": {
-      "passed": true,
-      "cases": 18,
-      "checks": 126
-    },
+    "phone_operations": 0,
+    "model_executions": 0,
     "phone_business": {
       "notes": null,
       "calculator": null,
@@ -47,94 +104,50 @@
       "ctrip": null
     }
   },
+  "actual_phone": {
+    "apk_path": "/data/app/~~y3PlJ6WjqZrI8rQDM3Ej4g==/org.trillionnium.hepta.local-FmG0mYl1TCEmjNP3UD78wg==/base.apk",
+    "apk_sha256": "5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "version_code": 568759344,
+    "version_name": "0.568759344.0-local-bg-litert",
+    "identity_read_job": "1a2b6c63199-d253-3c4f8",
+    "current_version_phone_business_qualified": false,
+    "installed_source_is_this_candidate": false,
+    "current_saved_runtime_verified": false
+  },
+  "installation": {
+    "job": "1a2b6c5080d-d253-3c4c4",
+    "result": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/install568766002-r2/runs/install-once-1798362696467645551/RESULT.json",
+      "bytes": 12162,
+      "sha256": "c0fe7085c4220ef6923084f64a17bdb9e14c6fe94070346b85a7c1eebca6010f"
+    },
+    "install_attempted": false,
+    "installed": false,
+    "phone_operations": 14,
+    "phone_input_sent": false,
+    "error": "installed APK identity differs",
+    "observed_apk_sha256": "5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001"
+  },
   "default_acceptance_runtime": {
     "profile": "lfm3-1.7b-qad-q4_0",
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4,
-    "status": "planned acceptance baseline; saved runtime during the 568759343 upgrade was Qwen3.5-4B/NPU/8192/4"
+    "status": "planned; must save through the ordinary UI and independently read back"
   },
-  "limitations": [
-    "No actual568766 phone acceptance has run yet",
-    "JD result-page adapter still requires a fresh real result-page observation",
-    "No final purchase or payment was requested or executed",
-    "USB-disconnected continuous human main-screen use is not claimed",
-    "Integrated568766001 fails the original SICO cause-identity assertion; no signing or installation admitted"
-  ],
+  "latest_verified_saved_runtime": {
+    "observed_version": 568759343,
+    "profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4,
+    "is_fresh_current_configuration": false
+  },
   "main_screen_input_policy": "all acceptance tasks on owned background virtual displays",
   "external_model_inference": false,
-  "signed_apk": {
-    "bytes": 80548056,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/sign-r1/hepta-local-0.568766.0-local-bg-litert.apk",
-    "sha256": "4f43920521f558cb2fedc125035e776e64c30e612f093018ebcef7b54bf29899"
-  },
-  "signature_result": {
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/sign-r1/RESULT.json",
-    "bytes": 5025,
-    "sha256": "bc8bee4a303d74a66328cf274fa5c6fd22956a7046a5e5d2b73ffb0de904e2b2"
-  },
-  "installation": {
-    "candidate_version": 568766,
-    "installed": false,
-    "install_attempted": false,
-    "outcome": "NOT_ATTEMPTED",
-    "original_job": "1a2b66ec889-d253-3b5cc",
-    "result": {
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798357044442001260/RESULT.json",
-      "bytes": 7882,
-      "sha256": "7cbdb93a32759dc8f6ba79b312b0e96230b088a38cd575506331524f1bb958d3"
-    },
-    "reason": "HOST operation lock occupied by the separately launched normal 568759343 installation",
-    "phone_input_sent": false,
-    "phone_operations": 0,
-    "phone_operations_read_only": true,
-    "full_original_output": true,
-    "terminal_publication_confirmed": true,
-    "candidate_installation_paused": true
-  },
-  "actual_phone": {
-    "apk_path": "/data/app/~~Mteq4WkPiwmTwvvv9nz1MA==/org.trillionnium.hepta.local-wXP9C8jfLqjrGJeooSu3og==/base.apk",
-    "apk_sha256": "786ac375dce17f27780f18ebec36d9077d979b583446d4b7a4a1a80e48cc9369",
-    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
-    "serial": "ZY22LS7WZT",
-    "uid": 10481,
-    "version_code": 568759343,
-    "version_name": "0.568759343.0-local-bg-litert",
-    "identity_read_job": "1a2b66ec74e-d253-3b5c7",
-    "installation_result": {
-      "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/install568759343-r2/runs/install-once-1798357043678318983/RESULT.json",
-      "bytes": 191641,
-      "sha256": "992ca627f50bb8549a9d17af5de90ab4065036c0c75e04f128b35bf5d04473ad"
-    },
-    "installation_join": {
-      "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/install568759343-r2/INSTALL-JOIN.json",
-      "bytes": 3980,
-      "sha256": "c9f1d12c3158dfc2a54f14490fc401c55e5752b8de493adecedc45adff91e3ea"
-    },
-    "runtime_preserved": true,
-    "persistent_data_preserved": true,
-    "preferences_preserved": true,
-    "accessibility_setting_preserved": true,
-    "history_preserved": true,
-    "no_extra_virtual_displays_at_installation": true,
-    "runtime_at_installation": {
-      "compute": "npu",
-      "context_tokens": 8192,
-      "model_profile": "qwen3.5-4b-q4_0",
-      "schema": "hepta.local-runtime.v2",
-      "threads": 4
-    },
-    "current_version_phone_business_qualified": false,
-    "installed_source_is_this_candidate": false,
-    "observation_scope": "Last fully verified installation; the latest fresh identity read was refused before Phone commands because another operation held the lock"
-  },
   "current_business_pass_claimed": false,
-  "qualifications_total": {
-    "cases": 907,
-    "semantic_checks": 3776,
-    "transport_comparisons": 36,
-    "phone_operations": 0
-  },
   "historical_phone_acceptance": {
     "version_code": 568761,
     "calculator": {
@@ -159,111 +172,19 @@
     "main_and_cover_screen_input_events": 0,
     "current_candidate_qualification": false
   },
-  "historical_ctrip_preparation_failure": {
-    "version_code": 568763,
-    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
-    "identity_read_job": "1a2b62214f4-d253-3ab1e",
-    "active_marker_state": "CLEANUP_UNKNOWN",
-    "active_target": "ctrip.android.view",
-    "active_marker_sha256": "9f74ad6251a6e62b5611f7d5d43763f65e44ee31eae957ec131664d424f5c66f",
-    "model_process_started": false,
-    "cleanup_known": false,
-    "resource_cleanup": {
-      "original_read_job": "1a2b62b0ba4-d253-3ad2d",
-      "cleanup_attempt_sha256": "6f837e170a4f5b34f04e08970f9bcc81931ceab4928a62c7721b37b78bbae907",
-      "original_cleanup_request_consumed": true,
-      "response_current_tasks_absent": true,
-      "response_current_display_absent": true,
-      "outside_nonphysical_tasks_unchanged": true,
-      "subsequent_checker_error": "RECOVERY_PROC_CENSUS_UNSTABLE",
-      "journal_retired": false
-    },
-    "current_resource_observation": {
-      "raw_census_job": "1a2b62cb877-d253-3ad97",
-      "original_parser_job": "1a2b633ffac-d253-3af35",
-      "observed_display_ids": [
-        0,
-        1
-      ],
-      "old_outer_and_business_displays_absent": true,
-      "old_outer_and_business_tasks_absent": true,
-      "live_background_controller_rows": 0,
-      "nonphysical_tasks": 0,
-      "full_window_focus_authority": false,
-      "journal_retired": false,
-      "independent_app_recovery_pending": true
-    },
-    "first_history_refusal": {
-      "diagnostic_read_job": "1a2b6278679-d253-3ac60",
-      "error": "PUBLIC_HISTORY_PROTECTED_CHANGED",
-      "changed_record_count": 1,
-      "observed_change": "One pre-existing dormant Feishu work-profile recent task disappeared",
-      "causal_origin_proved": false,
-      "model_process_started": false,
-      "business_inputs": 0
-    }
-  },
-  "prior_reconciled_installation": {
-    "job": "1a2b65ced03-d253-3b426",
-    "outcome": "NOT_ATTEMPTED",
-    "install_attempted": false,
+  "preserved_failed_integrated_candidate": {
+    "version_code": 568766001,
+    "build_passed": true,
+    "qualification_passed": false,
+    "signed": false,
     "installed": false,
-    "phone_operations": 0,
-    "reason": "BlockingIOError errno 11: operation lock occupied",
-    "result_sha256": "bfe876c794e7269677931895095a90eba8477dfb44f2d20fe91a73687d074165",
-    "full_original_output": true,
-    "terminal_publication_confirmed": true,
-    "replayed": false
+    "checkpoint": "INTEGRATION568766001.json"
   },
-  "old_ctrip_marker_later_absence": {
-    "recovery_create_job": "1a2b651980b-d253-3b2a3",
-    "refused_before_helper": true,
-    "root_recovery_click_sent": false,
-    "root_marker_deleted": false,
-    "retirement_origin_proved": false,
-    "subsequent_census_job": "1a2b66a78b3-d253-3b4ff",
-    "all_20_markers_absent": true
-  },
-  "previous_controller_observation": {
-    "version_code": 568763,
-    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
-    "identity_read_job": "1a2b66a78b3-d253-3b4ff",
-    "all_checked_general_task_markers_absent": true,
-    "checked_marker_count": 20,
-    "nonphysical_display_present": true,
-    "normal_upgrade_admitted": false,
-    "current_runtime_configuration_verified": false,
-    "current_controller_observation": {
-      "parser_job": "1a2b66b8301-d253-3b52b",
-      "display_id": 861,
-      "task_id": 1132,
-      "generation": "21404b49-7131-44b2-95ea-e24ffff994f4",
-      "session_name": "v568763-qwen-config-6e5b8fc16353-r4",
-      "start_attempted": false,
-      "business_task_id": null,
-      "released": false,
-      "save_ui_input_accepted": true,
-      "saved_runtime_not_verified": true
-    }
-  },
-  "integration_pending": {
-    "source_base_version": 568759343,
-    "retained_candidate_version": 568766,
-    "proposed_successor_version": 568766002,
-    "successor_reserved": false,
-    "integration_built": true,
-    "integration_installed": false,
-    "latest_built_version": 568766001,
-    "latest_build_passed": true,
-    "latest_qualification_passed": false,
-    "checkpoint": "INTEGRATION568766001.json",
-    "reason": "Restore original CURRENT_FRAME cause identity while retaining bounded diagnostic rendering and the original typed recovery checks"
-  },
-  "last_phone_identity_attempt": {
-    "job": "1a2b69b7e22-d253-3be3e",
-    "passed": false,
-    "canonical_lock_acquired": false,
-    "phone_operations": 0,
-    "error": "Canonical operation lock occupied; no Phone command dispatched"
-  }
+  "limitations": [
+    "The exact signed002 candidate has not been installed; current phone is344",
+    "The installed344 source is being compared before any replacement",
+    "JD result-page verification still requires actual current submitted results",
+    "No purchase, booking or payment performed",
+    "No unrestricted simultaneous-human-use or USB-disconnected qualification claimed"
+  ]
 }

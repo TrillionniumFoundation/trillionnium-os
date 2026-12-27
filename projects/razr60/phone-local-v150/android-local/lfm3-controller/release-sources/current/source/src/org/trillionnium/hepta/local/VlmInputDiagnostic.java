@@ -3,10 +3,10 @@ package org.trillionnium.hepta.local;
 import java.nio.charset.CharacterCodingException;
 
 /** Bounded diagnosis of an already rejected visual input.
- * Exact reviewed messages map to finite codes without returning user data.
- * Only CURRENT_FRAME may retain the original private failed-root-refresh type
- * for the Session's existing bounded observation loop. Messages and diagnostic
- * codes never select recovery; unknown wrapper causes are not traversed. */
+ * CURRENT_FRAME retains the original direct cause for trusted in-process
+ * classification. Direct diagnostic stack rendering never traverses cause or
+ * suppressed failures. Only the original private root-refresh flag selects recovery;
+ * messages, diagnostic codes and nested causes never select recovery. */
 final class VlmInputDiagnostic {
     private VlmInputDiagnostic() {}
     enum Stage { UNKNOWN, PROMPT_TEXT, SYSTEM_TEXT, MEDIA_MARKER, CURRENT_FRAME }
@@ -109,11 +109,30 @@ final class VlmInputDiagnostic {
         Code code=classify(actual,failure);
         String message="HEPTA_VISUAL_INPUT_REJECTED_V1 stage="
                 +actual.name()+" code="+code.name();
-        // Only the real root guard can mint this private flag. Never infer it
-        // from the bounded code/message or by walking a wrapper's cause chain.
-        if(actual==Stage.CURRENT_FRAME&&GeneralAppObservation.initialRootRefreshStale(failure))
-            return new IllegalArgumentException(message,failure);
+        // Keep exact provenance without granting recovery. Session checks only
+        // the direct cause's original private flag, never a message or cause chain.
+        if(actual==Stage.CURRENT_FRAME)
+            return new CurrentFrameRejection(message,failure);
         return new IllegalArgumentException(message);
+    }
+    private static final class CurrentFrameRejection extends IllegalArgumentException {
+        CurrentFrameRejection(String message,Exception failure) {
+            super(message,failure);
+        }
+        private IllegalArgumentException printable() {
+            IllegalArgumentException safe=new IllegalArgumentException(getMessage());
+            safe.setStackTrace(getStackTrace());
+            return safe;
+        }
+        @Override public void printStackTrace() {
+            printStackTrace(System.err);
+        }
+        @Override public void printStackTrace(java.io.PrintStream out) {
+            printable().printStackTrace(out);
+        }
+        @Override public void printStackTrace(java.io.PrintWriter out) {
+            printable().printStackTrace(out);
+        }
     }
     private static Code classify(Stage stage,Exception failure) {
         if(failure==null||stage==Stage.UNKNOWN)return Code.UNKNOWN;

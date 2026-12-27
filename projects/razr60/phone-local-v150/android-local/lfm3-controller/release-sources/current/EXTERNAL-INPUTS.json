@@ -9,13 +9,13 @@
       "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
     },
     "verify_successor_inputs.py": {
-      "bytes": 16953,
-      "sha256": "7c4526f62c3a1c571ccab8e0fe2c1ab0c2cb6211cef59eba86acd56108b109e8"
+      "bytes": 28612,
+      "sha256": "36e37d968651d0db762064d27145b85e2df96e2a8b28b1913dba59e64a000b23"
     }
   },
   "builder_derivation": {
-    "bytes": 1483,
-    "sha256": "7baf8b0a0655e5e004dbcf6c6288c9f341d1c9ce01919949adf77d7bc30477a6"
+    "bytes": 1314,
+    "sha256": "2e4dfa10b89b1c46aa9a3f51d21f7435c84baac4aaa2e454207c831ab6ddca81"
   },
   "compile_lineage_parent_version": 629,
   "compiler_dependencies": {
@@ -79,12 +79,12 @@
     "bytes": 158302,
     "sha256": "d51b44a5984e5b5ca2413711c5e9cb6e137a34b8e714ac1734b7a838c3b98ff9"
   },
-  "expected_java_source_count": 579,
+  "expected_java_source_count": 580,
   "expected_public_identity": {
-    "bytes": 131808,
-    "sha256": "d850247086bd56b0e2a2df62b5c5a6d3f45e9c5fb7c2feb2a031b9e904247e6e"
+    "bytes": 131971,
+    "sha256": "b619e245ce91c713900feac9645e1479bc5b139798bada8d6b53bfefac6cd68c"
   },
-  "expected_source_count": 868,
+  "expected_source_count": 869,
   "historical640_native_additions": {
     "lib/arm64-v8a/libhepta_diag_prefill_gdn1.so": {
       "bytes": 136776,
@@ -103,8 +103,8 @@
   },
   "installed": false,
   "namespace_binding": {
-    "bytes": 571,
-    "sha256": "f556fd11710236aad7a11ea1cfcecec88b57ea77bad509ff7665ceab106c1f02"
+    "bytes": 759,
+    "sha256": "ac8b741911a7fabffc68f2bd0284324e0b2859c14ee965ac3e3902fb2d7b4dbd"
   },
   "native_additions": {},
   "native_additions_manifest": {
@@ -565,20 +565,20 @@
   },
   "source_baseline_version": 1002,
   "source_change_set": {
-    "bytes": 7099,
-    "sha256": "c1bb413538df6f48a1d4d2da5f54fa0282f23c18a169302aae6e8f8bb79f89c2"
+    "bytes": 7432,
+    "sha256": "670edd0a41c0ca6aa78e8e2989ecf69045617a1ae3166cd1209ecb44f4122506"
   },
   "source_delta": {
-    "bytes": 3364,
-    "sha256": "294d0766264929c16bd2b82607f9e730921f1e7c6a1de21749053865ee020eb3"
+    "bytes": 3535,
+    "sha256": "2868f6b38e9ec6c792ab4c269c3cd0c4c4c58d7f8167db529cba11cad8fc20de"
   },
   "source_manifest": {
-    "bytes": 159605,
-    "sha256": "6351268f4c3ce967eb1c04cab9c147175871890aad0d86208722b7369e6fe9fb"
+    "bytes": 159805,
+    "sha256": "35fe4ec3b72b735b967b66505408a431b31d6108cc7f89d73aa1509f97963e28"
   },
   "source_parent_binding": {
-    "bytes": 723,
-    "sha256": "28355a2742b8c1a8c995f21bdee624325cf3018d56480bd5f04dca7884a041ae"
+    "bytes": 726,
+    "sha256": "d2e3c037397f7d245183071eb78bc294c2fbd06cfc2e4b80f8cf1abf92ca6c5c"
   },
   "source_parent_version": 1002,
   "tool_runtime_libraries": {
@@ -609,10 +609,10 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 568766,
-  "version_name": "0.568766.0-local-bg-litert",
+  "version_code": 568766002,
+  "version_name": "0.568766002.0-local-bg-litert",
   "version_reservation": {
-    "bytes": 271,
-    "sha256": "24e084216ec0c9056ab14ff535d43e75e142c62a247cdc9b71b363d93bf1a637"
+    "bytes": 229,
+    "sha256": "47cc9605b4064428c0fcb2d11bdeb1ae670df668b63d56564ec4897413918e47"
   }
 }
