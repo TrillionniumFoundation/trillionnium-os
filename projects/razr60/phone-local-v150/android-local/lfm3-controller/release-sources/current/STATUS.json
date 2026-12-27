@@ -77,15 +77,73 @@
     "installed": false,
     "install_attempted": false,
     "outcome": "NOT_ATTEMPTED",
-    "original_job": "1a2b61b42f4-d253-3a9ab",
+    "original_job": "1a2b66a78b3-d253-3b4ff",
     "result": {
-      "bytes": 21923,
-      "sha256": "e0893ca7f8440b9f707a6691797b004e0d586add1c0aa06416e59e878c4af4df"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798356761368553624/RESULT.json",
+      "bytes": 35343,
+      "sha256": "d4e47574d0ee0ce4ef1c0b2dc51ea0349a793b3dc7500dcca132902aefe0561c"
     },
-    "reason": "Existing 568763 Ctrip task is CLEANUP_UNKNOWN; normal upgrade stopped before PM install",
-    "phone_input_sent": false
+    "reason": "Fresh normal preflight verified 568763 and found a nonphysical display",
+    "phone_input_sent": false,
+    "phone_operations": 78,
+    "phone_operations_read_only": true,
+    "full_original_output": true,
+    "terminal_publication_confirmed": true
   },
   "actual_phone": {
+    "version_code": 568763,
+    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
+    "identity_read_job": "1a2b66a78b3-d253-3b4ff",
+    "all_checked_general_task_markers_absent": true,
+    "checked_marker_count": 20,
+    "nonphysical_display_present": true,
+    "normal_upgrade_admitted": false,
+    "current_runtime_configuration_verified": false,
+    "current_controller_observation": {
+      "parser_job": "1a2b66b8301-d253-3b52b",
+      "display_id": 861,
+      "task_id": 1132,
+      "generation": "21404b49-7131-44b2-95ea-e24ffff994f4",
+      "session_name": "v568763-qwen-config-6e5b8fc16353-r4",
+      "start_attempted": false,
+      "business_task_id": null,
+      "released": false,
+      "save_ui_input_accepted": true,
+      "saved_runtime_not_verified": true
+    }
+  },
+  "current_business_pass_claimed": false,
+  "qualifications_total": {
+    "cases": 907,
+    "semantic_checks": 3776,
+    "transport_comparisons": 36,
+    "phone_operations": 0
+  },
+  "historical_phone_acceptance": {
+    "version_code": 568761,
+    "calculator": {
+      "outcome": "PASS",
+      "expression": "125*8+37*8-96/3",
+      "observed_result": "1264",
+      "model_rounds": 1,
+      "accepted_actions": 17
+    },
+    "notes": {
+      "outcome": "FAIL",
+      "reason": "Fresh editor changed before TITLE claim; only CREATE accepted"
+    },
+    "jd": {
+      "outcome": "FAIL",
+      "reason": "Login dismissed, then HOME scroll loop; query not entered or submitted"
+    },
+    "ctrip": {
+      "outcome": "FAIL",
+      "reason": "Destination picker reached, then scrolled away from visible Shenzhen; no flight query"
+    },
+    "main_and_cover_screen_input_events": 0,
+    "current_candidate_qualification": false
+  },
+  "historical_ctrip_preparation_failure": {
     "version_code": 568763,
     "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
     "identity_read_job": "1a2b62214f4-d253-3ab1e",
@@ -129,35 +187,25 @@
       "business_inputs": 0
     }
   },
-  "current_business_pass_claimed": false,
-  "qualifications_total": {
-    "cases": 907,
-    "semantic_checks": 3776,
-    "transport_comparisons": 36,
-    "phone_operations": 0
+  "prior_reconciled_installation": {
+    "job": "1a2b65ced03-d253-3b426",
+    "outcome": "NOT_ATTEMPTED",
+    "install_attempted": false,
+    "installed": false,
+    "phone_operations": 0,
+    "reason": "BlockingIOError errno 11: operation lock occupied",
+    "result_sha256": "bfe876c794e7269677931895095a90eba8477dfb44f2d20fe91a73687d074165",
+    "full_original_output": true,
+    "terminal_publication_confirmed": true,
+    "replayed": false
   },
-  "historical_phone_acceptance": {
-    "version_code": 568761,
-    "calculator": {
-      "outcome": "PASS",
-      "expression": "125*8+37*8-96/3",
-      "observed_result": "1264",
-      "model_rounds": 1,
-      "accepted_actions": 17
-    },
-    "notes": {
-      "outcome": "FAIL",
-      "reason": "Fresh editor changed before TITLE claim; only CREATE accepted"
-    },
-    "jd": {
-      "outcome": "FAIL",
-      "reason": "Login dismissed, then HOME scroll loop; query not entered or submitted"
-    },
-    "ctrip": {
-      "outcome": "FAIL",
-      "reason": "Destination picker reached, then scrolled away from visible Shenzhen; no flight query"
-    },
-    "main_and_cover_screen_input_events": 0,
-    "current_candidate_qualification": false
+  "old_ctrip_marker_later_absence": {
+    "recovery_create_job": "1a2b651980b-d253-3b2a3",
+    "refused_before_helper": true,
+    "root_recovery_click_sent": false,
+    "root_marker_deleted": false,
+    "retirement_origin_proved": false,
+    "subsequent_census_job": "1a2b66a78b3-d253-3b4ff",
+    "all_20_markers_absent": true
   }
 }

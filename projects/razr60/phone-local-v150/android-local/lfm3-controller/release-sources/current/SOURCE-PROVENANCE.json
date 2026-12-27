@@ -183,13 +183,18 @@
     "installed": false,
     "install_attempted": false,
     "outcome": "NOT_ATTEMPTED",
-    "original_job": "1a2b61b42f4-d253-3a9ab",
+    "original_job": "1a2b66a78b3-d253-3b4ff",
     "result": {
-      "bytes": 21923,
-      "sha256": "e0893ca7f8440b9f707a6691797b004e0d586add1c0aa06416e59e878c4af4df"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798356761368553624/RESULT.json",
+      "bytes": 35343,
+      "sha256": "d4e47574d0ee0ce4ef1c0b2dc51ea0349a793b3dc7500dcca132902aefe0561c"
     },
-    "reason": "Existing 568763 Ctrip task is CLEANUP_UNKNOWN; normal upgrade stopped before PM install",
-    "phone_input_sent": false
+    "reason": "Fresh normal preflight verified 568763 and found a nonphysical display",
+    "phone_input_sent": false,
+    "phone_operations": 78,
+    "phone_operations_read_only": true,
+    "full_original_output": true,
+    "terminal_publication_confirmed": true
   },
   "native_runtime": {
     "native_members": 77,

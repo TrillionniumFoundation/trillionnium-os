@@ -1,4 +1,4 @@
-# Current status — source 568766, installed 568763
+# Current status — source 568766, last observed installation 568763
 
 ## Release state
 
@@ -9,17 +9,28 @@
 | Native / runtime members | 77 / 99 retained unchanged |
 | HOST regression | 907 cases, 3,776 semantic checks; 36 transport comparisons |
 | Signature | PASS; same application certificate; unchanged signed payload |
-| Normal upgrade | NOT_ATTEMPTED: existing Ctrip task has unconfirmed cleanup |
-| Last directly observed installed version | 568763 |
+| Latest normal upgrade | NOT_ATTEMPTED: another model-configuration session holds a nonphysical display |
+| Last directly observed installed version | 568763, verified in the latest normal preflight |
+| General-task marker census | All 20 checked markers absent across users 0 and 10 |
 | New 568766 App acceptance | Not run |
 
-The original upgrade task `1a2b61b42f4-d253-3a9ab` finished with exit 1 and complete durable output. Its result explicitly says `install_attempted:false`, `installed:false`, `phone_input_sent:false`. It performed read-only preflight operations and stopped at the existing user-0 general-task marker. That marker remained unchanged in current read `1a2b62214f4-d253-3ab1e`; the model process had not started.
+## Current installation blocker
 
-The complete original broker diagnostic identifies `PUBLIC_HISTORY_PROTECTED_CHANGED`: one pre-existing dormant Feishu work-profile recent task disappeared during preparation. Its activity list was empty and its last display was -1. The model process had not started and no business input was accepted. This identifies the observed history difference; it does not prove which system action caused its removal.
+Normal installation job `1a2b66a78b3-d253-3b4ff` finished with exit 1 and complete, durable, confirmed output. It acquired the ordinary operation lock, verified the existing 568763 APK, performed 78 read-only phone operations and stopped because a nonphysical display existed. Its result explicitly records `install_attempted:false`, `installed:false` and `phone_input_sent:false`.
 
-The original normal cleanup did remove the business virtual display and its tasks. Its authenticated response recorded current task/display absence and unchanged outside nonphysical tasks. The following independent App checker failed with `RECOVERY_PROC_CENSUS_UNSTABLE`, so the original journal correctly remained `CLEANUP_UNKNOWN`. The original cleanup claim is already consumed and must not be replayed.
+The saved system dumps were parsed with the original strict parsers in HOST-only job `1a2b66b8301-d253-3b52b`. They identify **VD861 / Task1132**, generation `21404b49-7131-44b2-95ea-e24ffff994f4`, as the newer configuration session `v568763-qwen-config-6e5b8fc16353-r4`. Its current saved state has no business task or Start attempt, records three ordinary UI inputs ending with “保存”, and is not released. A successful save click and expected Qwen/NPU fields do not verify the saved runtime.
 
-A later read-only census (`1a2b62cb877-d253-3ad97`), parsed with the original controller's strict parsers (`1a2b633ffac-d253-3af35`), found only physical display IDs 0 and 1, no old outer or business displays/tasks, no live background controller, and no nonphysical tasks. Its windows-only dump did not provide the full focus join needed for input authority. This observation does not itself retire the journal. The existing exact-subject recovery UI must still complete a fresh independent process/task/display check and normal retirement before the upgrade can proceed.
+This is a new session, distinct from the previously observed VD859/r2. The older session's elapsed lease cannot establish that the new session is expired. Upgrade must wait for normal release and then repeat fresh preflight.
+
+The preceding original install job `1a2b65ced03-d253-3b426` was temporarily unknown during a tool-connection failure. Its original output has now been recovered: NOT_ATTEMPTED, zero phone operations, with HOST operation-lock contention (BlockingIOError errno 11). That job was not replayed. A later read-only lock census found no holder before the newer normal attempt.
+
+## Earlier Ctrip preparation and recovery history
+
+The older 568763 Ctrip preparation failed with `PUBLIC_HISTORY_PROTECTED_CHANGED`: one pre-existing dormant Feishu work-profile recent task disappeared. The model process had not started and no business input was accepted. The diagnostic identifies the history difference; it does not prove what removed the record.
+
+Its original normal cleanup removed the business virtual display and tasks while preserving outside nonphysical tasks. The following independent App checker failed with `RECOVERY_PROC_CENSUS_UNSTABLE`, leaving the journal unresolved at that point. Its consumed cleanup claim was not replayed.
+
+Later original read-only observations found those old resources absent. Root's subsequent exact-subject recovery entry refused before helper creation because the selected original marker was already absent. Root sent no recovery click and did not delete or retire that marker. The origin of its disappearance has not been established. Subsequent normal checks found all 20 general-task markers absent. That old marker is a historical failure, not the current observed installation blocker.
 
 ## Last completed Root phone acceptance, version 568761
 
@@ -30,10 +41,10 @@ A later read-only census (`1a2b62cb877-d253-3ad97`), parsed with the original co
 | JD | FAIL before query entry | Login dismissed; five HOME scrolls followed; no query or results |
 | Ctrip | FAIL before flight query | Native form and destination picker reached; model scrolled away from visible Shenzhen |
 
-Those Root tasks used background virtual displays, recorded **zero main-screen and cover-screen input events**, and were released. This does not establish continuous simultaneous-human-use performance, audio isolation or USB-disconnected operation, and it does not qualify the newer candidate.
+Those Root tasks used background virtual displays, recorded **zero main-screen and cover-screen input events**, and were released. They do not establish continuous simultaneous-human-use performance, audio isolation or USB-disconnected operation, and do not qualify the newer candidate.
 
 ## Remaining acceptance work
 
-Resolve the existing Ctrip cleanup state; perform a data-preserving normal upgrade; restore and verify the selected local runtime; then run fresh Notes save/reopen, Calculator, JD search and Ctrip flight-query tasks. JD needs a results-page adapter derived from actual observed result content. No purchase, booking or payment has been performed.
+Wait for the current configuration session's normal release; perform a data-preserving normal upgrade; save and read back the selected local runtime; then run fresh Notes save/reopen, Calculator, JD search and Ctrip flight-query tasks. JD still needs a results-page adapter derived from actual observed result content. No purchase, booking or payment has been performed.
 
-[Machine-readable status](STATUS.json) · [Validation](VALIDATION.md)
+[Machine-readable status](STATUS.json) · [Validation](VALIDATION.md) · [Local-model research](MODELS.zh.md)

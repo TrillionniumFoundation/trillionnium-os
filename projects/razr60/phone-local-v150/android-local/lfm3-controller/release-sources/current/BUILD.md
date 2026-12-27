@@ -1,6 +1,6 @@
 # Original build recipe — 568766
 
-The exact candidate contains **868 source files / 579 Java sources**. Source integration uses **568765**; the actual source parent and baseline are **1002**, and retained compile lineage is **629**. The intended normal upgrade from installed 568763 is a separate operation and has not executed.
+The exact candidate contains **868 source files / 579 Java sources**. Source integration uses **568765**; the actual source parent and baseline are **1002**, and retained compile lineage is **629**. Normal upgrade from the last observed installed 568763 is separate. Its latest complete result is NOT_ATTEMPTED because fresh preflight found a nonphysical display; see STATUS.json.
 
 ## Required layout and inputs
 
