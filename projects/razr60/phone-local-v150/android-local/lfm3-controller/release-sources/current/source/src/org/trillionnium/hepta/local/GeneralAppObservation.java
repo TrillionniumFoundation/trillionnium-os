@@ -150,6 +150,8 @@ final class GeneralAppObservation implements AutoCloseable {
             edits.clear();scrollNodes.clear();scrolls.clear();
             projected.keySet().retainAll(clicks.keySet());
         }
+        flightFormNavigation.narrowMenus(clicks.keySet(),edits.keySet(),scrollNodes.keySet(),
+                scrolls.keySet(),risks.keySet(),projected.keySet());
         if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
         back=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
@@ -393,7 +395,12 @@ final class GeneralAppObservation implements AutoCloseable {
         private static final String APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
         private static final FlightFormNavigation INACTIVE=new FlightFormNavigation(false,Collections.<String,String>emptyMap());
         final boolean active;final Map<String,String> labels;
+        private final boolean cityOnly;
         private FlightFormNavigation(boolean active,Map<String,String> labels){
+            this(active,false,labels);
+        }
+        private FlightFormNavigation(boolean active,boolean cityOnly,Map<String,String> labels){
+            this.cityOnly=cityOnly;
             this.active=active;this.labels=Collections.unmodifiableMap(new TreeMap<String,String>(labels));
         }
         static FlightFormNavigation inspect(String owner,String pkg,int user,long version,String apk,
@@ -405,12 +412,21 @@ final class GeneralAppObservation implements AutoCloseable {
                 CtripFlightFields.Page page=CtripFlightFields.inspect(actualRows,window);
                 if(!CtripFlightFields.FORM.equals(page.phase))return INACTIVE;
                 CtripFlightFields.Form form=page.form;
-                // The current route/passenger/cabin values must already match
-                // the complete read-only owner. No city/passenger picker is authorized here.
-                if(!spec.from.equals(form.from.text)||!spec.to.equals(form.to.text)
-                        ||!"1成人".equals(form.adults.text)||!"0儿童".equals(form.children.text)
+                // Passenger/cabin controls keep their original contract. A
+                // mismatching route narrows only the existing city click menu;
+                // it never authorizes a new control or changes its live policy.
+                if(!"1成人".equals(form.adults.text)||!"0儿童".equals(form.children.text)
                         ||!"0婴儿".equals(form.infants.text)||!form.trip.selected||!form.economy.selected)return INACTIVE;
                 Map<String,String> labels=new TreeMap<>();
+                if(!spec.from.equals(form.from.text)||!spec.to.equals(form.to.text)){
+                    boolean departure=!spec.from.equals(form.from.text);
+                    CtripFlightFields.Node city=departure?form.from:form.to;
+                    if(literalCityControl(row(actualRows,city.id),departure,city.text))
+                        labels.put(city.id,(departure?"出发城市：":"到达城市：")+city.text);
+                    // Keep the original date/query activation false. The city
+                    // branch owns only a later intersection of existing offers.
+                    return new FlightFormNavigation(false,true,labels);
+                }
                 JSONObject date=row(actualRows,form.date.id),query=row(actualRows,form.query.id);
                 if(GeneralAppCalendarDateTool.literalDateControl(date,form.date.text))
                     labels.put(form.date.id,"出发日期："+form.date.text);
@@ -427,6 +443,16 @@ final class GeneralAppObservation implements AutoCloseable {
                 if(found!=null)throw new IllegalArgumentException("ambiguous form node");found=rows.getJSONObject(i);
             }
             if(found==null)throw new IllegalArgumentException("missing form node");return found;
+        }
+        private static boolean literalCityControl(JSONObject node,boolean departure,String observedText)throws Exception{
+            if(!(CtripFlightFields.PREFIX+(departure?"tv_depart_city":"tv_arrival_city")).equals(node.getString("resource"))
+                    ||!"android.widget.TextView".equals(node.getString("class"))||!observedText.equals(node.getString("text"))
+                    ||!node.getString("description").isEmpty()||!node.getString("hint").isEmpty()
+                    ||!node.getBoolean("visible")||!node.getBoolean("enabled")||!node.getBoolean("clickable")
+                    ||node.getBoolean("editable")||node.getBoolean("password")||node.getBoolean("scrollable")
+                    ||node.getBoolean("checkable")||node.getBoolean("checked")||node.getInt("children")!=0)return false;
+            JSONArray actions=node.getJSONArray("actions");
+            for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
         }
         private static boolean literalQueryControl(JSONObject node)throws Exception{
             if(!(CtripFlightFields.PREFIX+"bt_submit_inquire").equals(node.getString("resource"))
@@ -457,6 +483,15 @@ final class GeneralAppObservation implements AutoCloseable {
                     throw new StaleFrame("GENERAL_FLIGHT_QUERY_OUTSIDE_OVERLAY");
             return form;
         }
+        /** Intersect the already bounded original offers. Nothing is added or
+         * reclassified; dynamic recommendations cannot displace form editing. */
+        void narrowMenus(Set<String> clicks,Set<String> edits,Set<String> scrollNodes,Set<String> scrolls,
+                Set<String> risks,Set<String> projected){
+            if(!narrowsMenus())return;
+            clicks.retainAll(labels.keySet());edits.clear();scrollNodes.clear();scrolls.clear();
+            risks.retainAll(clicks);projected.retainAll(clicks);
+        }
+        boolean narrowsMenus(){return active||cityOnly;}
         boolean offersClick(String id){return !active||labels.containsKey(id);}
         String label(String id,String original){return labels.containsKey(id)?labels.get(id):original;}
         boolean requiresWholeGraph(String id){return active&&labels.containsKey(id);}
@@ -742,6 +777,8 @@ final class GeneralAppObservation implements AutoCloseable {
         if(run.shoppingPreview.matched())prompt.put("shopping_preview",GeneralAppShoppingPreview.prompt(shoppingPreviewResult));
         if(shoppingSkuRead!=null)prompt.put("current_sku_read",shoppingSkuRead.evidence());
         if(run.lastGroundingRejection!=null)appendGroundingFeedback(prompt,run.lastGroundingRejection,evidence);
+        JSONObject rejected=new JSONObject(run.rejectedActionFeedback.forObservation(run.task,run.intent.ownerSha256,id));
+        if(rejected.length()>0)prompt.put("rejected_action_feedback",rejected);
         GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         appendCompletionGuidance(prompt,goalProof,grammar());
@@ -3231,6 +3268,10 @@ final class GeneralAppObservation implements AutoCloseable {
     interface GraphCachePort {
         long now();int sdk();void requireCurrent()throws Exception;
         void requireOwnedRoot(MissingGraphChild missing)throws Exception;
+        // Only the capture's retained root carrier may support refresh-failure recovery.
+        default void requireOwnedRootForRefresh()throws Exception{
+            throw new IllegalStateException("GENERAL_APP_GRAPH_REFRESH_ROOT_CUSTODY_UNAVAILABLE");
+        }
         boolean clearOwnedSubtree();
     }
     /** At most one cache invalidation in the ORIGINAL complete-capture budget.
@@ -3240,9 +3281,9 @@ final class GeneralAppObservation implements AutoCloseable {
      * this code requests only this owned root and never calls clearCache/setCacheEnabled. */
     static final class GraphReadRecovery {
         final long origin,deadline;private long lastClock;
-        private MissingGraphChild first,last;private int missingCount,cacheCalls,completeReads;
+        private MissingGraphChild first,last;private int missingCount,nodeRefreshCount,cacheCalls,completeReads;
         private boolean considered,noPrefetch,apiSupported;private Boolean cacheReturned;
-        private String apiFailure;
+        private String apiFailure,cacheTrigger;
         GraphReadRecovery(long origin,long deadline){
             needUnchecked(origin>=0&&deadline>origin,"GENERAL_APP_GRAPH_RECOVERY_BUDGET");
             this.origin=origin;this.deadline=deadline;lastClock=origin;
@@ -3252,32 +3293,42 @@ final class GeneralAppObservation implements AutoCloseable {
         void rejected(Exception failure,GraphCachePort port)throws Exception{
             if(!(failure instanceof StaleFrame))return;
             StaleFrame stale=(StaleFrame)failure;
-            if(!stale.finalGraphChildMissing||stale.missingChild==null)return;
-            MissingGraphChild missing=stale.missingChild;
-            if(first==null)first=missing;last=missing;if(missingCount<Integer.MAX_VALUE)missingCount++;
+            boolean missingFailure=stale.finalGraphChildMissing&&stale.missingChild!=null;
+            boolean refreshFailure=stale.finalNodeRefresh;
+            if(!missingFailure&&!refreshFailure)return;
+            MissingGraphChild missing=missingFailure?stale.missingChild:null;
+            if(missingFailure){
+                if(first==null)first=missing;last=missing;if(missingCount<Integer.MAX_VALUE)missingCount++;
+            }else if(nodeRefreshCount<Integer.MAX_VALUE)nodeRefreshCount++;
             if(considered)return;
             considered=true;port.requireCurrent();
             long before=port.now();
-            needUnchecked(before>=lastClock&&missing.observed>=origin&&before>=missing.observed,
+            needUnchecked(before>=lastClock&&before>=origin
+                    &&(missing==null||(missing.observed>=origin&&before>=missing.observed)),
                     "GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=before;
             // The original complete-graph one-second reserve is also kept here.
             if(before>=deadline-1000)return;
             apiSupported=port.sdk()>=33;if(!apiSupported)return;
-            port.requireOwnedRoot(missing);port.requireCurrent();
+            if(missingFailure)port.requireOwnedRoot(missing);
+            else port.requireOwnedRootForRefresh();
+            port.requireCurrent();
             long dispatchAt=port.now();
             needUnchecked(dispatchAt>=before,"GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=dispatchAt;
             if(dispatchAt>=deadline-1000)return;
             cacheCalls=1;noPrefetch=true;
+            cacheTrigger=missingFailure?"missing_graph_child":"node_refresh_false";
             try{cacheReturned=port.clearOwnedSubtree();}
             catch(RuntimeException unavailable){apiFailure=unavailable.getClass().getName();}
             port.requireCurrent();long after=port.now();
             needUnchecked(after>=dispatchAt,"GENERAL_APP_OBSERVATION_CLOCK_CHANGED");lastClock=after;
             // A false/throwing cache API is never a successful observation. The caller
-            // still throws the original missing-child failure and discards the graph.
+            // still throws the original graph failure and discards every retained node.
         }
         JSONObject evidence()throws Exception{return new JSONObject().put("schema","hepta.general-app-null-child-recovery.v1")
                 .put("original_started_elapsed_ms",origin).put("original_deadline_elapsed_ms",deadline)
-                .put("missing_child_reads",missingCount).put("first_missing_child",first==null?JSONObject.NULL:first.evidence())
+                .put("missing_child_reads",missingCount).put("node_refresh_stale_reads",nodeRefreshCount)
+                .put("cache_invalidation_trigger",cacheTrigger==null?JSONObject.NULL:cacheTrigger)
+                .put("first_missing_child",first==null?JSONObject.NULL:first.evidence())
                 .put("last_missing_child",last==null?JSONObject.NULL:last.evidence()).put("cache_api_supported",apiSupported)
                 .put("cache_invalidation_calls",cacheCalls).put("cache_api_returned",cacheReturned==null?JSONObject.NULL:cacheReturned)
                 .put("cache_api_failure_class",apiFailure==null?JSONObject.NULL:apiFailure).put("subsequent_zero_prefetch",noPrefetch)
@@ -3484,6 +3535,13 @@ final class GeneralAppObservation implements AutoCloseable {
                         need(g.window.root.getWindowId()==g.window.id&&run.resource.target().packageName.contentEquals(
                                 g.window.root.getPackageName()==null?"":g.window.root.getPackageName()),
                                 "GENERAL_APP_GRAPH_RECOVERY_ROOT_OWNER");
+                    }
+                    public void requireOwnedRootForRefresh()throws Exception{
+                        need(!g.closed&&g.window.root!=null&&g.window.display==run.resource.display&&g.window.display>1
+                                &&g.window.id>=0&&g.window.task>0,"GENERAL_APP_GRAPH_REFRESH_ROOT_CUSTODY");
+                        need(g.window.root.getWindowId()==g.window.id&&run.resource.target().packageName.contentEquals(
+                                g.window.root.getPackageName()==null?"":g.window.root.getPackageName()),
+                                "GENERAL_APP_GRAPH_REFRESH_ROOT_OWNER");
                     }
                     public boolean clearOwnedSubtree(){return run.service.clearCachedSubtree(g.window.root);}
                 });}finally{g.close();}

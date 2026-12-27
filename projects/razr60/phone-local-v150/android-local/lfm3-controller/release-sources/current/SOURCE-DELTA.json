@@ -1,19 +1,60 @@
 {
-  "added_sources": [],
+  "added_sources": [
+    "src/org/trillionnium/hepta/local/GeneralAppReadOnlyDismissHint.java",
+    "src/org/trillionnium/hepta/local/GeneralAppRejectedActionFeedback.java"
+  ],
   "changed_sources": [
     "AndroidManifest.xml",
-    "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+    "src/org/trillionnium/hepta/local/GeneralGuiOwlToolProtocol.java",
+    "src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+    "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java",
+    "src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+    "src/org/trillionnium/hepta/local/MainActivity.java",
+    "src/org/trillionnium/hepta/local/NotesOwnerIntent.java",
+    "src/org/trillionnium/hepta/local/ProductRequest.java"
   ],
-  "parent_source_manifest": {
-    "bytes": 158109,
-    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
+  "delta_from_source_baseline": {
+    "added_sources": [
+      "src/org/trillionnium/hepta/local/GeneralAppReadOnlyDismissHint.java",
+      "src/org/trillionnium/hepta/local/GeneralAppRejectedActionFeedback.java"
+    ],
+    "changed_sources": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java",
+      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "src/org/trillionnium/hepta/local/GeneralGuiOwlToolProtocol.java",
+      "src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+      "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java",
+      "src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+      "src/org/trillionnium/hepta/local/MainActivity.java",
+      "src/org/trillionnium/hepta/local/NotesOwnerIntent.java"
+    ],
+    "removed_sources": []
   },
-  "removed_sources": [],
-  "schema": "hepta.actual996-to997.approved-source-delta.v1",
-  "source_manifest": {
+  "historical_approval_reused": false,
+  "parent_source_manifest": {
     "bytes": 158109,
     "sha256": "12468c5c3a558bbb434431604a6cd626580b8e8426f5a103b9cfab47c5bafad1"
   },
-  "source_parent_version": 996,
-  "version_code": 997
+  "removed_sources": [],
+  "schema": "hepta.successor-observed-source-delta.v1",
+  "source_baseline_manifest": {
+    "bytes": 158109,
+    "sha256": "0898778522cea20cf7148098810b5257b67885968e5bb43ada7710ae89d05f1b"
+  },
+  "source_baseline_version": 998,
+  "source_change_set": {
+    "bytes": 7295,
+    "sha256": "f1d2910f4125d9194d8a2b80723e3154c2c11bb61cd9f75d65995784aba12e5f"
+  },
+  "source_manifest": {
+    "bytes": 158490,
+    "sha256": "485e690488f3643e27df06b5e940de426142dc40e08e2b0e432c68ab6dd9b6cd"
+  },
+  "source_parent_version": 997,
+  "version_code": 1003
 }

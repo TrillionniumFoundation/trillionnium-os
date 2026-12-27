@@ -281,7 +281,7 @@ final class GeneralSicoToolProtocol {
             // Full verifier evidence and private expected values are never copied.
             for(String key:Arrays.asList("local_note_progress","local_note_readback_verified","read_only_product_result",
                     "calculator_progress","flight_progress",
-                    "allowed_done_statuses","done_semantics","completion_rule","tool_rejection"))
+                    "allowed_done_statuses","done_semantics","completion_rule","tool_rejection","rejected_action_feedback"))
                 if(data.containsKey(key))current.put(key,data.get(key));
             String projected=render(sourceOwner,history,current);
             while(bytes(projected)>GeneralAppObservation.MAX_PROMPT_UTF8&&recent.size()>1){

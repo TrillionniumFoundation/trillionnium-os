@@ -1,14 +1,12 @@
 {
-  "current_live_identity_claimed": false,
-  "owner": "568758292343",
+  "created_unix_ns": 1798328560765015409,
+  "existing_same_version_namespaces": [],
+  "global_lock_claimed": false,
+  "installed": false,
+  "owner": "f555c7f2aaeb/root",
   "phone_operations": 0,
-  "reservation_usable": true,
-  "schema": "hepta.exclusive-successor-version-reservation.v1",
-  "source_parent_manifest": {
-    "bytes": 158109,
-    "sha256": "8ffec549f032ab2fb57e213d068d49d8a27b30d031b15d2e5584c1e8b8bb176b"
-  },
-  "source_parent_version": 996,
-  "version_code": 997,
-  "version_name": "0.997.0-local-bg-litert"
+  "schema": "hepta.release-namespace.v1",
+  "source_basis": 998,
+  "source_parent_build": 997,
+  "version_code": 1003
 }

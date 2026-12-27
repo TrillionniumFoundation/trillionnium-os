@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/candidate1003-r1/build/build_successor.py",
+    "--config",
+    "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/candidate1003-r1/BUILD-CONFIG.json",
+    "--parent-build-root",
+    "/home/qq/hepta-razr-568758292343-final997-r1/build-r1",
+    "--runtime-root",
+    "/home/qq/hepta-razr-568758292343-final640-r1/runtime640",
+    "--out",
+    "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/build-r1"
+  ],
+  "installation": false,
+  "phone_operations": 0,
+  "schema": "hepta.successor-build-argv.v1",
+  "signing": false
+}

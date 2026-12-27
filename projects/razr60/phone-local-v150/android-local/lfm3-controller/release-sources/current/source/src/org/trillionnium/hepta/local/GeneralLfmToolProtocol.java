@@ -311,8 +311,11 @@ final class GeneralLfmToolProtocol {
         }
         JSONObject parameters=new JSONObject().put("type","object").put("properties",new JSONObject().put("decision",new JSONObject().put("type","object").put("oneOf",alternatives)))
                 .put("required",new JSONArray(Collections.singletonList("decision"))).put("additionalProperties",false);
+        String description="Propose one action for the currently observed owned background App. The runtime checks the original policy, current page and user permission before any effect. Returned acceptance alone is not business completion.";
+        if(dialect==LFM_DIALECT)description=GeneralAppReadOnlyDismissHint.describe(description,
+                policy.currentPackage,policy.observationId,policy.actions,policy.targets.labels,prompt);
         String value=new JSONArray().put(new JSONObject().put("type","function").put("function",new JSONObject().put("name",FUNCTION)
-                .put("description","Propose one action for the currently observed owned background App. The runtime checks the original policy, current page and user permission before any effect. Returned acceptance alone is not business completion.")
+                .put("description",description)
                 .put("parameters",parameters))).toString();need(utf8(value).length<=24576);return value;
     }
     private static JSONObject string()throws Exception{return new JSONObject().put("type","string");}

@@ -777,6 +777,7 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
+        final GeneralAppRejectedActionFeedback rejectedActionFeedback;
         JSONObject lastGroundingRejection;
         final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
@@ -802,6 +803,7 @@ final class GeneralAppSession {
             this.permissionStart=permissionStart;
             if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256,intent.budget.maxRounds);
+            rejectedActionFeedback=new GeneralAppRejectedActionFeedback(task,intent.ownerSha256);
             readTask=new GeneralAppReadTaskResult.Progress(task,intent.owner,intent.ownerSha256);
             pageRead=new GeneralAppPageReadResult.Progress(task,intent.owner,intent.ownerSha256);
             shopping=new GeneralAppShoppingTransaction.Progress(task,intent.owner,intent.ownerSha256);
@@ -1022,7 +1024,7 @@ final class GeneralAppSession {
             DispatchClaim claim=dispatchGate.claim(attempt);
             if(claim!=null){consumedAttempts.add(attempt);actions++;}return claim;
         }
-        void actionReturned(ActionDecision action,boolean accepted,String beforeGraphSha){if(accepted){effectAccepted=true;lastEffectGraphSha=beforeGraphSha;if("type".equals(action.action))queryTyped=true;}}
+        void actionReturned(ActionDecision action,boolean accepted,String beforeGraphSha){if(accepted){rejectedActionFeedback.clear();effectAccepted=true;lastEffectGraphSha=beforeGraphSha;if("type".equals(action.action))queryTyped=true;}}
         private interface ModelCall<T>{T call()throws Exception;}
         private <T>T modelCall(ModelCall<T> work)throws Exception{
             requireCurrent();if(MODEL_CALL.get()!=null)throw new IllegalStateException("模型授权入口不可嵌套");
@@ -1300,6 +1302,7 @@ final class GeneralAppSession {
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
                     boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
                     JSONObject staleSource=null;ActionDecision staleAction=null;
+                    GeneralAppRejectedActionFeedback.Proposal staleProposal=null;final int claimsBefore=actions;
                     String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
@@ -1345,6 +1348,7 @@ final class GeneralAppSession {
                         ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:reply.sicoCall!=null?reply.sicoCall.normalized:
                                  reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
                         staleAction=action;
+                        staleProposal=rejectedProposal(action);rejectedActionFeedback.proposed(staleProposal);
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
@@ -1359,11 +1363,13 @@ final class GeneralAppSession {
                             MobiMindPrivateFiles.writeNew(new File(resource.directory,"grounding-rejection-"+reply.modelRunId+".json"),
                                     refusal.toString().getBytes(StandardCharsets.UTF_8));
                             lastGroundingRejection=refusal;
+                            rejectedActionFeedback.clear();
                             groundingRejections.put(refusal);
                             session.state(this,GeneralAppObservation.groundingRejectionStatus(refusal));
                             continue;
                         }
                         lastGroundingRejection=null;
+                        rejectedActionFeedback.clear();
                         // Data-only completion clock: sampled only after the original synchronous wait returned.
                         final long acceptedWaitReturnedAt="wait".equals(action.action)?SystemClock.elapsedRealtime():-1;
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
@@ -1403,6 +1409,12 @@ final class GeneralAppSession {
                         // A partially executed finite date tool is never retried as a discarded model round.
                         if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
                         stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
+                        if(staleSource!=null&&staleAction!=null&&rejectedActionFeedback.discarded(
+                                staleSource.optString("task_id"),staleSource.optString("owner_sha256"),
+                                staleSource.optString("observation_id"),staleAction.observationId,staleModelRunId,staleProposal,
+                                GeneralAppObservation.targetStateChangedStale(changed)?GeneralAppRejectedActionFeedback.Reason.NODE_STATE_CHANGED:
+                                GeneralAppObservation.targetSubtreeIdentityChangedStale(changed)?GeneralAppRejectedActionFeedback.Reason.SUBTREE_CHANGED:
+                                GeneralAppRejectedActionFeedback.Reason.OBSERVATION_CHANGED,claimsBefore,actions))lastGroundingRejection=null;
                         session.state(this,"后台页面已变化，已丢弃旧动作，正在重新观察……");
                     }
                 }
@@ -2330,6 +2342,14 @@ final class GeneralAppSession {
                 returned=true;return request;
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
         }
+    }
+    /** A private comparison digest omits the observation ID so a fresh proposal
+     * can be compared as text. This is not a live-node continuity proof. */
+    static GeneralAppRejectedActionFeedback.Proposal rejectedProposal(ActionDecision action)throws Exception{
+        String selection=new JSONArray().put(action.packageName).put(action.action).put(action.nodeId)
+                .put(action.direction).put(action.text).put(action.x).put(action.y).put(action.status).put(action.durationMs).toString();
+        return new GeneralAppRejectedActionFeedback.Proposal(action.action,action.nodeId,action.direction,
+                GeneralAppContract.sha(selection.getBytes(StandardCharsets.UTF_8)));
     }
     /** Data-only supplement to the existing discarded-round record. Failure cannot grant or retry input. */
     static JSONObject staleActionEvidence(int step,JSONObject source,ActionDecision action,String modelRunId,

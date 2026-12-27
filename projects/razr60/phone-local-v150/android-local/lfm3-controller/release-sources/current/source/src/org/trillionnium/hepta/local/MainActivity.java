@@ -635,6 +635,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         // Keep the existing pending readonly recovery above readiness and model settings.
         page.removeView(recoverExplicitApp);
         page.addView(recoverExplicitApp,page.indexOfChild(readinessCard));
+        // Keep existing task choices next to the composer, before long status/model details.
+        // Move the same views only; their listeners, visibility and admission remain unchanged.
+        int primaryEntryIndex=page.indexOfChild(taskInput)+1;
+        // Keep the existing model chooser reachable beside the task composer.
+        // Its original idle checks, selection mapping and configuration transaction still apply.
+        modelImportButtons.removeView(chooseLocalModel);
+        page.addView(chooseLocalModel,primaryEntryIndex++);
+        for(View control:new View[]{generalAppMode,chooseGeneralApp,chooseGeneralBudget,generalAppSelection,
+                explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,explicitAppState}){
+            page.removeView(control);page.addView(control,primaryEntryIndex++);
+        }
         setContentView(screen);screen.requestApplyInsets();tasks.bind(this);refresh();
         restoreBackgroundPreferences();
         if(state==null)handleIntent(getIntent());else{restoreScopeUi(state);restoreBackgroundUi(state);}

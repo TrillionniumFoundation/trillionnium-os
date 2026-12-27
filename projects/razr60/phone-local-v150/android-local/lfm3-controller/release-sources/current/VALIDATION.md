@@ -1,47 +1,49 @@
-# Validation scope — 997
+# Validation scope — actual 1003
 
-Source, build, HOST qualification, signature, installation, controller admission and App results are separate evidence layers. [Recorded state](STATUS.json) · [997 facts](ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json)
+Source integrity, original build, HOST qualification, signature, normal installation, controller binding and App business completion are separate claims. [Current status](STATUS.md) records their current boundaries.
 
-## Source and artifact chain
+## Source membership and original build
 
-Complete 860-file manifests were checked against both actual trees. Only Manifest and Observation differ; all 571 production Java sources are represented. The exact patch reproduces the new leaves and its inverse restores their 996 parents. Complete JAR comparison finds 2,544 equal classes and 33 changed classes, all attributed through SourceFile to Observation. No class was added or removed.
+The actual source manifest contains **862 files / 573 Java sources**. Comparison with the published 997 source finds **849 byte-identical Git blobs, 11 replacements, 2 additions and no removals**. The source/build parent is 997; baseline998 supplies a separate frozen source reference. The actual installation predecessor was 1002.
 
-Both actual signed APKs were read in full. All 77 native and 99 runtime members are identical. Only Manifest, application DEX and build identity change. The earlier Calculator frame identity, Flight read-only suffix, Xiaomi bounded initial-content captures, Qwen GPU create-origin and Mini5 import/cleanup gates remain present. [Provenance](SOURCE-PROVENANCE997.json) · [Original build](ORIGINAL-BUILD-RESULT997.json)
+The original complete application JAR has **2,581 classes**. Relative to the original parent JAR, **2,497 are equal, 80 changed, 4 added and none removed**. The original class/source proof attributes changed classes to changed Java sources; unchanged-source classes remain byte-identical. The 77 native and 99 runtime member records retain their original complete pins.
 
-## Original complete-JAR qualification
+All eight original build commands returned zero. The original javac warning stream is 338 bytes; “build succeeded” does not mean every internal stderr stream was empty.
 
-The original 997 qualification records **15 overlapping roles / 1,460 authored case invocations / 6,151 checks**, including five separate Calculator guidance provenance checks. These are not 1,460 independent user workflows. Production CodeSource is the complete JAR; authored Android, node/clock and small-file fixture limits remain explicit. No numerical equivalence or actual App success follows from these checks.
+| Original record | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Source manifest | 158,490 | `485e690488f3643e27df06b5e940de426142dc40e08e2b0e432c68ab6dd9b6cd` |
+| Build RESULT | 7,671 | `9645e6bca41614da95519f1a3d6f87e8e8f058961febbba84e6be8c1ac069ad0` |
+| Class/source proof | 22,927 | `cf4425a599b3f4b5c7231e25013515bb4938efb88d53ae381d1aededb22541ab` |
+| Native/runtime closure | 25,480 | `dadef0565fb98f35a30e1d6f3a1deff82158fc2decc4992a70a539cb22e6a004` |
 
-The new guidance is limited to a clear operation already proven in the current frame, before any expression key or pending readback. Actual input, frame currentness, an observed expression and independent result proof remain required. [Role/result pins](PUBLIC-QUALIFICATION997.json)
+[Provenance](SOURCE-PROVENANCE.json) · [Recipe and input boundary](BUILD.md)
 
-This publication reuses original results. It does not rebuild, sign, rerun qualifications, load a model or operate the Phone.
+## HOST qualification and installation
 
-## Original normal installation
+Original HOST qualification belongs to its original JAR, fixtures and scope. This publication does not replay it, add old counts together, or claim that HOST fixtures prove an App outcome. The separate 1005 city/menu qualification does not become a 1003 result: the implementations and private test interfaces differ.
 
-The successful 996→997 operation and its 38-check review authenticate all 3,264 command streams. The 135 nonzero return codes are explicit permitted absence branches; installation succeeded. All three archive objects agree: **43,626 files / 4,821 directories / seven roots**. The 749 original history records, eight digest-only records, nine runtime configurations and 77 native members were preserved.
+The normal **1002 → 1003** installation and data/runtime preservation were completed. The signed APK SHA-256 is `af0a0be752d80727bc6a80a32d1b427f0d52dc6996dbd86f24a235701c8cb8e7`. Matching C/U1003 publication completed through HOST job `37c42`, with no Phone operation in that publication step. Neither event is a fresh idle claim.
 
-Installed version, APK SHA and all seven identity fields bind to the original event. Qwen GPU / 8192 / 4, raw 140 bytes, was preserved. Main/cover input counts and business-action count were zero. This is not current idle, App accuracy or a model recommendation. [Installation evidence](ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json)
+The current Ctrip create `37c76` refused an existing controller's VD828 before its own VD, input or task start. There is therefore no 1003 Ctrip model or business success from that additional Root attempt. Separately reviewed archived 1003 tasks include a Notally pass and unsuccessful Ctrip/JD workflows, as recorded in STATUS.json.
 
-Actual C/U997 is published for the installed APK. Three reviewed helpers are late-bound to its exact sources and identity; their binding performed no Phone execution. A later Root-reviewed before-create stream records saved LFM3 NPU / 8192 / 4 (143 bytes), superseding the installation-time selection. That create refused another active helper before this workflow created a VD or sent input/Start. The later five-second operation-lock refusal occurred before any Phone command. LFM3 NPU Notally, Calculator, Ctrip and Xiaomi validation remain pending; Qwen GPU is not selected for this suite. Historical C/U996 cannot admit a different APK.
+## Demonstrated business and metrics
 
-## Versioned business results
+The archived **1003** Notally task passed with one model proposal and five workflow inputs. Its independent proof verified title and body exactly after leaving the editor and reopening the unique title; model completion alone was not the proof. The 1003 Ctrip and JD tasks remained incomplete.
 
-- **994 Notally:** Mini5 and LFM3 passed independently, including five accepted background actions and literal reopen/readback.
-- **994 failures:** Qwen GPU Notally, Mini5/LFM3 Calculator and LFM3 Ctrip/Xiaomi did not complete their respective requests.
-- **995 Qwen GPU attempt:** refused before its own VD or model start because of another controller; no business result.
-- **996 Qwen GPU Notally a02:** actual start, six model rounds and five action attempts, then native worker deadline / exit 124. Goal false; broker and owned-resource cleanup known. Partial collection cannot establish OOM, a GPU hardware fault or per-request latency.
-- **997:** LFM3 NPU Notally, Calculator, Ctrip and Xiaomi original business results pending. Qwen GPU is not selected for this suite; its verified 996 failure remains historical. HOST qualification and new guidance do not replace actual results.
+On **1002**, LFM3 1.7B Q4_0 with NPU, context 8192 and four threads passed Notally and Calculator. Ctrip and JD did not pass their requested workflows. Earlier Mini5 15B MoE evidence contains a Note pass and a Calculator failure; it is a backup with a narrower demonstrated scope.
 
-The old CPU/HTP numerical and generated-format failures remain unchanged. Neither the GPU failure nor HOST checks establish LFM3 NPU failure or all-App success. [Historical facts](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json) · [Numerical metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
+The historical 1002 decode rates are **43.630 tokens/s (Notes)** and **37.050 tokens/s (Calculator)**. They are not end-to-end task duration, results for 1003, or proof of a particular peak hardware capability. “HTP0” came from runtime reporting, not an independently collected hardware counter.
 
-## Cleanup measurements
+A valid action proposal, model exit0, visible HOME page, saved model profile or successful cleanup is insufficient for a business pass. A Note needs the requested save/reopen readback; Calculator needs independent expression/result verification; flights need an actual submitted query and requested result readback; products need the requested real detail/specification evidence.
 
-The latest HOST batch removed seven exact intermediate groups: 7,730 files / 38 directories, 229,068,893 logical bytes and 248,643,584 allocated bytes. Observed available space rose by **170,229,760 bytes**. Concurrent effects were not excluded; allocated deletion size is not net saving. No Phone, model or foreign-root operation occurred.
+## Remaining acceptance boundaries
 
-The separate ordinary 995 Mini5 journal records 29 duplicate payloads / **6,825,993,673 logical bytes** deleted. Independent postcheck preserved every private29 full SHA and preferences/runtime. Current external absence and net Phone free-space benefit remain unknown. Earlier batches are not recounted. [Separate accounting](STATUS.json)
+- No all-App acceptance is claimed.
+- Managed user10 and an independent background VD do not by themselves prove concurrent human main-screen use, USB-disconnected operation or audio/focus isolation.
+- Model asset presence does not establish successful inference or a workflow result.
+- Native/runtime content preservation does not repair a model's historical numerical or generated-format failures.
+- The signed but uninstalled 1005 candidate remains separate.
+- Public source does not include model weights, private Phone records, signing credentials or production binaries, and arbitrary-checkout reproducibility is not established.
 
-## Remaining limits
-
-Current-version Note/Calculator/Flight/Product outcomes, all-App acceptance, simultaneous human main-screen use, USB disconnection and audio/focus isolation are not established. Source supports ordinary Phone startup and background execution after the initial visible handoff; this is not a new physical-main concurrency test.
-
-Exact source and the original recipe are public. Required pinned external inputs, signing authority and model assets remain separate. Independent public reproduction is not claimed. [Build boundary](BUILD.md) · [Public boundary](PUBLIC-SOURCE-BOUNDARY997.json)
+[English guide](USER-GUIDE.md) · [中文指南](USER-GUIDE_ZH.md) · [Public boundary](PUBLIC-SOURCE-BOUNDARY.json)

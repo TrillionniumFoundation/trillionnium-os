@@ -126,7 +126,7 @@ final class GeneralGuiOwlToolProtocol {
                     "image_width",image.width,"image_height",image.height,"rotation",image.rotation,
                     "CURRENT_ACTIONS",StrictJson.object(codec.menuJson),"untrusted_screen_content",new ArrayList<Object>());
             for(String key:Arrays.asList("local_note_progress","local_note_readback_verified","read_only_product_result","calculator_progress","flight_progress",
-                    "editing_rule","completion_rule","continuation_rule"))
+                    "editing_rule","completion_rule","continuation_rule","rejected_action_feedback"))
                 if(source.containsKey(key))current.put(key,source.get(key));
             String result=render(owner,history,current);
             while(bytes(result)>GeneralAppObservation.MAX_PROMPT_UTF8&&recent.size()>1){

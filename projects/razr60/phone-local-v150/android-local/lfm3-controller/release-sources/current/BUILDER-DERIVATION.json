@@ -1,0 +1,124 @@
+{
+  "compiler_and_packaging_calls_unchanged": true,
+  "derived_builder": {
+    "bytes": 28537,
+    "sha256": "463e3f20fb620224b89636668b2c0b89c43ff23f270c2bc25a10e77109d3d7fa"
+  },
+  "edits": [
+    {
+      "after": {
+        "bytes": 73,
+        "sha256": "494273211fb021f05d353e87ffd346170a87f21b8c2968b6dc37594c5bd44767"
+      },
+      "before": {
+        "bytes": 74,
+        "sha256": "39f3ffd0e9affde7b8ff6d9d574b4a259879fde3977ee7ab7ce985d25bf3fc63"
+      },
+      "label": "version"
+    },
+    {
+      "after": {
+        "bytes": 473,
+        "sha256": "5a62e4cabe75a42f0f23efed50332d593148c01f10404865d56e85adb87f972c"
+      },
+      "before": {
+        "bytes": 52,
+        "sha256": "fb55e83802abda185940a266bcd102e68887a860825955d7b443dabcc5095d45"
+      },
+      "label": "provenance_verifier"
+    },
+    {
+      "after": {
+        "bytes": 76,
+        "sha256": "3eba9e29c39dc97ef9f5b70f76e3bcd5294fa2ec365cb8a3e38ce99c7cba3f4c"
+      },
+      "before": {
+        "bytes": 1099,
+        "sha256": "2eed48ff08567268c105fecaee6b199b8fead0f3cfaa47b706d39bfa148fdf72"
+      },
+      "label": "independent_namespace_and_source_binding"
+    },
+    {
+      "after": {
+        "bytes": 251,
+        "sha256": "305b29660821c15b5dd7c183459f7e0b0638928ef93a5abcd404c1b0a76f12a8"
+      },
+      "before": {
+        "bytes": 1587,
+        "sha256": "0f133ed3da976b691d77abab9f8052b39a48b3a0d9b040c1876a6983f392e4c5"
+      },
+      "label": "observed_source_delta"
+    },
+    {
+      "after": {
+        "bytes": 103,
+        "sha256": "3d0ac3abe5278b0a8a69629b70a771f46eb7efb111587309c4986cb40520dcb5"
+      },
+      "before": {
+        "bytes": 53,
+        "sha256": "73547ccc5d1689dd870e92ac9c3d7a0dee14d02004c61f6b4c9776280e16e14f"
+      },
+      "label": "complete_provenance_readset"
+    },
+    {
+      "after": {
+        "bytes": 413,
+        "sha256": "58f9cbc24d543b0fb11c85419f9ff86bbe8b6c1aa2ef9f9903bcdd305d5fee0e"
+      },
+      "before": {
+        "bytes": 1399,
+        "sha256": "821495353967d172a12edbc998b44f6ab2ab44a1f6f378ded7097ffaadcf798d"
+      },
+      "label": "class_source_attribution"
+    },
+    {
+      "after": {
+        "bytes": 103,
+        "sha256": "79ce19163a1267ad37a3105f64185fbce0aed66be522121d67f233b5712122f5"
+      },
+      "before": {
+        "bytes": 57,
+        "sha256": "60b377b0a41a612c8b2ab99a4e324009f4b2a947dae3fefd22ab6215315f2ab5"
+      },
+      "label": "report_source_baseline"
+    },
+    {
+      "after": {
+        "bytes": 209,
+        "sha256": "254783673352eed0b5c7cc00e60fe223368dd24696bf289f29b1b6d458f63e41"
+      },
+      "before": {
+        "bytes": 66,
+        "sha256": "d6d9ac339e41432559c6f9084a78de02df841d8afc3ae74ff4f3d850c78f1003"
+      },
+      "label": "report_class_proof"
+    }
+  ],
+  "historical_approval_reused": false,
+  "native_runtime_validation_unchanged": true,
+  "non_build_functions_unchanged": true,
+  "original_builder": {
+    "bytes": 31223,
+    "sha256": "a3fa50f27d4c29b5d009d4d996f6c11e2d47382354402ee9e4e3a4b60da3656d"
+  },
+  "phone_operations": 0,
+  "protected_validation_regions": [
+    {
+      "bytes": 1838,
+      "sha256": "b89c617d5c6a29fa96215a08c25f33f91e41d0df497b880302390af236876c92"
+    },
+    {
+      "bytes": 2070,
+      "sha256": "dda367404ad859c19482ba6892d528580c75bb4acaaee2d45275167b2021e777"
+    },
+    {
+      "bytes": 4086,
+      "sha256": "3a258808c25de1d54d2eeca2963024b108fc5bae6dfec28ff9e1659a6288b524"
+    },
+    {
+      "bytes": 1563,
+      "sha256": "b38afc8f81182ea41fefdc63d38318b61c4759d3f76ef803235a51fe60a180a0"
+    }
+  ],
+  "schema": "hepta.successor-builder-derivation.v1"
+}

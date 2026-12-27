@@ -791,6 +791,36 @@ final class GeneralAppFlightResult {
     static JSONObject prompt(JSONObject result)throws Exception {
         JSONObject p=new JSONObject();for(String key:new String[]{"supported","verified","reason","request","page_phase","form_parameters_match",
                 "full_form_date_proven","proved_form_date","calendar_year_read","actual_query_accepted"})if(result.has(key))p.put(key,result.get(key));
+        // Present current literal form values only for an independently recognized
+        // mismatching form. This does not add an offered node or input authority.
+        JSONObject form=result.optJSONObject("form"),request=result.optJSONObject("request");
+        if(SCHEMA.equals(result.opt("schema"))&&Boolean.TRUE.equals(result.opt("supported"))
+                &&Boolean.FALSE.equals(result.opt("verified"))&&"form".equals(result.opt("page_phase"))
+                &&Boolean.TRUE.equals(result.opt("layout_supported"))
+                &&"NEW_MATCHING_FORM_AND_QUERY_REQUIRED".equals(result.opt("reason"))
+                &&Boolean.FALSE.equals(result.opt("form_parameters_match"))
+                &&Boolean.FALSE.equals(result.opt("actual_query_accepted"))&&form!=null&&request!=null){
+            JSONObject from=form.optJSONObject("from"),to=form.optJSONObject("to"),date=form.optJSONObject("departure_date");
+            if(from!=null&&to!=null&&date!=null&&from.opt("raw") instanceof String&&to.opt("raw") instanceof String
+                    &&date.opt("raw") instanceof String&&request.opt("from") instanceof String&&request.opt("to") instanceof String
+                    &&"literal_accessibility_node_fields".equals(from.opt("source"))
+                    &&"literal_accessibility_node_fields".equals(to.opt("source"))
+                    &&"literal_accessibility_node_fields".equals(date.opt("source"))
+                    &&(CtripFlightFields.PREFIX+"tv_depart_city").equals(from.opt("resource"))
+                    &&(CtripFlightFields.PREFIX+"tv_arrival_city").equals(to.opt("resource"))
+                    &&(CtripFlightFields.PREFIX+"tv_depart_date").equals(date.opt("resource"))
+                    &&from.getString("raw").length()>0&&from.getString("raw").length()<=32
+                    &&to.getString("raw").length()>0&&to.getString("raw").length()<=32
+                    &&date.getString("raw").length()>0&&date.getString("raw").length()<=64
+                    &&(!from.getString("raw").equals(request.getString("from"))||!to.getString("raw").equals(request.getString("to")))){
+                p.put("current_form_values",new JSONObject().put("from",from.getString("raw")).put("to",to.getString("raw"))
+                        .put("departure_date_text",date.getString("raw")).put("year_inferred",false)
+                        .put("from_matches_request",from.getString("raw").equals(request.getString("from")))
+                        .put("to_matches_request",to.getString("raw").equals(request.getString("to"))))
+                        .put("observed_values_grant_input",false)
+                        .put("next_requirement","当前机票表单的出发地或目的地尚未匹配 request。先仅使用当前 allowed_click / editable_nodes 中真实的城市或换向控件纠正路线，再用新观察确认；随后才核对完整出发日期和执行原只读查询。滚动首页或推荐区域不等于修改查询表单。当前没有可用控件时如实 partial/failure；不得猜控件、跳过日期证明、订票或付款。");
+            }
+        }
         return p.put("completion_rule","Match the actual route, full departure date, one adult and economy form, then use its observed query control. Read current visible result cards only; a model success report is not proof.")
                 .put("year_rule","A month/day form needs the actual phone-relative date or open date picker, read its actual full year/month headers, and return to the unchanged form before querying.")
                 .put("price_rule","Keep displayed price and explicit tax labels separate. Missing tax information remains unknown; never infer availability or checkout total.");

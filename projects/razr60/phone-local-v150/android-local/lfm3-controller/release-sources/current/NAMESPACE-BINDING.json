@@ -1,0 +1,16 @@
+{
+  "candidate_exclusive_create": true,
+  "candidate_root": "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1/candidate1003-r1",
+  "global_absence_claimed": false,
+  "global_lock_claimed": false,
+  "owner": "f555c7f2aaeb/root",
+  "release_root": "/home/qq/hepta-razr-f555c7f2aaeb-final1003-r1",
+  "reservation_pin": {
+    "bytes": 317,
+    "sha256": "3649f2469bf69e154803f6aa109a9610c61db4b6ff5009a8a91a015b8ff543c6"
+  },
+  "schema": "hepta.successor-namespace-binding.v1",
+  "source_baseline_version": 998,
+  "source_parent_version": 997,
+  "version_code": 1003
+}

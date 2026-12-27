@@ -1,60 +1,65 @@
-# Hepta user guide — installed 997
+# Hepta user guide — installed 1003
 
-**This source matches the normally installed 997 package. Actual C/U997 is published; current-version App results remain pending in this draft. The original 996 GPU Notally task failed; historical Mini5/LFM3 Note passes do not establish a 997 pass. Use the controller bound to the exact installed version.** [Recorded state](STATUS.json) · [997 facts](ACTUAL997-INSTALLATION-CONTROLLER-FACTS.json)
+Use the ordinary Phone UI and verify the saved model and target App before starting. The exact source/build and installed 1003 identity are recorded in [STATUS.md](STATUS.md). The archived 1003 Notally workflow passed; Ctrip and JD remain incomplete. The separately verified Calculator result belongs to 1002.
 
-## Start from the ordinary Phone page
+## Start an ordinary task
 
-Open Hepta, check accessibility and required permissions, choose an App, enter a specific task and press Start. The product creates the local session, target background display and worker on the Phone. The outer control display used by the HOST test harness is not required for ordinary startup.
+1. Open Hepta and confirm accessibility and the required permissions.
+2. Choose the intended target App and the managed user 10 background route. Initial permission or profile selection can require a visible page.
+3. Check the saved model configuration, enter the complete request and press Start.
+4. Judge completion from the requested App result and independent readback. A model response or a visible HOME page is not enough.
+5. End the task and release its owned background resources before another workflow.
 
-Initial permission or owner selection can require a visible page. After handoff, the Application holds the session; leaving Main removes preview/UI listeners without imposing a Main-focus requirement on the running session. This is source-supported behavior. Simultaneous human main-screen use, USB disconnection and wireless reconnection have not been accepted by this checkpoint. [Source evidence](ACTUAL990-INSTALLATION-CONTROLLER-FACTS.json)
+The App holds its local session, worker and broker after the initial handoff. The target runs in an independent virtual display. This source-supported behavior does not establish concurrent human main-screen use, operation after disconnecting USB, or all-App acceptance.
 
-## Check the saved model
+If a different controller is active, admission may refuse before input or task start. Do not release or reuse another workflow's display. If the installed APK changes, use a controller bound to that exact identity.
 
-The latest reviewed 997 observation shows saved **LFM3 NPU / 8192 / 4**. The earlier normal installation preserved Qwen GPU; that remains a separate historical record. Always check the actual saved value in the Phone UI before a task. Saved configuration alone is not a successful business result.
+## Default model and backup
 
-| Route | Practical starting point | Recorded limit |
+The current default for acceptance is **LFM3 1.7B Q4_0 / NPU / context 8192 / four threads**. Historical 1002 Notally and Calculator passed; Ctrip and JD did not. Notes and Calculator recorded 43.630 and 37.050 decode tokens/s respectively. These are historical task-specific decode measurements, not 1003 results or overall task time. Runtime “HTP0” is not independent hardware-counter verification.
+
+**Mini5 15B MoE** is a backup. It has a historical Note pass and a Calculator failure, so it is not an all-App fallback. A model's size, asset presence, valid JSON or larger parameter count does not establish reliable tool execution.
+
+Model-specific tools keep their own gates. Choosing a model does not grant another model's specialized route.
+
+## Existing visual assets
+
+The preserved actual 1003 installation snapshot verifies the complete size and SHA of the Sico-GUI4B and LFM3-VL2B language/projection pairs:
+
+| Visual route | Verified preserved assets | Current business evidence |
 | --- | --- | --- |
-| LFM3 / NPU / 8192 / 4 | First candidate for a carefully checked Note task | Notally passed on 994; Calculator, Ctrip and Xiaomi did not complete their 994 tasks |
-| Mini5 15B MoE | Larger local candidate after import and verification | Notally passed on 994; Calculator failed on 994 |
-| Gemma4 E2B / GPU / 4096 / 4 | Alternative checked per workflow | Note passed on 637; generic Calculator failed on 640. The typed Calculator route requires explicit manual App selection |
-| Qwen3.5 / GPU / 8192 / 4 | The ordinary Notally origin repair remains inherited | Actual 996 a02 failed at the native worker deadline after six rounds/five attempts; Qwen GPU is not selected for the current 997 suite |
-| Qwen3.5 / NPU | Experimental route | Original CPU/HTP numerical gates and strict generated-object checks failed |
+| Sico-GUI4B | 2,634,336,864-byte language model + 672,423,552-byte projection; total 3,306,760,416 bytes | No newly verified end-to-end pass |
+| LFM3-VL2B | 1,049,615,648-byte language model + 378,996,032-byte projection; total 1,428,611,680 bytes | No newly verified end-to-end pass |
+| Sico-GUI2B | Empty directory only; weights not present in that snapshot | Not asset-ready |
+| GUI-Owl2B-Q8 | Empty directory only; weights not present in that snapshot | Not asset-ready |
 
-[Versioned Note and failure evidence](ACTUAL996-INSTALLATION-CONTROLLER-FACTS.json) · [Original Qwen metrics](QWEN632-FOUR-CONTEXT-METRICS.json)
+The current visual contracts require the language path to report HTP0 and the image encoder to report GPU OpenCL. They do not establish a language-GPU-only route or zero CPU operations. A screenshot or a vision model does not bypass App readiness, current observation, ownership or action checks.
 
-MTP is off in the audited Gemma route. Model size, MoE architecture and valid JSON do not establish an App result.
+## Write requests that can be checked
 
-## Mini5 import and optional transferred-copy cleanup
+- **Notes:** choose Notally; specify a unique complete title and body, then require save, leave/reopen and literal title/body readback.
+- **Calculator:** choose Calculator; give the complete expression, for example `137 × 24`, and require independent expression/result readback.
+- **Flights:** state departure, destination, date, passengers and cabin; limit the task to an actual query and real result readback, with no purchase or payment.
+- **Products:** give the complete search request and require actual product name, price and visible labeled specifications. A search card, model number or marketing phrase is not a verified specification result.
 
-For a fresh setup, keep a usable runtime selected while the normal Receiver flow transfers all **29 fixed members**, saving each completion receipt. Use **“导入已传入模型”** (import transferred model), verify all private members by full content, then select Mini5 through ordinary settings. This is the fixed 15B MoE bundle; the 35B ZIP is a separate input.
+Keep the original request complete. Do not remove an unsupported clause merely to turn a parser rejection into apparent success. Ctrip/JD remain limited by their observed workflow failures; this guide is not an acceptance claim.
 
-The original 29 staging receipts closed under 990/991. The quiet-interval defect that blocked the 991 import was repaired in 994; ordinary UI import and independent private29 verification then completed on 994.
+## Handle a confirmation
 
-The cleanup added in 995 remains available in 997: **“清理 MiniCPM5 传入副本”** (clean Mini5 transferred copies). After the task has ended and its background space has been released, choose this button and confirm **“核验并清理”**. The product first verifies all 29 imported private files, then verifies and removes only the fixed transferred duplicates. Private model files and the selected runtime are retained. A missing or mismatched member, busy import/worker state or failed record prevents a clean-completion claim. The Receiver does not automatically delete all completed staging payloads.
+When **“确认本次具体操作”** appears, read the full proposal and choose **“确认执行一次”** (confirm once) or **“拒绝并停止”** (reject and stop). The original confirmation window is 90 seconds; expiration is not success. A human-confirmed or human-selected action must remain distinguishable from autonomous completion.
 
-The 995 UI reported 29 deleted and zero already absent. The independent readonly postcheck authenticated that journal and all 29 private files, totaling 6,825,993,673 bytes, with preferences/runtime preserved. Current external-file absence and net disk-space gain remain unknown; neither is inferred from the journal. Do not treat cleanup completion as model or App acceptance.
+Do not confirm a promotion link, unknown image action, purchase or payment when the request authorized only a read-only query. A stopped or refused task should retain its actual outcome.
 
-## Describe an observable result
+## Mini5 import and duplicate-copy cleanup
 
-Include the App, full content or query fields, required readback and operation limits.
+For a fresh setup, keep a usable runtime selected while the normal Receiver flow transfers the fixed **29 members**, retaining each original receipt. Use **“导入已传入模型”**, verify all imported private members by full content, then select Mini5 through ordinary settings.
 
-- **Notes:** use a unique title and complete body; require save, leave, reopen and literal readback.
-- **Calculator:** explicitly choose Calculator, provide the full expression, such as `137 × 24`, and require independent result readback. Once a clear is confirmed, enter the expression instead of clearing repeatedly. The 997 guidance does not itself prove a calculation passed. Gemma's typed route applies to manual Calculator selection; automatic selection retains its separate route.
-- **Flights:** specify date, departure/arrival, passengers and cabin, and request real query results only. 997 retains the qualified 996 natural-wording parser repair. A current-version query submission and real flight/price readback are still required.
-- **Products:** retain the complete query and request actual name, price and visible labeled specifications, with browsing-only limits. A search card, model number or marketing phrase is not a specification result.
+Optional **“清理 MiniCPM5 传入副本”** → **“核验并清理”** first verifies all 29 imported private files, then verifies and deletes only fixed transferred duplicates. Private model files and the selected runtime remain. Finish active tasks and release their background spaces first; a mismatch, busy state or uncertain cleanup record prevents a clean-completion claim. Cleanup itself does not prove inference or an App result.
 
-Specialized tools differ by model. Selecting Mini5, LFM3 or Gemma does not grant all Qwen-only routes. The frozen note target-set automatic-selection route remains Qwen-only. Generic actions retain their observation, ownership and action gates.
+## Locality and limits
 
-## Review confirmation and completion
+Inference and tool execution run through the Phone-local App, worker and broker. Target commerce and flight Apps may use their own networks. Local inference is not a whole-device air gap.
 
-For **“确认本次具体操作”**, read the full proposal before choosing **“确认执行一次”** (confirm once) or **“拒绝并停止”** (reject and stop). The original confirmation window is 90 seconds. Expiration is not success. Operator-approved or operator-selected actions must be distinguished from model autonomy.
+Managed user 10, an independent VD and ownership/currentness checks do not by themselves prove audio/focus isolation, simultaneous main-screen human use, USB-disconnected operation or universal App coverage.
 
-A Note must be saved and reopened; a flight query must be submitted and its results read; products must provide the requested details/specifications; calculations require independent expression/result readback. Exit zero, valid JSON, initialization, HOME visibility and cleanup alone are insufficient.
-
-Another workflow's controller can block admission. If no task or model started, record that boundary without calling it a business pass or an App failure. A changed installed identity needs its matching controller binding; do not take over another workflow's resources.
-
-## Isolation boundary
-
-Inference, target-App input and tools run through Phone-local App, worker and broker code. Main/cover identity and target display/task/user/window/input ownership checks remain enforced. Ordinary VD use has not established audio-route or focus isolation. Hepta lacks INTERNET permission; commerce and flight Apps can still use their own network access, so this is not a whole-device air gap.
-
-[Build instructions](BUILD.md) · [Validation scope](VALIDATION.md) · [Historical 637 Note comparison](NOTALLY637-MODEL-COMPARISON.md)
+[中文指南](USER-GUIDE_ZH.md) · [Validation](VALIDATION.md) · [Build](BUILD.md)
