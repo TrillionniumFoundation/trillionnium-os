@@ -1,42 +1,19 @@
-# Original build recipe — 568766002
+# Original build recipe —568766003
 
-The exact candidate contains **869 source files / 580 Java sources**. Its actual current-source parent is **568759343**. The original recipe compares against **1002** and retains compile lineage **629**; these roles are recorded separately in the input metadata.
+The exact candidate contains870 source files and581 Java sources. Its direct source parent is568759344; comparison parent1002 and compiler lineage629 remain separate.
 
-## Required layout and inputs
+The original candidate root is `/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/candidate568766003-r1`. The36 original recipe metadata files, source manifests, current-parent preservation, class-source proof and external-input pins describe that exact namespace. [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) fixes the toolchain, eight compiler dependencies and runtime inputs. Models and binary dependencies remain external.
 
-The original candidate root is:
+[ROOT-BUILD-ARGV568766003.json](ROOT-BUILD-ARGV568766003.json) records the actual invocation. Its output already exists; the record is not an instruction to overwrite it. Arbitrary relocation has not been established.
 
-```text
-/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/candidate568766002-r1
-```
+Original build job `1a2b6da4e15-d253-3c79d` passed all eight steps. javac emitted348 bytes of warnings. Relative to1002, the complete JAR has2,441 equal,139 changed,16 added and zero removed classes. Relative to344,48 classes changed and11 were added;2,523 classes attributed to unchanged source remained byte-identical.
 
-The namespace reservation, complete source manifests, current-parent preservation, source and recipe changes, class-source proof and external-input pins belong to this exact build. [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) binds the original toolchain, eight compiler dependencies and runtime closure. Binary payloads and model weights remain external inputs. The runtime root is `/home/qq/hepta-razr-568758292343-final640-r1/runtime640`.
-
-## Original invocation
-
-[ROOT-BUILD-ARGV568766002.json](ROOT-BUILD-ARGV568766002.json) records:
-
-```sh
-/usr/bin/python3 -I -B \
-  /home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/candidate568766002-r1/build/build_successor.py \
-  --config /home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/candidate568766002-r1/BUILD-CONFIG.json \
-  --parent-build-root /home/qq/hepta-razr-50d46e4dab9a-final1002-r1/build-r1 \
-  --runtime-root /home/qq/hepta-razr-568758292343-final640-r1/runtime640 \
-  --out /home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/build-r1
-```
-
-That output already exists. This is the actual historical invocation, not an instruction to overwrite it. Arbitrary-path portability has not been established.
-
-## Actual results
-
-Original build job `1a2b6a8f0c9-d253-3c0de` completed successfully with all eight steps returning zero. javac emitted 348 bytes of warnings. Relative to comparison parent1002, the complete JAR has **2,483 identical, 97 changed, 15 added and zero removed classes**. The separate direct343 class contract accounts for 11 additions and zero removals. The original source/class proof attributes these differences to the actual source.
-
-| Output | Bytes | SHA-256 |
+| Output | Bytes | SHA256 |
 | --- | ---: | --- |
-| Complete application JAR | 7,753,478 | `8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404` |
-| Unsigned APK | 80,533,243 | `b6173ae0d89e337a26090b7580b3229f550c7aebed46888b5d1a77fa10471a47` |
-| Separately signed APK | 80,552,152 | `35af3365165dc4c85bf11e25f2657e598a721a305ab7a1ac5d787643d789407f` |
+| Complete JAR | 7771932 | `6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0` |
+| Unsigned APK | 80545610 | `5028b5fa6a4dec9cf59e8a5896d94aae396b7319d8bec1df98d1dfbebe863700` |
+| Signed APK | 80564440 | `165cdb07941f1f26f76740b0eaa876b92fa4d51b6f632076738ac52cbddff342` |
 
-All 77 native members and 99 runtime members remain accounted for. The standard signer ran once in original job `1a2b6c34fa1-d253-3c476`; its seven steps passed, the existing certificate matched and every unsigned product member remained unchanged.
+All77 native and99 runtime members remain accounted for. The seven standard signing steps passed in one original signer invocation, preserving the existing certificate and unsigned product payload. Frozen prebuild flags are unchanged in their original records; actual results are separate.
 
-[Validation](VALIDATION.md) describes the actual full-JAR regression. [Status](STATUS.md) distinguishes this built/signed source from the phone's current installation and App outcomes. Frozen prebuild flags remain unchanged in their original records.
+[Validation](VALIDATION.md) describes the full-JAR qualification. [Status](STATUS.md) identifies the independently updated actual phone.

@@ -2653,7 +2653,8 @@ public final class ProfileOwnedTask {
         if(normalCleanupPhase!=null)out.put("normal_cleanup_phase",normalCleanupPhase.evidence());
         if(returnedLeafRetirementRead!=null)out.put("returned_leaf_retirement_read",returnedLeafRetirementRead.evidence());
         if(publicHistory!=null){Map<String,Object> history=publicHistory.evidence();out.put("public_foreign_recent_history",history);
-            out.put("recents_absence_scope",SelectedUnassignedRecents.CUSTODY.equals(history.get("schema"))
+            out.put("recents_absence_scope",PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.get("schema"))
+                    ?PublicProfileRecentHistory.DETACHED_SCOPE:SelectedUnassignedRecents.CUSTODY.equals(history.get("schema"))
                     ?"owned_target_only_with_preserved_selected_unassigned_history"
                     :"hepta.public-profile-history-custody.v3".equals(history.get("schema"))
                     ?"owned_target_only_with_preserved_target_dormant_history"

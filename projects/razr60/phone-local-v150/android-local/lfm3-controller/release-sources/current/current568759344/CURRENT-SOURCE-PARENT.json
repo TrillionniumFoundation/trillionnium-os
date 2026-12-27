@@ -1,0 +1,153 @@
+{
+  "added_sources": [
+    "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java"
+  ],
+  "approved_background_sources": [
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+    "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+    "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
+  ],
+  "approved_changes": {
+    "AndroidManifest.xml": {
+      "after": {
+        "bytes": 4896,
+        "sha256": "14018a85c45ddca933925c34ce1124e9b00dd9eb0cfa81961fd54a223159dba7"
+      },
+      "before": {
+        "bytes": 4896,
+        "sha256": "af1ef72495cd29ab52cecc22c6ceba1681132276d432fbdc85d8c2491c01a122"
+      }
+    },
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": {
+      "after": {
+        "bytes": 389756,
+        "sha256": "856ed9e635078d63195e7ee03a38428765f5082a44d967de32f49da97a2a65aa"
+      },
+      "before": {
+        "bytes": 389325,
+        "sha256": "5fb65ee043dacf1202764bdfeb8f070c04f2f770dbb64eefeaa0a3118700f1cb"
+      }
+    },
+    "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java": {
+      "after": {
+        "bytes": 38496,
+        "sha256": "91fe1d9bce51d1643797667ebf89251a561081ad0fe554787fdec1bf30091c50"
+      },
+      "before": {
+        "bytes": 23049,
+        "sha256": "472c826cbef4501a8e296dbad25c74eff634eea940daf8cabe96e948b1b4c186"
+      }
+    },
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java": {
+      "after": {
+        "bytes": 276146,
+        "sha256": "e19261e55ddf58776ac0932746efb82efe119da05013b97e1d471bf3d31e716d"
+      },
+      "before": {
+        "bytes": 276009,
+        "sha256": "bfd898277183ec20954d4acc035073a300903e9587ab0e5e9749aa638e94455d"
+      }
+    },
+    "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java": {
+      "after": {
+        "bytes": 13084,
+        "sha256": "63cc75597b8eb0c66952be5c6105f678b30795785c9eb8ee0951bfaea337ece2"
+      },
+      "before": null
+    },
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": {
+      "after": {
+        "bytes": 221306,
+        "sha256": "2fd4d44b3a47273ea2aac9ee9222174e3872d9d8db683118bcc92592ec403090"
+      },
+      "before": {
+        "bytes": 200687,
+        "sha256": "22511a107a21c86919c56daf08e0d697b61b4ab035994383182d856a50d559a4"
+      }
+    },
+    "src/org/trillionnium/hepta/local/BackgroundSession.java": {
+      "after": {
+        "bytes": 227552,
+        "sha256": "be180655fd0f49ec79a8004a70119f39f959bcdc8bbc84cdb197e6a526b11a3d"
+      },
+      "before": {
+        "bytes": 226886,
+        "sha256": "ca9cbef2d814cfd4ede5b515b0d38521d2fa1017497c21ef8545772ab77bf2a9"
+      }
+    }
+  },
+  "build": {
+    "bytes": 7699,
+    "sha256": "736a31e51c7a2bf497ff3ef6672408ae198a911c780940170b207e731e3d02d4"
+  },
+  "changed_sources": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+    "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+    "src/org/trillionnium/hepta/local/BackgroundSession.java"
+  ],
+  "comparison_parent_version": 568759343,
+  "compile_lineage_parent_version": 629,
+  "current_source_parent_version": 568759343,
+  "expected_added_classes": [
+    "org/trillionnium/hepta/background/PublicDetachedHistoryJoin.class"
+  ],
+  "expected_removed_classes": [],
+  "external": {
+    "bytes": 22931,
+    "sha256": "61f2b703900fe342bfc1d9dbc49c70c2513f88149d14e192825152a53fd7b0ef"
+  },
+  "inherited_source_pins": {
+    "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java": {
+      "bytes": 32647,
+      "sha256": "367941603ec6cbbd6aaca6a8627e6dacae1947be7998fed3c641e9b1a16924bf"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java": {
+      "bytes": 30886,
+      "sha256": "2e84305811df49a7eb2e817aeafa3b3f3eb8ff70373062aaaa028dace3c647d5"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java": {
+      "bytes": 13200,
+      "sha256": "220e4a7d9a00fa9def47d202596cf5d3a356ad5cd95c9909ccbc12efb8395ee2"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+      "bytes": 294097,
+      "sha256": "4d3e66b7fd5ba3b02d49c9dff131c37c16d82a67e591ccae2f13285409a09a3b"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "bytes": 213642,
+      "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+    },
+    "src/org/trillionnium/hepta/local/MainActivity.java": {
+      "bytes": 231451,
+      "sha256": "7d868e4cae8da0a94dffd20fd5f869a8a47f72d265a19baef665b08ca5dd9bc6"
+    },
+    "src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java": {
+      "bytes": 2518,
+      "sha256": "1647ba8681da917500d1f94cbfcf8ff29db44bf709bdc88469e37f032d39c143"
+    },
+    "src/org/trillionnium/hepta/local/NotallyWriteWorkflow.java": {
+      "bytes": 27002,
+      "sha256": "2c6d96a754da7ded77db766b841147514bf28e5f9cc02ffb5014c04688811bb8"
+    }
+  },
+  "manifest": {
+    "bytes": 159065,
+    "sha256": "93a00e597251957ac4a027eadee4ec59f1a699eb1814b4be5deb19ff43d8671c"
+  },
+  "outputs": {
+    "bytes": 17688,
+    "sha256": "50a9c05b33237fbcfac8a86546f994b7f5bf7cd91564fb520c2d95389beca38c"
+  },
+  "retained_build_implementation_version": 568759343,
+  "schema": "hepta568759344.current-source-parent-contract.v1",
+  "target_manifest": {
+    "bytes": 159255,
+    "sha256": "cb1cb9a19bd11fbe208a89dd0aa73306c748554647b887ba17f07cbf2b3b6b73"
+  },
+  "version_code": 568759344
+}

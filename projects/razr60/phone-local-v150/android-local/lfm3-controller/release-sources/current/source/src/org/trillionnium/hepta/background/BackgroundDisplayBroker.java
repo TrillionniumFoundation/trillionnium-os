@@ -972,13 +972,15 @@ public final class BackgroundDisplayBroker {
         long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
         ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks)
                 .withResolvedActivity(actual.target,actual.activity);
-        if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(
+        if(publicProfileHistory==null){PublicProfileRecentHistory.Snapshot admitted=
                 actual.target instanceof ExplicitProfileTarget
                         ?(!config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
                             ?PublicProfileRecentHistory.currentReadOnlyHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime)
                             :PublicProfileRecentHistory.currentAbsence(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime))
-                        :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
-                SystemClock.elapsedRealtime());
+                        :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
+            publicProfileHistory=config.generalAppLease
+                    ?PublicProfileRecentHistory.ordinaryGeneralBaseline(admitted,config.publicOwnGroupScope,began,deadline,SystemClock::elapsedRealtime)
+                    :new PublicProfileRecentHistory.Baseline(admitted,SystemClock.elapsedRealtime());}
         else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
         if(config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION&&ContactsReadOnlyPlan.applies(actual.target)){
             if(config.generalAppLease)throw new BrokerProtocol.Refusal("CONTACTS_READONLY_DOMAIN_REQUIRED");
@@ -3175,8 +3177,9 @@ public final class BackgroundDisplayBroker {
         out.put("cleanup_known",known);out.put("live_tasks_absent",known);out.put("recents_tasks_absent",known);
         out.put("foreign_tasks_present",false);out.put("identity_unknown",!known);
         out.put("owned_tasks",java.util.Collections.emptyList());
-        if(publicProfileHistory!=null){out.put("public_foreign_recent_history",publicProfileHistory.evidence());
-            out.put("recents_absence_scope",publicProfileHistory.currentUnassignedHistory()
+        if(publicProfileHistory!=null){java.util.Map<String,Object> history=publicProfileHistory.evidence();out.put("public_foreign_recent_history",history);
+            out.put("recents_absence_scope",PublicProfileRecentHistory.DETACHED_CUSTODY.equals(history.get("schema"))
+                    ?PublicProfileRecentHistory.DETACHED_SCOPE:publicProfileHistory.currentUnassignedHistory()
                     ?"owned_target_only_with_preserved_selected_unassigned_history":publicProfileHistory.currentDormantHistory()
                     ?"owned_target_only_with_preserved_target_dormant_history":"owned_target_only_with_foreign_history_preserved");}
         return java.util.Collections.unmodifiableMap(out);

@@ -2,18 +2,28 @@
   "comparison_parent_version": 1002,
   "compile_lineage_parent_version": 629,
   "compiler_and_packaging_calls_unchanged": true,
-  "current_builder_reused_byte_identical": {
-    "bytes": 28563,
-    "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
+  "current_parent_build_implementation": {
+    "build_successor.py": {
+      "bytes": 28693,
+      "sha256": "5d2e8b63376a77ec6cdb5afcde0e9bb69284404d97cd56239e88707047c0934b"
+    },
+    "verify_public_source.py": {
+      "bytes": 4656,
+      "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
+    },
+    "verify_successor_inputs.py": {
+      "bytes": 27067,
+      "sha256": "570413e3200a6ffd5fc5ff281b2b7a8379304ddbbf0a2d48afa8ef7bf456f8ad"
+    }
   },
-  "current_source_parent_version": 568759343,
+  "current_source_parent_version": 568759344,
   "derived_builder": {
     "bytes": 28563,
     "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
   },
   "derived_successor_verifier": {
-    "bytes": 28612,
-    "sha256": "36e37d968651d0db762064d27145b85e2df96e2a8b28b1913dba59e64a000b23"
+    "bytes": 31835,
+    "sha256": "e35e0200c6329bbff979453d7a346c033939f689f82578343305bf20df2d797b"
   },
   "inherited_original_derivation": {
     "bytes": 1314,
@@ -26,9 +36,18 @@
     "bytes": 28563,
     "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
   },
+  "original_current_parent_contract": {
+    "bytes": 5789,
+    "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568759344-r1/candidate568759344-r1/CURRENT-SOURCE-PARENT.json",
+    "sha256": "b7bd6aabca725869d6322447692d814fc8b4745c7ece83d3a9c78caac2028d32"
+  },
   "original_successor_verifier": {
     "bytes": 25416,
     "sha256": "631c5f88adea6db2c8c3b0ec3afc4e5a1e9394c9dd83f299375eb66a6c1037f4"
+  },
+  "retained_002_builder_byte_identical": {
+    "bytes": 28563,
+    "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
   },
   "retained_build_implementation_version": 568761,
   "schema": "hepta.successor-builder-derivation.v1"

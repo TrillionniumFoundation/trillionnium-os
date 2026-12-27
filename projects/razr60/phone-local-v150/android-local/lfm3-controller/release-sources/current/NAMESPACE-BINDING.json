@@ -1,20 +1,20 @@
 {
   "candidate_exclusive_create": true,
-  "candidate_root": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/candidate568766002-r1",
+  "candidate_root": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/candidate568766003-r1",
   "fresh_namespace_observation": {
     "bytes": 837,
-    "sha256": "47d8829964a1a299c09ae9bc927effe31e99142abf2699754094021ba00cc25d"
+    "sha256": "4842ecefbd58afefcf94d25a74a55d675a8f0d67e02f5e35b6ba9307616703ef"
   },
   "global_absence_claimed": false,
   "global_lock_claimed": false,
-  "owner": "root50d-actual568759343-to568766002-original-build-r1",
-  "release_root": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1",
+  "owner": "root50d-actual568759344-to568766003-original-build-r1",
+  "release_root": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1",
   "reservation_pin": {
     "bytes": 229,
-    "sha256": "47cc9605b4064428c0fcb2d11bdeb1ae670df668b63d56564ec4897413918e47"
+    "sha256": "e5ac1314d836eada50445ee06bf31bb3c75a37acfde020c20059d1f65eace501"
   },
   "schema": "hepta.successor-namespace-binding.v1",
   "source_baseline_version": 1002,
   "source_parent_version": 1002,
-  "version_code": 568766002
+  "version_code": 568766003
 }

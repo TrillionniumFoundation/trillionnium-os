@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/candidate568766003-r1/build/build_successor.py",
+    "--config",
+    "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/candidate568766003-r1/BUILD-CONFIG.json",
+    "--parent-build-root",
+    "/home/qq/hepta-razr-50d46e4dab9a-final1002-r1/build-r1",
+    "--runtime-root",
+    "/home/qq/hepta-razr-568758292343-final640-r1/runtime640",
+    "--out",
+    "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/build-r1"
+  ],
+  "build_executed": false,
+  "phone_operations": 0,
+  "schema": "hepta.original-eight-step-build-entry.v1"
+}

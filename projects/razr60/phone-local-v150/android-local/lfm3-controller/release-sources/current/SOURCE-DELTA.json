@@ -1,5 +1,6 @@
 {
   "added_sources": [
+    "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
     "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
     "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
@@ -11,7 +12,12 @@
   ],
   "changed_sources": [
     "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+    "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
     "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+    "src/org/trillionnium/hepta/local/BackgroundSession.java",
     "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
     "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
@@ -24,6 +30,7 @@
   ],
   "delta_from_source_baseline": {
     "added_sources": [
+      "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
       "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdHomeProjection.java",
       "src/org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest.java",
@@ -35,7 +42,12 @@
     ],
     "changed_sources": [
       "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+      "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
       "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
+      "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+      "src/org/trillionnium/hepta/local/BackgroundSession.java",
       "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java",
       "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
       "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
@@ -61,13 +73,13 @@
   },
   "source_baseline_version": 1002,
   "source_change_set": {
-    "bytes": 7432,
-    "sha256": "670edd0a41c0ca6aa78e8e2989ecf69045617a1ae3166cd1209ecb44f4122506"
+    "bytes": 9882,
+    "sha256": "ec2cdbb57f7b609e169f861e36259034df0f333945f9ff1b17cc68549057fa96"
   },
   "source_manifest": {
-    "bytes": 159805,
-    "sha256": "35fe4ec3b72b735b967b66505408a431b31d6108cc7f89d73aa1509f97963e28"
+    "bytes": 159995,
+    "sha256": "25d2c18ba9bee9d7750e08a67c872ce38f91d720094d780aec437062d7175af4"
   },
   "source_parent_version": 1002,
-  "version_code": 568766002
+  "version_code": 568766003
 }

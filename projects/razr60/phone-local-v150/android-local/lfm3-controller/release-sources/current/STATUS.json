@@ -1,39 +1,41 @@
 {
-  "schema": "hepta.razr.phone-local.current-status.v3",
-  "version_code": 568766002,
-  "version_name": "0.568766002.0-local-bg-litert",
-  "current_source_parent_version": 568759343,
+  "schema": "hepta.razr.phone-local.current-status.v4",
+  "version_code": 568766003,
+  "version_name": "0.568766003.0-local-bg-litert",
+  "current_source_parent_version": 568759344,
   "source_parent_version": 1002,
   "source_baseline_version": 1002,
   "compile_lineage_parent_version": 629,
-  "source_files": 869,
-  "java_sources": 580,
-  "application_classes": 2595,
+  "source_files": 870,
+  "java_sources": 581,
+  "application_classes": 2596,
   "compiled_app": {
-    "bytes": 7753478,
-    "sha256": "8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404"
+    "bytes": 7771932,
+    "sha256": "6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0"
   },
   "build_passed": true,
   "signed": true,
   "installed": false,
   "signature_result": {
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/sign-r1/RESULT.json",
-    "bytes": 5103,
-    "sha256": "f803841d85cf5e49d9bea7720cb13af8382d304e83385b75a8c2c8a44923903a"
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/sign-r1/RESULT.json",
+    "bytes": 5104,
+    "sha256": "8f1fa5cf5cbb22d859d8696c9e45f70fb210977bf4137dab1887897d204290c6"
   },
   "signed_apk": {
-    "bytes": 80552152,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/sign-r1/hepta-local-0.568766002.0-local-bg-litert.apk",
-    "sha256": "35af3365165dc4c85bf11e25f2657e598a721a305ab7a1ac5d787643d789407f"
+    "bytes": 80564440,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/sign-r1/hepta-local-0.568766003.0-local-bg-litert.apk",
+    "sha256": "165cdb07941f1f26f76740b0eaa876b92fa4d51b6f632076738ac52cbddff342"
   },
   "qualification": {
-    "original_job": "1a2b6b301e7-d253-3c1c6",
+    "original_job": "1a2b6e9679d-d253-3c98f",
     "result": {
-      "bytes": 85623,
-      "sha256": "2b1883bb93ac08a9b55d9dd157686a3e0a9b32d6bcfc0f9246df70cb0b1d6aa2"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/RESULT.json",
+      "bytes": 124350,
+      "sha256": "62247b4cd9e9a5ebb2156e9531e9c4a167bc187b115bc29c8fc27f8e3534e3a7"
     },
     "passed": true,
-    "inherited": {
+    "commands": 29,
+    "summary": {
       "legacy_candidate_cases": 135,
       "legacy_candidate_checks": 921,
       "transport_comparisons": 36,
@@ -65,7 +67,13 @@
       "recovery_candidate_cases": 34,
       "recovery_checks_including_provenance": 130,
       "total_reported_checks_including_notes_provenance_excluding_city": 2097,
-      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true
+      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true,
+      "history344_candidate_invocations": 137,
+      "history344_reported_checks": 193,
+      "candidate_case_invocations_all_domains": 676,
+      "reported_checks_all_domains_excluding_original_city29": 3826,
+      "original_city29_check_count_still_unreported": true,
+      "all_domains_expected_from_original_contracts": true
     },
     "successor_domains": {
       "visible_city": {
@@ -95,6 +103,123 @@
         "whole_throwable_chain_sanitized": false
       }
     },
+    "history344_domains": {
+      "detached_history": {
+        "reports": {
+          "baseline": {
+            "report": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/detached-history-r1/baseline.json",
+              "bytes": 1893,
+              "sha256": "13d6c286336fe7555e1da668d6013c717a9aaec387404b5b34668e9a6b2fb9bb"
+            },
+            "production_jar": {
+              "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/build-r1/compiled-app.jar",
+              "bytes": 7709784,
+              "sha256": "c92e25f4df933863bd93a3625dbc40e75a1f047559581ba919979b7b497d0c83"
+            },
+            "case_count": 1,
+            "checks": 11
+          },
+          "candidate": {
+            "report": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/detached-history-r1/candidate.json",
+              "bytes": 8359,
+              "sha256": "2ae60d3223ea408ae3d605a615ac009a765e2eb927fe7263c518739c7391368f"
+            },
+            "production_jar": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/build-r1/compiled-app.jar",
+              "bytes": 7771932,
+              "sha256": "6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0"
+            },
+            "case_count": 51,
+            "checks": 79
+          }
+        },
+        "candidate_cases": 51,
+        "candidate_checks": 79,
+        "baseline_cases": 1,
+        "baseline_checks": 11,
+        "original_carrier_unchanged": true,
+        "actual3536_retrospectively_accepted": false,
+        "framework_io_simulated": true,
+        "framework_clock_simulated": true,
+        "live_join_phone_capture_tested": false,
+        "future_actual_complete_broker_reply_size_verified": false,
+        "production_classes_recompiled": false,
+        "final_release_gate": true
+      },
+      "runtime_handoff_recovery": {
+        "reports": {
+          "historical568763-negative-control": {
+            "report": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/runtime-handoff-recovery-r1/historical568763-negative-control.json",
+              "bytes": 3031,
+              "sha256": "8dccb7886818af4447b6ab9195a449481c710119a376581ba0cf299a0080e686"
+            },
+            "production_jar": {
+              "path": "/home/qq/hepta-razr-f555c7f2aaeb-final568763-r1/build-r1/compiled-app.jar",
+              "bytes": 7700550,
+              "sha256": "04a740a562e0ebc41dcb16b5fd6a764a94a952ed202e08d56339b7a22918befc"
+            },
+            "mode": "baseline",
+            "case_count": 4,
+            "checks": 18
+          },
+          "actual568759343-negative-control": {
+            "report": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/runtime-handoff-recovery-r1/actual568759343-negative-control.json",
+              "bytes": 3067,
+              "sha256": "e0b022e8377b6389a0cd813dbd717edf885fd8f954feb0d954e1186aeccb6021"
+            },
+            "production_jar": {
+              "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/build-r1/compiled-app.jar",
+              "bytes": 7709784,
+              "sha256": "c92e25f4df933863bd93a3625dbc40e75a1f047559581ba919979b7b497d0c83"
+            },
+            "mode": "baseline",
+            "case_count": 4,
+            "checks": 18
+          },
+          "candidate-carrier": {
+            "report": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/runtime-handoff-recovery-r1/candidate-carrier.json",
+              "bytes": 19919,
+              "sha256": "2e0bd79d67d20edb268c8858154b2d1d87a8f3696b6689ac29f0588475e5a0d8"
+            },
+            "production_jar": {
+              "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/build-r1/compiled-app.jar",
+              "bytes": 7771932,
+              "sha256": "6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0"
+            },
+            "mode": "candidate",
+            "case_count": 86,
+            "checks": 114
+          }
+        },
+        "candidate_cases": 86,
+        "candidate_checks": 114,
+        "actual343_negative_control_cases": 4,
+        "actual343_negative_control_checks": 18,
+        "historical568763_negative_control_cases": 4,
+        "historical568763_negative_control_checks": 18,
+        "original_java_carrier_unchanged": true,
+        "all_actual_fixture_bytes_unchanged": true,
+        "original_deadline_unchanged": true,
+        "old_permission_path_preserved": true,
+        "independent_absence_still_required": true,
+        "production_classes_recompiled": false,
+        "final_release_gate": true
+      },
+      "actual_candidate_production_jar": {
+        "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/build-r1/compiled-app.jar",
+        "bytes": 7771932,
+        "sha256": "6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0"
+      },
+      "historical_pass_reused_as_new": false,
+      "phone_operations": 0,
+      "input_dispatches": 0,
+      "business_success_claimed": false
+    },
     "phone_operations": 0,
     "model_executions": 0,
     "phone_business": {
@@ -105,45 +230,32 @@
     }
   },
   "actual_phone": {
-    "apk_path": "/data/app/~~y3PlJ6WjqZrI8rQDM3Ej4g==/org.trillionnium.hepta.local-FmG0mYl1TCEmjNP3UD78wg==/base.apk",
-    "apk_sha256": "5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001",
-    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
-    "serial": "ZY22LS7WZT",
-    "version_code": 568759344,
-    "version_name": "0.568759344.0-local-bg-litert",
-    "identity_read_job": "1a2b6c63199-d253-3c4f8",
+    "version_code": 568759695,
+    "version_name": "0.568759695.0-local-bg-litert",
+    "apk_sha256": "282faee6fe7440cebf27b0e8da892e31d91c0df555a8c75685dbe2f5641c82fc",
+    "identity_read_job": "1a2b6fae984-d253-3cb94",
+    "identity_read_commands": 6,
     "current_version_phone_business_qualified": false,
     "installed_source_is_this_candidate": false,
     "current_saved_runtime_verified": false
   },
   "installation": {
-    "job": "1a2b6c5080d-d253-3c4c4",
+    "job": "1a2b6f95fdc-d253-3cb65",
     "result": {
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/install568766002-r2/runs/install-once-1798362696467645551/RESULT.json",
-      "bytes": 12162,
-      "sha256": "c0fe7085c4220ef6923084f64a17bdb9e14c6fe94070346b85a7c1eebca6010f"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/install568766003-r2/runs/install-once-1798366127446631922/RESULT.json",
+      "bytes": 13405,
+      "sha256": "97f977cd7b83dd74f7c12e471d5f9d5e4f4198ee97a6e9ecd3812a39c814f8e4"
     },
     "install_attempted": false,
-    "installed": false,
-    "phone_operations": 14,
-    "phone_input_sent": false,
-    "error": "installed APK identity differs",
-    "observed_apk_sha256": "5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001"
+    "phone_operations": 0,
+    "error": "[Errno 11] Resource temporarily unavailable"
   },
   "default_acceptance_runtime": {
     "profile": "lfm3-1.7b-qad-q4_0",
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4,
-    "status": "planned; must save through the ordinary UI and independently read back"
-  },
-  "latest_verified_saved_runtime": {
-    "observed_version": 568759343,
-    "profile": "qwen3.5-4b-q4_0",
-    "compute": "npu",
-    "context_tokens": 8192,
-    "threads": 4,
-    "is_fresh_current_configuration": false
+    "status": "selected baseline; verify current saved configuration before acceptance"
   },
   "main_screen_input_policy": "all acceptance tasks on owned background virtual displays",
   "external_model_inference": false,
@@ -172,18 +284,35 @@
     "main_and_cover_screen_input_events": 0,
     "current_candidate_qualification": false
   },
-  "preserved_failed_integrated_candidate": {
-    "version_code": 568766001,
-    "build_passed": true,
-    "qualification_passed": false,
-    "signed": false,
-    "installed": false,
-    "checkpoint": "INTEGRATION568766001.json"
-  },
+  "historical_failures": [
+    {
+      "version_code": 568766001,
+      "qualification_passed": false,
+      "signed": false,
+      "installed": false,
+      "record": "INTEGRATION568766001.json"
+    },
+    {
+      "version_code": 568766002,
+      "installed": false,
+      "install_attempted": false,
+      "record_commit": "e08bc1e51000278f1449518952b3c850a4a6403f"
+    },
+    {
+      "version_code": 568766003,
+      "stage": "first required qualification",
+      "job": "1a2b6e131ff-d253-3c881",
+      "result": {
+        "bytes": 98272,
+        "sha256": "e67febb21f239e99670e201894beb680c1e18500f0ec2af23ae51170a3b96b70"
+      },
+      "cause": "City child output directory remained bound to002; full corrected regression independently reran against actual003 JAR"
+    }
+  ],
   "limitations": [
-    "The exact signed002 candidate has not been installed; current phone is344",
-    "The installed344 source is being compared before any replacement",
-    "JD result-page verification still requires actual current submitted results",
+    "The signed003 source is not installed; current phone is695",
+    "Current695 source and compatible controller are being audited before further phone operations",
+    "JD product-results verification still requires actual submitted result observations",
     "No purchase, booking or payment performed",
     "No unrestricted simultaneous-human-use or USB-disconnected qualification claimed"
   ]

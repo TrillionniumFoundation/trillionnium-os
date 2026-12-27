@@ -1,173 +1,151 @@
 {
-  "schema": "hepta.actual568766002.public-source-provenance.v1",
-  "version_code": 568766002,
-  "version_name": "0.568766002.0-local-bg-litert",
+  "schema": "hepta.actual568766003.public-source-provenance.v1",
+  "version_code": 568766003,
+  "version_name": "0.568766003.0-local-bg-litert",
+  "current_source_parent_version": 568759344,
   "source_parent_version": 1002,
   "source_baseline_version": 1002,
   "compile_lineage_parent_version": 629,
-  "source_count": 869,
-  "java_source_count": 580,
-  "application_class_count": 2595,
+  "source_count": 870,
+  "java_source_count": 581,
+  "application_class_count": 2596,
   "source_manifest": {
     "path": "PUBLIC-SOURCE-MANIFEST.json",
-    "bytes": 159805,
-    "sha256": "35fe4ec3b72b735b967b66505408a431b31d6108cc7f89d73aa1509f97963e28"
+    "bytes": 159995,
+    "sha256": "25d2c18ba9bee9d7750e08a67c872ce38f91d720094d780aec437062d7175af4"
   },
   "source_comparison": {
-    "base_git_commit": "09a470f1d9a4b41368bcd8af83daadc5df859be6",
-    "unchanged": 861,
-    "replaced": 7,
+    "base_git_commit": "e08bc1e51000278f1449518952b3c850a4a6403f",
+    "unchanged": 863,
+    "replaced": 6,
     "added": 1,
     "removed": 0,
     "changes": [
       {
+        "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "action": "replace",
+        "bytes": 389756,
+        "sha256": "856ed9e635078d63195e7ee03a38428765f5082a44d967de32f49da97a2a65aa",
+        "git_blob_sha1": "602eb32a41f47d6826ee4ea364766ba49da2a7b0"
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java",
+        "action": "replace",
+        "bytes": 38496,
+        "sha256": "91fe1d9bce51d1643797667ebf89251a561081ad0fe554787fdec1bf30091c50",
+        "git_blob_sha1": "3d578baf1d0a7e864459efe974f09b419069fe89"
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "action": "replace",
+        "bytes": 276146,
+        "sha256": "e19261e55ddf58776ac0932746efb82efe119da05013b97e1d471bf3d31e716d",
+        "git_blob_sha1": "be8fe28f0ff2c1b3096577d4f77e0c2a0a407285"
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+        "action": "replace",
+        "bytes": 221306,
+        "sha256": "2fd4d44b3a47273ea2aac9ee9222174e3872d9d8db683118bcc92592ec403090",
+        "git_blob_sha1": "4d7ba3930668c7295e4148658b1871390f242dac"
+      },
+      {
+        "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+        "action": "replace",
+        "bytes": 227552,
+        "sha256": "be180655fd0f49ec79a8004a70119f39f959bcdc8bbc84cdb197e6a526b11a3d",
+        "git_blob_sha1": "09edcc16ba96f0777c3d59d2b2dbef0faef19c93"
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicDetachedHistoryJoin.java",
+        "action": "add",
+        "bytes": 13084,
+        "sha256": "63cc75597b8eb0c66952be5c6105f678b30795785c9eb8ee0951bfaea337ece2",
+        "git_blob_sha1": "bc61bd8640d7099b046fbcf7e8209d00db28e5ea"
+      },
+      {
         "path": "AndroidManifest.xml",
         "action": "replace",
         "bytes": 4896,
-        "sha256": "dffe4b804b78dfc53412b2cf58fcb629d5a83c35003dc5ef3521264cccc183fa",
-        "git_blob_sha1": "fe3385970c0f15d849f21494afb913297270ebde"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
-        "action": "replace",
-        "bytes": 32647,
-        "sha256": "367941603ec6cbbd6aaca6a8627e6dacae1947be7998fed3c641e9b1a16924bf",
-        "git_blob_sha1": "c1607fb15b85ad7bbb8d376204f5ef0fe5579f53"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/GeneralAppNotallyWriteTool.java",
-        "action": "replace",
-        "bytes": 28387,
-        "sha256": "a5e224cb91fc3ab8dc5c542cfa6b1bd54fad3cc1e9af20bb9d125311d77d7c5e",
-        "git_blob_sha1": "9c792d6bdc793de77c5d9e686341cff5e6189010"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
-        "action": "replace",
-        "bytes": 314047,
-        "sha256": "7d72f1d08b85990e91685c66b96c3f5882625c8565c18560219ce362ac2dc29c",
-        "git_blob_sha1": "f967ff7560bf26d4e67bb74736ad33914130ff4a"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/MainActivity.java",
-        "action": "replace",
-        "bytes": 231451,
-        "sha256": "7d868e4cae8da0a94dffd20fd5f869a8a47f72d265a19baef665b08ca5dd9bc6",
-        "git_blob_sha1": "022bc61b4478a800f24c8418fd6b3f56f6c09c9c"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/NotallyNewEditorReadiness.java",
-        "action": "replace",
-        "bytes": 2518,
-        "sha256": "1647ba8681da917500d1f94cbfcf8ff29db44bf709bdc88469e37f032d39c143",
-        "git_blob_sha1": "3453cb79a3d247018037ef5b5d1ee0aa8c35d56f"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/VlmInputDiagnostic.java",
-        "action": "replace",
-        "bytes": 15612,
-        "sha256": "5542150533ac5295465034dc5e029c264cc16065900770656df85d76ad6644ac",
-        "git_blob_sha1": "d0558b37a1e8b040d15a3b62f3376cf4d219e4be"
-      },
-      {
-        "path": "src/org/trillionnium/hepta/local/GeneralAppFlightCityPickerProgress.java",
-        "action": "add",
-        "bytes": 13200,
-        "sha256": "220e4a7d9a00fa9def47d202596cf5d3a356ad5cd95c9909ccbc12efb8395ee2",
-        "git_blob_sha1": "9761b43776c2a9c1f30ed9e7c2bd43a9d8ff86b5"
+        "sha256": "568c71d6fd1f8d32fea5532763d9542fae04d55df3d678a6d38a6d5083b615e6",
+        "git_blob_sha1": "0d2fcbce667c54affb7e4f833e73e4b2346db0ad"
       }
     ]
+  },
+  "direct_current_source_comparison": {
+    "version_code": 568759344,
+    "unchanged": 861,
+    "replaced": 5,
+    "added": 4,
+    "removed": 0
   },
   "exact_original_source_bytes": true,
   "production_source_modified_for_publication": false,
   "original_build": {
-    "job": "1a2b6a8f0c9-d253-3c0de",
+    "job": "1a2b6da4e15-d253-3c79d",
     "result": {
-      "path": "ORIGINAL-BUILD-RESULT568766002.json",
-      "bytes": 7698,
-      "sha256": "e136dfab9912c7402a40af000cb82f9bc78961a5fa16049deb4b83bf1eed7a3c"
+      "path": "ORIGINAL-BUILD-RESULT568766003.json",
+      "bytes": 7701,
+      "sha256": "e703bc212e730b64a38988d080531d4cda0e0996bd1bb80672180d7059de003c"
     },
     "output_pins": {
-      "path": "ACTUAL-BUILD-OUTPUT-PINS568766002.json",
+      "path": "ACTUAL-BUILD-OUTPUT-PINS568766003.json",
       "bytes": 17688,
-      "sha256": "93798da8c928617db00e8104008bf578244f7e8d41a6c7b76c9487c6a275db89"
+      "sha256": "7838496b1c56a0596fd5af10fa3c28ff9860fb3c0f8bdc99e0a6083f43858268"
     },
     "steps": 8,
     "all_step_exit_codes_zero": true,
     "javac_stderr_bytes": 348,
     "classes": {
-      "added": 15,
-      "changed": 97,
+      "added": 16,
+      "changed": 139,
       "removed": 0,
-      "same": 2483
+      "same": 2441
     },
     "class_source_proof": {
-      "path": "CLASS-SOURCE-PROOF568766002.json",
-      "bytes": 34381,
-      "sha256": "1e9bbf9bc5b9a8ea07c24edfed68d0f00683a8e816b93c512c7d9eb2d7252958"
+      "path": "CLASS-SOURCE-PROOF568766003.json",
+      "bytes": 47769,
+      "sha256": "9bc2ba189608dba60b5bfecea49a93f64716dbe914ee04aef60b4b2b10647a2e"
     }
   },
   "compiled_app": {
-    "bytes": 7753478,
-    "sha256": "8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404"
+    "bytes": 7771932,
+    "sha256": "6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0"
   },
   "unsigned_apk": {
-    "bytes": 80533243,
-    "sha256": "b6173ae0d89e337a26090b7580b3229f550c7aebed46888b5d1a77fa10471a47"
+    "bytes": 80545610,
+    "sha256": "5028b5fa6a4dec9cf59e8a5896d94aae396b7319d8bec1df98d1dfbebe863700"
   },
   "signed_apk": {
-    "bytes": 80552152,
-    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/sign-r1/hepta-local-0.568766002.0-local-bg-litert.apk",
-    "sha256": "35af3365165dc4c85bf11e25f2657e598a721a305ab7a1ac5d787643d789407f"
+    "bytes": 80564440,
+    "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/sign-r1/hepta-local-0.568766003.0-local-bg-litert.apk",
+    "sha256": "165cdb07941f1f26f76740b0eaa876b92fa4d51b6f632076738ac52cbddff342"
   },
   "signed": true,
   "installed": false,
   "normal_installation": {
-    "job": "1a2b6c5080d-d253-3c4c4",
+    "job": "1a2b6f95fdc-d253-3cb65",
     "result": {
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766002-r1/install568766002-r2/runs/install-once-1798362696467645551/RESULT.json",
-      "bytes": 12162,
-      "sha256": "c0fe7085c4220ef6923084f64a17bdb9e14c6fe94070346b85a7c1eebca6010f"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/install568766003-r2/runs/install-once-1798366127446631922/RESULT.json",
+      "bytes": 13405,
+      "sha256": "97f977cd7b83dd74f7c12e471d5f9d5e4f4198ee97a6e9ecd3812a39c814f8e4"
     },
     "install_attempted": false,
-    "installed": false,
-    "phone_operations": 14,
-    "phone_input_sent": false,
-    "error": "installed APK identity differs",
-    "observed_apk_sha256": "5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001"
+    "phone_operations": 0,
+    "error": "[Errno 11] Resource temporarily unavailable"
   },
   "native_runtime": {
     "native_members": 77,
     "runtime_members": 99,
     "all_preserved": true,
     "closure": {
-      "path": "NATIVE-RUNTIME-CLOSURE568766002.json",
+      "path": "NATIVE-RUNTIME-CLOSURE568766003.json",
       "bytes": 25510,
-      "sha256": "769e9c85b68a3d8f2e2ff4a2ac6b8bfbfe4a974b058b0165777bb9b92aeb0254"
+      "sha256": "3d1937f1c76851140ebd9e8b9a2aa50106e9f90f3d5ead8469b05595b4aac054"
     }
   },
   "original_recipe": {
-    "metadata_files": 34,
-    "builder": {
-      "path": "build/build_successor.py",
-      "bytes": 28563,
-      "sha256": "a8819f1dd26f4deb11f57ea5c913872798c8417045b1fe1438a77818f1e2ffef"
-    },
-    "source_verifier": {
-      "path": "build/verify_public_source.py",
-      "bytes": 4656,
-      "sha256": "7a2b57bd92a5f94e72beca0a2d7170a95c4f9bb3f55e7e998e787cf3279f758c"
-    },
-    "input_verifier": {
-      "path": "build/verify_successor_inputs.py",
-      "bytes": 28612,
-      "sha256": "36e37d968651d0db762064d27145b85e2df96e2a8b28b1913dba59e64a000b23"
-    },
-    "producer_builder": {
-      "path": "producer1002/build_successor.py",
-      "bytes": 28563,
-      "sha256": "e944faaf5a7ed99a283e951a599f977413338ea1ba1cfe54dfcba319cc9b3ee8"
-    },
+    "metadata_files": 36,
     "original_recipe_unmodified": true,
     "namespace": "NAMESPACE-BINDING.json",
     "external_inputs": "EXTERNAL-INPUTS.json",
@@ -176,8 +154,13 @@
   },
   "qualification": {
     "passed": true,
-    "original_job": "1a2b6b301e7-d253-3c1c6",
-    "inherited": {
+    "original_job": "1a2b6e9679d-d253-3c98f",
+    "result": {
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766003-r1/qualification-required-r2/RESULT.json",
+      "bytes": 124350,
+      "sha256": "62247b4cd9e9a5ebb2156e9531e9c4a167bc187b115bc29c8fc27f8e3534e3a7"
+    },
+    "summary": {
       "legacy_candidate_cases": 135,
       "legacy_candidate_checks": 921,
       "transport_comparisons": 36,
@@ -209,35 +192,13 @@
       "recovery_candidate_cases": 34,
       "recovery_checks_including_provenance": 130,
       "total_reported_checks_including_notes_provenance_excluding_city": 2097,
-      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true
-    },
-    "successor_domains": {
-      "visible_city": {
-        "cases": 19,
-        "checks": 156,
-        "actual_constructor_baseline_cases": 3
-      },
-      "jd_home": {
-        "cases": 18,
-        "checks": 126,
-        "business_proved": false
-      },
-      "jd_literal": {
-        "cases": 23,
-        "checks": 87,
-        "result_surface_proved": false,
-        "business_proved": false
-      },
-      "vlm_stage": {
-        "legacy_candidate_cases": 128,
-        "legacy_candidate_checks": 918,
-        "typed_candidate_cases": 28,
-        "typed_candidate_checks": 249,
-        "original_typed_cases_retained": 27,
-        "added_candidate_renderer_cases": 1,
-        "direct_stack_renderers": 3,
-        "whole_throwable_chain_sanitized": false
-      }
+      "picker_and_recovery_semantics_vs_provenance_not_separately_counted": true,
+      "history344_candidate_invocations": 137,
+      "history344_reported_checks": 193,
+      "candidate_case_invocations_all_domains": 676,
+      "reported_checks_all_domains_excluding_original_city29": 3826,
+      "original_city29_check_count_still_unreported": true,
+      "all_domains_expected_from_original_contracts": true
     },
     "phone_operations": 0
   },
@@ -246,7 +207,6 @@
   "prebuild_flags_preserved": true,
   "publication_only_builds": 0,
   "publication_only_phone_operations": 0,
-  "latest_observed_phone_version": 568759344,
-  "latest_observed_phone_is_this_source": false,
-  "current_source_parent_version": 568759343
+  "latest_observed_phone_version": 568759695,
+  "latest_observed_phone_is_this_source": false
 }

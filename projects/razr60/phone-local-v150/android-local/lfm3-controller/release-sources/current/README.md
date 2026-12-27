@@ -1,20 +1,19 @@
-# Hepta Razr phone-local agent — source 568766002
+# Hepta Razr phone-local agent — source 568766003
 
-This directory contains the exact **869 source files / 580 Java sources** used to build **568766002**. The complete **2,595-class** application passed its actual required regression and was signed with the existing application certificate.
+This directory contains the exact **870 source files / 581 Java sources** used for the **2,596-class** 568766003 application. Its eight build steps and all 29 required-regression commands passed. The existing application certificate signed the actual APK once.
 
-**This candidate is not installed. The phone was freshly observed running 568759344.** The normal002 installer detected that newer predecessor during its read-only checks and did not attempt installation. A new 568766003 integration is being prepared to preserve the installed version's additional history/recovery fixes and paired controller consumer. See [STATUS.md](STATUS.md).
+**This source checkpoint is not installed. The latest read-only phone observation is 568759695.** The normal003 operation stopped at the shared operation lock before any Phone operation or installation. A later read confirmed the independently updated phone. Current695 source and its compatible controller are being checked before the next test.
 
-## Changes in this source
+## Integrated changes
 
-- Preserve343's Notes editor readiness at the original capture/settle boundary, city-picker progress and process-recovery fixes.
-- Keep an already-visible Ctrip destination in the ordinary action menu.
-- Expose the actual JD HOME search entry and track exact query entry, fresh readback and accepted submission.
-- Preserve original current-frame cause identity while bounding the diagnostic's three direct stack-rendering entry points.
+- Preserve344's complete detached-history and runtime-handoff recovery changes.
+- Retain Notes editor readiness and city-picker progress from the preceding integration.
+- Offer an already-visible Ctrip destination through the ordinary action menu.
+- Expose JD's actual HOME search entry and track the exact query, readback and accepted submission.
+- Preserve the original typed visual-input cause while bounding its three direct diagnostic renderers.
 
-JD product-results verification still needs a real submitted result-page observation. No HOST regression is a phone business PASS.
+JD product-result verification still requires a real submitted result observation. The host regression did not operate the phone or establish business completion.
 
-The selected acceptance baseline is **LFM3-1.7B QAD Q4_0 / phone NPU / 8192 context / four threads**. Actual saved configuration is read back separately. MiniCPM5 15B-A2.5B remains the larger local MoE research option.
+Selected acceptance configuration: **LFM3-1.7B QAD Q4_0 / phone NPU / 8192 context / four threads**. Current saved settings must be read back. MiniCPM5 15B-A2.5B remains the larger local MoE research option.
 
-[Status](STATUS.md) · [Validation](VALIDATION.md) · [Build recipe](BUILD.md) · [中文使用说明](USER-GUIDE_ZH.md) · [Model research](MODELS.zh.md) · [Source provenance](SOURCE-PROVENANCE.json)
-
-Original source/build metadata remains unchanged. The preceding failed001 qualification is retained in [INTEGRATION568766001.json](INTEGRATION568766001.json); it was never signed or installed.
+[Status](STATUS.md) · [Validation](VALIDATION.md) · [Build](BUILD.md) · [中文使用说明](USER-GUIDE_ZH.md) · [Model research](MODELS.zh.md) · [Source provenance](SOURCE-PROVENANCE.json)

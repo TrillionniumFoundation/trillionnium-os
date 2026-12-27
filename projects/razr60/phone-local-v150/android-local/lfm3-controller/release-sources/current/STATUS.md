@@ -1,45 +1,39 @@
-# Current status — signed source568766002; actual phone568759344
+# Status — signed source568766003; observed phone568759695
 
-## Phone and installation
+## Actual phone and installation
 
-Fresh read-only job `1a2b6c63199-d253-3c4f8` observed **568759344 / 0.568759344.0-local-bg-litert**, APK SHA256 `5dcfaabd4faf7ea0f59ef5921096438c06398b3d85cdbd720030aa0cd8749001`, on the same Razr boot. Its six commands did not start an App, send input, execute a model or install anything.
+Read-only job `1a2b6fae984-d253-3cb94` observed **568759695 / 0.568759695.0-local-bg-litert**, APK SHA256 `282faee6fe7440cebf27b0e8da892e31d91c0df555a8c75685dbe2f5641c82fc`. Its six identity reads ran under the canonical shared lock; it sent no input, started no App, ran no model and installed nothing.
 
-The earlier normal002 upgrade job `1a2b6c5080d-d253-3c4c4` completed with a known refusal: `installed APK identity differs`. It performed 14 read-only Phone operations, sent no input and **did not attempt installation**. Its complete original result is 12,162 bytes, SHA256 `c0fe7085c4220ef6923084f64a17bdb9e14c6fe94070346b85a7c1eebca6010f`. It was not replayed.
+Normal003 job `1a2b6f95fdc-d253-3cb65` completed with `BlockingIOError: [Errno 11] Resource temporarily unavailable` at lock acquisition. The complete original record is 13,405 bytes, SHA256 `97f977cd7b83dd74f7c12e471d5f9d5e4f4198ee97a6e9ecd3812a39c814f8e4`. It recorded **zero Phone operations, install_attempted=false, NOT_ATTEMPTED**. It has not been replayed against the newly observed695 installation.
 
-## Exact candidate in this directory
+## Candidate in this directory
 
 | Item | Actual result |
 | --- | --- |
-| Source | 869 files / 580 Java; current-source parent343, comparison1002, compile lineage629 |
-| Complete application JAR | 2,595 classes; 7,753,478 bytes; SHA256 `8c72297a5a69e587ae91e781d6a23d72729bdc9f7706d2ba8e4f405c66ab2404` |
+| Source | 870 files /581 Java; current parent344, comparison1002, compiler lineage629 |
+| Complete application JAR | 2,596 classes; 7,771,932 bytes; SHA256 `6abf7ddd5ecece8fd4613e694dc6e29098b356eeaae934f23f8f9bcaf85647b0` |
 | Build | All eight original steps passed |
-| Required regression | Original job `1a2b6b301e7-d253-3c1c6`: all22 commands passed against this actual JAR |
-| Native/runtime closure | 77 native and99 runtime members retained |
-| Signing | Original job `1a2b6c34fa1-d253-3c476`: one signer invocation, all seven steps passed, original certificate and product bytes verified |
-| Signed APK | 80,552,152 bytes; SHA256 `35af3365165dc4c85bf11e25f2657e598a721a305ab7a1ac5d787643d789407f` |
-| Installed / App-qualified | No / No |
+| Required regression | All29 commands in original job `1a2b6e9679d-d253-3c98f` passed against this complete JAR |
+| Native/runtime closure | All77 native and99 runtime members retained |
+| Signature | Original job `1a2b6f71c2d-d253-3cb02`; one signing invocation; seven standard steps passed |
+| Signed APK | 80,564,440 bytes; SHA256 `165cdb07941f1f26f76740b0eaa876b92fa4d51b6f632076738ac52cbddff342` |
+| Installed / phone business qualified | No / No |
 
-[VALIDATION.md](VALIDATION.md) separates helper cases, provenance checks, transport comparisons and actual Phone outcomes. The preceding001 failure remains unchanged in [INTEGRATION568766001.json](INTEGRATION568766001.json). The signing-preparation r1 fixture-path failure was also retained; r2 binds the actual unchanged343 fixture paths and original byte pins.
+The complete required result is124,350 bytes, SHA256 `62247b4cd9e9a5ebb2156e9531e9c4a167bc187b115bc29c8fc27f8e3534e3a7`. Counts include676 candidate case invocations and3,826 reported checks; they are authored checks, not independent capabilities. The original29-case city runner does not report a separate check count.
 
-## Integration now required
+The003 first required run failed because the City test output directory still pointed at002. That failure remains recorded. Corrected r2 ran the full suite again against the same actual003 JAR; no earlier PASS was substituted.
 
-The installed344 source adds five changed Java files and one new helper for a narrowly defined detached-history observation and runtime-handoff recovery. These edits do not overlap the002 JD, visible-city or visual-input Java edits. Its paired HOST controller also adds a history-evidence consumer. **568766003 is being prepared to retain both complete sets**, with fresh full-JAR qualification and an installation binding to the actual predecessor. No003 build, signature, installation or Phone PASS is claimed at this checkpoint.
+## Latest Root business acceptance remains568761
 
-The selected future acceptance configuration is LFM3-1.7B QAD Q4_0 / NPU /8192 /4. It must be verified in the actual installed runtime; selecting a UI item alone is not configuration proof.
-
-## Last completed Root phone acceptance:568761
-
-| App | Actual outcome |
+| App | Actual result |
 | --- | --- |
-| Calculator | PASS: actual key actions and App readback produced1264 for `125*8+37*8-96/3` |
-| NotallyX | FAIL: CREATE accepted, then the editor changed before TITLE claim |
-| JD | FAIL: login dismissed, HOME scroll loop, no literal query or submitted results |
-| Ctrip | FAIL: destination picker reached, visible Shenzhen scrolled away, no flight query |
+| Calculator | PASS: App key actions and readback produced1264 for `125*8+37*8-96/3` |
+| NotallyX | FAIL: CREATE accepted; editor changed before TITLE claim |
+| JD | FAIL: login dismissed; HOME scroll loop; query not entered/submitted |
+| Ctrip | FAIL: destination picker reached; visible Shenzhen scrolled away; no flight query |
 
-Those tasks ran on owned background displays, recorded zero main-screen and cover-screen input events, and were released. They do not qualify the newer source or prove unrestricted simultaneous human use, audio isolation or USB-disconnected operation.
+These older tasks used owned background virtual displays and recorded zero main/cover-screen input events. They do not qualify003 or695. The selected next baseline is LFM3-1.7B QAD Q4_0/NPU/8192/4, subject to actual saved-runtime verification.
 
-The older Ctrip preparation/recovery history remains available in the [previous complete status](https://github.com/TrillionniumFoundation/trillionnium-os/blob/09a470f1d9a4b41368bcd8af83daadc5df859be6/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/STATUS.md). An observed foreign dormant Feishu record disappeared; the actor responsible was not established. Root did not delete the old marker or replay its consumed cleanup.
+The695 source and matching controller are now being checked. Real Notes save/reopen, Calculator readback, JD submitted products and Ctrip flights/prices remain the acceptance targets. Purchase, booking, payment, unrestricted simultaneous human use and USB-disconnected operation have not been qualified.
 
-Fresh acceptance still requires Notes save/leave/reopen, Calculator App readback, submitted JD product results and real Ctrip flights/prices for the requested route/date. No purchase, booking or payment has been performed.
-
-[Machine-readable status](STATUS.json) · [Model research](MODELS.zh.md)
+[Machine status](STATUS.json) · [Validation](VALIDATION.md) · [Model research](MODELS.zh.md)
