@@ -93,7 +93,41 @@
     "active_target": "ctrip.android.view",
     "active_marker_sha256": "9f74ad6251a6e62b5611f7d5d43763f65e44ee31eae957ec131664d424f5c66f",
     "model_process_started": false,
-    "cleanup_known": false
+    "cleanup_known": false,
+    "resource_cleanup": {
+      "original_read_job": "1a2b62b0ba4-d253-3ad2d",
+      "cleanup_attempt_sha256": "6f837e170a4f5b34f04e08970f9bcc81931ceab4928a62c7721b37b78bbae907",
+      "original_cleanup_request_consumed": true,
+      "response_current_tasks_absent": true,
+      "response_current_display_absent": true,
+      "outside_nonphysical_tasks_unchanged": true,
+      "subsequent_checker_error": "RECOVERY_PROC_CENSUS_UNSTABLE",
+      "journal_retired": false
+    },
+    "current_resource_observation": {
+      "raw_census_job": "1a2b62cb877-d253-3ad97",
+      "original_parser_job": "1a2b633ffac-d253-3af35",
+      "observed_display_ids": [
+        0,
+        1
+      ],
+      "old_outer_and_business_displays_absent": true,
+      "old_outer_and_business_tasks_absent": true,
+      "live_background_controller_rows": 0,
+      "nonphysical_tasks": 0,
+      "full_window_focus_authority": false,
+      "journal_retired": false,
+      "independent_app_recovery_pending": true
+    },
+    "first_history_refusal": {
+      "diagnostic_read_job": "1a2b6278679-d253-3ac60",
+      "error": "PUBLIC_HISTORY_PROTECTED_CHANGED",
+      "changed_record_count": 1,
+      "observed_change": "One pre-existing dormant Feishu work-profile recent task disappeared",
+      "causal_origin_proved": false,
+      "model_process_started": false,
+      "business_inputs": 0
+    }
   },
   "current_business_pass_claimed": false,
   "qualifications_total": {
