@@ -285,6 +285,9 @@ final class GeneralLfmToolProtocol {
             if("click".equals(action)||"type".equals(action)||"scroll".equals(action)){
                 JSONArray ids="scroll".equals(action)?new JSONArray(policy.scrollDirections.keySet())
                         :prompt.getJSONArray("click".equals(action)?"allowed_click":"editable_nodes");
+                if(dialect==LFM_DIALECT&&"click".equals(action))
+                    ids=GeneralAppReadOnlySearchHint.orderedClicks(policy.currentPackage,policy.observationId,
+                            policy.actions,policy.targets.labels,prompt,ids);
                 JSONArray labels=new JSONArray();for(int i=0;i<ids.length();i++){
                     String id=ids.getString(i),label=policy.targets.labels.get(id);need(label!=null);labels.put(label);
                 }
@@ -313,6 +316,8 @@ final class GeneralLfmToolProtocol {
                 .put("required",new JSONArray(Collections.singletonList("decision"))).put("additionalProperties",false);
         String description="Propose one action for the currently observed owned background App. The runtime checks the original policy, current page and user permission before any effect. Returned acceptance alone is not business completion.";
         if(dialect==LFM_DIALECT)description=GeneralAppReadOnlyDismissHint.describe(description,
+                policy.currentPackage,policy.observationId,policy.actions,policy.targets.labels,prompt);
+        if(dialect==LFM_DIALECT)description=GeneralAppReadOnlySearchHint.describe(description,
                 policy.currentPackage,policy.observationId,policy.actions,policy.targets.labels,prompt);
         String value=new JSONArray().put(new JSONObject().put("type","function").put("function",new JSONObject().put("name",FUNCTION)
                 .put("description",description)

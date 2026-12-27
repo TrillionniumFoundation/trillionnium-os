@@ -1,0 +1,129 @@
+{
+  "application_class_count": 2583,
+  "build_comparison_source_parent_version": 1002,
+  "build_passed": true,
+  "build_result": {
+    "bytes": 7699,
+    "sha256": "b9e917c6b6cddba58cad671afab5fff7e5be5412f4d2243915329093830d1b0b"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "compiled_app": {
+    "bytes": 7703324,
+    "sha256": "8e88bcf121dd05cf911ecede13b26c5e2bfca0c49163d0d49d45d212f44e12d2"
+  },
+  "host_regression_passed": true,
+  "install_admission_status": "BLOCKED_CLEANUP_UNKNOWN",
+  "install_attempted": false,
+  "installation_observation_source": "Root report of the original normal install-once admission; raw result not included in this publication packet",
+  "installation_receipt_included": false,
+  "installation_status": "NOT_ATTEMPTED",
+  "installed": false,
+  "native_added": 0,
+  "native_preserved": 77,
+  "new_device_business_success_claimed": false,
+  "no_internet_permission": true,
+  "numerical_equivalence_proven": false,
+  "original_build_steps": 8,
+  "phone_qualification": false,
+  "production_java_count": 575,
+  "regression_result": {
+    "bytes": 53124,
+    "sha256": "52c3d3ce1f079f7b4d51c8c2a69bc18e7e6dded5208b8925c51537217baaab26"
+  },
+  "runtime_member_count": 99,
+  "schema": "hepta.public-host-qualification-summary.v1",
+  "scope": [
+    "actual complete production JAR; no production overlay compiled by qualification",
+    "historical negative controls reported separately",
+    "Notes readiness is one actual helper class; Android device execution remains untested",
+    "Notes failure diagnostic uses the original simulated I/O carrier",
+    "source and AST checks are separate from runtime semantic counts",
+    "city runner reports 29 cases but no scalar assertion count"
+  ],
+  "semantic_source_parent_version": 568763,
+  "sign_result": {
+    "bytes": 5101,
+    "sha256": "e0bfc5429c7f75b8ec00d797c08760cbee60efa3e4269f5f02ea11404f0181c6"
+  },
+  "signed": true,
+  "signed_apk": {
+    "bytes": 80527576,
+    "sha256": "34020d4386f35db6dad8768de0ba12009b0ccba5d015f1c7aab57927bfb56a3d"
+  },
+  "signer_invocations": 1,
+  "source_count": 864,
+  "source_manifest": {
+    "bytes": 158871,
+    "sha256": "93570c5a9cd5c9c11b619860275a7db4825a478c71be93c50a4592c83d01b8f7"
+  },
+  "suite_results": {
+    "city_confirmation": {
+      "bytes": 16469,
+      "sha256": "df3bb642a9e61e5a89159e7d8c629847c0abfce6c399d3c68bd0cdfd59163644"
+    },
+    "jd_ctrip": {
+      "bytes": 39133,
+      "sha256": "f3721345b0b93be065438475bc6566283874547bd66e03ab58d50dbac6a1b4c0"
+    },
+    "main_source_ast": {
+      "bytes": 223,
+      "sha256": "05c5a521ee27e434312cd970ce01db15ba556192a067b12c5639576b5b6ab887"
+    },
+    "main_source_control_flow": {
+      "bytes": 3218,
+      "sha256": "dc0b91e5d34a99e3a04b2a25853c5aa1785c313384a0cb9604387c138a36c7c2"
+    },
+    "moe_routing": {
+      "bytes": 21024,
+      "sha256": "873ae2f4a2df89a9fb8f543d7a67a4835effbb7e2ef0288d836d042a58fbebc2"
+    },
+    "notes_failure_diagnostic": {
+      "bytes": 10440,
+      "sha256": "bad72c247b2dfc238ed028d6466b93149698706714d8d89d1b278d2ce45a2791"
+    },
+    "notes_readiness": {
+      "bytes": 277,
+      "sha256": "dfa6c0c73c23e7c8d79c967bf7b6ce9472578ea7fab9dc63c0065645682614ea"
+    },
+    "notes_source_ast": {
+      "bytes": 222,
+      "sha256": "403fbfd3a6ebb61d661da57c508283e5a5a4974cb1f000893c0d9e0d796fdd78"
+    },
+    "sico_current_frame": {
+      "bytes": 12164,
+      "sha256": "794b0f4986d2691499810b695d3d0fa698b915709015a5b6dc52966dc3b55f0c"
+    }
+  },
+  "summary": {
+    "candidate_case_invocations": 230,
+    "city_baseline_roles": 2,
+    "city_candidate_cases": 29,
+    "city_cases_each_baseline": 29,
+    "city_check_count_not_reported_by_original_runner": true,
+    "city_checks": null,
+    "counts_are_authored_test_invocations_not_independent_capabilities": true,
+    "legacy_candidate_cases": 135,
+    "legacy_candidate_checks": 921,
+    "main_and_notes_source_ast_checks_reported_separately": true,
+    "notes_candidate_cases": 32,
+    "notes_diagnostic_baseline_cases": 18,
+    "notes_diagnostic_baseline_checks": 489,
+    "notes_diagnostic_candidate_cases": 18,
+    "notes_diagnostic_candidate_checks": 579,
+    "notes_provenance_checks": 18,
+    "notes_semantic_checks": 52,
+    "reported_candidate_checks_including_notes_provenance_excluding_city": 1698,
+    "reported_candidate_semantic_checks_excluding_city": 1680,
+    "sico_candidate_cases": 16,
+    "sico_candidate_checks": 128,
+    "sico_cases_each_negative_control": 16,
+    "sico_checks_each_negative_control": 128,
+    "sico_historical_negative_controls": 3,
+    "transport_comparisons": 36
+  },
+  "unsigned_apk": {
+    "bytes": 80510210,
+    "sha256": "83a08c545ba4f2115584954677351455e40ae2da60d51f5fcce33e9eae472e4e"
+  },
+  "version_code": 568758294
+}

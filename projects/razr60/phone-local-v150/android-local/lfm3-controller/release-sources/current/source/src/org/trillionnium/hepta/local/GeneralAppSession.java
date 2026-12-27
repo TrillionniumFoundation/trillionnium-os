@@ -376,7 +376,18 @@ final class GeneralAppSession {
             return inference.generateBound(prompt,system,observation,grammar,maximum,timeout,callback);
         }
         if(observation!=null)throw new IllegalStateException("GENERAL_APP_UNEXPECTED_TEXT_BINDING");
-        return inference.generateObserved(prompt,system,image,grammar,maximum,timeout,callback);
+        try{return inference.generateObserved(prompt,system,image,grammar,maximum,timeout,callback);}
+        catch(IllegalArgumentException invalid){
+            // VlmInferenceAdapter wraps its synchronous CurrentFrame check before
+            // creating a native round. Preserve only the real failed-root-refresh
+            // type so the existing bounded loop discards this unused observation.
+            // Error text, other adapters and other failures never grant a retry.
+            Throwable cause=invalid.getCause();
+            if(inference instanceof VlmInferenceAdapter&&image!=null
+                    &&GeneralAppObservation.initialRootRefreshStale(cause))
+                throw (GeneralAppObservation.StaleFrame)cause;
+            throw invalid;
+        }
     }
     private synchronized void begin(Operation operation){if(active!=null||pendingCatalogueRun!=null||operation==null||operation.stopped())throw new IllegalStateException("所选应用任务尚未空闲");active=operation;}
     private synchronized void beginWithStartEvidence(Run operation,GeneralAppStartAttempt attempt){

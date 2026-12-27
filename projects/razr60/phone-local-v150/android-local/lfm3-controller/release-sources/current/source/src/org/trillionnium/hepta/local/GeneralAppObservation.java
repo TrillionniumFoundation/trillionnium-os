@@ -93,7 +93,7 @@ final class GeneralAppObservation implements AutoCloseable {
         shoppingPreviewPage=run.shoppingPreview.page(graph.json(),graph.window.id);
         productResult=readOnlyProductResult();
         productDetailOffer=run.productDetail.offer(graph.json(),graph.window.id,productResult);
-        systemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
+        final boolean candidateSystemBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!(notes.supported&&notes.home)&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&!run.productDetail.active();
         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
         for(Node node:graph.nodes.values()){
             if(!node.visible||!node.enabled||node.password)continue;
@@ -154,7 +154,18 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         if(flightLoginReadback){clicks.clear();edits.clear();scrollNodes.clear();scrolls.clear();risks.clear();projected.clear();}
         boolean productInitialDetail=GeneralAppProductSearchTool.initialDetailBackGraph(run,graph.json(),graph.window.id);
-        back=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        final Node candidateBack=!readOnlyLogin.active&&!authenticationSurface.active&&!flightLoginDetour&&!flightLoginReadback&&!productInitialDetail&&!run.productDetail.active()&&run.shopping.inputsAvailable()&&!run.shoppingPreview.matched()&&backCount==1?backCandidate:null;
+        // Keep a bound form with an offered unmet city field on field navigation.
+        // This only narrows the final menu; live click validation is unchanged.
+        final boolean flightCityOffered=flightFormNavigation.requiresCityStep(clicks.keySet());
+        if(flightCityOffered){
+            edits.clear();scrollNodes.clear();scrolls.clear();
+            projected.keySet().retainAll(clicks.keySet());
+        }
+        // A complete pinned query form already offers a grounded unmet city step.
+        // Keep that step in scope instead of allowing Back to leave the form.
+        systemBack=candidateSystemBack&&!flightCityOffered;
+        back=flightCityOffered?null:candidateBack;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
         evidence=new JSONObject().put("schema","hepta.general-app-observation.v1").put("observation_id",id)
@@ -451,6 +462,8 @@ final class GeneralAppObservation implements AutoCloseable {
                 JSONObject node,String resource)throws Exception{
             CtripFlightFields.Node parent=tree.byId.get(city.parent);
             if(!resource.equals(city.resource)||!"android.widget.TextView".equals(city.clazz)
+                    ||!city.text.matches("[\\p{IsHan}]{2,12}")
+                    ||GeneralAppActionPolicy.confirmationRequiredFields(city.text,node.getString("hint"),city.resource)
                     ||!city.click()||city.text.isEmpty()||!city.description.isEmpty()
                     ||!node.getString("hint").isEmpty()||city.scrollable||city.selected||city.checkable||city.checked
                     ||city.children!=0||parent==null||!"android.widget.LinearLayout".equals(parent.clazz)
@@ -472,6 +485,10 @@ final class GeneralAppObservation implements AutoCloseable {
             for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
         }
         boolean offersCity(String id){return active&&cityIds.contains(id);}
+        boolean requiresCityStep(Set<String> offeredClicks){
+            if(active)for(String id:cityIds)if(offeredClicks.contains(id))return true;
+            return false;
+        }
         boolean offersQuery(String id){return active&&"查询机票".equals(labels.get(id));}
         /** A data-only form projection. It never substitutes for the live
          * root/query identities checked at both subsequent input reads. */
@@ -512,13 +529,17 @@ final class GeneralAppObservation implements AutoCloseable {
     void requireFlightAuthentication()throws Exception{
         run.requireCurrent();run.flight.requireAuthenticationTransition(evidence,flightResult,ctripQueryNavigation,SystemClock.elapsedRealtime());
     }
+    boolean backOffered(){
+        return !flightFormNavigation.requiresCityStep(clicks.keySet())&&(back!=null||systemBack);
+    }
+    void requireBackOffered()throws Exception{need(backOffered(),"GENERAL_APP_BACK_NOT_OFFERED");}
     DecisionGrammar grammar(){
         if(singleReadOffer!=null)return singleReadOffer.grammar;
         if(flightLoginDetour||flightLoginReadback)return DecisionGrammar.createGeneralFlightReturn(
                 id,run.resource.target().packageName,clicks.keySet(),labels,apps,run.gate.frame(),
                 flightLoginReadback,completionSuccessEligible(goalProof));
         DecisionGrammar ax=DecisionGrammar.createGeneralApp(id,run.resource.target().packageName,clicks.keySet(),edits.keySet(),scrolls,
-                labels,apps,run.gate.frame(),back!=null||systemBack,completionSuccessEligible(goalProof));
+                labels,apps,run.gate.frame(),backOffered(),completionSuccessEligible(goalProof));
         // Only the Sico profile with a checked same-frame image-point adapter
         // joins this protocol; the other Sico transport keeps its AX domain.
         LocalRuntimeConfig config=run.runtime.configuration();
@@ -755,7 +776,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("observation_id",id).put("package",run.resource.target().packageName).put("target_labels",new JSONObject(labels.labels))
                 .put("allowed_click",new JSONArray(clicks.keySet())).put("editable_nodes",new JSONArray(edits.keySet()))
                 .put("click_policy",new JSONObject(risks))
-                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",back!=null||systemBack)
+                .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",backOffered())
                 .put("local_note_progress",notes.evidence()).put("local_note_readback_verified",notes.verified())
                 .put("editing_rule",notes.supported?"Use type directly on the offered edit node. The title field and body are separate. After saving with Back, reopen the unique requested title and read the editor again; do not create another note.":"Use only offered actions on the selected App. Reobserve after each action and verify the requested result.")
                 .put("completion_rule","Only report success when the observed page shows the requested result. A model report is not independent verification.")
@@ -1111,11 +1132,42 @@ final class GeneralAppObservation implements AutoCloseable {
         boolean image=modelInput&&run.inference.acceptsObservedImage();
         run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalActionDeadline);
         final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline);
+        // This read-only admission precedes creation of the first title child.
+        // It does not change action preparation or any original input fence.
+        final boolean notallyNewEditor=!modelInput&&!actionPreparation
+                &&"GENERAL_APP_CAPTURE".equals(preparationCode)&&run.notallyWriteGrant!=null
+                &&run.notes.localWrite&&!run.notes.writeForbidden&&run.notes.created&&run.actions==1
+                &&!run.notes.titleTyped&&!run.notes.bodyTyped&&!run.notes.leftEditor&&!run.notes.reopenAccepted
+                &&GeneralAppNotallyNotes.supports(run.resource.target());
+        final GeneralAppNotallyWriteTool.Grant notallyGrant=notallyNewEditor?run.notallyWriteGrant:null;
+        final NotallyNewEditorReadiness notallyReadiness=notallyNewEditor?new NotallyNewEditorReadiness(deadline):null;
         try{
             GeneralAppObservation result=settleObservation(new Readiness<GeneralAppObservation>(){
                 public long now(){return SystemClock.elapsedRealtime();}
-                public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
-                public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
+                public void requireCurrent()throws Exception{
+                    run.requireCurrent();run.resource.requireReadActive();
+                    if(notallyGrant!=null)notallyGrant.requireCurrent();
+                }
+                public GeneralAppObservation read()throws Exception{
+                    audit.timing.beginRead();final GeneralAppObservation value;
+                    try{value=captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
+                    catch(Exception failure){if(notallyReadiness!=null)notallyReadiness.readFailed();throw failure;}
+                    if(notallyReadiness==null)return value;
+                    boolean returned=false;
+                    try{
+                        value.requireNotallyWorkflowSource();
+                        // Preserve the original workflow rejection of a non-editor or
+                        // a nonempty note. Never wait for existing content to disappear.
+                        if(!value.notes.editor||!value.notes.titleText.isEmpty()||!value.notes.bodyText.isEmpty()){
+                            notallyReadiness.readFailed();returned=true;return value;
+                        }
+                        if(!notallyReadiness.observe(value.id,value.graph.sha256,value.graph.window.set.sha256,
+                                    value.graph.window.display,value.graph.window.id,value.graph.window.task,
+                                    value.after.taskTokenId,value.after.parentTaskId,value.completed,SystemClock.elapsedRealtime()))
+                            throw new StaleFrame("GENERAL_APP_NOTALLY_NEW_EDITOR_STABILITY_PENDING");
+                        returned=true;return value;
+                    }finally{if(!returned)value.close();}
+                }
                 public boolean contentPending(GeneralAppObservation value)throws Exception{
                     boolean productInitial=!modelInput&&!actionPreparation
                             &&"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
@@ -1741,6 +1793,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("goal_verified",goalVerified).put("model_reported_complete","success".equals(action.status));
         need(SystemClock.elapsedRealtime()-started<90000,"GENERAL_APP_PLANNING_FRAME_EXPIRED");
         if(action.visualPoint())return dispatchVisualPoint(action,modelRunId);
+        if("back".equals(action.action))requireBackOffered();
         if("back".equals(action.action)&&back==null&&systemBack)return dispatchSystemBack(action,modelRunId);
         Node proposed="back".equals(action.action)?back:graph.nodes.get(action.nodeId);
         need(proposed!=null,"GENERAL_APP_NODE_MISSING");
@@ -2584,6 +2637,7 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     private JSONObject dispatchSystemBack(ActionDecision action,String modelRunId)throws Exception{
+        requireBackOffered();
         need(systemBack,"GENERAL_APP_SYSTEM_BACK_NOT_OFFERED");
         final GeneralAppProductSearchTool.Child productBack=action.toolChildOrigin instanceof GeneralAppProductSearchTool.Child
                 &&((GeneralAppProductSearchTool.Child)action.toolChildOrigin).initialBack()

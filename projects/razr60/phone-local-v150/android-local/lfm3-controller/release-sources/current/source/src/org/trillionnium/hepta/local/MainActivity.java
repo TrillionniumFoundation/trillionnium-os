@@ -638,6 +638,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         // Keep existing task choices next to the composer, before long status/model details.
         // Move the same views only; their listeners, visibility and admission remain unchanged.
         int primaryEntryIndex=page.indexOfChild(taskInput)+1;
+        // Keep the existing model chooser reachable beside the task composer.
+        // Its original idle checks, selection mapping and configuration transaction still apply.
+        modelImportButtons.removeView(chooseLocalModel);
+        page.addView(chooseLocalModel,primaryEntryIndex++);
         for(View control:new View[]{generalAppMode,chooseGeneralApp,chooseGeneralBudget,generalAppSelection,
                 explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,explicitAppState}){
             page.removeView(control);page.addView(control,primaryEntryIndex++);
@@ -2539,11 +2543,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         refreshProfilePermission();
         boolean available=HeptaAccessibilityService.connected()!=null;
         String device,modelName="本地模型",modelState;
-        boolean configurationReady=false,visualProfile=false,visualObserve=false;
+        boolean configurationReady=false,visualProfile=false,visualObserve=false,boundTextProfile=false;
         LocalRuntimeConfig readinessConfiguration=null;
         try {
             LocalRuntimeConfig configuration=engine.configuration();readinessConfiguration=configuration;
             visualProfile=configuration.profile.visual();visualObserve=configuration.visualObservationOnly;
+            boundTextProfile=configuration.profile.mini5Moe()||configuration.profile.mobi047()
+                    ||configuration.profile.litert021()||configuration.profile.qwen4CompactV2();
             device="npu".equals(configuration.compute)?"Hexagon NPU":"Adreno GPU";modelName=configuration.profile.displayName;
             if(visualProfile)device="Hexagon NPU + Adreno GPU视觉";
             if(inspectModelFile||configuration.profile.mobi047()||configuration.profile.qwen4CompactV2())
@@ -2565,7 +2571,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 :automaticPresentation?"已保存配置：":"当前模型：")+modelName+" · "+device);
         String configurationPrefix=automaticPresentation&&!tasks.isRunning()?"已保存配置 "+modelName+" · ":"";
         modelInfo.setText(configurationPrefix+modelState+" · "+(available?"无障碍已启用":"请启用无障碍"));
-        modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型");
+        modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型"
+                +(configurationReady&&boundTextProfile?"\n此模型不支持独立文本推理；请用“通用任务”选择应用、输入指令并点击“开始任务”。":""));
         LocalProbeApplication modelApp=(LocalProbeApplication)getApplication();
         if(explicitAgent!=null){
             boolean explicitModelSupported=readinessConfiguration!=null&&ExplicitAgentSession.supportsConfiguration(readinessConfiguration);
@@ -2657,7 +2664,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 ?(backgroundPackages.isEmpty()?"选择后台应用范围":"后台范围："+backgroundPackages.size()+" 个应用（更改）")
                 :"后台应用范围（需重新确认）");
         stopTask.setEnabled(!(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))&&(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy())));
-        runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
+        runText.setEnabled(configurationReady&&!visualProfile&&!boundTextProfile&&!busy&&!tasks.isBlocked());
         updatePrefillDiagnosticButtons(busy,tasks.isBlocked());
         runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartMobi048Diagnostic());
         acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);

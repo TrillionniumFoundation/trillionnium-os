@@ -346,6 +346,11 @@ final class GeneralAppActionPolicy {
         }
         private static void require(boolean v,String c){if(!v)throw new IllegalArgumentException("GENERAL_AUTHENTICATION_SURFACE_"+c);}
     }
+    /** Restriction-only query of the unchanged consequential/consent vocabulary.
+     * A caller cannot obtain input authority from this predicate. */
+    static boolean confirmationRequiredFields(String label,String hint,String resource){
+        return confirmationDetails(normalize(label+" "+hint+" "+resource));
+    }
     private static boolean confirmationDetails(String details){return details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*");}
     static String normalize(String text){return text==null?"":text.trim().replaceAll("\\s+"," ").toLowerCase(Locale.ROOT);}
 }
