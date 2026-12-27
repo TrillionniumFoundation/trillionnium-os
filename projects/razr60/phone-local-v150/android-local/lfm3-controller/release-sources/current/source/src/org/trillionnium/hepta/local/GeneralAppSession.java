@@ -777,9 +777,8 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
+        final GeneralAppRejectedActionFeedback rejectedActionFeedback;
         JSONObject lastGroundingRejection;
-        JSONObject lastStaleTargetFeedback;
-        void clearStaleTargetFeedback(){lastStaleTargetFeedback=null;}
         final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
         final GeneralAppPageReadResult.Progress pageRead;
@@ -804,6 +803,7 @@ final class GeneralAppSession {
             this.permissionStart=permissionStart;
             if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256,intent.budget.maxRounds);
+            rejectedActionFeedback=new GeneralAppRejectedActionFeedback(task,intent.ownerSha256);
             readTask=new GeneralAppReadTaskResult.Progress(task,intent.owner,intent.ownerSha256);
             pageRead=new GeneralAppPageReadResult.Progress(task,intent.owner,intent.ownerSha256);
             shopping=new GeneralAppShoppingTransaction.Progress(task,intent.owner,intent.ownerSha256);
@@ -1024,7 +1024,7 @@ final class GeneralAppSession {
             DispatchClaim claim=dispatchGate.claim(attempt);
             if(claim!=null){consumedAttempts.add(attempt);actions++;}return claim;
         }
-        void actionReturned(ActionDecision action,boolean accepted,String beforeGraphSha){if(accepted){effectAccepted=true;lastEffectGraphSha=beforeGraphSha;if("type".equals(action.action))queryTyped=true;}}
+        void actionReturned(ActionDecision action,boolean accepted,String beforeGraphSha){if(accepted){rejectedActionFeedback.clear();effectAccepted=true;lastEffectGraphSha=beforeGraphSha;if("type".equals(action.action))queryTyped=true;}}
         private interface ModelCall<T>{T call()throws Exception;}
         private <T>T modelCall(ModelCall<T> work)throws Exception{
             requireCurrent();if(MODEL_CALL.get()!=null)throw new IllegalStateException("模型授权入口不可嵌套");
@@ -1302,12 +1302,13 @@ final class GeneralAppSession {
                     session.state(this,"正在后台读取所选应用，第 "+(step+1)+" / "+intent.budget.maxRounds+" 步……");
                     boolean calendarToolAttempted=false,flightQueryToolAttempted=false;
                     JSONObject staleSource=null;ActionDecision staleAction=null;
+                    GeneralAppRejectedActionFeedback.Proposal staleProposal=null;final int claimsBefore=actions;
                     String staleModelRunId=null,staleGrammarSha=null;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
                         view.requireFlightAuthentication();
                         if(GeneralAppCalendarDateTool.ready(this,view)){
-                            calendarToolAttempted=true;clearStaleTargetFeedback();
+                            calendarToolAttempted=true;
                             session.state(this,"正在本机读取当前日历并核对指定日期……");
                             try {
                                 calendarDateWorkflowResult=GeneralAppCalendarDateTool.execute(this,searchOrigin,view,step+1);
@@ -1321,7 +1322,7 @@ final class GeneralAppSession {
                             step++;continue;
                         }
                         if(GeneralAppFlightQueryTool.ready(this,view)){
-                            flightQueryToolAttempted=true;clearStaleTargetFeedback();
+                            flightQueryToolAttempted=true;
                             session.state(this,"正在按原始航班参数查询并独立读取当前结果……");
                             try{
                                 GeneralAppFlightQueryTool.Outcome outcome=GeneralAppFlightQueryTool.execute(this,searchOrigin,view,step+1);
@@ -1343,10 +1344,11 @@ final class GeneralAppSession {
                             break;
                         }
                         DecisionGrammar grammar=view.grammar();staleSource=view.evidence;staleGrammarSha=grammar.sha256;
-                        Round reply=generate(view,grammar);modelRounds++;clearStaleTargetFeedback();staleModelRunId=reply.modelRunId;
+                        Round reply=generate(view,grammar);modelRounds++;staleModelRunId=reply.modelRunId;
                         ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:reply.sicoCall!=null?reply.sicoCall.normalized:
                                  reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
                         staleAction=action;
+                        staleProposal=rejectedProposal(action);rejectedActionFeedback.proposed(staleProposal);
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
@@ -1361,11 +1363,13 @@ final class GeneralAppSession {
                             MobiMindPrivateFiles.writeNew(new File(resource.directory,"grounding-rejection-"+reply.modelRunId+".json"),
                                     refusal.toString().getBytes(StandardCharsets.UTF_8));
                             lastGroundingRejection=refusal;
+                            rejectedActionFeedback.clear();
                             groundingRejections.put(refusal);
                             session.state(this,GeneralAppObservation.groundingRejectionStatus(refusal));
                             continue;
                         }
                         lastGroundingRejection=null;
+                        rejectedActionFeedback.clear();
                         // Data-only completion clock: sampled only after the original synchronous wait returned.
                         final long acceptedWaitReturnedAt="wait".equals(action.action)?SystemClock.elapsedRealtime():-1;
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
@@ -1404,10 +1408,13 @@ final class GeneralAppSession {
                     }catch(Exception changed){
                         // A partially executed finite date tool is never retried as a discarded model round.
                         if(calendarToolAttempted||flightQueryToolAttempted||!GeneralAppObservation.stale(changed))throw changed;
-                        JSONObject discarded=staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed);
-                        stepEvidence.put(discarded);
-                        JSONObject feedback=staleTargetFeedback(discarded,staleSource);
-                        if(feedback!=null)lastStaleTargetFeedback=feedback;
+                        stepEvidence.put(staleActionEvidence(step+1,staleSource,staleAction,staleModelRunId,staleGrammarSha,changed));
+                        if(staleSource!=null&&staleAction!=null&&rejectedActionFeedback.discarded(
+                                staleSource.optString("task_id"),staleSource.optString("owner_sha256"),
+                                staleSource.optString("observation_id"),staleAction.observationId,staleModelRunId,staleProposal,
+                                GeneralAppObservation.targetStateChangedStale(changed)?GeneralAppRejectedActionFeedback.Reason.NODE_STATE_CHANGED:
+                                GeneralAppObservation.targetSubtreeIdentityChangedStale(changed)?GeneralAppRejectedActionFeedback.Reason.SUBTREE_CHANGED:
+                                GeneralAppRejectedActionFeedback.Reason.OBSERVATION_CHANGED,claimsBefore,actions))lastGroundingRejection=null;
                         session.state(this,"后台页面已变化，已丢弃旧动作，正在重新观察……");
                     }
                 }
@@ -2336,80 +2343,14 @@ final class GeneralAppSession {
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
         }
     }
-    /** Bounded presentation of a proven pre-input target rejection; never an action or history entry. */
-    static JSONObject staleTargetFeedback(JSONObject row,JSONObject source)throws Exception{
-        if(row==null||source==null||!Boolean.TRUE.equals(row.opt("stale_action_discarded"))
-                ||!Boolean.FALSE.equals(row.opt("phone_input"))||!Boolean.TRUE.equals(row.opt("stale_diagnostic_available"))
-                ||!"hepta.general-app-observation.v1".equals(source.optString("schema"))
-                ||!Boolean.TRUE.equals(source.opt("complete")))return null;
-        JSONObject context=row.optJSONObject("stale_action_context");
-        if(context==null||!"hepta.stale-action-context.v1".equals(context.optString("schema"))
-                ||!Boolean.TRUE.equals(context.opt("action_parsed"))||!Boolean.TRUE.equals(context.opt("model_response_returned"))
-                ||!Boolean.FALSE.equals(context.opt("grants_action_authority"))
-                ||!Boolean.FALSE.equals(context.opt("grants_retry_authority")))return null;
-        JSONObject mismatch=context.optJSONObject("target_mismatch");
-        if(mismatch==null||!"hepta.ax-target-mismatch-diagnostic.v1".equals(mismatch.optString("schema"))
-                ||!"GENERAL_APP_ACTION".equals(mismatch.optString("comparison_stage"))
-                ||!Boolean.TRUE.equals(mismatch.opt("changed_state_fields_available")))return null;
-        String comparison=mismatch.optString("comparison"),code=mismatch.optString("failure_code");
-        if(!("target_state".equals(comparison)&&"GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(code))
-                &&!("target_subtree_identity".equals(comparison)
-                &&"GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED".equals(code)))return null;
-        String action=row.optString("action"),model=row.optString("model_run_id"),old=source.optString("observation_id");
-        if(!("click".equals(action)||"type".equals(action)||"scroll".equals(action))
-                ||!model.matches("[0-9a-f]{32}")||!old.matches("[0-9a-f]{32}")
-                ||!row.optString("node_id").matches("n[0-9]{1,5}")
-                ||!row.optString("node_id").equals(mismatch.optString("selected_node_id"))
-                ||!("GENERAL_APP_ACTION_"+code).equals(row.optString("error"))
-                ||!old.equals(row.opt("observation_id"))||!old.equals(context.opt("action_observation_id"))
-                ||!("model-"+model+".json").equals(context.optString("model_response_file")))return null;
-        for(String key:new String[]{"task_id","generation","owner_sha256","observation_id","graph_sha256",
-                "window_set_sha256","window_id","task_id_android","display_id"})
-            if(!source.has(key)||!source.get(key).equals(context.opt(key)))return null;
-        JSONObject scope=new JSONObject();
-        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package","display_id"}){
-            if(!source.has(key)||source.isNull(key))return null;
-            scope.put(key,source.get(key));
-        }
-        JSONArray original=mismatch.optJSONArray("changed_state_fields"),fields=new JSONArray();
-        if(original==null||original.length()==0||original.length()>64)return null;
-        Set<String> seen=new HashSet<>();
-        for(int i=0;i<original.length();i++){
-            Object value=original.get(i);
-            if(!(value instanceof String)||!((String)value).matches("[a-z][a-z0-9_]{0,31}"))return null;
-            if(seen.add((String)value)&&fields.length()<8)fields.put(value);
-        }
-        JSONObject feedback=new JSONObject().put("reason",code).put("discarded_action",action)
-                .put("previous_observation_id",old).put("previous_model_run_id",model)
-                .put("changed_state_fields",fields).put("changed_state_fields_omitted",seen.size()-fields.length())
-                .put("input_sent",false).put("accepted_history_entry",false).put("grants_action_authority",false)
-                .put("original_budget_only",true)
-                .put("next_requirement","上一动作因目标当前状态变化被丢弃，未发送输入。重新核对原任务和此帧菜单；只从本帧 allowed_click、editable_nodes、allowed_scroll 及 back_available 中选择。旧节点、该反馈及重试本身均不授予输入或成功权限；原预算不变。");
-        if(feedback.toString().getBytes(StandardCharsets.UTF_8).length>1408
-                ||!source.has("finished_elapsed_ms"))return null;
-        return new JSONObject().put("scope",scope).put("source_finished_elapsed_ms",source.getLong("finished_elapsed_ms"))
-                .put("feedback",feedback);
+    /** A private comparison digest omits the observation ID so a fresh proposal
+     * can be compared as text. This is not a live-node continuity proof. */
+    static GeneralAppRejectedActionFeedback.Proposal rejectedProposal(ActionDecision action)throws Exception{
+        String selection=new JSONArray().put(action.packageName).put(action.action).put(action.nodeId)
+                .put(action.direction).put(action.text).put(action.x).put(action.y).put(action.status).put(action.durationMs).toString();
+        return new GeneralAppRejectedActionFeedback.Proposal(action.action,action.nodeId,action.direction,
+                GeneralAppContract.sha(selection.getBytes(StandardCharsets.UTF_8)));
     }
-    /** Added before the existing history/AX budget allocator. Fresh offered menus remain unchanged. */
-    static void appendStaleTargetFeedback(JSONObject prompt,JSONObject pending,JSONObject current)throws Exception{
-        if(pending==null)return;
-        JSONObject scope=pending.getJSONObject("scope"),feedback=new JSONObject(pending.getJSONObject("feedback").toString());
-        if(!"hepta.general-app-observation.v1".equals(current.optString("schema"))
-                ||!Boolean.TRUE.equals(current.opt("complete")))throw new IllegalStateException("GENERAL_STALE_FEEDBACK_CURRENT_SOURCE");
-        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package","display_id"})
-            if(!scope.get(key).equals(current.opt(key)))throw new IllegalStateException("GENERAL_STALE_FEEDBACK_SCOPE");
-        String now=current.getString("observation_id");
-        if(!now.matches("[0-9a-f]{32}")||now.equals(feedback.getString("previous_observation_id"))
-                ||!now.equals(prompt.opt("observation_id"))||!current.getString("package").equals(prompt.opt("package"))
-                ||current.getLong("started_elapsed_ms")<pending.getLong("source_finished_elapsed_ms")
-                ||current.getLong("finished_elapsed_ms")<current.getLong("started_elapsed_ms")
-                ||prompt.has("discarded_action_feedback"))throw new IllegalStateException("GENERAL_STALE_FEEDBACK_FRESH_PROMPT");
-        feedback.put("current_observation_id",now);
-        if(feedback.toString().getBytes(StandardCharsets.UTF_8).length>1536)
-            throw new IllegalStateException("GENERAL_STALE_FEEDBACK_BOUND");
-        prompt.put("discarded_action_feedback",feedback);
-    }
-
     /** Data-only supplement to the existing discarded-round record. Failure cannot grant or retry input. */
     static JSONObject staleActionEvidence(int step,JSONObject source,ActionDecision action,String modelRunId,
             String grammarSha,Throwable changed)throws Exception{

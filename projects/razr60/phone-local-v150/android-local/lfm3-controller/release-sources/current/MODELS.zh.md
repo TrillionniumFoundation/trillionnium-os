@@ -1,39 +1,41 @@
-# 手机本地模型选择 — 1000
+# 手机本地模型选择 — 1006 候选
 
-**首选配置为 LFM3-1.7B QAD / NPU / 8192 上下文 / 4 线程。** 这是按本机已有工具执行结果、资源占用和可靠性作出的配置选择；它不是所有公开排行榜上的统一最优模型。1000 只在配置缺失时设置这个默认值，普通升级保留原保存设置。手机实际版本及业务验收见 [STATUS.json](STATUS.json)。
+**推荐基线为 LFM3-1.7B QAD / NPU / 8192 / 4。** 依据是已有本机工具闭环和较小资产；并非宣称所有中文 GUI 或排行榜最优。沿用的默认只在没有保存配置时生效，升级保留旧值。1006 尚未签装，当前保存模型及业务状态见 [STATUS.json](STATUS.json)。
 
-## 选择依据
+## 证据如何用于选择
 
-| 路线 | 已有本机证据 | 当前用途 |
+| 路线 | 历史本机证据 | 本版边界 |
 | --- | --- | --- |
-| LFM3-1.7B QAD | 997 的 NotallyX 任务完成本地模型调用、保存、离开和重开逐字核验；该轮携程及京东任务未完成。模型文件约 1.05 GB。 | 默认工具模型；1000 仍须独立完成各 App 验收 |
-| MiniCPM5-15B-A2.5B | 本机资产 29 份、约 6.83 GB。历史笔记任务记录约 15.14 token/s；不能当作通用 GUI 的质量或稳定速度。 | 较大 MoE 候选，通用计算器必须走实际模型循环验证 |
-| Qwen3.5 4B Q4_0 / NPU | 保留的 CPU/HTP 固定输入对照未通过原数值门；能够输出工具 JSON 不能消除数值差异。 | 不作为本轮默认配置 |
-| Qwen3.5 / GPU | 993 的 OpenCL 短文本实验识别 Adreno 并卸载 33 层；总耗时约 82.95 秒，含较长初始化，只有 2 个生成 token。 | 后端可用性证据，不是持续推理性能结论 |
-| LFM2.5 MoE、MiniCPM-V、Qwen4 等 | 各自保留资产、研究或历史测量。尚未完成当前版本的同范围端到端验收。 | 候选，不自动获得已验证标记 |
+| LFM3-1.7B QAD | 997 NotallyX：真实模型、5工具、保存/离开/重开逐字核验；同版携程、京东失败。权重记录1,049,615,680B，约0.98GiB | 日常基线；1006 各 App 仍需真实验收 |
+| MiniCPM5-15B-A2.5B | 29资产6,825,993,673B，约6.36GiB；994笔记有工具成功，generic计算器有失败 | 较大MoE选项；137×24必须实际Mini5 generic验收 |
+| Qwen3.5 4B / NPU | CPU/HTP对照原六门未全过 | 保留诊断，不因输出JSON就承认数值正确 |
+| Qwen3.5 / GPU | 993 OpenCL/Adreno830、33层offload；总约82.95秒，含较长初始化，2个输出token | 短文本后端证据，不是持续速度或工具质量 |
+| LFM2.5与更大MoE | 有公开资料和归档资产 | 研究路线，不继承当前业务通过 |
 
-各数字的原始记录、哈希和测量范围见 [997 实测报告](MODEL-DECISION-MEASUREMENT997-R1.zh.md)。1000 的 [构建与资格摘要](PUBLIC-QUALIFICATION1000.json) 只证明源码、HOST 测试及签名，不能继承 997 的手机业务通过。
+历史原件和条件见 [997研究稿](MODEL-DECISION-MEASUREMENT997-R1.zh.md)。1001 LFM3 typed计算器原结果的事后HOST证明，不是新的Phone执行，也不是Mini5 generic通过。不同版本、任务、tokenizer和冷热状态不能合并成成功率或速度排名。
 
-## Snapdragon 8 Elite 与 Hexagon
+## Snapdragon 8 Elite 与混合执行
 
-高通的 Snapdragon 8 Elite 产品资料列出 Hexagon scalar、vector、tensor 加速及 INT4/INT8/INT16、FP16 等精度。官方“45% 性能提升”是相对上一代的比较，不是“45 TOPS”。[高通产品资料](https://docs.qualcomm.com/doc/87-A0668-1/87-A0668-1_REV_A_Snapdragon_8_Elite__SM8750-3-AB__Product_Brief.pdf)
+高通资料列出Hexagon的标量、向量、张量及INT4/INT8/INT16/FP16能力；“45%提升”是代际比较，不是45TOPS，更不是本项目实测吞吐。[高通产品资料](https://docs.qualcomm.com/doc/87-A0668-1/87-A0668-1_REV_A_Snapdragon_8_Elite__SM8750-3-AB__Product_Brief.pdf)
 
-本机记录对应 SM8750、Hexagon v79 与 Adreno 830，系统内存约 14.82 GiB。配置选择 NPU、运行日志出现 HTP，或者记录了 HVX/HMX 数量，都不能单独证明整张模型图的全部算子在 NPU。实际 worker 的分层卸载、CPU 参与、上下文缓存及运行时回执需要一起核对；本轮没有将硬件计数器测量写成已完成。
+设备记录为SM8750、Hexagon v79、Adreno830，Android可见RAM约14.82GiB。NPU选项、HTP设备枚举或HVX/HMX几何不能单独证明全图都在NPU。已有Mini5路线为CPU+HTP0/HTP1和专家缓存；两个后端标识不等于两颗NPU，`n_gpu_layers`字段也不等于Adreno层数。
 
-LFM3 的官方模型卡描述的是面向设备的混合架构及 agent 能力；模型卡性能属于发布方数据。[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)
+prefill较易形成大矩阵；decode可能受权重、专家IO、KV/循环状态、启动和同步影响。AX采集、应用响应和工具验证另占时间。没有逐算子dispatch、完整内存和持续温度数据时，不补造NPU覆盖率、峰值或热态速度。
 
-## 更大 MoE 的边界
+LFM3官方卡给出1.73B、24层混合结构，并定位本地agent与工具调用；卡上的最大上下文与本机8192配置不同。[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)
 
-MiniCPM5-15B-A2.5B 的总参数约 15B、每 token 活跃参数约 2.5B。专家稀疏激活能减少一次推理参与的计算，但模型权重仍需存放，专家调入也会产生带宽及延迟成本。官方结构、上下文上限与本机可用上下文是不同条件。[MiniCPM5 模型卡](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
+## MoE内存边界
 
-当前 MiniCPM5 路线使用 CPU 与 HTP 分工及专家缓存。资产约 6.36 GiB，不能据此推断整个进程峰值内存；历史记录中最低可用系统内存约 2.66 GiB，仍需要更长任务和多轮输入验证余量。
+MiniCPM5官方卡为15B总参数、2.5B活动参数。活动参数减少当轮计算，不代表只需保存2.5B权重。权重、专家cache、KV/循环状态、工作区、设备缓冲区、Android和目标App都占空间。[MiniCPM5模型卡](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
 
-Qwen3-30B-A3B 的约 18.6 GB Q4_K_M 权重已经超过本机系统内存。Qwen4 所研究的 57B 总参数即使按每参数 2 bit 粗略计算，原始权重也约 14.25 GB，尚未计入量化元数据、KV cache、运行时、Android 和目标 App。把“活跃参数较少”当成“整模型能常驻”的依据并不成立。
+LFM2.5-8B-A1B官方卡明确是8.3B总参数、1.5B活动参数，不能按名称A1B推精确1.0B。[LFM2.5模型卡](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)
 
-因此较大模型的实际候选仍是能够放入内存、并已有手机 worker 路线的 MiniCPM5。专家按需加载、缓存、低比特量化、投机解码和 CPU/GPU/NPU 分工均需以同一业务的质量、首 token、持续速度、内存和热控共同验收。
+归档较大资产集合约16.55GiB或25.66GiB，已超过14.82GiB可见RAM；能放闪存不代表能全驻留或稳定交互。按需装专家可能降低驻留需求，也引入miss、预取、IO、同步和温度成本。`mmap`不是全驻留证明；一个进程的PSS也不是全模型或DSP峰值。
 
-## 本地运行与网络
+历史Mini5笔记40输出token的decode段约15.14token/s，只描述该段。原58次采样子进程PSS最大277,026,816B、MemAvailable最低2,857,353,216B，可能漏短时峰值，不能当完整内存账。更大MoE应先证明业务质量收益，再比较相同任务的冷暖首token、生成、端到端延迟、cache/IO和热控。
 
-Hepta 1000 APK 没有 INTERNET 权限，模型推理由手机 worker 执行。航班与商品内容由目标 App 使用其自身正常网络获取。模型权重、tokenizer、运行库和后台执行权限必须先在手机中准备好；这不等于已经验证断开 USB、关闭调试或重启后的自主启动。
+## 本地推理与验收
 
-研究检索截止 2026-12-22。原设备记录保留原始时间标记；较晚发布的软件版本没有计入这一截止日的技术选择。
+Manifest没有INTERNET权限，模型推理由本机worker执行；航班和商品由目标App使用自身网络。权重、tokenizer、运行库和权限须已准备。断USB、关调试、重启自举和被杀恢复未因这一架构自动完成验收。
+
+沿用研究截止2026-12-22的44项目录/42项纳入；本轮只对上述既有一手入口作小量核查，未重读42项全文。1006限定JD HOST专项不等于历史18矩阵或手机模型业务通过。实际状态与未覆盖项见 [验证说明](VALIDATION.md)。

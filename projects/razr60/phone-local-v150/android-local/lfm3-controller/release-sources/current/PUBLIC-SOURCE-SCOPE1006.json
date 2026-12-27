@@ -1,0 +1,84 @@
+{
+  "all_java_file_count": 578,
+  "apk_rebuilt_for_metadata": false,
+  "business_verified": false,
+  "corrected_public_manifest": {
+    "bytes": 158490,
+    "sha256": "1fa83ed73afc901989a1bcfd62d4989dbcbdaaa3a6965eaaa1b07f546d81b9fb"
+  },
+  "direct_build_patch_base_version": 1002,
+  "embedded_build_identity_unchanged": true,
+  "host_qualification_summary": {
+    "all_java_file_count": 578,
+    "application_class_count": 2581,
+    "business_phone_qualified": false,
+    "class_added": 1,
+    "class_changed": 1,
+    "class_removed": 0,
+    "class_same": 2579,
+    "helper_assertions": 79,
+    "helper_cases": 36,
+    "historical_matrix_reexecuted": false,
+    "installed": false,
+    "metadata_counts_corrected": true,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_member_count": 77,
+    "numerical_equivalence_proven": false,
+    "packaging_commands": 7,
+    "passed": true,
+    "phone_operations": 0,
+    "production_codesource_classes": 7,
+    "production_java_source_count": 573,
+    "production_overlay": false,
+    "qualification_tests_reexecuted_by_packager": false,
+    "qualified_java_reused_exact": true,
+    "runtime_member_count": 99,
+    "schema": "hepta.actual1002-to1006.jd-qualified-packaging-summary.v1",
+    "signed": false,
+    "source_count": 862,
+    "source_parent_version": 1002,
+    "transport_comparisons": 7,
+    "version_code": 1006
+  },
+  "installed": false,
+  "metadata_changed_fields": {
+    "java_source_count": {
+      "after": 573,
+      "before": 572
+    },
+    "source_count": {
+      "after": 862,
+      "before": 861
+    }
+  },
+  "nonproduction_java_files": [
+    "compile-only/window-infos/android/view/InputWindowHandle.java",
+    "compile-only/window-infos/android/window/WindowInfosListener.java",
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmLateHelperHost.java",
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/NonwarmOwnedCancellationHost.java",
+    "tests/nonwarm-owned-cancel/org/trillionnium/hepta/local/OwnedWorkerForceHost.java"
+  ],
+  "original_build_manifest": {
+    "bytes": 158490,
+    "sha256": "7f29ffcac56687e4ede9f4c71913e4460bed1c18f8c88aa6216c0d324b8067ca"
+  },
+  "packaging_receipt": {
+    "bytes": 11213,
+    "sha256": "3c37dc0184b45355eb5c2a6f129425263e5052748b46060eb3b5e1b2a907e743"
+  },
+  "phone_operations": 0,
+  "production_java_count": 573,
+  "production_java_scope": "src/**/*.java",
+  "public_source_patch_base_version": 1000,
+  "qualification_receipt": {
+    "bytes": 8920,
+    "sha256": "1c76feb95d158d2da7bd1dc558d382fc4ebd4df22b61bc061d39f9deab9415fc"
+  },
+  "schema": "hepta1006.public-source-scope.v1",
+  "signed": false,
+  "source_count": 862,
+  "source_map_unchanged_by_metadata_correction": true,
+  "version_code": 1006,
+  "version_name": "0.1006.0-local-bg-litert"
+}

@@ -90,10 +90,18 @@ final class ProductRequest {
                 ||Character.getType(tail.charAt(i))==Character.FORMAT)return 0;
         String[] chunks=tail.split("[、，,。.;；]",-1);if(chunks.length>18)return 0;
         java.util.Set<String> fields=new java.util.HashSet<>(),restrictions=new java.util.HashSet<>();
-        boolean reading=false;
+        boolean reading=false,openDetail=false;
         for(int i=0;i<chunks.length;i++){
             String part=chunks[i].trim();
             if(part.isEmpty()){if(i==chunks.length-1)continue;return 0;}
+            // These are complete clauses, never prefix stripping or action authority.
+            if(part.equals("打开一个商品详情")){
+                if(openDetail)return 0;openDetail=true;continue;
+            }
+            if(part.equals("不下单或付款")){
+                if(!restrictions.add("order")||!restrictions.add("payment"))return 0;
+                continue;
+            }
             String restriction=null;
             if(part.matches("只浏览|仅浏览|只做浏览|仅做浏览|只查看|仅查看|只做搜索与预览|只做搜索和预览|只搜索与浏览|只搜索和浏览"))restriction="browse";
             else if(part.matches("不加入购物车|不加购物车|不要加入购物车|不要加购物车"))restriction="cart";
@@ -101,7 +109,7 @@ final class ProductRequest {
             else if(part.matches("不支付|不付款|不要支付|不要付款"))restriction="payment";
             else if(part.matches("不购买|不要购买"))restriction="purchase";
             if(restriction!=null){if(!restrictions.add(restriction))return 0;continue;}
-            if(part.startsWith("查看")||part.startsWith("读取")){
+            if(part.startsWith("查看")||part.startsWith("读取")||part.startsWith("核对")){
                 if(reading)return 0;reading=true;part=part.substring(2).trim();
             }
             if(!reading||part.isEmpty())return 0;
@@ -115,6 +123,7 @@ final class ProductRequest {
             }
         }
         if(!reading||!fields.contains("name")||!fields.contains("price")
+                ||openDetail&&!fields.contains("specifications")
                 ||!restrictions.contains("cart")||!restrictions.contains("order")||!restrictions.contains("payment"))return 0;
         return fields.contains("specifications")?2:fields.contains("detail")?1:0;
     }

@@ -1,82 +1,172 @@
 {
-  "schema": "hepta.public1000.source-build-device-status.v1",
-  "version_code": 1000,
-  "version_name": "0.1000.0-local-bg-litert",
+  "schema": "hepta.public1006.source-build-device-status.v1",
+  "record_stage": "prepared_before_signing_installation_and_phone_acceptance",
+  "version_code": 1006,
+  "version_name": "0.1006.0-local-bg-litert",
   "source": {
-    "source_count": 860,
-    "production_java_files": 571,
-    "application_classes": 2577,
+    "source_count": 862,
+    "production_java_files": 573,
+    "production_java_scope": "src/**/*.java",
+    "all_java_files": 578,
+    "nonproduction_java_files": 5,
+    "application_classes": 2581,
     "manifest": "PUBLIC-SOURCE-MANIFEST.json",
+    "manifest_sha256": "1fa83ed73afc901989a1bcfd62d4989dbcbdaaa3a6965eaaa1b07f546d81b9fb",
     "source_map": "SOURCE-MAP.json",
-    "changed_files": 6,
-    "unchanged_files": 854
+    "scope": "PUBLIC-SOURCE-SCOPE1006.json",
+    "public_patch_base_version": 1000,
+    "public_delta": {
+      "added": 2,
+      "after": 862,
+      "before": 860,
+      "modified": 8,
+      "removed": 0,
+      "same": 852
+    },
+    "direct_build_parent_version": 1002,
+    "actual1002_notes_main_observation_preserved": true,
+    "metadata_counts_corrected_without_apk_rebuild": true
   },
   "build": {
     "passed": true,
-    "steps": 8,
-    "compiled_app_sha256": "cbef4f48846a2bee83b0a5ac9488a7ab9bfd85734e84e575e5e7e97195a4bd13",
+    "full_java_compilation_passed": true,
+    "qualified_java_reused_exact": true,
+    "packaging_commands": 7,
+    "all_packaging_commands_exit_zero": true,
+    "qualified_jar": {
+      "bytes": 7696394,
+      "sha256": "fe1a637c9d0f646514b2d1e4d7f604341063114d0537a786434d21cc8a900b45"
+    },
     "unsigned_apk": {
-      "bytes": 80505050,
-      "name": "hepta-local-0.1000.0-local-bg-litert-candidate-unsigned.apk",
-      "sha256": "db01498e25d0a27cc67441842a3a6c5bf9b2cf39f470db01e0b5f883c8c0d7a5"
+      "bytes": 80507147,
+      "sha256": "f08b69359446581532e6f7c4e3821bd5884dfb795659d9586c556f54605f2084"
+    },
+    "relative_to_actual1002_classes": {
+      "same": 2579,
+      "changed": 1,
+      "added": 1,
+      "removed": 0
+    },
+    "packaging_receipt": {
+      "bytes": 11213,
+      "sha256": "3c37dc0184b45355eb5c2a6f129425263e5052748b46060eb3b5e1b2a907e743"
     }
   },
   "qualification": {
     "passed": true,
-    "roles": 18,
-    "cases": 1590,
-    "suite_checks": 6950,
-    "provenance_checks": 5,
-    "total_checks": 6955,
+    "scope": "narrow_jd_description_helper_and_transport_only",
+    "helper_cases": 36,
+    "helper_assertions": 79,
+    "transport_comparisons": 7,
+    "production_codesource_classes": 7,
     "production_overlay": false,
-    "summary": "PUBLIC-QUALIFICATION1000.json"
+    "historical_matrix_reexecuted": false,
+    "historical18roles_claimed": false,
+    "phone_model_executions": 0,
+    "phone_operations": 0,
+    "receipt": {
+      "bytes": 8920,
+      "sha256": "1c76feb95d158d2da7bd1dc558d382fc4ebd4df22b61bc061d39f9deab9415fc"
+    },
+    "additional_coverage_review": {
+      "status": "pending",
+      "complete_1000_to1006_class_lineage_proven": false,
+      "uncovered_changed_production_classes_tested": false,
+      "identified_gap": "ProductRequest Java producer execution must not be inferred from Python consumer-only evidence"
+    }
   },
   "signing": {
-    "passed": true,
-    "summary": "PUBLIC-QUALIFICATION1000.json",
-    "signed_apk": {
-      "bytes": 80523480,
-      "name": "hepta-local-0.1000.0-local-bg-litert.apk",
-      "sha256": "4ad00650f9d28f30666e1d20516c2d2014c46aa422857eb2d4b691c48f1acb80"
+    "prepared": true,
+    "passed": false,
+    "signed": false,
+    "status": "not_signed",
+    "preflight": {
+      "status": "launch_unknown",
+      "passed": null,
+      "original_request_not_replayed": true
     },
-    "same_certificate_as_997": true
+    "standard_signing_executed": false,
+    "signed_apk": null,
+    "same_original_certificate_expected": true,
+    "actual1006_certificate_verified": null
   },
   "native": {
     "total": 77,
     "runtime_members": 99,
-    "compiler_dependencies": 8
+    "compiler_dependencies": 8,
+    "preserved_from_actual1002": true
   },
-  "installation_status": "rejected_before_apk_write_predecessor_changed",
+  "installation_status": "not_attempted_for1006",
   "installation": {
-    "target_version": 1000,
-    "expected_predecessor_version": 997,
-    "wrapper_installer_invocations": 1,
+    "target_version": 1006,
+    "expected_predecessor_version": 1002,
+    "expected_predecessor_apk_sha256": "69cf297ab2b31340da23f6b03bda1a5bf39be73aa10c9cd5a5cb76aa8e7e5a07",
+    "fresh_current_identity_required": true,
+    "attempted": false,
+    "passed": false,
+    "installed": false,
     "apk_install_calls": 0,
-    "actual_installation_result": {
-      "passed": false,
-      "installed": false,
-      "last_completed_stage": "apk-path-before",
-      "reason": "expected predecessor APK path changed before APK hash, version and install steps"
-    },
     "retry_or_downgrade_performed": false
   },
-  "controller_binding_status": "1000_held; preparing isolated binding to actual1001",
+  "controller_binding_status": "preparation_only; actual1006_signature_installation_and_publication_pending",
   "phone_business_execution_included": false,
-  "phone_execution_scope": "historical997_business_only; actual1000 not installed; actual1001 acceptance pending",
-  "actual1000_business_results": [],
-  "historical_phone_evidence": {
-    "version": 997,
-    "notally_lfm3": "PASS_CLEAN",
-    "ctrip_lfm3": "FAIL_CLEAN",
-    "jd_lfm3": "FAIL_CLEAN",
-    "mini5_generic_calculator": "NOT_STARTED",
-    "catalogue_homes": {
-      "planned": 49,
-      "passed": 0,
-      "first_case": "stopped_before_business_start",
-      "remaining_not_executed": 48
+  "actual1006_business_results": [],
+  "actual_phone": {
+    "observation_kind": "last_verified_identity_not_a_new_probe",
+    "version_code": 1002,
+    "version_name": "0.1002.0-local-bg-litert",
+    "apk_sha256": "69cf297ab2b31340da23f6b03bda1a5bf39be73aa10c9cd5a5cb76aa8e7e5a07",
+    "identity_probe_passed": true,
+    "identity_probe_phone_inputs": 0,
+    "identity_probe_installations": 0,
+    "freshness_must_be_rechecked_before_any_installation": true,
+    "currently_saved_runtime_not_inferred_from_default": true
+  },
+  "historical_evidence": {
+    "994": {
+      "mini5_notally": "historical_real_phone_pass",
+      "mini5_generic_calculator": "historical_real_phone_failure_not_overwritten"
     },
-    "summary": "MODEL-DECISION-MEASUREMENT997-R1.zh.md"
+    "997": {
+      "version": 997,
+      "notally_lfm3": "PASS_CLEAN",
+      "ctrip_lfm3": "FAIL_CLEAN",
+      "jd_lfm3": "FAIL_CLEAN",
+      "mini5_generic_calculator": "NOT_STARTED",
+      "catalogue_homes": {
+        "planned": 49,
+        "passed": 0,
+        "first_case": "stopped_before_business_start",
+        "remaining_not_executed": 48
+      },
+      "summary": "MODEL-DECISION-MEASUREMENT997-R1.zh.md"
+    },
+    "1000": {
+      "host_qualification_roles": 18,
+      "case_invocations": 1590,
+      "total_checks": 6955,
+      "signed": true,
+      "installed": false,
+      "installation_status": "rejected_before_apk_write_predecessor_changed",
+      "counts_not_transferred_to1006": true
+    },
+    "1001": {
+      "lfm3_notally": "historical_real_phone_pass",
+      "lfm3_typed_calculator": "original_phone_record_retrospectively_verified_on_host; not a new Phone execution and not Mini5 generic",
+      "ctrip": "historical_real_phone_failure_20_rounds",
+      "counts_not_transferred_to1006": true
+    },
+    "1002": {
+      "jd_a02": {
+        "goal_verified": false,
+        "model_rounds": 14,
+        "persisted_steps": 13,
+        "termination": "human_confirmation_expired",
+        "last_pending_proposal_identified": false,
+        "fixed_by1006_not_claimed": true
+      },
+      "mini5_generic_current_acceptance": "no_completed_phone_result_in_this_candidate_record"
+    }
   },
   "default_runtime_when_missing": {
     "profile": "lfm3-1.7b-qad-q4_0",
@@ -87,13 +177,16 @@
   },
   "numeric_equivalence_proven": false,
   "pending": [
-    "complete actual1001 source and qualification review",
-    "isolated actual1001 controller binding with preserved input and display boundaries",
-    "actual1001 ordinary-home automatic app selection and LFM3 task acceptance",
-    "actual1001 MiniCPM5 generic calculator task acceptance",
+    "complete the specific changed-class qualification coverage review and only necessary exact1006 JAR checks",
+    "resolve the original signing preflight unknown state without replay",
+    "original standard signing with actual certificate and APK identity verification",
+    "fresh predecessor identity and normal1006 installation with runtime/data preservation",
+    "publish matching controller1006 from actual signature and installation receipts",
+    "same-version ordinary Main saved configuration, AUTO selection and independent App acceptance",
+    "MiniCPM5 generic 137x24 through actual observed calculator buttons",
     "49 App home inventory acceptance",
     "independent unplug, lockscreen, fold, reboot, process-recovery and thermal acceptance",
-    "final dependency-aware experiment cleanup"
+    "final dependency-aware cleanup only under separately verified authority"
   ],
   "public_privacy": {
     "credentials": false,
@@ -103,18 +196,5 @@
     "private_prompts": false,
     "raw_phone_captures": false
   },
-  "actual_phone": {
-    "version_code": 1001,
-    "version_name": "0.1001.0-local-bg-litert",
-    "apk_sha256": "fca6658a75100f6b566329ebc5cc1ed39eab5210a9651b9a55ee27ef610c976b",
-    "identity_probe_passed": true,
-    "identity_probe_phone_inputs": 0,
-    "identity_probe_installations": 0,
-    "source_comparison": {
-      "default_runtime_and_flight_form_and_main_activity": "byte-identical to corresponding release 1000 sources",
-      "rejected_action_feedback": "different implementation; own qualification required",
-      "review_complete": false
-    },
-    "business_acceptance_this_scope": []
-  }
+  "git_mutation_performed_by_this_preparation": false
 }
