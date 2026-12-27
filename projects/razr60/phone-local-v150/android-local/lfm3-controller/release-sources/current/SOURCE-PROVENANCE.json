@@ -183,18 +183,19 @@
     "installed": false,
     "install_attempted": false,
     "outcome": "NOT_ATTEMPTED",
-    "original_job": "1a2b66a78b3-d253-3b4ff",
+    "original_job": "1a2b66ec889-d253-3b5cc",
     "result": {
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798356761368553624/RESULT.json",
-      "bytes": 35343,
-      "sha256": "d4e47574d0ee0ce4ef1c0b2dc51ea0349a793b3dc7500dcca132902aefe0561c"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798357044442001260/RESULT.json",
+      "bytes": 7882,
+      "sha256": "7cbdb93a32759dc8f6ba79b312b0e96230b088a38cd575506331524f1bb958d3"
     },
-    "reason": "Fresh normal preflight verified 568763 and found a nonphysical display",
+    "reason": "HOST operation lock occupied by the separately launched normal 568759343 installation",
     "phone_input_sent": false,
-    "phone_operations": 78,
+    "phone_operations": 0,
     "phone_operations_read_only": true,
     "full_original_output": true,
-    "terminal_publication_confirmed": true
+    "terminal_publication_confirmed": true,
+    "candidate_installation_paused": true
   },
   "native_runtime": {
     "native_members": 77,
@@ -244,5 +245,7 @@
   "current_status": "STATUS.json",
   "prebuild_flags_preserved": true,
   "publication_only_builds": 0,
-  "publication_only_phone_operations": 0
+  "publication_only_phone_operations": 0,
+  "latest_observed_phone_version": 568759343,
+  "latest_observed_phone_is_this_source": false
 }

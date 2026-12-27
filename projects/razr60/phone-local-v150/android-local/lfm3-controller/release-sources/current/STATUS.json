@@ -16,8 +16,8 @@
   "build_passed": true,
   "signed": true,
   "installed": false,
-  "last_observed_installed_version": 568763,
-  "last_observed_installed_apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
+  "last_observed_installed_version": 568759343,
+  "last_observed_installed_apk_sha256": "786ac375dce17f27780f18ebec36d9077d979b583446d4b7a4a1a80e48cc9369",
   "qualification": {
     "inherited": {
       "passed": true,
@@ -52,7 +52,7 @@
     "compute": "npu",
     "context_tokens": 8192,
     "threads": 4,
-    "status": "planned 568766 acceptance configuration; not a fresh read of current 568763 UI settings"
+    "status": "planned acceptance baseline; saved runtime during the 568759343 upgrade was Qwen3.5-4B/NPU/8192/4"
   },
   "limitations": [
     "No actual568766 phone acceptance has run yet",
@@ -77,40 +77,54 @@
     "installed": false,
     "install_attempted": false,
     "outcome": "NOT_ATTEMPTED",
-    "original_job": "1a2b66a78b3-d253-3b4ff",
+    "original_job": "1a2b66ec889-d253-3b5cc",
     "result": {
-      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798356761368553624/RESULT.json",
-      "bytes": 35343,
-      "sha256": "d4e47574d0ee0ce4ef1c0b2dc51ea0349a793b3dc7500dcca132902aefe0561c"
+      "path": "/home/qq/hepta-razr-50d46e4dab9a-final568766-r1/install568766-r2/runs/install-once-1798357044442001260/RESULT.json",
+      "bytes": 7882,
+      "sha256": "7cbdb93a32759dc8f6ba79b312b0e96230b088a38cd575506331524f1bb958d3"
     },
-    "reason": "Fresh normal preflight verified 568763 and found a nonphysical display",
+    "reason": "HOST operation lock occupied by the separately launched normal 568759343 installation",
     "phone_input_sent": false,
-    "phone_operations": 78,
+    "phone_operations": 0,
     "phone_operations_read_only": true,
     "full_original_output": true,
-    "terminal_publication_confirmed": true
+    "terminal_publication_confirmed": true,
+    "candidate_installation_paused": true
   },
   "actual_phone": {
-    "version_code": 568763,
-    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
-    "identity_read_job": "1a2b66a78b3-d253-3b4ff",
-    "all_checked_general_task_markers_absent": true,
-    "checked_marker_count": 20,
-    "nonphysical_display_present": true,
-    "normal_upgrade_admitted": false,
-    "current_runtime_configuration_verified": false,
-    "current_controller_observation": {
-      "parser_job": "1a2b66b8301-d253-3b52b",
-      "display_id": 861,
-      "task_id": 1132,
-      "generation": "21404b49-7131-44b2-95ea-e24ffff994f4",
-      "session_name": "v568763-qwen-config-6e5b8fc16353-r4",
-      "start_attempted": false,
-      "business_task_id": null,
-      "released": false,
-      "save_ui_input_accepted": true,
-      "saved_runtime_not_verified": true
-    }
+    "apk_path": "/data/app/~~Mteq4WkPiwmTwvvv9nz1MA==/org.trillionnium.hepta.local-wXP9C8jfLqjrGJeooSu3og==/base.apk",
+    "apk_sha256": "786ac375dce17f27780f18ebec36d9077d979b583446d4b7a4a1a80e48cc9369",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 568759343,
+    "version_name": "0.568759343.0-local-bg-litert",
+    "identity_read_job": "1a2b66ec74e-d253-3b5c7",
+    "installation_result": {
+      "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/install568759343-r2/runs/install-once-1798357043678318983/RESULT.json",
+      "bytes": 191641,
+      "sha256": "992ca627f50bb8549a9d17af5de90ab4065036c0c75e04f128b35bf5d04473ad"
+    },
+    "installation_join": {
+      "path": "/home/qq/hepta-razr-568758292343/final568759343-r1/install568759343-r2/INSTALL-JOIN.json",
+      "bytes": 3980,
+      "sha256": "c9f1d12c3158dfc2a54f14490fc401c55e5752b8de493adecedc45adff91e3ea"
+    },
+    "runtime_preserved": true,
+    "persistent_data_preserved": true,
+    "preferences_preserved": true,
+    "accessibility_setting_preserved": true,
+    "history_preserved": true,
+    "no_extra_virtual_displays_at_installation": true,
+    "runtime_at_installation": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "schema": "hepta.local-runtime.v2",
+      "threads": 4
+    },
+    "current_version_phone_business_qualified": false,
+    "installed_source_is_this_candidate": false
   },
   "current_business_pass_claimed": false,
   "qualifications_total": {
@@ -207,5 +221,45 @@
     "retirement_origin_proved": false,
     "subsequent_census_job": "1a2b66a78b3-d253-3b4ff",
     "all_20_markers_absent": true
+  },
+  "previous_controller_observation": {
+    "version_code": 568763,
+    "apk_sha256": "d9a0b9d1a51b49b51e10764ee2963feb247e644fc39b12c73ffb38f54ed90727",
+    "identity_read_job": "1a2b66a78b3-d253-3b4ff",
+    "all_checked_general_task_markers_absent": true,
+    "checked_marker_count": 20,
+    "nonphysical_display_present": true,
+    "normal_upgrade_admitted": false,
+    "current_runtime_configuration_verified": false,
+    "current_controller_observation": {
+      "parser_job": "1a2b66b8301-d253-3b52b",
+      "display_id": 861,
+      "task_id": 1132,
+      "generation": "21404b49-7131-44b2-95ea-e24ffff994f4",
+      "session_name": "v568763-qwen-config-6e5b8fc16353-r4",
+      "start_attempted": false,
+      "business_task_id": null,
+      "released": false,
+      "save_ui_input_accepted": true,
+      "saved_runtime_not_verified": true
+    }
+  },
+  "integration_pending": {
+    "source_base_version": 568759343,
+    "retained_candidate_version": 568766,
+    "proposed_successor_version": 568759344,
+    "successor_reserved": false,
+    "reason": "Preserve installed-source Notes/city progress/process cleanup/UI fixes and integrate 568766 JD navigation/query evidence, visible destination and visual input diagnostics",
+    "source_diff": {
+      "job": "1a2b6728c08-d253-3b667",
+      "bytes": 114591,
+      "sha256": "28cf1313c44d07402276fdd4cf18efc0109e02f073db2e0e49885063e4107483"
+    },
+    "same_source_files": 855,
+    "changed": 9,
+    "only_installed_source": 1,
+    "only_candidate_source": 4,
+    "integration_built": false,
+    "integration_installed": false
   }
 }

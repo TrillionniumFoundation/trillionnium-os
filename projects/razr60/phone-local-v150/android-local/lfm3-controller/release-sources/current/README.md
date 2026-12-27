@@ -2,7 +2,7 @@
 
 This directory contains the exact **868 source files / 579 Java sources** used to build **568766**. The complete 2,595-class application passed HOST regression and was signed with the existing application certificate.
 
-**568766 is built and signed; normal installation and current-version App acceptance remain incomplete.** Latest normal preflight verified 568763 and stopped at a nonphysical display before package installation. All 20 checked general-task markers were absent. A separate model-configuration session owns the observed display; [STATUS.md](STATUS.md) records the original results.
+**The phone is now verified at 568759343, installed by a separate normal workflow. This directory remains the exact built and signed 568766 source candidate; it was not installed.** The two source lines are being integrated to retain the newer Notes/recovery/city-progress changes and this candidate's JD, visible-destination and visual-input fixes. No new-version App acceptance is claimed. See [STATUS.md](STATUS.md) for both identities.
 
 ## Changes
 

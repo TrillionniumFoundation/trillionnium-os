@@ -1,6 +1,6 @@
 # Original build recipe — 568766
 
-The exact candidate contains **868 source files / 579 Java sources**. Source integration uses **568765**; the actual source parent and baseline are **1002**, and retained compile lineage is **629**. Normal upgrade from the last observed installed 568763 is separate. Its latest complete result is NOT_ATTEMPTED because fresh preflight found a nonphysical display; see STATUS.json.
+The exact candidate contains **868 source files / 579 Java sources**. Source integration uses **568765**; the actual source parent and baseline are **1002**, and retained compile lineage is **629**. This source candidate was not installed. A separate normal workflow later upgraded the phone from 568763 to 568759343. This build recipe and its original outputs still describe 568766 only; the source integration is tracked in STATUS.json.
 
 ## Required layout and inputs
 
